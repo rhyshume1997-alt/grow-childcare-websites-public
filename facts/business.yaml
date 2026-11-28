@@ -64,6 +64,11 @@ grow:
     value: Growing with families.
     status: proposed
     source: source pack Rev 1, Grow builder.md
+  companies_house_record:
+    value: Grow Childcare Limited, Busby Road, Clarkston
+    status: unverified
+    source: SEO research 28 Nov 2026 (Companies House result seen as a Google snippet, not opened)
+    note: Relationship to CASS and Wedding Crèche Scotland still unconfirmed (separate companies or branches).
   role_as_parent_brand:
     value: parent brand of CASS and Wedding Crèche Scotland
     status: proposed
@@ -150,6 +155,14 @@ wedding_creche:
     value: null
     status: missing
     source: null
+  name_similarity_risk:
+    value: Close to "Scottish Wedding Crèchers" and the "Wedding Crèchers Scotland" Facebook page
+    status: unverified
+    source: SEO research 28 Nov 2026 (verified both exist). Client decision whether this matters.
+  url_slug_spelling:
+    value: Use "creche" without the accent in URLs, and the accent in visible copy
+    status: proposed
+    source: SEO research 28 Nov 2026 (practical note, partly inference)
 
 cass:
   name:
@@ -176,7 +189,7 @@ cass:
   number_of_services:
     value: null
     status: conflict
-    source: live site says "6 services" and also "five settings" (conflict C2). The discovery data lists six.
+    source: live site says "6 services" and also "five settings" (conflict C2). SEO research (28 Nov 2026) saw home and Our Services both say 6 branches and 10 schools. The discovery data lists six. Client to confirm.
   schools_total:
     value: 10
     status: unverified
@@ -210,6 +223,15 @@ cass:
     value: null
     status: conflict
     source: live /prices labelled "applicable from 1st January 2027". Which prices apply now is unknown. Conflict C5 and C6.
+  google_reviews_listing:
+    value: Clarkston After School Service Riverside Unit, 4.0 from 4 reviews
+    status: held_back
+    source: SEO research 28 Nov 2026 (Google local result)
+    note: Never rendered as a rating or in Review or AggregateRating markup. Branch Google Business Profiles are for the client to check.
+  care_inspectorate_listing_giffnock:
+    value: Clarkston After School Service (Giffnock), up to 64 school age children
+    status: held_back
+    source: SEO research 28 Nov 2026 (Care Inspectorate listing seen as a snippet)
   famly_enquiry_form:
     value: https://app.famly.co/#/customInquiryForm/af63eba2-1288-4a95-a69c-c9125c3b216a/to/50278c03-51a6-4a65-aa7d-67f2403e04be/submit
     status: unverified
@@ -229,4 +251,4 @@ cass:
   lanyard_component:
     value: TeamLanyardRail
     status: missing
-    source: source pack Rev 1 lists "sources/TeamLanyardRail original component prompt.txt" (64,645 bytes). Not yet received here. Licence unverified per START HERE. Its demo data and stock images are overridden by the brief.
+    source: prompt received 2026-11-28 (docs/source-pack/original/sources/). Licence and author NOT verified, so it counts as missing for use. Review in docs/discovery/cass/lanyard-review.md.

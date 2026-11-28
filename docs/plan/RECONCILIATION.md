@@ -31,9 +31,19 @@ The plan files in this folder are preserved as written, apart from the confident
 | Commercial | the agreed fixed price | Plus: not VAT registered | Source pack |
 | Private discovery | n/a | Never committed. Sanitised facts only | Source pack |
 
+## Conflicts between sources (owner to decide)
+
+| # | Topic | Source A | Source B | Lead recommendation |
+|---|---|---|---|---|
+| X1 | "Professional" as a word | Wedding brief copy example: "Professional wedding and event childcare across Scotland…" | SEO research: "don't use 'professional' as a bare adjective. Show the evidence for it" | Keep the line marked proposed. Use "professional" only next to evidence (for example a named check or qualification), otherwise drop it |
+| X2 | Wedding page count | Brief: Home, Our childcare, Enquire, policies | Research: Home, Wedding nanny or crèche, Costs, Where we cover, Event childcare (only if wanted) | Prototype the brief's three pages with the research's topics as sections and anchors (nanny or crèche, costs, coverage). Split into pages later if Search Console shows the need. Owner to confirm |
+| X3 | CASS new pages | Five URLs kept. Brief: "no unnecessary separate branch pages" | Research proposes a Breakfast club page and a "Schools we cover" hub (additive), and branch pages only where they have their own details | Keep the five URLs. Prototype breakfast club and schools as anchored sections. New pages only with approval |
+| X4 | Grow overlap | Research: "decide whether it gets redirected to Wedding Crèche Scotland" | Grow brief: redirect only specific URLs, never the whole domain. Grow has one URL | No redirect. Change the home content to the parent brand once Wedding Crèche Scotland is live (D-024) |
+| X5 | Grow pages | Prototype scope: Home, About, Contact | Research: Home, About, Our services, Contact | Add "Our services" (two summaries linking out) |
+| X6 | Wedding brand name | "Wedding Crèche Scotland" | Research: close to "Scottish Wedding Crèchers" and "Wedding Crèchers Scotland" | Client decision. Logo and wording must make the difference obvious |
+
 ## Still pending from the source pack
 
-- 05 Creative Director Master: final visual direction.
-- 07 SEO/AEO source, 08 attention source, 09 SEO research: page metadata and headings.
-- 10 TeamLanyardRail prompt and its licence.
+- 05 Creative Director Master: can't be exported, according to the owner. Builders proceed from their briefs and the chat starter. The owner supplies a summary if a design decision needs it.
+- Files 07, 08, 09 and 10 have now been received (see `docs/source-pack/README.md`).
 - Sanitised facts from private discovery (11 to 14), if the owner wants any taken from them.

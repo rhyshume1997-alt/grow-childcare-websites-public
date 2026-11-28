@@ -18,6 +18,9 @@ test('JSON-LD builders drop empty values', () => {
 });
 test('meta is noindex outside production and rejects long titles', () => {
   assert.equal(seoMeta({ siteKey: 'grow', path: '/', title: 't', description: 'd', env: {} }).robots, 'noindex, nofollow');
-  assert.throws(() => seoMeta({ siteKey: 'grow', path: '/', title: 'x'.repeat(66), description: 'd', env: {} }), /Title over/);
+  assert.throws(() => seoMeta({ siteKey: 'grow', path: '/', title: 'x'.repeat(71), description: 'd', env: {} }), /Title over/);
   assert.throws(() => seoMeta({ siteKey: 'grow', path: '/', title: '', description: 'd', env: {} }));
+});
+test('a researched 68 character title is allowed', () => {
+  assert.doesNotThrow(() => seoMeta({ siteKey: 'wedding-creche', path: '/where-we-cover', title: 'Wedding Childcare in Glasgow and Edinburgh | Wedding Crèche Scotland', description: 'd', env: {} }));
 });

@@ -24,3 +24,7 @@ Never edit a past row. Supersede it with a new one.
 | D-018 | 2026-11-28 | Preview deployments need Vercel Deployment Protection as well as noindex | Approved (source pack) | Owner |
 | D-019 | 2026-11-28 | Client review doc link withheld from the repository copy of START HERE | Done | Lead |
 | D-020 | 2026-11-28 | Builders may start from `lead/scaffold` before the owner merges it to `main` | Done | Lead |
+| D-021 | 2026-11-28 | Source pack files 07, 08, 09 and 10 stored. 09 is byte-exact. 10 matches if CRLF plus a byte-order mark is assumed | Done | Lead |
+| D-022 | 2026-11-28 | TeamLanyardRail not copied into apps/cass until its licence and author are verified | Done (per CASS brief) | Lead |
+| D-023 | 2026-11-28 | SEO title hard limit raised to 70 (target 60), so researched titles fit | Done | Lead |
+| D-024 | 2026-11-28 | Grow keeps its single URL. The home content changes, with no redirect of "/" (it's the whole domain, which the Grow brief forbids) | Proposed | Lead |

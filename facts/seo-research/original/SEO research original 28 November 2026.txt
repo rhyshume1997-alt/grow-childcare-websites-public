@@ -1,0 +1,617 @@
+SEO research: Wedding Crèche Scotland, Clarkston After School Service and Grow Childcare
+Nov 28, 2026 · @Rhys Hume
+Demand for all three sites is small, so they'll win by being specific and easy to trust, not by chasing volume. Google Keyword Planner only gave ranges (most wedding terms sit at 10 to 100 searches a month, local after school terms at 0 to 10) because the Google Ads account is paused with no live spend. Exact volumes and organic difficulty scores are unavailable, and nothing below fills that gap with guesses.
+How to read this
+Every keyword figure comes from Google Keyword Planner (Discover new keywords), English, 12 months from Nov 2025 to Oct 2026, pulled on 28 Nov 2026. Where a row says Scotland, the location was set to Scotland. Everything else is UK wide.
+Term
+What it means
+Avg. monthly searches
+Google only shows a band (0 to 10, 10 to 100, 100 to 1K and so on), not an exact number, because the ads account is paused and has no live spend. I haven't started a campaign to unlock exact figures.
+Ad competition
+How many advertisers bid on the term (Low, Medium or High). It says nothing about how hard it is to rank in normal Google results.
+Top of page bid
+What advertisers typically pay per click, low and high range in pounds. Often unavailable for small terms.
+Organic difficulty
+Unavailable. Keyword Planner doesn't give it and I had no paid SEO tool, so I haven't put a number on it. Where I describe who ranks, it's from reading the Google results page and is labelled as such.
+What the labels mean in this doc:
+• Verified means I saw it on a page, in Keyword Planner or in Google Trends on 28 Nov 2026.
+• Inference means a sensible reading of the evidence, not something a tool told me.
+• Unavailable means the tool didn't return it.
+Google dropped some seed terms from Keyword Planner without saying why: "after school club", "after school care", "after school childcare", "out of school care", "school holiday childcare", "after school care East Renfrewshire", "after school club Glasgow", "how to entertain kids at a wedding", "children at weddings", "wedding with kids" and "kids table wedding activities". Their volumes are unavailable.
+One side effect: the volume checker saved a Keyword Planner plan called "Plan from Nov 28, 2026, 10 PM" in the Google Ads account. It isn't a campaign and costs nothing. It can be deleted from Keyword Planner.
+Wedding childcare: keyword data
+No wedding childcare term reaches the 1K band in Scotland, and across the UK only the nanny and babysitter style terms ("wedding nanny", "wedding babysitter", "event nanny", "nanny events") reach 100 to 1K. Ad competition is mostly Low and bids are small, so paid clicks would be cheap, but the audience is tiny.
+Source: Google Keyword Planner, Nov 2025 to Oct 2026, English. Locations: UK and Scotland. Ad competition and bids are the UK figures unless stated.
+Keyword
+UK searches a month
+Scotland searches a month
+Ad competition (UK)
+Top of page bid, UK (low to high)
+wedding childcare
+10 to 100
+10 to 100
+Low
+£0.14 to £0.77
+wedding creche
+10 to 100
+10 to 100
+Low
+£0.12 to £0.32
+wedding nanny
+100 to 1K
+10 to 100
+Low
+£0.22 to £0.77
+mobile creche
+10 to 100
+10 to 100
+Low
+Unavailable
+event childcare
+10 to 100
+10 to 100
+Low
+£0.27 to £1.82
+wedding babysitter
+100 to 1K
+10 to 100
+Medium
+£0.21 to £0.77
+wedding babysitting service
+10 to 100
+10 to 100
+Medium
+£0.17 to £0.77
+wedding childcare services
+10 to 100
+10 to 100
+Medium
+£0.16 to £0.77
+wedding nanny service
+10 to 100
+10 to 100
+Medium
+£0.17 to £0.77
+event childcare services
+10 to 100
+10 to 100
+High
+Unavailable
+event childcare near me
+10 to 100
+10 to 100
+Medium
+£0.32 to £2.03
+event nanny
+100 to 1K
+10 to 100
+Low
+£0.22 to £1.24
+wedding nanny prices
+10 to 100
+10 to 100
+Low
+Unavailable
+childcare for weddings prices
+10 to 100
+10 to 100
+Unavailable
+Unavailable
+childminders for weddings
+10 to 100
+10 to 100
+Medium
+£0.26 to £0.77
+hire babysitter for wedding
+10 to 100
+10 to 100
+Low
+Unavailable
+babysitting at weddings
+10 to 100
+10 to 100
+Low
+Unavailable
+babysitting for weddings
+10 to 100
+10 to 100
+Low
+Unavailable
+More terms, UK only (I didn't capture a Scotland figure for these, so it's unavailable):
+Keyword
+UK searches a month
+Ad competition
+Top of page bid (low to high)
+nanny events
+100 to 1K
+Low
+£0.22 to £1.24
+wedding childcare near me
+10 to 100
+Medium
+£0.22 to £0.77
+wedding nanny cost
+10 to 100
+Low
+£0.25 to £0.77
+wedding creche service
+10 to 100
+Low
+£0.07 to £0.32
+event nanny services
+10 to 100
+High
+£0.33 to £1.42
+event babysitter
+10 to 100
+Medium
+£0.18 to £1.01
+wedding creche prices
+10 to 100
+Low
+Unavailable
+wedding childcare costs
+10 to 100
+Unavailable
+Unavailable
+mobile creche for weddings
+10 to 100
+Low
+Unavailable
+wedding nanny edinburgh
+10 to 100
+Low
+Unavailable
+corporate event childcare
+10 to 100
+Unavailable
+Unavailable
+wedding creche glasgow
+0 to 10
+Unavailable
+Unavailable
+wedding creche edinburgh
+0 to 10
+Unavailable
+Unavailable
+wedding creche hire
+0 to 10
+Unavailable
+Unavailable
+destination wedding childcare
+0 to 10
+Unavailable
+Unavailable
+The three-month and year-on-year change columns showed swings like +900% and -90% on these tiny bands. I've left them out because a move from a handful of searches to a few more is noise (inference).
+Seasonality (Google Trends, 5 years). Verified: "wedding creche" and "mobile creche" are flat at zero on the UK chart, "wedding nanny" and "wedding childcare" show isolated spikes with many empty weeks, and "wedding nanny" in Scotland is flat. Trends can't give a seasonal curve for these terms.
+What the Google results do show is how far ahead couples look. Verified: one provider's site says diaries are open for 2025, 2026 and 2027, and a Scottish wedding Facebook group has a couple asking for a Glasgow wedding nanny for 25 June 2027, posted about five months ago. Inference: enquiries arrive many months before the date, so the site needs to work all year, not just in wedding season.
+After school, breakfast and holiday clubs: keyword data
+Every local after school term, including all ten school names, comes back at 0 to 10 searches a month. The bigger numbers sit on broad terms like "breakfast club", and those are mixed up with other meanings, so they don't tell us how many East Renfrewshire parents are looking.
+Source: Google Keyword Planner, Nov 2025 to Oct 2026, English, location UK (I couldn't narrow to East Renfrewshire, but each phrase below carries the place name). Ad competition and bids unavailable for every row in this first table.
+Keyword
+Searches a month
+after school club clarkston
+0 to 10
+after school club giffnock
+0 to 10
+after school club newton mearns
+0 to 10
+after school club eaglesham
+0 to 10
+after school club busby
+0 to 10
+after school club netherlee
+0 to 10
+holiday club east renfrewshire
+0 to 10
+breakfast club east renfrewshire
+0 to 10
+Braidbar, Carlibar, Carolside, Busby, Eaglesham, Giffnock, Netherlee, St Clare's, St John's and Calderwood Lodge primary after school club (ten separate terms)
+0 to 10 each
+Broader terms (UK wide, same source and dates):
+Keyword
+Searches a month
+Ad competition
+Top of page bid (low to high)
+breakfast club
+10K to 100K
+Low
+£0.45 to £2.21
+breakfast club near me
+10K to 100K
+Low
+£0.40 to £0.60
+holiday club
+1K to 10K
+Low
+£0.49 to £1.84
+holiday club near me
+100 to 1K
+Medium
+£0.40 to £1.61
+summer holiday clubs near me
+100 to 1K
+Low
+£0.37 to £1.97
+half term holiday clubs near me
+100 to 1K
+Medium
+£0.46 to £1.60
+free holiday clubs near me
+100 to 1K
+Low
+£0.45 to £1.60
+easter holiday clubs near me
+100 to 1K
+Low
+Unavailable
+october half term holiday clubs near me
+10 to 100
+Medium
+£0.56 to £2.34
+christmas holiday clubs near me
+10 to 100
+Low
+£0.42 (high unavailable)
+Why the big numbers mislead (verified, then inferred). Verified: the same ideas list had "the breakfast club" at 10K to 100K and holiday resort results such as "holiday club katinkulta" and "rci holiday club". Inference: a lot of "breakfast club" searches are for the film, cafes and holiday resorts, not school childcare.
+Seasonality (Google Trends, Scotland, 5 years). Verified: "holiday club" repeats the same shape each year, and "after school club" is lower and spikier. On Trends' own relative scale the average for "holiday club" is roughly three to four times higher than for "after school club". Reading the chart by eye, "holiday club" peaks from late spring into July and drops through the autumn and winter. These are relative scores, not search counts, and I read the dates off the chart rather than from a data file.
+Wedding childcare: who shows up on Google
+The results are crowded with individual nannies and small agencies, and most of their sites say little that you could check. Searches run on google.co.uk on 28 Nov 2026 for "wedding creche scotland", "wedding nanny glasgow" and "wedding childcare cost scotland". Organic difficulty is unavailable, so this is what's visible on the page, not a score.
+Provider
+Where
+How they present themselves
+What I could verify
+Scottish Wedding Crèchers
+Scotland
+Experienced, qualified childcarers, bespoke event childcare, diaries open for 2025 to 2027
+First organic result for "wedding creche scotland". Title tag: "Scottish Wedding Crèchers | Event childcare | Scotland, UK". Homepage names no qualifications, insurance or prices.
+Wedding Nannies
+Scotland
+"Scotland's trusted wedding childcare service"
+Title tag is cut off ("Wedding Nannies |"), no H1, a template placeholder heading left on the page. Claims enhanced DBS, PVG checks and insurance. Prices from £180 (one nanny, 6 hours) to £500 (two nannies, 10 hours), play packs £40, £100 and £140. Google card shows 5.0 from 19 reviews.
+The Glasgow Wedding Nannies
+Glasgow and west
+Run by Jade and Kerry, described as NMC registered paediatric nurses
+From Google's snippet only (site wouldn't open for me). Google's AI Overview quotes about £200 for four hours with one nanny, which I haven't checked on their site.
+Little Kin & Co
+Ayrshire, Glasgow, Scotland
+Specialist wedding childcare, "over 10 years" of experience
+Google snippet only (page wouldn't open for me).
+The Wedding Crècherz
+UK wide
+On-site crèche, evening entertainment, bespoke packages
+Title tag: "Our Services | The Wedding Crècherz". Services page names no qualifications or prices, links a 2026 to 27 brochure PDF.
+Shannon's Sitters, Sophie's Childcare Services, The Party Nanny, The Wedding Nanny (Dalkeith, Glasgow, Edinburgh), Wildflower Wedding Nanny (Edinburgh), TrioCare (Edinburgh)
+Across Scotland
+Mostly one person or small team
+Google and Hitched snippets only. Wildflower lists a 6 hour minimum at £30 an hour for up to two children. The Wedding Nanny's price page shows £450 for two nannies across ceremony and reception, £700 to 11.30pm.
+Hitched, Tie the Knot Scotland, Scottish Wedding Marketplace (Facebook)
+Directories and groups
+Hitched has a "10 best wedding nannies in Scotland" list, Tie the Knot Scotland ran a guide on 1 Dec 2025
+Couples ask for recommendations in the Facebook group, which is where a lot of this demand is going instead of Google (inference).
+Grow Childcare
+Clarkston, East Renfrewshire
+Already ranks for its own name. Title tag: "Bespoke childcare services for weddings and events"
+Its own page says insured, enhanced disclosure checked staff, registered with the SSSC, running since 2014 (started as out of school care). I'm assuming this is Lesley's existing site (matches the Clarkston base and the 2014 start), so please confirm. I haven't seen any certificates.
+Other price points seen in Google results (anecdotal, not published rates): a post in a Scottish nanny network group quoted about £840 for two nannies for 12 hours, and a Reddit thread mentioned £18 to £20 an hour per nanny. Chloe, on childcare.co.uk, lists wedding nanny work from £25 an hour.
+East Renfrewshire after school care: who shows up on Google
+Clarkston After School Service already ranks first in normal results for "after school club clarkston", "after school care east renfrewshire", "after school club giffnock" and "after school club eaglesham". It does not appear on page one for "holiday club east renfrewshire", where the council's leisure trust camps and MACS show up instead. Searches run on google.co.uk on 28 Nov 2026. Organic difficulty is unavailable.
+Provider
+Where
+How they present themselves
+What I could verify
+Clarkston After School Service
+6 branches, 10 schools
+Breakfast club, after school care until 6pm, full day holiday cover, running since 2014
+Home and Our Services pages both now say 6 branches and 10 schools. Home page title is only the brand name, and the Contact page title is identical to it. Google card shows 4.0 from 4 reviews. The Care Inspectorate lists "Clarkston After School Service (Giffnock)" for a maximum of 64 children.
+MACS (Mearns After School Care)
+East Renfrewshire and Scotstoun, 14 sites listed
+"Established 1995", "award winning", Living Wage employer, SQA approved centre
+Company number SC158655 shown on the site. Title tag: "Mearns After School Care | out of school care | East Renfrewshire, UK". Has Busby and Carolside sites, plus online booking and a holiday club venues page. Shows up in most of the local searches I ran.
+OSCARE
+Clarkston, Busby
+Breakfast, after school and holiday care for Carolside and Busby primary pupils, own minibuses
+Title tag: "OSCARE - After school care serving Clarkston and Busby". Page says it started in 2014. No prices or inspection details on the page. Google card shows 5.0 from 2 reviews. The page repeats its text with different breakfast club times.
+Off Grid Kids and Off Grid Community SCIO
+Clarkston (Aidan's Brae)
+Local community group
+Google card shows 5.0 from 4 reviews. Its website result had no readable information.
+Primary Playcare
+Giffnock
+Breakfast and after school clubs
+Listed with Clarkston After School Service and Off Grid Kids on the Giffnock Primary school blog as a childcare contact.
+Schools' Out!
+East Renfrewshire
+"One of the first out of school care organisations in East Renfrewshire", established 1991
+Appears for "after school care east renfrewshire".
+Things worth knowing from the same results:
+• Verified: the Contact page snippet gives breakfast club hours of 7:45 to 9am, while the Our Services page says 7.30am. One of them needs correcting.
+• Verified: Google's "people also search for" box on both local searches is full of staff, jobs, reviews, prices, phone number and address. Parents are checking cost and trust before they ring.
+• Verified: "People also ask" for "after school care east renfrewshire" includes how much after school care costs in Scotland and how much an after school club costs per month in the UK.
+• Third party listing sites (for example Bidvane for the Eaglesham branch, What's On East Renfrewshire) show their own versions of the branch details, which may be out of date.
+Where the evidence says Lesley can stand out
+The strongest opening is being the one that shows its proof and explains things plainly. It only works if the proof exists, and that's the open question at the bottom of this doc.
+• Show what can be checked. Verified: the Scottish Wedding Crèchers homepage and The Wedding Crècherz services page say "experienced" or "dedicated" without naming qualifications, insurance or checks. Wedding Nannies does list its checks and insurance. Grow Childcare's own page says insured, enhanced disclosure checked, SSSC registered and running since 2014. If Lesley can back those up with certificates, a page showing them is a real difference. Without them, we say less.
+• Settle the registration question before using the word. Verified: the Care Inspectorate says it's an offence to run a care service in Scotland without registering, and it lists Clarkston After School Service (Giffnock) for up to 64 school age children. I didn't find a Care Inspectorate page about event crèches in my search, so whether wedding work is covered by the existing registration is unconfirmed. Lesley or the Care Inspectorate (0345 600 9527, from their site) can say. Until then, no regulatory wording on the wedding site.
+• Explain nanny versus crèche. Verified: none of the three wedding competitor sites I could open explain the difference, yet couples search both words ("wedding nanny" has the bigger UK band). One clear page could answer the question and match both searches.
+• Say what it costs, or how it's worked out. Verified: two of the three wedding sites I opened show no prices, and "prices", "cost" and "how much" appear in Google's suggestions for wedding childcare. A page on what changes the price, with a real example if Lesley's happy to share one, answers what couples are typing.
+• Fix the basics rivals miss. Verified: one competitor has a cut off title tag, no H1 and template text on the live page. Clean titles, one H1 per page and no placeholder text are cheap wins.
+• Take the East Renfrewshire holiday club gap. Verified: Clarkston After School Service isn't on page one for "holiday club east renfrewshire". Its holiday club page has a decent title already, so it needs a clearer East Renfrewshire focus, dates and a booking route.
+• Collect real Google reviews. Verified: the local listing shows 4.0 from 4 reviews. Asking happy parents to leave an honest review costs nothing and parents check reviews first (inference from the "people also search for" box).
+Things to avoid, because the evidence doesn't back them. Don't say competitors are unqualified; several publish checks and qualifications. Don't claim "most experienced" (MACS has run since 1995 and Schools' Out! since 1991). Don't promise Care Inspectorate registration for weddings, and don't use "professional" as a bare adjective. Show the evidence for it.
+One overlap to decide: Grow Childcare's existing site is already titled around weddings and events. If Wedding Crèche Scotland launches as well, the two will compete for the same searches and share near identical wording (inference). Wedding terms should live on Wedding Crèche Scotland, with the Grow Childcare page changed to point to it.
+Wedding Crèche Scotland: keyword map and page copy
+The site is for enquiries, so every page ends with "Tell us about your day" and nothing asks for payment. Five pages cover the evidence, and the questions couples ask go in FAQ blocks rather than a blog. Volumes are Keyword Planner bands from the tables above.
+Priority
+Page
+Primary keyword
+Also covers
+Evidence
+1
+Home
+wedding childcare scotland, wedding creche scotland
+mobile creche, wedding childcare services, childcare for weddings
+Scotland 10 to 100 for each. Crowded results with about eight providers (verified).
+1
+Wedding nanny or crèche
+wedding nanny
+event nanny, wedding babysitter, babysitting at weddings
+UK 100 to 1K for "wedding nanny", "wedding babysitter" and "event nanny"; Scotland 10 to 100. Low ad competition on "wedding nanny".
+2
+Costs
+wedding childcare cost
+wedding nanny prices, wedding creche prices, wedding nanny cost
+UK 10 to 100 each, low bids. Google's own suggestions for wedding childcare are full of prices and cost (verified).
+3
+Where we cover
+wedding nanny glasgow (volume unavailable)
+wedding nanny edinburgh (UK 10 to 100), destination wedding childcare (UK 0 to 10), wedding creche glasgow (UK 0 to 10)
+Local terms are tiny, so one page rather than a page per city. Add city pages later only if enquiries show a need (inference).
+4
+Event childcare
+event childcare scotland
+corporate event childcare (UK 10 to 100), event childcare near me (UK 10 to 100)
+Only worth building if Lesley wants non wedding work.
+Informational searches such as "how to include children at a wedding" or "how to entertain kids at a wedding" are unavailable in Keyword Planner, so there's no volume to rank them by. Answer them in FAQ blocks on the home and nanny pages, then check what people actually search for in Google Search Console after launch.
+Title tags may be trimmed by Google at roughly 60 characters. Where the copy needs facts from Lesley, the brackets say so.
+Page
+Title tag
+Meta description
+Headings
+Home
+Wedding Crèche Scotland | Wedding Childcare for Your Guests
+Childcare for the children at your wedding, across Scotland. Tell us your date and venue and we'll talk through what would work.
+H1: Wedding childcare across Scotland. H2s: How it works, What the children get up to, Who'll be looking after them [only with verified credentials], Where we work, Questions couples ask, Tell us about your day.
+Wedding nanny or crèche
+Wedding Nanny or Wedding Crèche? | Wedding Crèche Scotland
+Not sure whether you need a wedding nanny, a crèche or both? Here's how each works and how to choose for your day.
+H1: Wedding nanny or wedding crèche: which do you need? H2s: What a wedding nanny does, What a wedding crèche does, How many children and what ages, Which one suits your day.
+Costs
+Wedding Childcare Costs in Scotland | Wedding Crèche Scotland
+What wedding childcare can cost in Scotland, what changes the price and how to ask for a quote for your day.
+H1: How much does wedding childcare cost? H2s: What changes the price, A real example [only with Lesley's figures], What's included, How to get a quote.
+Where we cover
+Wedding Childcare in Glasgow and Edinburgh | Wedding Crèche Scotland
+Wedding childcare in Glasgow, Edinburgh and venues across Scotland, including for guests travelling in for a destination wedding.
+H1: Wedding childcare in Glasgow, Edinburgh and across Scotland. H2s: Glasgow and the west, Edinburgh and the east, Getting married in Scotland from elsewhere, Venues we've worked at [only real ones].
+Event childcare
+Event Childcare in Scotland | Wedding Crèche Scotland
+Childcare for events across Scotland, from weddings to parties and work occasions. Tell us what you're planning.
+H1: Event childcare in Scotland. H2s: What we can look after, How it works, Tell us what you're planning.
+Two practical notes. Searchers often type "creche" without the accent, so use the accent in visible copy and "creche" in page addresses (for example /wedding-creche-scotland). Google usually treats the two alike, but that's an inference to check in Search Console.
+Also worth knowing: a "Wedding Crèchers Scotland" Facebook page (510+ followers) and "Scottish Wedding Crèchers" both exist (verified). The new name is very close to both, so some visitors may mix them up (inference). The logo and wording should make the difference obvious.
+Clarkston After School Service: keyword map and page copy
+This site mostly needs tidying and sharper local focus rather than new targets. Search volume is too small to rank terms by, so the map is built on where Google already shows the site and where it doesn't.
+Priority
+Page
+Primary keyword
+Also covers
+Evidence
+1
+Home
+after school care east renfrewshire (volume unavailable)
+breakfast club east renfrewshire, holiday club east renfrewshire (0 to 10 each)
+Already first in normal results for the main phrase (verified).
+1
+After school care
+after school club clarkston
+giffnock, netherlee, newton mearns, eaglesham, busby (0 to 10 each)
+First for Clarkston, Giffnock and Eaglesham searches (verified). OSCARE and MACS compete hardest around Carolside and Busby.
+1
+Holiday club
+holiday club east renfrewshire (0 to 10)
+summer holiday clubs, half term holiday clubs (UK 100 to 1K for the "near me" versions)
+Not on page one for the East Renfrewshire search (verified). Scotland interest peaks late spring to July (Trends, read by eye).
+2
+Breakfast club
+breakfast club east renfrewshire (0 to 10)
+school breakfast club clarkston
+Don't chase plain "breakfast club" (10K to 100K), which is mixed with films, cafes and resorts (inference).
+2
+Schools we cover, plus a page per branch
+each school name plus "after school club" (0 to 10 each)
+the ten schools on the site
+Build a branch page only if it has its own details: venue, school pick up, hours, places and contact. Otherwise it's thin and repeats the others.
+3
+Prices
+after school club prices
+after school care cost
+Cost questions appear in "people also ask" and "people also search for" (verified).
+Page
+Current title tag (verified)
+Proposed title tag
+Proposed meta description
+Headings
+Home
+Clarkston After School Service
+After School Care East Renfrewshire | Clarkston After School
+Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your school and get in touch.
+Keep the current H1. H2s: Breakfast club, After school care, Holiday club, Schools we cover, Prices, What parents say, Get in touch.
+After school care (Our services)
+After School Childcare Services | Clarkston After School Service
+After School Club in Clarkston | Clarkston After School Service
+After school care until 6pm for primary children at ten East Renfrewshire schools, with outdoor play, games and crafts. See your school and get in touch.
+H1: After school care for primary school children. H2s: A typical afternoon, Schools we cover, Hours, Get in touch.
+Holiday club
+Holiday Club Childcare | Clarkston After School Service
+Holiday Club in East Renfrewshire | Clarkston After School
+Full day holiday club in East Renfrewshire school holidays, with themed activities and plenty of outdoor play. [Add dates] and get in touch.
+H1: Holiday club in East Renfrewshire. H2s: Dates and closures (the site says no public holidays and no Christmas to New Year week), A day at holiday club, Prices, How to book.
+Breakfast club (new page, today it sits inside Our services)
+None yet
+Breakfast Club East Renfrewshire | Clarkston After School
+Breakfast club before school for East Renfrewshire primary children, with healthy breakfast options. See which schools we cover and get in touch.
+H1: Breakfast club before school. H2s: Hours [confirm 7.30am or 7.45am], Breakfast options, Which schools.
+Schools we cover (new hub)
+None yet
+Schools We Cover | Clarkston After School Service
+Breakfast and after school care at Braidbar, Carlibar, Carolside, Busby, Eaglesham, Giffnock, Netherlee, St Clare's, St John's and Calderwood Lodge.
+H1: Schools we cover. One H2 per school or branch with its own venue and hours.
+Prices
+After School Service Pricing | Clarkston After School
+Keep as it is
+Keep as it is
+Make sure the page states the real prices, not only "contact us".
+Contact
+Clarkston After School Service (identical to the home page title)
+Contact Clarkston After School Service | East Renfrewshire
+Phone, email and where to find us. Tell us your child's school and we'll let you know what's available.
+H1: Get in touch. H2s: Hours, Find us.
+Two checks that aren't about wording. First, the breakfast club start time shows as 7.30am on the Our Services page and 7:45am in the Contact page result, so one of them is wrong. Second, the Google local result shows one listing called "Clarkston After School Service Riverside Unit" with 4 reviews, so it's worth checking that each branch has a correct Google Business Profile (I can't see inside the profiles from here).
+Grow Childcare: keyword map and page copy
+Grow Childcare should rank for its own name and for the area, and hand everything else to the two service sites so they don't compete with each other. Verified: growchildcare.co.uk already shows first for "grow childcare scotland" and a Companies House record for Grow Childcare Limited (Busby Road, Clarkston) appears in the same results. A different business, Learn and Grow Childcare, also appears, so the full name matters. Volumes for "grow childcare" are unavailable (the volume check returned nothing for it), and I didn't research nanny, babysitting or play space searches because they weren't in the brief.
+Priority
+Page
+Primary keyword
+Leave to the other sites
+Evidence
+1
+Home
+grow childcare
+wedding terms (Wedding Crèche Scotland), after school and holiday club terms (Clarkston After School Service)
+Ranks first for its own name today (verified).
+1
+About
+grow childcare clarkston
+None
+The existing page says it has run since 2014 and started as out of school care (verified from its own page). Needs Lesley's proof before it's repeated.
+2
+Our services
+childcare east renfrewshire (volume unavailable)
+None
+Links to both service sites with plain wording. Add nanny, babysitting or play space pages only after those searches are checked.
+2
+Contact
+grow childcare contact
+None
+Phone, email and Clarkston address are already on the current site (verified).
+Page
+Title tag
+Meta description
+Headings
+Home
+Grow Childcare | Childcare in Clarkston and East Renfrewshire
+Grow Childcare runs Clarkston After School Service and Wedding Crèche Scotland. Find the right service for your family and get in touch.
+H1: Growing with families. H2s: Clarkston After School Service, Wedding Crèche Scotland, About Grow Childcare, Get in touch.
+About
+About Grow Childcare | Clarkston, East Renfrewshire
+How Grow Childcare started as an out of school care service in 2014 and what it runs today.
+H1: About Grow Childcare. H2s: How we started, What we run today, Who's who [only with Lesley's details], Get in touch.
+Our services
+Our Services | Grow Childcare
+After school care, breakfast and holiday clubs, and wedding childcare. See what each service offers and where to find it.
+H1: What we do. One H2 per service, each linking to its own site.
+Contact
+Contact Grow Childcare | Clarkston, Glasgow
+Phone, email and our Clarkston address. Tell us what you're looking for and we'll point you the right way.
+H1: Get in touch. H2s: Find us, Send an enquiry.
+The existing Grow Childcare page is titled and written around weddings and events. Decide whether it gets redirected to Wedding Crèche Scotland once that site is live. Leaving both up with similar content would split the search visibility between them (inference).
+FAQ topics
+Each topic below comes from something visible in Google (suggested searches, "people also ask", competitor pages) or from a sensible gap, and says which. The answers have to come from Lesley. None are written here, because I'd be inventing her policies.
+Wedding Crèche Scotland
+Topic
+Where it comes from
+How much does wedding childcare cost?
+Verified: "prices", "cost" and "reviews" in Google's suggestions for "wedding creche scotland" and "wedding nanny glasgow".
+What's the difference between a wedding nanny and a wedding crèche?
+Verified: both words are searched and no competitor site I opened explains it.
+Can the children be at the ceremony?
+Inference: the common worry for couples with children on the guest list.
+How many children can you look after, and what ages?
+Inference. Competitor sites talk about ratios and packages.
+What do the children do all day? Do you bring activities and equipment?
+Verified: Wedding Nannies sells tiered play packs, so couples see this as a choice.
+Do you speak to our venue beforehand?
+Inference.
+Can you look after children into the evening, or overnight?
+Seen in Google's AI Overview and listings, not checked on each site: competitors list evening, overnight and 24 hour options.
+Can you help children with additional support needs?
+Seen in Google's AI Overview, not checked on the site: one competitor lists additional support needs and neurodivergent support.
+How far ahead should we book?
+Verified: diaries open for 2025 to 2027 on one site, and a couple asking for a June 2027 date about five months ago.
+Can we meet the team first?
+Verified: pre wedding introductions appear in a competitor's testimonials.
+Who'll be looking after the children and what checks do they have?
+Only with Lesley's evidence. See the open questions.
+Do you travel to venues across Scotland, and what does that cost?
+Verified: one provider adds a travel charge beyond 30 miles of Glasgow (from Google's AI Overview, unchecked on their site).
+Clarkston After School Service
+Topic
+Where it comes from
+How much does after school care cost?
+Verified: "people also ask" for "after school care east renfrewshire", plus "prices" and "cost" in suggested searches.
+Which schools do you collect from?
+Verified: school names are the local differentiator and the site lists ten.
+How do we get a place, and how long is the waiting list?
+Inference.
+What time does breakfast club start and when's pick up?
+Verified: the site gives two different breakfast times.
+What happens in the holidays and when are you closed?
+Verified: the site says no public holidays and no Christmas to New Year week.
+Do you take children with additional support needs?
+Inference.
+What do the children eat?
+Verified: the site mentions healthy breakfasts and afternoon snacks.
+Do you offer funded or free places?
+Verified: "free holiday clubs near me" has a UK 100 to 1K band. Only answer if it's true for this service.
+Who looks after my child?
+Verified: "staff" and "jobs" are in the suggested searches. Answer with real details only.
+Grow Childcare
+Topic
+Where it comes from
+Who's Grow Childcare and how does it relate to the other two sites?
+Inference: the name is new as a parent brand.
+How long have you been running?
+Verified: its own site says since 2014. Needs proof.
+How do I get in touch about a specific service?
+Inference.
+What we still need from Lesley
+Nothing should go live with a credential on it until these are seen.
+[ ] Care Inspectorate registration: which services it covers, the certificate and the number. Does it cover wedding and event crèche work, or does that need its own registration?
+[ ] SSSC registration (claimed on the Grow Childcare site): who holds it and what it covers.
+[ ] Insurance certificate and what it covers, including events away from a childcare setting.
+[ ] Staff checks (PVG or enhanced disclosure) and first aid training, and how she'd like them described.
+[ ] Staff qualifications and ratios she works to at weddings.
+[ ] The trading history behind "since 2014" and whether Wedding Crèche Scotland and Clarkston After School Service are separate companies or branches of Grow Childcare Limited.
+[ ] Where wedding work actually happens, and how far she'll travel.
+[ ] Whether she wants non wedding events and corporate work on the site.
+[ ] Real prices or a worked example she's happy to publish.
+[ ] Is growchildcare.co.uk hers, and should its wedding page be redirected to the new site?
+[ ] Clarkston After School Service: the correct breakfast club start time, the list of branches and schools, and whether it has a Google Business Profile for each branch.
+[ ] Whether the near identical names (Wedding Crèche Scotland against Wedding Crèchers Scotland and Scottish Wedding Crèchers) worry her.
+Sources
+All checked on 28 Nov 2026.
+Tools
+• Google Keyword Planner, signed in Google Ads account, Discover new keywords: UK and Scotland, Nov 2025 to Oct 2026, English.
+• Google Trends: UK, wedding terms and Scotland, holiday club, after school club and wedding nanny, both 5 years.
+Google results pages read (google.co.uk)
+• wedding creche scotland
+• wedding nanny glasgow
+• wedding childcare cost scotland
+• after school club clarkston, after school care east renfrewshire, after school club giffnock, after school club eaglesham, holiday club east renfrewshire
+• grow childcare scotland
+Pages opened
+• Scottish Wedding Crèchers, Wedding Nannies, The Wedding Crècherz services, Grow Childcare
+• Clarkston After School Service (home, Our Services, Holiday Club, Prices and Contact titles and descriptions), OSCARE, MACS
+Seen only as Google snippets, not opened: The Glasgow Wedding Nannies and Little Kin & Co (their sites wouldn't load for me), Hitched, Tie the Knot Scotland, the Facebook groups, Reddit, childcare.co.uk, Schools' Out!, Off Grid, Primary Playcare, Bidvane, What's On East Renfrewshire, Companies House and the Care Inspectorate listing. Google's AI Overview figures and claims are quoted as Google showed them and weren't checked against the providers' own pages.
+Care Inspectorate: its page on registration says it's an offence to operate a care service in Scotland without registering (school holiday, activity and food provision, registration definitions, seen as a search result, last updated 23 March 2026).

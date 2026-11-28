@@ -50,6 +50,9 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 
 ## Interaction rules (source pack)
 
+- From `Website Attention and Search Opportunity Rev 1.md` (file 08): familiar navigation with one distinctive signature interaction, and genuine photography and textures. No forced animation, artificial urgency, fake scarcity or misleading guarantees. **Don't encode the "85/15" ratio or "attentional blink" timings**, because they're unverified. Test actual behaviour instead.
+- Read all copy aloud before review.
+
 - No animation gate before a call to action. The main CTA is visible and usable in the initial HTML.
 - Every interaction is optional: it works by keyboard and touch, has a static alternative, and respects reduced motion.
 - Use our own accessible components. Motion, 21st.dev, Emil Kowalski and Tobias Donadon are inspiration or licensed dependencies, never copied. Record licences per app.
@@ -75,11 +78,22 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 
 ## SEO
 
-- `<SeoHead>` is on every page: title (65 characters or fewer), description (160 or fewer), canonical, robots, Open Graph.
+- `<SeoHead>` is on every page: title (aim for 60 characters or fewer, because Google trims at about 60; over 70 fails), description (160 or fewer), canonical, robots, Open Graph.
 - Outside production: `noindex, nofollow` meta, an `X-Robots-Tag` header in `vercel.json`, and `robots.txt` set to `Disallow: /`.
 - Search Console: analyse up to 12 months, only when authorised. Never claim data we don't have. Keyword Planner figures are bands, not exact counts.
 - Existing CASS URLs are kept exactly. Grow's single URL is handled through the overlap plan (`docs/discovery/grow/wedding-overlap.md`).
 - No ranking or AI-answer promises anywhere.
+- **From `CLIENT SEO AEO SOURCE.md` (file 07):**
+  - At launch, HTTPS everywhere, with HTTP redirected.
+  - The production `robots.txt` allows Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot. The scaffold's production robots allows all agents, which covers them. Verify the current crawler names before launch, and never block CSS, JS or images.
+  - `Organization` or the most accurate `LocalBusiness` subtype, with approved properties only.
+  - `Service` only for services actually offered.
+  - `BreadcrumbList` **only where visible breadcrumbs exist**.
+  - `Person` only on an About page, with approved details.
+  - Structured data must match the visible page.
+  - Answer-first headings: each question is answered in the first one or two sentences. FAQs only for genuine customer questions.
+- **Core Web Vitals targets:** LCP under 2.5s, INP under 200ms, CLS under 0.1. Measure real pages and report actual results. Lighthouse in the lab measures LCP and CLS, plus TBT as a stand-in for INP. INP is confirmed from field data after launch.
+- **Keyword use:** `facts/seo-research/keywords.csv` (bands as supplied). URLs use "creche" without the accent; visible copy uses the accent.
 
 ## Vercel (proposed, not configured)
 

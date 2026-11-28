@@ -53,7 +53,8 @@ function clean(o) {
 
 export function seoMeta({ siteKey, path, title, description, env = process.env }) {
   if (!title || !description) throw new Error(`SeoHead needs a title and description (${siteKey} ${path})`);
-  if (title.length > 65) throw new Error(`Title over 65 characters on ${siteKey} ${path}: "${title}"`);
+  // Google trims titles at roughly 60 characters (SEO research). Aim for 60 or fewer. Over 70 fails.
+  if (title.length > 70) throw new Error(`Title over 70 characters on ${siteKey} ${path}: "${title}"`);
   if (description.length > 160) throw new Error(`Description over 160 characters on ${siteKey} ${path}`);
   return { canonical: absoluteUrl(siteKey, path), robots: siteEnv(env) === 'production' ? 'index, follow' : 'noindex, nofollow' };
 }
