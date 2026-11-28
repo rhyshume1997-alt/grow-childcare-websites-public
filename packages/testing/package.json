@@ -1,0 +1,2 @@
+{ "name": "@grow/testing", "version": "0.0.0", "private": true, "type": "module",
+  "dependencies": { "@grow/config": "workspace:*", "@grow/facts": "workspace:*", "yaml": "2.9.1" } }

@@ -1,0 +1,55 @@
+# Checks only. No deployment, no secrets, no external services.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main, 'lead/**']
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  IMPECCABLE_NO_TELEMETRY: '1'
+  IMPECCABLE_LIVE_COPY_AGENT: 'off'
+  DO_NOT_TRACK: '1'
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Ownership (builder branches only touch their app)
+        if: github.event_name == 'pull_request'
+        run: node packages/testing/scripts/ownership-check.mjs origin/${{ github.base_ref }} ${{ github.head_ref }}
+      - run: pnpm test:unit
+      - run: pnpm check:facts
+      - run: pnpm check:impeccable-safety
+      - name: Impeccable live mode cannot launch an agent (behavioural, with control)
+        run: node tools/impeccable-guard/live-apply-check.mjs --control
+      - run: pnpm build
+      - name: Production guard must refuse unverified facts
+        run: |
+          for app in wedding-creche cass grow; do
+            if pnpm --filter @grow/app-$app build:production-guard; then echo "::error::$app built in production mode with unverified facts"; exit 1; fi
+          done
+          pnpm build
+      - run: pnpm check:copy
+      - run: pnpm check:seo
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - run: pnpm gate:impeccable
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/
+          if-no-files-found: ignore

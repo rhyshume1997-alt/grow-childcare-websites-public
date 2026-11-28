@@ -1,0 +1,37 @@
+# Enquiry routing table. PROTOTYPE: SIMULATED ONLY.
+# No route here sends email, stores a submission or calls any service.
+# `label` is what the simulation shows ("This would go to ..."). `inbox` is the address shown on the live site,
+# recorded so the routing can be checked, never contacted. Status follows facts/business.yaml.
+# Automatic follow-ups: none. Not in the initial prototype.
+
+mode: simulated
+
+sites:
+  wedding-creche:
+    default: wedding-general
+    routes:
+      wedding-general:
+        label: Wedding Crèche Scotland enquiries
+        inbox: null
+        status: missing
+        note: Wedding inbox not supplied. The current Grow site uses hello@growchildcare.co.uk.
+
+  cass:
+    default: cass-general
+    routes:
+      cass-general:   { label: CASS general enquiries,             inbox: hello@clarkstonafterschool.com,      status: unverified }
+      riverside:      { label: Riverside service manager,           inbox: riverside@clarkstonafterschool.com,  status: unverified }
+      carlibar:       { label: Carlibar service manager,            inbox: carlibar@clarkstonafterschool.com,   status: unverified }
+      netherlee:      { label: Netherlee service manager,           inbox: netherlee@clarkstonafterschool.com,  status: unverified }
+      st-clares-and-calderwood-lodge: { label: St Clare's and Calderwood Lodge service manager, inbox: stclares@clarkstonafterschool.com, status: unverified }
+      eaglesham:      { label: Eaglesham service manager,           inbox: eaglesham@clarkstonafterschool.com,  status: unverified }
+      giffnock:       { label: Giffnock service manager,            inbox: giffnock@clarkstonafterschool.com,   status: unverified }
+      holiday-club:   { label: Holiday club,                        inbox: hello@clarkstonafterschool.com,      status: unverified, note: Needs its own approved route }
+      recruitment:    { label: Recruitment,                         inbox: null,                                status: missing, note: No CV upload in the prototype }
+
+  grow:
+    default: grow-general
+    routes:
+      grow-general: { label: Grow Childcare general enquiries, inbox: hello@growchildcare.co.uk, status: unverified }
+      cass:         { label: Clarkston After School Service,  inbox: hello@clarkstonafterschool.com, status: unverified, note: Route chooser sends the parent to the CASS site }
+      wedding:      { label: Wedding Crèche Scotland,          inbox: null, status: missing, note: Route chooser sends the couple to the Wedding Crèche site }

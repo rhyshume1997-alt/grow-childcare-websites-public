@@ -1,0 +1,211 @@
+# Shared business facts register. THE source of truth for every fact on all three sites.
+# Owner: technical lead. Builders request additions in apps/<site>/FACTS-NEEDED.md.
+#
+# Each fact: { value, status, source, note? }
+# status:
+#   verified    confirmed in writing by the client. The only status allowed in a production build.
+#   unverified  seen on a live site or another source, not yet confirmed by the client.
+#   proposed    our suggestion, awaiting client approval (offer names, plans).
+#   conflict    sources disagree. Needs a client decision. Never pick one.
+#   held_back   publicly available, but not to be shown until the client confirms (regulatory and payment references).
+#   missing     not known. Renders as a visible placeholder in previews.
+#
+# Rules: never fill a value from memory or inference. Every value has a source.
+# Evidence for "live site" sources: docs/discovery/<site>/evidence/.
+# Source pack (START HERE.md and its contents) has NOT been received in this repository. See docs/source-pack/README.md.
+
+meta:
+  last_reviewed: "2026-11-28"
+  production_rule: Only status verified may render when SITE_ENV=production. The build fails otherwise.
+
+client:
+  contact_name:
+    value: Lesley
+    status: unverified
+    source: owner brief and CASS discovery notes. Surname, role and authority to sign off not confirmed.
+  legal_entity:
+    value: null
+    status: missing
+    source: null
+    note: Needed for footers, privacy notices and schema.org Organization. Confirms how Grow, CASS and Wedding Crèche relate.
+
+grow:
+  name:
+    value: Grow Childcare
+    status: unverified
+    source: live site title and og:title, https://growchildcare.co.uk/ (captured 2026-11-28)
+  domain:
+    value: growchildcare.co.uk
+    status: unverified
+    source: owner message 2026-11-28. Ownership of the domain still needs confirmation.
+  www_variant:
+    value: null
+    status: missing
+    source: https://www.growchildcare.co.uk/ connection reset through the proxy on 2026-11-28. Behaviour unknown.
+  platform:
+    value: GoDaddy Website Builder 8.0.0000
+    status: unverified
+    source: generator meta tag on the live home page, 2026-11-28
+  live_indexable_urls:
+    value: ["https://growchildcare.co.uk/"]
+    status: unverified
+    source: live sitemap.website.xml, 2026-11-28. sitemap.ols.xml returned 401.
+  current_positioning:
+    value: Bespoke childcare services for weddings and events
+    status: unverified
+    source: live home page title and H1, 2026-11-28
+    note: The current Grow site IS the wedding and events site. This is the overlap to resolve. See docs/discovery/grow/wedding-overlap.md.
+  role_as_parent_brand:
+    value: parent brand of CASS and Wedding Crèche Scotland
+    status: proposed
+    source: owner brief. Not stated on any live site.
+  established:
+    value: 2014
+    status: unverified
+    source: live Grow home page ("since 2014"). The same year appears on the CASS site.
+  history_summary:
+    value: Started as an out of school care service for primary school children, then added events and crèche services.
+    status: unverified
+    source: live Grow home page, About Us
+  address:
+    value: Sheddens Mews, 119a Busby Road, Clarkston, Glasgow
+    status: unverified
+    source: live Grow home page contact section. Postcode not shown.
+    note: Matches the "119 A Busby Rd" address in the CASS home page JSON-LD, which resolves CASS conflict C8 in part (likely an office, not a care venue). Confirm.
+  email:
+    value: hello@growchildcare.co.uk
+    status: unverified
+    source: live Grow home page mailto link
+  phone:
+    value: "07496 894265"
+    status: unverified
+    source: live Grow home page tel link
+  credential_claims:
+    value: Fully insured. Staff enhanced disclosure checked and registered with the Scottish Social Services Council.
+    status: held_back
+    source: live Grow home page, About Us
+    note: Credentials. Do not repeat on any new site until the client supplies evidence (insurer, PVG or disclosure process, SSSC registration).
+
+wedding_creche:
+  domain:
+    value: null
+    status: missing
+    source: owner message 2026-11-28 ("exact Wedding Crèche domain remains outstanding")
+  signature_offer_name:
+    value: The Little Guest Experience
+    status: proposed
+    source: owner brief, subject to client approval
+  complimentary_childcare_plan:
+    value: null
+    status: proposed
+    source: owner brief. Contents and conditions not defined.
+  services_on_current_grow_site:
+    value:
+      - Babysitting services
+      - Curated play spaces
+      - Parent helpers
+      - Children's parties
+      - Event pet sitting
+    status: unverified
+    source: live Grow home page, What we do
+    note: Pet sitting is not childcare. Client to decide whether it moves to Wedding Crèche Scotland.
+  price_list_on_current_grow_site:
+    value:
+      - { item: Small staffed play space, price: "£300", detail: "Daytime 2.5 hour session with 2 staff, up to 6 children" }
+      - { item: Additional staff and evening service, price: "From £30 per hour" }
+      - { item: Curated play spaces, price: POA }
+      - { item: Teepee and bell tent hire, price: "From £25 per teepee" }
+      - { item: Children's party bags, price: "From £10 per bag" }
+      - { item: Pet care, price: "From £25 per hour" }
+    status: unverified
+    source: live Grow home page, Menu / Price List, 2026-11-28
+    note: Whether prices appear on the new site is a client decision (C-11).
+  service_area:
+    value: null
+    status: missing
+    source: null
+  registration_and_staff_checks:
+    value: null
+    status: missing
+    source: null
+    note: Confirm whether Care Inspectorate registration applies to the event crèche service. Nothing claimed until verified.
+  evidence_of_experience:
+    value: null
+    status: missing
+    source: null
+
+cass:
+  name:
+    value: Clarkston After School Service
+    status: unverified
+    source: live site title, https://clarkstonafterschool.com/
+  domain:
+    value: clarkstonafterschool.com
+    status: unverified
+    source: owner message 2026-11-28. Live site reachable.
+  platform:
+    value: GoDaddy Website Builder 8.0.0000
+    status: unverified
+    source: CASS discovery (other session), generator tag
+  live_indexable_urls:
+    value: ["/", "/our-services", "/holiday-club", "/prices", "/contact-us"]
+    status: unverified
+    source: live sitemap, captured 2026-11-28. Detail in facts/url-baselines/cass/url-inventory.csv
+  established:
+    value: 2014
+    status: conflict
+    source: live /our-services says 2014. Carlibar and Giffnock Care Inspectorate numbers look like 2025 and 2023 registrations.
+    note: Conflict C7 in docs/discovery/cass/missing-information-and-dependencies.md
+  number_of_services:
+    value: null
+    status: conflict
+    source: live site says "6 services" and also "five settings" (conflict C2). The discovery data lists six.
+  schools_total:
+    value: 10
+    status: unverified
+    source: live /our-services
+  breakfast_club_start:
+    value: null
+    status: conflict
+    source: live site says 7.30am (home, /our-services) and 7.45am (/contact-us, /prices). Conflict C1.
+  after_school_finish:
+    value: "6pm"
+    status: unverified
+    source: live site (holiday full day 7.45am to 6pm). Per-service times not stated.
+  services_detail:
+    value: see docs/discovery/cass/services.draft.json
+    status: unverified
+    source: live /our-services. Every field carries its own status in that file.
+    note: Service emails, phones and addresses are from the live site. Care Inspectorate references are held_back. Managers are missing for all six.
+  service_managers:
+    value: null
+    status: missing
+    source: none on the live site. Names, roles, portraits, introductions and written consent all needed.
+  holiday_club_closure_wording:
+    value: null
+    status: conflict
+    source: conflict C3 (public holidays and Christmas break, versus public holidays and the week between Christmas and New Year)
+  holiday_club_scope:
+    value: null
+    status: conflict
+    source: conflict C4 ("year round care" versus council school holidays)
+  prices:
+    value: null
+    status: conflict
+    source: live /prices labelled "applicable from 1st January 2027". Which prices apply now is unknown. Conflict C5 and C6.
+  famly_enquiry_form:
+    value: https://app.famly.co/#/customInquiryForm/af63eba2-1288-4a95-a69c-c9125c3b216a/to/50278c03-51a6-4a65-aa7d-67f2403e04be/submit
+    status: unverified
+    source: live site. Keep this exact URL working.
+  general_email:
+    value: hello@clarkstonafterschool.com
+    status: unverified
+    source: live site
+  six_expandable_sections:
+    value: [riverside, carlibar, netherlee, st-clares-and-calderwood-lodge, eaglesham, giffnock]
+    status: unverified
+    source: CASS discovery. The six services on the live /our-services page. The brief's "six expandable service sections" are taken to be these, plus holiday club. Confirm.
+  lanyard_component:
+    value: TeamLanyardRail
+    status: missing
+    source: named in the CASS builder's brief. Source code, dependency list and licence not received.

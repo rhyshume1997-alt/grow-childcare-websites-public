@@ -1,0 +1,33 @@
+---
+// Grow base layout. Owned by the Grow builder. Keep: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
+import SeoHead from '@grow/seo/SeoHead.astro';
+import { crossSiteLinks, getSite } from '@grow/config';
+import { SITE_KEY } from '../site.mjs';
+import '../styles/site.css';
+interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
+const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
+const site = getSite(SITE_KEY);
+const links = crossSiteLinks(SITE_KEY);
+const nav = [["/","Home"],["#enquire","Enquire"]];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site"><div class="wrap">
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
+    </div></header>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><div class="wrap"><slot /></div></main>
+    <footer class="site"><div class="wrap">
+      <p>Private prototype. Not for publication.</p>
+      <p>Related sites:</p>
+      <ul>{links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}</ul>
+    </div></footer>
+  </body>
+</html>

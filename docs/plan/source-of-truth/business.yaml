@@ -1,0 +1,174 @@
+# Business facts register. Seed version, 2026-11-28.
+# Moves to facts/business.yaml in the project repository once it exists.
+#
+# Every fact has:
+#   value:    the fact, or null if unknown
+#   status:   verified | unverified | proposed | missing
+#   source:   where it came from
+#   verified: who confirmed it and when (null until confirmed by the client)
+#
+# Rules:
+# - Only `verified` facts may render in a production build. The build fails otherwise.
+# - In previews, unverified or proposed facts render with a visible UNVERIFIED marker.
+# - `missing` facts render as a visible placeholder in previews, never as invented text.
+# - Never fill a value from memory or inference. Add a source or leave it null.
+
+meta:
+  owner_of_register: technical project lead
+  approval_required_from: client (via project owner)
+  last_reviewed: 2026-11-28
+
+commercial:
+  package_price_gbp:
+    value: 3500
+    status: proposed
+    source: project owner brief, 2026-11-28 ("discussed package")
+    verified: null
+    note: Internal only. Never rendered on any site. Contract, deposit and formal requirements outstanding.
+  scope_summary:
+    value: Wedding Crèche Scotland new site; CASS update; Grow Childcare update
+    status: proposed
+    source: project owner brief, 2026-11-28
+    verified: null
+
+client:
+  contact_name:
+    value: Lesley Manson
+    status: unverified
+    source: project title in owner brief. Role and legal entity not stated.
+    verified: null
+  legal_entity:
+    value: null
+    status: missing
+    source: null
+    verified: null
+    note: Needed for footers, privacy notices, schema.org Organization, and to confirm Grow is the parent of CASS and Wedding Crèche.
+
+grow_childcare:
+  role:
+    value: parent brand of CASS and Wedding Crèche Scotland
+    status: unverified
+    source: owner brief. Not confirmed by any search result.
+    verified: null
+  domain:
+    value: null
+    status: missing
+    source: null
+    verified: null
+  has_wedding_content_today:
+    value: true
+    status: unverified
+    source: owner brief ("resolve existing wedding search content overlap")
+    verified: null
+  platform:
+    value: null
+    status: missing
+    source: not inspected (network blocked)
+    verified: null
+
+cass:
+  name:
+    value: Clarkston After School Service
+    status: unverified
+    source: owner brief; Facebook page name in search results
+    verified: null
+  domain:
+    value: null
+    status: missing
+    source: null
+    verified: null
+  facebook:
+    value: https://www.facebook.com/ClarkstonAfterSchool/
+    status: unverified
+    source: web search result, 2026-11-28 (page not opened)
+    verified: null
+  founded_year:
+    value: 2014
+    status: unverified
+    source: web search summary, 2026-11-28 (underlying page not opened)
+    verified: null
+  number_of_services:
+    value: 5
+    status: unverified
+    source: web search summary, 2026-11-28
+    verified: null
+  primary_schools_served:
+    value: 7
+    status: unverified
+    source: web search summary, 2026-11-28. School names unknown.
+    verified: null
+  settings:
+    value: [Netherlee, Newton Mearns, Giffnock, Eaglesham, Riverside]
+    status: unverified
+    source: web search summary of Food Standards Agency hygiene-rating listings, 2026-11-28. Addresses not seen.
+    verified: null
+    note: Newford Grove base reported in Barrhead News. Its relationship to these names is unknown.
+  breakfast_club_start:
+    value: "07:45"
+    status: unverified
+    source: web search summary, 2026-11-28
+    verified: null
+  after_school_finish:
+    value: "18:00"
+    status: unverified
+    source: web search summary, 2026-11-28
+    verified: null
+  service_sections:
+    value: null
+    status: missing
+    source: owner brief says six expandable service sections. Their names and contents weren't supplied.
+    verified: null
+  holiday_club:
+    value: null
+    status: missing
+    source: owner brief requires holiday club information. None supplied.
+    verified: null
+  service_managers:
+    value: null
+    status: missing
+    source: needed for direct enquiry routing and the lanyard. Names, roles, photos, emails and written consent all required.
+    verified: null
+  care_inspectorate_registration:
+    value: null
+    status: missing
+    source: null
+    verified: null
+    note: Never state or imply a registration, grade or inspection result until verified, with its number and date.
+
+wedding_creche_scotland:
+  domain:
+    value: null
+    status: missing
+    source: null
+    verified: null
+  signature_offer_name:
+    value: The Little Guest Experience
+    status: proposed
+    source: owner brief, subject to client approval
+    verified: null
+  complimentary_childcare_plan:
+    value: null
+    status: proposed
+    source: owner brief ("proposed complimentary childcare plan, subject to client approval"). What it includes isn't defined.
+    verified: null
+  service_area:
+    value: null
+    status: missing
+    source: null
+    verified: null
+  registration_and_staff_checks:
+    value: null
+    status: missing
+    source: null
+    verified: null
+    note: Confirm whether Care Inspectorate registration applies to this service and which staff checks (for example PVG) are held. Nothing is claimed until verified.
+  pricing_display:
+    value: null
+    status: missing
+    source: null
+    verified: null
+  evidence_of_experience:
+    value: null
+    status: missing
+    source: brief requires verified evidence (events delivered, venues worked with, genuine testimonials with permission). None supplied.
+    verified: null

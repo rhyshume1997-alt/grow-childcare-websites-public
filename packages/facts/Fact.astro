@@ -1,0 +1,15 @@
+---
+// Renders one fact from the register. Unverified, proposed, conflict, held_back and missing facts are visibly flagged.
+// In a production build (SITE_ENV=production) any non-verified fact throws and stops the build.
+// Styling is the app's job: target .fact, .fact-flag and [data-fact-status].
+import { resolveForRender } from './index.mjs';
+interface Props { path: string; placeholder?: string; as?: 'span' | 'div' }
+const { path, placeholder, as: Tag = 'span' } = Astro.props;
+const f = resolveForRender(path);
+const labels: Record<string, string> = {
+  unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
+  held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
+};
+const display = f.showValue ? (Array.isArray(f.value) ? f.value.join(', ') : String(f.value)) : (placeholder ?? `[${f.path}]`);
+---
+<Tag class="fact" data-fact={f.path} data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={f.source ?? undefined}> ({labels[f.status]})</span>}</Tag>

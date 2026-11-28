@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stand-in installed by tools/impeccable-guard. Impeccable must never launch a coding agent in this repository.
+echo "impeccable-guard: refused to run 'claude' $*" >&2
+echo "impeccable-guard: live-mode Apply is disabled here (IMPECCABLE_LIVE_COPY_AGENT=off). Apply copy edits by hand." >&2
+exit 97
