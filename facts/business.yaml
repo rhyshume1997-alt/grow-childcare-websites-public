@@ -12,7 +12,8 @@
 #
 # Rules: never fill a value from memory or inference. Every value has a source.
 # Evidence for "live site" sources: docs/discovery/<site>/evidence/.
-# Source pack (START HERE.md and its contents) has NOT been received in this repository. See docs/source-pack/README.md.
+# Source pack Rev 1: START HERE.md and the three builder briefs received 2026-11-28 (docs/source-pack/original/). Other sources pending.
+# Private discovery files (meeting records, workbook exports) are never copied here. Only sanitised, sourced facts.
 
 meta:
   last_reviewed: "2026-11-28"
@@ -55,6 +56,14 @@ grow:
     status: unverified
     source: live home page title and H1, 2026-11-28
     note: The current Grow site IS the wedding and events site. This is the overlap to resolve. See docs/discovery/grow/wedding-overlap.md.
+  identity_name:
+    value: Room to Grow
+    status: proposed
+    source: source pack Rev 1, Grow builder.md (identity direction)
+  offer_direction:
+    value: Growing with families.
+    status: proposed
+    source: source pack Rev 1, Grow builder.md
   role_as_parent_brand:
     value: parent brand of CASS and Wedding Crèche Scotland
     status: proposed
@@ -91,6 +100,14 @@ wedding_creche:
     value: null
     status: missing
     source: owner message 2026-11-28 ("exact Wedding Crèche domain remains outstanding")
+  core_message:
+    value: Every little guest deserves a place.
+    status: proposed
+    source: source pack Rev 1, Wedding builder.md (copy example, proposed)
+  supporting_lines:
+    value: ["Professional wedding and event childcare across Scotland, built around your celebration.", "Tell us about your day."]
+    status: proposed
+    source: source pack Rev 1, Wedding builder.md (copy examples, all proposed)
   signature_offer_name:
     value: The Little Guest Experience
     status: proposed
@@ -204,8 +221,12 @@ cass:
   six_expandable_sections:
     value: [riverside, carlibar, netherlee, st-clares-and-calderwood-lodge, eaglesham, giffnock]
     status: unverified
-    source: CASS discovery. The six services on the live /our-services page. The brief's "six expandable service sections" are taken to be these, plus holiday club. Confirm.
+    source: live /our-services (CASS discovery) and source pack Rev 1, CASS builder.md, which names the same six plus holiday club. Client still confirms names, schools, addresses, times, prices and routes.
+  offer_direction:
+    value: ["Childcare that fits around family life.", "Find your local service."]
+    status: proposed
+    source: source pack Rev 1, CASS builder.md
   lanyard_component:
     value: TeamLanyardRail
     status: missing
-    source: named in the CASS builder's brief. Source code, dependency list and licence not received.
+    source: source pack Rev 1 lists "sources/TeamLanyardRail original component prompt.txt" (64,645 bytes). Not yet received here. Licence unverified per START HERE. Its demo data and stock images are overridden by the brief.

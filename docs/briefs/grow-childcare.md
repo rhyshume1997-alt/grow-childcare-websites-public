@@ -1,3 +1,5 @@
+> **Source pack brief (Rev 1) takes precedence on creative direction and content:** `docs/source-pack/original/Grow builder.md`. In short: "Room to Grow", minimal cream and muted botanical green, clean sans, one growth or branch illustration, links visible without animation, data-driven services, "Growing with families". Redirect only specific URLs after approval, never the whole domain.
+
 > **Updated 2026-11-28 for the private repo.** Branch and worktree steps: `docs/builders/branch-and-worktree-instructions.md`. Standards: `docs/standards/technical-standards.md`. The source pack (START HERE.md) hasn't reached this repo yet. When it does, the lead reconciles this brief with it. Domain ownership for growchildcare.co.uk still needs confirming.
 
 # Builder brief: Grow Childcare

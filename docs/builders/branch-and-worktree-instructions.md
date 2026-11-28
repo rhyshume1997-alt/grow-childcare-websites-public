@@ -4,11 +4,16 @@ These are exact. Follow them in order. If anything here conflicts with your brie
 
 ## Before any builder starts (lead and project owner)
 
-1. The scaffold branch `lead/scaffold` is reviewed and merged into `main` by the project owner. **Builders branch from `main` only once it contains the scaffold.** Check:
+1. **Base branch.** The lead has confirmed the scaffold and ownership on `lead/scaffold`. Until the owner merges it into `main`, use `BASE=origin/lead/scaffold`. Once this prints a commit, use `BASE=origin/main`:
    ```bash
    git log --oneline -1 origin/main -- packages/config/index.mjs
    ```
-   If that prints nothing, the scaffold isn't on `main` yet, so don't start.
+   When `main` gains the scaffold, move your branch across once:
+   ```bash
+   git fetch origin
+   git rebase --onto origin/main origin/lead/scaffold <prefix>/<topic>
+   ```
+   This works whether the owner merged, squashed or rebased.
 2. Each builder session has `rhyshume1997-alt/grow-childcare-websites` attached, and nothing else of this project's.
 3. Never touch `rhyshume1997-alt/Rhyshume` (the public agency site) from a builder session.
 
@@ -29,7 +34,7 @@ Each builder session runs this once:
 ```bash
 git clone https://github.com/rhyshume1997-alt/grow-childcare-websites
 cd grow-childcare-websites
-git switch -c <prefix>/<topic> origin/main      # e.g. cass/service-directory
+git switch -c <prefix>/<topic> $BASE           # e.g. cass/foundation
 pnpm install --frozen-lockfile
 pnpm test:unit && pnpm check:impeccable-safety  # both must pass before you write anything
 ```
@@ -40,9 +45,9 @@ Run from the main clone (the lead's, or yours):
 
 ```bash
 git fetch origin
-git worktree add ../gcw-wedding -b wedding/foundation origin/main
-git worktree add ../gcw-cass    -b cass/foundation    origin/main
-git worktree add ../gcw-grow    -b grow/foundation    origin/main
+git worktree add ../gcw-wedding -b wedding/foundation $BASE
+git worktree add ../gcw-cass    -b cass/foundation    $BASE
+git worktree add ../gcw-grow    -b grow/foundation    $BASE
 ```
 
 Then in each worktree:
@@ -70,17 +75,17 @@ git branch -d cass/foundation
 
 ```bash
 git fetch origin
-git rebase origin/main                         # keep your branch current; never merge main into it
+git rebase $BASE                               # keep your branch current; never merge the base into it
 pnpm --filter @grow/app-<site> dev             # wedding-creche | cass | grow
 pnpm --filter @grow/app-<site> build
 GROW_APP=<site> pnpm test:e2e                  # your site, all five viewports
 GROW_APP=<site> pnpm gate:impeccable           # always through the guard
 pnpm check
-pnpm check:ownership origin/main               # must pass before you push
+pnpm check:ownership $BASE                     # must pass before you push
 git push -u origin <prefix>/<topic>
 ```
 
-Open a pull request into `main` and ask the lead to review. **Never merge your own pull request.** Never push to `main`. Never force-push a branch someone else has pulled.
+Open a pull request into `main` (or into `lead/scaffold` while `main` lacks it) and ask the lead to review. **Never merge your own pull request.** Never push to `main`. Never force-push a branch someone else has pulled.
 
 ## Hard rules in every builder session
 
@@ -90,7 +95,8 @@ Open a pull request into `main` and ask the lead to review. **Never merge your o
   - Never run `impeccable live` or `/impeccable live`. Never set `IMPECCABLE_LIVE_COPY_AGENT` to anything but `off`.
   - Never add an `impeccable:manual-edit-validate` script.
   - `.claude/settings.json` blocks these, so don't weaken it.
-- **Enquiries stay simulated.** No email provider, no API keys, no stored submissions, no automatic follow-ups.
+- **Private discovery files** (meeting transcripts, workbook exports) are never committed, quoted in code, or put in the facts register. Ask the lead for a sanitised fact.
+- **Enquiries stay simulated.** Use synthetic data only. Never collect children's personal data. No email provider, no API keys, no stored submissions, no automatic follow-ups.
 - **No deployments.** No `vercel --prod`. No domains, no DNS. Each app's `vercel.json` keeps `noindex` and keeps `main` deployments disabled.
 - No real staff names or photos, and no photographs of children, until consent is recorded in the facts register.
 - The CASS discovery branch on the public `Rhyshume` repo is evidence only. Never merge it anywhere, and never push this project's files to `Rhyshume`.

@@ -12,6 +12,8 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<string | null>(null);
+  const started = useRef(false);
+  function onFirstInput() { if (!started.current) { started.current = true; track('enquiry_started', { site: table.site }); } }
   useEffect(() => { formRef.current?.setAttribute('data-hydrated', 'true'); }, []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,14 +30,14 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
     }
     setErrors({});
     setResult(res.routed ? res.acknowledgement : 'Simulation only. Nothing has been sent.');
-    track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none' });
+    if (res.routed) track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true' }); // only after (simulated) success
   }
 
   const err = (name: string) => (errors[name] ? <p className="field-error" id={`${id}-${name}-error`} data-error-for={name}>{errors[name]}</p> : null);
   const describedBy = (name: string, hint?: string) => [hint, errors[name] ? `${id}-${name}-error` : null].filter(Boolean).join(' ') || undefined;
 
   return (
-    <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} data-simulated-enquiry="">
+    <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry="">
       <p className="hint" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>
       <div>
         <label htmlFor={`${id}-name`}>Your name</label>
@@ -50,7 +52,7 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
       {routeOptions && (
         <div>
           <label htmlFor={`${id}-route`}>Which service is this about?</label>
-          <select id={`${id}-route`} name="route" defaultValue={table.default}>
+          <select id={`${id}-route`} name="route" defaultValue={table.default} onChange={(e) => track('service_selected', { site: table.site, route: e.currentTarget.value })}>
             {routeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>

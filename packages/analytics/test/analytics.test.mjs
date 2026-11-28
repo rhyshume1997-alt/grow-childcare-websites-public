@@ -9,3 +9,6 @@ test('refuses unknown events and personal data', () => {
   assert.throws(() => buildEvent('enquiry_submitted', { email: 'a@b.c' }));
   assert.throws(() => buildEvent('enquiry_submitted', { childAge: '5' }));
 });
+test('source pack events are allowed', () => {
+  for (const e of ['service_selected', 'sister_link_clicked', 'enquiry_started', 'enquiry_submitted']) assert.equal(buildEvent(e, { site: 'cass' }).event, e);
+});

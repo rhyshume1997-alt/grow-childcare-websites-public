@@ -93,7 +93,15 @@ test.describe('simulated enquiry', () => {
     expect(posts, 'no form POST or other non-GET request').toEqual([]);
     expect(external, 'no request leaves the local server').toEqual([]);
     const events = await page.evaluate(() => window.__events);
-    expect(events.map((e) => e.event)).toEqual(['enquiry_submitted']);
+    const names = events.map((e) => e.event);
+    expect(names.filter((n) => n === 'enquiry_started')).toHaveLength(1);
+    if (site === 'cass') expect(names).toContain('service_selected');
+    expect(names.at(-1)).toBe('enquiry_submitted');
+    expect(names.filter((n) => n === 'enquiry_submitted')).toHaveLength(1);
+    expect(events.at(-1).props.simulated).toBe('true');
+    const allProps = JSON.stringify(events.map((e) => e.props));
+    expect(allProps).not.toContain('test@example.com');
+    expect(allProps).not.toContain('Test Person');
   });
 
   test('validation errors are announced and linked to fields', async ({ page }) => {
@@ -103,6 +111,7 @@ test.describe('simulated enquiry', () => {
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     await form.getByRole('button', { name: /send/i }).click();
     const err = form.locator('[data-error-for="email"]');
+    await expect(form.locator('[data-enquiry-result]')).toBeEmpty(); // no success message, so no enquiry_submitted
     await expect(err).toBeVisible();
     const id = await err.getAttribute('id');
     await expect(form.getByLabel(/email/i)).toHaveAttribute('aria-describedby', new RegExp(id));

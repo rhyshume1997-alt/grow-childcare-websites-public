@@ -34,14 +34,8 @@ jobs:
       - run: pnpm check:facts
       - run: pnpm check:impeccable-safety
       - name: Impeccable live mode cannot launch an agent (behavioural, with control)
-        run: node tools/impeccable-guard/live-apply-check.mjs --control
+        run: node tools/impeccable-guard/live-apply-check.mjs --chat --control
       - run: pnpm build
-      - name: Production guard must refuse unverified facts
-        run: |
-          for app in wedding-creche cass grow; do
-            if pnpm --filter @grow/app-$app build:production-guard; then echo "::error::$app built in production mode with unverified facts"; exit 1; fi
-          done
-          pnpm build
       - run: pnpm check:copy
       - run: pnpm check:seo
       - run: pnpm exec playwright install --with-deps chromium

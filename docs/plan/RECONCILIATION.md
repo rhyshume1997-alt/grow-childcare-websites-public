@@ -18,11 +18,22 @@ The plan files in this folder are preserved as written, apart from the confident
 | Grow wedding overlap | "Some wedding pages" | The **whole** current Grow site is the wedding and events offer (one URL) | Capture |
 | "Six expandable service sections" | Names unknown | Taken to be the six CASS services on `/our-services`, plus holiday club. **Confirm** | CASS discovery |
 | Impeccable live mode | Set `chat` or `off` | **`off`, with refusing stand-ins and a deny list. Live mode banned.** Behaviour tested | Lead |
-| Source pack / START HERE.md | Not supplied | **Still not received.** Every reconciliation with it is pending | Owner messages |
+| Source pack / START HERE.md | Not supplied | START HERE and the three builder briefs received (Rev 1). Sources 05 and 07 to 10 still missing | Owner |
+| App folder | `apps/wedding` suggested by the source pack | Kept as `apps/wedding-creche` (the "documented equivalent" START HERE allows) | Lead |
+| Impeccable live agent | `chat` (source pack) | `off`. Both tested safe. Owner to confirm | Lead, tested |
+| Production guard | Blocks any unverified fact | Blocks only **rendered** unverified facts (as START HERE asks). It already worked this way. The CI "must fail" step was removed so it won't block launch once rendered facts are verified | Source pack |
+| Search Console window | 16 months | Up to 12 months, when authorised | Source pack |
+| Analytics events | `cross_site_link_clicked` and others | Source pack set added: `service_selected`, `sister_link_clicked`, `enquiry_started`, `enquiry_submitted` (only after success) | Source pack |
+| Private previews | noindex, protection recommended | Access protection **required** as well as noindex | Source pack |
+| Follow-up later | Cancellation controls | One follow-up at most, with cancellation on response, deduplication, retention, kill switch and audited delivery | Source pack |
+| Wedding pages | Home, How it works, LGE, Venues, FAQs, Enquire, Privacy | Home, Our childcare, Enquire, approved policies (source pack wins) | Source pack |
+| Grow identity | Simple parent brand | "Room to Grow", "Growing with families" (proposed) | Source pack |
+| Commercial | the agreed fixed price | Plus: not VAT registered | Source pack |
+| Private discovery | n/a | Never committed. Sanitised facts only | Source pack |
 
-## Pending until the source pack arrives
+## Still pending from the source pack
 
-- Any rule in START HERE.md that changes process, naming, file layout or creative direction.
-- The SEO research (page plans, metadata).
-- The lanyard component (`TeamLanyardRail`) and its licence.
-- Any business facts the pack contains.
+- 05 Creative Director Master: final visual direction.
+- 07 SEO/AEO source, 08 attention source, 09 SEO research: page metadata and headings.
+- 10 TeamLanyardRail prompt and its licence.
+- Sanitised facts from private discovery (11 to 14), if the owner wants any taken from them.

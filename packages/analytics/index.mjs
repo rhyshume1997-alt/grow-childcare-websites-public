@@ -1,6 +1,9 @@
 // One event API for all three sites. PROTOTYPE: no provider is loaded and nothing leaves the browser.
 // Events are dispatched as a DOM CustomEvent ("grow:analytics") so tests can observe them.
-export const EVENTS = Object.freeze(['enquiry_submitted', 'enquiry_failed', 'phone_clicked', 'email_clicked', 'cross_site_link_clicked', 'disclosure_opened', 'famly_link_clicked']);
+// Events agreed in the source pack (START HERE, Rev 1): service selection, sister links, enquiry start and
+// successful submit. enquiry_submitted fires only after an actual success. In the prototype that success is
+// simulated, so it always carries simulated: 'true'. No personal details in any event.
+export const EVENTS = Object.freeze(['service_selected', 'sister_link_clicked', 'enquiry_started', 'enquiry_submitted', 'enquiry_failed', 'phone_clicked', 'email_clicked', 'disclosure_opened', 'famly_link_clicked']);
 const BLOCKED_KEYS = /name|email|phone|message|address|child|age|dob|postcode/i;
 
 export function buildEvent(event, props = {}) {

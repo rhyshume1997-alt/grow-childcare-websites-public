@@ -1,16 +1,19 @@
-# Source pack: NOT YET RECEIVED
+# Source pack Rev 1 ("Lesley Claude Code Source Pack Rev 1.zip", 14 files)
 
-The project owner's "Lesley Claude Code Source Pack" (with `START HERE.md`) hasn't reached this repository.
+Received as pasted text from the project owner on 2026-11-28. Files are stored in `original/` exactly as pasted. The one exception is that the Google Docs link to the client review document (Rev 5) is withheld from the START HERE copy. The project owner holds it.
 
-- 2026-11-28, first message: described as supplied. Not found on disk, in uploads, in any branch, in Gmail or in this repo.
-- 2026-11-28, second message: said START HERE.md was included below the message. The message ended without it.
+| # | File | Size (manifest) | Status here |
+|---|---|---|---|
+| 01 | START HERE.md | 6,011 | **Received.** 6,010 bytes with the original link, so one byte short, probably a trailing newline |
+| 02 | Wedding builder.md | 2,059 | **Received**, byte count matches |
+| 03 | CASS builder.md | 2,032 | **Received**, byte count matches |
+| 04 | Grow builder.md | 1,020 | **Received**, byte count matches |
+| 05 | sources/Website Creative Director Master Rev 1.md | 15,971 | **Not received** |
+| 06 | sources/New Website Chat Starter Rev 1.md | 1,916 | **Received**, byte count matches |
+| 07 | sources/CLIENT SEO AEO SOURCE.md | 7,988 | **Not received** |
+| 08 | sources/Website Attention and Search Opportunity Rev 1.md | 6,675 | **Not received** |
+| 09 | sources/SEO research original 28 November 2026.txt | 36,073 | **Not received.** Goes to `facts/seo-research/original/` unaltered |
+| 10 | sources/TeamLanyardRail original component prompt.txt | 64,645 | **Not received.** Licence unverified. Demo data and stock-image instructions overridden by the brief |
+| 11 to 14 | private discovery/ (summary .docx, .pdf, two Zoom meeting transcripts) | — | **Never committed** (START HERE). Blocked by `.gitignore`. Context only for authorised members. Facts from them enter `facts/business.yaml` only in sanitised form, with "private discovery" as the source |
 
-When the files arrive, put them in this folder unaltered, under `original/`. Then the lead:
-
-1. Reads `START HERE.md` first, then every file it names.
-2. Reconciles it with `docs/plan/` and `docs/plan/RECONCILIATION.md`, and records every change in `docs/decisions.md`.
-3. Moves facts into `facts/business.yaml`, each with the source pack as its source. Nothing is promoted to `verified` unless the pack says the client confirmed it.
-4. Stores the SEO research unaltered in `facts/seo-research/original/`, keeping the search volume ranges and their limitations exactly as supplied.
-5. Updates the three briefs.
-
-Until then, anything that depends on the pack is marked pending in `docs/plan/RECONCILIATION.md`.
+The client review document (Rev 5, Google Docs) can't be read from this session. Please paste or export the relevant parts if they change facts or scope. The prior Word and PDF versions are historical, not acceptance.

@@ -29,5 +29,9 @@ const nav = [["/","Home"],["#enquire","Enquire"]];
       <p>Related sites:</p>
       <ul>{links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}</ul>
     </div></footer>
+    <script>
+      import { track } from '@grow/analytics';
+      document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
+    </script>
   </body>
 </html>

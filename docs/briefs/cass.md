@@ -1,3 +1,5 @@
+> **Source pack brief (Rev 1) takes precedence on creative direction and content:** `docs/source-pack/original/CASS builder.md`. In short: cream, sage, fern, forest, muted red. Manrope and DM Sans candidates. Six-service accordion plus holiday club, no separate branch pages. Famly preserved. Recruitment route. TeamLanyardRail only after its licence is verified. Fake QR codes, barcodes and IDs removed, autoplay off.
+
 > **Updated 2026-11-28 for the private repo.** Branch and worktree steps: `docs/builders/branch-and-worktree-instructions.md`. Standards: `docs/standards/technical-standards.md`. The source pack (START HERE.md) hasn't reached this repo yet. When it does, the lead reconciles this brief with it. CASS discovery from the earlier session is in `docs/discovery/cass/` and is your starting evidence. Its architecture proposal is superseded where it differs from this brief: the app lives in `apps/cass/` (not `sites/cass/`) and the viewports are 360, 390, 768, 1440 and 1920.
 
 # Builder brief: Clarkston After School Service (CASS)

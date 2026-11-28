@@ -26,12 +26,12 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 |---|---|---|
 | Unit tests | `pnpm test:unit` | All pass |
 | Facts register | `pnpm check:facts` | Valid statuses. Every non-missing fact has a source |
-| Production guard | `pnpm --filter @grow/app-<site> build:production-guard` | **Must fail** while any rendered fact isn't verified. It passes only at launch |
+| Production guard | `pnpm --filter @grow/app-<site> build:production-guard` (manual, before launch) | Fails while any **rendered** fact isn't verified. Unit-tested in `packages/facts` |
 | Copy lint | `pnpm check:copy` | 0 errors: no em dashes, American spellings or filler. Long sentences are warnings |
 | SEO | `pnpm check:seo` | `lang="en-GB"`, unique titles and descriptions, one h1, absolute canonicals, sitemap equals indexable pages, preview robots `Disallow: /`, valid JSON-LD, `noindex` in `vercel.json` |
 | End to end | `pnpm test:e2e` | Every page at every viewport: 0 serious or critical axe violations, no horizontal overflow, one h1. Plus skip link, reduced motion, JS off, noindex, simulated enquiry and the before-hydration fallback |
 | Impeccable | `pnpm gate:impeccable` | Per page and viewport: 7 findings or fewer, 0 at `error` severity. Raw (`--no-config`) and configured counts are both recorded |
-| Impeccable safety | `pnpm check:impeccable-safety` and `node tools/impeccable-guard/live-apply-check.mjs --control` | All checks pass |
+| Impeccable safety | `pnpm check:impeccable-safety` and `node tools/impeccable-guard/live-apply-check.mjs --chat --control` | All checks pass |
 | Ownership | `pnpm check:ownership origin/main` | Builder branches touch only their owned paths |
 
 ### Impeccable rules
@@ -41,18 +41,30 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 - **Live mode is banned in this repo.** Tested 2026-11-28 (`live-apply-check.mjs --control`):
   - With the setting unset, live Apply launched `codex exec ... --dangerously-bypass-approvals-and-sandbox`.
   - With `off`, it launched nothing and applied nothing.
+  - With `chat`, it launched nothing and waited for a chat session. The source pack asks for `chat`. The repo uses the stricter `off` (see `docs/architecture.md`). Owner to confirm.
 - **Exceptions:**
   - Only with `impeccable ignores add-value <rule> <value> --file <glob> --reason "<why>"`, plus a row in `docs/exceptions.md`.
   - Never disable a rule globally. Never use `--no-advisory` or `--scope` in the gate. Unused ignores fail the gate.
 - **Error pages:** Impeccable refuses to scan HTTP error responses, so the gate scans the 404 page file at `/404` (served with a 200). E2E checks that a missing URL returns a real 404. This is a method note, not an exception.
 - **Overlay review:** a person runs the Impeccable Chrome extension on each preview page at 390 and 1440, in a real browser. Notes go in `docs/reviews/<site>-<date>.md`.
 
+## Interaction rules (source pack)
+
+- No animation gate before a call to action. The main CTA is visible and usable in the initial HTML.
+- Every interaction is optional: it works by keyboard and touch, has a static alternative, and respects reduced motion.
+- Use our own accessible components. Motion, 21st.dev, Emil Kowalski and Tobias Donadon are inspiration or licensed dependencies, never copied. Record licences per app.
+- Font candidates (Pinyon Script, Allura, DM Sans, Manrope) need their licence and readability checked before use, and must be self-hosted.
+
+## Analytics events
+
+`service_selected`, `sister_link_clicked`, `enquiry_started`, `enquiry_submitted` (only after actual success, with `simulated: 'true'` in the prototype), `enquiry_failed`, `phone_clicked`, `email_clicked`, `disclosure_opened`, `famly_link_clicked`. Properties are short strings and can never hold personal details (enforced in `@grow/analytics`). No provider loads in the prototype.
+
 ## Facts
 
 - Every visible fact goes through `<Fact path="...">`.
 - `conflict`, `held_back` and `missing` facts never show a value, even in previews. They show a placeholder and a flag.
 - `unverified` and `proposed` facts show the value with a visible flag.
-- The production guard (`SITE_ENV=production`) throws on any non-verified fact.
+- The production guard (`SITE_ENV=production`) throws on any non-verified fact **that a page actually renders**. Unused facts never block a build.
 
 ## Enquiries
 
@@ -65,6 +77,7 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 
 - `<SeoHead>` is on every page: title (65 characters or fewer), description (160 or fewer), canonical, robots, Open Graph.
 - Outside production: `noindex, nofollow` meta, an `X-Robots-Tag` header in `vercel.json`, and `robots.txt` set to `Disallow: /`.
+- Search Console: analyse up to 12 months, only when authorised. Never claim data we don't have. Keyword Planner figures are bands, not exact counts.
 - Existing CASS URLs are kept exactly. Grow's single URL is handled through the overlap plan (`docs/discovery/grow/wedding-overlap.md`).
 - No ranking or AI-answer promises anywhere.
 
@@ -75,4 +88,5 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
   - `git.deploymentEnabled.main = false`, so nothing deploys from `main`
   - `X-Robots-Tag: noindex` on every path
   - security headers
+- **Before any preview deploy:** Deployment Protection (password or Vercel Authentication) must be on. noindex alone isn't enough.
 - Still to confirm: the commercial account (the Hobby plan isn't for commercial use), who owns it, and Deployment Protection on previews. **No projects have been created.**

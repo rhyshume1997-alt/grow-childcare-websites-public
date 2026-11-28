@@ -11,3 +11,10 @@ reports/
 .impeccable/config.local.json
 .impeccable/live/
 .DS_Store
+# Source pack "private discovery" (raw meeting records, workbook exports): never commit (START HERE, Rev 1)
+private discovery/
+private-discovery/
+**/private discovery/**
+**/private-discovery/**
+*.docx
+*.pdf

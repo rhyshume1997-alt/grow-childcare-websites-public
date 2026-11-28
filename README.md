@@ -10,12 +10,14 @@ Grow Childcare website family. **Private. Prototype stage.** Nothing here is dep
 
 ## Start here
 
-1. `docs/plan/RECONCILIATION.md`: what's decided, and what's still pending.
-2. `docs/source-pack/README.md`: **the source pack (START HERE.md) hasn't arrived yet.**
-3. `facts/business.yaml` and `facts/routing.yaml`: the shared source of truth.
-4. `docs/standards/technical-standards.md`: stack, gates, Impeccable safety.
-5. `ownership.json` and `docs/builders/branch-and-worktree-instructions.md`: who edits what, and how.
-6. `docs/briefs/`: one brief per builder.
+1. `docs/source-pack/original/START HERE.md`, then `docs/architecture.md` and `docs/prototype-scope.md`.
+2. `docs/builders/assignments.md`: who builds what, on which branch.
+3. `docs/source-pack/README.md`: which source pack files are here (5 of 14) and which are missing.
+4. `docs/plan/RECONCILIATION.md`: plan versus decisions.
+5. `facts/business.yaml` and `facts/routing.yaml`: the shared source of truth.
+6. `docs/standards/technical-standards.md`: stack, gates, Impeccable safety.
+7. `ownership.json` and `docs/builders/branch-and-worktree-instructions.md`: who edits what, and how.
+8. `docs/briefs/`: one brief per builder.
 
 ## Commands
 

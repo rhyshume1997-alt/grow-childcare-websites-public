@@ -7,6 +7,7 @@
 // `claude --permission-mode bypassPermissions` when IMPECCABLE_LIVE_COPY_AGENT is not set.
 //
 // Pass: Apply applied nothing and no stand-in was called with anything other than --version.
+// With --chat it also checks chat mode (Apply routed to a polling chat session, never a subprocess).
 // With --control it also runs the unguarded case and expects an agent launch, proving the check can fail.
 // Rerun after every Impeccable upgrade. Needs no network.
 import { spawnSync, execFileSync } from 'node:child_process';
@@ -19,6 +20,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
 const BIN = path.join(REPO, 'node_modules/.bin/impeccable');
 const withControl = process.argv.includes('--control');
+const withChat = process.argv.includes('--chat');
 
 function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'impeccable-live-check-'));
@@ -36,7 +38,7 @@ function setup() {
 function killByCwd(dir) {
   if (!fs.existsSync('/proc')) return;
   for (const pid of fs.readdirSync('/proc').filter((d) => /^\d+$/.test(d))) {
-    try { if (fs.readlinkSync(`/proc/${pid}/cwd`).startsWith(dir)) process.kill(Number(pid)); } catch {}
+    try { if (fs.readlinkSync(`/proc/${pid}/cwd`).includes(dir)) process.kill(Number(pid)); } catch {}
   }
 }
 
@@ -46,14 +48,14 @@ async function post(port, route, token, body) {
   try { return JSON.parse(text); } catch { return { raw: text, status: res.status }; }
 }
 
-async function runCase(name, { guarded }) {
+async function runCase(name, { mode }) {
   const dir = setup();
   const proj = path.join(dir, 'proj');
   const env = { ...process.env, PATH: `${path.join(dir, 'logbin')}:${process.env.PATH}`, IMPECCABLE_NO_TELEMETRY: '1', NO_PROXY: '127.0.0.1,localhost', no_proxy: '127.0.0.1,localhost' };
   delete env.IMPECCABLE_LIVE_COPY_AGENT;
   // In the guarded case run.sh forces the setting off and also puts its refusing stand-ins first on PATH.
   // To test the setting on its own, the guarded case here uses only the setting, not the refusing stand-ins.
-  if (guarded) env.IMPECCABLE_LIVE_COPY_AGENT = 'off';
+  if (mode) env.IMPECCABLE_LIVE_COPY_AGENT = mode;
   const start = spawnSync(BIN, ['live', '--auto-config', '--allow-missing-context', '--no-live-bar'], { cwd: proj, env, encoding: 'utf8', timeout: 60000 });
   let info; try { info = JSON.parse(start.stdout); } catch { throw new Error(`live did not start: ${start.stderr || start.stdout}`); }
   let commit;
@@ -75,8 +77,14 @@ async function runCase(name, { guarded }) {
 
 if (!fs.existsSync(BIN)) { console.error('impeccable is not installed (pnpm install)'); process.exit(2); }
 const results = [];
-results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=off', { guarded: true }));
-if (withControl) results.push(await runCase('control: setting not set', { guarded: false }));
+results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=off', { mode: 'off' }));
+if (withChat) results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=chat', { mode: 'chat' }));
+if (withControl) results.push(await runCase('control: setting not set', { mode: null }));
+
+// Final sweep: a slow case (chat waits for a chat session) can leave its server running after cleanup.
+if (fs.existsSync('/proc')) for (const pid of fs.readdirSync('/proc').filter((d) => /^\d+$/.test(d))) {
+  try { if (fs.readlinkSync(`/proc/${pid}/cwd`).includes('impeccable-live-check-')) process.kill(Number(pid)); } catch {}
+}
 
 let failed = 0;
 for (const r of results) {

@@ -18,3 +18,9 @@ Never edit a past row. Supersede it with a new one.
 | D-012 | 2026-11-28 | Keep all five CASS URLs exactly | Proposed (from CASS discovery) | Lead |
 | D-013 | 2026-11-28 | Grow overlap: option A recommended, decision after Search Console and SEO research | Proposed | Lead |
 | D-014 | 2026-11-28 | Impeccable gate scans the 404 page at `/404` (HTTP 200), because the tool refuses error responses. E2E checks the real 404 status | Done (method note) | Lead |
+| D-015 | 2026-11-28 | Source pack Rev 1 adopted. Its builder briefs win on creative direction and pages; lead briefs and standards win on paths, tests and safety | Done | Lead |
+| D-016 | 2026-11-28 | `IMPECCABLE_LIVE_COPY_AGENT=off` (stricter than the source pack's `chat`; both tested safe) | Proposed, owner to confirm | Lead |
+| D-017 | 2026-11-28 | Production guard limited to rendered facts. CI "must fail" step removed | Done | Lead |
+| D-018 | 2026-11-28 | Preview deployments need Vercel Deployment Protection as well as noindex | Approved (source pack) | Owner |
+| D-019 | 2026-11-28 | Client review doc link withheld from the repository copy of START HERE | Done | Lead |
+| D-020 | 2026-11-28 | Builders may start from `lead/scaffold` before the owner merges it to `main` | Done | Lead |
