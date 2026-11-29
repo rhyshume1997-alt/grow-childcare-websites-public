@@ -1,0 +1,17 @@
+---
+// The growth illustration: one stem that divides into one branch per service.
+// Decorative only (aria-hidden). Every service link is plain HTML elsewhere on the page.
+// Wide screens: an SVG whose branch tips sit over the centre of each service column.
+// Narrow screens: a CSS stem down the left of the stacked cards (see site.css).
+// Any number of services works: tips are spaced evenly from the list length.
+interface Props { count: number }
+const { count } = Astro.props;
+const tips = Array.from({ length: count }, (_, i) => ((i + 0.5) / count) * 100);
+const FORK = 16;
+---
+<svg class="growth-wide" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="stem" d={`M50 0 L50 ${FORK}`} />
+  {tips.map((x, i) => (
+    <path class="stem branch" style={`--i:${i}`} d={x === 50 ? `M50 ${FORK} L50 40` : `M50 ${FORK} C50 ${FORK + 14}, ${x} ${FORK + 4}, ${x} 40`} />
+  ))}
+</svg>

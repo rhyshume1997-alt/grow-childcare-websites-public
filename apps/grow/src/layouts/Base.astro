@@ -1,37 +1,70 @@
 ---
-// Grow base layout. Owned by the Grow builder. Keep: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
+// Grow base layout. Keep: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
 import SeoHead from '@grow/seo/SeoHead.astro';
-import { crossSiteLinks, getSite } from '@grow/config';
+import { getSite } from '@grow/config';
+import Fact from '@grow/facts/Fact.astro';
+import ContactLink from '../components/ContactLink.astro';
+import { SERVICES } from '../data/services.mjs';
 import { SITE_KEY } from '../site.mjs';
 import '../styles/site.css';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const site = getSite(SITE_KEY);
-const links = crossSiteLinks(SITE_KEY);
-const nav = [["/","Home"],["#enquire","Enquire"]];
+const nav: [string, string][] = [['/about', 'About'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
+const here = path.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f0e2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <p class="preview-bar">Private prototype. Draft copy. Items marked in amber are not confirmed yet.</p>
     <header class="site"><div class="wrap">
-      <a class="brand" href="/">{site.name}</a>
-      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
+      <a class="brand" href="/"><span class="brand-leaf" aria-hidden="true"></span><span class="brand-word">Grow</span>{" "}<span class="brand-sub">Childcare</span></a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
     </div></header>
-    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><div class="wrap"><slot /></div></main>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
     <footer class="site"><div class="wrap">
-      <p>Private prototype. Not for publication.</p>
-      <p>Related sites:</p>
-      <ul>{links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}</ul>
+      <div class="foot-grid">
+        <section aria-labelledby="foot-about">
+          <h2 id="foot-about" class="foot-h">{site.name}</h2>
+          <p>Growing with families.</p>
+          <p class="small"><Fact path="grow.address" /></p>
+          <p class="small"><ContactLink path="grow.email" kind="mail" /></p>
+          <p class="small"><ContactLink path="grow.phone" kind="tel" /></p>
+        </section>
+        <section aria-labelledby="foot-services">
+          <h2 id="foot-services" class="foot-h">Our services</h2>
+          <ul>{SERVICES.map((s) => <li><a href={s.routeHref} data-cross-site={s.siteKey}>{s.name}</a>{s.pending && <span class="small"> (website address to be confirmed)</span>}</li>)}</ul>
+        </section>
+        <section aria-labelledby="foot-info">
+          <h2 id="foot-info" class="foot-h">Information</h2>
+          <ul>
+            <li><a href="/privacy">Privacy notice (draft placeholder)</a></li>
+            <li><a href="/contact">Contact us</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="small legal">Private prototype. Not for publication. Company details, registrations and policies are still to be confirmed.</p>
     </div></footer>
     <script>
       import { track } from '@grow/analytics';
       document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
+      document.querySelectorAll('a[data-contact="mail"]').forEach((a) => a.addEventListener('click', () => track('email_clicked', { site: 'grow' })));
+      document.querySelectorAll('a[data-contact="tel"]').forEach((a) => a.addEventListener('click', () => track('phone_clicked', { site: 'grow' })));
+      // Draw the growth illustration once, when it first scrolls into view. Without JavaScript it simply shows complete.
+      const growth = document.querySelectorAll('[data-growth]');
+      if ('IntersectionObserver' in window && growth.length) {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } }), { threshold: 0.25 });
+        growth.forEach((g) => io.observe(g));
+      } else growth.forEach((g) => g.classList.add('is-drawn'));
     </script>
   </body>
 </html>

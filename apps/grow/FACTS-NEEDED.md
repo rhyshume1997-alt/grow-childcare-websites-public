@@ -4,3 +4,14 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 
 | Fact path wanted | Why | Page | Date asked |
 |---|---|---|---|
+| `grow.services.cass.summary` (approved one-line description) | The CASS card currently uses draft copy | Home, Our services | 2026-11-29 |
+| `grow.services.wedding.summary` (approved one-line description) | Same, for the wedding card | Home, Our services | 2026-11-29 |
+| `wedding_creche.domain` (already `missing`) | Needed for the outbound link, canonical cross-links and JSON-LD | Home, Our services, footer | 2026-11-29 |
+| `grow.relationship_to_services` (separate companies, branches, or trading names) | Needed before any parent/child wording or `subOrganization` markup | About, JSON-LD | 2026-11-29 |
+| `grow.legal_entity` and registered address | Footer, privacy notice and `Organization` markup | Footer, Privacy | 2026-11-29 |
+| `grow.privacy_notice` (approved text and controller) | The privacy page is a placeholder | Privacy | 2026-11-29 |
+| `grow.photography` (approved images, alt text, consent) | Every photo slot is a placeholder. No `og:image` yet | Home, Our services | 2026-11-29 |
+| `grow.typography_preference` (which Grow typefaces Lesley likes) | Quicksand and Italiana assumed from the live site | Whole site | 2026-11-29 |
+| `grow.history_approved` (wording, year, evidence) | History is shown flagged as unverified | About | 2026-11-29 |
+| `grow.credentials_evidence` (insurer, disclosure process, SSSC) | Held back. Nothing shown | About | 2026-11-29 |
+| `grow.general_enquiry_owner` (who replies, and how quickly) | Contact copy makes no reply-time promise | Contact | 2026-11-29 |
