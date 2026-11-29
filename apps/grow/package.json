@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
-    "@fontsource-variable/quicksand": "5.3.0",
-    "@fontsource/italiana": "5.3.0",
+    "@fontsource/libre-baskerville": "5.3.0",
+    "@fontsource/spectral": "5.3.0",
     "@grow/analytics": "workspace:*",
     "@grow/config": "workspace:*",
     "@grow/enquiry": "workspace:*",

@@ -5,8 +5,9 @@
 ## What's built (`apps/grow/**` only, plus the `pnpm-lock.yaml` change for two OFL fonts)
 
 - Five pages: Home, About, Our services, Contact, and a privacy **placeholder**. 404 and the no-JavaScript fallback page.
-- "Room to Grow": warm cream, muted botanical green, deep forest type, Quicksand with Italiana for the wordmark (both already on the live Grow site, self-hosted, OFL 1.1).
-- One growth illustration: a stem that divides into one branch per service. It draws once on first view. Links are real HTML and never wait for it. Reduced motion and no-JavaScript show it complete.
+- "Room to Grow", revision 2: warm chalk, pale eucalyptus, muted sage, botanical green and deep evergreen, with Libre Baskerville headings (the face the live site uses for its wordmark) and Spectral text. Both fonts self-hosted, OFL 1.1. **Fonts and palette are proposals, not client approved.**
+- A botanical engraving in the hero (generated in code): a stem that divides into one branch per service, drawn once on first view in about three seconds. Links are real HTML and never wait for it. Reduced motion and no-JavaScript show it complete. On mobile it sits under the links, inside the first screen.
+- Each sister business gets its own look in the services section (ledger frame and broad leaves for CASS, arch and blossoms for Wedding Crèche Scotland). A proposal to align with their own builders.
 - Data-driven services (`src/data/services.mjs`): add one object and the branch, card, hero route, footer link and enquiry option all follow (tested).
 - Simulated enquiry with a route chooser (general, after school care, weddings and events). Nothing is sent, stored or followed up. No children's data, files or medical fields.
 - Every fact comes from the register through `<Fact>` and shows its status. Credential claims from the current site are held back and never render. No prices or detailed wedding copy on Grow.

@@ -1,0 +1,38 @@
+---
+// Renders a botanical plant from lib/botanical.mjs as decorative SVG (aria-hidden).
+// Every service link is plain HTML elsewhere on the page. This only decorates.
+interface Props { data: ReturnType<typeof import('../../lib/botanical.mjs').growth>; class?: string; label?: string }
+const { data, class: cls = '' } = Astro.props;
+const { width, height, trunk, branches } = data;
+const rot = (x: number, y: number, a: number) => `translate(${x} ${y}) rotate(${a})`;
+---
+<svg class={`plant ${cls}`} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false" data-plant preserveAspectRatio="xMidYMax meet">
+  <g class="trunk">
+    {trunk.edges.map((d) => <path class="stem draw" pathLength="1" d={d} style="--dl:0ms" />)}
+    <path class="hatch" d={trunk.hatch} style="--dl:300ms" />
+  </g>
+  {branches.map((b) => (
+    <g class="branch" style={`--b:${b.index}`}>
+      {b.edges.map((d) => <path class="stem draw" pathLength="1" d={d} style={`--dl:${700 + b.index * 140}ms`} />)}
+      <path class="hatch" d={b.hatch} style={`--dl:${900 + b.index * 140}ms`} />
+      {b.twigs.map((d) => <path class="stem twig draw" pathLength="1" d={d} style={`--dl:${1300 + b.index * 140}ms`} />)}
+      {b.items.map((it) => (
+        <g transform={rot(it.x, it.y, it.a)}>
+          {it.type === 'bloom' ? (
+            <g class="item bloom" style={`--o:${it.order}`}>
+              {it.shape.petals.map((p, i) => <g transform={`rotate(${p.a})`}><path class="lo" d={p.d} /><path class="lv" d={it.shape.rib[i].d} /></g>)}
+              <path class="lv" d={it.shape.stamens} />
+              <circle class="lo" r={it.shape.centre} cx="0" cy="0" />
+            </g>
+          ) : (
+            <g class="item leaf" style={`--o:${it.order}`}>
+              <path class="lo" d={it.shape.outline} />
+              <path class="lv" d={it.shape.veins} />
+              {it.shape.hatch && <path class="lh" d={it.shape.hatch} />}
+            </g>
+          )}
+        </g>
+      ))}
+    </g>
+  ))}
+</svg>

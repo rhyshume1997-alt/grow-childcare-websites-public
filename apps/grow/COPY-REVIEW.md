@@ -42,6 +42,6 @@ About, footer and contact show these from the register, flagged: role as parent 
 
 No approved photographs exist. Every photo slot says "Approved photograph to come". No images of children, no staff, no stock. Needed from the client: genuine, consented images for each service (see `FACTS-NEEDED.md`).
 
-## 6. Typography question
+## 6. Typography and palette (revision 2)
 
-Lesley likes the existing Grow type. The live page loads **Quicksand** (body and headings), **Italiana** (the wordmark style) plus Cabin and Libre Baskerville. I kept Quicksand throughout and Italiana for the "Grow" wordmark only. **Please confirm which of these she means.** Italiana is thin and decorative, so it's used large and in one place.
+The brief asked to inspect the original Grow typography before deciding. On the live site, **Libre Baskerville sets the "Grow Childcare" wordmark itself**, Italiana the old H1, Gentium Basic the section headings and Quicksand the body. So revision 2 uses **Libre Baskerville for headings** (back to the original) and **Spectral for text, navigation and buttons** (proposed). Quicksand and Italiana are removed. **Please confirm with Lesley** that Libre Baskerville is the face she means. Fonts and palette are proposals, not client approved. Details in `DESIGN-NOTES.md`.

@@ -29,42 +29,100 @@ test.describe('service routes are always reachable', () => {
   });
 });
 
+test.describe('hero composition', () => {
+  test('mobile: both service links and the whole drawing sit in the first screen, with no scrolling', async ({ browser }) => {
+    for (const [w, h] of [[360, 800], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303/');
+      for (const a of await page.locator('ul.routes a').all()) { const box = await a.boundingBox(); expect(box.y + box.height, `route link inside ${w}x${h}`).toBeLessThanOrEqual(h); }
+      const plant = await page.locator('.hero-plant').boundingBox();
+      expect(plant.y + plant.height, `drawing inside ${w}x${h}`).toBeLessThanOrEqual(h);
+      expect(plant.height).toBeGreaterThan(180);
+      await ctx.close();
+    }
+  });
+  test('desktop: the drawing sits in the right half beside the copy, and the links stay left', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('http://127.0.0.1:4303/');
+    const copy = await page.locator('.hero-copy').boundingBox(); const art = await page.locator('.hero-plant').boundingBox();
+    expect(art.x).toBeGreaterThan(copy.x + copy.width - 40);
+    expect(art.x + art.width).toBeLessThanOrEqual(1440);
+    await ctx.close();
+  });
+});
+
 test.describe('growth illustration', () => {
-  test('one branch per service, so adding a service adds a branch', async ({ page }) => {
-    await page.goto('/our-services');
-    if ((await page.viewportSize()).width >= 768) await expect(page.locator('.growth-wide path.branch')).toHaveCount(SERVICES.length);
-    await expect(page.locator('.growth-wide')).toHaveAttribute('aria-hidden', 'true');
-  });
-
-  test('draws once: hidden before first view, complete after, and does not replay', async ({ page }) => {
-    test.skip((await page.viewportSize()).width < 768, 'SVG branches are the desktop form');
+  test('one branch per service, so adding a service adds a branch, and it is hidden from assistive technology', async ({ page }) => {
     await page.goto('/');
-    const hidden = () => page.locator('.growth-wide').evaluate((el) => { const m = getComputedStyle(el).clipPath.match(/inset\(([^)]*)\)/); return m ? parseFloat(m[1].split(/\s+/)[2]) > 0 : false; });
-    expect(await hidden()).toBe(true); // not yet in view
-    await page.locator('.growth').scrollIntoViewIfNeeded();
-    await expect(page.locator('.growth')).toHaveClass(/is-drawn/);
-    await expect.poll(hidden, { timeout: 4000 }).toBe(false);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('.growth').scrollIntoViewIfNeeded();
-    expect(await hidden()).toBe(false); // stays drawn
+    await expect(page.locator('.hero-plant .branch')).toHaveCount(SERVICES.length);
+    await expect(page.locator('.hero-plant')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.sprig')).toHaveCount(SERVICES.length);
   });
 
-  test('reduced motion: shows the finished drawing immediately, nothing runs', async ({ browser }, info) => {
+  test('draws once: animates through the stem, finishes, and does not replay', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__samples = [];
+      document.addEventListener('DOMContentLoaded', () => {
+        const el = document.querySelector('.hero-plant .branch .draw');
+        const t0 = performance.now();
+        const id = setInterval(() => { window.__samples.push(parseFloat(getComputedStyle(el).strokeDashoffset)); if (performance.now() - t0 > 3500) clearInterval(id); }, 50);
+      });
+    });
+    await page.goto('/');
+    await expect(page.locator('.hero-plant')).toHaveClass(/is-drawn/);
+    await page.waitForTimeout(3800);
+    const s = await page.evaluate(() => window.__samples);
+    expect(Math.max(...s), 'starts undrawn').toBeGreaterThan(0.9);
+    expect(s.some((v) => v > 0.05 && v < 0.95), 'passes through partial states').toBe(true);
+    expect(s.at(-1), 'ends complete').toBe(0);
+    expect(await page.evaluate(() => document.querySelectorAll('.hero-plant .item').length)).toBeGreaterThan(20);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.evaluate(() => window.scrollTo(0, 0));
+    expect(await page.locator('.hero-plant .branch .draw').first().evaluate((p) => parseFloat(getComputedStyle(p).strokeDashoffset)), 'does not replay').toBe(0);
+  });
+
+  test('reduced motion: shows the finished drawing immediately and nothing runs', async ({ browser }, info) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
     await page.goto('/');
-    expect(await page.locator('.growth-wide').evaluate((el) => getComputedStyle(el).clipPath)).toBe('none');
+    expect(await page.locator('.hero-plant .draw').first().evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('0px');
+    expect(await page.locator('.hero-plant .item').first().evaluate((p) => getComputedStyle(p).opacity)).toBe('1');
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     await ctx.close();
   });
 
   test('JavaScript off: the drawing shows complete', async ({ browser }, info) => {
-    test.skip(info.project.use.viewport.width < 768);
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
     await page.goto('/');
-    expect(await page.locator('.growth-wide').evaluate((el) => getComputedStyle(el).clipPath)).toBe('none');
+    expect(await page.locator('.hero-plant .draw').first().evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('0px');
+    expect(await page.locator('.hero-plant .item').first().evaluate((p) => getComputedStyle(p).opacity)).toBe('1');
     await ctx.close();
+  });
+});
+
+test.describe('form controls', () => {
+  test('every control has the same width and left edge at 360, 390, 768 and 1440', async ({ browser }) => {
+    for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303/contact');
+      const form = page.locator('form[data-simulated-enquiry]');
+      await expect(form).toHaveAttribute('data-hydrated', 'true');
+      const boxes = [];
+      for (const sel of ['input[name="name"]', 'input[name="email"]', 'select[name="route"]', 'textarea[name="message"]']) boxes.push([sel, await form.locator(sel).boundingBox()]);
+      const ref = boxes[0][1];
+      for (const [sel, b] of boxes) { expect(Math.abs(b.width - ref.width), `${sel} width at ${w}`).toBeLessThanOrEqual(1); expect(Math.abs(b.x - ref.x), `${sel} left edge at ${w}`).toBeLessThanOrEqual(1); }
+      const btn = await form.getByRole('button', { name: /send/i }).boundingBox();
+      expect(Math.abs(btn.x - ref.x), `button left edge at ${w}`).toBeLessThanOrEqual(1);
+      if (w <= 640) expect(Math.abs(btn.width - ref.width), `button full width at ${w}`).toBeLessThanOrEqual(1);
+      expect(ref.x + ref.width, `no overflow at ${w}`).toBeLessThanOrEqual(w);
+      for (const [sel, b] of boxes.slice(0, 3)) expect(b.height, `${sel} tap height`).toBeGreaterThanOrEqual(44);
+      const fs = await form.locator('input[name="name"]').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+      expect(fs, 'at least 16px so iOS does not zoom').toBeGreaterThanOrEqual(16);
+      await ctx.close();
+    }
   });
 });
 
@@ -151,8 +209,8 @@ test('page weight and layout stability are sane', async ({ page }) => {
   const bytes = []; page.on('response', async (r) => { try { bytes.push((await r.body()).length); } catch {} });
   await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('.growth').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(2500);
+  await page.locator('.service').last().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(3500);
   expect(bytes.reduce((a, b) => a + b, 0)).toBeLessThan(500 * 1024);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
 });

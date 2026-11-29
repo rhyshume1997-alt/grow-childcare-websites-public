@@ -17,9 +17,9 @@ try {
   await page.goto('http://127.0.0.1:4303/', { waitUntil: 'networkidle' });
   save('01-header-and-nav', await page.locator('header.site').ariaSnapshot());
   save('02-hero-and-service-routes', await page.locator('section.hero').ariaSnapshot());
-  save('03-growth-illustration-region', '# The .growth wrapper holds the decorative SVG (aria-hidden) and the service list.\n# Expect: the SVG is absent from the tree and every service is a list item with a heading and a link.\n' + await page.locator('.growth').ariaSnapshot());
-  const svgHidden = await page.locator('.growth-wide').getAttribute('aria-hidden');
-  save('03b-growth-svg-aria-hidden', `aria-hidden on the decorative SVG: ${svgHidden}`);
+  save('03-service-sections', '# Each service is a list item with its own heading and link. The decorative drawings (aria-hidden) are absent from the tree.\n' + await page.locator('.service-list').ariaSnapshot());
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('svg.plant')].map((s) => s.getAttribute('aria-hidden')));
+  save('03b-drawings-aria-hidden', `aria-hidden on every botanical drawing (hero plus one per service): ${hidden.join(', ')}`);
   const form = page.locator('form[data-simulated-enquiry]');
   await form.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('form[data-simulated-enquiry]')?.dataset.hydrated === 'true');

@@ -1,6 +1,9 @@
 {
  "lighthouse": "13.6.0",
- "note": "Local build served from loopback, headless Chromium, default Lighthouse mobile (simulated slow 4G, 4x CPU) and desktop presets. Lab data, not field data.",
+ "note": "Local build served from loopback, headless Chromium, default Lighthouse mobile (simulated slow 4G, 4x CPU) and desktop presets. Lab data, not field data. Final build after the typography and illustration revision, with the four above-the-fold fonts preloaded. Only failing binary audit: is-crawlable (previews are noindex).",
+ "failing_binary_audits": [
+  "is-crawlable"
+ ],
  "runs": [
   {
    "run": "404-desktop",
@@ -12,7 +15,7 @@
    "lcp_ms": 201,
    "tbt_ms": 0,
    "cls": 0.0,
-   "transfer_kb": 54
+   "transfer_kb": 128
   },
   {
    "run": "404-mobile",
@@ -20,11 +23,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 752,
-   "lcp_ms": 752,
+   "fcp_ms": 750,
+   "lcp_ms": 750,
    "tbt_ms": 0,
-   "cls": 0.001,
-   "transfer_kb": 54
+   "cls": 0.0,
+   "transfer_kb": 128
   },
   {
    "run": "about-desktop",
@@ -32,11 +35,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 201,
-   "lcp_ms": 201,
+   "fcp_ms": 202,
+   "lcp_ms": 202,
    "tbt_ms": 0,
-   "cls": 0.024,
-   "transfer_kb": 56
+   "cls": 0.0,
+   "transfer_kb": 131
   },
   {
    "run": "about-mobile",
@@ -47,8 +50,8 @@
    "fcp_ms": 751,
    "lcp_ms": 751,
    "tbt_ms": 0,
-   "cls": 0.001,
-   "transfer_kb": 56
+   "cls": 0.0,
+   "transfer_kb": 131
   },
   {
    "run": "contact-desktop",
@@ -56,11 +59,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 203,
-   "lcp_ms": 203,
+   "fcp_ms": 263,
+   "lcp_ms": 263,
    "tbt_ms": 0,
    "cls": 0.0,
-   "transfer_kb": 284
+   "transfer_kb": 359
   },
   {
    "run": "contact-mobile",
@@ -71,8 +74,8 @@
    "fcp_ms": 751,
    "lcp_ms": 751,
    "tbt_ms": 0,
-   "cls": 0.001,
-   "transfer_kb": 284
+   "cls": 0.0,
+   "transfer_kb": 359
   },
   {
    "run": "home-desktop",
@@ -80,11 +83,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 241,
-   "lcp_ms": 241,
+   "fcp_ms": 338,
+   "lcp_ms": 338,
    "tbt_ms": 0,
    "cls": 0.0,
-   "transfer_kb": 69
+   "transfer_kb": 236
   },
   {
    "run": "home-mobile",
@@ -92,11 +95,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 901,
-   "lcp_ms": 901,
-   "tbt_ms": 17,
+   "fcp_ms": 1203,
+   "lcp_ms": 1203,
+   "tbt_ms": 0,
    "cls": 0.0,
-   "transfer_kb": 69
+   "transfer_kb": 236
   },
   {
    "run": "our-services-desktop",
@@ -104,11 +107,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 201,
-   "lcp_ms": 201,
+   "fcp_ms": 284,
+   "lcp_ms": 284,
    "tbt_ms": 0,
-   "cls": 0.0,
-   "transfer_kb": 56
+   "cls": 0,
+   "transfer_kb": 199
   },
   {
    "run": "our-services-mobile",
@@ -116,11 +119,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 751,
-   "lcp_ms": 751,
+   "fcp_ms": 1051,
+   "lcp_ms": 1051,
    "tbt_ms": 0,
-   "cls": 0.0,
-   "transfer_kb": 56
+   "cls": 0,
+   "transfer_kb": 199
   },
   {
    "run": "privacy-desktop",
@@ -128,11 +131,11 @@
    "accessibility": 100,
    "best_practices": 100,
    "seo": 66,
-   "fcp_ms": 201,
-   "lcp_ms": 201,
+   "fcp_ms": 260,
+   "lcp_ms": 260,
    "tbt_ms": 0,
    "cls": 0.0,
-   "transfer_kb": 54
+   "transfer_kb": 129
   },
   {
    "run": "privacy-mobile",
@@ -143,8 +146,8 @@
    "fcp_ms": 750,
    "lcp_ms": 750,
    "tbt_ms": 0,
-   "cls": 0.001,
-   "transfer_kb": 54
+   "cls": 0.0,
+   "transfer_kb": 129
   }
  ]
 }
