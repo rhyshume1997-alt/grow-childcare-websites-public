@@ -8,8 +8,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 
 ## Home
 
-- **Page title:** Wedding Crèche Scotland | Wedding and Event Childcare
-- **Meta description:** Wedding and event childcare across Scotland, built around your celebration. A crèche at your venue, so every little guest has a place on the day.
+- **Page title:** Wedding Crèche Scotland | Wedding Childcare for Your Guests
+- **Meta description:** Childcare for the children at your wedding, across Scotland. Tell us your date and venue and we'll talk through what would work.
 - **H1:** Every little guest deserves a place.(Proposed, awaiting approval)
 - **Paragraph:** Professional wedding and event childcare across Scotland, built around your celebration.(Proposed, awaiting approval)
 - **Link:** Start your enquiry
@@ -105,11 +105,13 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** We'll be in touchBy phone or email, whichever suits you, to hear about your day and your little guests.
 - **List item:** You'll get a planA clear plan for your day, with the moments, the team and the price.
 - **Paragraph:** The full five steps
-- **H2:** Good questions to ask
+- **H2:** Questions couples ask
 - **FAQ question:** Does an enquiry reserve our date?
 - **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.
 - **FAQ question:** Do we need final numbers to get in touch?
 - **FAQ answer:** No. Rough is fine. Tell us what you know and we'll work out the rest together.
+- **FAQ question:** How much does wedding childcare cost?
+- **FAQ answer:** It depends on how many children are coming, their ages, the hours and your venue. Prices aren't published yet. Here's what changes the price.
 - **FAQ question:** Where do you work?
 - **FAQ answer:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **FAQ question:** Is a wedding crèche the same as a wedding nanny?
@@ -136,8 +138,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 
 ## Our childcare
 
-- **Page title:** Wedding Childcare and Mobile Crèche | Wedding Crèche Scotland
-- **Meta description:** How our wedding childcare works: a crèche at your venue, planned around your day. Wedding nanny or crèche, how pricing works, and answers to common questions.
+- **Page title:** Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland
+- **Meta description:** Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover. Then tell us about your day.
 - **List item:** Home
 - **List item:** Our childcare
 - **H1:** Childcare that fits around your day
@@ -163,8 +165,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** You'll get a planA clear written plan with the moments, the team and the price. Whether it's complimentary is still to be agreed: not agreed yet(Proposed, awaiting approval)
 - **List item:** We plan with your venue and familiesOnce you've booked, we'll speak to your venue and to each family.
 - **List item:** We look after the little guestsWe arrive early, set up, welcome the children and hand them back happy at the end.
-- **H2:** Wedding nanny or wedding crèche?
-- **Paragraph:** Couples looking for a wedding nanny sometimes find a crèche is what they need, and the other way round. Both can be excellent. Here's an honest guide.
+- **H2:** Wedding nanny or wedding crèche: which do you need?
+- **Paragraph:** It depends on how many children are coming and how you'd like them looked after. A nanny usually cares for one family. A crèche is a team and a space at your venue for several families. Both can be excellent.
 - **H3:** A wedding nanny
 - **Paragraph:** Often a good fit when:
 - **List item:** You're looking after one family's children, often your own.
@@ -181,8 +183,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **H2:** Where we work
 - **Paragraph:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **Paragraph:** Planning another kind of celebration? Tell us about it and we'll let you know if we can help.
-- **H2:** How pricing works
-- **Paragraph:** Every wedding is different, so your price depends on a few things.
+- **H2:** How much does wedding childcare cost?
+- **Paragraph:** It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day.
 - **List item:** The number of children: Their ages set how many of our team you need.
 - **List item:** The hours: Which parts of the day you'd like covered.
 - **List item:** Your venue: Where it is and how far our team travels.
@@ -201,13 +203,15 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **FAQ answer:** We'll agree meal timings with you and your venue. Allergies and dietary needs are discussed with each family directly, not through this website. **[TO CONFIRM: How children's meals and dietary needs are arranged]**
 - **FAQ question:** Can parents pop in during the day?
 - **FAQ answer:** Of course. Parents can check in whenever they like, and we'll find them if their child needs them. **[TO CONFIRM: Parent visiting arrangements]**
+- **FAQ question:** How far ahead should we get in touch?
+- **FAQ answer:** Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.
 - **FAQ question:** Do you provide wedding nannies?
 - **FAQ answer:** We run a wedding crèche, with a team and a space at your venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.
 - **Paragraph:** Start your enquiry
 
 ## Enquire
 
-- **Page title:** Enquire About Wedding Childcare | Wedding Crèche Scotland
+- **Page title:** Tell Us About Your Day | Wedding Crèche Scotland
 - **Meta description:** Tell us your date, venue and roughly how many children are coming. Not sure of the details yet? That's fine. An enquiry doesn't book anything.
 - **H1:** Tell us about your day.(Proposed, awaiting approval)
 - **Paragraph:** A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.
