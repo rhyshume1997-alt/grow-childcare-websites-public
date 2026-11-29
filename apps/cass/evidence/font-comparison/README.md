@@ -1,6 +1,6 @@
 # Font comparison (evidence only, not part of the site)
 
-Private comparison made before choosing the type, using the real hero headline and lede, a service heading with its information, a paragraph, a school list line and a button. Rendered in Chromium at 760px wide (`comparison-desktop-760.png`) and 320px wide (`comparison-mobile-320.png`), top to bottom:
+Private comparison made before choosing the type, using the real hero headline and lede, a service heading with its information, a paragraph, a school list line and a button. Rendered in Chromium at 760px wide (`comparison-desktop-760.jpg`) and 320px wide (`comparison-mobile-320.jpg`), top to bottom:
 
 | | Headings | Body | Verdict |
 |---|---|---|---|

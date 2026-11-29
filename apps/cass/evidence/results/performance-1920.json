@@ -8,35 +8,35 @@
   "pages": {
     "/": {
       "cls": 0,
-      "lcpMs": 56,
+      "lcpMs": 64,
       "requests": 7,
-      "transferKB": 204.6,
+      "transferKB": 204.9,
       "jsKB": 2.4
     },
     "/our-services": {
       "cls": 0,
-      "lcpMs": 68,
+      "lcpMs": 56,
       "requests": 6,
       "transferKB": 167.1,
       "jsKB": 2.4
     },
     "/holiday-club": {
       "cls": 0,
-      "lcpMs": 48,
+      "lcpMs": 52,
       "requests": 6,
       "transferKB": 143.4,
       "jsKB": 2.4
     },
     "/prices": {
       "cls": 0,
-      "lcpMs": 36,
+      "lcpMs": 40,
       "requests": 6,
       "transferKB": 143.9,
       "jsKB": 2.4
     },
     "/contact-us": {
       "cls": 0,
-      "lcpMs": 52,
+      "lcpMs": 64,
       "requests": 11,
       "transferKB": 375.7,
       "jsKB": 223.3

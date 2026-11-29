@@ -320,6 +320,7 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped }: { ite
         <span className="lr-photo-ring">
           <span className="lr-photo">
             <Silhouette />
+            {(!item.image || failed) && <span aria-hidden="true" className="lr-sample">Sample</span>}
             {item.image && !failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="lr-img" />}
           </span>
         </span>

@@ -1,4 +1,4 @@
-Creative revision on cass/creative-revision (from cass/revision 787adea). Date: 2026-11-29T10:37Z
+Creative revision on cass/creative-revision, rerun after the Sample label. Date: 2026-11-29T10:50Z
 == pnpm test:unit
 # tests 31
 # pass 31
@@ -16,12 +16,12 @@ copy lint: 0 errors, 2 warnings
 seo check: 0 failures
 impeccable safety: 17/17 checks pass
 == pnpm test:e2e (all three apps)
-  120 passed (37.3s)
+  120 passed (39.6s)
 == CASS e2e (cass, lanyard, mobile, widths specs)
   340 skipped
-  390 passed (4.9m)
+  390 passed (5.0m)
 == GROW_APP=cass pnpm gate:impeccable
 > grow-childcare-websites@ gate:impeccable /home/user/grow-childcare-websites
 impeccable gate: 35/35 page-viewport checks pass
 == pnpm check:ownership origin/main
-branch cass/creative-revision: owner CASS builder, 110 files changed
+branch cass/creative-revision: owner CASS builder, 112 files changed

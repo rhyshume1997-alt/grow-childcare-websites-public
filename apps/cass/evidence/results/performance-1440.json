@@ -7,15 +7,15 @@
   },
   "pages": {
     "/": {
-      "cls": 0.009,
-      "lcpMs": 64,
+      "cls": 0,
+      "lcpMs": 60,
       "requests": 7,
-      "transferKB": 204.6,
+      "transferKB": 204.9,
       "jsKB": 2.4
     },
     "/our-services": {
-      "cls": 0,
-      "lcpMs": 60,
+      "cls": 0.001,
+      "lcpMs": 48,
       "requests": 6,
       "transferKB": 167.1,
       "jsKB": 2.4
@@ -29,14 +29,14 @@
     },
     "/prices": {
       "cls": 0,
-      "lcpMs": 48,
+      "lcpMs": 40,
       "requests": 6,
       "transferKB": 143.9,
       "jsKB": 2.4
     },
     "/contact-us": {
       "cls": 0,
-      "lcpMs": 48,
+      "lcpMs": 52,
       "requests": 11,
       "transferKB": 375.7,
       "jsKB": 223.3

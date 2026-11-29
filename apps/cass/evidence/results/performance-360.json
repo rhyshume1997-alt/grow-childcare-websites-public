@@ -8,14 +8,14 @@
   "pages": {
     "/": {
       "cls": 0.006,
-      "lcpMs": 44,
+      "lcpMs": 40,
       "requests": 7,
-      "transferKB": 204.6,
+      "transferKB": 204.9,
       "jsKB": 2.4
     },
     "/our-services": {
-      "cls": 0.007,
-      "lcpMs": 68,
+      "cls": 0,
+      "lcpMs": 36,
       "requests": 6,
       "transferKB": 167.1,
       "jsKB": 2.4
@@ -29,7 +29,7 @@
     },
     "/prices": {
       "cls": 0,
-      "lcpMs": 32,
+      "lcpMs": 36,
       "requests": 6,
       "transferKB": 143.9,
       "jsKB": 2.4
