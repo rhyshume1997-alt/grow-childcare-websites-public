@@ -14,4 +14,4 @@ Per-site assets go in `apps/<site>/ASSET-LICENCES.md`.
 | motion | 14.14.0 (not yet installed) | MIT | Available to builders | 2026-11-28 |
 | Emil Kowalski skills | n/a | MIT | Reference only | 2026-11-28 |
 | 21st.dev components | per component | **Check each one** | Reference | Pending, per use |
-| TeamLanyardRail | unknown | **Unknown: not supplied** | CASS lanyard | Blocked |
+| TeamLanyardRail ("Team Lanyard Rail") by DHxWhy, https://21st.dev/@dhxwhy/components/team-lanyard-rail | port in `apps/cass/src/components/lanyard/` | MIT (**owner-reported**: checked by the project owner on the 21st.dev page, 2026-11-29, as relayed by the CASS builder. The lead could not open 21st.dev to verify. Copyright year still to confirm) | CASS lanyard | 2026-11-29 |

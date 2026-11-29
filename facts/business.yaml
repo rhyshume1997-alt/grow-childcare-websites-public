@@ -347,8 +347,8 @@ cass:
     source: source pack Rev 1, CASS builder.md
   lanyard_component:
     value: TeamLanyardRail
-    status: missing
-    source: prompt received 2026-11-28 (docs/source-pack/original/sources/). Licence and author NOT verified, so it counts as missing for use. Review in docs/discovery/cass/lanyard-review.md.
+    status: unverified
+    source: prompt received 2026-11-28. Licence MIT, author DHxWhy, reported by the owner on 2026-11-29 (D-028). Copyright year still to confirm. Review in docs/discovery/cass/lanyard-review.md.
   # Per-service directory facts, promoted on 2026-11-29 from the CASS builder's apps/cass/src/data/cass-facts.json (D-027).
   # Every value comes from the live site as recorded by the builder. Care Inspectorate and payment references are deliberately absent (held back).
   directory:

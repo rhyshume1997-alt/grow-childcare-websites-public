@@ -19,4 +19,6 @@ These are reported by the detector and **count inside the seven-finding budget**
 
 | `cream-palette` (warning) | CASS | every page, all five viewports (35/35 checks) | The CASS source pack brief specifies "clean cream, sage, fern, forest, muted red accent" | CASS builder, 2026-11-29 | **Proposed. Owner to approve** |
 
-If the owner declines, the palette changes and the warning goes. It's never ignored.
+| `repeating-stripes-gradient` (advisory) | CASS | home page (5 checks), from the lanyard's strap, band and rail textures | Intentional printed-material texture on the optional lanyard interaction | CASS builder, 2026-11-29 | **Proposed. Owner to approve** |
+
+If the owner declines, the palette or texture changes and the finding goes. It's never ignored.

@@ -2,7 +2,7 @@
 
 Source: `docs/source-pack/original/sources/TeamLanyardRail original component prompt.txt`. That's the 21st.dev-style integration prompt, with the component (`team-lanyard-rail.tsx`) and a demo (`demo.tsx`). It was reassembled from four pasted parts. The parts join without gaps (the code runs on continuously across each boundary). The size is 63,356 bytes with normal (LF) line endings, against 64,645 in the manifest. With Windows (CRLF) endings plus a 3-byte UTF-8 byte-order mark, it would be exactly 64,645. So the content looks complete and only the encoding differs (an inference, but an exact fit).
 
-**Status: not integrated. Don't copy it into `apps/cass` until its licence is confirmed** (CASS brief: "Verify licence before reuse; if unavailable, do not integrate it into deliverable production code"). The directory, the static staff list and their own accessible interaction can go ahead without it.
+**Status update 2026-11-29: licence reported as MIT (author DHxWhy) by the owner, so it may be used (D-028). The CASS builder's port is on `cass/lanyard`, with the notice in `apps/cass/THIRD-PARTY-NOTICES.md`.** Original status: not integrated. Don't copy it into `apps/cass` until its licence is confirmed (CASS brief: "Verify licence before reuse; if unavailable, do not integrate it into deliverable production code"). The directory, the static staff list and their own accessible interaction can go ahead without it.
 
 ## Origin and licence
 
