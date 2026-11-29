@@ -8,7 +8,8 @@ export default defineConfig({
   testDir: '.',
   testMatch: /.*\.spec\.mjs/,
   outputDir: path.join(REPO, 'test-results/wedding-interactions'),
-  reporter: [['list'], ['json', { outputFile: path.join(REPO, 'apps/wedding-creche/docs/evidence/interactions-results.json') }]],
+  // Results go to the ignored reports/ folder, so CI runs never change tracked files. Copy into docs/evidence/ when updating the evidence.
+  reporter: [['list'], ['json', { outputFile: path.join(REPO, 'reports/wedding-interactions/results.json') }]],
   retries: 0,
   use: { baseURL: 'http://127.0.0.1:4301', trace: 'off', locale: 'en-GB' },
   webServer: { command: 'node packages/testing/scripts/static-server.mjs apps/wedding-creche/dist 4301', cwd: REPO, url: 'http://127.0.0.1:4301/', reuseExistingServer: true },
