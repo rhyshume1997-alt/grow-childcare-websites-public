@@ -8,7 +8,7 @@ This reconciles the 13-file plan (`docs/plan/`) with source pack Rev 1. It doesn
 | Layout | `apps/wedding-creche` (the documented equivalent of `apps/wedding`), `apps/cass`, `apps/grow`. `packages/*` hold behaviour only. `facts/` is the sanitised source of truth | Built |
 | Framework | Astro 7.4.13 static output. React 19 islands only where needed (enquiry form now, TeamLanyardRail later) | Built |
 | Deployments | Three independent Vercel projects, root directory `apps/<site>`. **Not created.** The commercial plan, client ownership and permissions are still to confirm (`get_team` doesn't show the plan tier) | Pending owner |
-| Preview protection | Before any preview is deployed: Vercel Deployment Protection (password or Vercel Authentication) **and** noindex. `vercel.json` already sends `X-Robots-Tag: noindex` and disables `main` deployments. Protection is a project setting, so it's applied when projects are created | Pending, gate for the first preview |
+| Preview protection | Before any preview is deployed: Vercel Authentication (included; paid Password Protection is not used, D-029) **and** noindex. `vercel.json` already sends `X-Robots-Tag: noindex` and disables `main` deployments. Protection is a project setting, so it's applied when projects are created | Pending, gate for the first preview |
 | Domains, email, DNS | Unchanged. CASS and Grow stay on GoDaddy until an authorised migration | Fixed |
 | Facts | `facts/business.yaml`: 46 facts, 0 verified. The production guard only fails on facts actually **rendered** through `<Fact>`. Unused facts never block a build | Built |
 | Enquiries | Simulated routing (`facts/routing.yaml`, `mode: simulated`). Synthetic data. No email, storage or follow-up. No children's personal data collected | Built |

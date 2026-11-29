@@ -103,5 +103,6 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
   - `git.deploymentEnabled.main = false`, so nothing deploys from `main`
   - `X-Robots-Tag: noindex` on every path
   - security headers
-- **Before any preview deploy:** Deployment Protection (password or Vercel Authentication) must be on. noindex alone isn't enough.
+- **Before any preview deploy:** Vercel Authentication (included in the plan) must be on. noindex alone isn't enough. Password Protection is a paid add-on and is **not used** (D-029).
+- **Costs (owner rule, permanent, D-029):** never enable a paid feature, subscription, infrastructure upgrade or extra service without the owner's explicit approval, however small the cost. Always check the included alternatives first.
 - Still to confirm: the commercial account (the Hobby plan isn't for commercial use), who owns it, and Deployment Protection on previews. **No projects have been created.**
