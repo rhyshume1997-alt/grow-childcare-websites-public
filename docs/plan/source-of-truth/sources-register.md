@@ -24,7 +24,7 @@ Every claim on any site must trace back to a row here, through `business.yaml`.
 | M-009 | Brand assets: logos, existing colours, fonts and their licences | All | Identity |
 | M-010 | Wedding Crèche evidence: events, venues, permissioned testimonials | Wedding builder | Trust content |
 | M-011 | Definition of The Little Guest Experience and the complimentary plan | Wedding builder | Offer content |
-| M-012 | Formal requirements, contract and deposit | Everyone | Production work |
+| M-012 | Formal requirements and client approval | Everyone | Production work |
 | M-013 | ChatGPT creative and commercial documents, if any exist beyond the brief | Builders | Creative alignment |
 
 ## Handling rules

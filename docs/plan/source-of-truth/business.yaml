@@ -19,12 +19,6 @@ meta:
   last_reviewed: 2026-11-28
 
 commercial:
-  package_price_gbp:
-    value: 3500
-    status: proposed
-    source: project owner brief, 2026-11-28 ("discussed package")
-    verified: null
-    note: Internal only. Never rendered on any site. Contract, deposit and formal requirements outstanding.
   scope_summary:
     value: Wedding Crèche Scotland new site; CASS update; Grow Childcare update
     status: proposed

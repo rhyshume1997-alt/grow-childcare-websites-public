@@ -8,12 +8,10 @@ This is the shared source of truth for **what's agreed**. Business facts live in
 |---|---|
 | Client approval | Outstanding |
 | Formal requirements | Outstanding |
-| Contract | Outstanding |
-| Deposit | Outstanding |
 | Private design prototypes | **Permitted** |
 | Production changes, live integrations, payments, launches, DNS, live email | **Not authorised** |
 
-## In scope (proposed, the agreed fixed price across all three)
+## In scope (proposed)
 
 1. **Wedding Crèche Scotland:** new website.
 2. **CASS:** update of the existing website, preserving useful content and search visibility.

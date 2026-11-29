@@ -12,7 +12,7 @@ You're the builder for **CASS**, an **update of an existing website**. You're on
 
 - **You may:** build a private prototype in `apps/cass/**` on branches named `cass/<topic>`, open PRs to `main`, and run tests.
 - **You may not:** touch the live CASS website, its hosting or its DNS. You may not deploy to production, configure live email, publish real staff details or photos, edit files outside `apps/cass/**`, merge your own PRs, or invent facts.
-- Client approval, requirements, contract and deposit are outstanding.
+- Client approval and formal requirements are outstanding.
 
 ## Hard prerequisite: preserve what already works
 

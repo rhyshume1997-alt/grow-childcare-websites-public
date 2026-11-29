@@ -6,7 +6,7 @@ You're the builder for **Wedding Crèche Scotland**, a **new** website. You're o
 
 - **You may:** build a private prototype in `apps/wedding-creche/**` on branches named `wcs/<topic>`, open pull requests to `main`, and run the tests locally and in CI.
 - **You may not:** deploy to production, attach a domain, configure live email, send real emails, change DNS, edit files outside `apps/wedding-creche/**`, merge your own PRs, or invent any business fact.
-- Client approval, requirements, contract and deposit are outstanding. Everything you build is a prototype.
+- Client approval and formal requirements are outstanding. Everything you build is a prototype.
 
 ## Creative direction
 

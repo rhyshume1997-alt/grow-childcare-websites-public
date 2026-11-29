@@ -12,11 +12,11 @@
 | DEP-4 | Lanyard React component, with origin and licence (M-002) | Project owner | CASS lanyard |
 | DEP-5 | CASS and Grow live domains, and network access to them from this environment (or a crawl run elsewhere) | Project owner | URL baselines, content keep lists |
 
-### Blocking production (needs client approval, contract and deposit first)
+### Blocking production (needs client approval first)
 
 | ID | Dependency | Owner |
 |---|---|---|
-| DEP-6 | Signed contract, deposit and formal requirements | Client and project owner |
+| DEP-6 | Client approval and formal requirements | Client and project owner |
 | DEP-7 | Search Console access for CASS and Grow (read-only is enough) | Client |
 | DEP-8 | Business facts pack, verified (M-006) | Client |
 | DEP-9 | Staff list, photos and written consent (M-007) | Client |
@@ -53,7 +53,7 @@ Every dependency's licence gets recorded before use.
 - **O-5.** Where's the lanyard component? Is it from a library (if so, which one and under what licence) or custom?
 - **O-6.** Do ChatGPT's creative direction or positioning notes exist as documents beyond your summary? If so, please supply them so builders work from the same text.
 - **O-7.** Who reviews the prototypes before the client sees them: you, ChatGPT, or both? In what order?
-- **O-8.** Does the the agreed fixed price cover hosting, email and analytics running costs, content writing, photography and post-launch monitoring? Or are those billed separately?
+- **O-8.** Does the agreed scope cover hosting, email and analytics running costs, content writing, photography and post-launch monitoring? Or are those billed separately?
 - **O-9.** Can you allow this environment to reach the existing CASS and Grow domains once they're known?
 
 ### For the client (via you)
@@ -80,7 +80,7 @@ Every dependency's licence gets recorded before use.
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Migration loses existing CASS or Grow rankings | High | Baseline first, URL-for-URL redirects, launch Wedding Crèche targets before Grow redirects, 8 weeks of monitoring |
-| Scope creep against a fixed the agreed fixed price | High | Written scope (`scope.md`). Follow-up automation and 3D lanyard costs agreed separately |
+| Scope creep against the agreed scope | High | Written scope (`scope.md`). Follow-up automation and 3D lanyard costs agreed separately |
 | Unverified facts reach production | High | Facts guard fails the build |
 | Lanyard component is heavy (WebGL or physics) or has an unsuitable licence | Medium | Static staff list is the default, island lazy-loaded, licence checked before use |
 | Staff or child images published without consent | High | Consent recorded in facts before use. Placeholders until then |

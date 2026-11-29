@@ -1,6 +1,6 @@
 # Explicit prototype scope
 
-Status: the owner has approved limited private design prototypes. Client acceptance, formal scope, contract and deposit are outstanding. Commercial context: the agreed fixed price discussed for three sites. . Hosting, ongoing care, third-party costs, photography production and additional scope aren't included.
+Status: the owner has approved limited private design prototypes. Client acceptance and formal scope are outstanding. Hosting, ongoing care, third-party costs, photography production and additional scope aren't included.
 
 ## In scope for the private prototypes
 
@@ -12,7 +12,7 @@ Status: the owner has approved limited private design prototypes. Client accepta
 
 All three include: the shared SEO foundations, the simulated enquiry, analytics events with no provider, the gates in `docs/standards/technical-standards.md`, screenshots at 360, 390, 768, 1440 and 1920, a separate copy review per site, and a list of missing facts and exclusions.
 
-## Not in scope (needs approval, and in most cases the contract)
+## Not in scope (needs client approval)
 
 - Real email, Turnstile keys, analytics provider, Search Console connection
 - Deployments of any kind, until projects exist with access protection

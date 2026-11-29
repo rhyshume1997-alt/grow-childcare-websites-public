@@ -10,7 +10,7 @@ The plan files in this folder are preserved as written, apart from the confident
 | Hosting | Vercel or alternative, plan tier to check | Vercel, subject to confirming the commercial account and permissions | Owner |
 | Viewports | 390, 768, 1280 | **360, 390, 768, 1440, 1920** | Owner |
 | Enquiries | Mock mode | **Simulated routing only** (`facts/routing.yaml`). No automatic follow-ups in the initial prototype | Owner |
-| Costs | Questioned (O-8) | Hosting, ongoing care, photography production and additional functionality **are not included** in the the agreed fixed price | Owner |
+| Costs | Questioned (O-8) | Hosting, ongoing care, photography production and additional functionality **are not included** in the agreed scope | Owner |
 | Branch prefixes | `wcs/`, `cass/`, `grow/` | `wedding/`, `cass/`, `grow/` | Lead, scaffold |
 | CASS domain | Unknown | `clarkstonafterschool.com` (live, GoDaddy) | Owner and discovery |
 | Grow domain | Unknown | `growchildcare.co.uk` (live, GoDaddy). Ownership still to confirm | Owner and capture |
@@ -28,7 +28,6 @@ The plan files in this folder are preserved as written, apart from the confident
 | Follow-up later | Cancellation controls | One follow-up at most, with cancellation on response, deduplication, retention, kill switch and audited delivery | Source pack |
 | Wedding pages | Home, How it works, LGE, Venues, FAQs, Enquire, Privacy | Home, Our childcare, Enquire, approved policies (source pack wins) | Source pack |
 | Grow identity | Simple parent brand | "Room to Grow", "Growing with families" (proposed) | Source pack |
-| Commercial | the agreed fixed price | Plus: not VAT registered | Source pack |
 | Private discovery | n/a | Never committed. Sanitised facts only | Source pack |
 
 ## Conflicts between sources (owner to decide)

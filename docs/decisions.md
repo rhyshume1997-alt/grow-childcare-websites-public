@@ -13,7 +13,7 @@ Never edit a past row. Supersede it with a new one.
 | D-007 | 2026-11-28 | Planning files never committed to the public Rhyshume repo | Done | Lead |
 | D-008 | 2026-11-28 | Impeccable 4.12.0 pinned. Telemetry off. Live mode banned, with `IMPECCABLE_LIVE_COPY_AGENT=off` forced by the guard and checked by a behavioural test | Done | Lead |
 | D-009 | 2026-11-28 | Viewports 360, 390, 768, 1440, 1920 | Approved | Owner |
-| D-010 | 2026-11-28 | Hosting, ongoing care, photography production and additional functionality not included in the the agreed fixed price | Approved | Owner |
+| D-010 | 2026-11-28 | Hosting, ongoing care, photography production and additional functionality not included in the agreed scope | Approved | Owner |
 | D-011 | 2026-11-28 | Branch prefixes `wedding/`, `cass/`, `grow/`. Lead uses `lead/` | Proposed | Lead |
 | D-012 | 2026-11-28 | Keep all five CASS URLs exactly | Proposed (from CASS discovery) | Lead |
 | D-013 | 2026-11-28 | Grow overlap: option A recommended, decision after Search Console and SEO research | Proposed | Lead |

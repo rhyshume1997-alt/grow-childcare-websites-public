@@ -19,7 +19,7 @@
 | Reading the **public** CASS and Grow websites to build URL inventories | Read-only, polite crawl rate, once the domains are known and network access is allowed |
 | Impeccable, axe and Lighthouse runs on previews | Telemetry off |
 
-## Not without client approval (and, where noted, contract and deposit)
+## Not without client approval
 
 - Anything on the live CASS or Grow sites, their hosting, CMS or DNS.
 - Search Console: requesting or using access is the client's grant to give.
@@ -31,4 +31,4 @@
 - Any statement of registration, inspection grade, qualifications, years of experience, numbers of events, prices, or testimonials.
 - Redirects, URL removals or content removals on existing sites.
 - Analytics on live domains. Any automatic follow-up.
-- Production deploys and launch (these also need the contract and deposit).
+- Production deploys and launch.

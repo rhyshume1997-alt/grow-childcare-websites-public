@@ -12,7 +12,7 @@ You're the builder for **Grow Childcare**, an **update of an existing website** 
 
 - **You may:** build a private prototype in `apps/grow/**` on branches named `grow/<topic>`, open PRs to `main`, and run tests.
 - **You may not:** touch the live Grow website, hosting or DNS. You may not deploy to production, configure live email, edit outside `apps/grow/**`, merge your own PRs, invent facts, or remove or redirect any existing URL without a recorded decision.
-- Client approval, requirements, contract and deposit are outstanding. The parent-brand relationship itself is **unverified**.
+- Client approval and formal requirements are outstanding. The parent-brand relationship itself is **unverified**.
 
 ## Creative direction
 

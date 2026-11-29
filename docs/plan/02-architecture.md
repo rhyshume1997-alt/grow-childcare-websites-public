@@ -44,14 +44,14 @@ lm-childcare-sites/
 | Consistent SEO, forms, a11y and test standards | One copy, enforced in one CI | Copies drift, or a fourth "shared" repo plus versioning |
 | Three parallel builder sessions | Path ownership keeps them apart (see 05) | Natural separation, but shared fixes need three PRs |
 | Cross-site links (Grow to both children) | One registry in `packages/config` | Hand-maintained in three places |
-| Cost to run for a the agreed fixed price package | One CI and one dependency tree | Triple the maintenance |
+| Cost to run for a small three-site project | One CI and one dependency tree | Triple the maintenance |
 | Handing a single site to someone else later | Harder, but the app folder can be split out | Easy |
 
 The handover point is the one real cost. It's mitigated by keeping each `apps/*` self-contained: its own `package.json`, its own deploy config, and shared packages consumed as workspace dependencies that can be vendored if a site is ever split out.
 
 ### Why not reuse the `Rhyshume` repository
 
-It's public, it's Rhys's own business site, and its tooling (preview generator, client workbook) has nothing to do with this project. Client commercial details and unverified business facts mustn't sit in a public repository.
+It's public, it's Rhys's own business site, and its tooling (preview generator, client workbook) has nothing to do with this project. Private client details and unverified business facts mustn't sit in that repository.
 
 ## 2. Framework: Astro, static first
 

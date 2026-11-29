@@ -104,4 +104,5 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
   - `X-Robots-Tag: noindex` on every path
   - security headers
 - **Before any preview deploy:** Deployment Protection (password or Vercel Authentication) must be on. noindex alone isn't enough.
+- **Public repository (owner rule, 2026-11-29):** this repo is public. Never commit pricing or commercial terms, VAT status, contract or deposit details, personal email addresses, private discovery or meeting notes, keys or passwords. Prices the client already publishes on her own live sites may stay, with their source marked.
 - Still to confirm: the commercial account (the Hobby plan isn't for commercial use), who owns it, and Deployment Protection on previews. **No projects have been created.**

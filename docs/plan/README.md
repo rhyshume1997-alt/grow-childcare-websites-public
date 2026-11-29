@@ -2,7 +2,7 @@
 
 Status: **draft for project owner review, 2026-11-28.** Planning only. Nothing has been built, deployed, merged or configured.
 
-These files are deliberately **not committed**. `rhyshume1997-alt/Rhyshume` is a public repository, and this plan contains client commercial details. They're listed in `.git/info/exclude`, which is local only. They'll move into the new private project repo once it exists. They vanish when this cloud container is reclaimed, so download them or approve the repo soon.
+These files are deliberately **not committed**. `rhyshume1997-alt/Rhyshume` is a public repository, and this plan contains client details that must not be public. They're listed in `.git/info/exclude`, which is local only. They'll move into the new private project repo once it exists. They vanish when this cloud container is reclaimed, so download them or approve the repo soon.
 
 | File | Deliverable |
 |---|---|
@@ -26,4 +26,4 @@ These files are deliberately **not committed**. `rhyshume1997-alt/Rhyshume` is a
 3. **Lead captures URL baselines** for CASS and Grow (needs domains and network access).
 4. **Three builder sessions start in parallel** on private prototypes, each from its brief.
 5. **Prototype review:** you, ChatGPT and the gates. Then client review.
-6. After client approval, contract and deposit: content and facts verification, then production build, migration plan and launch approvals.
+6. After client approval: content and facts verification, then production build, migration plan and launch approvals.
