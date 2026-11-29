@@ -6,6 +6,8 @@ What was decided and why. Nothing here is client approved. Final visual sign-off
 
 Fonts and palette are **proposals, not client approved.** The owner supplied the five colours. The builder chose the type.
 
+**Departure from the source pack brief.** That brief named Manrope and DM Sans and a cream, sage, fern, forest and muted-red palette. The owner's revision brief replaces both, and takes precedence. The type and colour here are owner-directed and proposed, not client approved (the lead logs this as reconciliation item X8). Cumulative font weight is 109 KB (two weight-only latin woff2 files, preloaded). Lab layout shift and paint were re-measured after the swap: CLS at most 0.027, LCP at most 60 ms, in `evidence/results/performance-*.json`. The `cream-palette` detector warning still fires on linen. It is counted, not ignored.
+
 - **Feel:** warm, established and trustworthy. A school age service for parents at pick-up time, so plain and quick to read, not a nursery and not newspaper styling. No illustrations, cartoon children, teddy bears, rainbows or primary colours.
 - **Palette** (`src/styles/site.css`, contrast computed with the WCAG formula):
 
