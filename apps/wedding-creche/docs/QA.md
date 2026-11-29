@@ -145,7 +145,7 @@ Every gate was rerun afterwards, with the same results:
 - copy lint clean;
 - SEO check clean for Wedding Crèche.
 
-The lead then asked for a rebase onto `lead/scaffold`. The branch was rebased onto `eddcecb` and pushed with `--force-with-lease` at the lead's request.
+The lead then asked for a rebase onto `lead/scaffold`. The rebased history (on `eddcecb`) is on the branch `wedding/review-fixes`. The force-push to `wedding/foundation` was blocked as destructive in this session, so that branch is unchanged at `c0e4dee`. Moving it is the owner's call.
 
 ## Update: lead review fixes (29 November 2026, rebased onto lead/scaffold eddcecb)
 
