@@ -1,0 +1,159 @@
+---
+// Our childcare. Owned by the Wedding Crèche builder. Proposed copy, awaiting client approval.
+import Base from '../layouts/Base.astro';
+import Fact from '@grow/facts/Fact.astro';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../site.mjs';
+const site = getSite(SITE_KEY);
+const provider = { '@type': 'Organization', name: site.name };
+---
+<Base path="/our-childcare" title="Wedding Childcare and Mobile Crèche | Wedding Crèche Scotland"
+  description="How our wedding childcare works: a crèche at your venue, planned around your day. Wedding nanny or crèche, how pricing works, and answers to common questions."
+  jsonLd={[
+    jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: 'A crèche at your wedding or event venue, planned around your day.', provider }),
+    jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/' }, { name: 'Our childcare', path: '/our-childcare' }]),
+  ]}>
+
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
+      <h1 id="page-title">Childcare that fits around your day</h1>
+      <div class="flourish" aria-hidden="true"><span></span></div>
+      <p class="lede">A crèche at your venue, so the children can be part of your wedding and you don't have to manage them.</p>
+    </div>
+  </section>
+
+  <section class="section flush-top" id="little-guest-experience" aria-labelledby="lge-title">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 class="section-title" id="lge-title"><Fact path="wedding_creche.signature_offer_name" /></h2>
+        <p>The name we'd like to give the way we look after your little guests on the day. What it includes still needs to be agreed, so nothing is listed here yet.</p>
+      </div>
+      <div class="trust-placeholders">
+        <p class="placeholder-card"><strong>What's included</strong>To be agreed with the client. Nothing is promised until it is.</p>
+        <p class="placeholder-card"><strong>Complimentary personalised childcare plan</strong><Fact path="wedding_creche.complimentary_childcare_plan" placeholder="Proposed only. No terms agreed" /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="provide-title">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 class="section-title" id="provide-title">What we bring to your venue</h2>
+        <p>We bring the people, the plan and the play. Your venue provides the room.</p>
+        <p class="inline-cta"><a class="btn btn-quiet" href="/enquire">Tell us about your day</a></p>
+      </div>
+      <div class="service-card provide-sheet">
+        <h3>The plan</h3>
+        <ul>
+          <li data-verify="How staff numbers are worked out"><strong>A childcare team</strong>Staff numbers planned around how many children are coming and how old they are.</li>
+          <li data-verify="What set-up and equipment are brought to each venue"><strong>A welcoming space</strong>A crèche room set up before your guests arrive, with play, a calm corner and room to rest.</li>
+          <li><strong>The moments you choose</strong>The ceremony, the meal, the speeches, the evening. One part of the day or all of it.</li>
+          <li data-verify="Whether a little guests' table is offered, and what it includes"><strong>A table of their own</strong>If you'd like the children at the meal, one of our team can sit with them.</li>
+          <li><strong>A plan with your venue</strong>The room, the timings and the practical details, agreed with your venue coordinator.</li>
+          <li data-verify="How and when family information is collected and who holds it"><strong>Each family, directly</strong>Needs, allergies and routines are discussed with each family directly, never through this website.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head centre">
+        <h2 class="section-title" id="process-title">How it works</h2>
+        <p class="lede">Five steps, and the childcare is off your list.</p>
+      </div>
+      <ol class="order">
+        <li><h3>Tell us about your day</h3><p>Our short RSVP asks for your date, venue and a rough idea of the children coming. Not sure about some of it? Say so.</p></li>
+        <li><h3>We'll be in touch</h3><p data-verify="Usual reply time">By phone or email, whichever suits you, to talk about your day and the parts you'd like covered.</p></li>
+        <li><h3>You'll get a plan</h3><p>A clear written plan with the moments, the team and the price. Whether it's complimentary is still to be agreed: <Fact path="wedding_creche.complimentary_childcare_plan" placeholder="not agreed yet" /></p></li>
+        <li><h3>We plan with your venue and families</h3><p>Once you've booked, we'll speak to your venue and to each family.</p></li>
+        <li><h3>We look after the little guests</h3><p>We arrive early, set up, welcome the children and hand them back happy at the end.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" id="nanny-or-creche" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" id="compare-title">Wedding nanny or wedding crèche?</h2>
+        <p class="lede">Couples looking for a wedding nanny sometimes find a crèche is what they need, and the other way round. Both can be excellent. Here's an honest guide.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-col">
+          <h3>A wedding nanny</h3>
+          <p class="compare-lead">Often a good fit when:</p>
+          <ul>
+            <li>You're looking after one family's children, often your own.</li>
+            <li>You'd like one person with the children throughout the day.</li>
+            <li>The children are staying close to their parents, like in a hotel room nearby.</li>
+            <li>There are only a few children to look after.</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h3>A wedding crèche</h3>
+          <p class="compare-lead">Often a good fit when:</p>
+          <ul>
+            <li>Several families are bringing children of different ages.</li>
+            <li>You'd like a space at the venue set up for play and rest.</li>
+            <li>You'd like a team, with numbers planned around the children coming.</li>
+            <li>You'd like the children to share the day together.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="compare-note">We're a wedding crèche. If a nanny would suit your day better, we'll tell you so. Not sure? <a href="/enquire">Tell us about your day</a> and we'll help you work it out.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="coverage-title">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2 class="section-title" id="coverage-title">Where we work</h2>
+        <p>Our service area is being confirmed: <Fact path="wedding_creche.service_area" placeholder="area to be supplied" /></p>
+        <p>Planning another kind of celebration? <a href="/enquire">Tell us about it</a> and we'll let you know if we can help.</p>
+      </div>
+      <div>
+        <h2 class="section-title" id="pricing-title">How pricing works</h2>
+        <p class="lede lede-gap">Every wedding is different, so your price depends on a few things.</p>
+        <ul class="pricing-list" aria-labelledby="pricing-title">
+          <li><strong>The number of children</strong><span>Their ages set how many of our team you need.</span></li>
+          <li><strong>The hours</strong><span>Which parts of the day you'd like covered.</span></li>
+          <li><strong>Your venue</strong><span>Where it is and how far our team travels.</span></li>
+          <li><strong>Any extras</strong><span>Agreed with you in your plan.</span></li>
+        </ul>
+        <p class="placeholder-card price-note" data-verify="Whether prices are published on the new site (client decision)">Prices aren't shown yet. Whether to publish them is the client's decision.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="questions" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head centre"><h2 class="section-title" id="faq-title">Questions couples ask us</h2></div>
+      <div class="faqs">
+        <details class="faq" data-faq="reserve"><summary>Does an enquiry reserve our date?</summary>
+          <div class="faq-body"><p>No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.</p></div></details>
+        <details class="faq" data-faq="numbers"><summary>Do we need final numbers to get in touch?</summary>
+          <div class="faq-body"><p>No. Rough is fine. Tell us what you know and we'll work out the rest together.</p></div></details>
+        <details class="faq" data-faq="ages"><summary>What ages do you look after?</summary>
+          <div class="faq-body" data-verify="Youngest and oldest ages accepted"><p>The age range is being confirmed. Tell us the ages of your little guests in your RSVP and we'll let you know.</p></div></details>
+        <details class="faq" data-faq="staff"><summary>How many staff will there be?</summary>
+          <div class="faq-body" data-verify="How staff numbers are worked out"><p>That depends on how many children are coming and how old they are. It's set out in your plan.</p></div></details>
+        <details class="faq" data-faq="food"><summary>What about food and allergies?</summary>
+          <div class="faq-body" data-verify="How children's meals and dietary needs are arranged"><p>We'll agree meal timings with you and your venue. Allergies and dietary needs are discussed with each family directly, not through this website.</p></div></details>
+        <details class="faq" data-faq="parents"><summary>Can parents pop in during the day?</summary>
+          <div class="faq-body" data-verify="Parent visiting arrangements"><p>Of course. Parents can check in whenever they like, and we'll find them if their child needs them.</p></div></details>
+        <details class="faq" data-faq="nanny"><summary>Do you provide wedding nannies?</summary>
+          <div class="faq-body"><p>We run a wedding crèche, with a team and a space at your venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.</p></div></details>
+      </div>
+      <p class="faq-more"><a class="btn" href="/enquire">Start your enquiry</a></p>
+    </div>
+  </section>
+
+  <script>
+    import { track } from '@grow/analytics';
+    document.querySelectorAll<HTMLDetailsElement>('details[data-faq]').forEach((d) => d.addEventListener('toggle', () => {
+      if (d.open) track('disclosure_opened', { item: d.dataset.faq ?? '', where: 'faq' });
+    }));
+  </script>
+</Base>

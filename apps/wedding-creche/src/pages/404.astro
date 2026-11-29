@@ -1,7 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base path="/404" title="Wedding Crèche | Page not found" description="We couldn't find that page." noindex>
-  <h1>We couldn't find that page</h1>
-  <p data-contact-fallback>It may have moved. <a href="/">Go to the home page</a>.</p>
+<Base path="/404" title="Page Not Found | Wedding Crèche Scotland" description="This page has wandered off. Head back to the home page to find wedding and event childcare." noindex>
+  <section class="page-hero notfound" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 id="page-title">This seat seems to be empty</h1>
+      <p class="lede">The page you're looking for has moved or never existed. Let's get you back to the celebration.</p>
+      <div class="placecard" aria-hidden="true"><span class="placecard-face"><span class="kicker">Reserved for</span><span class="placecard-name">&nbsp;</span></span></div>
+      <div class="sign-actions">
+        <a class="btn" href="/">Back to the home page</a>
+        <a class="btn btn-quiet" href="/enquire">Start your enquiry</a>
+      </div>
+    </div>
+  </section>
 </Base>

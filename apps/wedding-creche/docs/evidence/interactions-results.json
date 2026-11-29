@@ -1,0 +1,728 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/grow-childcare-websites/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "apps/wedding-creche/tests/playwright.config.mjs"
+    ],
+    "configFile": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/playwright.config.mjs",
+    "rootDir": "/home/user/grow-childcare-websites/apps/wedding-creche/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results/wedding-interactions",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/user/grow-childcare-websites/apps/wedding-creche/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results/wedding-interactions",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "phone",
+        "name": "phone",
+        "testDir": "/home/user/grow-childcare-websites/apps/wedding-creche/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.mjs/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/user/grow-childcare-websites/apps/wedding-creche/docs/evidence/interactions-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 2,
+    "webServer": {
+      "command": "node packages/testing/scripts/static-server.mjs apps/wedding-creche/dist 4301",
+      "cwd": "/home/user/grow-childcare-websites",
+      "url": "http://127.0.0.1:4301/",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "interactions.spec.mjs",
+      "file": "interactions.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the welcome message and enquiry button are on screen straight away, with no animation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:07.737Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-2862daa7784be5a44916",
+          "file": "interactions.spec.mjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "seating board: arrows, Home and End move and select; Tab goes into the open panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 245,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.068Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-05bd2cc7d96462f23d57",
+          "file": "interactions.spec.mjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "seating board: a tap selects, and the chosen card and its detail are on screen together",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "touch test runs on the phone project",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 46,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 48,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.337Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "touch test runs on the phone project",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 46,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-5f64ab1b4f1715e04ff2",
+          "file": "interactions.spec.mjs",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "without JavaScript all six moments and all six keepsakes are readable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.409Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-372f98d49e55ee84adad",
+          "file": "interactions.spec.mjs",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "every unconfirmed fact shows its status flag, and missing facts never show a value",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 458,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-8e1b22f5526d2c141718",
+          "file": "interactions.spec.mjs",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "full RSVP: not-decided boxes, past date, success with focus and title, no personal data in events",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:09.050Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-6c0fbc459a90e809d62a",
+          "file": "interactions.spec.mjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "a failed send keeps every answer, focuses the explanation and re-enables the button",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2458,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:12.079Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-b15c0adc2b6897cb3ff2",
+          "file": "interactions.spec.mjs",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "the form never asks for medical, support or safeguarding details, or children's names",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:14.547Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-ef890674ac17b95da824",
+          "file": "interactions.spec.mjs",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "the welcome message and enquiry button are on screen straight away, with no animation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:07.677Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-1c60cb00e01117566a3f",
+          "file": "interactions.spec.mjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "seating board: arrows, Home and End move and select; Tab goes into the open panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "keyboard test runs on desktop",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 21,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 45,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.043Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "keyboard test runs on desktop",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 21,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-c63d966db49e680b5a03",
+          "file": "interactions.spec.mjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "seating board: a tap selects, and the chosen card and its detail are on screen together",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.112Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-c48fe42724f89d623df7",
+          "file": "interactions.spec.mjs",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "without JavaScript all six moments and all six keepsakes are readable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.461Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-d2826a00598921f21f95",
+          "file": "interactions.spec.mjs",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "every unconfirmed fact shows its status flag, and missing facts never show a value",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:08.653Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-bc7d0fe06b43a65ebd90",
+          "file": "interactions.spec.mjs",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "full RSVP: not-decided boxes, past date, success with focus and title, no personal data in events",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 80,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 54,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:09.074Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 80,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-f96cee61e87a894b0845",
+          "file": "interactions.spec.mjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "a failed send keeps every answer, focuses the explanation and re-enables the button",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 117,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 55,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:09.136Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 117,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-8a1171a651c9ed716aff",
+          "file": "interactions.spec.mjs",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "the form never asks for medical, support or safeguarding details, or children's names",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 200,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T00:01:09.209Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-96fc1c396562084900c3",
+          "file": "interactions.spec.mjs",
+          "line": 135,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T00:01:07.286Z",
+    "duration": 7458.189,
+    "expected": 12,
+    "skipped": 4,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
