@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base path="/404" title="CASS | Page not found" description="We couldn't find that page." noindex>
-  <h1>We couldn't find that page</h1>
-  <p data-contact-fallback>It may have moved. <a href="/">Go to the home page</a>.</p>
+<Base path="/404" title="Page not found | Clarkston After School" description="We couldn't find that page. Head back to find your local service." noindex>
+  <section class="page-head" aria-labelledby="page-h">
+    <div class="wrap">
+      <h1 id="page-h" class="page-title">We couldn't find that page</h1>
+      <p class="lede" data-contact-fallback>It may have moved. <a href="/">Go to the home page</a> or <a href="/our-services">find your local service</a>.</p>
+    </div>
+  </section>
 </Base>

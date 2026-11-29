@@ -1,0 +1,45 @@
+{
+  "note": "Lab measurement against a local static server, unthrottled. Not field data.",
+  "viewport": {
+    "name": "w1440",
+    "width": 1440,
+    "height": 900
+  },
+  "pages": {
+    "/": {
+      "cls": 0,
+      "lcpMs": 48,
+      "requests": 6,
+      "transferKB": 127.9,
+      "jsKB": 2.4
+    },
+    "/our-services": {
+      "cls": 0.017,
+      "lcpMs": 44,
+      "requests": 6,
+      "transferKB": 108.5,
+      "jsKB": 2.4
+    },
+    "/holiday-club": {
+      "cls": 0,
+      "lcpMs": 48,
+      "requests": 6,
+      "transferKB": 86.2,
+      "jsKB": 2.4
+    },
+    "/prices": {
+      "cls": 0,
+      "lcpMs": 52,
+      "requests": 6,
+      "transferKB": 86.8,
+      "jsKB": 2.4
+    },
+    "/contact-us": {
+      "cls": 0,
+      "lcpMs": 36,
+      "requests": 9,
+      "transferKB": 317.7,
+      "jsKB": 222.5
+    }
+  }
+}

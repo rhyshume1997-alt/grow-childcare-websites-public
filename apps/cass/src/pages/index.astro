@@ -1,26 +1,133 @@
 ---
-// Scaffold home page. The CASS builder replaces this content. Keep: one h1, SeoHead via Base, facts via <Fact>.
+// Home. Keeps: one h1, SeoHead via Base, every business fact through CassFact (the shared production guard).
 import Base from '../layouts/Base.astro';
-import Fact from '@grow/facts/Fact.astro';
-import EnquiryForm from '../components/EnquiryForm.tsx';
-import { loadRouting } from '@grow/enquiry/routing';
+import CassFact from '../components/CassFact.astro';
+import Finder from '../components/Finder.astro';
+import Directory from '../components/Directory.astro';
+import Managers from '../components/Managers.astro';
+import Noticeboard from '../components/Noticeboard.astro';
+import ContactSection from '../components/ContactSection.astro';
 import { jsonld } from '@grow/seo';
 import { SITE_KEY } from '../site.mjs';
-const table = loadRouting(SITE_KEY);
-const routeOptions = [["cass-general","Not sure yet"],["riverside","Riverside"],["carlibar","Carlibar"],["netherlee","Netherlee"],["st-clares-and-calderwood-lodge","St Clare's and Calderwood Lodge"],["eaglesham","Eaglesham"],["giffnock","Giffnock"],["holiday-club","Holiday club"]];
+import { fact } from '../lib/cass';
+
+const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.name').value) });
+const famlyOk = fact('cass.famly_enquiry_form');
 ---
-<Base path="/" title="Clarkston After School Service | Scaffold" description="Private scaffold for the Clarkston After School Service prototype. Not a public page." jsonLd={[jsonld.webSite(SITE_KEY)]}>
-  <h1>Clarkston After School Service scaffold</h1>
-  <p class="notice">This is the shared technical scaffold, not a design. The CASS builder owns the visual identity and content from here. Every fact below comes from the facts register and shows its status.</p>
-  <h2>Facts register sample</h2>
-  <dl class="facts">
-      <dt>Breakfast club start</dt><dd><Fact path="cass.breakfast_club_start" /></dd>
-      <dt>After school finish</dt><dd><Fact path="cass.after_school_finish" /></dd>
-      <dt>Number of services</dt><dd><Fact path="cass.number_of_services" /></dd>
-      <dt>Service managers</dt><dd><Fact path="cass.service_managers" /></dd>
-      <dt>Lanyard component</dt><dd><Fact path="cass.lanyard_component" /></dd>
-  </dl>
-  <h2 id="enquire">Enquire</h2>
-  <p data-contact-fallback>Each service also has its own email and phone on the live site. They come from the facts register. Contact: <Fact path="cass.general_email" /></p>
-  <EnquiryForm client:visible table={table} routeOptions={routeOptions} />
+<Base
+  path="/"
+  title="After School Care East Renfrewshire | Clarkston After School"
+  description="Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your school and get in touch."
+  jsonLd={[jsonld.webSite(SITE_KEY), org]}
+>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-h">Familiar faces, happy afternoons.</h1>
+        <p class="lede">Childcare that fits around family life. We offer <CassFact path="svc.offerings" variant="inline" /> for <CassFact path="svc.age_group" variant="inline" /> across <CassFact path="svc.coverage" variant="inline" />.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="#find-your-school">Find your local service</a>
+          <a class="text-link" href="#enquire">Enquire about a place</a>
+        </div>
+      </div>
+      <Finder />
+    </div>
+  </section>
+
+  <section class="band band--flush" aria-labelledby="offer-h">
+    <div class="wrap">
+      <h2 id="offer-h">What we offer</h2>
+      <div class="offer-grid">
+        <article class="offer">
+          <h3>Breakfast club</h3>
+          <p class="when">From <CassFact path="cass.breakfast_club_start" placeholder="a start time" /></p>
+          <p>Start the school day with <CassFact path="svc.breakfast_description" variant="inline" />.</p>
+        </article>
+        <article class="offer">
+          <h3>After school care</h3>
+          <p class="when">Until <CassFact path="cass.after_school_finish" /></p>
+          <p>Time for <CassFact path="svc.after_school_description" variant="inline" />.</p>
+        </article>
+        <article class="offer">
+          <h3>Holiday club</h3>
+          <p class="when">Full day <CassFact path="hc.full_day" /></p>
+          <p>Children get <CassFact path="hc.activities" variant="inline" />. <a href="/holiday-club">Holiday club details</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h">Our services</h2>
+      <p class="section-intro">Open your service to see its address, opening times, manager and how to get in touch.</p>
+      <Directory />
+    </div>
+  </section>
+
+  <section class="band" id="managers" aria-labelledby="managers-h">
+    <div class="wrap">
+      <h2 id="managers-h">Meet the managers</h2>
+      <p class="section-intro">Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.</p>
+      <Managers />
+    </div>
+  </section>
+
+  <Noticeboard />
+
+  <section class="band band--paper" id="parents" aria-labelledby="parents-h">
+    <div class="wrap info-grid">
+      <div>
+        <h2 id="parents-h">Parent information</h2>
+        <ul class="info-list">
+          <li><a href="/prices">Prices and payment<small>Fees, how to pay and childcare vouchers.</small></a></li>
+          <li><a href="/holiday-club">Holiday club<small>Dates, hours and how to book.</small></a></li>
+          <li><a href="/our-services">Hours and addresses<small>Every service in one place.</small></a></li>
+          <li>
+            {famlyOk.showValue
+              ? <a href={String(famlyOk.value)} data-famly target="_blank" rel="noopener noreferrer">Enquiry form on Famly<span class="visually-hidden"> (opens in a new tab)</span><small>The form many families already use. <CassFact path="cass.famly_enquiry_form" flagOnly /></small></a>
+              : <CassFact path="cass.famly_enquiry_form" />}
+          </li>
+        </ul>
+        <p class="hint spaced"><CassFact path="svc.family_handbook" /></p>
+      </div>
+      <div id="faq">
+        <h2 id="faq-h">Common questions</h2>
+        <div class="faq-item">
+          <h3>Which service looks after my child’s school?</h3>
+          <p>Find the school in the list at the top of this page. It shows the service that covers it. Open that service for its address, times and contact details.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What time does breakfast club start?</h3>
+          <p>Breakfast club starts at <CassFact path="cass.breakfast_club_start" placeholder="a time" />.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I ask about a place?</h3>
+          <p>Use the form below, call or email your service, or use the enquiry form on Famly. The right person will reply.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is there a holiday club?</h3>
+          <p>Yes. It runs full days from <CassFact path="hc.full_day" variant="inline" />. <CassFact path="hc.flexible_booking" variant="inline" /> <a href="/holiday-club">See the holiday club page</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much does it cost?</h3>
+          <p>You’ll find the fees on the <a href="/prices">prices page</a>. <CassFact path="cass.prices" /></p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I use childcare vouchers?</h3>
+          <p><CassFact path="svc.vouchers" variant="inline" /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--forest" id="recruitment" aria-labelledby="recruit-h">
+    <div class="wrap">
+      <h2 id="recruit-h">Work with us</h2>
+      <p class="section-intro"><CassFact path="svc.hiring" variant="inline" />. Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.</p>
+      <a class="btn btn--light" href="/contact-us?service=recruitment#enquire" data-service-link data-route="recruitment">Ask about working with us</a>
+    </div>
+  </section>
+
+  <ContactSection />
 </Base>

@@ -1,0 +1,30 @@
+- group:
+  - text: Riverside (unconfirmed) Serves Carolside Primary School and Busby Primary School (unconfirmed)
+  - term: Venue and address
+  - definition: Riverside base (unconfirmed) Newford Grove, Clarkston, G76 8QZ unconfirmed
+  - term: Opening times
+  - definition:
+    - list:
+      - listitem: "Breakfast club: from a start time to be decided until school starts"
+      - listitem: "After school care: from the end of the school day until 6pm unconfirmed"
+  - term: Childcare available
+  - definition: Breakfast club, after school care and holiday club base unconfirmed
+  - term: Service manager
+  - definition: Name to be supplied
+  - link "Enquire about Riverside":
+    - /url: /contact-us?service=riverside#enquire
+  - list:
+    - listitem:
+      - link "riverside@clarkstonafterschool.com":
+        - /url: mailto:riverside@clarkstonafterschool.com
+      - text: unconfirmed
+    - listitem:
+      - link "07710 618891":
+        - /url: tel:07710618891
+      - text: unconfirmed
+- group: Carlibar (unconfirmed) Serves Carlibar Primary School and St John’s Primary School (unconfirmed)
+- group: Netherlee (unconfirmed) Serves Netherlee Primary School (unconfirmed)
+- group: St Clare’s and Calderwood Lodge (unconfirmed) Serves St Clare’s Primary School and Calderwood Lodge Primary School (unconfirmed)
+- group: Eaglesham (unconfirmed) Serves Eaglesham Primary School (unconfirmed)
+- group: Giffnock (unconfirmed) Serves Giffnock Primary School and Braidbar Primary School (unconfirmed)
+- group: Holiday club For primary school aged children (unconfirmed) across East Renfrewshire (unconfirmed)
