@@ -40,6 +40,13 @@ jobs:
       - run: pnpm check:seo
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - name: App-specific tests (each app's own Playwright config, if present)
+        run: |
+          set -e
+          for cfg in apps/*/playwright.config.mjs apps/*/tests/playwright.config.mjs; do
+            [ -f "$cfg" ] || continue
+            echo "::group::$cfg"; pnpm exec playwright test -c "$cfg"; echo "::endgroup::"
+          done
       - run: pnpm gate:impeccable
       - if: always()
         uses: actions/upload-artifact@v4

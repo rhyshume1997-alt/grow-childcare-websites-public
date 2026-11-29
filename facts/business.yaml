@@ -56,6 +56,44 @@ grow:
     status: unverified
     source: live home page title and H1, 2026-11-28
     note: The current Grow site IS the wedding and events site. This is the overlap to resolve. See docs/discovery/grow/wedding-overlap.md.
+  services:
+    cass:
+      summary:
+        value: null
+        status: missing
+        source: null
+        note: "Approved one-line description of CASS for the Grow cards. The card uses builder draft copy until then. Requested by the Grow builder, 2026-11-29."
+    wedding:
+      summary:
+        value: null
+        status: missing
+        source: null
+        note: "Approved one-line description of Wedding Crèche Scotland for the Grow cards. Requested by the Grow builder, 2026-11-29."
+  relationship_to_services:
+    value: null
+    status: missing
+    source: null
+    note: "Separate companies, branches or trading names. Needed before any parent or child wording or subOrganization markup. Legal entity is client.legal_entity. Requested by the Grow builder, 2026-11-29."
+  privacy_notice:
+    value: null
+    status: missing
+    source: null
+    note: "Approved privacy notice text and controller. Requested by the Grow builder, 2026-11-29."
+  photography:
+    value: null
+    status: missing
+    source: null
+    note: "Approved images, alt text and consent. No og:image until then. Requested by the Grow builder, 2026-11-29."
+  typography_on_current_site:
+    value: Quicksand, Italiana, Libre Baskerville, Gentium Basic, Sofia and Cabin are preloaded by the live site
+    status: unverified
+    source: live growchildcare.co.uk response headers (Link preload), captured 2026-11-28 (docs/discovery/grow/evidence/live-snapshot-2026-11-28/home.response-headers.txt)
+    note: "The Grow builder assumes Quicksand and Italiana. Which typefaces Lesley actually wants is a client preference, still to ask."
+  general_enquiry_owner:
+    value: null
+    status: missing
+    source: null
+    note: "Who replies to general Grow enquiries, and how quickly. Requested by the Grow builder, 2026-11-29. History and credentials map to grow.established, grow.history_summary and grow.credential_claims (held back)."
   identity_name:
     value: Room to Grow
     status: proposed

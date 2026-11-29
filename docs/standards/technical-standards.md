@@ -30,6 +30,7 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 | Copy lint | `pnpm check:copy` | 0 errors: no em dashes, American spellings or filler. Long sentences are warnings |
 | SEO | `pnpm check:seo` | `lang="en-GB"`, unique titles and descriptions, one h1, absolute canonicals, sitemap equals indexable pages, preview robots `Disallow: /`, valid JSON-LD, `noindex` in `vercel.json` |
 | End to end | `pnpm test:e2e` | Every page at every viewport: 0 serious or critical axe violations, no horizontal overflow, one h1. Plus skip link, reduced motion, JS off, noindex, simulated enquiry and the before-hydration fallback |
+| App-specific tests | `pnpm exec playwright test -c apps/<site>/playwright.config.mjs` (or `apps/<site>/tests/playwright.config.mjs`) | All pass. CI runs every app config it finds |
 | Impeccable | `pnpm gate:impeccable` | Per page and viewport: 7 findings or fewer, 0 at `error` severity. Raw (`--no-config`) and configured counts are both recorded |
 | Impeccable safety | `pnpm check:impeccable-safety` and `node tools/impeccable-guard/live-apply-check.mjs --chat --control` | All checks pass |
 | Ownership | `pnpm check:ownership origin/main` | Builder branches touch only their owned paths |
