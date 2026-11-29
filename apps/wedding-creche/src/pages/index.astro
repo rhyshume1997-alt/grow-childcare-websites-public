@@ -15,8 +15,8 @@ import { SITE_KEY } from '../site.mjs';
 const table = loadRouting(SITE_KEY);
 const site = getSite(SITE_KEY);
 ---
-<Base path="/" title="Wedding Crèche Scotland | Wedding and Event Childcare"
-  description="Wedding and event childcare across Scotland, built around your celebration. A crèche at your venue, so every little guest has a place on the day."
+<Base path="/" title="Wedding Crèche Scotland | Wedding Childcare for Your Guests"
+  description="Childcare for the children at your wedding, across Scotland. Tell us your date and venue and we'll talk through what would work."
   jsonLd={[jsonld.webSite(SITE_KEY), jsonld.organization({ siteKey: SITE_KEY, name: site.name })]}>
 
   <section class="welcome" aria-labelledby="welcome-title">
@@ -129,7 +129,7 @@ const site = getSite(SITE_KEY);
   <section class="section band" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head centre">
-        <h2 class="section-title" id="faq-title">Good questions to ask</h2>
+        <h2 class="section-title" id="faq-title">Questions couples ask</h2>
       </div>
       <div class="faqs">
         <details class="faq" data-faq="reserve">
@@ -139,6 +139,10 @@ const site = getSite(SITE_KEY);
         <details class="faq" data-faq="numbers">
           <summary>Do we need final numbers to get in touch?</summary>
           <div class="faq-body"><p>No. Rough is fine. Tell us what you know and we'll work out the rest together.</p></div>
+        </details>
+        <details class="faq" data-faq="cost">
+          <summary>How much does wedding childcare cost?</summary>
+          <div class="faq-body"><p>It depends on how many children are coming, their ages, the hours and your venue. Prices aren't published yet. <a href="/our-childcare#costs">Here's what changes the price</a>.</p></div>
         </details>
         <details class="faq" data-faq="where">
           <summary>Where do you work?</summary>

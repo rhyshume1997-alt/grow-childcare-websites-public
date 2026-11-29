@@ -129,9 +129,28 @@ The only contact details on the pages are the Grow email and phone. They come fr
 
 Regenerate with `node apps/wedding-creche/tests/shoot.mjs` while the static server runs on port 4301.
 
+## Update: SEO research integrated (29 November 2026)
+
+The lead's `lead/scaffold` 1002dff added the SEO research and the keyword bands. See `docs/SEO.md`.
+- Titles now follow the research drafts, all 60 characters or fewer.
+- Nanny or crèche, costs and coverage are anchored sections with answer-first headings (conflict X2, the lead's interim recommendation).
+- Two research FAQs added: cost, and booking ahead.
+- Breadcrumb markup removed from `/enquire`, which has no visible breadcrumb (file 07 rule).
+- No bare "professional" in this app's copy (X1). The register's hero line stays flagged "Proposed".
+
+Every gate was rerun afterwards, with the same results:
+- shared end-to-end 40/40;
+- app interactions 12 pass;
+- Impeccable 25/25, at most 4 findings, 0 errors;
+- copy lint clean;
+- SEO check clean for Wedding Crèche.
+
+This commit sits on top of the already-pushed `c9df59b` rather than being rebased, so the shared branch is never force-pushed. It only touches `apps/wedding-creche/**`, so the lead can rebase it onto `1002dff` cleanly at merge time.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.
 - **Real performance on a production host:** nothing is deployed.
-- **SEO research, Keyword Planner bands, creative master, and the SEO/AEO and attention sources (05, 07, 08, 09):** not received. Titles, descriptions and headings are provisional, and no volumes are quoted anywhere.
+- **Creative master (05):** couldn't be exported, according to the owner. The visual direction follows the brief.
+- **Conflicts X1, X2 and X6:** owner decisions, all documented in `docs/SEO.md`.
 - **Grow wedding-overlap keyword split:** not agreed. It's the lead's decision through `docs/discovery/grow/wedding-overlap.md`.
