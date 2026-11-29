@@ -1,6 +1,6 @@
 // Records the staff lanyard on a phone sized screen with synthetic touch (Chrome DevTools Protocol touch events).
 // A white circle follows every touch point so a viewer can see what the finger did. This is Chromium with emulated touch,
-// not a real handset: it shows the interaction and the physics, it is not a device test.
+// not a real handset: it shows the interaction and the movement, it is not a device test.
 // Usage: pnpm build:cass && node apps/cass/evidence/record-mobile-lanyard.mjs [outDir]
 // Writes mobile-lanyard.webm and (when ffmpeg is installed) mobile-lanyard.mp4.
 import { chromium } from '@playwright/test';
@@ -40,7 +40,7 @@ await page.addInitScript(() => {
 });
 
 async function touch(type, x, y) {
-  await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' || type === 'touchCancel' ? [] : [{ x, y }] });
 }
 async function swipe(from, to, ms = 520, steps = 26) {
   await touch('touchStart', from.x, from.y);
@@ -60,35 +60,52 @@ try {
   await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);
-  // Page scroll by finger first, so the video shows the page is not held by the hero.
+  // The page scrolls by finger down to the staff section, so the video shows the page is never held by the hero.
   await swipe({ x: 195, y: 640 }, { x: 195, y: 240 }, 600);
-  await page.evaluate(() => document.querySelector('[data-lanyard-reserve]')?.scrollIntoView({ block: 'center' }));
+  await page.evaluate(() => document.querySelector('[data-lanyard-reserve]')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForSelector('[data-slot="team-lanyard-rail"]:not([data-mode="pending"])');
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(1600);
 
-  const rail = page.locator('[data-slot="team-lanyard-rail"]');
-  const box = async () => (await rail.boundingBox());
+  const rail = page.locator('[data-scroller]');
+  const box = async () => rail.boundingBox();
+  const badge = (i) => page.locator(`[data-badge="${i}"]`).boundingBox();
   let b = await box();
   const midY = b.y + b.height * 0.55;
-  // 1. Swipe to the next manager, twice, then back once.
-  await swipe({ x: b.x + b.width * 0.78, y: midY }, { x: b.x + b.width * 0.22, y: midY });
-  await page.waitForTimeout(1400);
-  await swipe({ x: b.x + b.width * 0.78, y: midY }, { x: b.x + b.width * 0.22, y: midY });
-  await page.waitForTimeout(1400);
-  await swipe({ x: b.x + b.width * 0.22, y: midY }, { x: b.x + b.width * 0.78, y: midY });
-  await page.waitForTimeout(1400);
+  const left = () => swipe({ x: b.x + b.width * 0.7, y: midY }, { x: b.x + b.width * 0.3, y: midY }, 360);
+  const right = () => swipe({ x: b.x + b.width * 0.3, y: midY }, { x: b.x + b.width * 0.7, y: midY }, 360);
+  // 1. Horizontal swipes, several each way, one badge at a time.
+  for (let k = 0; k < 3; k++) { await left(); await page.waitForTimeout(900); }
+  for (let k = 0; k < 2; k++) { await right(); await page.waitForTimeout(900); }
   // 2. Tap the middle badge to turn it over, then tap again to turn it back.
+  let c = await badge(1);
+  await tap(c.x + c.width / 2, c.y + c.height * 0.62);
+  await page.waitForTimeout(2000);
+  await tap(c.x + c.width / 2, c.y + c.height * 0.62);
+  await page.waitForTimeout(1500);
+  // 3. A swipe that starts on the middle badge does not flip it.
+  await swipe({ x: c.x + c.width * 0.8, y: midY }, { x: c.x + c.width * 0.8 - 150, y: midY }, 360);
+  await page.waitForTimeout(1300);
+  // 4. Tap a neighbour: it comes to the middle, and does not turn over.
+  c = await badge(2);
+  await tap(Math.min(b.x + b.width - 8, c.x + c.width * 0.55), c.y + c.height * 0.62);
+  await page.waitForTimeout(1500);
+  // 5. Vertical scrolling that starts on a badge: the page scrolls, the lanyard does not move or flip. Up, then back down.
+  c = await badge(2);
+  await swipe({ x: c.x + c.width / 2, y: c.y + c.height * 0.6 }, { x: c.x + c.width / 2, y: c.y + c.height * 0.6 - 300 }, 600);
+  await page.waitForTimeout(1000);
+  await swipe({ x: 195, y: 300 }, { x: 195, y: 560 }, 600);
+  await page.waitForTimeout(1000);
+  // 6. An interrupted swipe (the browser cancels the touch): the rail settles on a badge, nothing flips.
+  await page.evaluate(() => document.querySelector('[data-lanyard-reserve]')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(500);
   b = await box();
-  await tap(b.x + b.width / 2, b.y + b.height * 0.62);
-  await page.waitForTimeout(2200);
-  await tap(b.x + b.width / 2, b.y + b.height * 0.62);
-  await page.waitForTimeout(1800);
-  // 3. Tap a neighbour to bring it to the middle.
-  await tap(b.x + b.width * 0.93, b.y + b.height * 0.62);
-  await page.waitForTimeout(1800);
-  // 4. A vertical swipe that starts on a badge scrolls the page (the lanyard does not trap it).
-  await swipe({ x: b.x + b.width / 2, y: b.y + b.height * 0.6 }, { x: b.x + b.width / 2, y: b.y + b.height * 0.6 - 300 }, 600);
-  await page.waitForTimeout(1200);
+  await touch('touchStart', b.x + b.width * 0.8, midY);
+  for (let i = 1; i <= 9; i++) { await touch('touchMove', b.x + b.width * 0.8 - i * 12, midY); await page.waitForTimeout(24); }
+  await touch('touchCancel');
+  await page.waitForTimeout(1400);
+  // 7. Rapid swipes back and forth.
+  for (let k = 0; k < 6; k++) { await (k % 3 === 2 ? right() : left()); await page.waitForTimeout(110); }
+  await page.waitForTimeout(1400);
 } finally {
   await ctx.close(); // flushes the video
   await browser.close();
@@ -102,5 +119,8 @@ const ff = spawnSync('ffmpeg', ['-version']);
 if (ff.status === 0) {
   const webm = path.join(out, 'mobile-lanyard.webm');
   spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-movflags', '+faststart', path.join(out, 'mobile-lanyard.mp4')]);
+  // Playwright's own WebM is large: re-encode it smaller (about 1 MB) so the repo stays light.
+  const small = path.join(out, 'small.webm');
+  if (spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-c:v', 'libvpx-vp9', '-crf', '40', '-b:v', '0', '-an', '-row-mt', '1', small]).status === 0) fs.renameSync(small, webm);
 }
 console.log('recording written to', out);

@@ -114,7 +114,37 @@ a.lr-link:hover { background: var(--color-muted); }
 a.lr-link:focus-visible { outline: 2px solid var(--color-ring); }
 .lr-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
 
-/* Phone and tablet: the carousel */
+/* Phone and tablet: the carousel (LanyardCarousel.tsx). A native scroll-snap scroller: the browser owns horizontal against
+   vertical, momentum and cancellation. There is no touch-action override, so a gesture that starts on the rail and goes
+   down scrolls the page. Only transforms move, and only on the badges near the middle. */
+.lr[data-mode="carousel"] .lr-stage { touch-action: auto; }
+.lr-scroller { position: absolute; inset-inline: 0; top: 0; z-index: 1; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.lr-scroller::-webkit-scrollbar { display: none; }
+.lr-track { display: flex; align-items: flex-start; }
+.lr-cslot { position: relative; flex: none; scroll-snap-align: center; scroll-snap-stop: always; pointer-events: none; isolation: isolate; contain: layout style; }
+.lr-bob, .lr-turn { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.lr-turn { transition: transform 640ms cubic-bezier(0.25, 1, 0.5, 1); }
+.lr-shadow-wrap--static { filter: blur(7px); }
+.lr[data-mode="carousel"] .lr-shade { display: none; }
+/* Resting tilt: the middle badge faces front, the others hang at their own slight angle. CSS only, so no script runs while scrolling. */
+.lr-cslot .lr-flip { transform: perspective(900px) rotateY(var(--ry, 0deg)); transition: transform 560ms cubic-bezier(0.25, 1, 0.5, 1); }
+.lr-cslot[data-centre] .lr-flip { transform: perspective(900px) rotateY(0deg); }
+.lr-cslot .lr-hang { transform: rotate(var(--rz, 0deg)); transition: transform 560ms ease; }
+.lr-cslot[data-centre] .lr-hang { transform: rotate(0deg); }
+.lr-cslot[data-near] .lr-swing { will-change: transform; }
+/* Turning a badge tugs its cord, as pulling a retractable reel does. */
+@keyframes lr-bob { 0% { transform: translateY(0); } 30% { transform: translateY(calc(var(--cord) * 0.9)); } 62% { transform: translateY(calc(var(--cord) * -0.18)); } 100% { transform: translateY(0); } }
+@keyframes lr-cord-tug { 0% { transform: scaleY(1); } 30% { transform: scaleY(1.9); } 62% { transform: scaleY(0.82); } 100% { transform: scaleY(1); } }
+.lr-cslot[data-turn="on"] .lr-bob, .lr-cslot[data-turn="off"] .lr-bob { animation: lr-bob 700ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.lr-cslot[data-turn="on"] .lr-cord, .lr-cslot[data-turn="off"] .lr-cord { animation: lr-cord-tug 700ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.lr-cslot .lr-links-layer { opacity: 0; }
+.lr-cslot .lr-links-layer[data-on] { opacity: 1; transition: opacity 150ms; }
+.lr-cslot .lr-links-layer:not([data-on]) a.lr-link { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lr-turn, .lr-cslot .lr-flip, .lr-cslot .lr-hang { transition: none; }
+  .lr-cslot .lr-bob, .lr-cslot .lr-cord { animation: none !important; }
+  .lr-cslot .lr-links-layer[data-on] { transition: none; }
+}
 .lr-fade { pointer-events: none; position: absolute; inset-block: 0; z-index: 50; width: 1rem; }
 .lr-fade--l { left: 0; background: linear-gradient(to right, var(--color-background) 10%, transparent); }
 .lr-fade--r { right: 0; background: linear-gradient(to left, var(--color-background) 10%, transparent); }
@@ -133,7 +163,7 @@ a.lr-link:focus-visible { outline: 2px solid var(--color-ring); }
 
 @media (prefers-reduced-motion: no-preference) {
   .lr-links-drawn, .lr-links-layer { transition: opacity 150ms; }
-  .lr-dot::before { transition: width 300ms, background-color 300ms; }
+  /* The dot's colour changes instantly. Animating its width is a main-thread animation, and it ran at the same moment as the swing. */
 }
 
 /* Until it has measured itself the section is empty. It takes the exact height it will have once mounted, so the page

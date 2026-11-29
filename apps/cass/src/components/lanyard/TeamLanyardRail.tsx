@@ -35,9 +35,13 @@
  *   - Before it has measured itself (on the server and the first client render) it renders an empty section, so the page
  *     never shows stacked badges and nothing shifts when it starts. The contact list sits outside it, in the page.
  *   - The edge fade on the carousel is narrow (1rem, was 3rem), so on a phone the centre badge is prominent and its
- *     neighbours are clearly partly visible. The pitch stays at the original 1.2: closer than that, neighbours overlap at
- *     rest, and the original collision code never settles.
- *   - In the carousel the middle badge faces front from the start, tapping it turns it over at once, and tapping a neighbour
+ *     neighbours are clearly partly visible.
+ *   - On touch and narrow screens the carousel is a native scroll-snap scroller (LanyardCarousel.tsx), not the original's
+ *     pointer tracking and spring simulation, which lagged and swiped unreliably on a phone (measured, see DESIGN-NOTES.md).
+ *     The browser owns the horizontal against vertical decision, there is no pull physics on touch, and the swing is a
+ *     compositor animation using the original's pendulum constants. The desktop rail keeps the original simulation.
+ *   - The badge, strap, clip, geometry and type pieces that both modes use are in lanyard-shared.tsx, moved unchanged.
+ *   - In the carousel the middle badge faces front from the start, tapping it turns it over, and tapping a neighbour
  *     brings it to the middle. The carousel has its own caption ("Swipe...").
  *   - Carousel dots are real 44px targets. Contact links can carry data attributes for analytics.
  *   - The badge button has no aria-label. Its name comes from the face that is showing, and the other face is hidden from
@@ -46,49 +50,12 @@
  */
 import * as React from "react";
 import "./lanyard.css";
-
-export interface LanyardLink {
-  label: string;
-  href: string;
-  /** Used for analytics and to pick the icon. */
-  kind?: "email" | "phone" | "enquire";
-  /** Route key such as a service id, for analytics. */
-  route?: string;
-}
-
-export interface LanyardMember {
-  id: string;
-  /** Accessible name, printed on both faces of the badge. */
-  name: string;
-  role: string;
-  /** The service or team line printed under the role. */
-  team?: string;
-  /** Optional portrait, cropped to a circle. Without one the badge shows a silhouette. */
-  image?: string;
-  /** One or two sentences printed on the back. */
-  bio?: string;
-  /** Short chips on the back. */
-  tags?: string[];
-  /** Short line at the foot of the front, such as "Photo to be approved". */
-  footnote?: string;
-  /** The organisation, printed in the header of the front like a staff ID card. Decoration only (hidden from assistive technology). */
-  org?: string;
-  /** Contact links on the back. */
-  links?: LanyardLink[];
-  /** Colour of the strap and the badge band, 1 to 4. */
-  tone?: 1 | 2 | 3 | 4;
-  /** Extra lanyard length in pixels at a 124 px badge; it scales with the badge. */
-  drop?: number;
-}
-
-export interface TeamLanyardRailLabels {
-  /** Hint under the name while a badge faces the front. */
-  flip: string;
-  /** Hint under the name while a badge shows its back. */
-  back: string;
-  /** Prefix of the carousel dots on narrow screens. */
-  show: string;
-}
+import {
+  BadgeFaces, ClipAssembly, StrapAssembly, LinkIcon, DESIGN_W, DROPS, EM, MAX_W, METAL, MIN_RAIL_W, PERSPECTIVE, PLASTIC, RATIO, REST_Y, REST_Z, SWING_DAMP, SWING_K, LAG, TONES, clamp, geometry,
+  type Geo, type LanyardLink, type LanyardMember, type TeamLanyardRailLabels,
+} from "./lanyard-shared";
+import { LanyardCarousel, type CarouselApi } from "./LanyardCarousel";
+export type { LanyardLink, LanyardMember, TeamLanyardRailLabels };
 
 export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   items: LanyardMember[];
@@ -107,74 +74,23 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   labels?: TeamLanyardRailLabels;
 }
 
-// DESIGN_W is the width the original geometry was drawn for. Everything scales from it.
-// The original was 96 / 62. A little taller, so the back fits three real size contact links at a readable size.
-const RATIO = 104 / 62;
-const DESIGN_W = 124;
-const MAX_W = 168;
-const MIN_RAIL_W = 150;
-const EM = 11.2;
 const RAIL_PITCH_MIN = 1.16;
 const RAIL_PITCH_MAX = 1.62;
 const CAROUSEL_PITCH = 1.2; // tried 1.08: neighbours overlapped at rest and the collision code never settled (animation loop never stopped)
 const GAP = 0.07;
-const PERSPECTIVE = 900;
-const MAX_STRETCH = 64;
-const SWING_K = 28;
-const SWING_DAMP = 2.2;
-const LAG = 0.12;
 const REEL_K = 220;
 const REEL_ZETA = 0.5;
-const REST_Y = [9, -10, 7, -8, 10, -7, 8, -9];
-const REST_Z = [-1.6, 1.2, -2, 1.5, -1, 1.8, -1.3, 2];
-const DROPS = [6, 20, 0, 13, 22, 4, 16, 9];
-const TONES = ["lr-tone-1", "lr-tone-2", "lr-tone-3", "lr-tone-4"] as const;
 const DEFAULT_LABELS: TeamLanyardRailLabels = {
   flip: "Tap or press Enter to turn the badge over",
   back: "Tap again or press Esc to turn it back",
   show: "Show",
 };
-const METAL = "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 70%, black), color-mix(in oklab, var(--color-muted-foreground) 22%, white) 38%, var(--color-muted-foreground) 70%, color-mix(in oklab, var(--color-muted-foreground) 65%, black))";
-const PLASTIC = "linear-gradient(180deg, color-mix(in oklab, var(--color-muted-foreground) 30%, var(--color-background)), color-mix(in oklab, var(--color-muted-foreground) 72%, var(--color-background)))";
 
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value));
-}
 
 function soft(distance: number, max: number) {
   const knee = max * 0.75;
   if (distance <= knee) return distance;
   return knee + (max - knee) * (1 - Math.exp(-(distance - knee) / (max - knee)));
-}
-
-function geometry(W: number, items: LanyardMember[]) {
-  const u = W / DESIGN_W;
-  const H = W * RATIO;
-  const railR = Math.max(3, 4.2 * u);
-  const railY = 14 + railR;
-  const ring = 9 * u;
-  const pivotY = railY + ring * 0.8;
-  const strapW = Math.max(8, 11 * u);
-  const crimp = 6 * u;
-  const reel = 21 * u;
-  const cordRest = 12 * u;
-  const clipH = 13 * u;
-  const clipW = 30 * u;
-  const base = 56 * u;
-  const straps = items.map((item, i) => base + Math.max(0, item.drop ?? DROPS[i % DROPS.length] ?? 0) * u);
-  const reelTops = straps.map((len) => pivotY + len + crimp * 0.6);
-  const clipTops = reelTops.map((top) => top + reel * 0.82 + cordRest);
-  const cardTops = clipTops.map((top) => top + clipH * 0.62);
-  const pendulum = cardTops.map((top) => top + H / 2 - pivotY);
-  const restLength = pivotY + base + crimp * 0.6 + reel * 0.82 + cordRest + clipH * 0.62 + H / 2 - pivotY;
-  const bottom = Math.max(0, ...cardTops.map((top) => top + H));
-  return {
-    W, H, u, railR, railY, ring, pivotY, strapW, crimp, reel, cordRest, clipH, clipW, straps, reelTops, clipTops, cardTops, pendulum,
-    swingK: pendulum.map((len) => (SWING_K * restLength) / len),
-    couple: pendulum.map((len) => (0.25 * 57.3) / len),
-    maxStretch: Math.round(MAX_STRETCH * Math.min(1, W / 118)),
-    height: Math.ceil(bottom + 16 * u + 8),
-  };
 }
 
 function layoutTargets(width: number, W: number, carousel: boolean, center: number | null, count: number) {
@@ -255,109 +171,6 @@ function cardEdge(s: Sim, g: EdgeGeometry, i: number, side: 1 | -1) {
   ] as const;
 }
 
-function LinkIcon({ kind }: { kind?: string }) {
-  if (kind === "email") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="lr-icon" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-        <rect x="2" y="3.5" width="12" height="9" rx="1.6" />
-        <path d="M2.6 4.6 8 8.9l5.4-4.3" />
-      </svg>
-    );
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="lr-icon" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 11 11 5M6.2 5H11v4.8" />
-    </svg>
-  );
-}
-
-function Band({ tone, tall }: { tone: string; tall?: boolean }) {
-  return (
-    <span aria-hidden="true" className={`lr-band ${tone} ${tall ? "lr-band--tall" : ""}`}>
-      <span className="lr-band-edge" />
-    </span>
-  );
-}
-
-function Hole() {
-  return (
-    <span
-      aria-hidden="true"
-      className="lr-hole"
-      style={{ boxShadow: "inset 0 0.09em 0.2em color-mix(in oklab, black 55%, transparent), 0 0.05em 0 color-mix(in oklab, white 30%, transparent)" }}
-    />
-  );
-}
-
-function Finish() {
-  return (
-    <>
-      <span aria-hidden="true" className="lr-sheen" style={{ background: "linear-gradient(100deg, transparent 40%, color-mix(in oklab, white 26%, transparent) 48%, color-mix(in oklab, white 8%, transparent) 52%, transparent 58%)", transform: "translateX(var(--gx, 0%))" }} />
-      <span aria-hidden="true" className="lr-shade" style={{ opacity: "var(--shade, 0)" }} />
-    </>
-  );
-}
-
-function Silhouette() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 40 40" className="lr-sil">
-      <circle cx="20" cy="15" r="7" fill="currentColor" />
-      <path d="M6 38c1.5-8 7-12 14-12s12.5 4 14 12z" fill="currentColor" />
-    </svg>
-  );
-}
-
-const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped }: { item: LanyardMember; tone: string; flipped: boolean }) {
-  const [failed, setFailed] = React.useState(false);
-  const tags = (item.tags ?? []).slice(0, 2);
-  const links = (item.links ?? []).slice(0, 3);
-  return (
-    <>
-      <span data-face="front" aria-hidden={flipped || undefined} className="lr-face lr-front" style={{ transform: "translateZ(1px)" }}>
-        <Band tone={tone} tall />
-        <Hole />
-        {item.org && <span aria-hidden="true" className="lr-org">{item.org}</span>}
-        <span className="lr-photo-ring">
-          <span className="lr-photo">
-            <Silhouette />
-            {(!item.image || failed) && <span aria-hidden="true" className="lr-sample">Sample</span>}
-            {item.image && !failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="lr-img" />}
-          </span>
-        </span>
-        <span className="lr-name">{item.name}</span>
-        <span className="lr-role">{item.role}</span>
-        {item.team && <span className="lr-team">{item.team}</span>}
-        {item.footnote && <span className="lr-foot">{item.footnote}</span>}
-        <Finish />
-      </span>
-      <span data-face="back" aria-hidden={!flipped || undefined} className="lr-face" style={{ transform: "rotateY(180deg) translateZ(1px)" }}>
-        <Band tone={tone} />
-        <Hole />
-        <span className="lr-back-body">
-          <span className="lr-back-name">{item.name}</span>
-          <span className="lr-role" style={{ marginTop: "0.1em", textAlign: "left" }}>{item.role}</span>
-          {item.team && <span className="lr-team" style={{ marginTop: "0.1em", textAlign: "left" }}>{item.team}</span>}
-          {item.bio && <span data-bio className="lr-bio">{item.bio}</span>}
-          {tags.length > 0 && (
-            <span className="lr-tags">
-              {tags.map((tag) => <span key={tag} className="lr-tag">{tag}</span>)}
-            </span>
-          )}
-        </span>
-        {links.length > 0 && (
-          <span aria-hidden="true" className="lr-links-drawn" style={{ opacity: "var(--drawn, 1)" }}>
-            {links.map((link) => <span key={link.label} className="lr-link"><LinkIcon kind={link.kind} />{link.label}</span>)}
-          </span>
-        )}
-        <Finish />
-      </span>
-      {[0, 1].map((side) => (
-        <span key={side} aria-hidden="true" className="lr-edge" style={{ [side ? "right" : "left"]: 0, transform: `translateX(${side ? 1 : -1}px) rotateY(90deg)`, background: "color-mix(in oklab, var(--color-foreground) 30%, var(--color-card))" }} />
-      ))}
-    </>
-  );
-});
-
 export function TeamLanyardRail({
   items,
   label,
@@ -416,11 +229,20 @@ export function TeamLanyardRail({
     if (L.flipped === index) return;
     const old = L.flipped;
     // the contact links unmount with the back face: keep keyboard focus on the badge instead of dropping it to <body>
-    if (old !== null && linkLayers.current[old]?.contains(document.activeElement)) buttons.current[old]?.focus({ preventScroll: true });
+    const carouselLinks = stageRef.current?.querySelector(`[data-lanyard="${old}"] [data-links]`);
+    if (old !== null && (linkLayers.current[old]?.contains(document.activeElement) || carouselLinks?.contains(document.activeElement))) buttons.current[old]?.focus({ preventScroll: true });
     L.flipped = index;
     if (!L.flippedControlled) setInnerFlipped(index);
     callbacks.current.onFlippedChange?.(index);
   }, []);
+
+  // Touch and narrow screens use LanyardCarousel (a native scroll-snap scroller). It reports the badge in the middle. When the
+  // middle badge changes, a badge that was turned over turns back.
+  const carouselApi = React.useRef(null as CarouselApi | null);
+  const handleCentre = React.useCallback((index: number) => {
+    setActive(index);
+    if (live.current.flipped !== null && live.current.flipped !== index) setFlipped(null);
+  }, [setActive, setFlipped]);
 
   React.useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -647,6 +469,8 @@ export function TeamLanyardRail({
 
   React.useLayoutEffect(() => {
     if (!size.width) return;
+    // The carousel is native scrolling (LanyardCarousel). Only the desktop rail runs this simulation.
+    if (size.carousel) { sim.current.carousel = true; return; }
     const s = sim.current;
     const L = live.current;
     const center = size.carousel ? (active ?? L.carouselIndex) : null;
@@ -686,6 +510,7 @@ export function TeamLanyardRail({
   const previous = React.useRef({ active: null as number | null, flipped: null as number | null });
   React.useEffect(() => {
     const old = previous.current;
+    if (live.current.size.carousel) { previous.current = { active, flipped }; return; }
     const wrap = (i: number) => (live.current.cyclic ? ((i % count) + count) % count : i);
     if (old.active !== active) {
       if (active !== null) { impulse(wrap(active - 1), 16); impulse(wrap(active + 1), -16); }
@@ -920,15 +745,17 @@ export function TeamLanyardRail({
         aria-roledescription="lanyard rail"
         className="lr-stage"
         style={{ height: g.height, overflowX: "clip" }}
-        onPointerMove={onPointerMove}
-        onPointerDown={onPointerDown}
-        onPointerUp={(event) => finishPointer(event, false)}
-        onPointerCancel={(event) => finishPointer(event, true)}
-        onPointerLeave={(event) => {
-          pointer.current.hoverHit = -1;
-          if (event.pointerType === "mouse" && pointer.current.id < 0 && !size.carousel && !document.activeElement?.matches("[data-badge]:focus-visible")) setActive(null);
-        }}
-        onKeyDown={onKeyDown}
+        {...(size.carousel ? {} : {
+          onPointerMove,
+          onPointerDown,
+          onPointerUp: (event: React.PointerEvent) => finishPointer(event, false),
+          onPointerCancel: (event: React.PointerEvent) => finishPointer(event, true),
+          onPointerLeave: (event: React.PointerEvent) => {
+            pointer.current.hoverHit = -1;
+            if (event.pointerType === "mouse" && pointer.current.id < 0 && !document.activeElement?.matches("[data-badge]:focus-visible")) setActive(null);
+          },
+          onKeyDown,
+        })}
       >
         <div aria-hidden="true" data-rail className="lr-rail" style={{ top: g.railY - g.railR, height: g.railR * 2 }}>
           <div className="lr-rail-shadow" style={{ top: g.railR * 2 + 2 }} />
@@ -942,6 +769,24 @@ export function TeamLanyardRail({
           ))}
         </div>
 
+        {size.carousel ? (
+          <LanyardCarousel
+            items={items}
+            geo={g}
+            width={size.width}
+            centre={active ?? live.current.carouselIndex}
+            flipped={flipped}
+            reduced={reduced}
+            uid={uid}
+            captionId={`${uid}-caption`}
+            apiRef={carouselApi}
+            buttons={buttons}
+            onCentre={handleCentre}
+            onToggle={toggle}
+            onEscape={() => setFlipped(null)}
+          />
+        ) : (
+        <>
         {items.map((item, i) => {
           const tone = TONES[((item.tone ?? (i % 4) + 1) - 1) % TONES.length] ?? TONES[0];
           const isActive = active === i;
@@ -961,45 +806,7 @@ export function TeamLanyardRail({
             >
               <span aria-hidden="true" className="lr-ring" style={{ left: W / 2 - 4.5 * g.u, top: g.railY - g.ring, width: 9 * g.u, height: g.ring * 2, border: `${Math.max(1.6, 2.2 * g.u).toFixed(2)}px solid color-mix(in oklab, var(--color-muted-foreground) 45%, white)`, boxShadow: "inset 1px 0 0 color-mix(in oklab, black 25%, transparent), 1px 1px 2px color-mix(in oklab, black 20%, transparent)" }} />
               <span ref={(node) => { swings.current[i] = node; }} data-swing className="lr-swing" style={{ transformOrigin: `${W / 2}px ${g.pivotY}px` }}>
-                <span ref={(node) => { straps.current[i] = node; }} data-strap aria-hidden="true" className="lr-strapbox" style={{ ["--stretch" as string]: "0px" }}>
-                  <span className="lr-strap-shadow" style={{ left: W / 2 - g.strapW / 2 + 3 * g.u, top: g.pivotY + 3, width: g.strapW, height: strap }} />
-                  <span
-                    className="lr-strap"
-                    style={{
-                      left: W / 2 - g.strapW / 2,
-                      top: g.pivotY - 2,
-                      width: g.strapW,
-                      height: strap + 2,
-                      background: [
-                        "linear-gradient(90deg, color-mix(in oklab, currentColor 68%, black) 0%, currentColor 16%, color-mix(in oklab, currentColor 86%, white) 48%, currentColor 80%, color-mix(in oklab, currentColor 66%, black) 100%)",
-                      ].join(","),
-                    }}
-                  >
-                    <span className="lr-strap-edge" />
-                    <span className="lr-strap-top" style={{ height: 7 * g.u }} />
-                    <span className="lr-strap-seam" style={{ top: 9 * g.u }} />
-                  </span>
-                  <svg aria-hidden="true" className="lr-hook" style={{ left: W / 2 - g.strapW * 0.75, top: g.pivotY - 4 * g.u, width: g.strapW * 1.5, height: 8 * g.u }} viewBox="0 0 30 16" preserveAspectRatio="none">
-                    <rect x="2" y="3" width="26" height="10" rx="5" fill="none" stroke="color-mix(in oklab, var(--color-muted-foreground) 40%, white)" strokeWidth="3" />
-                    <path d="M7 4.5 H23" stroke="white" strokeOpacity="0.6" strokeWidth="1" />
-                  </svg>
-                  <span className="lr-crimp" style={{ left: W / 2 - g.strapW / 2 - 1.5, top: g.pivotY + strap - g.crimp * 0.4, width: g.strapW + 3, height: g.crimp, background: METAL, boxShadow: "0 1px 1.5px color-mix(in oklab, black 30%, transparent)" }} />
-                  <span
-                    className="lr-reel"
-                    style={{
-                      left: W / 2 - g.reel / 2,
-                      top: reelTop,
-                      width: g.reel,
-                      height: g.reel,
-                      background: "radial-gradient(circle at 34% 30%, color-mix(in oklab, var(--color-foreground) 48%, var(--color-background)) 0%, var(--color-foreground) 58%, color-mix(in oklab, var(--color-foreground) 82%, var(--color-background)) 100%)",
-                      boxShadow: "inset 0 -1px 2px color-mix(in oklab, black 40%, transparent), 0 2px 3px color-mix(in oklab, black 28%, transparent)",
-                    }}
-                  >
-                    <span className="lr-reel-ring" />
-                    <span className="lr-reel-hub" style={{ background: METAL }} />
-                  </span>
-                  <span ref={(node) => { cords.current[i] = node; }} className="lr-cord" style={{ left: W / 2 - 0.75, top: reelTop + g.reel * 0.82, height: g.cordRest, transformOrigin: "50% 0" }} />
-                </span>
+                <StrapAssembly g={g} W={W} i={i} strapRef={(node) => { straps.current[i] = node; }} cordRef={(node) => { cords.current[i] = node; }} />
                 <span ref={(node) => { hangs.current[i] = node; }} data-hang className="lr-hang" style={{ top: clipTop, width: W, height: cardOffset + g.H, transformOrigin: `${W / 2}px 0px` }}>
                   <span aria-hidden="true" className="lr-shadow-wrap" style={{ top: cardOffset, width: W, height: g.H, filter: `blur(${Math.max(4, 8 * g.u).toFixed(1)}px)` }}>
                     <span ref={(node) => { shadows.current[i] = node; }} data-shadow className="lr-shadow" />
@@ -1022,12 +829,7 @@ export function TeamLanyardRail({
                       <BadgeFaces item={item} tone={tone} flipped={isFlipped} />
                     </span>
                   </button>
-                  <span aria-hidden="true" className="lr-clip" style={{ position: "absolute", pointerEvents: "none", left: W / 2 - g.clipW / 2, top: 0, width: g.clipW, height: g.clipH + 10 * g.u }}>
-                    <span className="lr-clip-stem" style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", display: "block", top: g.clipH * 0.7, width: g.clipW * 0.42, height: cardOffset - g.clipH * 0.7 + 0.72 * base + 0.3 * base, background: PLASTIC }} />
-                    <span className="lr-clip-head" style={{ position: "absolute", insetInline: 0, top: 0, display: "block", height: g.clipH, clipPath: "polygon(24% 0, 76% 0, 100% 72%, 94% 100%, 6% 100%, 0 72%)", background: PLASTIC }} />
-                    <span style={{ position: "absolute", display: "block", left: "30%", right: "30%", top: 1, height: 1, background: "rgb(255 255 255 / 0.5)" }} />
-                    <span style={{ position: "absolute", display: "block", left: "50%", transform: "translateX(-50%)", borderRadius: "999px", background: "var(--color-background)", top: g.clipH * 0.14, width: g.clipH * 0.34, height: g.clipH * 0.34, boxShadow: "inset 0 1px 1px color-mix(in oklab, black 45%, transparent)" }} />
-                  </span>
+                  <ClipAssembly g={g} W={W} cardOffset={cardOffset} base={base} />
                   {isFlipped && links.length > 0 && (
                     <div ref={(node) => { linkLayers.current[i] = node; }} data-links className="lr-links-layer" style={{ top: cardOffset, width: W, height: g.H, fontSize: base, opacity: 0, visibility: "hidden" }}>
                       <div className="lr-links-stack">
@@ -1045,6 +847,8 @@ export function TeamLanyardRail({
             </div>
           );
         })}
+        </>
+        )}
 
         {size.carousel && (
           <>
@@ -1057,7 +861,7 @@ export function TeamLanyardRail({
       {size.carousel && count > 1 && (
         <div className="lr-dots" role="group" aria-label={labels.show}>
           {items.map((item, i) => (
-            <button key={item.id} type="button" aria-label={`${labels.show} ${[item.name, item.team].filter(Boolean).join(", ")}`} aria-current={centerIndex === i} onClick={() => { setActive(i); }} className="lr-dot" />
+            <button key={item.id} type="button" aria-label={`${labels.show} ${[item.name, item.team].filter(Boolean).join(", ")}`} aria-current={centerIndex === i} onClick={() => { carouselApi.current?.scrollTo(i); }} className="lr-dot" />
           ))}
         </div>
       )}

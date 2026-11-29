@@ -21,7 +21,9 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `results/lanyard-frames-<width>.json` | Frame times while dragging the lanyard under a 4x CPU slowdown (lab) |
 | `font-comparison/` | The private comparison of Fraunces, Newsreader, Crimson Pro and Source Serif 4 on the real hero headline, lede, service information and button, at 760 and 320 wide (A to E). Fraunces headings with Source Serif 4 body was chosen |
 | `results/gates-summary.txt` and the files beside it | Gate output, Playwright results (cass, lanyard, mobile and widths specs), detector results, performance and lanyard frame times |
-| `recordings/mobile-lanyard.mp4`, `.webm` | The lanyard on a 390px phone: swipe, tap to turn over, tap a neighbour, vertical scroll from a badge. A circle marks each touch. Synthetic touch in Chromium, not a handset. Made by `record-mobile-lanyard.mjs` |
+| `recordings/mobile-lanyard.mp4`, `.webm` | The lanyard on a 390px phone, 37 seconds, a circle on every touch: swipes both ways, flip and flip back, no flip after a swipe, a neighbour tap, vertical scrolling that starts on a badge, an interrupted swipe, rapid swipes. **Emulated touch in Chromium, not a handset.** Made by `record-mobile-lanyard.mjs` |
+| `results/lanyard-root-cause.json` | Why the old mobile lanyard lagged and swiped unreliably: the reliability defects and the measured performance causes, with numbers |
+| `results/lanyard-performance-old-vs-new.json` | Main-thread cost of 12 real-touch swipes, old custom-physics carousel against the native scroll-snap one, 3 runs at each of 360, 390 and 430 px, CPU slowed 4x. Re-run with `lanyard-touch-probe.mjs` (emulated) |
 | `copy-as-built.md` | The exact text of every page, with marks |
 
 Test runs write to the ignored `reports/cass-e2e/`, so a run never changes a tracked file. When refreshing the evidence, copy `results.json` to `results/e2e-cass.json`, and `performance-*.json` and `directory-aria-snapshot-390.txt` into `results/`.

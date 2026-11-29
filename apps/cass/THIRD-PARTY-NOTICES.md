@@ -11,7 +11,7 @@ Software and fonts in `apps/cass` that were written by someone else, with the li
 | Source | https://21st.dev/@dhxwhy/components/team-lanyard-rail (published on 21st.dev) |
 | Licence | MIT |
 | How the licence was checked | By the project owner, on the component's 21st.dev page, on 2026-11-29. The builder could not open 21st.dev from the build environment, so this notice repeats what the owner reported. |
-| Where it is used | `src/components/lanyard/TeamLanyardRail.tsx` (the port) and `src/components/lanyard/lanyard.css` (its styles) |
+| Where it is used | `src/components/lanyard/TeamLanyardRail.tsx` (the port, desktop rail), `src/components/lanyard/lanyard-shared.tsx` (the badge, strap, clip and geometry code moved out of it unchanged, with the licence notice repeated in its header), `src/components/lanyard/LanyardCarousel.tsx` (the touch carousel: new code that reuses the shared pieces and the original's swing constants) and `src/components/lanyard/lanyard.css` (their styles) |
 | Credit and notice in the file | The header of `TeamLanyardRail.tsx` carries the author credit, the source address and the full MIT licence text |
 | Modified | Yes. The changes are listed in the file header and in `DESIGN-NOTES.md` |
 

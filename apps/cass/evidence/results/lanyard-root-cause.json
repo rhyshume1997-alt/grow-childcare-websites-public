@@ -1,0 +1,56 @@
+{
+ "title": "Why the staff lanyard lagged and would not swipe reliably on a phone",
+ "how": "Measured on the old carousel (commit 80f3a4b) in desktop Chromium with mobile emulation, real DevTools touch events and a 4x CPU slowdown, then with Chrome trace events and ablation (switching one thing off at a time). EMULATED, not a handset. Numbers are lab numbers and vary by about 1 s run to run.",
+ "reliability_defects_found_in_the_old_carousel": [
+  {
+   "id": "R1",
+   "defect": "An interrupted gesture was committed as a swipe. finishPointer() used the pointer position for a swipe even when the browser had cancelled the pointer.",
+   "measured": "A cancelled 80 px drag moved the carousel one badge. A cancelled 160 px drag moved it a second badge. Nothing should change."
+  },
+  {
+   "id": "R2",
+   "defect": "The pull gesture ran at the same time as native vertical scrolling. A downward drag that began on a badge set pointer capture and stretched the cord while the page scrolled (touch-action: pan-y lets the browser scroll vertically).",
+   "measured": "One vertical drag from a badge scrolled the page 181 px and stretched the cord to 2.55 times its length at the same moment."
+  },
+  {
+   "id": "R3",
+   "defect": "Horizontal tracking was done in JavaScript (pointer events, a velocity estimate, a 40 px or 0.45 px/ms threshold). On a busy main thread the velocity estimate is noisy, so a short or slow swipe was ignored or unpredictable. Native scrolling does this on the compositor.",
+   "measured": "A slow 35 px drag did nothing. Under the 4x slowdown the main thread spent about 14 ms of every motion frame, so pointer events were coalesced and late."
+  }
+ ],
+ "performance_causes_measured_on_the_old_carousel": [
+  {
+   "id": "P1",
+   "cause": "Every motion frame needed the main thread. A spring simulation, a collision pass and more than a dozen style writes per badge ran in a requestAnimationFrame loop for all six badges every frame, including the ones off screen.",
+   "measured": "12 swipes at a 4x slowdown, median of 3 runs at each of 360, 390 and 430 px: 873 to 882 main-thread frames, 10.7 to 11.9 s of main-thread frame time (12.1 to 13.5 ms per frame, against a 16.7 ms budget), 1.4 to 1.5 s of script. See lanyard-performance-old-vs-new.json."
+  },
+  {
+   "id": "P2",
+   "cause": "Four CSS custom properties (--stretch, --shade, --gx, --drawn) were written on every badge every frame. Custom properties inherit, so each write invalidated the style of the whole badge subtree. --stretch was not used by any CSS at all.",
+   "measured": "22,350 custom property writes in one run. 921 style recalculations, 1,961 ms. Switching those writes off halved style recalculation time (1,893 to 860 ms)."
+  },
+  {
+   "id": "P3",
+   "cause": "JavaScript-driven transforms on nested elements of a 3D, perspective, backface-hidden, blurred and blended subtree, on a 9,441 px page. Every frame rebuilt the compositor layer list for the whole page.",
+   "measured": "Trace: Layerize 1.89 s and paint 2.46 s of the 4.8 s lifecycle. Switching the swing and hang transforms off cut main-thread time from 8.0 s to 3.6 s. The layer tree held 79 layers for the lanyard, including six 180 x 535 px strap layers and a 1467 x 535 px content layer (about 107 MB of layer memory at 2x pixel density)."
+  },
+  {
+   "id": "P4",
+   "cause": "The dot indicator animated its width, which is a main-thread animation, at the same moment as the swing.",
+   "measured": "Removing it cut main-thread frame time from 7.8 s to 6.1 s."
+  }
+ ],
+ "things_that_were_not_the_cause": [
+  "React rendering: state changes only when a swipe ends, never per frame.",
+  "Box shadows, blur filters, the vignette, the edge fades and the rail texture: switching each off changed the result by less than the run to run noise (about 1 s).",
+  "Layout thrash: layout work was small (330 ms), though it fell a further 88 percent."
+ ],
+ "a_first_rewrite_that_did_not_help": "Keeping per-frame JavaScript transforms but moving to a native scroller measured no better (about 8 s). The cost was in re-layerizing the page for every frame, so the per-frame writes themselves had to go.",
+ "what_fixed_it": [
+  "A native horizontal scroll-snap scroller (overflow-x: auto, scroll-snap-type: x mandatory, scroll-snap-stop: always). The browser decides horizontal against vertical, owns momentum, cancellation and touch-action, and sends no click after a scroll. No touch-action override.",
+  "No pull physics on touch. The desktop rail keeps it.",
+  "No requestAnimationFrame loop and no scroll listener. The middle badge comes from an IntersectionObserver on a thin centre band. The sway starts from the first touchmove and ends on scrollend (or a timer where scrollend does not exist).",
+  "The resting tilt and the flip are CSS transitions. The cord tug is a CSS animation. The sway is a Web Animations API damped pendulum with the original rail's constants, started twice per swipe.",
+  "Each badge slot is isolated (isolation and layout/style containment), and the dot width no longer animates."
+ ]
+}

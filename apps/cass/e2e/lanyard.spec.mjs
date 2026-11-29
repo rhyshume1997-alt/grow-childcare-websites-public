@@ -294,23 +294,37 @@ test.describe('lanyard: touch', () => {
     await ctx.close();
   });
 
-  test('on a phone the middle badge faces front and is prominent, with the neighbours partly visible on both sides', async ({ browser }, info) => {
+  test('on a phone the middle badge faces front and is prominent, with its neighbours partly visible', async ({ browser }, info) => {
     test.skip(info.project.use.viewport.width >= 500, 'phone widths only: a tablet shows several whole badges, which is fine');
     const { ctx, page } = await touchContext(browser, info);
     await mount(page);
     const vw = info.project.use.viewport.width;
     // The middle badge faces front before anyone has touched it.
-    expect(await page.locator('[data-flip]').nth(0).evaluate((el) => el.style.transform)).toMatch(/rotateY\(0(\.0+)?deg\)/);
-    const view = await page.evaluate(() => [...document.querySelectorAll('[data-badge]')].map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width }; }));
-    const centre = view[0];
-    expect(centre.l, 'the middle badge is fully on screen').toBeGreaterThanOrEqual(0);
-    expect(centre.r).toBeLessThanOrEqual(vw);
-    expect(Math.abs((centre.l + centre.r) / 2 - vw / 2), 'and centred').toBeLessThan(6);
+    // (the tilt is CSS in the carousel, so read the computed matrix: rotateY(a) puts sin(a) in m13)
+    const tilt = (i) => page.locator('[data-flip]').nth(i).evaluate((el) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).m13));
+    expect(await tilt(0), 'the middle badge faces straight at the viewer').toBeLessThan(0.01);
+    expect(await tilt(1), 'a neighbour hangs at its own slight angle').toBeGreaterThan(0.05);
+    const measure = () => page.evaluate(() => [...document.querySelectorAll('[data-badge]')].map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width }; }));
     const visible = (b) => Math.max(0, Math.min(b.r, vw) - Math.max(b.l, 0)) / b.w;
-    const sides = view.slice(1).map(visible).filter((v) => v > 0).sort((a, b) => b - a);
-    expect(sides.length, 'a neighbour shows on each side').toBeGreaterThanOrEqual(2);
-    for (const v of sides.slice(0, 2)) { expect(v, 'a neighbour is partly visible').toBeGreaterThan(0.25); expect(v, 'but the middle badge stays the focus').toBeLessThan(0.75); }
+    const checkCentred = (view, i) => {
+      const centre = view[i];
+      expect(centre.l, 'the middle badge is fully on screen').toBeGreaterThanOrEqual(0);
+      expect(centre.r).toBeLessThanOrEqual(vw);
+      expect(Math.abs((centre.l + centre.r) / 2 - vw / 2), 'and centred').toBeLessThan(6);
+    };
+    // At the start the first badge is in the middle and its neighbour shows on the right. The rail has an end, so nothing hangs to its left.
+    let view = await measure();
+    checkCentred(view, 0);
+    expect(visible(view[1]), 'the next badge is partly visible').toBeGreaterThan(0.25);
+    expect(visible(view[1]), 'but the middle badge stays the focus').toBeLessThan(0.75);
     await expect(page.locator('.lr-cap1')).toHaveText('Swipe to see each manager. Tap a badge to turn it over.');
+    // Partway along, a neighbour shows on each side.
+    await page.locator('.lr-dot').nth(2).tap();
+    await page.waitForFunction(() => document.querySelector('[data-slot="team-lanyard-rail"]')?.getAttribute('data-active') === '2');
+    await page.waitForTimeout(700);
+    view = await measure();
+    checkCentred(view, 2);
+    for (const i of [1, 3]) { expect(visible(view[i]), `badge ${i + 1} is partly visible beside the middle one`).toBeGreaterThan(0.25); expect(visible(view[i])).toBeLessThan(0.75); }
     await ctx.close();
   });
 
@@ -341,8 +355,10 @@ test.describe('lanyard: reduced motion and no JavaScript', () => {
     await page.locator('[data-badge="1"]').focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(120);
-    const flip = await page.locator('[data-flip]').nth(1).evaluate((el) => el.style.transform);
-    expect(flip, 'turned over at once, with no spring').toMatch(/rotateY\(180(\.0+)?deg\)/);
+    // the rail sets the turn on the flip element; the carousel on the turn wrapper inside it
+    const flip = await page.locator('[data-flip], .lr-turn').nth(1).evaluate((el) => el.style.transform || el.querySelector('.lr-turn')?.style.transform || '');
+    const turned = await page.evaluate(() => [...document.querySelectorAll('[data-flip]')].map((el) => el.style.transform + ' ' + (el.querySelector('.lr-turn')?.style.transform ?? '')));
+    expect(turned.join('|'), 'turned over at once, with no spring').toMatch(/rotateY\(180(\.0+)?deg\)/);
     expect(await page.evaluate(() => window.__raf), 'no animation frames were needed').toBe(base);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     await expect(page.locator('[data-links] a').first()).toBeVisible({ timeout: 1500 });

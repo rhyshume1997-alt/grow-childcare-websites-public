@@ -1,0 +1,288 @@
+{
+ "note": "EMULATED: desktop Chromium, mobile emulation, real DevTools touch events, CPU slowed 4x. Not a handset. 12 swipes (6 each way) per run, 3 runs per width, medians shown with every run. No in-page requestAnimationFrame sampler (it would force a main-thread frame every frame). Re-run with apps/cass/evidence/lanyard-touch-probe.mjs.",
+ "old": {
+  "label": "old custom-physics carousel (commit 80f3a4b)",
+  "median": {
+   "360": {
+    "mainThreadBusyMs": 13839,
+    "scriptMs": 1462,
+    "styleRecalcMs": 2299,
+    "layoutMs": 330,
+    "mainFrames": 873,
+    "mainFrameMsTotal": 11431,
+    "mainFrameMsMax": 53
+   },
+   "390": {
+    "mainThreadBusyMs": 14205,
+    "scriptMs": 1518,
+    "styleRecalcMs": 2465,
+    "layoutMs": 350,
+    "mainFrames": 882,
+    "mainFrameMsTotal": 11896,
+    "mainFrameMsMax": 62
+   },
+   "430": {
+    "mainThreadBusyMs": 12944,
+    "scriptMs": 1401,
+    "styleRecalcMs": 2244,
+    "layoutMs": 344,
+    "mainFrames": 881,
+    "mainFrameMsTotal": 10678,
+    "mainFrameMsMax": 50
+   }
+  },
+  "runs": {
+   "360": [
+    {
+     "mainThreadBusyMs": 12809,
+     "scriptMs": 1418,
+     "styleRecalcMs": 2159,
+     "layoutMs": 308,
+     "mainFrames": 893,
+     "mainFrameMsTotal": 10216,
+     "mainFrameMsMax": 40
+    },
+    {
+     "mainThreadBusyMs": 13839,
+     "scriptMs": 1462,
+     "styleRecalcMs": 2299,
+     "layoutMs": 368,
+     "mainFrames": 873,
+     "mainFrameMsTotal": 11431,
+     "mainFrameMsMax": 53
+    },
+    {
+     "mainThreadBusyMs": 14804,
+     "scriptMs": 1556,
+     "styleRecalcMs": 2505,
+     "layoutMs": 330,
+     "mainFrames": 856,
+     "mainFrameMsTotal": 12292,
+     "mainFrameMsMax": 56
+    }
+   ],
+   "390": [
+    {
+     "mainThreadBusyMs": 14483,
+     "scriptMs": 1598,
+     "styleRecalcMs": 2523,
+     "layoutMs": 350,
+     "mainFrames": 856,
+     "mainFrameMsTotal": 11896,
+     "mainFrameMsMax": 62
+    },
+    {
+     "mainThreadBusyMs": 14205,
+     "scriptMs": 1478,
+     "styleRecalcMs": 2465,
+     "layoutMs": 330,
+     "mainFrames": 882,
+     "mainFrameMsTotal": 11936,
+     "mainFrameMsMax": 55
+    },
+    {
+     "mainThreadBusyMs": 13348,
+     "scriptMs": 1518,
+     "styleRecalcMs": 2243,
+     "layoutMs": 367,
+     "mainFrames": 890,
+     "mainFrameMsTotal": 11124,
+     "mainFrameMsMax": 87
+    }
+   ],
+   "430": [
+    {
+     "mainThreadBusyMs": 14480,
+     "scriptMs": 1493,
+     "styleRecalcMs": 2457,
+     "layoutMs": 351,
+     "mainFrames": 859,
+     "mainFrameMsTotal": 12080,
+     "mainFrameMsMax": 57
+    },
+    {
+     "mainThreadBusyMs": 12944,
+     "scriptMs": 1401,
+     "styleRecalcMs": 2244,
+     "layoutMs": 343,
+     "mainFrames": 881,
+     "mainFrameMsTotal": 10678,
+     "mainFrameMsMax": 50
+    },
+    {
+     "mainThreadBusyMs": 12204,
+     "scriptMs": 1304,
+     "styleRecalcMs": 2080,
+     "layoutMs": 344,
+     "mainFrames": 918,
+     "mainFrameMsTotal": 10101,
+     "mainFrameMsMax": 43
+    }
+   ]
+  }
+ },
+ "new": {
+  "label": "native scroll-snap carousel",
+  "median": {
+   "360": {
+    "mainThreadBusyMs": 4856,
+    "scriptMs": 344,
+    "styleRecalcMs": 840,
+    "layoutMs": 41,
+    "mainFrames": 603,
+    "mainFrameMsTotal": 4165,
+    "mainFrameMsMax": 42
+   },
+   "390": {
+    "mainThreadBusyMs": 4713,
+    "scriptMs": 328,
+    "styleRecalcMs": 802,
+    "layoutMs": 45,
+    "mainFrames": 604,
+    "mainFrameMsTotal": 4033,
+    "mainFrameMsMax": 51
+   },
+   "430": {
+    "mainThreadBusyMs": 4146,
+    "scriptMs": 315,
+    "styleRecalcMs": 711,
+    "layoutMs": 36,
+    "mainFrames": 640,
+    "mainFrameMsTotal": 3585,
+    "mainFrameMsMax": 38
+   }
+  },
+  "runs": {
+   "360": [
+    {
+     "mainThreadBusyMs": 4856,
+     "scriptMs": 344,
+     "styleRecalcMs": 848,
+     "layoutMs": 54,
+     "mainFrames": 603,
+     "mainFrameMsTotal": 4165,
+     "mainFrameMsMax": 42
+    },
+    {
+     "mainThreadBusyMs": 3779,
+     "scriptMs": 271,
+     "styleRecalcMs": 655,
+     "layoutMs": 36,
+     "mainFrames": 601,
+     "mainFrameMsTotal": 3273,
+     "mainFrameMsMax": 33
+    },
+    {
+     "mainThreadBusyMs": 4904,
+     "scriptMs": 368,
+     "styleRecalcMs": 840,
+     "layoutMs": 41,
+     "mainFrames": 604,
+     "mainFrameMsTotal": 4192,
+     "mainFrameMsMax": 42
+    }
+   ],
+   "390": [
+    {
+     "mainThreadBusyMs": 4744,
+     "scriptMs": 328,
+     "styleRecalcMs": 811,
+     "layoutMs": 45,
+     "mainFrames": 604,
+     "mainFrameMsTotal": 4046,
+     "mainFrameMsMax": 39
+    },
+    {
+     "mainThreadBusyMs": 4713,
+     "scriptMs": 344,
+     "styleRecalcMs": 786,
+     "layoutMs": 50,
+     "mainFrames": 598,
+     "mainFrameMsTotal": 4033,
+     "mainFrameMsMax": 51
+    },
+    {
+     "mainThreadBusyMs": 4550,
+     "scriptMs": 317,
+     "styleRecalcMs": 802,
+     "layoutMs": 38,
+     "mainFrames": 607,
+     "mainFrameMsTotal": 3907,
+     "mainFrameMsMax": 64
+    }
+   ],
+   "430": [
+    {
+     "mainThreadBusyMs": 4927,
+     "scriptMs": 350,
+     "styleRecalcMs": 832,
+     "layoutMs": 41,
+     "mainFrames": 640,
+     "mainFrameMsTotal": 4242,
+     "mainFrameMsMax": 52
+    },
+    {
+     "mainThreadBusyMs": 4120,
+     "scriptMs": 293,
+     "styleRecalcMs": 711,
+     "layoutMs": 36,
+     "mainFrames": 653,
+     "mainFrameMsTotal": 3558,
+     "mainFrameMsMax": 33
+    },
+    {
+     "mainThreadBusyMs": 4146,
+     "scriptMs": 315,
+     "styleRecalcMs": 709,
+     "layoutMs": 33,
+     "mainFrames": 640,
+     "mainFrameMsTotal": 3585,
+     "mainFrameMsMax": 38
+    }
+   ]
+  }
+ },
+ "changeInMedian": {
+  "360": {
+   "mainThreadBusyMs": -65,
+   "scriptMs": -76,
+   "styleRecalcMs": -63,
+   "layoutMs": -88,
+   "mainFrames": -31,
+   "mainFrameMsTotal": -64,
+   "mainFrameMsMax": -21
+  },
+  "390": {
+   "mainThreadBusyMs": -67,
+   "scriptMs": -78,
+   "styleRecalcMs": -67,
+   "layoutMs": -87,
+   "mainFrames": -32,
+   "mainFrameMsTotal": -66,
+   "mainFrameMsMax": -18
+  },
+  "430": {
+   "mainThreadBusyMs": -68,
+   "scriptMs": -78,
+   "styleRecalcMs": -68,
+   "layoutMs": -90,
+   "mainFrames": -27,
+   "mainFrameMsTotal": -66,
+   "mainFrameMsMax": -24
+  }
+ },
+ "averageMainThreadFrameMs": {
+  "old": {
+   "360": 13.1,
+   "390": 13.5,
+   "430": 12.1
+  },
+  "new": {
+   "360": 6.9,
+   "390": 6.7,
+   "430": 5.6
+  },
+  "frameBudgetMs": 16.7,
+  "note": "at a 4x CPU slowdown"
+ }
+}

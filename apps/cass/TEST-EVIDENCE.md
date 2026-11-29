@@ -1,6 +1,6 @@
 # CASS test evidence
 
-Last run 2026-11-29 on `cass/creative-revision`, which is `cass/revision` (serif type, the new palette, the mobile lanyard and mobile tests) plus the owner's fuller creative brief: Fraunces headings, a compact pinned finder, the offer timetable, a text expansion control, ID card badges, no repeating-gradient texture, and an every page at every width test. Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
+Last run 2026-11-29 on `cass/creative-revision`. This is Revision 4, the mobile lanyard fix (a native scroll-snap carousel in place of the custom touch physics), on top of the creative revision (Fraunces type, a compact pinned finder, the offer timetable, ID card badges) and the earlier revision (palette, mobile tests). Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
 
 ## Results
 
@@ -12,7 +12,7 @@ Last run 2026-11-29 on `cass/creative-revision`, which is `cass/revision` (serif
 | Copy lint | `pnpm check:copy` | 0 errors, 2 warnings (the price table's cell text counts as one long "sentence", and a template string in the lanyard's source counts as a sentence) |
 | SEO | `pnpm check:seo cass` | 0 failures: 5 indexable pages, unique titles and descriptions, one h1, canonicals, sitemap equals indexable pages, noindex everywhere |
 | Shared end to end | `pnpm test:e2e` | **120 of 120 pass** across all three apps, of which 40 are CASS (8 tests at each of 360, 390, 768, 1440 and 1920): axe with 0 serious or critical violations on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry with no network request, before-hydration fallback |
-| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **390 pass, 0 fail, 0 flaky** (340 skipped by design: each spec runs only in the projects it applies to). cass.spec 210, lanyard.spec 99, mobile.spec 32, widths.spec 49. Detail below |
+| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **430 pass, 0 fail, 0 flaky** (500 skipped by design: each spec runs only in the projects it applies to). cass.spec 210, lanyard.spec 99, lanyard-touch.spec 40 (new), mobile.spec 32, widths.spec 49. Detail below |
 | Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass, 1 finding per page.** The only finding is `cream-palette` (warning): the page background is the owner's linen `#F5F1E7` (selector `body`). The first revision's second finding, `repeating-stripes-gradient` (advisory), is **gone**: the strap twill and rail grain are now SVG texture tiles and the badge header is a plain printed colour. Limit 7, so 1 of 7 used. 0 errors. Configured and raw counts are identical, and no ignore or suppression was added. The detector classes both rules as generic-AI "slop", so the brief's target of zero is **not met**: the one remaining finding is the owner's own colour. Dropping it means choosing a different page ground, which is the owner's call |
 | Impeccable safety | `pnpm check:impeccable-safety` and the live-apply control | 17 of 17, and the control behaves as the lead documented. Live mode was never run |
 | Ownership | `pnpm check:ownership origin/main` | Passes: only `apps/cass/**` changed. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
@@ -36,9 +36,46 @@ Last run 2026-11-29 on `cass/creative-revision`, which is `cass/revision` (serif
 - **Enquiry form, native controls.** At nine widths every control fits, input text is 16px or more (so iOS does not zoom the page), targets are 44px, and the native `<select>` shows its longest option. Every service can be chosen by touch and by keyboard and the route follows. Field types give an email keyboard and autofill, with no spellcheck traps and no file field. Enter sends the form, and a mistake is shown and focused. `?service=` preselects on a phone. The home page's form works the same way.
 - **Text at 200%.** At 320 and 390 wide, with text enlarged to 200%, every page reflows with no sideways scroll.
 - **Landscape phones** (844x390, 667x375, 932x430): no overflow on any page, and the menu and finder work.
-- **Lanyard, by touch** (in `lanyard.spec.mjs`): a sideways swipe moves by one badge, the middle badge faces front at rest, tapping it turns it over and back, tapping a neighbour brings it to the middle, neighbours are partly visible beside the middle one, and a finger that starts on a badge and moves up or down scrolls the page.
+- **Lanyard, by touch**: see "The lanyard on a phone (Revision 4)" below. The tests are in `lanyard-touch.spec.mjs` and `lanyard.spec.mjs`.
 - **Every page at every width** (`e2e/widths.spec.mjs`): `/`, `/our-services`, `/holiday-club`, `/prices`, `/contact-us`, `/enquiry-simulated` and the 404 page, at 320, 360, 390, 430, 768, 1440 and 1920 (49 tests), with every expander opened. No horizontal scroll, nothing sticking out of the screen, every input, select, textarea, button and summary inside the screen, one h1. Touch is emulated below 800px.
-- **Recording.** `evidence/recordings/mobile-lanyard.mp4` (and `.webm`) shows a 390px phone: swiping between badges, turning one over, turning it back, bringing a neighbour to the middle, and a vertical swipe from a badge scrolling the page. A white circle marks each touch. It is a Chromium recording with synthetic touch, so it shows the behaviour and not a handset.
+
+## The lanyard on a phone (Revision 4): what was tested, and how
+
+**Emulated, not a handset.** Everything below ran in desktop Chromium with mobile emulation and real Chrome DevTools Protocol touch events (`Input.dispatchTouchEvent`), which go through the browser's own input pipeline, scroll handling and `touch-action` rules. **iOS Safari and Android Chrome on a real device were not available to the builder, so none of this shows how a real thumb, momentum scrolling or a real browser's touch heuristics feel.** Browsers other than Chromium were not run. A person needs to try it on real phones.
+
+`e2e/lanyard-touch.spec.mjs`, at 320, 360, 390 and 430 px (10 tests at each, 40 in all):
+- **Repeated horizontal swipes both ways.** Five swipes left, one more at the end, then five back. Each moves exactly one badge, lands exactly on a badge (within 1.5 px), keeps `data-active` in step, and never flips anything.
+- **Vertical scrolling stays natural.** A gesture that starts on a badge, on the strap or on empty rail, going up and then down, scrolls the page by more than 100 px each way. The lanyard does not move sideways and nothing flips.
+- **Drift.** A mostly vertical gesture with sideways drift scrolls the page and the lanyard stays on its badge. A mostly horizontal swipe with 18 px of vertical drift still swipes.
+- **No accidental flips.** A swipe that starts on the middle badge does not flip it. A tap flips the middle badge and a second tap turns it back. A tap on a neighbour brings it to the middle and does not turn it. A turned badge turns back when the rail moves on.
+- **Interrupted gestures.** The touch is cancelled after 40, 90 and 150 px. Each time the rail settles exactly on a badge, at most the badge the content had actually reached, nothing flips, and the next swipe works.
+- **Rapid consecutive swipes.** Fourteen swipes with 20 to 90 ms between them, in both directions, end exactly on a badge with the page agreeing which one, and nothing flipped.
+- **Never trapped.** At the last badge a vertical gesture still scrolls the page, and a push past the end does not slide the page sideways.
+- **No pull on touch.** Dragging down on a badge never stretches its cord (the cord's scale stayed under 1.05).
+- **Reduced motion.** Swiping works, no animation runs at any moment (`document.getAnimations()` stayed empty), the flip is instant and its transition is 0 s.
+- **No per-frame script.** Four swipes request at most 12 animation frames in all. The old carousel requested one every frame, hundreds.
+
+Native scroll-snap behaviour to know: a drag longer than about one badge width carries on to the next badge. A swipe of up to about a badge width moves one. At the first and last badge there is no wrap-round, so only one neighbour shows.
+
+### Performance, old against new (lab, emulated)
+
+`evidence/lanyard-touch-probe.mjs`: 12 swipes (6 each way) with real DevTools touch events, CPU slowed 4x, **no in-page frame sampler** (that would itself force a main-thread frame every frame). Old is the first revision's custom-physics carousel (commit `80f3a4b`). New is the native scroll-snap carousel. Every run is in `evidence/results/lanyard-performance-old-vs-new.json`.
+
+| Median of 3 runs, old to new | 360 px | 390 px | 430 px |
+|---|---|---|---|
+| Main-thread busy time, ms | 13839 to 4856 (-65%) | 14205 to 4713 (-67%) | 12944 to 4146 (-68%) |
+| Main-thread frame time, ms | 11431 to 4165 (-64%) | 11896 to 4033 (-66%) | 10678 to 3585 (-66%) |
+| Script, ms | 1462 to 344 (-76%) | 1518 to 328 (-78%) | 1401 to 315 (-78%) |
+| Style recalculation, ms | 2299 to 840 (-63%) | 2465 to 802 (-67%) | 2244 to 711 (-68%) |
+| Layout, ms | 330 to 41 (-88%) | 350 to 45 (-87%) | 344 to 36 (-90%) |
+| Main-thread frames | 873 to 603 (-31%) | 882 to 604 (-32%) | 881 to 640 (-27%) |
+| Longest main-thread frame, ms | 53 to 42 (-21%) | 62 to 51 (-18%) | 50 to 38 (-24%) |
+
+Average main-thread frame at the 4x slowdown: old 13.1, 13.5 and 12.1 ms, new 6.9, 6.7 and 5.6 ms, against a 16.7 ms budget.
+
+**What this does and does not show.** It shows the main thread is doing about a third of the work, mostly because nothing runs per frame any more. It is not a frames per second figure, and **this is not evidence of 60 fps on a phone**. The scrolling itself now runs on the compositor, but GPU time, a real CPU, a real display and real touch were not measured. The longest single main-thread frame is still 38 to 51 ms at the 4x slowdown. What causes those few long frames was not investigated. Run to run variation is about 1 s of main-thread time. The root causes, with their numbers, are in `evidence/results/lanyard-root-cause.json`.
+
+**Recording.** `evidence/recordings/mobile-lanyard.mp4` (and `.webm`) is a 390 px phone, 37 seconds, with a circle on every touch: swipes left and right, a flip and flip back, a swipe that starts on a badge (no flip), a neighbour tap, vertical scrolling that starts on a badge (up and back down), an interrupted swipe, and rapid swipes. Emulated touch, as above.
 
 ## The lanyard: what the tests prove
 
