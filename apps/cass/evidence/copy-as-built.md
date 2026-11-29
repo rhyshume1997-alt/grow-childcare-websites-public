@@ -15,7 +15,9 @@ Marks such as [unconfirmed] show where a fact is not yet confirmed by CASS.
 Childcare that fits around family life. We offer breakfast club, after school care and holiday club for primary school aged children across East Renfrewshire .
 Find your local service Enquire about a place
 Find your child’s school
+Choose the school to see which service looks after your child.
 Search schools
+[unconfirmed] Schools and services are from the live website.
 Braidbar Primary School Giffnock service
 Busby Primary School Riverside service
 Calderwood Lodge Primary School St Clare’s and Calderwood Lodge service
@@ -27,7 +29,6 @@ Netherlee Primary School Netherlee service
 St Clare’s Primary School St Clare’s and Calderwood Lodge service
 St John’s Primary School Carlibar service
 No match yet. Try fewer letters, or open a service below.
-[unconfirmed] Schools and services are from the live website.
 
 ### What we offer
 
@@ -137,7 +138,7 @@ Name [to be supplied]
 Enquire about holiday club hello@clarkstonafterschool.com [unconfirmed]
 
 ### Meet the managers
-Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.
+Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them. Contact links for each service are in the list below the badges.
 
 ### Contact a manager directly
 Riverside Name [to be supplied] Service manager Enquire Email Call
@@ -207,7 +208,9 @@ Choose your child’s school to see which service looks after them, then open th
 ### Schools we cover
 ten schools are covered. Pick yours.
 Find your child’s school
+Choose the school to see which service looks after your child.
 Search schools
+[unconfirmed] Schools and services are from the live website.
 Braidbar Primary School Giffnock service
 Busby Primary School Riverside service
 Calderwood Lodge Primary School St Clare’s and Calderwood Lodge service
@@ -219,7 +222,6 @@ Netherlee Primary School Netherlee service
 St Clare’s Primary School St Clare’s and Calderwood Lodge service
 St John’s Primary School Carlibar service
 No match yet. Try fewer letters, or open a service below.
-[unconfirmed] Schools and services are from the live website.
 
 ### Addresses, times and contacts
 Each service has its own manager. Open a service to see where it is, when it opens and how to contact it.

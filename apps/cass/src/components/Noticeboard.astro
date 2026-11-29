@@ -11,7 +11,7 @@ const demo = process.env.CASS_NOTICEBOARD_DEMO === '1' && real.length === 0;
 const tilt = ['-1.2deg', '0.8deg', '-0.6deg', '1.1deg'];
 ---
 {(real.length > 0 || demo) && (
-  <section class="band band--sage" id="life-at-cass" aria-labelledby="life-h">
+  <section class="band" id="life-at-cass" aria-labelledby="life-h">
     <div class="wrap">
       <h2 id="life-h">Life at CASS</h2>
       {demo && <p class="demo-note"><span class="fact-flag">preview only</span> Blank frames show the layout. No photographs have been approved yet.</p>}

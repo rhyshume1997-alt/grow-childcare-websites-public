@@ -3,14 +3,15 @@
 import { TeamLanyardRail, type LanyardMember } from './TeamLanyardRail';
 import { track } from '@grow/analytics';
 
-type Props = { items: LanyardMember[]; label: string; caption: string };
+type Props = { items: LanyardMember[]; label: string; caption: string; captionCarousel: string };
 
-export default function StaffLanyard({ items, label, caption }: Props) {
+export default function StaffLanyard({ items, label, caption, captionCarousel }: Props) {
   return (
     <TeamLanyardRail
       items={items}
       label={label}
       caption={caption}
+      captionCarousel={captionCarousel}
       // The first time a badge is turned over is a "disclosure". The property is a service id, never a person.
       onFlippedChange={(index) => { if (index !== null) track('disclosure_opened', { route: items[index]?.id ?? '' }); }}
     />

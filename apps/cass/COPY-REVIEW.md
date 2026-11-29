@@ -16,7 +16,8 @@ Status: draft for review. Not approved by CASS. The exact words on every page, a
 
 - **Headline (from the brief):** "Familiar faces, happy afternoons."
 - **Offer line (source pack):** "Childcare that fits around family life."
-- **Main action (from the brief):** "Find your local service." It scrolls to the school finder next to the headline.
+- **Main action (from the brief):** "Find your local service." It scrolls to the school finder, which now sits under the headline and lede.
+- **School finder wording (revised):** "Find your child's school", "Choose the school to see which service looks after your child.", and a search field labelled "Type a school name". It reads as a printed school list, not a tool.
 - Secondary route: "Enquire about a place".
 
 ## Page by page
@@ -36,7 +37,8 @@ Every string a visitor can read on the badges. All of it is placeholder or a dir
 | Where | Text |
 |---|---|
 | Section intro | "Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them." |
-| Caption under the rail | "Choose a badge to see more. Contact links are in the list below." |
+| Caption under the rail (wide screens) | "Choose a badge to see more. Contact links are in the list below." |
+| Caption under the rail (touch sized screens) | "Swipe to see each manager. Tap a badge to turn it over." |
 | Caption when a badge is selected | "Name to be supplied, Service manager" then "Tap or press Enter to turn the badge over" (back: "Tap again or press Esc to turn it back") |
 | Front of each badge | "Name to be supplied", "Service manager", the service name, "Name and photo to be approved" |
 | Back of each badge | The same name, role and service, "Introduction to be supplied by CASS.", an "Unconfirmed" mark, and the links "Enquire", "Email", "Call" |

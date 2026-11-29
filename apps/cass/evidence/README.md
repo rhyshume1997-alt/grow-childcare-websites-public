@@ -9,7 +9,7 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `screenshots/state-directory-keyboard-focus-*.png` | Keyboard focus on a service row |
 | `screenshots/state-enquiry-error-*.png`, `state-enquiry-simulated-success-*.png` | The enquiry form's error and simulated acknowledgement |
 | `screenshots/state-no-javascript-directory-*.png` | The directory with JavaScript off |
-| `screenshots/lanyard-<width>.png`, `lanyard-flipped-<width>.png` | The staff lanyard as a rail (1440) and as a carousel (768 and 390), then a badge turned over by keyboard |
+| `screenshots/lanyard-<width>.png`, `lanyard-flipped-<width>.png` | The staff lanyard as a rail (1440) and as a swipeable carousel with partly visible neighbours (768 and 390), then a badge turned over by keyboard |
 | `screenshots/lanyard-reduced-motion-flipped-1440.png` | The same flip under reduced motion (instant) |
 | `screenshots/state-no-javascript-managers-*.png` | The managers section with JavaScript off: the rail is hidden and the contact list carries everything |
 | `screenshots/preview-noticeboard-demo-*.png` | The noticeboard treatment with blank, labelled frames (preview build only) |
@@ -19,9 +19,10 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `results/performance-<width>.json` | Lab layout shift, paint time and transfer size |
 | `results/directory-aria-snapshot-390.txt` | The directory's accessibility tree |
 | `results/lanyard-frames-<width>.json` | Frame times while dragging the lanyard under a 4x CPU slowdown (lab) |
-| `font-comparison/` | Manrope against DM Sans on the real hero copy |
+| `font-comparison/` | The weight-only and optical-size builds of Newsreader and Source Serif 4 on the real hero copy |
+| `recordings/mobile-lanyard.mp4`, `.webm` | The lanyard on a 390px phone: swipe, tap to turn over, tap a neighbour, vertical scroll from a badge. A circle marks each touch. Synthetic touch in Chromium, not a handset. Made by `record-mobile-lanyard.mjs` |
 | `copy-as-built.md` | The exact text of every page, with marks |
 
 Test runs write to the ignored `reports/cass-e2e/`, so a run never changes a tracked file. When refreshing the evidence, copy `results.json` to `results/e2e-cass.json`, and `performance-*.json` and `directory-aria-snapshot-390.txt` into `results/`.
 
-Regenerate: `pnpm build:cass && node apps/cass/evidence/capture.mjs --states && node apps/cass/evidence/extract-copy.mjs`.
+Regenerate: `pnpm build:cass && node apps/cass/evidence/capture.mjs --states && node apps/cass/evidence/extract-copy.mjs && node apps/cass/evidence/record-mobile-lanyard.mjs`.

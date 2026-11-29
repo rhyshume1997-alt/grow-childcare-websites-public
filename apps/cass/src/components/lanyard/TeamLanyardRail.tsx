@@ -34,6 +34,11 @@
  *   - Tailwind classes and shadcn colour tokens are ported to plain CSS (lanyard.css) and mapped to the CASS palette.
  *   - Before it has measured itself (on the server and the first client render) it renders an empty section, so the page
  *     never shows stacked badges and nothing shifts when it starts. The contact list sits outside it, in the page.
+ *   - The edge fade on the carousel is narrow (1rem, was 3rem), so on a phone the centre badge is prominent and its
+ *     neighbours are clearly partly visible. The pitch stays at the original 1.2: closer than that, neighbours overlap at
+ *     rest, and the original collision code never settles.
+ *   - In the carousel the middle badge faces front from the start, tapping it turns it over at once, and tapping a neighbour
+ *     brings it to the middle. The carousel has its own caption ("Swipe...").
  *   - Carousel dots are real 44px targets. Contact links can carry data attributes for analytics.
  *   - The badge button has no aria-label. Its name comes from the face that is showing, and the other face is hidden from
  *     assistive technology, so the name is always what is printed on the badge (WCAG 2.5.3) and the front and back are
@@ -89,6 +94,8 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   label?: string;
   /** Shown under the rail while nobody is selected. */
   caption?: string;
+  /** Shown instead of the caption on narrow screens, where the badges are swiped. */
+  captionCarousel?: string;
   /** Badge facing the front (controlled). */
   active?: number | null;
   onActiveChange?: (index: number | null) => void;
@@ -107,7 +114,7 @@ const MIN_RAIL_W = 150;
 const EM = 11.2;
 const RAIL_PITCH_MIN = 1.16;
 const RAIL_PITCH_MAX = 1.62;
-const CAROUSEL_PITCH = 1.2;
+const CAROUSEL_PITCH = 1.2; // tried 1.08: neighbours overlapped at rest and the collision code never settled (animation loop never stopped)
 const GAP = 0.07;
 const PERSPECTIVE = 900;
 const MAX_STRETCH = 64;
@@ -355,6 +362,7 @@ export function TeamLanyardRail({
   items,
   label,
   caption,
+  captionCarousel,
   active: activeProp,
   onActiveChange,
   flipped: flippedProp,
@@ -653,8 +661,10 @@ export function TeamLanyardRail({
         if (shift) s.x[i] = (s.x[i] ?? 0) + shift;
       }
       s.tx[i] = tx;
-      const front = flipped === i || active === i;
-      s.tr[i] = flipped === i ? 180 : active === i ? 0 : REST_Y[i % REST_Y.length] ?? 0;
+      // In the carousel the badge in the middle faces front even before anyone has touched it.
+      const centred = size.carousel && active === null && i === L.carouselIndex;
+      const front = flipped === i || active === i || centred;
+      s.tr[i] = flipped === i ? 180 : active === i || centred ? 0 : REST_Y[i % REST_Y.length] ?? 0;
       s.tz[i] = front ? 0 : REST_Z[i % REST_Z.length] ?? 0;
       s.tl[i] = front ? 1 : 0;
       s.tp[i] = flipped === i ? 1 : 0;
@@ -848,7 +858,9 @@ export function TeamLanyardRail({
       return;
     }
     if (cancelled || p.mode || p.index < 0) return;
-    if ((p.kind !== "mouse" || L.size.carousel) && L.active !== p.index) setActive(p.index);
+    // Tapping the badge in the middle turns it over at once. Tapping a neighbour brings it to the middle.
+    const middle = L.active ?? (L.size.carousel ? L.carouselIndex : null);
+    if ((p.kind !== "mouse" || L.size.carousel) && middle !== p.index) setActive(p.index);
     else pendingOpen.current = p.index;
   };
 
@@ -882,7 +894,7 @@ export function TeamLanyardRail({
   const person = current === null ? null : items[current] ?? null;
   const showingBack = current !== null && current === flipped;
   const centerIndex = size.carousel ? (active ?? live.current.carouselIndex) : null;
-  const line1 = person ? `${person.name}, ${person.role}` : caption;
+  const line1 = person ? `${person.name}, ${person.role}` : (size.carousel && captionCarousel ? captionCarousel : caption);
   const line2 = person ? (showingBack ? labels.back : labels.flip) : "";
 
   // Before the first measurement (the server and the first client render) there is nothing to draw. Rendering badges at

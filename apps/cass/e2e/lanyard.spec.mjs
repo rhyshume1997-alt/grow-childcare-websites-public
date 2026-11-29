@@ -280,20 +280,53 @@ test.describe('lanyard: touch', () => {
     await ctx.close();
   });
 
-  test('tapping the front badge turns it over, and tapping again turns it back', async ({ browser }, info) => {
+  test('tapping the badge in the middle turns it over at once, and tapping again turns it back', async ({ browser }, info) => {
     test.skip(modeFor(info.project.use.viewport.width) !== 'carousel', 'touch behaviour');
     const { ctx, page } = await touchContext(browser, info);
     await mount(page);
-    const index = Number((await page.locator(RAIL).getAttribute('data-active')) || 0);
-    const badge = page.locator('[data-badge]').nth(index);
+    const badge = page.locator('[data-badge]').nth(0);
     const box = await badge.boundingBox();
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(300);
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     await expect(badge).toHaveAttribute('aria-pressed', 'true');
     await page.waitForTimeout(1000);
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * 0.3);
     await expect(badge).toHaveAttribute('aria-pressed', 'false');
+    await ctx.close();
+  });
+
+  test('on a phone the middle badge faces front and is prominent, with the neighbours partly visible on both sides', async ({ browser }, info) => {
+    test.skip(info.project.use.viewport.width >= 500, 'phone widths only: a tablet shows several whole badges, which is fine');
+    const { ctx, page } = await touchContext(browser, info);
+    await mount(page);
+    const vw = info.project.use.viewport.width;
+    // The middle badge faces front before anyone has touched it.
+    expect(await page.locator('[data-flip]').nth(0).evaluate((el) => el.style.transform)).toMatch(/rotateY\(0(\.0+)?deg\)/);
+    const view = await page.evaluate(() => [...document.querySelectorAll('[data-badge]')].map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width }; }));
+    const centre = view[0];
+    expect(centre.l, 'the middle badge is fully on screen').toBeGreaterThanOrEqual(0);
+    expect(centre.r).toBeLessThanOrEqual(vw);
+    expect(Math.abs((centre.l + centre.r) / 2 - vw / 2), 'and centred').toBeLessThan(6);
+    const visible = (b) => Math.max(0, Math.min(b.r, vw) - Math.max(b.l, 0)) / b.w;
+    const sides = view.slice(1).map(visible).filter((v) => v > 0).sort((a, b) => b - a);
+    expect(sides.length, 'a neighbour shows on each side').toBeGreaterThanOrEqual(2);
+    for (const v of sides.slice(0, 2)) { expect(v, 'a neighbour is partly visible').toBeGreaterThan(0.25); expect(v, 'but the middle badge stays the focus').toBeLessThan(0.75); }
+    await expect(page.locator('.lr-cap1')).toHaveText('Swipe to see each manager. Tap a badge to turn it over.');
+    await ctx.close();
+  });
+
+  test('tapping a neighbour brings it to the middle without turning it over', async ({ browser }, info) => {
+    test.skip(modeFor(info.project.use.viewport.width) !== 'carousel', 'touch behaviour');
+    const { ctx, page } = await touchContext(browser, info);
+    await mount(page);
+    const vw = info.project.use.viewport.width;
+    const target = await page.evaluate((vw) => { const bs = [...document.querySelectorAll('[data-badge]')]; const i = bs.findIndex((b, k) => k > 0 && b.getBoundingClientRect().left > vw / 2 && b.getBoundingClientRect().left < vw - 20); const r = bs[i].getBoundingClientRect(); return { i, x: Math.min(vw - 6, r.left + 30), y: r.top + r.height / 2 }; }, vw);
+    expect(target.i).toBeGreaterThan(0);
+    await page.touchscreen.tap(target.x, target.y);
+    await page.waitForTimeout(1200);
+    await expect(page.locator(RAIL)).toHaveAttribute('data-active', String(target.i));
+    await expect(page.locator(RAIL)).toHaveAttribute('data-flipped', '');
+    const box = await page.locator(`[data-badge="${target.i}"]`).boundingBox();
+    expect(Math.abs(box.x + box.width / 2 - vw / 2), 'it is now in the middle (the resting tilt shifts the box a little)').toBeLessThan(14);
     await ctx.close();
   });
 });

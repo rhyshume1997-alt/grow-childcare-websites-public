@@ -1,6 +1,6 @@
 # CASS test evidence
 
-Last run 2026-11-29 on `cass/lanyard`, which is `cass/review-fixes` rebased onto `main` d06fdef, with the staff lanyard added. Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
+Last run 2026-11-29 on `cass/revision`, which is `cass/lanyard` (the staff lanyard, on `main` d06fdef) plus the owner's revision: serif type, the new palette, the new hero and school finder, the mobile lanyard rail and mobile tests. Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
 
 ## Results
 
@@ -9,13 +9,13 @@ Last run 2026-11-29 on `cass/lanyard`, which is `cass/review-fixes` rebased onto
 | Lead unit tests | `pnpm test:unit` | 31 of 31 pass |
 | CASS unit tests | `node --test apps/cass/test/*.test.mjs` | 11 of 11 pass. They cover the facts data, held back items, no hard coded emails, no demonstration staff, no lanyard code, the five URLs, and **a production build that stops** while rendered facts are unverified |
 | Facts register | `pnpm check:facts` | Valid. The register now holds 140 facts for all three sites, 0 verified, so a production build fails by design |
-| Copy lint | `pnpm check:copy` | 0 errors, 1 warning (the price table's cell text counts as one long "sentence") |
+| Copy lint | `pnpm check:copy` | 0 errors, 2 warnings (the price table's cell text counts as one long "sentence", and a template string in the lanyard's source counts as a sentence) |
 | SEO | `pnpm check:seo cass` | 0 failures: 5 indexable pages, unique titles and descriptions, one h1, canonicals, sitemap equals indexable pages, noindex everywhere |
 | Shared end to end | `pnpm test:e2e` | **120 of 120 pass** across all three apps, of which 40 are CASS (8 tests at each of 360, 390, 768, 1440 and 1920): axe with 0 serious or critical violations on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry with no network request, before-hydration fallback |
-| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **304 pass, 0 fail, 0 flaky, 11 skipped by design** (the directory, finder, enquiry and layout tests at every viewport, plus the lanyard tests, some of which apply to the rail only or the carousel only). Detail below |
-| Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass.** Findings: `cream-palette` (warning) on all 35, and `repeating-stripes-gradient` (advisory) on the home page at each of the 5 viewports. Maximum 2 against a limit of 7. 0 errors. Configured and raw counts are identical, and no ignore exists. The detector did see the mounted rail (the stripes are its strap, band and rail textures) |
+| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **341 pass, 0 fail, 0 flaky** (144 skipped by design: each spec runs only in the projects it applies to, for example the carousel tests skip at rail widths, and the mobile spec runs in its own phone sized projects). cass.spec 210, lanyard.spec 99, mobile.spec 32. Detail below |
+| Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass.** Findings: `cream-palette` (warning) on all 35, and `repeating-stripes-gradient` (advisory) on the home page at each of the 5 viewports. Maximum 2 against a limit of 7. 0 errors. Configured and raw counts are identical, and no ignore or suppression was added. `cream-palette` is the owner's linen and paper by design. The detector did see the mounted rail (the stripes are its strap, band and rail textures) |
 | Impeccable safety | `pnpm check:impeccable-safety` and the live-apply control | 17 of 17, and the control behaves as the lead documented. Live mode was never run |
-| Ownership | `pnpm check:ownership origin/lead/scaffold` | Passes: only `apps/cass/**` changed. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
+| Ownership | `pnpm check:ownership origin/main` | Passes: only `apps/cass/**` changed. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
 
 ## What the CASS end to end tests prove
 
@@ -26,6 +26,18 @@ Last run 2026-11-29 on `cass/lanyard`, which is `cass/review-fixes` rebased onto
 - **Managers and noticeboard:** six placeholder badges with no image, no ID number and a contact route outside any animation. The noticeboard renders nothing.
 - **Layout:** no external request, no console error or warning, fonts self-hosted, every standalone link, button, field and summary at least 44px tall, no text below 12px.
 - **Performance (lab):** see below.
+
+## Mobile: what the tests prove
+
+`e2e/mobile.spec.mjs`, in its own phone sized projects, with touch and a mobile user agent (`hasTouch`, `isMobile`). Widths: 320, 360, 375, 390, 412, 414, 430, 600 and 768, and three landscape phone sizes.
+
+- **Service directory.** At every width every service opens, nothing scrolls sideways, text is 12px or more, and every link, button and summary is 44px tall. A deep link opens and shows the whole panel on a 320px phone. Long email addresses wrap (a 320px overflow was found and fixed).
+- **School finder.** At 320, 390 and 430 it is one column with no leader dots. Typing filters, and a tap opens the service.
+- **Enquiry form, native controls.** At nine widths every control fits, input text is 16px or more (so iOS does not zoom the page), targets are 44px, and the native `<select>` shows its longest option. Every service can be chosen by touch and by keyboard and the route follows. Field types give an email keyboard and autofill, with no spellcheck traps and no file field. Enter sends the form, and a mistake is shown and focused. `?service=` preselects on a phone. The home page's form works the same way.
+- **Text at 200%.** At 320 and 390 wide, with text enlarged to 200%, every page reflows with no sideways scroll.
+- **Landscape phones** (844x390, 667x375, 932x430): no overflow on any page, and the menu and finder work.
+- **Lanyard, by touch** (in `lanyard.spec.mjs`): a sideways swipe moves by one badge, the middle badge faces front at rest, tapping it turns it over and back, tapping a neighbour brings it to the middle, neighbours are partly visible beside the middle one, and a finger that starts on a badge and moves up or down scrolls the page.
+- **Recording.** `evidence/recordings/mobile-lanyard.mp4` (and `.webm`) shows a 390px phone: swiping between badges, turning one over, turning it back, bringing a neighbour to the middle, and a vertical swipe from a badge scrolling the page. A white circle marks each touch. It is a Chromium recording with synthetic touch, so it shows the behaviour and not a handset.
 
 ## The lanyard: what the tests prove
 
@@ -49,11 +61,11 @@ Headless Chromium, a 4x CPU slowdown, a scripted mouse drag, 200 to 220 frames e
 
 | Viewport | Mode | Median frame | 95th percentile | Slowest frame | Median rate |
 |---|---|---|---|---|---|
-| 360 | carousel | 16.7 ms | 16.8 ms | 50 ms | 60 fps |
-| 390 | carousel | 16.7 ms | 16.8 ms | 49.9 ms | 60 fps |
-| 768 | carousel | 16.7 ms | 16.8 ms | 33.4 ms | 60 fps |
-| 1440 | rail | 16.7 ms | 16.8 ms | 66.7 ms | 60 fps |
-| 1920 | rail | 16.7 ms | 16.8 ms | 33.4 ms | 60 fps |
+| 360 | carousel | 16.7 ms | 16.8 ms | 33.4 ms | 60 fps |
+| 390 | carousel | 16.7 ms | 16.8 ms | 33.4 ms | 60 fps |
+| 768 | carousel | 16.7 ms | 16.7 ms | 33.4 ms | 60 fps |
+| 1440 | rail | 16.7 ms | 33.3 ms | 33.4 ms | 60 fps |
+| 1920 | rail | 16.7 ms | 16.7 ms | 33.4 ms | 60 fps |
 
 The reserved height matches the mounted height within 1px at 17 widths from 320 to 1920 (measured), so starting the rail moves nothing. Weight of the built files (measured): the lanyard's own code is 28.8 KB, or 9.6 KB compressed, and its styles are part of the page CSS. It shares the React runtime (212 KB, 65 KB compressed) with the enquiry form, which the home page already loaded when the form came into view. Both start only when scrolled into view.
 
@@ -63,10 +75,10 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 
 | | Result across 5 pages and 5 viewports |
 |---|---|
-| Layout shift (CLS) | 0 to 0.037 (limit 0.1) |
-| Largest contentful paint | 28 to 60 ms (limit 2,500) |
-| Transfer, home | 128 KB uncompressed, 6 requests, 2.4 KB of JavaScript |
-| Transfer, `/contact-us` when the form is in view | about 318 KB uncompressed, **222 KB of JavaScript** because React hydrates the form (SHARED-REQUESTS 5) |
+| Layout shift (CLS) | 0 to 0.027 (limit 0.1) |
+| Largest contentful paint | 24 to 60 ms (limit 2,500) |
+| Transfer, home | 193 KB uncompressed (was 128 KB: the two serif fonts are 109 KB against 62 KB for the sans pair), 7 requests, 2.4 KB of JavaScript before the lanyard and form start |
+| Transfer, `/contact-us` when the form is in view | about 366 KB uncompressed, **223 KB of JavaScript** because React hydrates the form (SHARED-REQUESTS 5) |
 
 ## Defects the tests found, and fixed
 
@@ -85,6 +97,9 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | Lanyard: tests | My own tests were wrong in three places (clicking an off-screen badge, a value the browser normalises, a regex that matched a timestamp) | Fixed in the tests. The page was right |
 | Lead review | The CASS e2e config wrote its report, and the spec wrote performance and accessibility-tree files, into tracked `evidence/results/`, so every CI run would change tracked files | They now write to the ignored `reports/cass-e2e/`. Evidence is refreshed by copying files across by hand |
 | Lead review | Two fact registers (the lead's and `src/data/cass-facts.json`) | The 70 per-service facts are in the register under `cass.directory`. I compared them first: same values and statuses, nothing extra on either side. The app file is deleted. The built copy of all pages is byte-identical before and after the switch |
+| Mobile review (my own checks) | The 320px directory overflowed (a long email address). The longest select option was clipped. At 200% text the offer grid, long headline words, form fields, buttons and price table pushed the page wider | Links break (`overflow-wrap`), grids use `min()`, the select is smaller at 24rem and under with an ellipsis, the price table wraps. **At 320px the longest select option can still be shortened with an ellipsis** (accepted: a native select cannot wrap its text) |
+| Mobile lanyard: layout | The first fade hid the neighbouring badges, and a tighter pitch (1.08 badge widths) made badges overlap and the springs never settle | A narrow edge fade, a front-facing middle badge, and a hard limit of 1.2 badge widths, with a comment saying why |
+| Revision tests | My own tests were wrong in three places (a neighbour check at 768, a too tight centring tolerance of 8px, and tapping without a touch context) | Fixed in the tests. The page was right |
 
 ## Not tested, or not possible here. Please don't read these as passes
 
@@ -94,11 +109,12 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | **Impeccable browser overlay** | A person must run the Chrome extension at 390 and 1440 (technical standards) |
 | **Real devices, Safari, Firefox** | Only Chromium here. The open animation needs Chrome, Edge or recent Firefox and Safari. Without it, rows open instantly, which still works |
 | **Screen reader testing** | Only the accessibility tree was inspected. Nobody ran VoiceOver, NVDA, JAWS or TalkBack |
-| **A real finger on a real phone** | Touch tests use synthetic touch events through the browser, which exercise the same code but not a real screen, thumb or palm |
+| **A real finger on a real phone** | Touch tests and the recording use synthetic touch events (Chrome DevTools Protocol), which exercise the same code but not a real screen, thumb, palm, momentum scrolling or the iOS keyboard and native select sheet |
 | **Read aloud copy review** | Needs a person |
 | **Lighthouse and throttled CPU** | Not run. The page has almost no JavaScript apart from the contact form |
 | **Lanyard in Safari and Firefox** | It uses 3D transforms, `backface-visibility`, `color-mix`, container query units and `line-clamp`. All are supported by current browsers, but only Chromium was run |
 | **Cross-site links** | Related-site links go to the Grow domain, which is unverified |
+| **Typefaces and palette** | The fonts and colours are proposals. Nobody at CASS has approved them. Contrast was computed with the WCAG formula, not seen by anyone with low vision |
 | **Deployment protection** | No Vercel project exists. Nothing was deployed |
 
 ## Re-run
@@ -114,5 +130,6 @@ GROW_APP=cass pnpm test:e2e
 pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs
 GROW_APP=cass pnpm gate:impeccable
 node apps/cass/evidence/capture.mjs --states      # screenshots
+node apps/cass/evidence/record-mobile-lanyard.mjs  # the mobile lanyard recording
 node apps/cass/evidence/extract-copy.mjs          # copy as built
 ```

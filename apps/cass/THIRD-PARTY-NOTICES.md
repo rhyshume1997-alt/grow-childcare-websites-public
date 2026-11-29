@@ -49,7 +49,7 @@ SOFTWARE.
 
 | Font | Copyright | Where |
 |---|---|---|
-| Manrope | 2019 The Manrope Project Authors (https://github.com/sharanda/manrope) | `public/fonts/manrope-latin-wght-normal.woff2`, licence in `public/fonts/MANROPE-OFL.txt` |
-| DM Sans | 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) | `public/fonts/dm-sans-latin-wght-normal.woff2`, licence in `public/fonts/DM-SANS-OFL.txt` |
+| Newsreader | 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader) | `public/fonts/newsreader-latin-wght-normal.woff2`, licence in `public/fonts/NEWSREADER-OFL.txt` |
+| Source Serif 4 | Copyright as named in the shipped licence file (Google Inc.; the upstream project is https://github.com/adobe-fonts/source-serif) | `public/fonts/source-serif-4-latin-wght-normal.woff2`, licence in `public/fonts/SOURCE-SERIF-4-OFL.txt` |
 
-Both were copied unchanged from the `@fontsource-variable` npm packages (version 5.3.0). The full licence text travels with each file.
+Both were copied unchanged from the `@fontsource-variable` npm packages (version 5.3.0), weight-only builds, latin subset. The full licence text travels with each file. Both licences allow commercial use and self-hosting. Neither font is sold on its own. The fonts are a proposal and are not client approved.

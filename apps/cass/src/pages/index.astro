@@ -23,8 +23,8 @@ const famlyOk = fact('cass.famly_enquiry_form');
 >
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
+      <h1 id="hero-h" class="hero-title">Familiar faces, happy afternoons.</h1>
       <div class="hero-copy">
-        <h1 id="hero-h">Familiar faces, happy afternoons.</h1>
         <p class="lede">Childcare that fits around family life. We offer <CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />.</p>
         <div class="hero-actions">
           <a class="btn btn--primary btn--lg" href="#find-your-school">Find your local service</a>
@@ -35,7 +35,7 @@ const famlyOk = fact('cass.famly_enquiry_form');
     </div>
   </section>
 
-  <section class="band band--flush" aria-labelledby="offer-h">
+  <section class="band band--fern" aria-labelledby="offer-h">
     <div class="wrap">
       <h2 id="offer-h">What we offer</h2>
       <div class="offer-grid">
@@ -66,13 +66,13 @@ const famlyOk = fact('cass.famly_enquiry_form');
     </div>
   </section>
 
-  <section class="band" id="managers" aria-labelledby="managers-h">
+  <section class="band band--fern" id="managers" aria-labelledby="managers-h">
     <div class="wrap">
       <h2 id="managers-h">Meet the managers</h2>
-      <p class="section-intro">Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.</p>
+      <p class="section-intro">Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them. Contact links for each service are in the list below the badges.</p>
     </div>
     <div class="lanyard-reserve" data-lanyard-reserve>
-      <StaffLanyard client:visible items={staffBadges()} label="Service managers" caption="Choose a badge to see more. Contact links are in the list below." />
+      <StaffLanyard client:visible items={staffBadges()} label="Service managers" caption="Choose a badge to see more. Contact links are in the list below." captionCarousel="Swipe to see each manager. Tap a badge to turn it over." />
     </div>
     <noscript><style is:inline>[data-lanyard-reserve] { display: none; }</style></noscript>
     <div class="wrap">
@@ -83,7 +83,7 @@ const famlyOk = fact('cass.famly_enquiry_form');
 
   <Noticeboard />
 
-  <section class="band band--paper" id="parents" aria-labelledby="parents-h">
+  <section class="band" id="parents" aria-labelledby="parents-h">
     <div class="wrap info-grid">
       <div>
         <h2 id="parents-h">Parent information</h2>
