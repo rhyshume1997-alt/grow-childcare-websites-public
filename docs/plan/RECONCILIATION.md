@@ -41,6 +41,7 @@ The plan files in this folder are preserved as written, apart from the confident
 | X4 | Grow overlap | Research: "decide whether it gets redirected to Wedding Crèche Scotland" | Grow brief: redirect only specific URLs, never the whole domain. Grow has one URL | No redirect. Change the home content to the parent brand once Wedding Crèche Scotland is live (D-024) |
 | X5 | Grow pages | Prototype scope: Home, About, Contact | Research: Home, About, Our services, Contact | Add "Our services" (two summaries linking out) |
 | X6 | Wedding brand name | "Wedding Crèche Scotland" | Research: close to "Scottish Wedding Crèchers" and "Wedding Crèchers Scotland" | Client decision. Logo and wording must make the difference obvious |
+| X7 | Wedding home H1 | Brief core message: "Every little guest deserves a place." | Research: H1 "Wedding childcare across Scotland" | Keep the brief's line as the H1, since it's the creative signature. Put the research phrase in the title tag and the first sentence, so the topic is still answered first. Owner to confirm |
 
 ## Still pending from the source pack
 
