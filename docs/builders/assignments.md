@@ -4,7 +4,7 @@
 
 | Builder | Session model (source pack) | Branch | Worktree (if on one machine) | Owns | Preview port | Brief |
 |---|---|---|---|---|---|---|
-| Wedding Crèche Scotland | Opus, high effort | `wedding/foundation` | `../gcw-wedding` | `apps/wedding-creche/**` | 4301 | `docs/briefs/wedding-creche-scotland.md` and `docs/source-pack/original/Wedding builder.md` |
+| Wedding Crèche Scotland | Opus, high effort | `wedding/review-fixes` (active, rebased). `wedding/foundation` is kept unchanged as history: no force-push | `../gcw-wedding` | `apps/wedding-creche/**` | 4301 | `docs/briefs/wedding-creche-scotland.md` and `docs/source-pack/original/Wedding builder.md` |
 | CASS | Sonnet, high effort | `cass/foundation` | `../gcw-cass` | `apps/cass/**` | 4302 | `docs/briefs/cass.md` and `docs/source-pack/original/CASS builder.md` |
 | Grow Childcare | Sonnet, medium effort | `grow/foundation` | `../gcw-grow` | `apps/grow/**` | 4303 | `docs/briefs/grow-childcare.md` and `docs/source-pack/original/Grow builder.md` |
 
@@ -23,3 +23,11 @@ Read order for every builder:
 The CASS builder also reads `docs/discovery/cass/`. The Grow builder also reads `docs/discovery/grow/`.
 
 Where the source pack brief and the lead's brief differ: the **source pack brief wins on creative direction, content and pages**. The **lead's brief and the standards win on paths, packages, tests and safety**.
+
+## Review log
+
+| Date | Branch and commit | Result |
+|---|---|---|
+| 2026-11-29 | `wedding/foundation` c9df59b | Approved with fixes: an unflagged booking-terms claim, breadcrumb markup on /enquire, and the Service description to check |
+| 2026-11-29 | `grow/foundation` 26be6fc | Approved, no fixes needed |
+| 2026-11-29 | `wedding/review-fixes` 0feeaee | All fixes verified. Approved. All gates pass when rebased onto c23d4c9 |
