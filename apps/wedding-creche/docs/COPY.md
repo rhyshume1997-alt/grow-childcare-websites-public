@@ -56,7 +56,6 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **H2:** Bring the children. Leave the planning to us.
 - **Paragraph:** You want the children you love at your wedding. You also want to hear your vows, enjoy your meal and dance without checking the door.
 - **Paragraph:** That's where we come in. We set up a crèche at your venue and look after your little guests through the parts of the day you choose. They're close by, they're having fun, and they're with people who look after children for a living.
-- **Paragraph:** Who we are: background and experience to be supplied(Missing, to be supplied)
 - **Paragraph:** How our wedding childcare works
 - **H3:** On the day
 - **List item:** A space of their own: A crèche room at your venue, set up before guests arrive.
@@ -72,6 +71,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** Moment fourThe SpeechesStories and toasts
 - **List item:** Moment fiveThe EveningFirst dance and the ceilidh
 - **List item:** Table forThe Little GuestsA table of their own
+- **Paragraph:** Six moments. Swipe for the rest.
 - **H3:** The Ceremony
 - **Paragraph:** Some couples want the children in the room for the vows. Others would love a hush. Both are fine. We'll plan whichever suits you.
 - **Term:** The little guests
@@ -130,13 +130,16 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** Photograph to comeColouring in at the little guests’ tableColouring the order of the day
 - **List item:** Photograph to comeFairy lights and sleepy faces at the end of the nightFairy lights for the evening
 - **Paragraph:** Each print describes a photograph we'd like to take. No child is shown without their family's consent. Real photographs: to come, once approved(Missing, to be supplied)
-- **Script line:** Team photograph
-- **Caption:** Names and roles will appear once they're approved.
 - **H2:** The people looking after them
 - **Paragraph:** Weddings are new to some children and busy for all of them. That's why your little guests are looked after by people who work in childcare every day.
 - **Paragraph:** We'll introduce the team properly once their details and photos are approved.
-- **Paragraph:** Registration, staff checks, training and insurance: Details to be supplied and confirmed before anything is shown(Missing, to be supplied)
-- **Paragraph:** Experience: To be supplied(Missing, to be supplied)
+- **Term:** Registration, staff checks, training and insurance
+- **Detail:** Details to be supplied and confirmed before anything is shown(Missing, to be supplied)
+- **Term:** Experience
+- **Detail:** To be supplied(Missing, to be supplied)
+- **Script line:** The team
+- **Caption:** Names and roles will appear once they're approved.
+- **Paragraph:** Order of the day
 - **H2:** From first hello to the last dance
 - **Paragraph:** You've got enough to organise. Here's how we take the childcare off your list.
 - **List item:** Tell us about your dayYour date, your venue and roughly how many children are coming. If you don't know everything yet, that's fine.
@@ -168,12 +171,9 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **H1:** Childcare that fits around your day
 - **Paragraph:** A crèche at your venue, so the children can be part of your wedding and you don't have to manage them.
 - **H2:** The Little Guest Experience(Proposed, awaiting approval)
-- **Paragraph:** The name we'd like to give the way we look after your little guests on the day. What it includes still needs to be agreed, so nothing is listed here yet.
-- **Paragraph:** What's included: To be agreed with the client. Nothing is promised until it is.
-- **Paragraph:** Complimentary personalised childcare plan: Proposed only. No terms agreed(Proposed, awaiting approval)
 - **H2:** What we bring to your venue
 - **Paragraph:** We bring the people, the plan and the play. Your venue provides the room.
-- **Paragraph:** Tell us about your day
+- **Paragraph:** Start your enquiry
 - **H3:** The plan
 - **List item:** A childcare team: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
 - **List item:** A welcoming space: A crèche room at your venue, set up before your guests arrive.
@@ -181,11 +181,12 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** A table of their own: Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
 - **List item:** A plan with your venue: The room, the timings and the practical details, agreed with your venue coordinator.
 - **List item:** Each family, directly: Needs, allergies and routines are discussed with each family directly, never through this website.
+- **Paragraph:** Order of the day
 - **H2:** How it works
 - **Paragraph:** Five steps, and the childcare is off your list.
 - **List item:** Tell us about your dayOur short RSVP asks for your date, venue and a rough idea of the children coming. Not sure about some of it? Say so.
 - **List item:** We'll be in touchBy phone or email, whichever suits you, to talk about your day and the parts you'd like covered.
-- **List item:** You'll get a planA clear written plan with the moments, the team and the price. Whether it's complimentary is still to be agreed: not agreed yet(Proposed, awaiting approval)
+- **List item:** You'll get a planA clear written plan with the moments, the team and the price.
 - **List item:** We plan with your venue and familiesOnce you've booked, we'll speak to your venue and to each family.
 - **List item:** We look after the little guestsWe arrive early, set up, welcome the children and hand them back happy at the end.
 - **H2:** Wedding nanny or wedding crèche: which do you need?
@@ -207,12 +208,11 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **Paragraph:** Planning another kind of celebration? Tell us about it and we'll let you know if we can help.
 - **H2:** How much does wedding childcare cost?
-- **Paragraph:** It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day.
+- **Paragraph:** It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day. **[TO CONFIRM: Whether prices are published on the new site (client decision)]**
 - **List item:** The number of children: Their ages set how many of our team you need.
 - **List item:** The hours: Which parts of the day you'd like covered.
 - **List item:** Your venue: Where it is and how far our team travels.
 - **List item:** Any extras: Agreed with you in your plan.
-- **Paragraph:** Prices aren't shown yet. Whether to publish them is the client's decision. **[TO CONFIRM: Whether prices are published on the new site (client decision)]**
 - **H2:** Questions couples ask us
 - **FAQ question:** Does an enquiry reserve our date?
 - **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.(Proposed, awaiting approval)
@@ -238,7 +238,6 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Meta description:** Tell us your date, venue and roughly how many children are coming. Not sure of the details yet? That's fine. An enquiry doesn't book anything.
 - **H1:** Tell us about your day.(Proposed, awaiting approval)
 - **Paragraph:** A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.
-- **Paragraph:** We'll be in touch to talk it through. Nothing is booked until you say so.
 - **H2:** Please check the details below
 - **Paragraph:** This form is a simulation. Nothing you type is sent or saved.
 - **Group label:** The day
@@ -286,10 +285,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **H2:** What happens next
 - **List item:** We'll be in touch: By phone or email, whichever suits you.
 - **List item:** We'll talk it through: Your day, your venue and your little guests.
-- **List item:** You'll get a plan: The moments, the team and the price. Complimentary? not agreed yet(Proposed, awaiting approval)
-- **H2:** Good to know
-- **Paragraph:** An enquiry doesn't reserve your date or commit you to anything.
-- **Paragraph:** Please don't send medical, support or safeguarding details here. We'll talk about those with each family directly.
+- **List item:** You'll get a plan: The moments, the team and the price, in writing.
 
 ## Privacy notice (placeholder)
 

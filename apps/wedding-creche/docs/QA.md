@@ -360,18 +360,18 @@ Ivory `#F9F4EC`, dusty blush `#E9C9BC`, antique rose `#C99F8A`, champagne `#D8C4
 |---|---|
 | Unit tests | 31/31 |
 | `pnpm check` | Copy 0/0, SEO 0 failures, safety 17/17 |
-| App tests | 28 pass, 18 skipped by design. Seven of the passing tests cover the invitation: keyboard, Escape and focus; skipping; reduced motion; phone tap and send; no JavaScript; the closing-note opener; analytics once |
+| App tests | 29 pass, 19 skipped by design. Seven of the passing tests cover the invitation: keyboard, Escape and focus; skipping; reduced motion; phone tap and send; no JavaScript; the closing-note opener; analytics once. Two cover the clean-view notice |
 | Mobile form widths | 320, 360, 390, 430 and 768, on `/enquire` and inside the open invitation: every control shares one width, nothing overflows (`reports/wedding-form-widths/`) |
-| Shared end-to-end | 30/40. The 10 failures are the two "simulated enquiry" tests at five widths, because on `/` the form is inside the closed envelope. The four-line change in `SHARED-REQUESTS.md` (click the opener first) passes 40/40 on a temporary copy. One reduced-motion failure was seen once in a full run, then passed 31 times in a row |
+| Shared end-to-end | 30/40 against `main`. The 10 failures are the two "simulated enquiry" tests at five widths, because on `/` the form is inside the closed envelope. **Fixed in `lead/e2e-enquiry-opener`** (2ef3a34), which passes 40/40 against this branch. It reaches `main` with the owner's merge. One reduced-motion failure was seen once in a full run, then passed 31 times in a row |
 | Ownership against `main` | Wedding files only |
 
 Lighthouse on mobile, local build, lab data:
 
 | Page | Simulated | DevTools-throttled |
 |---|---|---|
-| Home | 87, LCP 3.6 s | 97, LCP 2.1 s |
+| Home | 86, LCP 3.6 s | 97, LCP 2.1 s |
 | Our childcare | 97, LCP 2.4 s | 97, LCP 2.1 s |
-| Enquire | 97, LCP 2.4 s | 97, LCP 2.0 s |
+| Enquire | 87, LCP 3.6 s (same artefact) | 97, LCP 2.0 s |
 
 - **Home's simulated LCP:** this is the simulation artefact already noted for `/enquire`. The envelope's paper grain is a data-URI background, which the simulation chains behind the scripts. The observed LCP is 149 ms.
 - **Every page:** accessibility 100, best practices 100, CLS 0.
@@ -383,6 +383,41 @@ Screenshots in `docs/screenshots/`:
 - the invitation sealed, mid-opening and open at 390 and 1440, plus the open card at 320, 430 and 768 (`invitation-*.jpg`).
 
 Recordings of the envelope opening, filling in a name and folding away, desktop 1440 and phone 390: `docs/evidence/invitation-recording/*.webm`. They're made by `tests/record.mjs`.
+
+### Design review (Impeccable critique, Assessment A, isolated)
+
+A separate reviewer, who hadn't seen the detector output, critiqued the build using the Impeccable critique method, with typeset and clarify as lenses. The first pass scored it 22/32 ("Acceptable") and raised four serious issues, all now fixed:
+
+| Serious finding | Fix |
+|---|---|
+| At 1440 the opened invitation left an empty left column, about 2,000px tall | The headline and place card stay pinned beside the open form |
+| The team photo placeholder was a page-wide empty slab | A small framed portrait beside the copy. The credentials are quiet notes, not dashed boxes |
+| Our childcare dropped the stationery idea and opened on dashed placeholders | The thistle replaces the rule ornament, the head is left-aligned, the Little Guest Experience place card stands beside it, and "How it works" is a printed order of the day. The home page's steps use the same card |
+| Reviewer wording visible to couples ("To be agreed with the client", "Whether to publish them is the client's decision") | Moved into `data-verify`, the review layer |
+
+Moderate items fixed in the same pass:
+- **Prints on phones:** they show only "Photograph to come" (the shot description was clipped).
+- **Seating board on phones:** a third card peeks in, with a "Six moments. Swipe for the rest." line.
+- **Enquire:**
+  - one intro line, and the reassurance and medical warning appear once each (at the send button and at the message box);
+  - no lowercase "Complimentary? not agreed yet" fragment;
+  - the prototype failure switch is hidden in clean view;
+  - the thank-you actions are spaced, and the legends are roman.
+- **The open invitation:** the plain-form link hides, and phones scroll the opened card into view.
+- **The button** "Tell us about your day" now reads "Start your enquiry".
+
+**A second, independent pass found no serious issues**, and at most 6 moderate-plus-minor findings on any page and viewport:
+
+| Page | 1440 | 390 |
+|---|---|---|
+| Home | 2 moderate, 4 minor | 2 moderate, 3 minor |
+| Our childcare | 2 moderate, 4 minor | 1 moderate, 3 minor |
+| Enquire | 1 moderate, 2 minor | 1 moderate, 1 minor |
+
+What's left is mostly deliberate:
+- **Placeholder wording:** "method to be confirmed", "To be supplied", "Photograph to come" and the footer's "Company details: to be supplied". The facts policy requires a placeholder for every unverified fact, never a value. Real content replaces each one once the client confirms it.
+- **Mild template patterns it noted:** centred section heads, the FAQ accordion, and the twin nanny and crèche comparison cards. The FAQ and comparison come from the SEO research; restyle them if the owner wants.
+- **Clean view:** the prototype bar now says "Flags are hidden in this view. Some details aren't confirmed yet." (lead request). Annotated stays the default.
 
 ## Not done, and why
 
