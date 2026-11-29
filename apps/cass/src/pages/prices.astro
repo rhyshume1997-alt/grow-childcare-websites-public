@@ -1,0 +1,62 @@
+---
+// /prices: existing URL kept, with its useful FAQ content. No price is shown. Pricing is conflict C5 in the register
+// (the live page says prices apply from 1 January 2027) and C6 (term time and non term time are never defined).
+import Base from '../layouts/Base.astro';
+import CassFact from '../components/CassFact.astro';
+const rows: [string, string][] = [
+  ['Breakfast club', 'per session'],
+  ['After school session', 'per session'],
+  ['Holiday club, 5 hour session', 'per session'],
+  ['Holiday club, full day, term time families', 'per session'],
+  ['Holiday club, full day, non term time families', 'per session'],
+];
+---
+<Base
+  path="/prices"
+  title="After School Service Pricing | Clarkston After School"
+  description="Fees for breakfast club, after school care and holiday club, with how to pay and which childcare vouchers we accept."
+>
+  <section class="page-head" aria-labelledby="page-h">
+    <div class="wrap">
+      <h1 id="page-h" class="page-title">Prices and payment</h1>
+      <p class="lede"><CassFact path="svc.price_basis" variant="inline" /> The Family Handbook has the full fees structure.</p>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="fees-h">
+    <div class="wrap">
+      <h2 id="fees-h">What we charge</h2>
+      <p class="section-intro">Prices apply from: <CassFact path="svc.price_effective" placeholder="a date" /></p>
+      <table class="price-table">
+        <caption>Price for each session, per child</caption>
+        <thead><tr><th scope="col">Session</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          {rows.map(([name]) => <tr><th scope="row">{name}</th><td><CassFact path="cass.prices" /></td></tr>)}
+        </tbody>
+      </table>
+      <p class="hint spaced">What “term time” and “non term time” families mean: <CassFact path="svc.term_time_definition" /></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap prose">
+      <h2 id="faq-h">Paying for childcare</h2>
+      <div class="faq-item">
+        <h3>How do I pay?</h3>
+        <p><CassFact path="svc.payment_terms" variant="inline" /></p>
+      </div>
+      <div class="faq-item">
+        <h3>Do you accept vouchers?</h3>
+        <p><CassFact path="svc.vouchers" variant="inline" /></p>
+      </div>
+      <div class="faq-item">
+        <h3>Are there any extra fees?</h3>
+        <p><CassFact path="svc.no_registration_fees" variant="inline" /> <CassFact path="svc.late_payment" variant="inline" /> <CassFact path="svc.late_collection" variant="inline" /></p>
+      </div>
+      <div class="faq-item">
+        <h3>Where can I read the full details?</h3>
+        <p><CassFact path="svc.family_handbook" variant="inline" /> Ask your service, or use the <a href="/contact-us#enquire">enquiry form</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

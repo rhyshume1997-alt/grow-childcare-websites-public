@@ -1,0 +1,71 @@
+# CASS copy review (separate document, per the brief)
+
+Status: draft for review. Not approved by CASS. The exact words on every page, as built, are in `evidence/copy-as-built.md` (generated from the build by `evidence/extract-copy.mjs`, so it can't drift from the site). This document explains the choices and lists what needs a decision.
+
+## Voice rules and how they were checked
+
+| Rule | Check | Result |
+|---|---|---|
+| British English, conversational, contractions | Copy lint (`pnpm check:copy`) plus a read by the builder | 0 errors. 1 warning: the price table's cell text reads as one 84 word "sentence" to the linter. It is a table, not a sentence |
+| No em dashes, no jargon or filler | Copy lint, and a unit test for em dashes in source | Pass |
+| Short, clear, practical | Reviewer judgement | Sentences are short. The longest running text is the holiday club activities line, which comes straight from the live site's wording |
+| No exaggerated claims, no fake reviews, no invented activities | Reviewer judgement and the facts guard | No testimonials, no ratings, no comparisons with other providers, no regulatory claims, no history claims. Activities are only those the live site names |
+| **Read aloud** (technical standards) | **Not done.** A person needs to read the copy aloud before sign-off | Open |
+
+## Direction used
+
+- **Headline (from the brief):** "Familiar faces, happy afternoons."
+- **Offer line (source pack):** "Childcare that fits around family life."
+- **Main action (from the brief):** "Find your local service." It scrolls to the school finder next to the headline.
+- Secondary route: "Enquire about a place".
+
+## Page by page
+
+| Page | Job of the page | Notes for the reviewer |
+|---|---|---|
+| `/` | Get a parent to their service in one step. Then what is offered, who the managers are, answers to common questions, working with us, enquiry | "Life at CASS" has no section while no photograph is approved. The FAQ answers first, then adds detail. Two answers are gaps (breakfast start, price) and show a tag instead of an answer |
+| `/our-services` | The reference page: all ten schools and the six services with address, times, manager and contacts | Keeps the live page's role. Title suggests the "after school club in Clarkston" search |
+| `/holiday-club` | A distinct, useful page: dates and closures, a day, prices, how to book | Mostly gaps by design. Everything stated comes from the live page. Dates, a sample day and the booking steps need CASS |
+| `/prices` | Prices and how to pay | Every row is present with **no amount**, because pricing is conflict C5 and C6. Payment answers come from the live page |
+| `/contact-us` | Enquire, or contact a service directly | Famly link kept. The breakfast time is a gap (C1) |
+
+## Claims that need CASS to confirm
+
+Each of these is rendered through the facts guard, so a production build stops until it is verified. Marks on the page: dotted underline in running text means unconfirmed.
+
+| Claim as written | Where | Fact | Status |
+|---|---|---|---|
+| East Renfrewshire; primary school aged children; breakfast club, after school care and holiday club | Home lede, holiday club | `svc.coverage`, `svc.age_group`, `svc.offerings` | unconfirmed |
+| Each service's name, schools, venue, address, phone, email | Directory, finder, contact | `services.<id>.*`, `route.<id>.inbox` | unconfirmed |
+| Breakfast club start | Home, directory, our services, contact, FAQ | `cass.breakfast_club_start` | **to be decided (C1)** |
+| After school care until 6pm | Same pages | `cass.after_school_finish` | unconfirmed |
+| Holiday club: 7.45am to 6pm, 10am to 3pm, Riverside base, themed weeks, outings, minibus "Cassie", flexible booking | Home, holiday club, directory | `hc.*` | unconfirmed |
+| Holiday dates, closures, a sample day, booking steps | Holiday club | `hc.dates`, `hc.closures`, `hc.sample_day`, `hc.booking_note` | missing or **to be decided (C3)** |
+| Every price, the price date, term time meaning | Prices, holiday club, FAQ | `cass.prices`, `svc.price_effective`, `svc.term_time_definition` | **to be decided (C5, C6)** |
+| Fees paid monthly in advance by the 28th; vouchers accepted; no registration fees; late fees apply; handbook on request | Prices, FAQ | `svc.payment_terms` and others | unconfirmed |
+| "We're hiring" | Home | `svc.hiring` | unconfirmed |
+| Service managers | Directory, managers list | `services.<id>.manager` | missing |
+
+**Left out on purpose:** "since 2014", the number of services, Care Inspectorate registration, PVG and SSSC statements, "secular and inclusive", the Google rating, payment scheme reference numbers. All are on the live site or in the research but are conflicting, regulatory or unverified (FACTS-NEEDED rows 9, 12 and 14).
+
+## Titles and descriptions
+
+Titles are the SEO research's proposals ("proposed" in the register), shortened to 60 characters or fewer where needed. Descriptions are written to say only what is confirmed on the live site.
+
+| Page | Live title | Built title | Characters | Built description |
+|---|---|---|---|---|
+| `/` | Clarkston After School Service | After School Care East Renfrewshire \| Clarkston After School | 60 | Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your school and get in touch. (132) |
+| `/our-services` | After School Childcare Services \| Clarkston After School Service | After School Club in Clarkston \| Clarkston After School | 55 | Find the Clarkston After School service that covers your child's school, with addresses, opening times and contact details for each. (132) |
+| `/holiday-club` | Holiday Club Childcare \| Clarkston After School Service | Holiday Club in East Renfrewshire \| Clarkston After School | 58 | Full day holiday club for primary school children in East Renfrewshire, with themed weeks, games and outings. Ask about dates and booking. (138) |
+| `/prices` | After School Service Pricing \| Clarkston After School | unchanged (the research says keep it) | 53 | Fees for breakfast club, after school care and holiday club, with how to pay and which childcare vouchers we accept. (116) |
+| `/contact-us` | Clarkston After School Service (same as home) | Contact Clarkston After School Service \| East Renfrewshire | 58 | Contact details, opening times and an enquiry form. Choose your service and tell us how we can help. (100) |
+
+Risk to weigh: the live site ranks first for several local searches (a one day sample, not a baseline). Titles change what Google shows, so they should be changed together with Search Console data in hand, and not before.
+
+## Decisions for the reviewer
+
+1. Is "Familiar faces, happy afternoons." the headline, with "Childcare that fits around family life." as the supporting line?
+2. Is "Working with us" (the route label in the form) the right name for recruitment?
+3. The FAQ has six questions. Which are genuine questions parents ask? (Only genuine ones are kept. FAQ markup is not output until the answers are verified.)
+4. Should the managers be introduced by first name only, with a role and a short line? (Needs consent.)
+5. The preview shows a legend and tags. Should the final site use any visible "last checked" wording? (Probably not. Verified facts show no mark.)

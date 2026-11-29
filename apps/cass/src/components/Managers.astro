@@ -1,0 +1,21 @@
+---
+// Meet the managers: the plain, static staff list. This is the real content and the accessible default.
+// TeamLanyardRail is NOT used yet: its author and licence are unverified (docs/discovery/cass/lanyard-review.md).
+// When it is cleared it enhances this list inside a container with reserved height. Until then every manager is a
+// placeholder: no real names, no photographs, no demonstration staff from the supplied component.
+import CassFact from './CassFact.astro';
+import { SERVICE_IDS, fact } from '../lib/cass';
+const rows = SERVICE_IDS.map((id) => ({ id, service: String(fact(`services.${id}.name`).value) }));
+---
+<ul class="badges" data-managers>
+  {rows.map((r) => (
+    <li class="badge">
+      <span class="badge-slot" aria-hidden="true"></span>
+      <span class="badge-photo" aria-hidden="true"><span>Photo to be approved</span></span>
+      <p class="badge-name"><CassFact path={`services.${r.id}.manager`} placeholder="Name" /></p>
+      <p class="badge-role">Service manager</p>
+      <p class="badge-service">{r.service}</p>
+      <p class="badge-action"><a href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire about {r.service}</a></p>
+    </li>
+  ))}
+</ul>
