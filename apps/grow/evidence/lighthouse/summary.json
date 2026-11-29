@@ -1,0 +1,150 @@
+{
+ "lighthouse": "13.6.0",
+ "note": "Local build served from loopback, headless Chromium, default Lighthouse mobile (simulated slow 4G, 4x CPU) and desktop presets. Lab data, not field data.",
+ "runs": [
+  {
+   "run": "404-desktop",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 201,
+   "lcp_ms": 201,
+   "tbt_ms": 0,
+   "cls": 0.0,
+   "transfer_kb": 54
+  },
+  {
+   "run": "404-mobile",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 752,
+   "lcp_ms": 752,
+   "tbt_ms": 0,
+   "cls": 0.001,
+   "transfer_kb": 54
+  },
+  {
+   "run": "about-desktop",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 201,
+   "lcp_ms": 201,
+   "tbt_ms": 0,
+   "cls": 0.024,
+   "transfer_kb": 56
+  },
+  {
+   "run": "about-mobile",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 751,
+   "lcp_ms": 751,
+   "tbt_ms": 0,
+   "cls": 0.001,
+   "transfer_kb": 56
+  },
+  {
+   "run": "contact-desktop",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 203,
+   "lcp_ms": 203,
+   "tbt_ms": 0,
+   "cls": 0.0,
+   "transfer_kb": 284
+  },
+  {
+   "run": "contact-mobile",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 751,
+   "lcp_ms": 751,
+   "tbt_ms": 0,
+   "cls": 0.001,
+   "transfer_kb": 284
+  },
+  {
+   "run": "home-desktop",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 241,
+   "lcp_ms": 241,
+   "tbt_ms": 0,
+   "cls": 0.0,
+   "transfer_kb": 69
+  },
+  {
+   "run": "home-mobile",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 901,
+   "lcp_ms": 901,
+   "tbt_ms": 17,
+   "cls": 0.0,
+   "transfer_kb": 69
+  },
+  {
+   "run": "our-services-desktop",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 201,
+   "lcp_ms": 201,
+   "tbt_ms": 0,
+   "cls": 0.0,
+   "transfer_kb": 56
+  },
+  {
+   "run": "our-services-mobile",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 751,
+   "lcp_ms": 751,
+   "tbt_ms": 0,
+   "cls": 0.0,
+   "transfer_kb": 56
+  },
+  {
+   "run": "privacy-desktop",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 201,
+   "lcp_ms": 201,
+   "tbt_ms": 0,
+   "cls": 0.0,
+   "transfer_kb": 54
+  },
+  {
+   "run": "privacy-mobile",
+   "performance": 100,
+   "accessibility": 100,
+   "best_practices": 100,
+   "seo": 66,
+   "fcp_ms": 750,
+   "lcp_ms": 750,
+   "tbt_ms": 0,
+   "cls": 0.001,
+   "transfer_kb": 54
+  }
+ ]
+}

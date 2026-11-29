@@ -1,0 +1,18 @@
+- paragraph: This form is a simulation. Nothing you type is sent or saved.
+- text: Your name
+- textbox "Your name" [invalid]
+- paragraph: Please tell us your name.
+- text: Email address
+- textbox "Email address" [invalid]
+- paragraph: Please enter an email address we can reply to, like name@example.com.
+- text: Which service is this about?
+- combobox "Which service is this about?":
+  - option "A general question"
+  - option "After school care in Clarkston"
+  - option "Childcare for weddings and events" [selected]
+- paragraph: Wedding Crèche Scotland handles weddings and events. Their website address is still to be confirmed, so send your message here for now.
+- text: Message (optional)
+- textbox "Message (optional)"
+- paragraph: Please don't include medical or support needs here. We'll talk about those with you directly.
+- button "Send enquiry (simulation)"
+- status

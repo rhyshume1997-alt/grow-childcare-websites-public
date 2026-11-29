@@ -38,15 +38,60 @@ Raw output of the final run: `evidence/gate-run-2026-11-28.txt`. Nothing was dep
 2. Impeccable flagged side-tab border, stragglers, unbalanced headings, kicker above heading and a skipped heading level (h1 to h3 on Our services). Fixed in CSS and markup, with no rules suppressed.
 3. The desktop drawing rendered as broken dashes. Found only by capturing frames. Replaced with a clip reveal (see `DESIGN-NOTES.md`).
 
-## Not done, and why
+## Review round 2 (2026-11-29, branch `grow/review-fixes`)
 
-- **Lighthouse and real Core Web Vitals.** Not run. Only transfer size and layout shift were measured. LCP and INP need a Lighthouse run or field data.
-- **Impeccable overlay review in a real Chrome with the extension** (standards ask for 390 and 1440). Not possible here. A person needs to do it and write `docs/reviews/grow-<date>.md`.
-- **Screen reader and real-device checks** (VoiceOver, TalkBack, iOS Safari). Not done. Axe passes, but axe doesn't prove usability.
-- **Reading the copy aloud.** Not done by a person.
-- **Contrast of the amber flags and white-on-forest footer** passes axe, but a human look is still advisable.
-- **Cross-browser.** Chromium only.
-- **No access-protected preview exists.** No deployment was made, so Deployment Protection is untested.
+All gates re-run after the changes below: `evidence/gate-run-2026-11-29-review-fixes.txt` (unit 31/31, shared e2e 40/40, Grow e2e 30 pass and 2 skipped by design, Impeccable 35/35 with at most 1 finding, safety 17/17, copy and SEO clean).
+
+### Lighthouse 13.6.0 (`evidence/lighthouse/summary.json`, plus full reports for Home)
+
+Local build on loopback, headless Chromium, Lighthouse's default mobile (simulated slow 4G, 4x CPU) and desktop presets. **Lab data, not field data.**
+
+| Page | Perf (m / d) | Accessibility | Best practices | SEO | LCP m / d (ms) | TBT m / d (ms) | CLS (max) | Transfer |
+|---|---|---|---|---|---|---|---|---|
+| Home | 100 / 100 | 100 | 100 | 66 | 901 / 241 | 17 / 0 | 0 | 69 KB |
+| About | 100 / 100 | 100 | 100 | 66 | 751 / 201 | 0 / 0 | 0.024 | 56 KB |
+| Our services | 100 / 100 | 100 | 100 | 66 | 751 / 201 | 0 / 0 | 0 | 56 KB |
+| Contact | 100 / 100 | 100 | 100 | 66 | 751 / 203 | 0 / 0 | 0.001 | 284 KB |
+| Privacy | 100 / 100 | 100 | 100 | 66 | 750 / 201 | 0 / 0 | 0.001 | 54 KB |
+| 404 | 100 / 100 | 100 | 100 | 66 | 752 / 201 | 0 / 0 | 0.001 | 54 KB |
+
+- Every page is 100 on performance, accessibility and best practices, on mobile and desktop.
+- **SEO is 66 everywhere for one reason: `is-crawlable`.** Previews are `noindex` on purpose. It is the only failing binary audit. It must pass at launch, so rerun on the production build.
+- LCP is below 2.5 s, CLS below 0.1 and TBT below 200 ms on every run. TBT is only a stand-in for INP. **INP needs field data after launch.**
+- Contact is heavier (284 KB) because it loads the React form island. Home has the form too, but the island only loads when the form scrolls into view.
+- Lighthouse was run with `pnpm dlx lighthouse@13.6.0`. It is not added as a dependency.
+
+### Accessibility-tree snapshots (`evidence/a11y-tree/`)
+
+Playwright `ariaSnapshot()` of the header and nav, hero routes, service list, form initial, form with errors, form with the wedding route nudge, form after the simulated success, and Our services. **This is evidence of what the browser exposes. It is not a screen reader pass.** What it shows:
+
+- The growth SVG is `aria-hidden` and absent from the tree. Each service is a list item with a heading and a link.
+- The hero routes are a labelled list of two links. The wedding route goes to its on-page explanation, not a dead link.
+- Invalid fields are exposed as `[invalid]` with their message next to them. The route nudge appears in the tree when a route is chosen. The simulated success is in the `status` region.
+- The h1 includes the proposed-fact flag in its accessible name (see `SHARED-REQUESTS.md`). The lead has decided this is intended in previews.
+
+### Fixes made in this round
+
+| Found by | Problem | Fix |
+|---|---|---|
+| A11y tree | The pending wedding link read "Ask us about it here", meaningless when links are listed | Now "Ask us about childcare for weddings and events", built from the service label |
+| Motion review | Hover styles applied on touch devices, where they stick after a tap | All hover rules are inside `@media (hover: hover) and (pointer: fine)` |
+| Motion review | Leaf stagger of 120 ms (mobile 250 ms) was slow, and leaves started at 20% scale | 80 ms (mobile 150 ms) and 50% start scale |
+
+## Not done, and who needs to do it
+
+These need a person or a different environment. **They are not done.**
+
+| Check | Why it can't be done here | Needed before |
+|---|---|---|
+| Impeccable Chrome extension overlay at 390 and 1440, notes in `docs/reviews/grow-<date>.md` | Needs a real Chrome with the extension | Client review |
+| VoiceOver (macOS and iOS) and NVDA (Windows) walkthroughs | No screen reader available | Client review |
+| A real phone, iOS Safari and Android Chrome | No device. Touch hover, the 100vh bar, text size and form zoom are untested on hardware | Client review |
+| Motion, 21st.dev and Tobias Donadon review | **Those hosts return 403 from the sandbox proxy**, so I couldn't read them. See `DESIGN-NOTES.md`. Needs someone with access, or the hosts allowed | Client review |
+| Reading all copy aloud | Needs a person | Copy sign-off |
+| Production-build Lighthouse (SEO crawlable audit) and field INP | Needs a live, indexable build | Launch |
+| Cross-browser (Firefox, Safari) | Chromium only here | Client review |
+| Deployment Protection check | No preview has been deployed | First preview |
 
 ## Outstanding dependencies
 

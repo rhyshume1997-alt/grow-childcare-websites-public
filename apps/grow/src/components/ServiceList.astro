@@ -21,7 +21,7 @@ const { level: Heading = 'h3' } = Astro.props;
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
           </a>
         ) : (
-          <p class="pending">Their website address is still to be confirmed. <a href={`/contact?topic=${s.routeKey}#enquire`}>Ask us about it here</a> in the meantime.</p>
+          <p class="pending">Their website address is still to be confirmed. <a href={`/contact?topic=${s.routeKey}#enquire`}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>
         )}
       </li>
     ))}

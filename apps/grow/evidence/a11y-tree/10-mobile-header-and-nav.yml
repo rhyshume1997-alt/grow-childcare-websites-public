@@ -1,0 +1,14 @@
+- banner:
+  - link "Grow Childcare":
+    - /url: /
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Our services":
+          - /url: /our-services
+      - listitem:
+        - link "Contact":
+          - /url: /contact

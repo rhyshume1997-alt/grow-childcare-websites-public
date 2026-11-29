@@ -1,0 +1,2 @@
+Active element after the successful simulated submit: BUTTON 
+(After failed validation, focus moves to the first invalid field: see e2e "validation errors are announced".)
