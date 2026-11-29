@@ -21,3 +21,9 @@ impeccable gate: 35/35 page-viewport checks pass
 10:45:28 [build] Complete!
 == ownership
 branch grow/review-fixes: owner Grow Childcare builder, 84 files changed
+
+== Re-run after the section-look refactor (one `look` object per service; renders pixel-identical) ==
+unit: 31 of 31 | copy lint: 0 errors, 0 warnings | SEO: 0 failures | Impeccable safety: 17 of 17
+shared e2e (grow, five viewports): 40 passed
+Grow app tests: 76 passed
+Impeccable detector: 35 of 35 checks pass, max 1 finding per page and viewport (cream-palette on 19 of 35)

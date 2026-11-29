@@ -12,14 +12,14 @@ Everything below was run locally against `apps/grow/dist`. Nothing was deployed 
 | `pnpm check:seo grow` | 0 failures (7 pages, 5 indexable) |
 | `pnpm check:impeccable-safety` | 17 of 17 |
 | Shared e2e (`GROW_APP=grow`, five viewports) | 40 of 40: axe 0 serious or critical on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry, validation errors |
-| Grow app tests (`apps/grow/tests`) | **70 pass, 0 fail, 0 skipped** (was 38) |
+| Grow app tests (`apps/grow/tests`) | **76 pass, 0 fail, 0 skipped** (was 38 two rounds ago) |
 | `pnpm gate:impeccable` (detector) | 35 of 35 page-viewport checks pass. **No page has more than 1 finding** (limit 7), 0 errors, raw and configured counts identical, no ignores. The only finding is `cream-palette`, on **19 of 35** (it was 35 of 35). The other 16 have none |
 | Production guard | **Fails as designed**: `Production build blocked: fact "grow.address" is unverified` |
 | `pnpm check:ownership origin/main` | Pass |
 
 **About Impeccable.** I ran the **detector** (`impeccable detect`) through the guard, at every page and viewport. Impeccable's critique and audit are agent skills that the CLI does not run, so **those were not run**, and I haven't described the detector as one. The overlay review in real Chrome is still a person's job (below).
 
-## What the 70 Grow tests prove
+## What the 76 Grow tests prove
 
 - **The plant grows in order.** Sampled every 30 ms from page load: a seed appears first, the stem finishes before the branches, the first leaf opens, and the printed labels appear last, all within about five seconds.
 - **Leaves unfold, they don't fade.** A leaf's transform is sampled through the run: it starts folded (thin), passes through partly open, rotates as it opens while fully opaque, and ends at full size.
@@ -32,6 +32,7 @@ Everything below was run locally against `apps/grow/dist`. Nothing was deployed 
 - **Future services.** For 1 to 6 services: one branch and one label each, everything inside the canvas, labels never overlap, deterministic output, and a sprig has no seed or labels. **This test found a real flaw** (labels collided at 4 or more services), which I fixed.
 - **Typography.** Only Baskervville, Libre Baskerville and Spectral load, nothing is above weight 500 on any page, headings use Baskervville, the wordmark uses Libre Baskerville, text uses Spectral.
 - **Sections.** The four palette colours are all in use, no pill shapes (radius 3 px or less), no decorative gradients, and the two service bands are built differently (ledger window left on chalk, arch window right on evergreen).
+- **Section looks come from one object per service.** Every service has a complete `look` in the data file and the markup reflects it, a service with no look alternates the defaults, any field can be overridden alone, and the heading style follows the data. The refactor that introduced this was verified **pixel-identical** (zero differing pixels on Home at 1440 and 390 and Our services at 1440).
 - **Form controls** share width and left edge at 360, 390, 768 and 1440, are at least 44 px tall, at least 16 px type, and the button is full width on phones.
 - Carried over and still passing: route chooser and `?topic=`, analytics with no personal data, simulated routing, no medical or CV fields, held-back claims never rendered, every unconfirmed fact flagged, no prices or wedding detail on Grow, JSON-LD limited to verified properties, robots and sitemap, page weight under 500 KB and layout shift under 0.1.
 

@@ -67,6 +67,7 @@ The finished plant then stays as a permanent part of the hero.
 - **Printed labels.** Plate-style captions above each tip with a numeral and a fine leader: "i Clarkston After School Service", "ii Wedding Crèche Scotland". They are pointer-only links (`tabindex="-1"`, inside an `aria-hidden` plant). **The two conventional service links stay visible, keyboard reachable and independent**, in the first screen of HTML.
 - **Discreet interaction.** Hovering or focusing a hero service link thickens its branch and brightens its label and leader (and the other way round). Pointer and keyboard.
 - **Room for more services.** One branch and one label per service, from `src/data/services.mjs`. Labels are laid out in rows so they never overlap, and the canvas grows headroom as needed. Tested for 1 to 6 services, and rendered for 3 and 4 (`evidence/screenshots/future-services-*.jpg`). The service bands alternate light and dark for any new service.
+- **Each section's look is one object.** A service's presentation lives in its `look` in `src/data/services.mjs` (`band`, `frame`, `side`, `heading`), and the markup exposes it as data attributes that the stylesheet follows. To restyle one section, for example if a sister site's own identity changes, edit that one object. Nothing else in the site names a section's look. A service with no `look` alternates the two defaults. This refactor was checked pixel for pixel: the Home and Our services renders are identical before and after.
 - **Desktop:** the plant fills the empty right half of the hero. **Mobile:** the full animation is kept and the hero is recomposed. The plant sits directly beneath the two service links, labels above its tips, so headline, links and plant stay together. At 360 by 800 and 390 by 844 the headline, both links, the plant and its labels are all in the first screen with no scrolling (tested). The header also fits one row.
 
 ## Service sections: two presentations, not repeated cards
@@ -79,7 +80,7 @@ The finished plant then stays as a permanent part of the hero.
 | Heading | Roman, numeral "i." | Italic, numeral "ii." |
 | Plant | Broad leaves | Slender leaves and blossoms |
 
-The numerals echo the plate labels in the hero. These looks are **Grow's own proposals**. The sister sites' builders own their real identities, so they need aligning before client review.
+The numerals echo the plate labels in the hero. These looks are **Grow's own proposals**, in Grow's five colours. The sister sites' builders own their real identities, and the lead's decision is that alignment goes the other way: each sister site sets its own. If the owner later approves sister accent colours, they would be decorative marks only, never text. Either change is an edit to the `look` object (or a new field in it).
 
 ## Buttons and forms
 

@@ -11,7 +11,7 @@ Creative revision 3, from the owner's fuller brief. **Fonts and palette are prop
 - **Palette** as proposed (chalk, pale eucalyptus, muted sage, botanical green, deep evergreen) with stronger steps between sections, a faint paper grain, no gradients, no pill buttons.
 - **The growing plant** (hero, right half on desktop): a bespoke botanical engraving generated in code. A seed, a stem, organic branching, leaves that **unfold** as the stem reaches them, blossoms that open, then printed labels for Clarkston After School Service and Wedding Crèche Scotland. About 3.9 s, once, no loop, plain SVG, no dependency. Complete at once under reduced motion or without JavaScript. Hovering a service link highlights its branch.
 - **Mobile**: the full animation is kept, recomposed under the headline and links. At 360 by 800 and 390 by 844 the headline, both links, the plant and its labels are all in the first screen.
-- **Service sections**: two different presentations (a ledger window on chalk, an arched window on evergreen), not repeated cards. A proposal, to align with the sister builders' identities.
+- **Service sections**: two different presentations (a ledger window on chalk, an arched window on evergreen), not repeated cards, in Grow's own five colours. Each section's look is one `look` object in `src/data/services.mjs`, so restyling a section (for example if a sister site's identity changes) is a one-object edit. The sister sites set their own identities; Grow does not push its choices onto them.
 - **Room for more services**: one branch and one label per service from `src/data/services.mjs`, laid out so labels never overlap. Tested for 1 to 6.
 - Data-driven services, simulated enquiry with a route chooser (nothing sent or stored), analytics events only, the facts register and its flags (credential claims held back), no prices or wedding detail on Grow, JSON-LD limited to verified properties, all SEO foundations unchanged.
 
@@ -22,7 +22,7 @@ Creative revision 3, from the owner's fuller brief. **Fonts and palette are prop
 | Unit tests | 31 of 31 |
 | Copy lint, SEO check, Impeccable safety | 0 errors and 0 warnings, 0 failures, 17 of 17 |
 | Shared e2e (five viewports, axe) | 40 of 40 |
-| Grow app tests | 70 of 70 (growth order, unfolding leaves, labels, hero fold, future services, typography, form alignment) |
+| Grow app tests | 76 of 76 (growth order, unfolding leaves, labels, hero fold, future services, section looks, typography, form alignment) |
 | Impeccable detector | 35 of 35. No page above 1 finding (limit 7). The only finding is `cream-palette` on 19 of 35, recorded in `EXCEPTIONS.md` and `docs/exceptions.md` |
 | Production guard | Fails as designed while rendered facts are unverified |
 | Ownership | Pass |
