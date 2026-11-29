@@ -71,6 +71,16 @@ test.describe('all pages', () => {
 });
 
 test.describe('simulated enquiry', () => {
+  // A site may put the form behind a disclosure (Wedding: an invitation envelope).
+  // If an opener exists, it must be a real button that reports its state.
+  async function openEnquiry(page) {
+    const opener = page.locator('[data-enquiry-opener]');
+    if (await opener.count()) {
+      await opener.first().click();
+      await expect(opener.first()).toHaveAttribute('aria-expanded', 'true');
+    }
+  }
+
   test('routes, shows the simulation notice, makes no network request and fires one analytics event', async ({ page }, info) => {
     const { site } = info.project.metadata;
     const external = [];
@@ -79,6 +89,7 @@ test.describe('simulated enquiry', () => {
     page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
     await page.goto('/');
     await page.evaluate(() => { window.__events = []; window.addEventListener('grow:analytics', (e) => window.__events.push(e.detail)); });
+    await openEnquiry(page);
     const form = page.locator('form[data-simulated-enquiry]');
     await form.scrollIntoViewIfNeeded();
     await expect(form).toHaveAttribute('data-hydrated', 'true'); // client:visible island must hydrate before JS behaviour is tested
@@ -106,6 +117,7 @@ test.describe('simulated enquiry', () => {
 
   test('validation errors are announced and linked to fields', async ({ page }) => {
     await page.goto('/');
+    await openEnquiry(page);
     const form = page.locator('form[data-simulated-enquiry]');
     await form.scrollIntoViewIfNeeded();
     await expect(form).toHaveAttribute('data-hydrated', 'true');
