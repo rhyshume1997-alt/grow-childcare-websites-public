@@ -22,11 +22,25 @@ export function lintText(text, where) {
   return { errors, warnings };
 }
 
+// Strings in code that aren't prose: SVG path data, numbers, colours, class lists, identifiers, URLs.
+// Prose needs at least two words of two or more letters and mostly letters overall.
+export function isProse(literal) {
+  const t = literal.slice(1, -1).trim();
+  if (!t) return false;
+  if (!/\s/.test(t)) return false; // a single token: identifier, event name, key or class
+  if (/^[\sMmLlHhVvCcSsQqTtAaZz0-9.,+\-eE]+$/.test(t)) return false; // SVG path or number list
+  if (/^(#|rgb|hsl|oklch|var\(|https?:|\/|\.\/|@)/.test(t)) return false;
+  const words = t.match(/[A-Za-z\u00C0-\u024F']{2,}/g) || [];
+  if (words.length < 2) return false;
+  const letters = (t.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+  return letters / t.replace(/\s/g, '').length > 0.6;
+}
+
 function stripCode(src, ext) {
   // Only lint human-readable strings: drop frontmatter/code fences, CSS and import lines.
   let s = src.replace(/^---[\s\S]*?---/, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<script[\s\S]*?<\/script>/gi, ' ');
   if (ext === '.css') return '';
-  if (['.ts', '.tsx', '.mjs', '.js'].includes(ext)) s = (s.match(/(["'`])(?:(?!\1)[^\\]|\\.)*\1/g) || []).join('\n');
+  if (['.ts', '.tsx', '.mjs', '.js'].includes(ext)) s = (s.match(/(["'`])(?:(?!\1)[^\\]|\\.)*\1/g) || []).filter(isProse).join('\n');
   return visibleText(s.replace(/class(Name)?="[^"]*"/g, ' '));
 }
 
