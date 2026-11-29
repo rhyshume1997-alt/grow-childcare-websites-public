@@ -5,13 +5,12 @@ import FactItem from '../components/FactItem.astro';
 import Fact from '@grow/facts/Fact.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import { loadRouting } from '@grow/enquiry/routing';
-import { jsonld } from '@grow/seo';
 import { SITE_KEY } from '../site.mjs';
 const table = loadRouting(SITE_KEY);
 ---
-<Base path="/enquire" title="Enquire About Wedding Childcare | Wedding Crèche Scotland"
+<Base path="/enquire" title="Tell Us About Your Day | Wedding Crèche Scotland"
   description="Tell us your date, venue and roughly how many children are coming. Not sure of the details yet? That's fine. An enquiry doesn't book anything."
-  jsonLd={[jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/' }, { name: 'Enquire', path: '/enquire' }])]}>
+  jsonLd={[]}>
   <div class="rsvp-page">
     <div class="wrap rsvp-layout">
       <div class="form-card">

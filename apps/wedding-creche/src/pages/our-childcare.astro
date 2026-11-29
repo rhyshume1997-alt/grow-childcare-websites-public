@@ -8,8 +8,8 @@ import { SITE_KEY } from '../site.mjs';
 const site = getSite(SITE_KEY);
 const provider = { '@type': 'Organization', name: site.name };
 ---
-<Base path="/our-childcare" title="Wedding Childcare and Mobile Crèche | Wedding Crèche Scotland"
-  description="How our wedding childcare works: a crèche at your venue, planned around your day. Wedding nanny or crèche, how pricing works, and answers to common questions."
+<Base path="/our-childcare" title="Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland"
+  description="Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover. Then tell us about your day."
   jsonLd={[
     jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: 'A crèche at your wedding or event venue, planned around your day.', provider }),
     jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/' }, { name: 'Our childcare', path: '/our-childcare' }]),
@@ -77,8 +77,8 @@ const provider = { '@type': 'Organization', name: site.name };
   <section class="section band" id="nanny-or-creche" aria-labelledby="compare-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="section-title" id="compare-title">Wedding nanny or wedding crèche?</h2>
-        <p class="lede">Couples looking for a wedding nanny sometimes find a crèche is what they need, and the other way round. Both can be excellent. Here's an honest guide.</p>
+        <h2 class="section-title" id="compare-title">Wedding nanny or wedding crèche: which do you need?</h2>
+        <p class="lede">It depends on how many children are coming and how you'd like them looked after. A nanny usually cares for one family. A crèche is a team and a space at your venue for several families. Both can be excellent.</p>
       </div>
       <div class="compare">
         <div class="compare-col">
@@ -106,16 +106,16 @@ const provider = { '@type': 'Organization', name: site.name };
     </div>
   </section>
 
-  <section class="section" aria-labelledby="coverage-title">
+  <section class="section" id="where-we-cover" aria-labelledby="coverage-title">
     <div class="wrap two-col">
       <div class="prose">
         <h2 class="section-title" id="coverage-title">Where we work</h2>
         <p>Our service area is being confirmed: <Fact path="wedding_creche.service_area" placeholder="area to be supplied" /></p>
         <p>Planning another kind of celebration? <a href="/enquire">Tell us about it</a> and we'll let you know if we can help.</p>
       </div>
-      <div>
-        <h2 class="section-title" id="pricing-title">How pricing works</h2>
-        <p class="lede lede-gap">Every wedding is different, so your price depends on a few things.</p>
+      <div id="costs">
+        <h2 class="section-title" id="pricing-title">How much does wedding childcare cost?</h2>
+        <p class="lede lede-gap">It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day.</p>
         <ul class="pricing-list" aria-labelledby="pricing-title">
           <li><strong>The number of children</strong><span>Their ages set how many of our team you need.</span></li>
           <li><strong>The hours</strong><span>Which parts of the day you'd like covered.</span></li>
@@ -143,6 +143,8 @@ const provider = { '@type': 'Organization', name: site.name };
           <div class="faq-body" data-verify="How children's meals and dietary needs are arranged"><p>We'll agree meal timings with you and your venue. Allergies and dietary needs are discussed with each family directly, not through this website.</p></div></details>
         <details class="faq" data-faq="parents"><summary>Can parents pop in during the day?</summary>
           <div class="faq-body" data-verify="Parent visiting arrangements"><p>Of course. Parents can check in whenever they like, and we'll find them if their child needs them.</p></div></details>
+        <details class="faq" data-faq="ahead"><summary>How far ahead should we get in touch?</summary>
+          <div class="faq-body"><p>Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.</p></div></details>
         <details class="faq" data-faq="nanny"><summary>Do you provide wedding nannies?</summary>
           <div class="faq-body"><p>We run a wedding crèche, with a team and a space at your venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.</p></div></details>
       </div>
