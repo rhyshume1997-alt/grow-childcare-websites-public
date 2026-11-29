@@ -15,7 +15,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
 body { margin: 0; background: var(--cream); color: var(--forest); font: 500 1.0625rem/1.65 "Quicksand", "Avenir Next", "Segoe UI", system-ui, sans-serif; text-rendering: optimizeLegibility; }
 a { color: var(--forest); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
-a:hover { color: var(--forest-2); }
+@media (hover: hover) and (pointer: fine) { a:hover { color: var(--forest-2); } }
 :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 0.2rem; }
 .skip { position: absolute; left: 1rem; top: -4rem; background: var(--forest); color: var(--cream); padding: 0.75rem 1rem; z-index: 20; }
 .skip:focus { top: 1rem; }
@@ -33,7 +33,8 @@ header.site .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; align-ite
 .brand-sub { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
 nav a { display: inline-block; padding: 0.7rem 0; font-weight: 600; text-decoration: none; background: linear-gradient(var(--moss), var(--moss)) left bottom / 0 2px no-repeat; transition: background-size 220ms var(--ease-out); }
-nav a:hover, nav a[aria-current="page"] { background-size: 100% 2px; }
+nav a[aria-current="page"] { background-size: 100% 2px; }
+@media (hover: hover) and (pointer: fine) { nav a:hover { background-size: 100% 2px; } }
 
 main { display: block; }
 p, li, dd, dt { text-wrap: pretty; }
@@ -60,10 +61,10 @@ h1 .fact-flag { display: table; margin-top: 0.9rem; font-family: "Quicksand", sy
 
 /* Buttons and routes */
 .btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.7rem 1.4rem; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--forest); background: var(--forest); color: var(--cream); transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out); }
-.btn:hover { background: var(--forest-2); border-color: var(--forest-2); color: var(--cream); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--forest-2); border-color: var(--forest-2); color: var(--cream); } }
 .btn:active { transform: scale(0.97); }
 .btn--ghost { background: transparent; color: var(--forest); }
-.btn--ghost:hover { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+@media (hover: hover) and (pointer: fine) { .btn--ghost:hover { background: var(--forest); color: var(--cream); border-color: var(--forest); } }
 .arrow { width: 1.1em; height: 1.1em; flex: none; }
 .routes { list-style: none; margin: 2.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
@@ -99,14 +100,14 @@ h1 .fact-flag { display: table; margin-top: 0.9rem; font-family: "Quicksand", sy
   /* A top-down reveal, so the trunk appears first and the branches follow. (Dash-drawing is unreliable with non-scaling strokes.) */
   .js .growth-wide { clip-path: inset(0 -1rem 100% -1rem); }
   .js .growth.is-drawn .growth-wide { clip-path: inset(-0.5rem -1rem -0.5rem -1rem); transition: clip-path 1500ms var(--ease-out); }
-  .js .service::after { opacity: 0; scale: 0.2; }
-  .js .growth.is-drawn .service::after { opacity: 1; scale: 1; transition: opacity 400ms ease calc(1100ms + var(--i) * 120ms), scale 500ms var(--ease-out) calc(1100ms + var(--i) * 120ms); }
+  .js .service::after { opacity: 0; scale: 0.5; }
+  .js .growth.is-drawn .service::after { opacity: 1; scale: 1; transition: opacity 400ms ease calc(1100ms + var(--i) * 80ms), scale 500ms var(--ease-out) calc(1100ms + var(--i) * 80ms); }
   @media (max-width: 47.99rem) {
     .js .service-list::before { transform: scaleY(0); }
     .js .growth.is-drawn .service-list::before { transform: scaleY(1); transition: transform 1000ms var(--ease-out); }
     .js .service::before { transform: scaleX(0); }
-    .js .growth.is-drawn .service::before { transform: scaleX(1); transition: transform 500ms var(--ease-out) calc(500ms + var(--i) * 250ms); }
-    .js .growth.is-drawn .service::after { transition-delay: calc(900ms + var(--i) * 250ms), calc(900ms + var(--i) * 250ms); }
+    .js .growth.is-drawn .service::before { transform: scaleX(1); transition: transform 500ms var(--ease-out) calc(500ms + var(--i) * 150ms); }
+    .js .growth.is-drawn .service::after { transition-delay: calc(800ms + var(--i) * 150ms), calc(800ms + var(--i) * 150ms); }
   }
 }
 
@@ -127,7 +128,7 @@ form.enquiry label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
 form.enquiry input, form.enquiry select, form.enquiry textarea { width: 100%; font: inherit; color: var(--forest); padding: 0.7rem 0.85rem; border: 1.5px solid var(--forest-2); border-radius: 0.6rem; background: var(--paper); min-height: 3rem; }
 form.enquiry textarea { min-height: 7rem; resize: vertical; }
 form.enquiry button { font: inherit; font-weight: 700; padding: 0.75rem 1.5rem; min-height: 3rem; border: 2px solid var(--forest); border-radius: 999px; background: var(--forest); color: var(--cream); cursor: pointer; justify-self: start; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
-form.enquiry button:hover { background: var(--forest-2); }
+@media (hover: hover) and (pointer: fine) { form.enquiry button:hover { background: var(--forest-2); } }
 form.enquiry button:active { transform: scale(0.97); }
 .field-error { color: #8a1c1c; font-weight: 700; margin: 0.3rem 0 0; }
 .hint { color: var(--muted); margin: 0.3rem 0 0; font-size: 0.9375rem; }

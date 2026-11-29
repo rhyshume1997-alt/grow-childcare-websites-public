@@ -1,0 +1,15 @@
+- paragraph: This form is a simulation. Nothing you type is sent or saved.
+- text: Your name
+- textbox "Your name"
+- text: Email address
+- textbox "Email address"
+- text: Which service is this about?
+- combobox "Which service is this about?":
+  - option "A general question" [selected]
+  - option "After school care in Clarkston"
+  - option "Childcare for weddings and events"
+- text: Message (optional)
+- textbox "Message (optional)"
+- paragraph: Please don't include medical or support needs here. We'll talk about those with you directly.
+- button "Send enquiry (simulation)"
+- status

@@ -29,7 +29,18 @@ I tried dash-drawing the SVG paths first. Frame captures showed broken dashes, b
 
 ## Inspiration and licences (honest account)
 
-- Motion choices (strong ease-out, short durations, press scale, nothing animated on frequent actions) reflect Emil Kowalski's published design-engineering approach as I know it. **I did not open his site or the local `emil-design-eng` skill during this build, and I did not consult motion.dev, 21st.dev or Tobias Donadon's work.** Nothing is copied from any of them, and no animation library is installed. A proper review against those sources is still to do.
+- **Consulted:** the Emil Kowalski design-engineering skill in this workspace (a local write-up of his approach). I reviewed my motion against it and made three fixes (see `TEST-EVIDENCE.md`). It is reference only. No text or code was copied.
+- **Not consulted: Motion (motion.dev), 21st.dev and Tobias Donadon.** Those hosts return 403 from this sandbox's proxy allowlist, and I didn't try to get around it. Nothing from them is used. **That review is still open** and needs someone with access, or the hosts added to the allowlist.
+- No animation library is installed. The drawing is plain CSS plus a small IntersectionObserver. If Motion is ever added, it stays optional: links and static states must work without it, reduced motion must be respected, and its licence goes in `ASSET-LICENCES.md` first.
+- Review against the skill, in short:
+
+| Before | After | Why |
+| --- | --- | --- |
+| Hover styles applied on every pointer | Inside `@media (hover: hover) and (pointer: fine)` | Touch devices fire hover on tap and leave it stuck |
+| Leaf stagger 120 ms, mobile 250 ms | 80 ms, mobile 150 ms | Long staggers feel slow |
+| Leaves grew from `scale(0.2)` | `scale(0.5)` with opacity | Nothing grows from almost nothing |
+| Kept as is | Strong ease-out, no `transition: all`, 160 ms button press at `scale(0.97)`, drawing once on first view | Matches the guidance. The 1.5 s drawing is a rare, explanatory, first-view motion, which the guidance allows to run longer |
+| Kept as is | Reduced motion removes all motion and shows the finished state | The guidance allows gentle fades under reduced motion. I chose zero because the drawing has no meaning to preserve |
 - Dependencies added: `@fontsource-variable/quicksand`, `@fontsource/italiana` (OFL 1.1). Recorded in `ASSET-LICENCES.md`.
 - The leaf and sprout shapes are drawn by hand for this project.
 
