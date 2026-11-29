@@ -21,7 +21,7 @@ Source: `facts/url-baselines/grow/url-inventory.csv` and the 28 Nov 2026 capture
 |---|---|---|
 | Wedding and event childcare, as the H1 | Replaced by "Growing with families." Wedding gets one equal route and one sentence | Detailed copy lives on Wedding Crèche Scotland only |
 | Babysitting, play spaces, parent helpers, parties, pet sitting | Not shown | Wedding builder or client decision |
-| Price list (£300, from £30 an hour, teepees, party bags, pet care) | Not shown | Client decision C-11 |
+| Price list and extras | Not shown | Client decision C-11 |
 | "Fully insured", staff checks, SSSC | Not shown (held back) | Only with evidence |
 | Contact form with file attachments and reCAPTCHA | Not carried over. New form takes no files, no children's data, and is simulated | Live handler is later, approved work |
 

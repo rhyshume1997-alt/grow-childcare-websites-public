@@ -13,8 +13,8 @@ import { SITE_KEY } from '../site.mjs';
 const site = getSite(SITE_KEY);
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
 ---
-<Base path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
-  <section class="hero tone-dark" aria-labelledby="hero-h">
+<Base spine path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+  <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>

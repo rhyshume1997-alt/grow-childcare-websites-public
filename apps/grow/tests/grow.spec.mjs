@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { SERVICES, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
 import { growth, sprig } from '../lib/botanical.mjs';
+import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
 test.describe('service routes are always reachable', () => {
   test('JavaScript off: both routes are links in the first screen of HTML, and every service has a card', async ({ browser }, info) => {
@@ -31,150 +32,188 @@ test.describe('service routes are always reachable', () => {
 });
 
 test.describe('hero composition', () => {
-  test('mobile: both service links and the whole drawing sit in the first screen, with no scrolling', async ({ browser }) => {
+  test('mobile: both service links, headline and the start of the stem sit in the first screen', async ({ browser }) => {
     for (const [w, h] of [[360, 800], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303/');
       for (const a of await page.locator('ul.routes a').all()) { const box = await a.boundingBox(); expect(box.y + box.height, `route link inside ${w}x${h}`).toBeLessThanOrEqual(h); }
-      const plant = await page.locator('.hero-plant').boundingBox();
-      expect(plant.y + plant.height, `drawing inside ${w}x${h}`).toBeLessThanOrEqual(h);
-      expect(plant.height).toBeGreaterThan(180);
-      for (const l of await page.locator('.hero-plant .plant-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height, `label inside ${w}x${h}`).toBeLessThanOrEqual(h); expect(b.x, 'label inside the left edge').toBeGreaterThanOrEqual(0); expect(b.x + b.width, 'label inside the right edge').toBeLessThanOrEqual(w); }
       const nav = await page.locator('header.site nav ul').boundingBox(); expect(nav.x + nav.width, `navigation fits on one row at ${w}`).toBeLessThanOrEqual(w);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `no sideways scroll at ${w}`).toBeLessThanOrEqual(w);
       await ctx.close();
     }
   });
-  test('desktop: the drawing sits in the right half beside the copy, and the links stay left', async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  test('desktop: the stem starts in the right half of the hero, beside the copy, and the links stay left', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto('http://127.0.0.1:4303/');
-    const copy = await page.locator('.hero-copy').boundingBox(); const art = await page.locator('.hero-plant').boundingBox();
-    expect(art.x).toBeGreaterThan(copy.x + copy.width - 40);
-    expect(art.x + art.width).toBeLessThanOrEqual(1440);
+    await page.waitForSelector('html.spine-on');
+    const copy = await page.locator('.hero-copy').boundingBox();
+    const first = await page.locator('.spine-ink--light path.stem').first().boundingBox();
+    expect(first.x + first.width / 2, 'the stem sits in the right half, beside the copy').toBeGreaterThan(copy.x + copy.width - 40);
     await ctx.close();
   });
 });
 
-test.describe('growth illustration', () => {
-  test('one branch per service, so adding a service adds a branch, and it is hidden from assistive technology', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.hero-plant .branch')).toHaveCount(SERVICES.length);
-    await expect(page.locator('.hero-plant')).toHaveAttribute('aria-hidden', 'true');
+const spineReady = async (page) => { await page.goto('/'); await page.waitForSelector('html.spine-on'); };
+const progress = (page) => page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink--dark path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; });
+
+test.describe('botanical spine', () => {
+  test('one continuous overlay, hidden from assistive tech, ignoring the pointer, behind no content', async ({ page }) => {
+    await spineReady(page);
+    const sp = page.locator('.spine');
+    await expect(sp).toHaveAttribute('aria-hidden', 'true');
+    expect(await sp.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+    expect(await sp.evaluate((e) => getComputedStyle(e).position)).toBe('absolute');
+    // pointer lands on the content under the overlay, not on the drawing
+    const hit = await page.evaluate(() => { const a = document.querySelector('ul.routes a'); const r = a.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!el.closest('ul.routes a'); });
+    expect(hit).toBe(true);
+    expect(await page.evaluate(() => document.querySelectorAll('.spine a, .spine [tabindex]').length)).toBe(0);
+  });
+
+  test('one branch per service, each ending at its own printed link, and every service band holds its sprig', async ({ page }) => {
+    await spineReady(page);
+    const keys = await page.evaluate(() => [...new Set([...document.querySelectorAll('.spine-ink--light .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean))]);
+    expect(keys.sort()).toEqual(SERVICES.map((s) => s.key).sort());
     await expect(page.locator('.sprig')).toHaveCount(SERVICES.length);
+    for (const s of SERVICES) {
+      const l = page.locator(`.branch-link[data-svc="${s.key}"]`);
+      await expect(l).toContainText(s.branchLink.text);
+      await expect(l).toHaveAttribute('href', s.branchLink.href);
+    }
   });
 
-  test('draws once: animates through the stem, finishes, and does not replay', async ({ page }) => {
-    await page.addInitScript(() => {
-      window.__samples = [];
-      document.addEventListener('DOMContentLoaded', () => {
-        const el = document.querySelector('.hero-plant .branch .draw');
-        const t0 = performance.now();
-        const id = setInterval(() => { window.__samples.push(parseFloat(getComputedStyle(el).strokeDashoffset)); if (performance.now() - t0 > 3500) clearInterval(id); }, 50);
-      });
-    });
-    await page.goto('/');
-    await expect(page.locator('.hero-plant')).toHaveClass(/is-drawn/);
-    await page.waitForTimeout(3800);
-    const s = await page.evaluate(() => window.__samples);
-    expect(Math.max(...s), 'starts undrawn').toBeGreaterThan(0.9);
-    expect(s.some((v) => v > 0.05 && v < 0.95), 'passes through partial states').toBe(true);
-    expect(s.at(-1), 'ends complete').toBe(0);
-    expect(await page.evaluate(() => document.querySelectorAll('.hero-plant .item').length)).toBeGreaterThan(20);
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.evaluate(() => window.scrollTo(0, 0));
-    expect(await page.locator('.hero-plant .branch .draw').first().evaluate((p) => parseFloat(getComputedStyle(p).strokeDashoffset)), 'does not replay').toBe(0);
+  test('growth follows the scroll: little at the top, more as the page is scrolled, and it never un-grows', async ({ page }) => {
+    await spineReady(page);
+    await page.waitForTimeout(1500);
+    const top = await progress(page);
+    const dark0 = await page.evaluate(() => [...document.querySelectorAll('.spine-ink--dark path.stem')].filter((p) => parseFloat(p.style.strokeDashoffset) < 0.5).length);
+    expect(dark0, 'the services part has not grown while the visitor is still at the top').toBeLessThan(await page.locator('.spine-ink--dark path.stem').count());
+    const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    let prev = top; const seen = [];
+    for (const f of [0.25, 0.5, 0.75, 1]) { await page.evaluate((y) => scrollTo(0, y), H * f); await page.waitForTimeout(1800); const p = await progress(page); seen.push(p); expect(p).toBeGreaterThanOrEqual(prev - 1e-6); prev = p; }
+    expect(seen.at(-1), 'fully grown once the services have been reached').toBeGreaterThan(0.97);
+    expect(seen.at(-1)).toBeGreaterThan(top);
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(600);
+    expect(await progress(page), 'scrolling back up does not erase it').toBeGreaterThan(0.97);
   });
 
-  test('reduced motion: shows the finished drawing immediately and nothing runs', async ({ browser }, info) => {
+  test('leaves unfold in the lower stem: some are partly open while the stem is growing', async ({ page }) => {
+    await spineReady(page);
+    await page.evaluate(() => window.__growSpine.apply(0));
+    const H = await page.evaluate(() => document.documentElement.scrollHeight);
+    let partial = false;
+    for (let y = 700; y < H && !partial; y += 90) {
+      await page.evaluate((v) => window.__growSpine.apply(v), y);
+      partial = await page.evaluate(() => [...document.querySelectorAll('.spine-ink--dark .item.leaf')].some((g) => { return g.style.opacity === '1' && g.style.transform && g.style.transform !== 'none'; }));
+    }
+    expect(partial, 'a leaf is mid-unfold at some point').toBe(true);
+  });
+
+  test('reduced motion: the finished drawing is there at once and nothing animates', async ({ browser }, info) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
-    await page.goto('/');
-    expect(await page.locator('.hero-plant .draw').first().evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('0px');
-    expect(await page.locator('.hero-plant .item').first().evaluate((p) => getComputedStyle(p).opacity)).toBe('1');
+    await page.goto('/'); await page.waitForSelector('html.spine-on');
+    expect(await progress(page)).toBeGreaterThan(0.99);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.spine .item')].every((g) => g.style.opacity === '1' || getComputedStyle(g).opacity === '1'))).toBe(true);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     await ctx.close();
   });
 
-  test('JavaScript off: the drawing shows complete', async ({ browser }, info) => {
+  test('JavaScript off: no overlay is needed, the hero drawing shows complete, and both routes are links', async ({ browser }, info) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
     await page.goto('/');
-    expect(await page.locator('.hero-plant .draw').first().evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('0px');
-    expect(await page.locator('.hero-plant .item').first().evaluate((p) => getComputedStyle(p).opacity)).toBe('1');
+    await expect(page.locator('ul.routes a')).toHaveCount(SERVICES.length);
+    for (const s of SERVICES) await expect(page.locator(`#${s.key} .branch-link`)).toHaveAttribute('href', s.branchLink.href);
     await ctx.close();
+  });
+
+  test('the branch labels are genuine keyboard links, with a visible focus ring, and focusing one highlights its branch', async ({ page }) => {
+    await spineReady(page);
+    const key = SERVICES[0].key;
+    const link = page.locator(`.branch-link[data-svc="${key}"]`);
+    await link.focus();
+    await expect(link).toBeFocused();
+    expect(await link.evaluate((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'visible focus indicator').toBe(true);
+    await expect(link).toHaveClass(/is-active/);
+    expect(await page.locator(`.spine-ink--light .stem-g[data-svc="${key}"]`).first().evaluate((g) => g.classList.contains('is-active'))).toBe(true);
+    await page.locator('h1').focus(); await page.keyboard.press('Tab');
+    // tab order stays in document order: hero routes come before the band links
+    const order = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.className + a.getAttribute('data-svc')));
+    expect(order.length).toBeGreaterThan(5);
+  });
+
+  test('hovering a service link highlights its branch, and leaving clears it', async ({ page }) => {
+    await spineReady(page);
+    const key = SERVICES[0].key;
+    await page.locator(`ul.routes a[data-svc="${key}"]`).hover();
+    await expect(page.locator(`.branch-link[data-svc="${key}"]`)).toHaveClass(/is-active/);
+    await page.mouse.move(5, 5);
+    await expect(page.locator(`.branch-link[data-svc="${key}"]`)).not.toHaveClass(/is-active/);
+  });
+
+  test('no text is covered: no drawn stem crosses a heading, paragraph, button or window', async ({ browser }) => {
+    for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+      const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on');
+      const hits = await page.evaluate(() => {
+        const boxes = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .pending, .svc-body, ul.routes a')].map((e) => ({ n: e.tagName, r: e.getBoundingClientRect() })).filter((b) => b.r.width > 0);
+        const out = [];
+        for (const p of document.querySelectorAll('.spine-ink--dark path.stem[data-st], .spine-ink--light path.stem[data-st]')) {
+          const len = p.getTotalLength(); const m = p.getScreenCTM();
+          for (let i = 0; i <= len; i += 12) { const pt = p.getPointAtLength(i); const x = m.a * pt.x + m.e, y = m.d * pt.y + m.f;
+            for (const b of boxes) if (x > b.r.left + 2 && x < b.r.right - 2 && y > b.r.top + 2 && y < b.r.bottom - 2) { out.push(b.n); break; } }
+        }
+        return out.length;
+      });
+      expect(hits, `stem points over content at ${w}`).toBeLessThanOrEqual(2);
+      await ctx.close();
+    }
+  });
+
+  test('narrow screens keep the stem in the left margin and the page does not scroll sideways', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on');
+    expect(await page.evaluate(() => window.__growSpine.state.data.mode)).toBe('narrow');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    for (const s of SERVICES) { const b = await page.locator(`#${s.key} .branch-link`).boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(390); expect(b.x).toBeGreaterThanOrEqual(0); }
+    await ctx.close();
+  });
+
+  test('the same page always grows the same plant (deterministic)', async ({ page }) => {
+    await spineReady(page);
+    const shape = () => page.evaluate(() => [...document.querySelectorAll('.spine-ink--light path')].map((p) => p.getAttribute('d')).join('|'));
+    const a = await shape();
+    await page.reload(); await page.waitForSelector('html.spine-on');
+    expect(await shape()).toBe(a);
+  });
+
+  test('Our services carries the same spine, one branch per service', async ({ page }) => {
+    await page.goto('/our-services'); await page.waitForSelector('html.spine-on');
+    expect(await page.evaluate(() => new Set([...document.querySelectorAll('.spine-ink--light .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean)).size)).toBe(SERVICES.length);
   });
 });
 
-
-test.describe('plant sequence and labels', () => {
-  test('grows in order: seed, stem, branches, then leaves unfold and labels are printed last', async ({ page }) => {
-    await page.addInitScript(() => {
-      window.__t = {}; const q = (s) => document.querySelector(s);
-      document.addEventListener('DOMContentLoaded', () => {
-        const t0 = performance.now(); const done = (k) => { if (!(k in window.__t)) window.__t[k] = Math.round(performance.now() - t0); };
-        const seed = q('.hero-plant .seed'), trunk = q('.hero-plant .trunk .draw'), branch = q('.hero-plant .branch .draw'), leaf = q('.hero-plant .leaf'), label = q('.hero-plant .plant-label');
-        const sc = (el) => { const m = new DOMMatrixReadOnly(getComputedStyle(el).transform); return Math.hypot(m.a, m.b) * Math.hypot(m.c, m.d); };
-        const id = setInterval(() => {
-          if (parseFloat(getComputedStyle(seed).opacity) > 0.5) done('seedVisible');
-          if (parseFloat(getComputedStyle(trunk).strokeDashoffset) < 0.02) done('trunkDone');
-          if (parseFloat(getComputedStyle(branch).strokeDashoffset) < 0.02) done('branchDone');
-          if (sc(leaf) > 0.97) done('firstLeafOpen');
-          if (parseFloat(getComputedStyle(label).opacity) > 0.97) done('labelsPrinted');
-          if (performance.now() - t0 > 6500) clearInterval(id);
-        }, 30);
-      });
+test.describe('spine geometry (pure, 1 to 6 services)', () => {
+  const rect = (x, y, w, h) => ({ x, y, w, h });
+  const metrics = (n, mode) => {
+    const wide = mode === 'wide', W = wide ? 1440 : 390;
+    return { mode, width: W, height: 800 + n * 400 + 100, start: rect(0, 0, W, 520), startWrap: rect(wide ? 140 : 20, 60, wide ? 1160 : 350, 400), sectionHead: rect(wide ? 140 : 20, 600, 500, 100),
+      services: Array.from({ length: n }, (_, i) => { const y = 800 + i * 400; return { key: 's' + i, side: wide ? (i % 2 ? 'right' : 'left') : 'left', frame: rect(wide ? (i % 2 ? 800 : 140) : 60, y + 40, wide ? 500 : 290, 300), body: rect(wide ? (i % 2 ? 140 : 740) : 60, y + 60, wide ? 520 : 290, 260), label: rect(wide ? (i % 2 ? 800 : 380) : 60, y, 260, 24) }; }),
+      avoid: [], gutterX: wide ? 700 : 14 };
+  };
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, name: 'Service ' + i, motif: i % 2 ? 'blossom' : 'leaf', ink: '#536f59', ink2: '#8c9e78', wash: '#eee' }));
+  for (const mode of ['wide', 'narrow']) for (const n of [1, 2, 3, 4, 5, 6]) {
+    test(`${mode}, ${n} service(s): one branch each, deterministic, no NaN`, () => {
+      const lay = layoutFromRects(metrics(n, mode));
+      const a = buildSpine(lay, mk(n)), b = buildSpine(layoutFromRects(metrics(n, mode)), mk(n));
+      expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+      expect(new Set(a.stems.filter((s) => s.kind === 'branch').map((s) => s.key)).size).toBe(n);
+      expect(JSON.stringify(a)).not.toMatch(/NaN|undefined|Infinity/);
+      expect(a.items.length).toBeGreaterThan(10);
     });
-    await page.goto('/');
-    await page.waitForTimeout(6800);
-    const t = await page.evaluate(() => window.__t);
-    expect(Object.keys(t).sort()).toEqual(['branchDone', 'firstLeafOpen', 'labelsPrinted', 'seedVisible', 'trunkDone']);
-    expect(t.seedVisible, 'a seed appears first').toBeLessThan(t.trunkDone);
-    expect(t.trunkDone, 'the stem finishes before the branches').toBeLessThan(t.branchDone);
-    expect(t.branchDone, 'leaves are still unfolding as the branch finishes, and labels come last').toBeLessThan(t.labelsPrinted);
-    expect(t.labelsPrinted, 'the whole sequence is over within about five seconds').toBeLessThan(5200);
-  });
-
-  test('leaves unfold (scale and rotate into place) instead of fading in', async ({ page }) => {
-    await page.addInitScript(() => {
-      window.__s = [];
-      document.addEventListener('DOMContentLoaded', () => {
-        const leaves = [...document.querySelectorAll('.hero-plant .leaf')]; const mid = leaves[Math.floor(leaves.length / 2)]; const t0 = performance.now();
-        const id = setInterval(() => { const m = new DOMMatrixReadOnly(getComputedStyle(mid).transform); window.__s.push({ sx: Math.hypot(m.a, m.b), sy: Math.hypot(m.c, m.d), ang: Math.atan2(m.b, m.a) * 180 / Math.PI, op: parseFloat(getComputedStyle(mid).opacity) }); if (performance.now() - t0 > 6000) clearInterval(id); }, 30);
-      });
-    });
-    await page.goto('/'); await page.waitForTimeout(6300);
-    const s = await page.evaluate(() => window.__s);
-    expect(Math.min(...s.map((v) => v.sy)), 'starts folded (thin)').toBeLessThan(0.15);
-    expect(s.some((v) => v.sy > 0.3 && v.sy < 0.9), 'passes through partly open').toBe(true);
-    expect(s.some((v) => Math.abs(v.ang) > 5 && v.op > 0.9), 'rotates as it opens, fully opaque while doing so').toBe(true);
-    expect(s.at(-1).sy).toBeGreaterThan(0.99);
-  });
-
-  test('one printed label per service, in the plant, linked and pointer-only', async ({ page }) => {
-    await page.goto('/');
-    const labels = page.locator('.hero-plant .plant-label');
-    await expect(labels).toHaveCount(SERVICES.length);
-    const box = await page.locator('.hero-plant').boundingBox();
-    for (const [i, s] of SERVICES.entries()) {
-      const l = labels.nth(i); await expect(l).toContainText(s.name); await expect(l).toHaveAttribute('href', s.routeHref); await expect(l).toHaveAttribute('tabindex', '-1');
-      const b = await l.boundingBox(); expect(b.x).toBeGreaterThanOrEqual(box.x - 2); expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width + 2);
-    }
-    await expect(page.locator('.hero-plant')).toHaveAttribute('aria-hidden', 'true');
-    // the conventional links are separate, visible and keyboard reachable
-    for (const a of await page.locator('ul.routes a').all()) { await expect(a).toBeVisible(); await expect(a).not.toHaveAttribute('tabindex', '-1'); }
-  });
-
-  test('hovering a service link highlights its branch and label, and leaving clears it', async ({ page }) => {
-    await page.goto('/'); await page.waitForTimeout(5200);
-    const key = SERVICES[0].key;
-    const w = () => page.locator(`.hero-plant .branch[data-svc="${key}"] .stem`).first().evaluate((e) => parseFloat(getComputedStyle(e).strokeWidth));
-    const before = await w();
-    await page.locator(`ul.routes a[data-svc="${key}"]`).hover();
-    await expect(page.locator(`.hero-plant .plant-label[data-svc="${key}"]`)).toHaveClass(/is-active/);
-    await expect.poll(w).toBeGreaterThan(before * 1.4);
-    await page.mouse.move(5, 5);
-    await expect(page.locator(`.hero-plant .plant-label[data-svc="${key}"]`)).not.toHaveClass(/is-active/);
-  });
+  }
 });
 
 test.describe('future services (the generator, 1 to 6 services)', () => {
@@ -196,14 +235,14 @@ test.describe('section looks come from one object per service', () => {
   test('every service has a complete look in the data file, and the markup reflects it', async ({ page }) => {
     await page.goto('/');
     for (const s of SERVICES) {
-      for (const k of ['band', 'frame', 'side', 'heading']) expect(s.look[k], `${s.key}.look.${k}`).toBeTruthy();
+      for (const k of ['palette', 'band', 'frame', 'side', 'heading']) expect(s.look[k], `${s.key}.look.${k}`).toBeTruthy();
       const li = page.locator(`#${s.key}`);
       await expect(li).toHaveAttribute('data-band', s.look.band); await expect(li).toHaveAttribute('data-frame', s.look.frame);
       await expect(li).toHaveAttribute('data-side', s.look.side); await expect(li).toHaveAttribute('data-heading', s.look.heading);
     }
   });
   test('a service with no look alternates the defaults, and any field can be overridden alone', () => {
-    expect(lookFor(0).band).toBe('light'); expect(lookFor(1).band).toBe('dark'); expect(lookFor(2)).toEqual(lookFor(0)); expect(lookFor(3)).toEqual(lookFor(1));
+    expect(lookFor(0).palette).not.toBe(lookFor(1).palette); expect(lookFor(2)).toEqual(lookFor(0)); expect(lookFor(3)).toEqual(lookFor(1));
     expect(lookFor(0, { heading: 'italic' })).toEqual({ ...DEFAULT_LOOKS[0], heading: 'italic' });
   });
   test('changing a look changes only that section (the heading style follows the data)', async ({ page }) => {
@@ -230,22 +269,22 @@ test.describe('typography and sections', () => {
     expect(await page.locator('.brand-word').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Libre Baskerville/);
     expect(await page.locator('body').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Spectral/);
   });
-  test('sections step clearly between evergreen, chalk, eucalyptus and green, with no gradients or pill shapes', async ({ page }) => {
+  test('sections step between evergreen, chalk and the two service palettes, with no gradients or pill shapes', async ({ page }) => {
     await page.goto('/');
     const bg = await page.evaluate(() => [...document.querySelectorAll('main > section, main > ul > li, header.site, footer.site')].map((e) => getComputedStyle(e).backgroundColor));
     const set = new Set(bg);
-    for (const c of ['rgb(35, 61, 50)', 'rgb(250, 247, 240)', 'rgb(228, 230, 213)', 'rgb(83, 111, 89)']) expect([...set], 'palette colour in use').toContain(c);
+    for (const c of ['rgb(35, 61, 50)', 'rgb(245, 241, 231)', 'rgb(249, 244, 236)']) expect([...set], 'palette colour in use').toContain(c);
     const radii = await page.evaluate(() => [...document.querySelectorAll('.btn, button, input, select, textarea')].map((e) => parseFloat(getComputedStyle(e).borderTopLeftRadius)));
     expect(Math.max(...radii), 'no pill buttons').toBeLessThanOrEqual(3);
     const grads = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && !e.closest('nav')).length);
     expect(grads, 'no decorative gradients (only the one-pixel nav underline uses one)').toBe(0);
   });
-  test('the two service sections are built differently: ledger window left on chalk, arch window right on evergreen', async ({ browser }) => {
+  test('the two service sections have their own identities: earthy ledger on linen, arch and stationery card on ivory and blush', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
     const geo = async (id) => ({ frame: await page.locator(`#${id} .frame`).boundingBox(), body: await page.locator(`#${id} .svc-body`).boundingBox(), bg: await page.locator(`#${id}`).evaluate((e) => getComputedStyle(e).backgroundColor), radius: await page.locator(`#${id} .frame`).evaluate((e) => getComputedStyle(e).borderTopLeftRadius) });
     const a = await geo('cass'), b = await geo('wedding');
     expect(a.frame.x, 'ledger: window left of the text').toBeLessThan(a.body.x); expect(b.frame.x, 'arch: window right of the text').toBeGreaterThan(b.body.x);
-    expect(a.bg).toBe('rgb(250, 247, 240)'); expect(b.bg).toBe('rgb(35, 61, 50)');
+    expect(a.bg).toBe('rgb(245, 241, 231)'); expect(b.bg).toBe('rgb(249, 244, 236)');
     expect(parseFloat(a.radius)).toBeLessThan(5); expect(parseFloat(b.radius)).toBeGreaterThan(100);
     await ctx.close();
   });

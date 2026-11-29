@@ -99,9 +99,11 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .hero-grid { display: grid; gap: 0.6rem; align-items: center; }
 .hero-art { display: flex; justify-content: center; margin-top: 0.9rem; }
 .hero-plant { height: 16.5rem; width: auto; max-width: 100%; }
-@media (min-width: 40rem) and (max-width: 55.99rem) { .hero-plant { height: 26rem; } }
+/* With JavaScript the page-length plant (below) replaces this one. It keeps its space, so nothing shifts when the script runs. */
+.js .hero-art { visibility: hidden; } .spine-failed .hero-art { visibility: visible; }
+@media (max-width: 55.99rem) { .hero-art { display: none; } }
 @media (min-width: 56rem) {
-  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 3rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 3rem; min-height: 31rem; }
   .hero-plant { height: auto; width: min(100%, 31rem); }
   .hero-art { justify-content: flex-end; margin-top: 0; }
 }
@@ -146,43 +148,78 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
   .js .plant-box.is-drawn .bloom-core { opacity: 1; transform: none; transition: opacity 200ms ease var(--dl, 0ms), transform 400ms var(--ease-out) var(--dl, 0ms); }
 }
 
-/* Services: two different presentations, not repeated cards. A proposal, to align with the sister sites' own identities. */
+/* Services: each business has its own look and its own palette, set per business in data/services.mjs (data-palette,
+   data-frame, data-side, data-heading, and the --pal-* colours). A proposal: the sister builders own their real identities. */
 .services-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .service-list { list-style: none; margin: 0; padding: 0; }
-.service { padding-block: clamp(2.25rem, 6vw, 4.5rem); }
+.service { position: relative; padding-block: clamp(3.4rem, 7vw, 5.5rem) clamp(2.25rem, 6vw, 4.5rem); }
+.service[data-palette] { background: var(--pal-band); color: var(--pal-text); }
 .svc-grid { display: grid; gap: 1.6rem; align-items: center; }
-.svc-body { display: flex; flex-direction: column; align-items: flex-start; }
+.svc-window { position: relative; margin-top: 0.2rem; }
+.svc-body { display: flex; flex-direction: column; align-items: flex-start; position: relative; }
 .svc-body p { margin: 0 0 1rem; max-width: 30rem; }
-.svc-body h2[data-plate]::before, .svc-body h3[data-plate]::before { content: attr(data-plate) " " / ""; font-style: italic; color: var(--sage); margin-right: 0.1em; }
-.svc-line { font-style: italic; font-size: 1.0625rem; margin: 0.2rem 0 0.9rem !important; }
+.service h2, .service h3 { color: var(--pal-strong); }
+.service[data-heading="italic"] h2, .service[data-heading="italic"] h3 { font-style: italic; }
+.svc-body h2[data-plate]::before, .svc-body h3[data-plate]::before { content: attr(data-plate) " " / ""; font-style: italic; color: var(--pal-accent-text); margin-right: 0.1em; }
+.svc-line { font-style: italic; font-size: 1.0625rem; color: var(--pal-muted); margin: 0.2rem 0 0.9rem !important; }
 .svc-body .btn, .svc-body .pending { margin-top: 0.4rem; }
-.pending { background: var(--paper); color: var(--evergreen); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
+.service .btn--ghost { --b-ink: var(--pal-strong); --b-line: var(--pal-strong); }
+.service .draft { background: var(--flag-bg); color: var(--flag-ink); }
+.pending { background: var(--pal-paper, var(--paper)); color: var(--pal-text, var(--evergreen)); border: 1px solid var(--pal-rule, var(--line)); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
+@media (hover: hover) and (pointer: fine) { .service .btn--ghost:hover, .service .btn--ghost.is-active { --b-bg: var(--pal-strong); --b-ink: var(--pal-band); --b-line: var(--pal-strong); } }
+
+/* The printed branch link: the end of the business's branch on the plant, and a real link, above its window */
+.branch-link { position: absolute; z-index: 3; top: -2.15rem; left: 0; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 1.75rem; padding: 0.1rem 0.15rem; font: italic 400 1rem/1.3 var(--text); color: var(--pal-accent-text); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.branch-link .arrow { width: 0.95rem; height: 0.95rem; flex: none; }
+.branch-link:focus-visible { outline: 2px solid var(--pal-strong); outline-offset: 3px; border-radius: 2px; }
+.branch-link.is-active { color: var(--pal-strong); text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .branch-link:hover { color: var(--pal-strong); text-decoration-color: currentColor; } }
+
 .frame { margin: 0; display: flex; flex-direction: column; align-items: center; position: relative; height: 14rem; overflow: hidden; padding: 1.3rem 0.5rem 0.5rem; }
-.frame figcaption { font-size: 0.8125rem; letter-spacing: 0.03em; padding-top: 0.35rem; }
-.sprig { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; }
+.frame figcaption { font-size: 0.8125rem; letter-spacing: 0.03em; padding-top: 0.35rem; color: var(--pal-muted); }
+.sprig { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; --ink: var(--pal-ink); --ink-2: var(--pal-ink-2); --wash: var(--pal-wash); }
 .sprig .stem { stroke-width: 1.5; } .sprig .stem.twig { stroke-width: 1.2; } .sprig .lo { stroke-width: 1.2; } .sprig .lv { stroke-width: 0.8; } .sprig .lh, .sprig .hatch { stroke-width: 0.7; }
 
-/* Each band follows its `look` in data/services.mjs (data-band, data-frame, data-side, data-heading). */
-.service[data-band="light"] { background: var(--chalk); }
-.service[data-heading="italic"] h2, .service[data-heading="italic"] h3 { font-style: italic; }
-.service[data-band="light"] h2[data-plate]::before, .service[data-band="light"] h3[data-plate]::before { color: var(--green); }
-
-/* frame "ledger": a square window with an evergreen rule and a second fine rule just outside */
-.service[data-frame="ledger"] .frame { background: var(--eucalyptus); border: 1px solid var(--evergreen); outline: 1px solid var(--sage); outline-offset: 6px; margin: 7px; color: var(--evergreen); }
-.service[data-band="light"] .sprig { --wash: #f1f2e7; }
-
+/* frame "ledger": a square window with a rule and a second fine rule just outside */
+.service[data-frame="ledger"] .frame { background: var(--pal-window); border: 1px solid var(--pal-strong); outline: 1px solid var(--pal-rule); outline-offset: 6px; margin: 7px; }
 /* frame "arch": an arched window with a second arch inside */
-.service[data-frame="arch"] .frame { border: 1px solid var(--sage); border-radius: 999px 999px 0 0; color: var(--eucalyptus); background: rgba(250, 247, 240, 0.05); padding-top: 1.7rem; }
-.service[data-frame="arch"] .frame::before { content: ""; position: absolute; inset: 7px 7px 0; border: 1px solid rgba(168, 180, 155, 0.45); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+.service[data-frame="arch"] .frame { background: var(--pal-window); border: 1px solid var(--pal-rule); border-radius: 999px 999px 0 0; padding-top: 1.7rem; }
+.service[data-frame="arch"] .frame::before { content: ""; position: absolute; inset: 7px 7px 0; border: 1px solid var(--pal-rule); opacity: 0.6; border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+/* palette "stationery": the text sits on one paper card with a fine inner border, like an invitation */
+.service[data-palette="stationery"] .svc-body { background: var(--pal-paper); border: 1px solid var(--pal-rule); padding: clamp(1.4rem, 3vw, 2.25rem); }
+.service[data-palette="stationery"] .svc-body::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--pal-rule); opacity: 0.45; pointer-events: none; }
 
-/* a dark band: sage and eucalyptus line work, a lifted panel */
-.service[data-band="dark"] .sprig { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #34503f; }
-.service[data-band="dark"] .pending { background: rgba(250, 247, 240, 0.08); color: var(--chalk); border-color: var(--sage); }
-@media (min-width: 48rem) {
+@media (min-width: 56rem) {
   .frame { height: 16.5rem; }
-  .svc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; }
+  .svc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5.5rem; }
   .service[data-side="right"] .svc-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .service[data-side="right"] .frame { order: 2; }
+  .service[data-side="right"] .svc-window { order: 2; }
+  .service[data-side="left"] .branch-link { left: auto; right: 0; }
+}
+
+/* The page-length plant. One stem grows down the page as the visitor scrolls and branches to each business.
+   It is drawn by script from measurements of the real layout (lib/spine-client.mjs). It sits over the page but ignores the pointer. */
+[data-spine-host] { position: relative; }
+.spine { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: hidden; }
+.spine-svg { display: block; overflow: visible; pointer-events: none; }
+.spine-ink--light { --ink: #e4e6d5; --ink-2: #a8b49b; --wash: #2c473a; }
+.spine-ink--dark { --ink: #233d32; --ink-2: #536f59; --wash: #eef0e4; }
+.spine-svg .stem { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.spine-svg .stem.twig { stroke-width: 0.85; }
+.spine-svg .hatch { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
+.spine-svg .lo { fill: var(--wash); stroke: var(--ink); stroke-width: 0.9; stroke-linejoin: round; }
+.spine-svg .lv { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
+.spine-svg .lh { fill: none; stroke: var(--ink-2); stroke-width: 0.45; stroke-linecap: round; }
+.spine-svg .item, .spine-svg .petal, .spine-svg .core { transform-box: fill-box; }
+.spine-svg .leaf { transform-origin: 0% 50%; }
+.spine-svg .petal { transform-origin: 50% 100%; }
+.spine-svg .core, .spine-svg .seed { transform-origin: 50% 50%; }
+.spine-svg .branch.is-active .stem { stroke-width: 1.9; }
+@media (max-width: 55.99rem) {
+  /* narrow screens: the stem runs down the left margin, and each branch reaches in to its business */
+  [data-spine-host] .hero .wrap, [data-spine-host] .page-head .wrap, [data-spine-host] .services-head .wrap, [data-spine-host] .service .wrap { padding-left: calc(var(--pad) + 1.9rem); }
+  .branch-link { top: -1.9rem; left: 0; right: auto; }
+  .service { padding-block: 3rem 2.25rem; }
 }
 
 /* About and facts */

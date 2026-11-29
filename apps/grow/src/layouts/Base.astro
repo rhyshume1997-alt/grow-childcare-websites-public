@@ -13,8 +13,10 @@ import libre400 from '@fontsource/libre-baskerville/files/libre-baskerville-lati
 import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
 import spectral500 from '@fontsource/spectral/files/spectral-latin-500-normal.woff2?url';
 import spectral400i from '@fontsource/spectral/files/spectral-latin-400-italic.woff2?url';
-interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
-const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
+interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[]; spine?: boolean }
+const { path, title, description, noindex = false, jsonLd = [], spine = false } = Astro.props;
+// What the page-length plant needs to know about each business (the drawing only; names and links are plain HTML).
+const spineServices = JSON.stringify(SERVICES.map((s) => ({ key: s.key, motif: s.motif, ink: s.palette.ink, ink2: s.palette.ink2, wash: s.palette.wash })));
 const site = getSite(SITE_KEY);
 const nav: [string, string][] = [['/about', 'About'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
 const here = path.replace(/\/$/, '') || '/';
@@ -37,7 +39,7 @@ const here = path.replace(/\/$/, '') || '/';
       <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 26V12"/><path d="M14 16C8.5 16 5.5 12.5 5.5 6.5 11.5 6.5 14 10.5 14 16Z"/><path d="M14 11.5c0-5 2.4-8 7.6-8 0 5.2-2.6 8-7.6 8Z"/><path d="M14 16c-3 0-5-2-6-5M14 12.5c1.8-1.3 3.2-3 4.4-5.5"/></svg><span class="brand-word">Grow</span>{" "}<span class="brand-sub">Childcare</span></a>
       <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
     </div></header>
-    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'} data-spine-host={spine ? '' : undefined}>{spine && <div class="spine" data-spine aria-hidden="true" data-services={spineServices}></div>}<slot /></main>
     <footer class="site tone-dark"><div class="wrap">
       <div class="foot-grid">
         <section aria-labelledby="foot-about">
@@ -63,12 +65,19 @@ const here = path.replace(/\/$/, '') || '/';
     </div></footer>
     <script>
       import { track } from '@grow/analytics';
+      import { initSpine } from '../../lib/spine-client.mjs';
+      // The page-length plant: measures the page, then grows down it as the visitor scrolls. If anything fails, the page is untouched.
+      const spineHost = document.querySelector('[data-spine-host]');
+      if (spineHost) {
+        try { initSpine({ host: spineHost, mount: spineHost.querySelector('[data-spine]'), services: JSON.parse(spineHost.querySelector('[data-spine]').getAttribute('data-services') ?? '[]') }); }
+        catch (err) { document.documentElement.classList.add('spine-failed'); }
+      }
       document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
       document.querySelectorAll('a[data-contact="mail"]').forEach((a) => a.addEventListener('click', () => track('email_clicked', { site: 'grow' })));
       document.querySelectorAll('a[data-contact="tel"]').forEach((a) => a.addEventListener('click', () => track('phone_clicked', { site: 'grow' })));
       // The hero service links and the printed labels on the plant highlight each other (pointer and keyboard).
       const box = document.querySelector('.hero-art [data-plant]');
-      if (box) {
+      if (box && !document.querySelector('[data-spine-host]')) {
         const mark = (key, on) => {
           box.querySelectorAll(`[data-svc="${key}"]`).forEach((el) => el.classList.toggle('is-active', on));
           document.querySelectorAll(`.routes a[data-svc="${key}"]`).forEach((el) => el.classList.toggle('is-active', on));
