@@ -14,15 +14,15 @@ const { table, bookingTerms } = Astro.props;
 ---
 <div class="invitation" id="invitation" data-invitation data-state="closed">
   <div class="inv-stage">
-    <p class="inv-hint" aria-hidden="true"><span class="script">Open your invitation</span></p>
+    <p class="inv-hint" aria-hidden="true"><span class="script">Open your invitation</span><span class="inv-hint-sub">to start a childcare enquiry</span></p>
     <button class="env-button" type="button" data-invitation-open data-enquiry-opener aria-expanded="false" aria-controls="invitation-card">
-      <span class="visually-hidden">Open your invitation: the enquiry form</span>
+      <span class="visually-hidden">Open your invitation to start a childcare enquiry</span>
       <span class="env" aria-hidden="true">
         <span class="env-back"></span>
         <span class="env-piece env-left"><span></span></span>
         <span class="env-piece env-right"><span></span></span>
         <span class="env-piece env-bottom"><span></span></span>
-        <span class="env-address"><span class="script">To the happy couple</span><span class="env-address-sub">and their little guests</span></span>
+        <span class="env-address"><span class="script">For the little guests</span><span class="env-address-sub">An invitation to talk about childcare</span></span>
         <span class="env-piece env-flap"><span></span></span>
         <span class="env-seal">
           <svg viewBox="0 0 100 100" focusable="false">
@@ -41,7 +41,7 @@ const { table, bookingTerms } = Astro.props;
       <div class="inv-cover">
         <p class="inv-from">With love from Wedding Crèche Scotland</p>
         <h2 class="inv-title" id="inv-card-title" tabindex="-1">Kindly reply</h2>
-        <p class="inv-intro">Tell us about your day. A name and an email are all we need to start, and rough is fine.</p>
+        <p class="inv-intro">Tell us about the celebration and the little guests. A name and an email are all we need to start, and rough is fine.</p>
       </div>
       <div class="inv-fold" data-invitation-fold>
         <EnquiryForm client:idle table={table} variant="invitation" bookingTerms={bookingTerms} />
@@ -49,7 +49,7 @@ const { table, bookingTerms } = Astro.props;
       </div>
     </article>
   </div>
-  <p class="inv-plain">Prefer a plain form? <a href="/enquire">Go straight to it</a>.</p>
+  <p class="inv-plain">Prefer a standard form? <a href="/enquire">Use the enquiry page</a>.</p>
 </div>
 
 <script>

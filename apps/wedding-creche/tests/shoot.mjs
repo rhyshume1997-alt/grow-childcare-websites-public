@@ -43,9 +43,9 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   await p.getByRole('button', { name: /send your enquiry/i }).click(); await p.locator('[data-enquiry-result] h2').waitFor(); await p.waitForTimeout(400); await shot('enquire-thank-you');
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   await p.locator('#the-day').scrollIntoViewIfNeeded();
-  await p.click('#seat-table'); await p.waitForTimeout(500);
-  await p.evaluate(() => { const r = document.querySelector('.board').getBoundingClientRect(); scrollBy(0, r.top - 80); });
-  await p.waitForTimeout(300); await shot('seating-selected');
+  await p.click('#moment-evening'); await p.waitForTimeout(500);
+  await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; const r = document.querySelector('.tp-little').getBoundingClientRect(); scrollBy(0, r.top - 90); });
+  await p.waitForTimeout(300); await shot('table-plan-moment');
   await p.goto(BASE + '/?view=notes', { waitUntil: 'networkidle' }); await p.waitForTimeout(200); await shot('review-notes');
   await ctx.close();
 }
@@ -59,7 +59,7 @@ for (const [w, h] of [[320, 640], [430, 932]]) {
   }
   await p.goto(BASE + '/enquire', { waitUntil: 'networkidle' });
   await p.locator('form[data-hydrated="true"]').waitFor();
-  await p.getByLabel("We haven't fixed a date yet").check();
+  await p.getByLabel("The date isn't fixed yet").check();
   await p.locator('.form-body').screenshot({ path: path.join(OUT, `enquire-form-fields-${w}.jpg`), type: 'jpeg', quality: 80 });
   await ctx.close();
 }
@@ -95,6 +95,24 @@ for (const [w, h] of [[320, 640], [390, 844], [430, 932], [768, 1024], [1440, 90
   await p.waitForTimeout(300);
   await shot('open');
   await p.locator('.inv-card').screenshot({ path: path.join(OUT, `invitation-card-${w}.jpg`), type: 'jpeg', quality: 82 });
+  await ctx.close();
+}
+// the table plan as a whole, and the enquiry pathways for a guest and a venue
+for (const [w, h] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-GB' });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/?view=clean', { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('.site-header').style.position = 'static'; });
+  await p.locator('[data-table-plan]').screenshot({ path: path.join(OUT, `table-plan-${w}.jpg`), type: 'jpeg', quality: 82 });
+  if ([390, 1440].includes(w)) {
+    for (const [k, label] of [['guest', "I'm attending as a guest"], ['venue', "I'm enquiring on behalf of a venue"], ['planner', "I'm a wedding planner or event organiser"]]) {
+      await p.goto(BASE + '/enquire?view=clean', { waitUntil: 'networkidle' });
+      await p.locator('form[data-hydrated="true"]').waitFor();
+      await p.getByLabel(label, { exact: true }).check();
+      await p.evaluate(() => document.querySelector('.site-header').style.position = 'static');
+      await p.locator('.form-card').screenshot({ path: path.join(OUT, `enquire-${k}-${w}.jpg`), type: 'jpeg', quality: 80 });
+    }
+  }
   await ctx.close();
 }
 await b.close();

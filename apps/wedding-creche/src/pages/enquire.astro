@@ -1,7 +1,6 @@
 ---
 // Enquire: the full RSVP card. Owned by the Wedding Crèche builder. Simulated routing only.
 import Base from '../layouts/Base.astro';
-import Fact from '@grow/facts/Fact.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import { loadRouting } from '@grow/enquiry/routing';
 import { resolveForRender, displayValue } from '@grow/facts';
@@ -11,16 +10,16 @@ const table = loadRouting(SITE_KEY);
 const booking = resolveForRender('wedding_creche.booking_terms');
 const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged };
 ---
-<Base path="/enquire" title="Tell Us About Your Day | Wedding Crèche Scotland"
-  description="Tell us your date, venue and roughly how many children are coming. Not sure of the details yet? That's fine. An enquiry doesn't book anything."
+<Base path="/enquire" title="Make a Childcare Enquiry | Wedding Crèche Scotland"
+  description="Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn't book anything."
   jsonLd={[]}>
   <div class="rsvp-page">
     <div class="wrap rsvp-layout">
       <div class="form-card">
         <div class="form-card-inner">
           <div class="form-head">
-            <h1><Fact path="wedding_creche.supporting_lines" index={1} /></h1>
-            <p>A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.</p>
+            <h1 data-verify="Proposed heading, replacing the register's supporting_lines[1] if Lesley approves (FACTS-NEEDED.md)">Tell us about the celebration.</h1>
+            <p>Whether it's your wedding or you're going as a guest, a name and an email are all we need to start. If something isn't decided yet, tick the box or leave it blank.</p>
           </div>
           <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} />
         </div>
@@ -31,7 +30,8 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
           <h2 id="aside-title">What happens next</h2>
           <ol class="next-steps">
             <li><div><strong>We'll be in touch</strong><span>By phone or email, whichever suits you.</span></div></li>
-            <li><div><strong>We'll talk it through</strong><span>Your day, your venue and your little guests.</span></div></li>
+            <li><div><strong>We'll talk it through</strong><span>The celebration, the venue and the little guests.</span></div></li>
+            <li><div><strong>We'll check the arrangements</strong><span data-verify="How guest enquiries are handled (Lesley to confirm)">If you're a guest, or asking for someone else, we'll check with whoever is organising the day.</span></div></li>
             <li><div><strong>You'll get a plan</strong><span data-verify="Whether the personalised childcare plan is complimentary (client decision)">The moments, the team and the price, in writing.</span></div></li>
           </ol>
         </div>

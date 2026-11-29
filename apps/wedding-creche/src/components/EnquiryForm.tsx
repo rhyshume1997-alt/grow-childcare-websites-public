@@ -1,7 +1,9 @@
 // Wedding Crèche RSVP enquiry form. SIMULATED routing only: nothing is sent, stored or followed up.
 // Owned by the Wedding Crèche builder (markup and styling). Routing and core validation come from @grow/enquiry.
 // Without JavaScript the form posts to /enquiry-simulated, which says nothing was sent.
-// Only name and email are required, so couples can enquire before their date, venue or numbers are settled.
+// Only name and email are required, so anyone can enquire before the date, venue or numbers are settled.
+// "Who's making the enquiry?" adapts the wording for couples, guests, family, planners and venues.
+// Nothing here promises a place: availability and the organiser's or venue's agreement are confirmed afterwards.
 // No medical, additional support or safeguarding fields. Analytics events never carry what was typed.
 import { useEffect, useId, useRef, useState } from 'react';
 import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
@@ -19,7 +21,31 @@ type Errors = Record<string, string>;
 const FIELD_ORDER = ['name', 'email', 'date', 'message'];
 const MOMENTS: [string, string][] = [['ceremony', 'Ceremony'], ['reception', 'Drinks reception'], ['breakfast', 'Wedding breakfast'], ['speeches', 'Speeches'], ['evening', 'Evening'], ['unsure', 'Not sure yet']];
 const AGE_BANDS: [string, string][] = [['under-1', 'Under 1'], ['1-2', '1 to 2'], ['3-5', '3 to 5'], ['6-8', '6 to 8'], ['9-12', '9 to 12'], ['unsure', 'Not sure yet']];
-const COUNTS: [string, string][] = [['', 'Choose a rough number'], ['1-5', '1 to 5'], ['6-10', '6 to 10'], ['11-20', '11 to 20'], ['21-30', '21 to 30'], ['30+', 'More than 30'], ['unsure', 'Not sure yet']];
+type Who = '' | 'couple' | 'guest' | 'family' | 'planner' | 'venue' | 'other';
+const WHO: [Exclude<Who, ''>, string][] = [
+  ['couple', "We're getting married"],
+  ['guest', "I'm attending as a guest"],
+  ['family', "I'm a parent or relative helping organise the wedding"],
+  ['planner', "I'm a wedding planner or event organiser"],
+  ['venue', "I'm enquiring on behalf of a venue"],
+  ['other', 'Other'],
+];
+type Copy = { date: string; dateUnknown: string; venue: string; venueUnknown: string | null; count: string; note: string | null; org: boolean; thanks: string; terms: boolean };
+// Proposed wording, awaiting Lesley's approval. The notes describe a process still to be confirmed (data-verify).
+const COPY: Record<Who, Copy> = {
+  '': { date: 'Date of the wedding or event', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't chosen yet", count: 'Roughly how many children?', note: null, org: false, thanks: "We'll be in touch to talk about the celebration and the little guests.", terms: true },
+  couple: { date: 'Date of your wedding', dateUnknown: "We haven't fixed a date yet", venue: 'Venue', venueUnknown: "We haven't chosen a venue yet", count: 'Roughly how many children are coming?', note: null, org: false, thanks: "We're looking forward to hearing more about your day.", terms: true },
+  guest: { date: 'Date of the wedding', dateUnknown: "I don't know the date yet", venue: 'Where is the wedding?', venueUnknown: "I'm not sure of the venue yet", count: 'How many of your children would need looking after?', note: "Lovely that you're thinking ahead. Before anything can be arranged, we'll need to check with the couple or the venue that childcare can be provided, and agree how it would work on the day. Sending this doesn't mean a place is available.", org: false, thanks: "We'll be in touch. Before anything is agreed, we'll check the arrangements with the couple or the venue.", terms: false },
+  family: { date: 'Date of the wedding', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't chosen yet", count: 'Roughly how many children are coming?', note: "Thanks for helping. We'll agree the arrangements with whoever is organising the day, so let us know in your message if you'd like us to speak to the couple too.", org: false, thanks: "We'll be in touch to talk it through, and we're happy to speak to the couple too.", terms: true },
+  planner: { date: 'Date of the event', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't confirmed yet", count: 'Roughly how many children are expected?', note: "Planning more than one event? Tell us about the first, and we'll talk about the rest.", org: true, thanks: "We'll be in touch to talk through the event and how we'd work alongside you.", terms: true },
+  venue: { date: 'Date of the event', dateUnknown: "This is a general enquiry, not for one date", venue: 'Venue name', venueUnknown: null, count: 'Roughly how many children, if you know?', note: "Let us know whether you're asking about one celebration or about working with us more generally.", org: false, thanks: "We'll be in touch to talk about your venue and the celebrations you host.", terms: false },
+  other: { date: 'Date of the event', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't chosen yet", count: 'Roughly how many children?', note: "Tell us a little about the celebration and how you're involved, and we'll take it from there.", org: false, thanks: "We'll be in touch to talk about the celebration and the little guests.", terms: true },
+};
+// Rough numbers only.
+const COUNTS: [string, string][] = [
+  ['', 'Choose a rough number'], ['1-5', '1 to 5'], ['6-10', '6 to 10'],
+  ['11-20', '11 to 20'], ['21-30', '21 to 30'], ['30+', 'More than 30'], ['unsure', 'Not sure yet'],
+];
 
 function shouldFail() {
   // Prototype only: ?simulate=failure, or the prototype checkbox, makes the next send fail so the failure state can be reviewed.
@@ -42,9 +68,11 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
   const [summary, setSummary] = useState(false);
   const [dateUnknown, setDateUnknown] = useState(false);
   const [venueUnknown, setVenueUnknown] = useState(false);
+  const [who, setWho] = useState<Who>('');
+  const copy = COPY[who];
   const [busy, setBusy] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
-  const [thanks, setThanks] = useState<{ first: string; ack: string } | null>(null);
+  const [thanks, setThanks] = useState<{ first: string; ack: string; who: Who } | null>(null);
 
   useEffect(() => { formRef.current?.setAttribute('data-hydrated', 'true'); }, []);
   // Bring a message into view below the sticky header, then focus it so screen readers announce it.
@@ -98,7 +126,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
     setErrors({});
     setSummary(false);
     if (!res.routed) { // honeypot: bots see the same thanks, nothing is counted
-      setThanks({ first: '', ack: 'Simulation only. Nothing has been sent.' });
+      setThanks({ first: '', ack: 'Simulation only. Nothing has been sent.', who });
       return;
     }
     setBusy(true);
@@ -109,8 +137,8 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
         track('enquiry_failed', { site: table.site, reason: 'send' });
         return;
       }
-      setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: res.acknowledgement ?? '' });
-      track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true' }); // only after (simulated) success
+      setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: res.acknowledgement ?? '', who });
+      track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true', enquirer: who || 'unanswered' }); // only after (simulated) success; a category, never what was typed
     }, 700);
   }
 
@@ -146,14 +174,27 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
 
         <p className="hint form-sim-note" id={fid('sim')}>This form is a simulation. Nothing you type is sent or saved.</p>
 
+        <fieldset className="who" aria-describedby={fid('who-hint')}>
+          <legend>Who's making the enquiry? <span className="optional">(optional)</span></legend>
+          <span className="hint" id={fid('who-hint')}>So we can ask the right questions.</span>
+          <div className="who-options">
+            {WHO.map(([v, l]) => (
+              <label className="check who-option" key={v}>
+                <input type="radio" name="enquirer" value={v} checked={who === v} onChange={() => setWho(v)} /> {l}
+              </label>
+            ))}
+          </div>
+          <p className="who-note" aria-live="polite" data-verify={copy.note ? 'How enquiries from guests, family, planners and venues are handled, and whose agreement is needed (Lesley to confirm)' : undefined}>{copy.note ?? ''}</p>
+        </fieldset>
+
         <fieldset>
           <legend>The day</legend>
           <div className="field">
-            <label htmlFor={fid('date')}>Date of your wedding or event <span className="optional">(optional)</span></label>
+            <label htmlFor={fid('date')}>{copy.date} <span className="optional">(optional)</span></label>
             <input className="input" type="date" id={fid('date')} name="date" disabled={dateUnknown}
               aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date')} onChange={() => recheck('date')} />
             <label className="check check-inline"><input type="checkbox" name="date_unknown" checked={dateUnknown}
-              onChange={(e) => { setDateUnknown(e.currentTarget.checked); setErrors((p) => { const n = { ...p }; delete n.date; return n; }); }} /> We haven't fixed a date yet</label>
+              onChange={(e) => { setDateUnknown(e.currentTarget.checked); setErrors((p) => { const n = { ...p }; delete n.date; return n; }); }} /> {copy.dateUnknown}</label>
             {err('date')}
             {full && dateUnknown && (
               <div className="field reveal">
@@ -163,10 +204,12 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             )}
           </div>
           <div className="field">
-            <label htmlFor={fid('venue')}>Venue <span className="optional">(optional)</span></label>
+            <label htmlFor={fid('venue')}>{copy.venue} <span className="optional">(optional)</span></label>
             <span className="hint" id={fid('venue-hint')}>Just the name and town is fine.</span>
-            <input className="input" type="text" id={fid('venue')} name="venue" autoComplete="off" disabled={venueUnknown} aria-describedby={fid('venue-hint')} />
-            <label className="check check-inline"><input type="checkbox" name="venue_unknown" checked={venueUnknown} onChange={(e) => setVenueUnknown(e.currentTarget.checked)} /> We haven't chosen a venue yet</label>
+            <input className="input" type="text" id={fid('venue')} name="venue" autoComplete="off" disabled={venueUnknown && copy.venueUnknown !== null} aria-describedby={fid('venue-hint')} />
+            {copy.venueUnknown !== null && (
+              <label className="check check-inline"><input type="checkbox" name="venue_unknown" checked={venueUnknown} onChange={(e) => setVenueUnknown(e.currentTarget.checked)} /> {copy.venueUnknown}</label>
+            )}
           </div>
           {full && (
             <fieldset className="field">
@@ -182,14 +225,14 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           <fieldset>
             <legend>The little guests</legend>
             <div className="field">
-              <label htmlFor={fid('count')}>Roughly how many? <span className="optional">(optional)</span></label>
+              <label htmlFor={fid('count')}>{copy.count} <span className="optional">(optional)</span></label>
               <select className="input" id={fid('count')} name="guest_count">
                 {COUNTS.map(([v, l]) => <option key={v || 'none'} value={v}>{l}</option>)}
               </select>
             </div>
             <fieldset className="field" data-verify="Age bands, and the youngest and oldest ages accepted">
               <legend className="field-label sub-legend">Roughly what ages? <span className="optional">(optional)</span></legend>
-              <span className="hint">Tick any that apply. No names or other details about the children, please.</span>
+              <span className="hint">Tick any that apply. We don't need names or any other details about the children at this stage.</span>
               <div className="check-grid three">
                 {AGE_BANDS.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="bands" value={v} /> {l}</label>)}
               </div>
@@ -199,6 +242,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
 
         <fieldset>
           <legend>Your details</legend>
+          <span className="hint legend-hint">The grown-up we should reply to.</span>
           <div className="field">
             <label htmlFor={fid('name')}>Your name</label>
             <input className="input" id={fid('name')} name="name" autoComplete="name" aria-invalid={errors.name ? true : undefined}
@@ -211,6 +255,12 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
               aria-invalid={errors.email ? true : undefined} aria-describedby={describedBy('email')} onChange={() => recheck('email')} />
             {err('email')}
           </div>
+          {copy.org && (
+            <div className="field">
+              <label htmlFor={fid('org')}>Company or organisation <span className="optional">(optional)</span></label>
+              <input className="input" id={fid('org')} name="organisation" autoComplete="organization" />
+            </div>
+          )}
           {full && (
             <div className="field">
               <label htmlFor={fid('tel')}>Phone number <span className="optional">(optional)</span></label>
@@ -244,7 +294,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             <p>Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.</p>
           </div>
           <button className="btn" type="submit" aria-busy={busy ? 'true' : 'false'} disabled={busy}>{busy ? 'Sending…' : variant === 'invitation' ? 'Send your reply' : 'Send your enquiry'}</button>
-          <p>Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you. <a href="/privacy">Privacy notice</a>.</p>
+          <p>Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you. <a href="/privacy">Privacy notice</a>.</p>
         </div>
         </div>
 
@@ -252,9 +302,9 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
         {thanks && (
           <>
             <h2>Thank you{thanks.first ? `, ${thanks.first}` : ''}</h2>
-            <p>Your reply has arrived. We're looking forward to hearing more about your day.</p>
+            <p>Your reply has arrived. {COPY[thanks.who].thanks}</p>
             <p className="ack">{thanks.ack}</p>
-            <p className="thanks-small"><span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>
+            {COPY[thanks.who].terms && <p className="thanks-small"><span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>}
             <p className="thanks-actions"><a className="btn btn-quiet" href="/our-childcare">Read about our childcare</a> <a className="text-link" href="/">Back to the home page</a></p>
           </>
         )}

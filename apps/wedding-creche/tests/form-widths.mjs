@@ -19,7 +19,7 @@ for (const w of WIDTHS) {
     await form.scrollIntoViewIfNeeded();
     await p.waitForSelector('form[data-hydrated="true"]');
     // reveal the conditional field too
-    if (page === '/enquire') await p.getByLabel("We haven't fixed a date yet").check();
+    if (page === '/enquire') await p.getByLabel("The date isn't fixed yet").check();
     const r = await p.evaluate(() => {
       const form = document.querySelector('form[data-simulated-enquiry]');
       const body = form.querySelector('.form-body').getBoundingClientRect();

@@ -18,50 +18,65 @@ test('the welcome message and the invitation are on screen straight away, with n
   await expect(page.locator('[data-invitation-open]')).toBeVisible();
 });
 
-test('seating board: arrows, Home and End move and select; Tab goes into the open panel', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'keyboard test runs on desktop');
-  await listen(page);
+test('table plan: one framed board with eight tables, and The Little Guests reads without any interaction', async ({ page }, info) => {
   await page.goto('/');
-  await page.focus('#seat-ceremony');
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#seat-reception')).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#seat-reception')).toBeFocused();
-  await expect(page.locator('#panel-reception')).toBeVisible();
-  await expect(page.locator('#panel-ceremony')).toBeHidden();
-  await page.keyboard.press('End');
-  await expect(page.locator('#seat-table')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#seat-ceremony')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('#seat-table')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('Home');
-  await page.keyboard.press('Tab');
-  await expect(page.locator('#panel-ceremony')).toBeFocused();
-  expect(await page.locator('[role="tab"][tabindex="0"], [role="tab"]:not([tabindex])').count()).toBe(1);
-  const ev = (await events(page)).filter((e) => e.event === 'disclosure_opened');
-  expect(ev.length).toBeGreaterThan(0);
-  expect(ev[0].props.where).toBe('seating-board');
-});
-
-test('seating board: a tap selects, and the chosen card and its detail are on screen together', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone', 'touch test runs on the phone project');
-  await page.goto('/');
-  await page.locator('#the-day').scrollIntoViewIfNeeded();
-  await page.locator('#seat-speeches').tap();
-  await expect(page.locator('#seat-speeches')).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-speeches')).toBeVisible();
-  const vis = await page.evaluate(() => ['seat-speeches', 'panel-speeches'].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }));
-  expect(vis).toEqual([true, true]);
-  const box = await page.locator('#seat-speeches').boundingBox();
-  expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44);
+  const plan = page.locator('[data-table-plan]');
+  await plan.scrollIntoViewIfNeeded();
+  await expect(plan.locator('.tp-frame .tp-mat .tp-plan')).toHaveCount(1);
+  await expect(plan.locator('#tp-little-title')).toHaveText('The Little Guests');
+  await expect(plan.locator('.tp-panel:visible')).toHaveCount(1); // the first moment is already open
+  await expect(plan.locator('#moment-panel-ceremony')).toBeVisible();
+  await expect(plan.locator('figcaption')).toContainText('invented');
+  const visibleTables = await plan.locator('.tp-table').evaluateAll((ts) => ts.filter((t) => t.getBoundingClientRect().height > 0).length);
+  expect(visibleTables).toBe(info.project.name === 'phone' ? 4 : 8); // the phone sheet is recomposed, not replaced
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
-test('without JavaScript all six moments and all six keepsakes are readable', async ({ browser }, info) => {
+test('table plan: arrows, Home and End move between moments; Tab goes into the open detail', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'keyboard test runs on desktop');
+  await listen(page);
+  await page.goto('/');
+  await page.focus('#moment-ceremony');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#moment-reception')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#moment-reception')).toBeFocused();
+  await expect(page.locator('#moment-panel-reception')).toBeVisible();
+  await expect(page.locator('#moment-panel-ceremony')).toBeHidden();
+  await page.keyboard.press('End');
+  await expect(page.locator('#moment-evening')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#moment-ceremony')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowUp');
+  await expect(page.locator('#moment-evening')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#moment-panel-ceremony')).toBeFocused();
+  expect(await page.locator('.tp-moments [role="tab"][tabindex="0"], .tp-moments [role="tab"]:not([tabindex])').count()).toBe(1);
+  const ev = (await events(page)).filter((e) => e.event === 'disclosure_opened');
+  expect(ev.length).toBeGreaterThan(0);
+  expect(ev[0].props.where).toBe('table-plan');
+});
+
+test('table plan: a tap on a moment shows its detail on screen, with comfortable targets', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'touch test runs on the phone project');
+  await page.goto('/');
+  await page.locator('#moment-speeches').scrollIntoViewIfNeeded();
+  await page.locator('#moment-speeches').tap();
+  await expect(page.locator('#moment-speeches')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#moment-panel-speeches')).toBeVisible();
+  await page.waitForTimeout(600);
+  const r = await page.locator('#moment-panel-speeches').boundingBox();
+  expect(r.y).toBeLessThan(page.viewportSize().height);
+  const box = await page.locator('#moment-speeches').boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('without JavaScript all five moments and all six keepsakes are readable', async ({ browser }, info) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
   const page = await ctx.newPage();
   await page.goto('/');
-  expect(await page.locator('.seat-panel').evaluateAll((ps) => ps.filter((p) => p.getBoundingClientRect().height > 0).length)).toBe(6);
+  expect(await page.locator('.tp-panel').evaluateAll((ps) => ps.filter((p) => p.getBoundingClientRect().height > 0).length)).toBe(5);
   expect(await page.locator('.print').evaluateAll((ps) => ps.filter((p) => getComputedStyle(p).opacity === '1').length)).toBe(6);
   await ctx.close();
 });
@@ -83,15 +98,15 @@ test('full RSVP: not-decided boxes, past date, success with focus and title, no 
   await page.goto('/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
-  await form.getByLabel('Date of your wedding or event').fill('2020-06-12');
+  await form.getByLabel('Date of the wedding or event').fill('2020-06-12');
   await form.getByRole('button', { name: /send/i }).click();
   await expect(page.locator('.error-summary')).toBeFocused();
   await expect(form.locator('[data-error-for="date"]')).toContainText('already passed');
   await expect(form.locator('[data-error-for="name"]')).toBeVisible();
-  await form.getByLabel("We haven't fixed a date yet").check();
-  await expect(form.getByLabel('Date of your wedding or event')).toBeDisabled();
+  await form.getByLabel("The date isn't fixed yet").check();
+  await expect(form.getByLabel('Date of the wedding or event')).toBeDisabled();
   await expect(form.getByLabel(/roughly when/i)).toBeVisible();
-  await form.getByLabel("We haven't chosen a venue yet").check();
+  await form.getByLabel("The venue isn't chosen yet").check();
   await form.getByLabel(/roughly how many/i).selectOption('6-10');
   await form.getByLabel('3 to 5').check();
   await form.getByLabel('Evening').check();
@@ -166,7 +181,7 @@ for (const width of [320, 360, 390, 430, 768]) {
       const form = page.locator('form[data-simulated-enquiry]');
       await form.scrollIntoViewIfNeeded();
       await expect(form).toHaveAttribute('data-hydrated', 'true');
-      if (path === '/enquire') await form.getByLabel("We haven't fixed a date yet").check();
+      if (path === '/enquire') await form.getByLabel("The date isn't fixed yet").check();
       const r = await page.evaluate(() => {
         const f = document.querySelector('form[data-simulated-enquiry]');
         const body = f.querySelector('.form-body').getBoundingClientRect();
@@ -292,4 +307,81 @@ test('the clean-view notice only shows in clean view', async ({ page }, info) =>
   await expect(page.locator('.proto-bar .clean-note')).toBeVisible();
   await page.getByLabel('Notes').check();
   await expect(page.locator('.proto-bar .clean-note')).toBeHidden();
+});
+
+// Every enquiry pathway: the wording adapts to who's asking, nothing promises a place, and analytics
+// gets only a category, never what was typed.
+const PATHS = [
+  { label: "We're getting married", key: 'couple', date: 'Date of your wedding', count: /roughly how many children are coming/i, note: null, org: false, thanks: 'hearing more about your day', terms: true },
+  { label: "I'm attending as a guest", key: 'guest', date: 'Date of the wedding', count: /how many of your children/i, note: /check with the couple or the venue/i, org: false, thanks: 'check the arrangements with the couple or the venue', terms: false },
+  { label: "I'm a parent or relative helping organise the wedding", key: 'family', date: 'Date of the wedding', count: /roughly how many children are coming/i, note: /whoever is organising the day/i, org: false, thanks: 'speak to the couple too', terms: true },
+  { label: "I'm a wedding planner or event organiser", key: 'planner', date: 'Date of the event', count: /expected/i, note: /more than one event/i, org: true, thanks: 'work alongside you', terms: true },
+  { label: "I'm enquiring on behalf of a venue", key: 'venue', date: 'Date of the event', count: /if you know/i, note: /working with us more generally/i, org: false, thanks: 'talk about your venue', terms: false },
+  { label: 'Other', key: 'other', date: 'Date of the event', count: /roughly how many children\?/i, note: /how you're involved/i, org: false, thanks: 'the celebration and the little guests', terms: true },
+];
+
+test('enquiry pathways: "Who\'s making the enquiry?" adapts the form for each kind of visitor', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await listen(page); // once: each page load gets a fresh event list
+  for (const pth of PATHS) {
+    await page.goto('/enquire');
+    const form = page.locator('form[data-simulated-enquiry]');
+    await expect(form).toHaveAttribute('data-hydrated', 'true');
+    // the question comes first, before the date
+    const order = await form.evaluate((f) => { const q = f.querySelector('.who'); const d = f.querySelector('input[name="date"]'); return Boolean(q.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING); });
+    expect(order, pth.key).toBe(true);
+    await form.getByLabel(pth.label, { exact: true }).check();
+    await expect(form.getByLabel(new RegExp(`^${pth.date} \\(optional\\)$`)), pth.key).toBeVisible();
+    await expect(form.getByLabel(pth.count), pth.key).toBeVisible();
+    if (pth.note) await expect(form.locator('.who-note'), pth.key).toContainText(pth.note);
+    else await expect(form.locator('.who-note'), pth.key).toHaveText('');
+    await expect(form.locator('input[name="organisation"]'), pth.key).toHaveCount(pth.org ? 1 : 0);
+    // details can be left as "still being arranged"
+    await expect(form.locator('input[name="date_unknown"]')).toHaveCount(1);
+    await form.getByLabel('Your name').fill('Sam Privatename');
+    await form.getByLabel('Email address').fill('sam.private@example.com');
+    await form.getByRole('button', { name: /send your enquiry/i }).click();
+    const thanks = page.locator('[data-enquiry-result]');
+    await expect(thanks, pth.key).toContainText(pth.thanks);
+    await expect(thanks, pth.key).toContainText('not a booking confirmation');
+    await expect(thanks.locator('.thanks-small'), pth.key).toHaveCount(pth.terms ? 1 : 0);
+    const sent = (await events(page)).filter((e) => e.event === 'enquiry_submitted');
+    expect(sent, pth.key).toHaveLength(1);
+    expect(sent[0].props.enquirer).toBe(pth.key);
+    const dump = JSON.stringify(await events(page));
+    for (const s of ['Sam', 'Privatename', 'sam.private']) expect(dump).not.toContain(s);
+  }
+});
+
+test('enquiry form: says it confirms nothing, and asks nothing that identifies a child', async ({ page }) => {
+  for (const path of ['/enquire', '/']) {
+    await page.goto(path);
+    if (path === '/') await page.locator('[data-invitation-open]').click();
+    const form = page.locator('form[data-simulated-enquiry]').first();
+    await expect(form).toHaveAttribute('data-hydrated', 'true');
+    await expect(form.locator('.form-foot')).toContainText("doesn't confirm that childcare is available or reserve a date");
+    const names = await form.locator('input, select, textarea').evaluateAll((els) => [...new Set(els.map((e) => e.name))]);
+    const allowed = ['enquirer', 'date', 'date_unknown', 'date_rough', 'venue', 'venue_unknown', 'moments', 'guest_count', 'bands', 'name', 'email', 'phone', 'organisation', 'message', 'company_website'];
+    for (const n of names) expect(allowed, `${path} field ${n}`).toContain(n);
+    await expect(form).toContainText("We don't need names or any other details about the children");
+  }
+});
+
+test('invitation: a wedding guest can reply on a phone, and is told the couple or venue is checked first', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await page.goto('/');
+  await expect(page.locator('.env-address')).toContainText('For the little guests');
+  await expect(page.locator('.env-address')).toContainText('An invitation to talk about childcare');
+  await expect(page.locator('.inv-hint')).toContainText('to start a childcare enquiry');
+  await expect(page.locator('[data-invitation-open]')).toHaveAccessibleName(/start a childcare enquiry/i);
+  await page.locator('[data-invitation-open]').tap();
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+  const form = page.locator('[data-invitation] form');
+  await form.getByLabel("I'm attending as a guest", { exact: true }).tap();
+  await expect(form.locator('.who-note')).toContainText("doesn't mean a place is available");
+  await form.getByLabel('Your name').fill('Sam Example');
+  await form.getByLabel('Email address').fill('sam@example.com');
+  await form.getByRole('button', { name: /send your reply/i }).tap();
+  await expect(page.locator('[data-invitation] [data-enquiry-result]')).toContainText('check the arrangements with the couple or the venue');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
