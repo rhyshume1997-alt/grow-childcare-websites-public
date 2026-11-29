@@ -7,7 +7,7 @@
   src: url("/fonts/pinyon-script-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: block; /* never flash a fallback script face */
+  font-display: swap; /* the fallback is Georgia, not cursive, so a brief serif flash is acceptable and keeps LCP fast */
 }
 @font-face {
   font-family: "DM Sans";
@@ -1365,7 +1365,7 @@ select.input {
   box-shadow: var(--lift-2), 0 0 0 1px var(--sage-ink);
 }
 .seat[aria-selected="true"] .seat-hint::after {
-  content: "Seated";
+  content: "Seated" / ""; /* decorative: the selected state is already announced */
   display: block;
   width: max-content;
   margin: 0.45rem auto 0;

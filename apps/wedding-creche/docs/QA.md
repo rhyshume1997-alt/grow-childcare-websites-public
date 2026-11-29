@@ -172,10 +172,42 @@ Every gate was rerun afterwards:
 - SEO and safety clean;
 - ownership clean (only `apps/wedding-creche/**`).
 
+## Update: Lighthouse and the accessibility tree (29 November 2026)
+
+**Lighthouse 12** was run against the local static build, so these are lab numbers rather than field data. Mobile uses the default simulated slow 4G. Desktop uses the desktop preset.
+
+| Page | Performance (mobile / desktop) | Accessibility | Best practices | SEO | Mobile LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 99 / 100 | 100 | 100 | 66 | 2.1 s | 0 | 0 ms |
+| `/our-childcare` | 99 / 100 | 100 | 100 | 66 | 2.1 s | 0 | 0 ms |
+| `/enquire` | 91 / 100 | 100 | 100 | 66 | 3.3 s simulated, **1.9 s** with DevTools throttling | 0 | 0 ms |
+
+- **SEO 66 is expected.** The only failing audit is `is-crawlable`, because previews must be `noindex` (standards). With that removed at launch, the rest pass.
+- **`/enquire` simulated LCP.** The headline actually paints at about 120 ms, after the module scripts load. Lighthouse's simulation therefore counts the 212 KB React runtime as a dependency of the headline. Measured with real (DevTools) throttling, LCP is 1.9 s (home 2.1 s), inside the 2.5 s target.
+
+  The script font now uses `font-display: swap`, which is safe since the fallback is Georgia. The full form hydrates with `client:idle` instead of `client:load`.
+
+  INP can only be confirmed from field data after launch (standards).
+
+**Accessibility tree.** `tests/aria-snapshot.mjs` writes the tree that assistive technology receives for the seating board and the RSVP form, in their key states, to `evidence/aria/*.yml`. Two fixes came from reading it:
+- The tabs announced the decorative "Seated" mark. It now has empty alternative text, because the selected state is already announced.
+- Each panel took its name from the whole card text. Panels are now named by their own heading.
+
+The thank-you line also no longer repeats "Your date". **This isn't a screen reader test.** VoiceOver and NVDA passes still need a person (below).
+
+Every gate was rerun afterwards:
+- unit 31/31;
+- shared end-to-end 40/40;
+- app interactions 12 pass;
+- Impeccable 25/25, at most 4 findings, 0 errors;
+- copy lint, SEO, safety and ownership clean.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.
-- **Real performance on a production host:** nothing is deployed.
+- **Real performance on a production host:** nothing is deployed. The lab numbers are above.
+- **A screen reader pass:** VoiceOver on iOS and macOS, and NVDA on Windows, on the seating board and the RSVP form. This needs a person. The accessibility-tree snapshots in `evidence/aria/` show what those tools will be given.
+- **A real device check:** emulated phones only so far, at 360 and 390, plus iPhone 13 touch emulation.
 - **Creative master (05):** couldn't be exported, according to the owner. The visual direction follows the brief.
 - **Conflicts X1, X2 and X6:** owner decisions, all documented in `docs/SEO.md`.
 - **Grow wedding-overlap keyword split:** not agreed. It's the lead's decision through `docs/discovery/grow/wedding-overlap.md`.

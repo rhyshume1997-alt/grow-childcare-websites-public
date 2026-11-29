@@ -78,9 +78,9 @@ const moments = [
     </ul>
     <div class="seat-panels">
       {moments.map((m) => (
-        <section class:list={['seat-panel', { 'is-feature': m.feature }]} role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`seat-${m.id}`} tabindex="0"
+        <section class:list={['seat-panel', { 'is-feature': m.feature }]} role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`panel-${m.id}-title`} tabindex="0"
           >
-          <h3>{m.title}</h3>
+          <h3 id={`panel-${m.id}-title`}>{m.title}</h3>
           <p class="panel-lede">{m.lede}</p>
           <dl>
             {m.rows.map(([dt, dd, , fact]) => (

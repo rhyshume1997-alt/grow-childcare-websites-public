@@ -341,7 +341,6 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you.
 - Privacy notice
 - Your reply has arrived. We're looking forward to hearing more about your day.
-- Your date isn't reserved yet.
 - Read about our childcare
 - Back to the home page
 - Shared validation and acknowledgement text comes from `@grow/enquiry` (owned by the lead).
