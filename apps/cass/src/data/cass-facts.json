@@ -1,0 +1,406 @@
+{
+  "_comment": "App-local facts for the CASS prototype, in the same shape as facts/business.yaml (value, status, source). Every value was copied from the live site on 2026-11-28 and is UNVERIFIED until CASS confirms it. Rendered only through CassFact.astro, which uses the shared resolveForRender guard, so a production build fails while any rendered fact is not verified. Held back on purpose and not present here: Care Inspectorate numbers, payment scheme references, reviews.",
+  "svc": {
+    "coverage": {
+      "value": "East Renfrewshire",
+      "status": "unverified",
+      "source": "live home page tagline, captured 2026-11-28"
+    },
+    "age_group": {
+      "value": "primary school aged children",
+      "status": "unverified",
+      "source": "live home and /holiday-club"
+    },
+    "offerings": {
+      "value": "breakfast club, after school care and holiday club",
+      "status": "unverified",
+      "source": "live home page and /our-services"
+    },
+    "breakfast_description": {
+      "value": "healthy breakfast options",
+      "status": "unverified",
+      "source": "live /our-services"
+    },
+    "after_school_description": {
+      "value": "outdoor play, games, arts and crafts, and support for children who want to do their homework",
+      "status": "unverified",
+      "source": "live /our-services"
+    },
+    "schools_listed": {
+      "value": "ten",
+      "status": "unverified",
+      "source": "live /our-services lists ten schools (register: cass.schools_total)"
+    },
+    "family_handbook": {
+      "value": "The Family Handbook has the full fees structure and charging policy. It's given out on request.",
+      "status": "unverified",
+      "source": "live /prices"
+    },
+    "payment_terms": {
+      "value": "Fees are paid monthly in advance, by the 28th of the month.",
+      "status": "unverified",
+      "source": "live /prices"
+    },
+    "vouchers": {
+      "value": "Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too.",
+      "status": "unverified",
+      "source": "live /prices. The scheme reference numbers are held back."
+    },
+    "no_registration_fees": {
+      "value": "There are no registration or amendment fees.",
+      "status": "unverified",
+      "source": "live /prices"
+    },
+    "late_collection": {
+      "value": "A late collection fee applies after 6pm.",
+      "status": "unverified",
+      "source": "live /prices. The amount is not shown, because pricing is conflict C5."
+    },
+    "late_payment": {
+      "value": "A late payment charge applies to each invoice.",
+      "status": "unverified",
+      "source": "live /prices. The amount is not shown, because pricing is conflict C5."
+    },
+    "price_effective": {
+      "value": null,
+      "status": "conflict",
+      "source": "live /prices says prices apply from 1 January 2027. Which prices apply today is unknown (conflict C5)."
+    },
+    "term_time_definition": {
+      "value": null,
+      "status": "conflict",
+      "source": "live /prices has separate holiday club prices for term time and non term time families and never defines them (conflict C6)."
+    },
+    "days": {
+      "value": "Monday to Friday",
+      "status": "unverified",
+      "source": "live /contact-us"
+    },
+    "weekend": {
+      "value": "Closed on Saturdays and Sundays.",
+      "status": "unverified",
+      "source": "live /contact-us"
+    },
+    "price_basis": {
+      "value": "All prices are per session and per child.",
+      "status": "unverified",
+      "source": "live /prices"
+    },
+    "hiring": {
+      "value": "We’re hiring",
+      "status": "unverified",
+      "source": "live home page ('We’re Hiring'). Open roles not stated."
+    }
+  },
+  "hc": {
+    "venue": {
+      "value": "Riverside base, Newford Grove, Clarkston, G76 8QZ",
+      "status": "unverified",
+      "source": "live /holiday-club"
+    },
+    "full_day": {
+      "value": "7.45am to 6pm",
+      "status": "unverified",
+      "source": "live /prices and /contact-us"
+    },
+    "short_session": {
+      "value": "10am to 3pm",
+      "status": "unverified",
+      "source": "live /prices"
+    },
+    "activities": {
+      "value": "a planned programme with themed weeks, games and activities, and outings on public transport or the CASS minibus, Cassie",
+      "status": "unverified",
+      "source": "live /holiday-club"
+    },
+    "flexible_booking": {
+      "value": "Families can book as many or as few sessions as they like.",
+      "status": "unverified",
+      "source": "live /holiday-club"
+    },
+    "dates": {
+      "value": null,
+      "status": "missing",
+      "source": "No holiday club dates on the live site. CASS to supply."
+    },
+    "closures": {
+      "value": null,
+      "status": "conflict",
+      "source": "live /holiday-club and /our-services word the closures differently (conflict C3)."
+    },
+    "manager": {
+      "value": null,
+      "status": "missing",
+      "source": "None on the live site. Name, role and consent needed."
+    },
+    "sample_day": {
+      "value": null,
+      "status": "missing",
+      "source": "No daily timetable on the live site. CASS to supply a real example day."
+    },
+    "booking_note": {
+      "value": null,
+      "status": "missing",
+      "source": "Live site only says to email hello@ to book. A booking process (and whether Famly is used) is for CASS to confirm."
+    }
+  },
+  "services": {
+    "riverside": {
+      "name": {
+        "value": "Riverside",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "schools": {
+        "value": [
+          "Carolside Primary School",
+          "Busby Primary School"
+        ],
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "venue": {
+        "value": "Riverside base",
+        "status": "unverified",
+        "source": "live /our-services and /holiday-club"
+      },
+      "address": {
+        "value": "Newford Grove, Clarkston, G76 8QZ",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "phone": {
+        "value": "07710 618891",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "manager": {
+        "value": null,
+        "status": "missing",
+        "source": "None on the live site. Name, role and consent needed."
+      },
+      "offers": {
+        "value": [
+          "Breakfast club",
+          "after school care",
+          "holiday club base"
+        ],
+        "status": "unverified",
+        "source": "live /our-services and /holiday-club. Listed site wide, so each service needs confirming."
+      }
+    },
+    "carlibar": {
+      "name": {
+        "value": "Carlibar",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "schools": {
+        "value": [
+          "Carlibar Primary School",
+          "St John’s Primary School"
+        ],
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "venue": {
+        "value": "Carlibar Primary School",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "address": {
+        "value": null,
+        "status": "missing",
+        "source": "The live site gives no street address or postcode for Carlibar."
+      },
+      "phone": {
+        "value": "07307 456625",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "manager": {
+        "value": null,
+        "status": "missing",
+        "source": "None on the live site. Name, role and consent needed."
+      },
+      "offers": {
+        "value": [
+          "Breakfast club",
+          "after school care"
+        ],
+        "status": "unverified",
+        "source": "live /our-services. Listed site wide, so each service needs confirming."
+      }
+    },
+    "netherlee": {
+      "name": {
+        "value": "Netherlee",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "schools": {
+        "value": [
+          "Netherlee Primary School"
+        ],
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "venue": {
+        "value": "Netherlee Church Halls",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "address": {
+        "value": "Ormond Drive, G44 3SL",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "phone": {
+        "value": "07561 411728",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "manager": {
+        "value": null,
+        "status": "missing",
+        "source": "None on the live site. Name, role and consent needed."
+      },
+      "offers": {
+        "value": [
+          "Breakfast club",
+          "after school care"
+        ],
+        "status": "unverified",
+        "source": "live /our-services. Listed site wide, so each service needs confirming."
+      }
+    },
+    "st-clares-and-calderwood-lodge": {
+      "name": {
+        "value": "St Clare’s and Calderwood Lodge",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "schools": {
+        "value": [
+          "St Clare’s Primary School",
+          "Calderwood Lodge Primary School"
+        ],
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "venue": {
+        "value": "St Clare’s and Calderwood Lodge building",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "address": {
+        "value": "Waterfoot Road, Newton Mearns, G77 5GU",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "phone": {
+        "value": "07738 245943",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "manager": {
+        "value": null,
+        "status": "missing",
+        "source": "None on the live site. Name, role and consent needed."
+      },
+      "offers": {
+        "value": [
+          "Breakfast club",
+          "after school care"
+        ],
+        "status": "unverified",
+        "source": "live /our-services. Listed site wide, so each service needs confirming."
+      }
+    },
+    "eaglesham": {
+      "name": {
+        "value": "Eaglesham",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "schools": {
+        "value": [
+          "Eaglesham Primary School"
+        ],
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "venue": {
+        "value": "Eaglesham Primary School",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "address": {
+        "value": "35 Strathaven Road, G76 0LF",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "phone": {
+        "value": "07949 328053",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "manager": {
+        "value": null,
+        "status": "missing",
+        "source": "None on the live site. Name, role and consent needed."
+      },
+      "offers": {
+        "value": [
+          "Breakfast club",
+          "after school care"
+        ],
+        "status": "unverified",
+        "source": "live /our-services. Listed site wide, so each service needs confirming."
+      }
+    },
+    "giffnock": {
+      "name": {
+        "value": "Giffnock",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "schools": {
+        "value": [
+          "Giffnock Primary School",
+          "Braidbar Primary School"
+        ],
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "venue": {
+        "value": "Glasgow Maccabi",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "address": {
+        "value": "May Terrace, Giffnock, G46 6LD",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "phone": {
+        "value": "07949 328295",
+        "status": "unverified",
+        "source": "live /our-services"
+      },
+      "manager": {
+        "value": null,
+        "status": "missing",
+        "source": "None on the live site. Name, role and consent needed."
+      },
+      "offers": {
+        "value": [
+          "Breakfast club",
+          "after school care"
+        ],
+        "status": "unverified",
+        "source": "live /our-services. Listed site wide, so each service needs confirming."
+      }
+    }
+  }
+}

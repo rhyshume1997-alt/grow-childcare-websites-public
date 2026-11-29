@@ -1,0 +1,29 @@
+---
+// "Find your local service". The whole school list is in the HTML and works as plain links.
+// With scripting on, enhance.ts reveals a search box that filters the list as you type.
+import { schoolIndex } from '../lib/cass';
+interface Props { idSuffix?: string }
+const { idSuffix = '' } = Astro.props;
+const rows = schoolIndex();
+const inputId = `school-search${idSuffix}`;
+---
+<div class="finder" data-finder id={`find-your-school${idSuffix}`}>
+  <p class="finder-title" id={`finder-title${idSuffix}`}>Find your child’s school</p>
+  <div class="finder-search" data-finder-search hidden>
+    <label class="visually-hidden" for={inputId}>Search schools</label>
+    <input id={inputId} type="search" placeholder="Type a school name" autocomplete="off" spellcheck="false" />
+    <p class="finder-count" role="status" aria-live="polite" data-finder-count></p>
+  </div>
+  <ul class="school-list" aria-labelledby={`finder-title${idSuffix}`}>
+    {rows.map((r) => (
+      <li data-school={r.school.toLowerCase()}>
+        <a href={`#${r.serviceId}`} data-service-link data-route={r.serviceId}>
+          <span class="school">{r.school}</span>
+          <span class="to">{r.serviceName} service</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="finder-empty" data-finder-empty hidden>No match yet. Try fewer letters, or open a service below.</p>
+  <p class="finder-note"><span class="fact-flag">unconfirmed</span> Schools and services are from the live website.</p>
+</div>

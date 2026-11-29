@@ -1,5 +1,5 @@
 ---
-// CASS base layout. Owned by the CASS builder. Keep: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
+// CASS base layout. Owned by the CASS builder. Keeps: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
 import SeoHead from '@grow/seo/SeoHead.astro';
 import { crossSiteLinks, getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
@@ -8,30 +8,51 @@ interface Props { path: string; title: string; description: string; noindex?: bo
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const site = getSite(SITE_KEY);
 const links = crossSiteLinks(SITE_KEY);
-const nav = [["/","Home"],["#enquire","Enquire"]];
+// The five existing URLs, kept exactly. The brand links home.
+const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
 ---
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e3b2a" />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <p class="review-strip"><span class="wrap">Private prototype. Details marked in red are unconfirmed or missing.</span></p>
     <header class="site"><div class="wrap">
-      <a class="brand" href="/">{site.name}</a>
-      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
+      <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
     </div></header>
-    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><div class="wrap"><slot /></div></main>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
     <footer class="site"><div class="wrap">
-      <p>Private prototype. Not for publication.</p>
-      <p>Related sites:</p>
-      <ul>{links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}</ul>
+      <div class="foot-grid">
+        <div>
+          <p class="foot-brand">{site.name}</p>
+          <p class="foot-note">Private prototype. Not for publication.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="/our-services">Our services</a></li>
+            <li><a href="/holiday-club">Holiday club</a></li>
+            <li><a href="/prices">Prices</a></li>
+            <li><a href="/contact-us">Contact us</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="foot-head">Related sites</p>
+          <ul>{links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}</ul>
+        </div>
+        <div class="legend">
+          <p class="foot-head">Reading the marks</p>
+          <p><span class="fact-flag">unconfirmed</span> comes from the live website and needs CASS to check it. <span class="fact-flag">to be decided</span> means the live site contradicts itself. <span class="fact-flag">to be supplied</span> means we have nothing yet. A dotted underline in running text means unconfirmed.</p>
+        </div>
+      </div>
     </div></footer>
-    <script>
-      import { track } from '@grow/analytics';
-      document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
-    </script>
+    <script>import '../scripts/enhance.ts';</script>
   </body>
 </html>

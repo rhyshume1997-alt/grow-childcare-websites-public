@@ -1,0 +1,457 @@
+[
+ {
+  "site": "cass",
+  "page": "/",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/our-services",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/our-services",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/our-services",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/our-services",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/our-services",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/holiday-club",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/holiday-club",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/holiday-club",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/holiday-club",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/holiday-club",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/prices",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/prices",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/prices",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/prices",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/prices",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/contact-us",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/contact-us",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/contact-us",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/contact-us",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/contact-us",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/enquiry-simulated",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/enquiry-simulated",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/enquiry-simulated",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/enquiry-simulated",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/enquiry-simulated",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/404",
+  "viewport": 360,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/404",
+  "viewport": 390,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/404",
+  "viewport": 768,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/404",
+  "viewport": 1440,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ },
+ {
+  "site": "cass",
+  "page": "/404",
+  "viewport": 1920,
+  "total": 1,
+  "errors": 0,
+  "raw": 1,
+  "pass": true,
+  "error": null,
+  "rules": [
+   "warning:cream-palette"
+  ]
+ }
+]

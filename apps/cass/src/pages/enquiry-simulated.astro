@@ -2,8 +2,12 @@
 // Where the form goes without JavaScript. Simulation only: nothing is received or sent.
 import Base from '../layouts/Base.astro';
 ---
-<Base path="/enquiry-simulated" title="CASS | Simulated enquiry" description="The enquiry form is a simulation at prototype stage. Nothing was sent." noindex>
-  <h1>Nothing has been sent</h1>
-  <p>This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
-  <p data-contact-fallback>To test the routing, turn JavaScript on and try again. <a href="/">Back to the home page</a></p>
+<Base path="/enquiry-simulated" title="Simulated enquiry | Clarkston After School" description="The enquiry form is a simulation at prototype stage. Nothing was sent." noindex>
+  <section class="page-head" aria-labelledby="page-h">
+    <div class="wrap">
+      <h1 id="page-h" class="page-title">Nothing has been sent</h1>
+      <p class="lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
+      <p data-contact-fallback>To test the routing, turn JavaScript on and try again. <a href="/contact-us#enquire">Back to the enquiry form</a></p>
+    </div>
+  </section>
 </Base>
