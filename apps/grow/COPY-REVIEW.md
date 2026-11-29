@@ -1,0 +1,47 @@
+# Grow Childcare: copy review (draft, for Lesley and the lead)
+
+Status: **all copy is draft.** Nothing here is approved. Business facts come from `facts/business.yaml` and show an amber flag in the prototype until verified. "Draft" chips in the prototype mark copy I wrote that needs approval.
+
+Read aloud: not done by a person yet. Please read each page aloud before sign-off. Copy lint (`pnpm check:copy`) reports 0 errors and 0 warnings (no em dashes, American spellings or filler; sentences are short).
+
+## 1. Direction taken from the brief
+
+| Item | Text | Source | Status |
+|---|---|---|---|
+| Home H1 | Growing with families. | Brief and SEO research (proposed H1). Rendered from `grow.offer_direction` | Proposed, awaiting approval |
+| Home supporting line | Childcare that fits around everyday life and life's special occasions. | Brief | Draft |
+
+## 2. Copy I wrote (draft)
+
+| Where | Text | Depends on | Question for Lesley |
+|---|---|---|---|
+| Home, hero routes | "After school care in Clarkston" / "Childcare for weddings and events" | Builder brief says wording is to be confirmed | Are these the names you'd use for the two routes? |
+| Home and Our services, CASS card | "After school care and a holiday club for primary school children, run by the team at Clarkston After School Service." | Holiday club is on the live CASS site (unverified). Conflict C4 on its scope is open, so I haven't described it | Is this a fair one-line summary? Is "run by the team at" correct? |
+| Wedding card | "Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details." | Wedding Crèche brand name (name-similarity risk X6) and the relationship between the two | Is this the right wording, and does the business keep this name? |
+| Home About | "Grow Childcare is the name that brings our childcare services together." | `grow.role_as_parent_brand` is **proposed**, not stated on any live site | Is Grow the parent name for both? Are they separate companies or branches? |
+| About | "We look after children, and we've built our services around how families actually live." | Nothing verifiable. Reads as an opinion | Keep, change or drop? |
+| About | "Why are there separate websites? Because the services are different..." | None. Explains the structure | OK? |
+| Contact | "Tell us what you're looking for and we'll point you to the right team." | Routing is simulated. Real routing is not set up | Who answers general enquiries, and how fast do you reply? (No promise of a reply time is made.) |
+| Route nudge, CASS | "The Clarkston After School Service team can help with places and prices..." | `places and prices` assumes CASS answers those | OK? |
+| Route nudge, wedding | "Their website address is still to be confirmed, so send your message here for now." | Wedding domain missing | Removed automatically once the domain is in `@grow/config` |
+| Privacy | Placeholder only. Says the prototype stores nothing | No approved privacy notice supplied | Who supplies the real notice? |
+
+## 3. Facts shown with flags (not my copy)
+
+About, footer and contact show these from the register, flagged: role as parent brand (proposed), history summary (unverified), "started 2014" (unverified), address (unverified, no postcode), email and phone (unverified). The credential claims on the current site ("fully insured", "staff enhanced disclosure checked and SSSC registered") are **held back**: the About page shows only "To be confirmed with evidence before we say anything".
+
+## 4. Deliberately left out
+
+- Years of experience, insurance, checks, registration or inspection claims.
+- Prices of any kind, including the price list on the current Grow page.
+- Teepee hire, party bags, pet care and the other services on the current page. Those belong to the wedding site or need a client decision (C-11).
+- Testimonials, ratings, reviews, "since 2014" as a boast, guarantees and rankings.
+- Detailed wedding service copy. Grow gives one sentence and a route. No duplicate of Wedding Crèche Scotland's content.
+
+## 5. Photography
+
+No approved photographs exist. Every photo slot says "Approved photograph to come". No images of children, no staff, no stock. Needed from the client: genuine, consented images for each service (see `FACTS-NEEDED.md`).
+
+## 6. Typography question
+
+Lesley likes the existing Grow type. The live page loads **Quicksand** (body and headings), **Italiana** (the wordmark style) plus Cabin and Libre Baskerville. I kept Quicksand throughout and Italiana for the "Grow" wordmark only. **Please confirm which of these she means.** Italiana is thin and decorative, so it's used large and in one place.

@@ -1,0 +1,45 @@
+// The services Grow connects to. THE only place a service is defined.
+// Adding a service: add one object here (and its site to @grow/config). The growth illustration, the hero routes,
+// the service cards, the footer and the enquiry route chooser all read this list, so nothing else needs editing.
+//
+// Copy in `summary` is DRAFT and needs the client's approval (see COPY-REVIEW.md).
+import { getSite } from '@grow/config';
+
+const RAW = [
+  {
+    key: 'cass',
+    siteKey: 'cass',
+    routeKey: 'cass', // key in facts/routing.yaml
+    label: 'After school care in Clarkston', // wording to be confirmed (builder brief)
+    summary: 'After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.',
+    linkLabel: 'Visit the after school care website',
+    enquiryNudge: 'The Clarkston After School Service team can help with places and prices. You can go to their website, or send your message here and we will pass it on.',
+  },
+  {
+    key: 'wedding',
+    siteKey: 'wedding-creche',
+    routeKey: 'wedding',
+    label: 'Childcare for weddings and events',
+    summary: 'Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.',
+    linkLabel: 'Visit the weddings and events website',
+    enquiryNudge: 'Wedding Crèche Scotland handles weddings and events. Their website address is still to be confirmed, so send your message here for now.',
+  },
+];
+
+export const SERVICES = RAW.map((s, index) => {
+  const site = getSite(s.siteKey);
+  const pending = site.originStatus === 'missing'; // domain not confirmed: no outbound link yet
+  return {
+    ...s,
+    index,
+    name: site.name,
+    href: pending ? null : site.origin + '/',
+    pending,
+    // Where the visible link goes today. A pending service points at its on-page explanation, never at a dead link.
+    routeHref: pending ? `/our-services#${s.key}` : site.origin + '/',
+    photo: null, // approved photography path goes here once supplied. null renders a clearly marked placeholder.
+  };
+});
+
+export const ROUTE_OPTIONS = [['grow-general', 'A general question'], ...SERVICES.map((s) => [s.routeKey, s.label])];
+export const NUDGES = Object.fromEntries(SERVICES.map((s) => [s.routeKey, { text: s.enquiryNudge, href: s.href, linkLabel: s.linkLabel }]));
