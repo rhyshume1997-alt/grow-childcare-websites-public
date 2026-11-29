@@ -15,3 +15,6 @@ Record every font, image, icon, component (including 21st.dev and the lanyard) a
 | Botanical illustration (hero plant, service sprigs, brand mark) | Generated in code by the grow builder (`apps/grow/lib/botanical.mjs`). No stock or third-party artwork | Project work | Yes | No | grow builder, 2026-11-29 |
 | Paper grain texture | An SVG noise filter written in `site.css`, used as a CSS mask | Project work | Yes | No | grow builder, 2026-11-29 |
 | Quicksand, Italiana | Removed from the build | n/a | n/a | n/a | grow builder, 2026-11-29 |
+
+## Creative revision 3b
+No new assets, fonts or packages. The spine is drawn in code. The CASS and Wedding Crèche Scotland colours are proposals taken from the sister builders' notes, not licensed assets. Nothing paid.

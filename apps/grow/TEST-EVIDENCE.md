@@ -93,3 +93,24 @@ Local build, headless Chromium, default mobile (simulated slow 4G, 4x CPU) and d
 ## Outstanding dependencies
 
 `FACTS-NEEDED.md`, `SHARED-REQUESTS.md`, `COPY-REVIEW.md` (questions for Lesley). Search Console data and domain ownership are still needed for the overlap decision.
+
+---
+
+## Creative revision 3b: botanical spine
+
+| Check | Result |
+|---|---|
+| Unit tests | pass |
+| Copy lint, SEO check, Impeccable safety | 17 of 17 |
+| Shared e2e (five viewports, axe) | 120 of 120 |
+| Grow app tests | 108 of 108. New: overlay is aria-hidden and pointer-transparent, one branch per service ending at its link, growth follows scroll and never un-grows, leaves unfold, reduced motion complete at once, JavaScript off, branch labels are keyboard links with a visible focus ring and highlight their branch, no stem over text at 390, 768 and 1440, narrow gutter and no sideways scroll, deterministic output, Our services page, pure geometry for 1 to 6 services in wide and narrow modes |
+| Impeccable detector | 35 of 35 page-viewport checks pass, 0 errors. Detector only; critique and audit skills were not run |
+| Lighthouse 13.6.0 (lab) | All six pages, mobile and desktop (12 runs): performance, accessibility and best practices 100. SEO 66 only because previews are `noindex`. LCP equals FCP on every run (home mobile 1.36 s, desktop 0.33 s). Layout shift 0, blocking time 0. `evidence/lighthouse/summary.json` |
+
+**Evidence files**
+- `evidence/screenshots/spine-*.jpg`: full-page home at 1440, 768, 390 and 360, and Our services at 1440 and 390, with the finished drawing (reduced motion).
+- `evidence/recordings/spine-scroll-desktop-1440x900.mp4` and `spine-scroll-mobile-390x844.mp4`: the stem growing as the page is scrolled, then hovering and focusing both service links.
+- `evidence/spine-growth-vs-scroll.json`: how much of the stem is drawn at each scroll position.
+- Scripts: `scripts/record-spine.mjs` regenerates all of it.
+
+**Not done (people-only):** Chrome overlay review, screen reader passes, a real phone, Firefox and Safari, field INP. Performance is lab data only. Older hero-plant screenshots and recordings were replaced by the above.

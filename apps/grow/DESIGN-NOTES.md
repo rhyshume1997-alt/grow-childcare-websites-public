@@ -105,3 +105,26 @@ No third-party component, image or code is used. The plant is generated code wri
 - The amber flags make the prototype busier than the finished site will be.
 - The Impeccable detector's one remaining finding is `cream-palette` (see `EXCEPTIONS.md`).
 - At tablet width (640 to 895 px) the hero stacks, with the plant centred under the links.
+
+---
+
+## Creative revision 3b: the botanical spine (supersedes the hero-only plant above)
+
+The plant is no longer an isolated hero illustration. One continuous stem is the visual spine of the home page and of Our services. It starts in the hero, crosses into the chalk section, and winds down the gutter between each service's window and text. The first branch ends at Clarkston After School Service, the second at Wedding Crèche Scotland. Each branch finishes at a real link, so the drawing and the service sections read as one composition.
+
+**How it is built (no library, no CMS)**
+- `lib/spine.mjs` is pure geometry: it turns measured rectangles into waypoints and builds centripetal Catmull-Rom splines, branches, leaves and blooms. The same page always gives the same plant (seeded).
+- `lib/spine-svg.mjs` is pure markup.
+- `lib/spine-client.mjs` measures the live DOM (so the SVG follows the real page composition at any width), grows a front down the stem as the visitor scrolls, rebuilds on resize and after fonts load, and exposes a small test hook.
+- The overlay is `position:absolute`, `pointer-events:none`, `aria-hidden`, and never changes layout or scroll. Ink is light over the dark hero and dark below it (two clipped copies of the same art, because CSS rules do not reach `<use>` instances).
+- Reduced motion, and a failed script, show the finished drawing. With JavaScript off the hero keeps its static plant and both services are plain links.
+
+**Branches and labels.** Each branch label is a real `<a class="branch-link">` placed above the service's picture window. Its text and address come from `src/data/services.mjs` (`branchLink`). CASS shows its site's host name. Wedding Crèche Scotland has no confirmed domain yet, so its label reads "Ask about weddings and events" and goes to the Contact route. No production domain is invented. The conventional visible links (hero routes and the button in each section) are separate and unchanged. Hovering or focusing either one highlights its branch.
+
+**Service identities.** Following the owner's brief, the two sections now carry their own proposed palettes (defined once in `PALETTES`): CASS in linen, fern and olive with a terracotta accent used for decoration only, Wedding Crèche Scotland in ivory and blush with a rose label colour and a stationery card. These come from the sister builders' proposals and are not client approved. Text colours are the darker, contrast-safe steps.
+
+**Adding a service.** Add one object to `SERVICES`. It gets a palette key, a look, a branch, a label, a section and a sprig automatically. Geometry is unit-tested for 1 to 6 services in both layouts.
+
+**Mobile.** The stem runs down the left margin (the page gets extra left padding at narrow widths) and each branch reaches in to its label. It is composed for narrow screens, not the desktop drawing scaled down. Desktop mode starts at 56rem.
+
+**Known limits.** The page is short, so growth finishes early: about half the stem grows on arrival and the rest by roughly a fifth of the way down (`evidence/spine-growth-vs-scroll.json`). More services make the page longer and the effect more gradual.

@@ -58,3 +58,12 @@ No approved photographs exist. Every photo slot says "Approved photograph to com
 ## 7. Typography and palette (revision 3)
 
 I inspected the original Grow typography, then made a private comparison on the real copy (`evidence/type-comparison/`). On the live site **Libre Baskerville sets the "Grow Childcare" wordmark**. Revision 3 uses **Baskervville for headings** (lighter and warmer), keeps **Libre Baskerville for the wordmark only**, and uses **Spectral for text**. The rounded sans is gone. **Please confirm with Lesley** that Libre Baskerville is the face she means, and whether she would rather have it for the headings too (one CSS variable). Fonts and palette are proposals, not client approved. Details in `DESIGN-NOTES.md`.
+
+---
+
+## Creative revision 3b copy changes
+
+- CASS summary (draft): "After school care and a holiday club for primary school children. Their own website has the details, and the team can tell you about a place for your little one."
+- Wedding Crèche Scotland summary (draft): "Childcare for weddings and events, so the grown ups can relax and enjoy the day. Wedding Crèche Scotland looks after the little guests."
+- Branch label for Wedding Crèche Scotland: "Ask about weddings and events", used until its domain is confirmed.
+- Tone: short, plain and warm, matching Lesley's public wording. The private discovery notes are not in this repository, so nothing here is quoted from them; the owner should read these lines aloud against them. Both summaries carry a visible Draft flag. No prices, credentials or opening details are claimed.

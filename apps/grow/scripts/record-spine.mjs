@@ -1,0 +1,49 @@
+// Evidence for the botanical spine: full-page screenshots (finished drawing, reduced motion), scroll recordings that
+// show the stem growing and both service links being used, and a reduced-motion check. Local only: serves apps/grow/dist on 4303.
+import { chromium } from '@playwright/test';
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repo = path.resolve(here, '../../..');
+const shots = path.resolve(here, '../evidence/screenshots'), rec = path.resolve(here, '../evidence/recordings');
+for (const d of [shots, rec]) { fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); }
+const tmp = path.join(rec, '_tmp'); fs.mkdirSync(tmp);
+const server = spawn('node', [path.join(repo, 'packages/testing/scripts/static-server.mjs'), path.join(repo, 'apps/grow/dist'), '4303'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 700));
+const browser = await chromium.launch();
+const jpeg = (src, dst) => spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-q:v', '5', dst]);
+try {
+  // 1. full-page screenshots of the finished composition
+  for (const [name, w, h, route] of [['home-desktop-1440', 1440, 900, '/'], ['home-mobile-390', 390, 844, '/'], ['home-mobile-360', 360, 800, '/'], ['home-tablet-768', 768, 1024, '/'], ['our-services-desktop-1440', 1440, 900, '/our-services'], ['our-services-mobile-390', 390, 844, '/our-services']]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+    const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on'); await page.waitForTimeout(300);
+    const png = path.join(tmp, name + '.png'); await page.screenshot({ path: png, fullPage: true });
+    jpeg(png, path.join(shots, 'spine-' + name + '.jpg')); await ctx.close();
+  }
+  // 2. scroll recordings: the stem grows as the visitor scrolls, then both service links are used
+  for (const [name, w, h] of [['spine-scroll-desktop-1440x900', 1440, 900], ['spine-scroll-mobile-390x844', 390, 844]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'no-preference', recordVideo: { dir: tmp, size: { width: w, height: h } } });
+    const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on'); await page.waitForTimeout(1800);
+    const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const stop = await page.evaluate(() => { const li = document.querySelectorAll('[data-service]'); return li[li.length - 1].getBoundingClientRect().bottom + scrollY - innerHeight + 120; });
+    const end = Math.min(H, stop);
+    for (let y = 0; y <= end; y += 14) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(24); }
+    await page.waitForTimeout(1200);
+    for (const key of ['cass', 'wedding']) { const l = page.locator(`.branch-link[data-svc="${key}"]`); await l.scrollIntoViewIfNeeded(); await l.hover(); await page.waitForTimeout(900); await l.focus(); await page.waitForTimeout(900); await page.mouse.move(2, 2); }
+    await page.waitForTimeout(800);
+    const v = page.video(); await ctx.close();
+    const dst = path.join(rec, name + '.mp4');
+    spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', await v.path(), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-movflags', '+faststart', dst]);
+    const p = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst], { encoding: 'utf8' });
+    console.log(name, 'duration s:', (+p.stdout).toFixed(1), 'KB:', Math.round(fs.statSync(dst).size / 1024));
+  }
+  // 3. a short numeric record of growth against scroll, for the write-up
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
+  await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on'); await page.waitForTimeout(1500);
+  const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight); const rows = [];
+  for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1]) { await page.evaluate((y) => scrollTo(0, y), H * f); await page.waitForTimeout(1800); rows.push({ scrollPx: Math.round(H * f), grown: +(await page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink--dark path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; })).toFixed(2) }); }
+  fs.writeFileSync(path.resolve(here, '../evidence/spine-growth-vs-scroll.json'), JSON.stringify(rows, null, 1)); console.log(JSON.stringify(rows));
+  await ctx.close();
+} finally { await browser.close(); server.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

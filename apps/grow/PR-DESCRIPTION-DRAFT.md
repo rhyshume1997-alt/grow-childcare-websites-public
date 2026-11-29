@@ -2,6 +2,8 @@
 
 **Private prototype. No deploys or live integrations.** Base `main`, head to be chosen when the PR is opened (from `grow/review-fixes`, rebased onto `main`). Not for merge by the author.
 
+> Updated for the botanical spine: see the "Creative revision 3b" sections in DESIGN-NOTES.md and TEST-EVIDENCE.md. The hero-only plant described below is now the no-JavaScript fallback.
+
 ## What's built (`apps/grow/**` only, plus `pnpm-lock.yaml` for the OFL font packages)
 
 Creative revision 3, from the owner's fuller brief. **Fonts and palette are proposals, not client approved.**

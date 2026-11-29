@@ -1,153 +1,122 @@
 {
- "lighthouse": "13.6.0",
- "note": "Local build on loopback, headless Chromium, default Lighthouse mobile (simulated slow 4G, 4x CPU) and desktop presets. Lab data, not field data. Final build of the creative revision. Only failing binary audit: is-crawlable (previews are noindex).",
- "failing_binary_audits": [
-  "is-crawlable"
- ],
- "runs": [
-  {
-   "run": "404-desktop",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 245,
-   "lcp_ms": 245,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 128
-  },
-  {
-   "run": "404-mobile",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 901,
-   "lcp_ms": 901,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 128
-  },
-  {
-   "run": "about-desktop",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 242,
-   "lcp_ms": 242,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 130
-  },
-  {
-   "run": "about-mobile",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 900,
-   "lcp_ms": 900,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 130
-  },
-  {
-   "run": "contact-desktop",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 241,
-   "lcp_ms": 241,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 358
-  },
-  {
-   "run": "contact-mobile",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 901,
-   "lcp_ms": 901,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 358
-  },
-  {
-   "run": "home-desktop",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 322,
-   "lcp_ms": 322,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 243
-  },
-  {
-   "run": "home-mobile",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 1203,
-   "lcp_ms": 1203,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 243
-  },
-  {
-   "run": "our-services-desktop",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 335,
-   "lcp_ms": 335,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 202
-  },
-  {
-   "run": "our-services-mobile",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 1051,
-   "lcp_ms": 1051,
-   "tbt_ms": 0,
-   "cls": 0.0,
-   "transfer_kb": 202
-  },
-  {
-   "run": "privacy-desktop",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 257,
-   "lcp_ms": 257,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 129
-  },
-  {
-   "run": "privacy-mobile",
-   "performance": 100,
-   "accessibility": 100,
-   "best_practices": 100,
-   "seo": 66,
-   "fcp_ms": 901,
-   "lcp_ms": 901,
-   "tbt_ms": 0,
-   "cls": 0,
-   "transfer_kb": 129
-  }
- ]
+ "404-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 287,
+  "lcp": 287,
+  "cls": 0,
+  "tbt": 0
+ },
+ "404-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 901,
+  "lcp": 901,
+  "cls": 0,
+  "tbt": 0
+ },
+ "about-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 241,
+  "lcp": 241,
+  "cls": 0,
+  "tbt": 0
+ },
+ "about-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 902,
+  "lcp": 902,
+  "cls": 0,
+  "tbt": 0
+ },
+ "contact-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 386,
+  "lcp": 386,
+  "cls": 0,
+  "tbt": 0
+ },
+ "contact-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 901,
+  "lcp": 901,
+  "cls": 0,
+  "tbt": 0
+ },
+ "home-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 325,
+  "lcp": 325,
+  "cls": 0,
+  "tbt": 0
+ },
+ "home-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 1356,
+  "lcp": 1356,
+  "cls": 0,
+  "tbt": 0
+ },
+ "our-services-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 366,
+  "lcp": 366,
+  "cls": 0,
+  "tbt": 0
+ },
+ "our-services-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 1051,
+  "lcp": 1051,
+  "cls": 0,
+  "tbt": 0
+ },
+ "privacy-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 242,
+  "lcp": 242,
+  "cls": 0,
+  "tbt": 0
+ },
+ "privacy-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 901,
+  "lcp": 901,
+  "cls": 0,
+  "tbt": 0
+ }
 }
