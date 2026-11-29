@@ -1,0 +1,23 @@
+- 'figure "An illustrative table plan. The couple and guests are invented. These are ideas, not a fixed package: the moments covered are agreed for each celebration."':
+  - paragraph: Isla & Callum
+  - paragraph: Please find your seat
+  - paragraph: An illustrative wedding table plan. Eight tables of invented guests, named Rowan, Heather, Bluebell, Thistle, Primrose, Juniper, Bramble and Foxglove, with a place in the middle for the little guests.
+  - region "The Little Guests":
+    - paragraph: A table for
+    - heading "The Little Guests" [level=3]
+    - paragraph: Wherever the grown-ups are sitting, the children have a place too. Choose a moment to see how childcare can fit around the celebration.
+    - tablist "Moments of the day":
+      - tab "The ceremony The vows, then confetti" [selected]
+      - tab "Drinks and photos Catching up outside"
+      - tab "The wedding breakfast Dinner is served"
+      - tab "The speeches Stories and toasts"
+      - tab "The evening The first dance and the ceilidh"
+    - tabpanel "The ceremony The vows, then confetti":
+      - paragraph: Some couples want the children in the room for the vows. Others would love a hush. Both are fine, and we'll plan whichever suits the day.
+      - term: The little guests
+      - definition: They can join in for the aisle and the confetti, then come back to us, or settle in with us before it starts.
+      - term: The grown-ups
+      - definition: Parents get to watch the vows without one eye on the door.
+      - term: How we plan it
+      - definition: We agree who comes in, when, and where they sit, with whoever is organising the day.
+  - text: "An illustrative table plan. The couple and guests are invented. These are ideas, not a fixed package: the moments covered are agreed for each celebration."

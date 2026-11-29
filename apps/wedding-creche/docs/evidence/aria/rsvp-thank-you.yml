@@ -1,8 +1,7 @@
 - status:
   - heading "Thank you, Jamie" [level=2]
-  - paragraph: Your reply has arrived. We're looking forward to hearing more about your day.
+  - paragraph: Your reply has arrived. We'll be in touch. Before anything is agreed, we'll check the arrangements with the couple or the venue.
   - paragraph: Simulation only. Nothing has been sent. In the live site this enquiry would go to Wedding Crèche Scotland enquiries, and you would get one email saying we have it. That email is not a booking confirmation. A member of the team replies in person.
-  - paragraph: Your date is only booked once you've agreed a plan with us and we've confirmed it in writing. (Proposed, awaiting approval)
   - paragraph:
     - link "Read about our childcare":
       - /url: /our-childcare

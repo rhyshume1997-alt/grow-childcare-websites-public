@@ -331,7 +331,7 @@ test('enquiry pathways: "Who\'s making the enquiry?" adapts the form for each ki
     const order = await form.evaluate((f) => { const q = f.querySelector('.who'); const d = f.querySelector('input[name="date"]'); return Boolean(q.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING); });
     expect(order, pth.key).toBe(true);
     await form.getByLabel(pth.label, { exact: true }).check();
-    await expect(form.getByLabel(new RegExp(`^${pth.date} \\(optional\\)$`)), pth.key).toBeVisible();
+    await expect(form.getByLabel(pth.date, { exact: true }), pth.key).toBeVisible();
     await expect(form.getByLabel(pth.count), pth.key).toBeVisible();
     if (pth.note) await expect(form.locator('.who-note'), pth.key).toContainText(pth.note);
     else await expect(form.locator('.who-note'), pth.key).toHaveText('');

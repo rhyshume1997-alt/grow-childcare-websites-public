@@ -8,27 +8,36 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 
 ## Home
 
-- **Page title:** Wedding Crèche Scotland | Wedding Childcare for Your Guests
-- **Meta description:** Childcare for the children at your wedding, across Scotland. Tell us your date and venue and we'll talk through what would work.
+- **Page title:** Wedding Crèche Scotland | Childcare at Weddings and Events
+- **Meta description:** Childcare at weddings and events across Scotland, for couples, guests, families, planners and venues. Tell us about the celebration and we'll talk it through.
 - **H1:** Every little guest deserves a place.(Proposed, awaiting approval)
-- **Paragraph:** Professional wedding and event childcare across Scotland, built around your celebration.(Proposed, awaiting approval)
-- **Link:** Reserved for little guestsThe Little Guest Experience(Proposed, awaiting approval)Our proposed way of making room for every child at your celebration. See how it might work.
+- **Paragraph:** Whether you're planning a wedding or joining the celebrations, we'll help make sure the little guests are part of the day too. **[TO CONFIRM: Proposed supporting line, replacing the register's supporting_lines[0] if Lesley approves (FACTS-NEEDED.md)]**
+- **Link:** Reserved for little guestsThe Little Guest Experience(Proposed, awaiting approval)Our proposed way of making room for every child at the celebration. See how it might work.
 - **Paragraph:** See how the day works
-- **Paragraph:** Open your invitation
-- **Button:** Open your invitation: the enquiry formTo the happy coupleand their little guests
+- **Paragraph:** Open your invitationto start a childcare enquiry
+- **Button:** Open your invitation to start a childcare enquiryFor the little guestsAn invitation to talk about childcare
 - **Paragraph:** With love from Wedding Crèche Scotland
 - **H2:** Kindly reply
-- **Paragraph:** Tell us about your day. A name and an email are all we need to start, and rough is fine.
+- **Paragraph:** Tell us about the celebration and the little guests. Rough is fine.
 - **H2:** Please check the details below
 - **Paragraph:** This form is a simulation. Nothing you type is sent or saved.
+- **Paragraph:** Only your name and email are needed. Everything else is optional, so answer what you can.
+- **Group label:** Who's making the enquiry?
+- **Hint:** So we can ask the right questions.
+- **Label:** We're getting married
+- **Label:** I'm attending as a guest
+- **Label:** I'm a parent or relative helping organise the wedding
+- **Label:** I'm a wedding planner or event organiser
+- **Label:** I'm enquiring on behalf of a venue
+- **Label:** Other
 - **Group label:** The day
-- **Label:** Date of your wedding or event (optional)
-- **Label:** We haven't fixed a date yet
-- **Label:** Venue (optional)
+- **Label:** Date of the wedding or event
+- **Label:** The date isn't fixed yet
+- **Label:** Venue
 - **Hint:** Just the name and town is fine.
-- **Label:** We haven't chosen a venue yet
+- **Label:** The venue isn't chosen yet
 - **Group label:** The little guests
-- **Label:** Roughly how many? (optional)
+- **Label:** Roughly how many children?
 - **Option:** Choose a rough number
 - **Option:** 1 to 5
 - **Option:** 6 to 10
@@ -36,8 +45,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Option:** 21 to 30
 - **Option:** More than 30
 - **Option:** Not sure yet
-- **Group label:** Roughly what ages? (optional) **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
-- **Hint:** Tick any that apply. No names or other details about the children, please. **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Group label:** Roughly what ages? **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Hint:** Tick any that apply. We don't need names or any other details about the children at this stage. **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** Under 1 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** 1 to 2 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** 3 to 5 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
@@ -45,82 +54,146 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Label:** 9 to 12 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** Not sure yet **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Group label:** Your details
+- **Hint:** The grown-up we should reply to.
 - **Label:** Your name
 - **Label:** Email address
 - **H2:** Sorry, that didn't send
 - **Paragraph:** Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.
 - **Button:** Send your reply
-- **Paragraph:** Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you. Privacy notice.
+- **Paragraph:** Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you. Privacy notice.
 - **Paragraph:** Put it back in the envelope
-- **Paragraph:** Prefer a plain form? Go straight to it.
+- **Paragraph:** Prefer a standard form? Use the enquiry page.
 - **H2:** Bring the children. Leave the planning to us.
-- **Paragraph:** You want the children you love at your wedding. You also want to hear your vows, enjoy your meal and dance without checking the door.
-- **Paragraph:** That's where we come in. We set up a crèche at your venue and look after your little guests through the parts of the day you choose. They're close by, they're having fun, and they're with people who look after children for a living.
+- **Paragraph:** A wedding is better with the children there. The grown-ups also want to hear the vows, enjoy the meal and dance without checking the door.
+- **Paragraph:** That's where we come in. We set up a crèche at the venue and look after the little guests through the parts of the day that suit the celebration. They're close by, they're having fun, and they're with people who look after children for a living.
 - **Paragraph:** How our wedding childcare works
 - **H3:** On the day
-- **List item:** A space of their own: A crèche room at your venue, set up before guests arrive.
+- **List item:** A space of their own: A crèche room at the venue, set up before the guests arrive.
 - **List item:** A team who know children: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
-- **List item:** Plans that fit your timings: We work to your order of the day, not the other way round.
+- **List item:** Plans that fit the timings: We work to the order of the day, not the other way round.
 - **List item:** Parents who can relax: Parents always know where their children are.
-- **H2:** Find their place at every moment
-- **Paragraph:** Pick a card to see how childcare could fit around that part of your wedding. Every day is different, so we'll shape it around yours.
-- **Paragraph:** Seating planSeating plan for the little guests
-- **List item:** Moment oneThe CeremonyVows, then confetti
-- **List item:** Moment twoDrinks ReceptionPhotos and catching up
-- **List item:** Moment threeWedding BreakfastDinner is served
-- **List item:** Moment fourThe SpeechesStories and toasts
-- **List item:** Moment fiveThe EveningFirst dance and the ceilidh
-- **List item:** Table forThe Little GuestsA table of their own
-- **Paragraph:** Six moments. Swipe for the rest.
-- **H3:** The Ceremony
-- **Paragraph:** Some couples want the children in the room for the vows. Others would love a hush. Both are fine. We'll plan whichever suits you.
+- **H2:** Whoever you are at the wedding
+- **Paragraph:** Couples aren't the only ones who get in touch. If there will be children at the celebration, we'd like to hear from you.
+- **Term:** Getting married
+- **Detail:** Tell us about the day and the children you're inviting. We'll plan the childcare around it.
+- **Term:** Going as a guest
+- **Detail:** Bringing little ones to a wedding? Ask us. Childcare has to be agreed with the couple or the venue, so we'll check with them before anything is arranged. **[TO CONFIRM: How guest enquiries are handled, and whose agreement is needed (Lesley to confirm)]**
+- **Term:** Family helping out
+- **Detail:** Organising things for a son, daughter, sister or friend? We're happy to talk it through with you, and with the couple too.
+- **Term:** Planners and organisers
+- **Detail:** We work to the order of the day and alongside the other suppliers, and keep you in the loop.
+- **Term:** Venues
+- **Detail:** Asked about childcare by the couples you host? Let's talk about how it could work at your venue. **[TO CONFIRM: Whether Lesley works with venues on an ongoing basis (client decision)]**
+- **H2:** Find their place
+- **Paragraph:** Every table plan has a seat for each grown-up. Ours has one for the children too.
+- **Paragraph:** An illustrative wedding table plan. Eight tables of invented guests, named Rowan, Heather, Bluebell, Thistle, Primrose, Juniper, Bramble and Foxglove, with a place in the middle for the little guests.
+- **Paragraph:** Table one
+- **Paragraph:** Rowan
+- **List item:** Morag Sinclair
+- **List item:** Ewan Sinclair
+- **List item:** Kirsty Doyle
+- **List item:** Ruaridh Doyle
+- **List item:** Annie Baird
+- **Paragraph:** Table two
+- **Paragraph:** Heather
+- **List item:** Fiona Grant
+- **List item:** Callum Grant
+- **List item:** Iona McLeish
+- **List item:** Sandy McLeish
+- **List item:** Rhona Kerr
+- **Paragraph:** Table three
+- **Paragraph:** Bluebell
+- **List item:** Catriona Bell
+- **List item:** Hamish Bell
+- **List item:** Lorna Fyfe
+- **List item:** Graeme Fyfe
+- **List item:** Shona Muir
+- **Paragraph:** Table four
+- **Paragraph:** Thistle
+- **List item:** Eilidh Ross
+- **List item:** Murray Ross
+- **List item:** Gemma Laird
+- **List item:** Craig Laird
+- **List item:** Ailsa Main
+- **Paragraph:** A table for
+- **H3:** The Little Guests
+- **Paragraph:** Wherever the grown-ups are sitting, the children have a place too. Choose a moment to see how childcare can fit around the celebration.
+- **List item:** The ceremonyThe vows, then confetti
+- **List item:** Drinks and photosCatching up outside
+- **List item:** The wedding breakfastDinner is served
+- **List item:** The speechesStories and toasts
+- **List item:** The eveningThe first dance and the ceilidh
+- **Paragraph:** The ceremony
+- **Paragraph:** Some couples want the children in the room for the vows. Others would love a hush. Both are fine, and we'll plan whichever suits the day.
 - **Term:** The little guests
-- **Detail:** They can join you for the aisle and the confetti, then come back to us. Or they can settle in with us before you walk in.
-- **Term:** You and your guests
+- **Detail:** They can join in for the aisle and the confetti, then come back to us, or settle in with us before it starts.
+- **Term:** The grown-ups
 - **Detail:** Parents get to watch the vows without one eye on the door.
 - **Term:** How we plan it
-- **Detail:** We'll agree with you who comes in, when, and where they sit.
-- **H3:** Drinks Reception
-- **Paragraph:** The photos take a while and little legs get restless. We keep the children busy while the grown-ups catch up.
+- **Detail:** We agree who comes in, when, and where they sit, with whoever is organising the day.
+- **Paragraph:** Drinks and photos
+- **Paragraph:** Photos take a while and little legs get restless. We keep the children busy while the grown-ups catch up.
 - **Term:** The little guests
-- **Detail:** Games and play close by, and a hand to hold for any family photos you'd like them in.
-- **Term:** You and your guests
-- **Detail:** Your photographer gets the family shots without a search party.
+- **Detail:** Games and play close by, and a hand to hold for any family photos.
+- **Term:** The grown-ups
+- **Detail:** The photographer gets the family shots without a search party.
 - **Term:** How we plan it
-- **Detail:** We'll check your photo list and timings, so we know where to be and when.
-- **H3:** Wedding Breakfast
-- **Paragraph:** A long meal is a lot to ask of a four-year-old. The children can eat with us, or sit at their own table with one of us beside them.
+- **Detail:** We check the photo list and the timings, so we know where to be and when.
+- **Paragraph:** The wedding breakfast
+- **Paragraph:** A long meal is a lot to ask of a four-year-old. The children can eat with us, or sit at a table of their own with one of us beside them.
 - **Term:** The little guests
-- **Detail:** A relaxed meal at their pace, then off to play.
-- **Term:** You and your guests
+- **Detail:** A relaxed meal at their own pace, then off to play.
+- **Term:** The grown-ups
 - **Detail:** Every course enjoyed in peace.
 - **Term:** How we plan it
 - **Detail:** Meals and dietary needs: to be confirmed(Missing, to be supplied)
-- **H3:** The Speeches
+- **Term:** A table of their own
+- **Detail:** Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
+- **Paragraph:** The speeches
 - **Paragraph:** The best man has been practising for weeks. We'll make sure he gets to finish his story.
 - **Term:** The little guests
-- **Detail:** Something calm in the crèche, like stories, with the option to come back in for the toast.
-- **Term:** You and your guests
-- **Detail:** Every word heard. Every joke gets its laugh.
+- **Detail:** Something calm with us, like stories, with the option to come back in for the toast.
+- **Term:** The grown-ups
+- **Detail:** Every word heard, and every joke gets its laugh.
 - **Term:** How we plan it
-- **Detail:** We follow your timings, so the children are settled before the first speaker stands up.
-- **H3:** The Evening
+- **Detail:** We follow the order of the day, so the children are settled before the first speaker stands up.
+- **Paragraph:** The evening
 - **Paragraph:** They'll want to see the first dance. After that, a cosy space to wind down while the ceilidh carries on.
 - **Term:** The little guests
 - **Detail:** A quieter room and a familiar face. Little ones can rest and older ones can relax.
-- **Term:** You and your guests
+- **Term:** The grown-ups
 - **Detail:** Parents stay for the dancing and collect their children when they're ready.
 - **Term:** How we plan it
 - **Detail:** Finish times and evening care: to be confirmed(Missing, to be supplied)
-- **H3:** A table of their own
-- **Paragraph:** Want the children in the room for the meal? They can have a table of their own, with one of our team beside them.
-- **Term:** The little guests
-- **Detail:** They're part of the celebration, in the room and in the photos.
-- **Term:** You and your guests
-- **Detail:** Nobody's parent misses their dinner.
-- **Term:** How we plan it
-- **Detail:** Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
-- **Paragraph:** These are ideas, not a fixed package. You choose the moments, we plan the care.
+- **Paragraph:** Table five
+- **Paragraph:** Primrose
+- **List item:** Mhairi Shaw
+- **List item:** Ross Shaw
+- **List item:** Elspeth Hay
+- **List item:** Fraser Hay
+- **List item:** Kate Orr
+- **Paragraph:** Table six
+- **Paragraph:** Juniper
+- **List item:** Isobel Reid
+- **List item:** Alasdair Reid
+- **List item:** Nicola Young
+- **List item:** Gary Young
+- **List item:** Jean Low
+- **Paragraph:** Table seven
+- **Paragraph:** Bramble
+- **List item:** Kirsten Watt
+- **List item:** Euan Watt
+- **List item:** Sorcha Lyle
+- **List item:** Kenny Lyle
+- **List item:** Marion Pate
+- **Paragraph:** Table eight
+- **Paragraph:** Foxglove
+- **List item:** Lynsey Hart
+- **List item:** Steven Hart
+- **List item:** Bridget Coull
+- **List item:** Peter Coull
+- **List item:** Moira Dunn
+- **Caption:** An illustrative table plan. The couple and guests are invented. These are ideas, not a fixed package: the moments covered are agreed for each celebration.
 - **H2:** Little moments, kept
 - **Paragraph:** Weddings are full of small moments. We make sure the children get theirs.
 - **List item:** Photograph to comeConfetti in small hands, just after the vowsConfetti at the ready
@@ -142,55 +215,59 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** Order of the day
 - **H2:** From first hello to the last dance
 - **Paragraph:** You've got enough to organise. Here's how we take the childcare off your list.
-- **List item:** Tell us about your dayYour date, your venue and roughly how many children are coming. If you don't know everything yet, that's fine.
-- **List item:** We'll be in touchBy phone or email, whichever suits you, to hear about your day and your little guests.
-- **List item:** You'll get a planA clear plan for your day, with the moments, the team and the price.
+- **List item:** Tell us about the celebrationThe date, the venue and roughly how many children are coming. If you don't know everything yet, that's fine.
+- **List item:** We'll be in touchBy phone or email, whichever suits you, to hear about the day and the little guests. If you're a guest, we'll check with the couple or the venue first.
+- **List item:** You'll get a planA clear plan for the day, with the moments, the team and the price.
 - **Paragraph:** The full five steps
-- **H2:** Questions couples ask
-- **FAQ question:** Does an enquiry reserve our date?
+- **H2:** Questions people ask
+- **FAQ question:** Does an enquiry reserve a date or a place?
 - **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.(Proposed, awaiting approval)
-- **FAQ question:** Do we need final numbers to get in touch?
+- **FAQ question:** Do I need final numbers to get in touch?
 - **FAQ answer:** No. Rough is fine. Tell us what you know and we'll work out the rest together.
+- **FAQ question:** I'm a guest. Can I ask about childcare for my own children?
+- **FAQ answer:** Yes, please ask. Childcare at a wedding has to be agreed with the couple or the venue. We'll check with them, and talk through how it would work, before anything is arranged. We can't promise a place until it's confirmed. **[TO CONFIRM: How guest enquiries are handled, and whose agreement is needed (Lesley to confirm)]**
+- **FAQ question:** I'm a planner or a venue. Can we talk?
+- **FAQ answer:** We'd be glad to hear from you. Tell us about the events you plan or host, and we'll talk about how childcare could fit in.
 - **FAQ question:** How much does wedding childcare cost?
-- **FAQ answer:** It depends on how many children are coming, their ages, the hours and your venue. Prices aren't published yet. Here's what changes the price.
+- **FAQ answer:** It depends on how many children are coming, their ages, the hours and the venue. Prices aren't published yet. Here's what changes the price.
 - **FAQ question:** Where do you work?
 - **FAQ answer:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **FAQ question:** Is a wedding crèche the same as a wedding nanny?
-- **FAQ answer:** Not quite. A nanny usually looks after one family's children. A crèche is a team and a space at your venue for several families. Both can be excellent. Here's an honest comparison.
+- **FAQ answer:** Not quite. A nanny usually looks after one family's children. A crèche is a team and a space at the venue for several families. Both can be excellent. Here's an honest comparison.
 - **Paragraph:** More questions about our childcare
 - **H2:** Kindly reply
-- **Paragraph:** Your invitation is waiting at the top of the page. Open it and tell us about your day.
-- **Paragraph:** Open your invitationOr use the plain form
+- **Paragraph:** Your invitation is waiting at the top of the page. Open it to start a childcare enquiry.
+- **Paragraph:** Open your invitationOr use the standard form
 
 ## Our childcare
 
 - **Page title:** Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland
-- **Meta description:** Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover. Then tell us about your day.
+- **Meta description:** Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover, whoever you are at the wedding.
 - **List item:** Home
 - **List item:** Our childcare
-- **H1:** Childcare that fits around your day
-- **Paragraph:** A crèche at your venue, so the children can be part of your wedding and you don't have to manage them.
+- **H1:** Childcare that fits around the celebration
+- **Paragraph:** A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.
 - **H2:** The Little Guest Experience(Proposed, awaiting approval)
-- **H2:** What we bring to your venue
-- **Paragraph:** We bring the people, the plan and the play. Your venue provides the room.
+- **H2:** What we bring to the venue
+- **Paragraph:** We bring the people, the plan and the play. The venue provides the room.
 - **Paragraph:** Start your enquiry
 - **H3:** The plan
 - **List item:** A childcare team: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
-- **List item:** A welcoming space: A crèche room at your venue, set up before your guests arrive.
+- **List item:** A welcoming space: A crèche room at the venue, set up before the guests arrive.
 - **List item:** The moments you choose: The ceremony, the meal, the speeches, the evening. One part of the day or all of it.
 - **List item:** A table of their own: Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
-- **List item:** A plan with your venue: The room, the timings and the practical details, agreed with your venue coordinator.
+- **List item:** A plan with the venue: The room, the timings and the practical details, agreed with the venue coordinator.
 - **List item:** Each family, directly: Needs, allergies and routines are discussed with each family directly, never through this website.
 - **Paragraph:** Order of the day
 - **H2:** How it works
 - **Paragraph:** Five steps, and the childcare is off your list.
-- **List item:** Tell us about your dayOur short RSVP asks for your date, venue and a rough idea of the children coming. Not sure about some of it? Say so.
-- **List item:** We'll be in touchBy phone or email, whichever suits you, to talk about your day and the parts you'd like covered.
+- **List item:** Tell us about the celebrationOur short RSVP asks who you are, the date, the venue and a rough idea of the children coming. Not sure about some of it? Say so.
+- **List item:** We'll be in touchBy phone or email, whichever suits you, to talk about the day and the parts you'd like covered. If you're a guest, we'll check with the couple or the venue first.
 - **List item:** You'll get a planA clear written plan with the moments, the team and the price.
-- **List item:** We plan with your venue and familiesOnce you've booked, we'll speak to your venue and to each family.
+- **List item:** We plan with the venue and familiesOnce it's agreed, we'll speak to the venue and to each family.
 - **List item:** We look after the little guestsWe arrive early, set up, welcome the children and hand them back happy at the end.
 - **H2:** Wedding nanny or wedding crèche: which do you need?
-- **Paragraph:** It depends on how many children are coming and how you'd like them looked after. A nanny usually cares for one family. A crèche is a team and a space at your venue for several families. Both can be excellent.
+- **Paragraph:** It depends on how many children are coming and how you'd like them looked after. A nanny usually cares for one family. A crèche is a team and a space at the venue for several families. Both can be excellent.
 - **H3:** A wedding nanny
 - **Paragraph:** Often a good fit when:
 - **List item:** You're looking after one family's children, often your own.
@@ -203,50 +280,63 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** You'd like a space at the venue set up for play and rest.
 - **List item:** You'd like a team, with numbers planned around the children coming.
 - **List item:** You'd like the children to share the day together.
-- **Paragraph:** We're a wedding crèche. If a nanny would suit your day better, we'll tell you so. Not sure? Tell us about your day and we'll help you work it out.
+- **Paragraph:** We're a wedding crèche. If a nanny would suit the day better, we'll tell you so. Not sure? Tell us about the celebration and we'll help you work it out.
 - **H2:** Where we work
 - **Paragraph:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **Paragraph:** Planning another kind of celebration? Tell us about it and we'll let you know if we can help.
 - **H2:** How much does wedding childcare cost?
-- **Paragraph:** It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day. **[TO CONFIRM: Whether prices are published on the new site (client decision)]**
+- **Paragraph:** It depends on four things. Prices aren't published yet, so the plan sets out the cost for the day. **[TO CONFIRM: Whether prices are published on the new site (client decision)]**
 - **List item:** The number of children: Their ages set how many of our team you need.
 - **List item:** The hours: Which parts of the day you'd like covered.
-- **List item:** Your venue: Where it is and how far our team travels.
-- **List item:** Any extras: Agreed with you in your plan.
-- **H2:** Questions couples ask us
-- **FAQ question:** Does an enquiry reserve our date?
+- **List item:** The venue: Where it is and how far our team travels.
+- **List item:** Any extras: Agreed with you in the plan.
+- **H2:** Questions people ask us
+- **FAQ question:** Does an enquiry reserve a date or a place?
 - **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.(Proposed, awaiting approval)
-- **FAQ question:** Do we need final numbers to get in touch?
+- **FAQ question:** Do I need final numbers to get in touch?
 - **FAQ answer:** No. Rough is fine. Tell us what you know and we'll work out the rest together.
+- **FAQ question:** I'm a guest. Can I ask about childcare for my own children?
+- **FAQ answer:** Yes, please ask. Childcare at a wedding has to be agreed with the couple or the venue. We'll check with them, and talk through how it would work, before anything is arranged. We can't promise a place until it's confirmed. **[TO CONFIRM: How guest enquiries are handled, and whose agreement is needed (Lesley to confirm)]**
+- **FAQ question:** I'm a planner or a venue. Can we talk?
+- **FAQ answer:** We'd be glad to hear from you. Tell us about the events you plan or host, and we'll talk about how childcare could fit in.
 - **FAQ question:** What ages do you look after?
-- **FAQ answer:** Tell us the ages of your little guests and we'll let you know. Age range: to be supplied(Missing, to be supplied)
+- **FAQ answer:** Tell us the ages of the little guests and we'll let you know. Age range: to be supplied(Missing, to be supplied)
 - **FAQ question:** How many staff will there be?
-- **FAQ answer:** It's set out in your plan. How the number is worked out: method to be confirmed(Missing, to be supplied)
+- **FAQ answer:** It's set out in the plan. How the number is worked out: method to be confirmed(Missing, to be supplied)
 - **FAQ question:** What about food and allergies?
 - **FAQ answer:** Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: to be confirmed(Missing, to be supplied)
 - **FAQ question:** Can parents pop in during the day?
 - **FAQ answer:** That's being confirmed: to be supplied(Missing, to be supplied)
-- **FAQ question:** How far ahead should we get in touch?
+- **FAQ question:** How far ahead should I get in touch?
 - **FAQ answer:** Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.
 - **FAQ question:** Do you provide wedding nannies?
-- **FAQ answer:** We run a wedding crèche, with a team and a space at your venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.
+- **FAQ answer:** We run a wedding crèche, with a team and a space at the venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.
 - **Paragraph:** Start your enquiry
 
 ## Enquire
 
-- **Page title:** Tell Us About Your Day | Wedding Crèche Scotland
-- **Meta description:** Tell us your date, venue and roughly how many children are coming. Not sure of the details yet? That's fine. An enquiry doesn't book anything.
-- **H1:** Tell us about your day.(Proposed, awaiting approval)
-- **Paragraph:** A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.
+- **Page title:** Make a Childcare Enquiry | Wedding Crèche Scotland
+- **Meta description:** Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn't book anything.
+- **H1:** Tell us about the celebration. **[TO CONFIRM: Proposed heading, replacing the register's supporting_lines[1] if Lesley approves (FACTS-NEEDED.md)]**
+- **Paragraph:** Whether it's your wedding or you're going as a guest, tell us what you know so far. If something isn't decided yet, tick the box or leave it blank.
 - **H2:** Please check the details below
 - **Paragraph:** This form is a simulation. Nothing you type is sent or saved.
+- **Paragraph:** Only your name and email are needed. Everything else is optional, so answer what you can.
+- **Group label:** Who's making the enquiry?
+- **Hint:** So we can ask the right questions.
+- **Label:** We're getting married
+- **Label:** I'm attending as a guest
+- **Label:** I'm a parent or relative helping organise the wedding
+- **Label:** I'm a wedding planner or event organiser
+- **Label:** I'm enquiring on behalf of a venue
+- **Label:** Other
 - **Group label:** The day
-- **Label:** Date of your wedding or event (optional)
-- **Label:** We haven't fixed a date yet
-- **Label:** Venue (optional)
+- **Label:** Date of the wedding or event
+- **Label:** The date isn't fixed yet
+- **Label:** Venue
 - **Hint:** Just the name and town is fine.
-- **Label:** We haven't chosen a venue yet
-- **Group label:** Which parts of the day? (optional)
+- **Label:** The venue isn't chosen yet
+- **Group label:** Which parts of the day?
 - **Label:** Ceremony
 - **Label:** Drinks reception
 - **Label:** Wedding breakfast
@@ -254,7 +344,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Label:** Evening
 - **Label:** Not sure yet
 - **Group label:** The little guests
-- **Label:** Roughly how many? (optional)
+- **Label:** Roughly how many children?
 - **Option:** Choose a rough number
 - **Option:** 1 to 5
 - **Option:** 6 to 10
@@ -262,8 +352,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Option:** 21 to 30
 - **Option:** More than 30
 - **Option:** Not sure yet
-- **Group label:** Roughly what ages? (optional) **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
-- **Hint:** Tick any that apply. No names or other details about the children, please. **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Group label:** Roughly what ages? **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Hint:** Tick any that apply. We don't need names or any other details about the children at this stage. **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** Under 1 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** 1 to 2 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** 3 to 5 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
@@ -271,20 +361,22 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Label:** 9 to 12 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Label:** Not sure yet **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
 - **Group label:** Your details
+- **Hint:** The grown-up we should reply to.
 - **Label:** Your name
 - **Label:** Email address
-- **Label:** Phone number (optional)
+- **Label:** Phone number
 - **Hint:** Only if you'd like a call.
 - **Group label:** Anything else
-- **Label:** Anything else we should know? (optional)
+- **Label:** Anything else we should know?
 - **Hint:** Please don't include medical, support or safeguarding details here. We'll talk about those with you directly.
 - **H2:** Sorry, that didn't send
 - **Paragraph:** Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.
 - **Button:** Send your enquiry
-- **Paragraph:** Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you. Privacy notice.
+- **Paragraph:** Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you. Privacy notice.
 - **H2:** What happens next
 - **List item:** We'll be in touch: By phone or email, whichever suits you.
-- **List item:** We'll talk it through: Your day, your venue and your little guests.
+- **List item:** We'll talk it through: The celebration, the venue and the little guests.
+- **List item:** We'll check the arrangements: If you're a guest, or asking for someone else, we'll check with whoever is organising the day.
 - **List item:** You'll get a plan: The moments, the team and the price, in writing.
 
 ## Privacy notice (placeholder)
@@ -327,6 +419,21 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Not sure yet
 - Under 1
 - Not sure yet
+- Date of the wedding or event
+- Roughly how many children?
+- Date of your wedding
+- Roughly how many children are coming?
+- Date of the wedding
+- How many of your children would need looking after?
+- Date of the wedding
+- Roughly how many children are coming?
+- Date of the event
+- Roughly how many children are expected?
+- Date of the event
+- Venue name
+- Roughly how many children, if you know?
+- Date of the event
+- Roughly how many children?
 - Choose a rough number
 - More than 30
 - Not sure yet
@@ -334,22 +441,26 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Please enter the date as day, month and year.
 - That date has already passed. Please check the year.
 - Simulation only. Nothing has been sent.
+- How enquiries from guests, family, planners and venues are handled, and whose agreement is needed (Lesley to confirm)
 - Send your reply
 - Send your enquiry
 - Please check the details below
 - This form is a simulation. Nothing you type is sent or saved.
+- Only your name and email are needed. Everything else is optional, so answer what you can.
+- Who's making the enquiry?
+- So we can ask the right questions.
 - The day
-- Date of your wedding or event
 - Roughly when?
 - Just the name and town is fine.
 - Which parts of the day?
 - The little guests
-- Roughly how many?
 - Roughly what ages?
-- Tick any that apply. No names or other details about the children, please.
+- Tick any that apply. We don't need names or any other details about the children at this stage.
 - Your details
+- The grown-up we should reply to.
 - Your name
 - Email address
+- Company or organisation
 - Phone number
 - Only if you'd like a call.
 - Anything else
@@ -358,9 +469,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Leave this empty
 - Sorry, that didn't send
 - Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.
-- Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you.
+- Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you.
 - Privacy notice
-- Your reply has arrived. We're looking forward to hearing more about your day.
 - Read about our childcare
 - Back to the home page
 - Shared validation and acknowledgement text comes from `@grow/enquiry` (owned by the lead).

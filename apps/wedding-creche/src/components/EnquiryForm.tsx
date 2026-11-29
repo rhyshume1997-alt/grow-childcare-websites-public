@@ -173,9 +173,10 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
         </div>
 
         <p className="hint form-sim-note" id={fid('sim')}>This form is a simulation. Nothing you type is sent or saved.</p>
+        <p className="form-required-note">Only your name and email are needed. Everything else is optional, so answer what you can.</p>
 
         <fieldset className="who" aria-describedby={fid('who-hint')}>
-          <legend>Who's making the enquiry? <span className="optional">(optional)</span></legend>
+          <legend>Who's making the enquiry?</legend>
           <span className="hint" id={fid('who-hint')}>So we can ask the right questions.</span>
           <div className="who-options">
             {WHO.map(([v, l]) => (
@@ -190,7 +191,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
         <fieldset>
           <legend>The day</legend>
           <div className="field">
-            <label htmlFor={fid('date')}>{copy.date} <span className="optional">(optional)</span></label>
+            <label htmlFor={fid('date')}>{copy.date}</label>
             <input className="input" type="date" id={fid('date')} name="date" disabled={dateUnknown}
               aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date')} onChange={() => recheck('date')} />
             <label className="check check-inline"><input type="checkbox" name="date_unknown" checked={dateUnknown}
@@ -198,13 +199,13 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             {err('date')}
             {full && dateUnknown && (
               <div className="field reveal">
-                <label htmlFor={fid('date_rough')}>Roughly when? <span className="optional">(optional)</span></label>
+                <label htmlFor={fid('date_rough')}>Roughly when?</label>
                 <input className="input" type="text" id={fid('date_rough')} name="date_rough" placeholder="For example, summer 2027" />
               </div>
             )}
           </div>
           <div className="field">
-            <label htmlFor={fid('venue')}>{copy.venue} <span className="optional">(optional)</span></label>
+            <label htmlFor={fid('venue')}>{copy.venue}</label>
             <span className="hint" id={fid('venue-hint')}>Just the name and town is fine.</span>
             <input className="input" type="text" id={fid('venue')} name="venue" autoComplete="off" disabled={venueUnknown && copy.venueUnknown !== null} aria-describedby={fid('venue-hint')} />
             {copy.venueUnknown !== null && (
@@ -213,7 +214,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           </div>
           {full && (
             <fieldset className="field">
-              <legend className="field-label sub-legend">Which parts of the day? <span className="optional">(optional)</span></legend>
+              <legend className="field-label sub-legend">Which parts of the day?</legend>
               <div className="check-grid three">
                 {MOMENTS.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="moments" value={v} /> {l}</label>)}
               </div>
@@ -225,13 +226,13 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           <fieldset>
             <legend>The little guests</legend>
             <div className="field">
-              <label htmlFor={fid('count')}>{copy.count} <span className="optional">(optional)</span></label>
+              <label htmlFor={fid('count')}>{copy.count}</label>
               <select className="input" id={fid('count')} name="guest_count">
                 {COUNTS.map(([v, l]) => <option key={v || 'none'} value={v}>{l}</option>)}
               </select>
             </div>
             <fieldset className="field" data-verify="Age bands, and the youngest and oldest ages accepted">
-              <legend className="field-label sub-legend">Roughly what ages? <span className="optional">(optional)</span></legend>
+              <legend className="field-label sub-legend">Roughly what ages?</legend>
               <span className="hint">Tick any that apply. We don't need names or any other details about the children at this stage.</span>
               <div className="check-grid three">
                 {AGE_BANDS.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="bands" value={v} /> {l}</label>)}
@@ -257,13 +258,13 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           </div>
           {copy.org && (
             <div className="field">
-              <label htmlFor={fid('org')}>Company or organisation <span className="optional">(optional)</span></label>
+              <label htmlFor={fid('org')}>Company or organisation</label>
               <input className="input" id={fid('org')} name="organisation" autoComplete="organization" />
             </div>
           )}
           {full && (
             <div className="field">
-              <label htmlFor={fid('tel')}>Phone number <span className="optional">(optional)</span></label>
+              <label htmlFor={fid('tel')}>Phone number</label>
               <span className="hint" id={fid('tel-hint')}>Only if you'd like a call.</span>
               <input className="input" id={fid('tel')} name="phone" type="tel" autoComplete="tel" aria-describedby={fid('tel-hint')} />
             </div>
@@ -274,7 +275,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           <fieldset>
             <legend>Anything else</legend>
             <div className="field">
-              <label htmlFor={fid('message')}>Anything else we should know? <span className="optional">(optional)</span></label>
+              <label htmlFor={fid('message')}>Anything else we should know?</label>
               <span className="hint" id={fid('msg-hint')}>Please don't include medical, support or safeguarding details here. We'll talk about those with you directly.</span>
               <textarea className="input" id={fid('message')} name="message" rows={4} aria-invalid={errors.message ? true : undefined}
                 aria-describedby={describedBy('message', fid('msg-hint'))} onChange={() => recheck('message')} />

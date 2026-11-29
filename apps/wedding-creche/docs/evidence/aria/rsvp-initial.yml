@@ -1,14 +1,30 @@
 - paragraph: This form is a simulation. Nothing you type is sent or saved.
+- paragraph: Only your name and email are needed. Everything else is optional, so answer what you can.
+- group "Who's making the enquiry?":
+  - text: Who's making the enquiry? So we can ask the right questions.
+  - radio "We're getting married"
+  - text: We're getting married
+  - radio "I'm attending as a guest"
+  - text: I'm attending as a guest
+  - radio "I'm a parent or relative helping organise the wedding"
+  - text: I'm a parent or relative helping organise the wedding
+  - radio "I'm a wedding planner or event organiser"
+  - text: I'm a wedding planner or event organiser
+  - radio "I'm enquiring on behalf of a venue"
+  - text: I'm enquiring on behalf of a venue
+  - radio "Other"
+  - text: Other
+  - paragraph
 - group "The day":
-  - text: The day Date of your wedding or event (optional)
-  - textbox "Date of your wedding or event (optional)"
-  - checkbox "We haven't fixed a date yet"
-  - text: We haven't fixed a date yet Venue (optional) Just the name and town is fine.
-  - textbox "Venue (optional)"
-  - checkbox "We haven't chosen a venue yet"
-  - text: We haven't chosen a venue yet
-  - group "Which parts of the day? (optional)":
-    - text: Which parts of the day? (optional)
+  - text: The day Date of the wedding or event
+  - textbox "Date of the wedding or event"
+  - checkbox "The date isn't fixed yet"
+  - text: The date isn't fixed yet Venue Just the name and town is fine.
+  - textbox "Venue"
+  - checkbox "The venue isn't chosen yet"
+  - text: The venue isn't chosen yet
+  - group "Which parts of the day?":
+    - text: Which parts of the day?
     - checkbox "Ceremony"
     - text: Ceremony
     - checkbox "Drinks reception"
@@ -22,8 +38,8 @@
     - checkbox "Not sure yet"
     - text: Not sure yet
 - group "The little guests":
-  - text: The little guests Roughly how many? (optional)
-  - combobox "Roughly how many? (optional)":
+  - text: The little guests Roughly how many children?
+  - combobox "Roughly how many children?":
     - option "Choose a rough number" [selected]
     - option "1 to 5"
     - option "6 to 10"
@@ -31,8 +47,8 @@
     - option "21 to 30"
     - option "More than 30"
     - option "Not sure yet"
-  - group "Roughly what ages? (optional)":
-    - text: Roughly what ages? (optional) Tick any that apply. No names or other details about the children, please.
+  - group "Roughly what ages?":
+    - text: Roughly what ages? Tick any that apply. We don't need names or any other details about the children at this stage.
     - checkbox "Under 1"
     - text: Under 1
     - checkbox "1 to 2"
@@ -46,18 +62,18 @@
     - checkbox "Not sure yet"
     - text: Not sure yet
 - group "Your details":
-  - text: Your details Your name
+  - text: Your details The grown-up we should reply to. Your name
   - textbox "Your name"
   - text: Email address
   - textbox "Email address"
-  - text: Phone number (optional) Only if you'd like a call.
-  - textbox "Phone number (optional)"
+  - text: Phone number Only if you'd like a call.
+  - textbox "Phone number"
 - group "Anything else":
-  - text: Anything else Anything else we should know? (optional) Please don't include medical, support or safeguarding details here. We'll talk about those with you directly.
-  - textbox "Anything else we should know? (optional)"
+  - text: Anything else Anything else we should know? Please don't include medical, support or safeguarding details here. We'll talk about those with you directly.
+  - textbox "Anything else we should know?"
 - button "Send your enquiry"
 - paragraph:
-  - text: Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you.
+  - text: Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you.
   - link "Privacy notice":
     - /url: /privacy
   - text: .
