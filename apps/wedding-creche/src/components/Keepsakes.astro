@@ -1,4 +1,5 @@
 ---
+import Fact from '@grow/facts/Fact.astro';
 // Keepsakes: Polaroid-style prints. Owned by the Wedding Crèche builder.
 // The pictures are line illustrations standing in for approved photographs, and say so on the page.
 // Swap: put an <img> (square, real alt text) inside .print-image. No identifiable children without recorded consent.
@@ -54,7 +55,7 @@
           </figure>
         </li>
       </ul>
-  <p class="keepsakes-note" data-verify="Approved event photography to replace the illustrations">Illustrations stand in here until approved photographs are ready. None of them show real events, staff or children.</p>
+  <p class="keepsakes-note">Illustrations stand in here until approved photographs are ready. None of them show real events, staff or children. <Fact path="wedding_creche.event_photos" placeholder="Approved photographs to come" /></p>
 </div>
 
 <script>

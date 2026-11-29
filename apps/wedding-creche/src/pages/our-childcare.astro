@@ -11,7 +11,7 @@ const provider = { '@type': 'Organization', name: site.name };
 <Base path="/our-childcare" title="Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland"
   description="Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover. Then tell us about your day."
   jsonLd={[
-    jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: 'A crèche at your wedding or event venue, planned around your day.', provider }),
+    jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: "A crèche at your venue, so the children can be part of your wedding and you don't have to manage them.", provider }), // must match the visible lede below
     jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/' }, { name: 'Our childcare', path: '/our-childcare' }]),
   ]}>
 
@@ -47,12 +47,12 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="service-card provide-sheet">
         <h3>The plan</h3>
         <ul>
-          <li data-verify="How staff numbers are worked out"><strong>A childcare team</strong>Staff numbers planned around how many children are coming and how old they are.</li>
-          <li data-verify="What set-up and equipment are brought to each venue"><strong>A welcoming space</strong>A crèche room set up before your guests arrive, with play, a calm corner and room to rest.</li>
+          <li><strong>A childcare team</strong>How many of us depends on the children coming: <Fact path="wedding_creche.staffing_approach" placeholder="method to be confirmed" /></li>
+          <li><strong>A welcoming space</strong>A crèche room at your venue, set up before your guests arrive.</li>
           <li><strong>The moments you choose</strong>The ceremony, the meal, the speeches, the evening. One part of the day or all of it.</li>
-          <li data-verify="Whether a little guests' table is offered, and what it includes"><strong>A table of their own</strong>If you'd like the children at the meal, one of our team can sit with them.</li>
+          <li><strong>A table of their own</strong>Whether it's offered and what it includes: <Fact path="wedding_creche.little_guests_table" placeholder="to be confirmed" /></li>
           <li><strong>A plan with your venue</strong>The room, the timings and the practical details, agreed with your venue coordinator.</li>
-          <li data-verify="How and when family information is collected and who holds it"><strong>Each family, directly</strong>Needs, allergies and routines are discussed with each family directly, never through this website.</li>
+          <li><strong>Each family, directly</strong>Needs, allergies and routines are discussed with each family directly, never through this website.</li>
         </ul>
       </div>
     </div>
@@ -66,7 +66,7 @@ const provider = { '@type': 'Organization', name: site.name };
       </div>
       <ol class="order">
         <li><h3>Tell us about your day</h3><p>Our short RSVP asks for your date, venue and a rough idea of the children coming. Not sure about some of it? Say so.</p></li>
-        <li><h3>We'll be in touch</h3><p data-verify="Usual reply time">By phone or email, whichever suits you, to talk about your day and the parts you'd like covered.</p></li>
+        <li><h3>We'll be in touch</h3><p>By phone or email, whichever suits you, to talk about your day and the parts you'd like covered.</p></li>
         <li><h3>You'll get a plan</h3><p>A clear written plan with the moments, the team and the price. Whether it's complimentary is still to be agreed: <Fact path="wedding_creche.complimentary_childcare_plan" placeholder="not agreed yet" /></p></li>
         <li><h3>We plan with your venue and families</h3><p>Once you've booked, we'll speak to your venue and to each family.</p></li>
         <li><h3>We look after the little guests</h3><p>We arrive early, set up, welcome the children and hand them back happy at the end.</p></li>
@@ -132,17 +132,17 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="section-head centre"><h2 class="section-title" id="faq-title">Questions couples ask us</h2></div>
       <div class="faqs">
         <details class="faq" data-faq="reserve"><summary>Does an enquiry reserve our date?</summary>
-          <div class="faq-body"><p>No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.</p></div></details>
+          <div class="faq-body"><p>No. An enquiry starts the conversation. <Fact path="wedding_creche.booking_terms" /></p></div></details>
         <details class="faq" data-faq="numbers"><summary>Do we need final numbers to get in touch?</summary>
           <div class="faq-body"><p>No. Rough is fine. Tell us what you know and we'll work out the rest together.</p></div></details>
         <details class="faq" data-faq="ages"><summary>What ages do you look after?</summary>
-          <div class="faq-body" data-verify="Youngest and oldest ages accepted"><p>The age range is being confirmed. Tell us the ages of your little guests in your RSVP and we'll let you know.</p></div></details>
+          <div class="faq-body"><p>Tell us the ages of your little guests and we'll let you know. Age range: <Fact path="wedding_creche.age_range" placeholder="to be supplied" /></p></div></details>
         <details class="faq" data-faq="staff"><summary>How many staff will there be?</summary>
-          <div class="faq-body" data-verify="How staff numbers are worked out"><p>That depends on how many children are coming and how old they are. It's set out in your plan.</p></div></details>
+          <div class="faq-body"><p>It's set out in your plan. How the number is worked out: <Fact path="wedding_creche.staffing_approach" placeholder="method to be confirmed" /></p></div></details>
         <details class="faq" data-faq="food"><summary>What about food and allergies?</summary>
-          <div class="faq-body" data-verify="How children's meals and dietary needs are arranged"><p>We'll agree meal timings with you and your venue. Allergies and dietary needs are discussed with each family directly, not through this website.</p></div></details>
+          <div class="faq-body"><p>Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: <Fact path="wedding_creche.meals_and_dietary" placeholder="to be confirmed" /></p></div></details>
         <details class="faq" data-faq="parents"><summary>Can parents pop in during the day?</summary>
-          <div class="faq-body" data-verify="Parent visiting arrangements"><p>Of course. Parents can check in whenever they like, and we'll find them if their child needs them.</p></div></details>
+          <div class="faq-body"><p>That's being confirmed: <Fact path="wedding_creche.parent_visits" placeholder="to be supplied" /></p></div></details>
         <details class="faq" data-faq="ahead"><summary>How far ahead should we get in touch?</summary>
           <div class="faq-body"><p>Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.</p></div></details>
         <details class="faq" data-faq="nanny"><summary>Do you provide wedding nannies?</summary>
