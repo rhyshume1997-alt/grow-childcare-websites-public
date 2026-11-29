@@ -109,12 +109,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 253,
+                  "duration": 248,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:50.764Z",
+                  "startTime": "2026-11-29T09:33:59.390Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -143,12 +143,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 288,
+                  "duration": 260,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.137Z",
+                  "startTime": "2026-11-29T09:33:59.754Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -187,12 +187,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 62,
+                  "duration": 40,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.439Z",
+                  "startTime": "2026-11-29T09:34:00.031Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -231,12 +231,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 157,
+                  "duration": 168,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.517Z",
+                  "startTime": "2026-11-29T09:34:00.083Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -265,12 +265,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 480,
+                  "duration": 367,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.684Z",
+                  "startTime": "2026-11-29T09:34:00.265Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -299,12 +299,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3093,
+                  "duration": 2962,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:52.176Z",
+                  "startTime": "2026-11-29T09:34:00.650Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -333,12 +333,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2498,
+                  "duration": 2421,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:55.284Z",
+                  "startTime": "2026-11-29T09:34:03.622Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -367,12 +367,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 136,
+                  "duration": 126,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:57.790Z",
+                  "startTime": "2026-11-29T09:34:06.050Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -384,6 +384,312 @@
           "file": "interactions.spec.mjs",
           "line": 135,
           "column": 1
+        },
+        {
+          "title": "clean review view hides the status flags but keeps them, and the register markers, in the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 209,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:06.182Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-31dc76698a5560085665",
+          "file": "interactions.spec.mjs",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "enquiry form at 320px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:06.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-c61dfdd062b9b6e9e855",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 360px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:06.814Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-a133ed057b2f290d984a",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 390px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:07.239Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-c4c5031f80cd22c87ae6",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 430px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:07.582Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-0c6d2befc63a662ed5d1",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 768px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:08.018Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-b006520593b19cc868d4",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "hero at 1280x720: service description and primary enquiry action visible without scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:08.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-14fdf0100ff615c28295",
+          "file": "interactions.spec.mjs",
+          "line": 184,
+          "column": 3
+        },
+        {
+          "title": "hero at 1366x768: service description and primary enquiry action visible without scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:08.567Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-7d6fd53b6e21b0fc0696",
+          "file": "interactions.spec.mjs",
+          "line": 184,
+          "column": 3
+        },
+        {
+          "title": "hero at 1440x900: service description and primary enquiry action visible without scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:08.715Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-efb0de1afd01b63518c9",
+          "file": "interactions.spec.mjs",
+          "line": 184,
+          "column": 3
         },
         {
           "title": "the welcome message and enquiry button are on screen straight away, with no animation",
@@ -401,12 +707,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 266,
+                  "duration": 245,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:50.657Z",
+                  "startTime": "2026-11-29T09:33:59.398Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -445,12 +751,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "skipped",
-                  "duration": 56,
+                  "duration": 52,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.022Z",
+                  "startTime": "2026-11-29T09:33:59.755Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -489,12 +795,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 330,
+                  "duration": 372,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.100Z",
+                  "startTime": "2026-11-29T09:33:59.821Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -523,12 +829,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 167,
+                  "duration": 133,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.444Z",
+                  "startTime": "2026-11-29T09:34:00.200Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -557,12 +863,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 516,
+                  "duration": 358,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:51.619Z",
+                  "startTime": "2026-11-29T09:34:00.344Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -600,12 +906,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "skipped",
-                  "duration": 50,
+                  "duration": 45,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:52.144Z",
+                  "startTime": "2026-11-29T09:34:00.712Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -652,12 +958,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "skipped",
-                  "duration": 48,
+                  "duration": 37,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:52.204Z",
+                  "startTime": "2026-11-29T09:34:00.766Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -695,12 +1001,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 163,
+                  "duration": 134,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T00:42:52.265Z",
+                  "startTime": "2026-11-29T09:34:00.810Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -712,16 +1018,494 @@
           "file": "interactions.spec.mjs",
           "line": 135,
           "column": 1
+        },
+        {
+          "title": "clean review view hides the status flags but keeps them, and the register markers, in the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 142,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 38,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:00.951Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 142,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-d25a0f10418342028d81",
+          "file": "interactions.spec.mjs",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "enquiry form at 320px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "sizes are set explicitly",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 156,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:00.995Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "sizes are set explicitly",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 156,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-82bc0882aa2fc4c50d97",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 360px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "sizes are set explicitly",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 156,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.002Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "sizes are set explicitly",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 156,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-72d7bb2c2690783a61c9",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 390px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "sizes are set explicitly",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 156,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.007Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "sizes are set explicitly",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 156,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-179cf51f85ba9087b9fd",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 430px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "sizes are set explicitly",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 156,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.012Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "sizes are set explicitly",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 156,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-7144c98b2eb28e8fbe7c",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "enquiry form at 768px: every control shares one width and edge, nothing overflows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "sizes are set explicitly",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 156,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.017Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "sizes are set explicitly",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 156,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-38c1c4fc4c586e0c4ff7",
+          "file": "interactions.spec.mjs",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "hero at 1280x720: service description and primary enquiry action visible without scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 185,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.022Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 185,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-f0471a775c060caa0730",
+          "file": "interactions.spec.mjs",
+          "line": 184,
+          "column": 3
+        },
+        {
+          "title": "hero at 1366x768: service description and primary enquiry action visible without scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 185,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.028Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 185,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-0a9eb069536e6c9cf1c0",
+          "file": "interactions.spec.mjs",
+          "line": 184,
+          "column": 3
+        },
+        {
+          "title": "hero at 1440x900: service description and primary enquiry action visible without scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                    "line": 185,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone",
+              "projectName": "phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T09:34:01.032Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/home/user/grow-childcare-websites/apps/wedding-creche/tests/interactions.spec.mjs",
+                        "line": 185,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "376aa6a04ce86be42236-c5a15be23d12b81513b1",
+          "file": "interactions.spec.mjs",
+          "line": 184,
+          "column": 3
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T00:42:50.210Z",
-    "duration": 7763.719999999999,
-    "expected": 12,
-    "skipped": 4,
+    "startTime": "2026-11-29T09:33:58.942Z",
+    "duration": 9971.522,
+    "expected": 21,
+    "skipped": 13,
     "unexpected": 0,
     "flaky": 0
   }

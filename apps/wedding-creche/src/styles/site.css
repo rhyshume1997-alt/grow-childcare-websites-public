@@ -10,50 +10,70 @@
   font-display: swap; /* the fallback is Georgia, not cursive, so a brief serif flash is acceptable and keeps LCP fast */
 }
 @font-face {
-  font-family: "DM Sans";
-  src: url("/fonts/dm-sans-opsz-wght.woff2") format("woff2-variations"),
-       url("/fonts/dm-sans-opsz-wght.woff2") format("woff2");
-  font-weight: 100 1000;
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-wght.woff2") format("woff2-variations"),
+       url("/fonts/cormorant-garamond-wght.woff2") format("woff2");
+  font-weight: 300 700;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/lora-wght.woff2") format("woff2-variations"),
+       url("/fonts/lora-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/lora-wght-italic.woff2") format("woff2-variations"),
+       url("/fonts/lora-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
   font-display: swap;
 }
 
 :root {
-  /* Paper and ink */
-  --ivory: #fbf7f0;
-  --cream: #f4ece0;
-  --linen: #ece2d3;
-  --card: #fffdf9;
-  --ink: #3a2f2a;
-  --ink-soft: #66574f;
-  --rule: #ddd0bf;
-  --rule-strong: #c9b8a3;
+  /* Palette proposed by the owner, 29 Nov 2026 (not yet client approved):
+     ivory #F9F4EC, dusty blush #E9C9BC, muted rose #C99F8A, soft sage #929984, deep cocoa #493B35.
+     The rest are paper shades and text tones derived from them. Contrast is checked in docs/QA.md. */
+  --ivory: #f9f4ec;        /* page */
+  --cream: #f3ebe0;        /* quiet bands */
+  --blush-paper: #f5e4dc;  /* warmer bands */
+  --linen: #efe2d6;        /* the seating table and the hero ledge */
+  --card: #fffcf8;         /* stationery */
+  --ink: #493b35;          /* deep cocoa: text, buttons, focus */
+  --ink-soft: #6e5d55;     /* secondary text (not on blush) */
+  --rule: #e4d5c8;
+  --rule-strong: #cdb5a6;
+  --field-border: #8c7a71; /* 4:1 on white */
 
-  /* Wedding colour, used sparingly */
-  --peach: #eebfa3;
-  --peach-ink: #9a4e33;   /* AA on ivory and card */
-  --blush: #f2dcd6;
-  --sage: #b5bfa6;
-  --sage-pale: #e3e7da;
-  --sage-ink: #4b5a44;    /* buttons, focus, AA+ on ivory */
+  --blush: #e9c9bc;
+  --rose: #c99f8a;         /* decorative only: 2:1 on ivory */
+  --rose-ink: #8a5745;     /* small labels and accents in text: 4.7 to 6:1 */
+  --sage: #929984;         /* decorative only, used sparingly */
+  --sage-pale: #e7e8df;
 
-  --focus: #4b5a44;
+  --focus: #493b35;
 
-  /* Type */
+  /* Type: calligraphy for signature lines, an editorial serif pair for everything else */
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
-  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --text: "Lora", Georgia, "Times New Roman", serif;
 
   --step--1: 0.875rem;
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
   --step-2: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem);
+  --display-2: clamp(2rem, 1.55rem + 1.9vw, 3.1rem);
   --script-2: clamp(2.5rem, 1.9rem + 2.6vw, 4.1rem);
-  --script-3: clamp(2.9rem, 1.9rem + 4.6vw, 6.2rem);
+  --script-3: clamp(2.6rem, 1.85rem + 3.2vw, 4.6rem);
 
   /* Paper shadows: a contact shadow, a short one and a long soft one */
-  --lift-1: 0 1px 1px rgb(58 40 30 / 0.07), 0 2px 3px rgb(58 40 30 / 0.06), 0 10px 18px -10px rgb(58 40 30 / 0.22);
-  --lift-2: 0 1px 1px rgb(58 40 30 / 0.07), 0 4px 8px rgb(58 40 30 / 0.07), 0 22px 34px -16px rgb(58 40 30 / 0.3);
-  --lift-3: 0 2px 2px rgb(58 40 30 / 0.06), 0 8px 14px rgb(58 40 30 / 0.08), 0 34px 48px -20px rgb(58 40 30 / 0.34);
+  --lift-1: 0 1px 1px rgb(73 59 53 / 0.07), 0 2px 3px rgb(73 59 53 / 0.06), 0 10px 18px -10px rgb(73 59 53 / 0.22);
+  --lift-2: 0 1px 1px rgb(73 59 53 / 0.07), 0 4px 8px rgb(73 59 53 / 0.07), 0 22px 34px -16px rgb(73 59 53 / 0.3);
+  --lift-3: 0 2px 2px rgb(73 59 53 / 0.06), 0 8px 14px rgb(73 59 53 / 0.08), 0 34px 48px -20px rgb(73 59 53 / 0.34);
 
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
@@ -78,7 +98,7 @@ body {
   background-color: var(--ivory);
   background-image: var(--paper-grain);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--text);
   font-size: var(--step-0);
   line-height: 1.65;
   font-optical-sizing: auto;
@@ -91,7 +111,7 @@ p, li, dd, .hint, .seat-hint { text-wrap: pretty; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; }
-a { color: var(--sage-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a { color: var(--ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 ul, ol { margin: 0; padding: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -140,7 +160,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--peach-ink);
+  color: var(--rose-ink);
 }
 .section-title {
   font-family: var(--script);
@@ -189,14 +209,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .flourish span {
   width: 0.4rem; height: 0.4rem;
-  border: 1px solid var(--peach-ink);
+  border: 1px solid var(--rose-ink);
   transform: rotate(45deg);
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
-  --btn-bg: var(--sage-ink);
+  --btn-bg: var(--ink);
   --btn-fg: var(--ivory);
   display: inline-flex;
   align-items: center;
@@ -214,10 +234,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-decoration: none;
   cursor: pointer;
   transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms;
-  box-shadow: 0 1px 0 rgb(58 40 30 / 0.12);
+  box-shadow: 0 1px 0 rgb(73 59 53 / 0.12);
   -webkit-tap-highlight-color: transparent;
 }
-.btn:hover { background: #3f4c39; border-color: #3f4c39; text-decoration: none; }
+.btn:hover { background: #382d28; border-color: #382d28; text-decoration: none; }
 .btn:active { transform: translateY(1px); box-shadow: none; }
 .btn-quiet {
   --btn-bg: transparent;
@@ -232,10 +252,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .text-link {
   font-weight: 600;
   color: var(--ink);
-  text-decoration-color: var(--peach);
+  text-decoration-color: var(--rose);
   text-decoration-thickness: 2px;
 }
-.text-link:hover { text-decoration-color: var(--peach-ink); }
+.text-link:hover { text-decoration-color: var(--rose-ink); }
 
 /* ---------- Prototype review bar (remove at launch) ---------- */
 
@@ -243,7 +263,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: relative;
   z-index: 30;
   background: var(--ink);
-  color: #f1e9dd;
+  color: #f3eadf;
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -263,11 +283,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   min-height: 2rem;
 }
-.proto-bar input { accent-color: var(--peach); width: 1rem; height: 1rem; }
+.proto-bar input { accent-color: var(--rose); width: 1rem; height: 1rem; }
 
 /* Review mode: everything that still needs confirming is outlined and labelled. */
 .review [data-verify] {
-  outline: 2px dashed var(--peach-ink);
+  outline: 2px dashed var(--rose-ink);
   outline-offset: 4px;
   position: relative;
 }
@@ -279,9 +299,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin-top: 6px;
   max-width: min(22rem, 90vw);
   padding: 0.3rem 0.5rem;
-  background: var(--peach-ink);
+  background: var(--rose-ink);
   color: #fff;
-  font: 500 0.72rem/1.35 var(--sans);
+  font: 500 0.72rem/1.35 var(--text);
   letter-spacing: 0;
   text-transform: none;
   text-align: left;
@@ -296,12 +316,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgb(251 247 240 / 0.94);
+  background: rgb(249 244 236 / 0.94);
   border-bottom: 1px solid transparent;
   transition: border-color 200ms, box-shadow 200ms;
 }
 @supports (backdrop-filter: blur(6px)) {
-  .site-header { background: rgb(251 247 240 / 0.86); backdrop-filter: blur(6px); }
+  .site-header { background: rgb(249 244 236 / 0.86); backdrop-filter: blur(6px); }
 }
 .site-header.is-stuck { border-bottom-color: var(--rule); }
 .site-header .wrap {
@@ -350,7 +370,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
-  background-image: linear-gradient(var(--peach-ink), var(--peach-ink));
+  background-image: linear-gradient(var(--rose-ink), var(--rose-ink));
   background-size: 0 1px;
   background-repeat: no-repeat;
   background-position: 0 78%;
@@ -439,7 +459,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 1.35rem 1.25rem 1.25rem;
   text-align: center;
   box-shadow: var(--lift-2);
-  border-top: 1px solid #f6efe5;
+  border-top: 1px solid var(--cream);
 }
 /* the fold: a crease line and the shaded back panel peeking out below */
 .placecard-face::before {
@@ -456,7 +476,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 10px;
   background: var(--linen);
   z-index: -1;
-  box-shadow: 0 8px 14px -6px rgb(58 40 30 / 0.3);
+  box-shadow: 0 8px 14px -6px rgb(73 59 53 / 0.3);
 }
 .placecard .kicker { font-size: 0.72rem; }
 .placecard-name {
@@ -493,7 +513,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--sage);
   pointer-events: none;
 }
-.sprig-tl { left: -2.2rem; top: -2.6rem; transform: rotate(-8deg); color: #8f9c80; }
+.sprig-tl { left: -2.2rem; top: -2.6rem; transform: rotate(-8deg); color: var(--sage); }
 @media (max-width: 40rem) { .sprig-tl { left: -0.6rem; top: -1.6rem; width: 4rem; } }
 
 /* ---------- Introduction ---------- */
@@ -538,7 +558,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--peach-ink);
+  color: var(--rose-ink);
   margin-bottom: 0.15rem;
 }
 
@@ -612,7 +632,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: absolute;
   left: 5%; right: 5%; bottom: -6px;
   height: 7px;
-  background: #e3d6c4;
+  background: #e6d5c8;
   z-index: -1;
   transition: transform 220ms var(--ease-out);
 }
@@ -638,9 +658,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin-top: 0.2rem;
   line-height: 1.35;
 }
-.seat-feature { background-color: #fbf4ee; }
-.seat-feature .seat-num { color: var(--peach-ink); }
-.seat-feature::before { background: var(--peach); }
+.seat-feature { background-color: #fbf0ea; }
+.seat-feature .seat-num { color: var(--rose-ink); }
+.seat-feature::before { background: var(--rose); }
 
 @media (hover: hover) and (pointer: fine) {
   .seat:hover { transform: translateY(-3px) rotate(-0.4deg); box-shadow: var(--lift-2); }
@@ -649,7 +669,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transform: translateY(-5px);
   box-shadow: var(--lift-2), inset 0 -3px 0 var(--sage);
 }
-.seat[aria-selected="true"] .seat-num { color: var(--sage-ink); }
+.seat[aria-selected="true"] .seat-num { color: var(--ink); }
 .seat[aria-selected="true"]::after { transform: translateY(2px); }
 .seat:active { transform: translateY(-1px) scale(0.985); }
 
@@ -662,7 +682,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   border-top: 3px solid var(--sage);
 }
-.seat-panel.is-feature { border-top-color: var(--peach); }
+.seat-panel.is-feature { border-top-color: var(--rose); }
 .seat-panel h3 {
   font-family: var(--script);
   font-weight: 400;
@@ -678,7 +698,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--peach-ink);
+  color: var(--rose-ink);
 }
 .seat-panel dd { margin: 0.2rem 0 0; }
 .seat-panel:focus-visible { outline-offset: 4px; }
@@ -722,7 +742,7 @@ html:not(.js) .seat { cursor: default; }
   --r: 0deg;
   --y: 0px;
   margin: 0;
-  background: #fffefb;
+  background: var(--card);
   padding: 0.65rem 0.65rem 0;
   box-shadow: var(--lift-2);
   transform: translateY(var(--y)) rotate(var(--r));
@@ -746,7 +766,7 @@ html:not(.js) .seat { cursor: default; }
 .print-image img { width: 100%; height: 100%; object-fit: cover; }
 .print-image svg { width: 100%; height: 100%; }
 .print.tone-blush .print-image { background: var(--blush); }
-.print.tone-peach .print-image { background: #f6dccb; }
+.print.tone-peach .print-image { background: #f1d8cc; }
 .print.tone-cream .print-image { background: var(--cream); }
 .print.tone-linen .print-image { background: var(--linen); }
 .print figcaption {
@@ -783,7 +803,7 @@ html:not(.js) .seat { cursor: default; }
 .team { background: var(--card); background-image: var(--paper-grain); border-block: 1px solid var(--rule); }
 .panorama {
   margin: 0 0 clamp(2.5rem, 2rem + 2vw, 4rem);
-  background: #fffefb;
+  background: var(--card);
   padding: clamp(0.6rem, 0.3rem + 1.2vw, 1.25rem);
   box-shadow: var(--lift-2);
 }
@@ -799,7 +819,7 @@ html:not(.js) .seat { cursor: default; }
 }
 @media (max-width: 40rem) { .panorama-frame { aspect-ratio: 16 / 9; } }
 .panorama-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.panorama-frame .script { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); color: var(--sage-ink); display: block; }
+.panorama-frame .script { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); color: var(--ink); display: block; }
 .panorama-frame small { display: block; font-size: var(--step--1); color: var(--ink-soft); margin-top: 0.4rem; }
 .panorama figcaption {
   font-size: var(--step--1);
@@ -827,7 +847,7 @@ html:not(.js) .seat { cursor: default; }
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--rule);
 }
-.credentials svg { width: 1.6rem; height: 1.6rem; color: var(--sage-ink); margin-top: 0.15rem; }
+.credentials svg { width: 1.6rem; height: 1.6rem; color: var(--ink); margin-top: 0.15rem; }
 .credentials h3 { font-size: 1.05rem; }
 .credentials p { grid-column: 2; color: var(--ink-soft); font-size: 0.975rem; margin: 0; }
 
@@ -859,7 +879,7 @@ html:not(.js) .seat { cursor: default; }
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--peach-ink);
+  color: var(--rose-ink);
 }
 .order h3 {
   font-family: var(--script);
@@ -894,13 +914,13 @@ html:not(.js) .seat { cursor: default; }
   content: "";
   flex: none;
   width: 0.7rem; height: 0.7rem;
-  border-right: 1.5px solid var(--peach-ink);
-  border-bottom: 1.5px solid var(--peach-ink);
+  border-right: 1.5px solid var(--rose-ink);
+  border-bottom: 1.5px solid var(--rose-ink);
   transform: translateY(-25%) rotate(45deg);
   transition: transform 220ms var(--ease-out);
 }
 .faq[open] summary::after { transform: translateY(15%) rotate(225deg); }
-.faq summary:hover { color: var(--sage-ink); }
+.faq summary:hover { color: var(--ink); }
 .faq .faq-body { padding: 0 2rem 1.4rem 0; color: var(--ink-soft); }
 .faq-more { text-align: center; margin-top: 2rem; }
 
@@ -916,7 +936,7 @@ html:not(.js) .seat { cursor: default; }
 .envelope-back {
   position: absolute;
   inset: 4.5rem -1rem -1.25rem;
-  background: #ecdccb;
+  background: #ecdacd;
   background-image: var(--paper-grain);
   box-shadow: var(--lift-2);
 }
@@ -926,7 +946,7 @@ html:not(.js) .seat { cursor: default; }
   position: absolute;
   left: 0; right: 0; bottom: 100%;
   height: 3.2rem;
-  background: #e5d2bf;
+  background: #e5cfc1;
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
 .envelope-front {
@@ -969,7 +989,7 @@ html:not(.js) .seat { cursor: default; }
 
 .site-footer {
   background: var(--ink);
-  color: #e9dfd2;
+  color: #efe6dc;
   padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem) 2rem;
   font-size: 0.95rem;
 }
@@ -982,12 +1002,12 @@ html:not(.js) .seat { cursor: default; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }
 .site-footer .brand { color: #fff; }
-.site-footer .brand-caps { color: #cdbfae; }
+.site-footer .brand-caps { color: var(--blush); }
 .site-footer h2 {
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #cdbfae;
+  color: var(--blush);
   margin-bottom: 0.8rem;
 }
 .site-footer ul { list-style: none; display: grid; gap: 0.2rem; }
@@ -997,7 +1017,7 @@ html:not(.js) .seat { cursor: default; }
   padding-top: 1.25rem;
   border-top: 1px solid rgb(255 255 255 / 0.16);
   font-size: 0.8125rem;
-  color: #cdbfae;
+  color: var(--blush);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1064,7 +1084,7 @@ html:not(.js) .seat { cursor: default; }
 .compare-col .kicker { margin-bottom: 0.25rem; }
 .compare-lead { margin: 0.6rem 0 0; font-weight: 600; color: var(--ink); }
 .compare-col ul { margin-top: 0.6rem; padding-left: 1.1rem; display: grid; gap: 0.55rem; color: var(--ink-soft); }
-.compare-col li::marker { color: var(--peach-ink); }
+.compare-col li::marker { color: var(--rose-ink); }
 .compare-note { margin-top: 1.5rem; max-width: 44rem; }
 
 .pricing-list {
@@ -1143,7 +1163,7 @@ html:not(.js) .seat { cursor: default; }
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--peach-ink);
+  color: var(--rose-ink);
 }
 .field { margin-bottom: 1.35rem; }
 .field:last-child { margin-bottom: 0; }
@@ -1161,7 +1181,7 @@ html:not(.js) .seat { cursor: default; }
   min-height: 3rem;
   padding: 0.7rem 0.85rem;
   background: #fff;
-  border: 1px solid var(--ink-soft);
+  border: 1px solid var(--field-border);
   border-bottom-width: 2px;
   border-radius: 2px;
   font-size: 1rem; /* 16px stops iOS zoom */
@@ -1169,7 +1189,7 @@ html:not(.js) .seat { cursor: default; }
   transition: border-color 150ms, box-shadow 150ms;
 }
 .input:hover { border-color: var(--ink-soft); }
-.input:focus { outline: none; border-color: var(--sage-ink); box-shadow: 0 0 0 3px rgb(75 90 68 / 0.25); }
+.input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb(73 59 53 / 0.2); }
 .input:disabled { background: var(--cream); color: var(--ink-soft); cursor: not-allowed; }
 textarea.input { min-height: 7.5rem; resize: vertical; }
 select.input {
@@ -1206,7 +1226,7 @@ select.input {
   flex: none;
   width: 1.25rem; height: 1.25rem;
   margin: 0;
-  accent-color: var(--sage-ink);
+  accent-color: var(--ink);
   cursor: pointer;
 }
 .check-inline { margin-top: 0.35rem; }
@@ -1236,7 +1256,7 @@ select.input {
 .send-error { margin: 0 0 1.25rem; text-align: left; }
 .error-summary[hidden], .send-error[hidden] { display: none; }
 
-.rsvp-aside h2 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--peach-ink); margin-bottom: 0.9rem; }
+.rsvp-aside h2 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-ink); margin-bottom: 0.9rem; }
 .aside-card {
   background: var(--cream);
   border: 1px solid var(--rule);
@@ -1250,7 +1270,7 @@ select.input {
   font-family: var(--script);
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--peach-ink);
+  color: var(--rose-ink);
 }
 .next-steps strong { display: block; }
 .next-steps span { color: var(--ink-soft); font-size: 0.95rem; }
@@ -1273,8 +1293,8 @@ select.input {
   display: inline-block;
   margin-top: 1.5rem;
   padding: 0.35rem 0.7rem;
-  border: 1px dashed var(--peach-ink);
-  color: var(--peach-ink);
+  border: 1px dashed var(--rose-ink);
+  color: var(--rose-ink);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -1288,8 +1308,8 @@ select.input {
 .legal h2 { font-size: var(--step-2); margin: 2.4rem 0 0.6rem; }
 .legal ul { padding-left: 1.2rem; margin-bottom: 1em; display: grid; gap: 0.3rem; }
 .draft-flag {
-  border: 1px dashed var(--peach-ink);
-  background: #fbf2ec;
+  border: 1px dashed var(--rose-ink);
+  background: #fbf0ea;
   padding: 1rem 1.2rem;
   margin-bottom: 2rem;
   font-size: 0.95rem;
@@ -1332,9 +1352,9 @@ select.input {
 .proto-control {
   display: flex; justify-content: center; align-items: center; gap: 0.5rem;
   margin-top: 1rem; min-height: 2.5rem;
-  font-size: 0.8125rem; color: var(--peach-ink); cursor: pointer;
+  font-size: 0.8125rem; color: var(--rose-ink); cursor: pointer;
 }
-.proto-control input { accent-color: var(--peach-ink); }
+.proto-control input { accent-color: var(--rose-ink); }
 .page-hero .sign-actions { margin-top: 2rem; }
 .field > label.check { display: flex; font-weight: 400; margin-bottom: 0; }
 @media (max-width: 30rem) {
@@ -1358,11 +1378,11 @@ select.input {
 /* ---------- Port and review fixes (2026-11-28) ---------- */
 
 /* Focus stays visible on dark surfaces (review S1: the sage ring was 1.76:1 on ink) */
-.site-footer :focus-visible, .proto-bar :focus-visible { outline-color: var(--peach); }
+.site-footer :focus-visible, .proto-bar :focus-visible { outline-color: var(--rose); }
 
 /* The chosen seating card: a full sage border, a printed "Seated" mark and the lift (review H3) */
 .seat[aria-selected="true"] {
-  box-shadow: var(--lift-2), 0 0 0 1px var(--sage-ink);
+  box-shadow: var(--lift-2), 0 0 0 1px var(--ink);
 }
 .seat[aria-selected="true"] .seat-hint::after {
   content: "Seated" / ""; /* decorative: the selected state is already announced */
@@ -1370,15 +1390,15 @@ select.input {
   width: max-content;
   margin: 0.45rem auto 0;
   padding: 0.05rem 0.45rem;
-  border: 1px solid var(--sage-ink);
-  color: var(--sage-ink);
+  border: 1px solid var(--ink);
+  color: var(--ink);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.seat-feature[aria-selected="true"] { box-shadow: var(--lift-2), 0 0 0 1px var(--peach-ink); }
-.seat-feature[aria-selected="true"] .seat-hint::after { border-color: var(--peach-ink); color: var(--peach-ink); }
+.seat-feature[aria-selected="true"] { box-shadow: var(--lift-2), 0 0 0 1px var(--rose-ink); }
+.seat-feature[aria-selected="true"] .seat-hint::after { border-color: var(--rose-ink); color: var(--rose-ink); }
 
 /* Pinyon descenders need room above the next line of text (review H2) */
 .board-title .script { margin-bottom: 0.35em; }
@@ -1387,14 +1407,14 @@ select.input {
 
 /* Practical headings in the sans, ceremonial ones in script (typeset review) */
 .order h3, .compare-col h3 {
-  font-family: var(--sans);
+  font-family: var(--text);
   font-weight: 600;
   font-size: var(--step-2);
   line-height: 1.3;
   margin: 0 0 0.4rem;
   padding: 0;
 }
-.next-steps li::before { font-family: var(--sans); font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
+.next-steps li::before { font-family: var(--text); font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
 
 /* Polaroid captions: never below 24px, balanced lines (review H7) */
 .print figcaption { font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem); text-wrap: balance; }
@@ -1404,10 +1424,10 @@ select.input {
   display: inline-block;
   margin-left: 0.35em;
   padding: 0.05rem 0.45rem;
-  border: 1px dashed var(--peach-ink);
-  background: #fbf2ec;
-  color: var(--peach-ink);
-  font: 600 0.72rem/1.5 var(--sans);
+  border: 1px dashed var(--rose-ink);
+  background: #fbf0ea;
+  color: var(--rose-ink);
+  font: 600 0.72rem/1.5 var(--text);
   letter-spacing: 0.02em;
   text-transform: none;
   vertical-align: middle;
@@ -1480,8 +1500,8 @@ select.input {
 .proto-control { margin-top: 1.25rem; }
 .notfound .placecard-face { display: block; }
 .notfound .placecard-name { min-height: 2.6rem; border-bottom: 1px solid var(--rule-strong); margin: 0.6rem 1.5rem 0.4rem; }
-.site-footer .contact-fallback { color: #e9dfd2; }
-.site-footer .fact-flag { background: transparent; color: #f3c9ad; border-color: #f3c9ad; }
+.site-footer .contact-fallback { color: #efe6dc; }
+.site-footer .fact-flag { background: transparent; color: var(--blush); border-color: var(--blush); }
 .check input { width: 1.5rem; height: 1.5rem; }
 .check-grid { gap: 0.5rem 1rem; }
 .rsvp-form legend.sub-legend { float: none; width: auto; }
@@ -1491,3 +1511,204 @@ select.input {
 .fact-flag { font-size: 0.8125rem; padding: 0.2rem 0.5rem; line-height: 1.4; }
 @media (max-width: 30rem) { .brand-caps { font-size: 0.6875rem; letter-spacing: 0.26em; } }
 .placecard-name .fact-flag { padding-block: 0.3rem; line-height: 1.3; }
+
+/* ==========================================================================
+   Visual revision (owner, 29 Nov 2026). Fonts and palette are proposals, not client approved.
+   Calligraphy stays for signature lines and stationery details. Headings move to Cormorant
+   Garamond, and running text, navigation and form controls to Lora.
+   ========================================================================== */
+
+body { font-family: var(--text); line-height: 1.7; }
+.lede { line-height: 1.6; }
+
+/* Editorial headings */
+.section-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: var(--display-2);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  padding-bottom: 0;
+}
+.page-hero h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 1.7rem + 2.8vw, 3.9rem);
+  line-height: 1.08;
+  max-width: 18em;
+  padding-bottom: 0;
+}
+.seat-panel h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.2rem);
+  line-height: 1.12;
+  padding-bottom: 0;
+}
+.service-card h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 1.5rem + 0.8vw, 2.1rem); }
+.order h3, .compare-col h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 1.3rem + 0.6vw, 1.75rem);
+  line-height: 1.2;
+}
+.legal h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem); }
+.next-steps li::before { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.faq summary { font-family: var(--text); font-weight: 600; }
+.kicker, .seat-num, .rsvp-form legend, .site-footer h2, .rsvp-aside h2, .seat-panel dt, .service-card li strong {
+  font-family: var(--text);
+}
+.btn { font-family: var(--text); font-weight: 600; letter-spacing: 0.01em; }
+.btn:hover { background: #382d28; border-color: #382d28; }
+.text-link { text-decoration-color: var(--rose); }
+.text-link:hover { text-decoration-color: var(--rose-ink); }
+a { color: var(--ink); text-decoration-color: var(--rose); }
+
+/* Subtle differences between paper, stationery and section backgrounds */
+.seating { background-color: var(--linen); }
+.keepsakes { background-color: var(--blush-paper); background-image: var(--paper-grain); }
+.band { background-color: var(--cream); }
+.team { background-color: var(--card); }
+.rsvp-invite { background-color: var(--ivory); }
+.seat-panel { border-top-color: var(--rose); }
+.seat-panel.is-feature { border-top-color: var(--blush); }
+.panorama-frame { background: var(--sage-pale); }
+.panorama-frame .script { color: var(--ink-soft); }
+.sprig { color: var(--sage); }
+
+/* ---------- Hero: a smaller welcome sign standing on a linen ledge, with the place card beside it ---------- */
+.welcome {
+  --ledge: clamp(3.25rem, 2rem + 3vw, 5rem);
+  position: relative;
+  padding-block: clamp(1rem, 0.5rem + 1.6vw, 2.25rem) calc(var(--ledge) * 0.55);
+  isolation: isolate;
+}
+.welcome::after {
+  /* the ledge: a linen table runner both pieces of stationery stand on */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--ledge);
+  background-color: var(--linen);
+  background-image: var(--paper-grain);
+  border-top: 1px solid var(--rule-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  z-index: -1;
+}
+.welcome-stage { max-width: 50rem; }
+@media (min-width: 60rem) {
+  .welcome-stage { margin-left: max(0rem, calc((100% - 50rem) / 2 - 4rem)); }
+}
+.sign { padding: clamp(0.5rem, 0.35rem + 0.6vw, 0.85rem); box-shadow: var(--lift-2); }
+.sign-inner {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.6rem) clamp(1.25rem, 0.5rem + 3vw, 3.25rem) clamp(1.6rem, 1rem + 2vw, 2.6rem);
+}
+.sign h1 { font-size: var(--script-3); line-height: 1.08; max-width: 12em; }
+.sign .flourish { margin-block: 0.75rem; }
+.sign .lede { font-size: var(--step-1); max-width: 30rem; }
+.sign-actions { margin-top: 1.25rem; }
+
+/* The Little Guest Experience as a real tent card: upright, standing on the ledge, its back panel just visible */
+.placecard { transform: none; z-index: 2; }
+.placecard-link .placecard-face {
+  border: 1px solid var(--rule);
+  border-top-color: var(--rule-strong);
+  box-shadow: var(--lift-1);
+}
+.placecard::before {
+  /* the back panel of the folded card, seen just above the fold */
+  content: "";
+  position: absolute;
+  left: 7%; right: 7%; top: -7px;
+  height: 8px;
+  background: #e6d5c8;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  z-index: -1;
+}
+.placecard::after {
+  /* contact shadow on the ledge */
+  left: 6%; right: 6%; bottom: -3px; height: 4px;
+  background: rgb(73 59 53 / 0.16);
+  box-shadow: 0 4px 8px rgb(73 59 53 / 0.18);
+  filter: blur(1px);
+}
+.placecard-face::before { top: 0.6rem; background: var(--rule); }
+.placecard .kicker { color: var(--rose-ink); }
+.placecard-name { font-size: clamp(1.9rem, 1.6rem + 1vw, 2.25rem); }
+@media (min-width: 60rem) {
+  .placecard {
+    position: absolute;
+    right: -15.5rem;
+    bottom: 0;
+    width: 14.5rem;
+    margin: 0;
+    transform: none;
+  }
+}
+@media (max-width: 59.99rem) {
+  .placecard { width: min(18rem, 100%); margin: 1.5rem auto 0; }
+}
+.sign { position: relative; z-index: 1; }
+
+/* ---------- Review views (prototype only) ----------
+   annotated (default): every unconfirmed fact shows its status flag, as the standards require for previews.
+   clean: flags are hidden so the composition can be judged; the register and markers stay in the page.
+   notes: flags plus the outlined data-verify notes. */
+html[data-view="clean"] .fact-flag { display: none; }
+.proto-bar fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; min-width: 0; }
+.proto-bar legend { float: left; margin-right: 0.4rem; padding: 0; font-weight: 600; color: #fff; }
+.proto-bar .view-option { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2rem; cursor: pointer; }
+.proto-bar .view-option input { width: 1rem; height: 1rem; accent-color: var(--blush); }
+
+/* ---------- Form controls: one width system for every field ---------- */
+.rsvp-form, .rsvp-form .form-body, .rsvp-form fieldset, .field { min-width: 0; max-width: 100%; }
+.input {
+  font-family: var(--text);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+input.input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-height: 3rem;
+  line-height: 1.4;
+  text-align: left;
+}
+input.input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+input.input[type="date"]::-webkit-datetime-edit { padding: 0; }
+select.input { text-overflow: ellipsis; }
+textarea.input { display: block; }
+.check-grid > .check { min-width: 0; }
+.check { overflow-wrap: normal; }
+/* Tick-box groups size their columns from a readable minimum: one column on the smallest phones,
+   two or three when there's room, and never a word broken mid-way */
+.check-grid, .check-grid.three { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+
+/* Very small phones (320px): the Lora nav is wider than the old sans, so the header tightens */
+@media (max-width: 22.5rem) {
+  .site-header .wrap { gap: 0.5rem; }
+  .brand-script { font-size: 1.22rem; }
+  .brand-caps { font-size: 0.6875rem; letter-spacing: 0.2em; }
+  .site-nav ul { gap: 0.6rem; }
+  .site-nav a:not(.btn) { font-size: 0.9rem; }
+  .site-nav .btn { padding-inline: 0.7rem; font-size: 0.875rem; }
+}
+
+/* Hero layout: sign and place card side by side on the ledge, so the card never hangs off the page */
+@media (min-width: 60rem) {
+  .welcome-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16.5rem;
+    gap: clamp(1.75rem, 1rem + 2vw, 3rem);
+    align-items: end;
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+  .placecard { position: relative; right: auto; bottom: auto; width: auto; margin: 0; }
+}
+.placecard .kicker { letter-spacing: 0.14em; }
+.placecard-name { font-size: clamp(1.8rem, 1.55rem + 0.7vw, 2.1rem); }
+.proto-bar fieldset { gap: 0.25rem 0.75rem; }

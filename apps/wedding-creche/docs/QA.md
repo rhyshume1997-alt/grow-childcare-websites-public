@@ -202,12 +202,111 @@ Every gate was rerun afterwards:
 - Impeccable 25/25, at most 4 findings, 0 errors;
 - copy lint, SEO, safety and ownership clean.
 
+## Update: visual revision requested by the owner (29 November 2026)
+
+Fonts and palette are **owner proposals, not client approved**. Functionality, page structure and the stationery concept are unchanged.
+
+### Typography
+- **Calligraphy (Pinyon Script)** stays for signature lines and stationery details:
+  - the hero headline and the place card;
+  - "Seating plan" and the seat names;
+  - Polaroid captions;
+  - "Kindly reply", the RSVP heading and the thank-you.
+- **Cormorant Garamond** (500 to 600) for section, page, panel, step and comparison headings.
+- **Lora** for running text, navigation, labels, buttons and form controls.
+
+Both fonts are SIL OFL 1.1, self-hosted with their licence files (`ASSET-LICENCES.md`). DM Sans is removed.
+
+A specimen was rendered at 360 and 1440 before choosing:
+- Lora reads very well at 16 to 17px on a phone.
+- Cormorant is thin at small sizes, so it's never used below about 21px or for running text.
+
+### Palette
+Ivory `#F9F4EC`, dusty blush `#E9C9BC`, muted rose `#C99F8A`, soft sage `#929984` and deep cocoa `#493B35`, plus derived paper shades:
+- cream bands `#F3EBE0`;
+- blush bands `#F5E4DC`;
+- linen table `#EFE2D6`;
+- stationery `#FFFCF8`.
+
+Primary buttons are cocoa. Sage is decoration only (thistle, a team placeholder, one Polaroid).
+
+Contrast, measured with the WCAG formula:
+
+| Colour | Contrast across paper surfaces | Use |
+|---|---|---|
+| Cocoa text | 8.4 to 10.7:1 | Main text |
+| Secondary text `#6E5D55` | 4.9 to 6.3:1 | Secondary text (not used on blush) |
+| Label rose `#8A5745` | 4.7 to 6:1 | Small labels |
+| Field borders `#8C7A71` | 4.1:1 on white | Form inputs |
+| Muted rose | about 2:1 | Decorative only |
+| Soft sage | about 2.7:1 | Decorative only |
+
+### Hero
+- The sign is smaller: the headline was capped at 6.2rem and is now 4.6rem, with tighter padding.
+- The sign and The Little Guest Experience place card now stand side by side on a linen ledge (a table runner), both resting on the same surface.
+- The place card is upright with its back panel visible above the fold, like a real tent card, rather than a rotated floating card.
+- Measured, with the service description and primary button visible without scrolling at every size:
+
+| Screen | Primary button bottom | Viewport height |
+|---|---|---|
+| 960×700 | 563px | 700px |
+| 1024×768 | 567px | 768px |
+| 1280×720 | 598px | 720px |
+| 1366×768 | 606px | 768px |
+| 1440×900 | 608px | 900px |
+| 1920×1080 | 613px | 1080px |
+
+  The place card is also fully visible at every desktop size above, and nothing overflows.
+
+### Mobile enquiry form
+- `tests/form-widths.mjs` (also in the app tests) measures every control at 320, 360, 390, 430 and 768. That's inputs, the date control, the select, the textarea and the reveal field, on `/enquire` and on the home RSVP card. Every control now shares one left and one right edge, and nothing overflows.
+- The same check on the **previous build** (Chromium) showed equal control widths there too. Its only fault was a 12 to 13px page overflow at 320, caused by the header.
+- The box that looked wider was most likely iOS Safari's native date control, which has an intrinsic minimum width. WebKit isn't installed in this environment, so that can't be reproduced here. The fix uses the standard approach: no native appearance, `min-width: 0`, full width, the value aligned left, and `min-width: 0` on every fieldset and field. **It needs confirming on a real iPhone.**
+- Tick-box groups were breaking words ("Ceremon/y") at 320. They now size their columns from a readable minimum: one column at 320 and 360, two at 390 and 430, four at 768. No word is broken mid-way.
+- No overflow clipping was used to hide anything.
+
+### Lanyards and badges
+This site has no lanyards; the lanyard component belongs to the CASS site. The badges here (the "Seated" mark and the fact flags) were checked on phones, with no overflow at 320.
+
+### Review views (prototype bar)
+- **Annotated** is the default, because the standards require visible flags in previews.
+- **Clean** hides the individual status flags so the composition can be judged. The flags, the `data-verify` markers and the register stay in the page.
+- **Notes** outlines every item still to confirm.
+- `?view=clean` opens a view directly.
+
+### Evidence after the revision
+
+| Check | Result |
+|---|---|
+| Unit tests | 31/31 |
+| `pnpm check` | Copy 0/0, SEO 0 failures across all three sites, safety 17/17 |
+| Shared end-to-end | 40/40 |
+| App tests | 21 pass (new: the clean view, form widths at 5 sizes, and the hero fold at 3 desktop sizes) |
+| Impeccable | 25/25, at most 4 findings, 0 errors |
+| Ownership against `main` | Clean |
+
+Lighthouse on mobile:
+
+| Page | Simulated | DevTools-throttled |
+|---|---|---|
+| Home | 99, LCP 2.0 s | 96, LCP 2.2 s |
+| Our childcare | 99, LCP 2.0 s | 96, LCP 2.2 s |
+| Enquire | 91, LCP 3.3 s (the known simulation artefact) | 97, LCP 2.1 s |
+
+Every page scores 100 for accessibility and best practices, with CLS 0 and TBT 0.
+
+Screenshots in `docs/screenshots/`:
+- every page at 360, 390, 768, 1440 and 1920;
+- the home and enquiry pages, plus the form fields, at 320 and 430;
+- the clean view at 390 and 1440 (`clean-*.jpg`);
+- the form states.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.
 - **Real performance on a production host:** nothing is deployed. The lab numbers are above.
 - **A screen reader pass:** VoiceOver on iOS and macOS, and NVDA on Windows, on the seating board and the RSVP form. This needs a person. The accessibility-tree snapshots in `evidence/aria/` show what those tools will be given.
-- **A real device check:** emulated phones only so far, at 360 and 390, plus iPhone 13 touch emulation.
+- **A real device check:** emulated phones only so far (320 to 430, plus iPhone 13 touch emulation). Above all, confirm on a real iPhone that the date field now matches the other fields' width.
 - **Creative master (05):** couldn't be exported, according to the owner. The visual direction follows the brief.
 - **Conflicts X1, X2 and X6:** owner decisions, all documented in `docs/SEO.md`.
 - **Grow wedding-overlap keyword split:** not agreed. It's the lead's decision through `docs/discovery/grow/wedding-overlap.md`.

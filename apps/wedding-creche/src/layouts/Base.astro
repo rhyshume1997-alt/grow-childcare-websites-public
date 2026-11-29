@@ -21,7 +21,8 @@ const current = (href: string) => (path === href ? 'page' : undefined);
     <meta name="theme-color" content="#fbf7f0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/pinyon-script-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans-opsz-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lora-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond-wght.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -30,7 +31,12 @@ const current = (href: string) => (path === href ? 'page' : undefined);
     <aside class="proto-bar" aria-label="Prototype notice">
       <div class="wrap">
         <p><strong>Private prototype.</strong> Draft copy for client approval.<span class="proto-more"> Enquiries are simulated and nothing is sent.</span></p>
-        <label><input type="checkbox" data-review-toggle /> Show what still needs confirming</label>
+        <fieldset class="view-switch">
+          <legend>Review view:</legend>
+          <label class="view-option"><input type="radio" name="review-view" value="annotated" data-view-option checked /> Annotated</label>
+          <label class="view-option"><input type="radio" name="review-view" value="clean" data-view-option /> Clean</label>
+          <label class="view-option"><input type="radio" name="review-view" value="notes" data-view-option /> Notes</label>
+        </fieldset>
       </div>
     </aside>
 
@@ -97,18 +103,25 @@ const current = (href: string) => (path === href ? 'page' : undefined);
       stuck(); window.addEventListener('scroll', stuck, { passive: true });
     </script>
     <script is:inline>
-      // Prototype only: outline everything marked data-verify. ?review=1 turns it on from a link.
+      // Prototype only. Three review views:
+      //   annotated (default) shows every fact's status flag, as the standards require for previews;
+      //   clean hides the flags so the composition can be judged (the register stays in the page);
+      //   notes adds the outlined data-verify notes. ?view=clean or ?view=notes opens a view from a link.
       (function () {
-        var KEY = 'wcs-review', root = document.documentElement;
-        function set(on) {
-          root.classList.toggle('review', on);
-          try { sessionStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
-          document.querySelectorAll('[data-review-toggle]').forEach(function (c) { c.checked = on; });
+        var KEY = 'wcs-view', root = document.documentElement, VIEWS = ['annotated', 'clean', 'notes'];
+        function set(v) {
+          if (VIEWS.indexOf(v) < 0) v = 'annotated';
+          root.setAttribute('data-view', v);
+          root.classList.toggle('review', v === 'notes');
+          try { sessionStorage.setItem(KEY, v); } catch (e) {}
+          document.querySelectorAll('[data-view-option]').forEach(function (r) { r.checked = r.value === v; });
         }
-        var start = /[?&]review=1\b/.test(location.search);
-        try { start = start || sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-        set(start);
-        document.querySelectorAll('[data-review-toggle]').forEach(function (c) { c.addEventListener('change', function () { set(c.checked); }); });
+        var m = /[?&]view=(annotated|clean|notes)\b/.exec(location.search);
+        var start = m ? m[1] : null;
+        if (!start && /[?&]review=1\b/.test(location.search)) start = 'notes';
+        try { start = start || sessionStorage.getItem(KEY); } catch (e) {}
+        set(start || 'annotated');
+        document.querySelectorAll('[data-view-option]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) set(r.value); }); });
       })();
     </script>
   </body>

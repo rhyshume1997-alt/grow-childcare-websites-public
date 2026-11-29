@@ -1,0 +1,102 @@
+[
+ {
+  "width": 320,
+  "page": "/enquire",
+  "controls": 8,
+  "width_px": [
+   232
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 320,
+  "page": "/",
+  "controls": 4,
+  "width_px": [
+   227
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 360,
+  "page": "/enquire",
+  "controls": 8,
+  "width_px": [
+   270
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 360,
+  "page": "/",
+  "controls": 4,
+  "width_px": [
+   263
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 390,
+  "page": "/enquire",
+  "controls": 8,
+  "width_px": [
+   299
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 390,
+  "page": "/",
+  "controls": 4,
+  "width_px": [
+   290
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 430,
+  "page": "/enquire",
+  "controls": 8,
+  "width_px": [
+   337
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 430,
+  "page": "/",
+  "controls": 4,
+  "width_px": [
+   326
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 768,
+  "page": "/enquire",
+  "controls": 8,
+  "width_px": [
+   605
+  ],
+  "ok": true,
+  "problems": []
+ },
+ {
+  "width": 768,
+  "page": "/",
+  "controls": 4,
+  "width_px": [
+   496
+  ],
+  "ok": true,
+  "problems": []
+ }
+]

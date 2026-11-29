@@ -137,3 +137,59 @@ test('the form never asks for medical, support or safeguarding details, or child
   const fields = await page.locator('form[data-simulated-enquiry] [name]').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
   for (const n of fields) expect(n).not.toMatch(/medical|medication|allerg|diagnosis|support|asn|safeguard|child_name|dob/i);
 });
+
+test('clean review view hides the status flags but keeps them, and the register markers, in the page', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/?view=clean');
+  await expect(page.locator('html')).toHaveAttribute('data-view', 'clean');
+  const flags = page.locator('.fact-flag');
+  expect(await flags.count()).toBeGreaterThan(0);
+  await expect(flags.first()).toBeHidden();
+  await page.getByLabel('Annotated').check();
+  await expect(flags.first()).toBeVisible();
+  await page.getByLabel('Notes').check();
+  await expect(page.locator('html')).toHaveClass(/review/);
+});
+
+for (const width of [320, 360, 390, 430, 768]) {
+  test(`enquiry form at ${width}px: every control shares one width and edge, nothing overflows`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'desktop', 'sizes are set explicitly');
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    for (const path of ['/enquire', '/']) {
+      await page.goto(path);
+      const form = page.locator('form[data-simulated-enquiry]');
+      await form.scrollIntoViewIfNeeded();
+      await expect(form).toHaveAttribute('data-hydrated', 'true');
+      if (path === '/enquire') await form.getByLabel("We haven't fixed a date yet").check();
+      const r = await page.evaluate(() => {
+        const f = document.querySelector('form[data-simulated-enquiry]');
+        const body = f.querySelector('.form-body').getBoundingClientRect();
+        const c = [...f.querySelectorAll('.input')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect());
+        return { lefts: [...new Set(c.map((b) => Math.round(b.left)))], rights: [...new Set(c.map((b) => Math.round(b.right)))],
+          inside: c.every((b) => b.left >= body.left - 1 && b.right <= body.right + 1), n: c.length,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      expect(r.n, `${path} controls`).toBeGreaterThan(3);
+      expect(r.lefts, `${path} left edges`).toHaveLength(1);
+      expect(r.rights, `${path} right edges`).toHaveLength(1);
+      expect(r.inside, `${path} controls inside the form`).toBe(true);
+      expect(r.overflow, `${path} page overflow`).toBeLessThanOrEqual(0);
+    }
+    await ctx.close();
+  });
+}
+
+for (const [w, h] of [[1280, 720], [1366, 768], [1440, 900]]) {
+  test(`hero at ${w}x${h}: service description and primary enquiry action visible without scrolling`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'desktop');
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    for (const sel of ['.sign .lede', '.sign-actions .btn']) {
+      const b = await page.locator(sel).first().boundingBox();
+      expect(b.y + b.height, sel).toBeLessThanOrEqual(h);
+    }
+    await ctx.close();
+  });
+}

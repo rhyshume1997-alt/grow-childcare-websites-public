@@ -46,7 +46,35 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   await p.click('#seat-table'); await p.waitForTimeout(500);
   await p.evaluate(() => { const r = document.querySelector('.board').getBoundingClientRect(); scrollBy(0, r.top - 80); });
   await p.waitForTimeout(300); await shot('seating-selected');
-  await p.goto(BASE + '/?review=1', { waitUntil: 'networkidle' }); await p.waitForTimeout(200); await shot('review-mode');
+  await p.goto(BASE + '/?view=notes', { waitUntil: 'networkidle' }); await p.waitForTimeout(200); await shot('review-notes');
+  await ctx.close();
+}
+// extra widths for the enquiry form (320 and 430), and the clean review view
+for (const [w, h] of [[320, 640], [430, 932]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-GB' });
+  const p = await ctx.newPage();
+  for (const [k, u] of [['home', '/'], ['enquire', '/enquire']]) {
+    await p.goto(BASE + u, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+    await p.screenshot({ path: path.join(OUT, `${k}-${w}.jpg`), type: 'jpeg', quality: 80 });
+  }
+  await p.goto(BASE + '/enquire', { waitUntil: 'networkidle' });
+  await p.locator('form[data-hydrated="true"]').waitFor();
+  await p.getByLabel("We haven't fixed a date yet").check();
+  await p.locator('.form-body').screenshot({ path: path.join(OUT, `enquire-form-fields-${w}.jpg`), type: 'jpeg', quality: 80 });
+  await ctx.close();
+}
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-GB' });
+  const p = await ctx.newPage();
+  for (const [k, u] of [['home', '/?view=clean'], ['our-childcare', '/our-childcare?view=clean'], ['enquire', '/enquire?view=clean']]) {
+    await p.goto(BASE + u, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+    await p.screenshot({ path: path.join(OUT, `clean-${k}-${w}.jpg`), type: 'jpeg', quality: 80 });
+    if (k === 'home') {
+      await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); });
+      await p.waitForTimeout(900);
+      await p.screenshot({ path: path.join(OUT, `clean-home-${w}-full.jpg`), type: 'jpeg', quality: 75, fullPage: true });
+    }
+  }
   await ctx.close();
 }
 await b.close();
