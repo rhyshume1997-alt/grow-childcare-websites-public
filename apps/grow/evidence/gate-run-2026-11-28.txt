@@ -1,0 +1,27 @@
+23:59:58 [build] Complete!
+done
+== unit
+# tests 30
+# pass 30
+# fail 0
+== facts
+facts: 51 total { unverified: 25, missing: 8, proposed: 9, held_back: 3, conflict: 6 }
+production readiness: 0/51 verified. A production build will fail while any rendered fact is not verified.
+== copy
+copy lint: 0 errors, 0 warnings
+== seo
+grow: checked 7 pages, 5 indexable (https://growchildcare.co.uk)
+seo check: 0 failures
+== shared e2e
+  40 passed (16.7s)
+== grow e2e
+  2 skipped
+  30 passed (6.8s)
+== impeccable
+> grow-childcare-websites@ gate:impeccable /home/user/grow-childcare-websites
+impeccable gate: 35/35 page-viewport checks pass
+== safety
+impeccable safety: 15/15 checks pass
+== production guard (must FAIL)
+00:03:38   ├─ /404.html00:03:38 [ERROR] Error: Production build blocked: fact "grow.address" is unverified, not verified. Source: live Grow home page contact section. Postcode not shown.
+00:03:38 [ERROR] [build] Caught error rendering /404: Error: Production build blocked: fact "grow.address" is unverified, not verified. Source: live Grow home page contact section. Postcode not shown.

@@ -1,25 +1,53 @@
 ---
-// Scaffold home page. The Grow builder replaces this content. Keep: one h1, SeoHead via Base, facts via <Fact>.
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
-import EnquiryForm from '../components/EnquiryForm.tsx';
-import { loadRouting } from '@grow/enquiry/routing';
+import ServiceList from '../components/ServiceList.astro';
+import AboutGlance from '../components/AboutGlance.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SERVICES } from '../data/services.mjs';
 import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
-const table = loadRouting(SITE_KEY);
-const routeOptions = null;
+const site = getSite(SITE_KEY);
+const arrow = 'M4 10h11M11 5l5 5-5 5';
 ---
-<Base path="/" title="Grow Childcare | Scaffold" description="Private scaffold for the Grow Childcare prototype. Not a public page." jsonLd={[jsonld.webSite(SITE_KEY)]}>
-  <h1>Grow Childcare scaffold</h1>
-  <p class="notice">This is the shared technical scaffold, not a design. The Grow builder owns the visual identity and content from here. Every fact below comes from the facts register and shows its status.</p>
-  <h2>Facts register sample</h2>
-  <dl class="facts">
-      <dt>Parent brand role</dt><dd><Fact path="grow.role_as_parent_brand" /></dd>
-      <dt>Current site positioning</dt><dd><Fact path="grow.current_positioning" /></dd>
-      <dt>Established</dt><dd><Fact path="grow.established" /></dd>
-      <dt>Credential claims on the current site</dt><dd><Fact path="grow.credential_claims" /></dd>
-  </dl>
-  <h2 id="enquire">Enquire</h2>
-  <p data-contact-fallback>Contact: <Fact path="grow.email" /> · <Fact path="grow.phone" /></p>
-  <EnquiryForm client:visible table={table} routeOptions={routeOptions} />
+<Base path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
+      <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
+      <ul class="routes" aria-label="Choose a service">
+        {SERVICES.map((s, i) => (
+          <li><a class={`btn${i === 0 ? '' : ' btn--ghost'}`} href={s.routeHref} data-cross-site={s.siteKey}>{s.label}
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Our services</h2>
+        <p>Each service has its own website, so you can go straight to the one you need.</p>
+      </div>
+      <ServiceList />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="about-h">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="about-h">About Grow</h2>
+        <p>Grow Childcare is the name that brings our childcare services together. <span class="draft">Draft</span></p>
+        <p>We keep things simple. Tell us what you need and we'll point you to the right people.</p>
+        <p><a href="/about">Read more about Grow</a></p>
+      </div>
+      <AboutGlance />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap"><ContactSection /></div>
+  </section>
 </Base>

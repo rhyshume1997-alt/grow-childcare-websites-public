@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import AboutGlance from '../components/AboutGlance.astro';
+import { SERVICES } from '../data/services.mjs';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../site.mjs';
+const site = getSite(SITE_KEY);
+---
+<Base path="/about" title="About Grow Childcare | Our story and services" description="Who Grow Childcare is and how our services fit together. A short introduction." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name })]}>
+  <section class="page-head"><div class="wrap">
+    <h1>About Grow Childcare</h1>
+    <p class="lede">Grow Childcare is the name that brings our childcare services together. <span class="draft">Draft</span></p>
+  </div></section>
+  <section class="band"><div class="wrap split">
+    <div class="prose">
+      <h2>Who are we?</h2>
+      <p>We look after children, and we've built our services around how families actually live. <span class="draft">Draft</span></p>
+      <p>Today that means {SERVICES.map((s) => s.label.toLowerCase()).join(' and ')}. Each has its own team and its own website.</p>
+      <h2 style="margin-top:2.5rem">Why are there separate websites?</h2>
+      <p>Because the services are different. A parent looking for after school care needs different answers from a couple planning a wedding. So we send you straight to the right one.</p>
+      <p><a href="/our-services">See our services</a> or <a href="/contact">get in touch</a>.</p>
+    </div>
+    <AboutGlance />
+  </div></section>
+</Base>

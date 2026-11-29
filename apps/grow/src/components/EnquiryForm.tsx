@@ -5,16 +5,23 @@ import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
 import { track } from '@grow/analytics';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
-type Props = { table: Table; routeOptions: [string, string][] | null };
+type Nudge = { text: string; href: string | null; linkLabel: string };
+type Props = { table: Table; routeOptions: [string, string][] | null; nudges?: Record<string, Nudge> };
 
-export default function EnquiryForm({ table, routeOptions }: Props) {
+export default function EnquiryForm({ table, routeOptions, nudges = {} }: Props) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<string | null>(null);
   const started = useRef(false);
+  const [route, setRoute] = useState(table.default);
   function onFirstInput() { if (!started.current) { started.current = true; track('enquiry_started', { site: table.site }); } }
-  useEffect(() => { formRef.current?.setAttribute('data-hydrated', 'true'); }, []);
+  useEffect(() => {
+    // /contact?topic=wedding opens the form with that route chosen.
+    const topic = new URLSearchParams(window.location.search).get('topic');
+    if (topic && table.routes[topic]) setRoute(topic);
+    formRef.current?.setAttribute('data-hydrated', 'true');
+  }, []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -52,9 +59,15 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
       {routeOptions && (
         <div>
           <label htmlFor={`${id}-route`}>Which service is this about?</label>
-          <select id={`${id}-route`} name="route" defaultValue={table.default} onChange={(e) => track('service_selected', { site: table.site, route: e.currentTarget.value })}>
+          <select id={`${id}-route`} name="route" value={route} aria-describedby={nudges[route] ? `${id}-nudge` : undefined} onChange={(e) => { setRoute(e.currentTarget.value); track('service_selected', { site: table.site, route: e.currentTarget.value }); }}>
             {routeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
+          {nudges[route] && (
+            <p className="nudge" id={`${id}-nudge`} data-route-nudge={route}>
+              {nudges[route].text}{' '}
+              {nudges[route].href && <a href={nudges[route].href!} onClick={() => track('sister_link_clicked', { to: route })}>{nudges[route].linkLabel}</a>}
+            </p>
+          )}
         </div>
       )}
       <div>
