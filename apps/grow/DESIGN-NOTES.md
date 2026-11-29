@@ -1,87 +1,106 @@
-# Grow: design notes (revision 2, 2026-11-29)
+# Grow: design notes (creative revision 3, 2026-11-29)
 
-Brief from the owner, drafted in the Lesley Manson chat: Grow is the parent brand, so it should be the most **established, sophisticated and understated** of the three sites, compact and professional. Fonts and palette below are **proposals, not client approved**.
+Brief (owner, drafted in the Lesley Manson chat): Grow is the parent brand, so it should feel **elegant and established, warm, personal and down to earth**. It must not read as AI generated: no generic templates, stock icons, gradient blobs or vague marketing lines. **Fonts and palette are proposals, not client approved.** Functionality, service links, enquiry behaviour and SEO foundations are unchanged.
 
-## Typography
+## What I inspected first
 
-### What I inspected first (the live Grow site, captured 2026-11-28)
+The revision 2 build (Libre Baskerville headings, Spectral text, chalk hero, two framed panels), the live Grow site's typography (see below), and the source pack's creative, SEO and attention guidance. I kept everything that worked (the simulated enquiry, the service data, the facts register, JSON-LD, sitemap and robots, the tests) and rebuilt the visual layer.
 
-The client said she likes the original Grow font, so I mapped which face the current page uses for what (from `docs/discovery/grow/evidence/live-snapshot-2026-11-28/home.html`):
+## Typography: compared before choosing
 
-| Face | Where the current site uses it |
+Full write-up with measurements, licences and screenshots: `evidence/type-comparison/README.md`.
+
+- **Original brand type.** The live Grow site sets its **"Grow Childcare" wordmark in Libre Baskerville**, its old H1 in Italiana, section headings in Gentium Basic and body in Quicksand (the rounded sans, now removed). Lesley said she likes the original, so Libre Baskerville was the baseline.
+- **Compared** on real site copy at real sizes, on evergreen and chalk, desktop and mobile: Libre Baskerville, Libre Caslon Display, Baskervville and Instrument Serif for headings, over Spectral. Then Spectral, Newsreader, Source Serif 4 and Source Sans 3 for text.
+- **Chosen:**
+  - **Headings: Baskervville** (regular and italic). Warmer and lighter than Libre Baskerville, a true italic, and it holds up at 20 px on mobile.
+  - **Wordmark: Libre Baskerville**, in the header only. It keeps the original brand face Lesley likes. One CSS variable swaps it.
+  - **Text, navigation and buttons: Spectral** (400, 500, 400 italic).
+- **Rejected:** Instrument Serif (the condensed display serif now common on generated sites, and cramped at small sizes), Libre Caslon Display (beautiful at headline size, spindly at 20 px, no real italic).
+- **No bold anywhere.** Headings are weight 400. The heaviest weight in use is 500. A test checks every page. No rounded or playful lettering loads (a test lists the loaded font families).
+- **Licences:** all SIL OFL 1.1, self-hosted from `@fontsource`, no third-party request. Recorded in `ASSET-LICENCES.md`.
+- **Loading:** six woff2 files, about 122 KB, `font-display: swap`. The five used above the fold are preloaded. Layout shift is 0.000 on every page.
+- **Mobile readability:** 18 px body, 20 px smallest heading, nothing running below 15 px. Measured x-heights are in the comparison.
+
+## Colour and sections
+
+The five proposed colours, used with stronger steps between sections: **deep evergreen** (header, hero, the Wedding Crèche band, footer), **chalk** (services head, the CASS band), **pale eucalyptus** (About), **botanical green** (the contact and enquiry section), with **sage** for hairlines and labels on the dark ground.
+
+| Pair | Contrast |
 |---|---|
-| **Libre Baskerville** | The **"Grow Childcare" wordmark** in the header and hero, and the "More" and "Learn More" links |
-| Italiana | The old H1, "Bespoke childcare services for weddings and events" |
-| Gentium Basic | Section headings ("About Us", "What we do") |
-| Quicksand (rounded sans) | Body text and the price list |
-| Cabin, Sofia | Loaded, with no visible use found |
+| Evergreen on chalk | 11.0:1 |
+| Chalk on evergreen | 11.0:1 |
+| Evergreen on eucalyptus | 9.3:1 |
+| Chalk on botanical green | 5.2:1 |
+| Sage on evergreen (labels) | 5.4:1 |
+| Botanical green on eucalyptus | 4.4:1, so **never used for text there** |
 
-### Decision
+**Texture.** A very faint paper grain on the dark, green and eucalyptus sections (SVG noise, about 1 KB). Two things I learned:
 
-- **Headings and the wordmark: Libre Baskerville.** It is the face the original brand already uses for its own name, so this is a return to the original, not a new choice. Likely the font she means. It is still **to confirm with Lesley**.
-- **Text, navigation and buttons: Spectral** (proposed in the brief, not on the current site). It pairs well with Libre Baskerville: lighter, more even colour, good at reading sizes, with a real italic. I used its italic for the lede and for Wedding Crèche Scotland's heading.
-- **Removed:** Quicksand (the rounded sans, as asked) and Italiana. Gentium Basic is not used. Spectral covers its job.
-- Sizes: body 18 px at 1.65 line height, H1 up to about 66 px at 1.13, natural proportions, no letter-spaced capitals on long text.
-- Licences: both are **SIL Open Font Licence 1.1** (copyright files checked in `node_modules/@fontsource/*/LICENSE`), self-hosted from `@fontsource`, no Google Fonts request. Commercial use and self-hosting are allowed. Recorded in `ASSET-LICENCES.md`.
-- Four faces are **preloaded** (Libre Baskerville 400, Spectral 400, 500 and 400 italic) so text does not reflow when they arrive. Lighthouse caught a layout-shift regression without this (see `TEST-EVIDENCE.md`).
+1. **Colour of the fibres matters for contrast.** Light fibres on the green section lowered chalk text from 5.2:1 to 4.45:1 (Impeccable's pixel-sampling detector caught what axe's flat-colour check could not). The green section now uses dark fibres.
+2. **It must not be a background image.** Lighthouse showed mobile LCP rising from 1.2 s to 2.3 s (Contact 3.2 s), and named the *section* as the LCP element. A large `background-image` becomes an LCP candidate, and the noise was slow to paint. A pseudo-element did not help (its image is attributed to the section). Using the same noise as a **CSS mask**, coloured by the section, fixed it: **LCP equals FCP on every page again**.
 
-## Palette (proposed)
+No gradients are used for decoration (a test checks that only the one-pixel nav underline uses one), and no pill shapes (a test checks every control's radius is 3 px or less).
 
-| Token | Value | Use |
-|---|---|---|
-| Warm chalk | `#FAF7F0` | Page background |
-| Pale eucalyptus | `#E4E6D5` | Alternate sections, the CASS window |
-| Muted sage | `#A8B49B` | Hairlines and ornament only |
-| Botanical green | `#536F59` | Control borders, labels on chalk, hover fills |
-| Deep evergreen | `#233D32` | Text, primary buttons, the Wedding panel, the footer |
+## The growing plant (signature interaction)
 
-Measured contrast: evergreen on chalk **11.0:1**, evergreen on eucalyptus **9.3:1**, chalk on evergreen **11.0:1**, botanical green on chalk **5.2:1**, sage on evergreen **5.4:1**. Two limits follow from the numbers. Botanical green on eucalyptus is **4.4:1**, under 4.5, so it never carries text there (I changed link hover to a thicker underline for that reason). Sage on chalk is **2.0:1**, so it is decoration only.
+A bespoke botanical engraving, generated in code (`lib/botanical.mjs`, rendered by `lib/plant-svg.mjs`). Fine lines, tapered double-line stems with cross hatching, leaves with a midrib, veins and shading, five-petal blossoms with stamens. Curved, asymmetric branches, secondary twigs and an opposite leaf pair for rhythm. It does not read as an org chart: one stem divides organically and the two branches have different foliage.
 
-Sections alternate chalk and eucalyptus, with the evergreen footer closing the page. The differences are deliberately small.
+**Sequence** (one run, about 3.9 s, no loop; times from the generator for the two services):
 
-## The hero drawing
+| Time | What happens |
+|---|---|
+| 0.00 s | A small almond **seed** appears, with a few fine lines of soil |
+| 0.35 to 1.55 s | A **stem** grows up from the seed |
+| 1.15 to 2.55 s | The **left branch** (Clarkston After School Service) grows out |
+| 1.37 to 2.77 s | The **right branch** (Wedding Crèche Scotland) grows out, staggered behind it |
+| 1.5 to 2.8 s | **Twigs** start from each branch as it passes them |
+| from 1.6 s | **Each leaf unfolds** (scale and rotation from folded against the stem) at the moment the stem reaches it. Not a fade |
+| about 2.4 to 3.6 s | **Blossoms** open petal by petal (90 ms apart), then the stamens |
+| 2.7 s and 2.9 s | The **printed labels** appear with their leader lines, last |
 
-- **A botanical engraving, drawn in code.** `lib/botanical.mjs` generates it at build time from the services list. Fine lines, tapered double-line stems with cross hatching, leaves with a midrib, veins and shading, blossoms with petals and stamens. No cartoon shapes, no icons.
-- **One branch per service.** The left branch carries broad leaves (Clarkston After School Service). The right carries slender leaves, blossoms and buds (Wedding Crèche Scotland). Adding a service adds a branch, and `motif` in `src/data/services.mjs` picks its foliage.
-- **Opaque leaf fills** so overlapping leaves sit in front of one another, as in an engraving. Veins are sized to the leaf's width at each point so none poke through the edge (found and fixed at 2× zoom).
-- **Animation.** It grows once, on first view, in about three seconds: the trunk rises, the branches draw, then leaves and blossoms unfold in order. Stems use stroke-dash drawing. Leaves use opacity and a small scale. Frames: `evidence/screenshots/growth/`.
-- **Without motion** it is the finished drawing. Reduced motion and no JavaScript both show it complete, with no animation running. These are tested.
-- **Never gates the links.** The service links are plain HTML in the first screen, independent of the drawing. The drawing is `aria-hidden`.
-- **Desktop:** in the empty right half of the hero. **Mobile:** recomposed under the headline and links, sized so that at 360 by 800 and 390 by 844 the headline, both service links and the whole drawing are in the first screen with no scrolling (tested).
+The finished plant then stays as a permanent part of the hero.
 
-## Buttons
+- **Lightweight.** Plain SVG: stroke-dash drawing for stems and leaders, transforms and opacity for leaves, petals and seed. No library, no extra dependency, no 3D. It starts when the hero is visible and never delays content or links.
+- **Does not hurt LCP.** Lighthouse: LCP equals FCP on all 12 runs (see `TEST-EVIDENCE.md`).
+- **Reduced motion, or no JavaScript, shows the finished plant at once**, including the labels. Recorded and tested.
+- **Printed labels.** Plate-style captions above each tip with a numeral and a fine leader: "i Clarkston After School Service", "ii Wedding Crèche Scotland". They are pointer-only links (`tabindex="-1"`, inside an `aria-hidden` plant). **The two conventional service links stay visible, keyboard reachable and independent**, in the first screen of HTML.
+- **Discreet interaction.** Hovering or focusing a hero service link thickens its branch and brightens its label and leader (and the other way round). Pointer and keyboard.
+- **Room for more services.** One branch and one label per service, from `src/data/services.mjs`. Labels are laid out in rows so they never overlap, and the canvas grows headroom as needed. Tested for 1 to 6 services, and rendered for 3 and 4 (`evidence/screenshots/future-services-*.jpg`). The service bands alternate light and dark for any new service.
+- **Desktop:** the plant fills the empty right half of the hero. **Mobile:** the full animation is kept and the hero is recomposed. The plant sits directly beneath the two service links, labels above its tips, so headline, links and plant stay together. At 360 by 800 and 390 by 844 the headline, both links, the plant and its labels are all in the first screen with no scrolling (tested). The header also fits one row.
 
-Square corners (2 px) instead of pills, a 1 px border with a **second hairline set inside it**, Spectral 500 at 17 px, a fine 1.25 px arrow, and a quiet press at 98.5%. Primary is evergreen, secondary is outlined, and a light variant sits on the dark panel. On phones the hero links and the form button are full width, so they align with the form controls. Hover styles apply only to real hover devices.
-
-## Each sister business has its own look (a proposal)
+## Service sections: two presentations, not repeated cards
 
 | | Clarkston After School Service | Wedding Crèche Scotland |
 |---|---|---|
-| Panel | Chalk page, evergreen rule with a second fine rule inside (a ledger) | Deep evergreen, chalk type |
-| Window | Square, eucalyptus | Arched |
-| Heading | Libre Baskerville roman | Libre Baskerville italic |
+| Ground | Chalk | Deep evergreen with grain |
+| Structure | Window on the left, text right | Text left, **arched** window right |
+| Frame | Square, evergreen rule plus a second fine rule outside (a ledger) | Arch with a second arch inside |
+| Heading | Roman, numeral "i." | Italic, numeral "ii." |
 | Plant | Broad leaves | Slender leaves and blossoms |
-| Button | Outlined | Outlined in chalk |
 
-These are Grow's own treatment, driven by `theme` and `motif` in `src/data/services.mjs`. They are **not the sister sites' brands**. The CASS and Wedding Crèche builders own those identities, so these should be aligned with them before anything is shown to the client.
+The numerals echo the plate labels in the hero. These looks are **Grow's own proposals**. The sister sites' builders own their real identities, so they need aligning before client review.
 
-## Forms
+## Buttons and forms
 
-Every control has one width, one left edge, a minimum height of 48 px and a 17 px font, so iOS does not zoom. The select is restyled to match the inputs. The button is full width on phones. Tested at 360, 390, 768 and 1440.
+Square-cornered (2 px), a 1 px border with a **second hairline inside it**, Spectral 500, a fine 1.25 px arrow, a quiet 98.5% press. Colours follow the section: chalk on the dark grounds, evergreen on light. Hover applies only to real hover devices. The enquiry form sits on botanical green with paper-coloured fields. **Every control has one width, one left edge, a 48 px minimum height and 17 px text** at 360, 390, 768 and 1440, and the button is full width on phones (tested).
+
+## Copy
+
+Warm and plain, no new claims. Changes this round: "Grow Childcare is the name behind our childcare services" (was "brings together"), removed "its own team" wherever it appeared (unverified), and the contact line now says "Not sure which service you need? Just ask. We'd rather point you the right way than have you guess." Details and questions for Lesley: `COPY-REVIEW.md`. Business history, credentials and company relationships are **not published as fact**: they show as flagged placeholders or are held back, and the production build refuses to render unverified facts.
 
 ## Preserved
 
-SEO (titles, descriptions, canonicals, sitemap, robots, JSON-LD unchanged), the simulated enquiry and its analytics events, the service links, the facts register and its flags, and the private-prototype restrictions. `vercel.json` still sends `noindex` and keeps `main` deployments off. **Nothing has been deployed**, so there is no preview to protect yet. Deployment Protection must be on before any preview goes up.
+SEO (titles, descriptions, canonicals, sitemap, robots, JSON-LD), URLs, the simulated enquiry and analytics events, service links, the facts register and its flags, and the private-prototype restrictions. `vercel.json` still sends `noindex` and keeps `main` deployments off. **Nothing has been deployed**, so there is no preview yet. Deployment Protection must be on before any preview exists.
 
 ## Inspiration and licences
 
-- No third-party component, image or code is used. The drawing is generated code written for this project.
-- Motion, 21st.dev and Tobias Donadon remain **unreviewed** (the hosts return 403 from the sandbox allowlist, and the owner has decided to leave that blocked). I reviewed motion only against the local Emil Kowalski skill: strong ease-out, short press feedback, hover gated for touch, nothing animated that doesn't need it.
-- No animation library is installed.
+No third-party component, image or code is used. The plant is generated code written for this project. Motion, 21st.dev and Tobias Donadon remain **unreviewed** (the hosts are blocked and the owner has chosen to leave them blocked). No animation library is installed.
 
 ## Known limits
 
-- The service windows say "Approved photograph to come". Real, consented photographs are still needed.
+- Photo windows say "Approved photograph to come". Real, consented photographs are needed.
 - The wedding card has no outbound link until its domain exists.
 - The amber flags make the prototype busier than the finished site will be.
-- At tablet width (768) the hero stacks, with the drawing centred under the links.
+- The Impeccable detector's one remaining finding is `cream-palette` (see `EXCEPTIONS.md`).
+- At tablet width (640 to 895 px) the hero stacks, with the plant centred under the links.

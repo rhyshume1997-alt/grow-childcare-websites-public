@@ -18,8 +18,8 @@ try {
   save('01-header-and-nav', await page.locator('header.site').ariaSnapshot());
   save('02-hero-and-service-routes', await page.locator('section.hero').ariaSnapshot());
   save('03-service-sections', '# Each service is a list item with its own heading and link. The decorative drawings (aria-hidden) are absent from the tree.\n' + await page.locator('.service-list').ariaSnapshot());
-  const hidden = await page.evaluate(() => [...document.querySelectorAll('svg.plant')].map((s) => s.getAttribute('aria-hidden')));
-  save('03b-drawings-aria-hidden', `aria-hidden on every botanical drawing (hero plus one per service): ${hidden.join(', ')}`);
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-plant]')].map((s) => s.getAttribute('aria-hidden')));
+  save('03b-drawings-aria-hidden', `aria-hidden on every botanical drawing (the hero plant and one small plant per service): ${hidden.join(', ')}`);
   const form = page.locator('form[data-simulated-enquiry]');
   await form.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('form[data-simulated-enquiry]')?.dataset.hydrated === 'true');

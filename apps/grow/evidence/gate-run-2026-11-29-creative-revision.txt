@@ -1,0 +1,23 @@
+== build
+10:39:14 [build] Complete!
+== unit
+# tests 31
+# pass 31
+# fail 0
+== facts / copy / seo / impeccable safety
+production readiness: 0/140 verified. A production build will fail while any rendered fact is not ve
+copy lint: 0 errors, 0 warnings
+seo check: 0 failures
+impeccable safety: 17/17 checks pass
+== shared e2e (grow, five viewports)
+  40 passed (20.8s)
+== grow own tests
+  70 passed (34.9s)
+== impeccable detector
+> grow-childcare-websites@ gate:impeccable /home/user/grow-childcare-websites
+impeccable gate: 35/35 page-viewport checks pass
+== production guard (must fail)
+10:45:27   ├─ /404.html10:45:27 [ERROR] Error: Production build blocked: fact "grow.address" is unverified, not verified. Source: live Grow home p
+10:45:28 [build] Complete!
+== ownership
+branch grow/review-fixes: owner Grow Childcare builder, 84 files changed

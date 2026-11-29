@@ -11,7 +11,7 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 | `grow.legal_entity` and registered address | Footer, privacy notice and `Organization` markup | Footer, Privacy | 2026-11-29 |
 | `grow.privacy_notice` (approved text and controller) | The privacy page is a placeholder | Privacy | 2026-11-29 |
 | `grow.photography` (approved images, alt text, consent) | Every photo slot is a placeholder. No `og:image` yet | Home, Our services | 2026-11-29 |
-| `grow.typography_preference` (confirm Libre Baskerville headings, Spectral text, and the revised palette) | Revision 2 uses Libre Baskerville (the face the live site uses for its wordmark) and Spectral (proposed). Both and the palette are proposals, not client approved. The lead's register has `grow.typography_on_current_site` | Whole site | 2026-11-29 |
+| `grow.typography_preference` (confirm the headings, wordmark and text faces, and the palette) | Revision 3 uses Baskervville headings, **Libre Baskerville for the wordmark only** (the face the live site uses for its own name) and Spectral text, after a private comparison (`evidence/type-comparison/`). Fonts and palette are proposals, not client approved. The lead's register has `grow.typography_on_current_site` | Whole site | 2026-11-29 |
 | `grow.history_approved` (wording, year, evidence) | History is shown flagged as unverified | About | 2026-11-29 |
 | `grow.credentials_evidence` (insurer, disclosure process, SSSC) | Held back. Nothing shown | About | 2026-11-29 |
 | `grow.general_enquiry_owner` (who replies, and how quickly) | Contact copy makes no reply-time promise | Contact | 2026-11-29 |

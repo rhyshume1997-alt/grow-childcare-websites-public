@@ -1,6 +1,6 @@
 - main:
   - heading "Find the right service" [level=1]
-  - paragraph: Each service has its own team and its own website. Choose the one that fits.
+  - paragraph: Each service has its own website. Choose the one that fits.
   - list:
     - listitem:
       - figure "Approved photograph to come"

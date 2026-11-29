@@ -1,6 +1,6 @@
-# Grow: test evidence (revision 2, 2026-11-29, branch `grow/review-fixes`)
+# Grow: test evidence (creative revision 3, 2026-11-29, branch `grow/review-fixes`)
 
-Everything below was run locally against `apps/grow/dist`. Nothing was deployed and no request leaves the local server. Raw output of the final gate run: `evidence/gate-run-2026-11-29-redesign.txt`. Earlier rounds: `evidence/gate-run-2026-11-28.txt` and `evidence/gate-run-2026-11-29-review-fixes.txt`.
+Everything below was run locally against `apps/grow/dist`. Nothing was deployed and no request leaves the local server. Raw output of the final gate run: `evidence/gate-run-2026-11-29-creative-revision.txt`. Earlier rounds: `gate-run-2026-11-28.txt`, `gate-run-2026-11-29-review-fixes.txt`, `gate-run-2026-11-29-redesign.txt`.
 
 ## Gates on the final build
 
@@ -12,69 +12,78 @@ Everything below was run locally against `apps/grow/dist`. Nothing was deployed 
 | `pnpm check:seo grow` | 0 failures (7 pages, 5 indexable) |
 | `pnpm check:impeccable-safety` | 17 of 17 |
 | Shared e2e (`GROW_APP=grow`, five viewports) | 40 of 40: axe 0 serious or critical on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry, validation errors |
-| Grow app tests (`apps/grow/tests`) | 38 pass, 0 fail, 0 skipped |
-| `pnpm gate:impeccable` | 35 of 35. **At most 1 finding per page and viewport** (limit 7), 0 errors. The one finding everywhere is `cream-palette`, now the chalk and eucalyptus palette. Recorded in `EXCEPTIONS.md` and `docs/exceptions.md`. No ignores used |
+| Grow app tests (`apps/grow/tests`) | **70 pass, 0 fail, 0 skipped** (was 38) |
+| `pnpm gate:impeccable` (detector) | 35 of 35 page-viewport checks pass. **No page has more than 1 finding** (limit 7), 0 errors, raw and configured counts identical, no ignores. The only finding is `cream-palette`, on **19 of 35** (it was 35 of 35). The other 16 have none |
 | Production guard | **Fails as designed**: `Production build blocked: fact "grow.address" is unverified` |
 | `pnpm check:ownership origin/main` | Pass |
 
-## What the Grow tests prove
+**About Impeccable.** I ran the **detector** (`impeccable detect`) through the guard, at every page and viewport. Impeccable's critique and audit are agent skills that the CLI does not run, so **those were not run**, and I haven't described the detector as one. The overlay review in real Chrome is still a person's job (below).
 
-- **Hero, mobile:** at 360 by 800 and 390 by 844, both service links and the whole drawing sit inside the first screen, with no scrolling. **Hero, desktop:** the drawing is in the right half beside the copy.
-- **Animation:** a timeline sampled every 50 ms shows the stem starts undrawn, passes through partial states, ends complete, and does not replay after scrolling away and back. There are more than 20 leaves and blossoms. One drawn branch per service.
-- **Without motion:** under reduced motion, and with JavaScript off, the drawing is complete from the first frame, and `document.getAnimations()` is empty.
-- **Links never wait for the drawing.** Both hero routes are real links in the initial HTML and point where `data/services.mjs` says.
-- **Form controls** (name, email, select, message, button) share one width and one left edge at 360, 390, 768 and 1440, are at least 44 px tall, use at least 16 px text so iOS doesn't zoom, never overflow, and the button is full width on phones.
-- The route chooser, `?topic=` preselect, analytics (no personal data), simulated routing, no medical or CV fields, held-back claims never rendered, every unconfirmed fact flagged, no prices or wedding detail on Grow, JSON-LD limited to verified properties, robots and sitemap, page weight under 500 KB and layout shift under 0.1 (all carried over and still pass).
+## What the 70 Grow tests prove
+
+- **The plant grows in order.** Sampled every 30 ms from page load: a seed appears first, the stem finishes before the branches, the first leaf opens, and the printed labels appear last, all within about five seconds.
+- **Leaves unfold, they don't fade.** A leaf's transform is sampled through the run: it starts folded (thin), passes through partly open, rotates as it opens while fully opaque, and ends at full size.
+- **It animates once.** The stem starts undrawn, passes through partial states, finishes, and does not replay after scrolling away and back.
+- **Reduced motion and no JavaScript show the finished plant immediately**, with `document.getAnimations()` empty.
+- **Labels.** One per service, containing the service name, linked to the right place, pointer-only (`tabindex="-1"`), inside the plant, inside the `aria-hidden` box. The two conventional links are visible, not hidden from the keyboard, and in the initial HTML.
+- **Link and branch interaction.** Hovering a service link marks its label and thickens its branch (by at least 40%), and leaving clears it.
+- **Hero, mobile.** At 360 by 800 and 390 by 844, with no scrolling: both service links, the whole plant, every label (inside the screen edges), and the header navigation on one row.
+- **Hero, desktop.** The plant is in the right half beside the copy.
+- **Future services.** For 1 to 6 services: one branch and one label each, everything inside the canvas, labels never overlap, deterministic output, and a sprig has no seed or labels. **This test found a real flaw** (labels collided at 4 or more services), which I fixed.
+- **Typography.** Only Baskervville, Libre Baskerville and Spectral load, nothing is above weight 500 on any page, headings use Baskervville, the wordmark uses Libre Baskerville, text uses Spectral.
+- **Sections.** The four palette colours are all in use, no pill shapes (radius 3 px or less), no decorative gradients, and the two service bands are built differently (ledger window left on chalk, arch window right on evergreen).
+- **Form controls** share width and left edge at 360, 390, 768 and 1440, are at least 44 px tall, at least 16 px type, and the button is full width on phones.
+- Carried over and still passing: route chooser and `?topic=`, analytics with no personal data, simulated routing, no medical or CV fields, held-back claims never rendered, every unconfirmed fact flagged, no prices or wedding detail on Grow, JSON-LD limited to verified properties, robots and sitemap, page weight under 500 KB and layout shift under 0.1.
 
 ## Lighthouse 13.6.0 (lab data, not field data)
 
 Local build, headless Chromium, default mobile (simulated slow 4G, 4x CPU) and desktop presets. Each cell is mobile / desktop. Source: `evidence/lighthouse/summary.json`, plus full Home reports.
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP (ms) | TBT (ms) | CLS | Transfer |
-|---|---|---|---|---|---|---|---|---|
-| Home | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 1203 / 338 | 0 / 0 | 0.0 / 0.0 | 236 KB |
-| About | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 751 / 202 | 0 / 0 | 0.0 / 0.0 | 131 KB |
-| Our services | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 1051 / 284 | 0 / 0 | 0 / 0 | 199 KB |
-| Contact | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 751 / 263 | 0 / 0 | 0.0 / 0.0 | 359 KB |
-| Privacy | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 750 / 260 | 0 / 0 | 0.0 / 0.0 | 129 KB |
-| 404 | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 750 / 201 | 0 / 0 | 0.0 / 0.0 | 128 KB |
+| Page | Performance | Accessibility | Best practices | SEO | FCP (ms) | **LCP (ms)** | TBT (ms) | CLS | Transfer |
+|---|---|---|---|---|---|---|---|---|---|
+| Home | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 1203 / 322 | 1203 / 322 | 0 / 0 | 0 / 0 | 243 KB |
+| About | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 900 / 242 | 900 / 242 | 0 / 0 | 0 / 0 | 130 KB |
+| Our services | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 1051 / 335 | 1051 / 335 | 0 / 0 | 0.0 / 0 | 202 KB |
+| Contact | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 901 / 241 | 901 / 241 | 0 / 0 | 0 / 0 | 358 KB |
+| Privacy | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 901 / 257 | 901 / 257 | 0 / 0 | 0 / 0 | 129 KB |
+| 404 | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 901 / 245 | 901 / 245 | 0 / 0 | 0 / 0 | 128 KB |
 
+- **LCP equals FCP on every run.** The LCP element is the headline text, so the illustration and texture add nothing to LCP.
 - **SEO is 66 on every page for one reason: `is-crawlable`.** Previews are `noindex` on purpose. It must pass on a production build, which still needs to be run.
 - INP can't be measured in the lab. TBT of 0 is only a stand-in. **INP needs field data after launch.**
-- Home transfers 236 KB in the lab run (it was 69 KB before the redesign): the six web font files are about 130 KB, the HTML is 93 KB (mostly the markup for the three drawings) and the stylesheet is 13 KB. The local test server doesn't compress, so a real host would send less HTML. Contact is 359 KB because the form island loads React.
+- Home transfers 243 KB in the lab run: six font files about 122 KB, HTML about 100 KB (it carries three plants, uncompressed by the local test server, so a real host would send less) and the stylesheet. Contact is 358 KB because the form island loads React.
 
-## Regression found and fixed in this round
-
-Lighthouse on the first redesigned build showed **layout shift of 0.131 on About (mobile)**, above the 0.1 threshold, and blocking time of 126 ms on Home (mobile). The shifts were paragraphs reflowing as the wider web fonts replaced the fallback. Fix: preload the four above-the-fold font files. Re-run: **layout shift 0.000 and blocking time 0 on every page**.
-
-## Other fixes made in this round
+## Regressions and flaws found in this round (and fixed)
 
 | Found by | Problem | Fix |
 |---|---|---|
-| Close-up at 2x | Vein ticks poked past leaf outlines | Veins now stop inside the leaf's width at that point |
-| Close-up at 2x | Overlapping translucent leaves showed each other's lines through | Opaque fills, so later leaves sit in front |
-| Frame capture | First animation sketch (stroke-dash on a stretched SVG) drew broken dashes (earlier round) | Replaced, and the new drawing is sampled in a test |
-| Contrast calculation | Botanical green on eucalyptus is 4.4:1 | Never used for text there. Link hover is now a thicker underline |
-| Copy lint | SVG path strings read as copy | Generator moved out of `src/` (noted in `SHARED-REQUESTS.md`) |
-| Tablet screenshot | Drawing small at 768 | Scaled up between 640 and 895 px |
+| Looking at my own comparison | The first type-comparison screenshots were invalid: a quoting bug made every panel fall back to a sans | Regenerated. Noted in the comparison README |
+| Impeccable detector | Chalk text on the green section measured 4.45:1 (below 4.5) because light grain fibres lifted the green. Axe's flat-colour check passed it | The green section uses dark fibres |
+| **Lighthouse** | **Mobile LCP rose from 1.2 s to 2.3 s on Home and reached 3.2 s on Contact (score 93).** The LCP element was the section: the grain was a `background-image`, a candidate that was slow to paint | Grain is now a CSS mask. LCP equals FCP everywhere, scores 100. A pseudo-element alone did not fix it |
+| Tests (future services) | Labels collided at 4 or more services, and a top label touched the canvas edge | Row-based label layout using real heights, and automatic headroom |
+| Screenshots | Header navigation wrapped to two rows on mobile and overflowed at 360 px | One row, tightened at small widths. Tested |
+| Screenshots | A text block on Our services was centred while everything else aligned left | Fixed the wrapper |
+| Accessibility script | A check looked for the old element and reported empty | Corrected and regenerated |
 
-## Screenshots and animation evidence (real renders, `evidence/screenshots/`)
+## Screenshots and evidence (real renders)
 
-- Home at 360, 390, 768, 1440 and 1920 (`home-<width>.png`). About, Our services and Contact at 390 and 1440. Privacy at 390.
-- **Animation frames** from page load at 100, 500, 900, 1400, 2000, 2700 and 4000 ms, desktop and mobile (`growth/`), plus the reduced-motion first frame for both (`growth/*-reduced-motion-at-0ms.png`).
-- Screenshots use reduced motion, so they show the finished state.
-- Accessibility-tree snapshots in `evidence/a11y-tree/`. **These are evidence of what the browser exposes, not a screen reader pass.** They show the three drawings are `aria-hidden`, each service is a list item with a heading and a link, and the form's invalid, nudge and success states.
+- `evidence/screenshots/`: Home at 360, 390, 768, 1440 and 1920 (`home-<width>.jpg`). About, Our services and Contact at 390 and 1440. Privacy at 390. Screenshots use reduced motion, so they show the finished state. JPEG at 86% because the grain makes PNGs very large.
+- **Recordings of the full growth** (`evidence/recordings/`, H.264): `plant-growth-desktop-1440x900.mp4` (7 s), `plant-growth-mobile-390x844.mp4` (7 s), and **`plant-reduced-motion-desktop-1440x900.mp4`**, which shows the finished plant from the first frame. I extracted frames from the videos themselves to confirm they show seed, stem, branches, leaves, blossoms and labels in order.
+- **Timed frames and contact sheets** (`animation-sequence-desktop.jpg`, `animation-sequence-mobile.jpg`, and `growth/`): 0.1, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6 and 5.0 s after load, plus the reduced-motion first frame for both.
+- `hero-drawing-2x.jpg`: the finished plant at 2x. `future-services-3.jpg` and `future-services-4.jpg`: the same generator with more services.
+- `evidence/type-comparison/`: the private type comparison, with measurements and licences.
+- `evidence/a11y-tree/`: accessibility-tree snapshots. **They show what the browser exposes. They are not a screen reader pass.** They show the three drawings are `aria-hidden`, the hero exposes exactly its two service links, each service has a heading and a link, the generated numeral is not in the heading's name, and the form's invalid, nudge and success states.
 
 ## Not done, and who needs to do it
 
 | Check | Why it can't be done here | Needed before |
 |---|---|---|
-| Impeccable Chrome extension overlay at 390 and 1440 | Needs a real Chrome with the extension | Client review |
+| Impeccable Chrome extension overlay at 390 and 1440, and Impeccable's critique and audit skills | Needs a real Chrome with the extension and the skills | Client review |
 | VoiceOver and NVDA walkthroughs | No screen reader available | Client review |
-| A real phone, iOS Safari and Android Chrome | No device. Touch behaviour, the address-bar height and the select control on iOS are untested on hardware | Client review |
+| A real phone, iOS Safari and Android Chrome | No device. The mask-image grain, the select control and the address-bar height are untested on hardware | Client review |
 | Motion, 21st.dev and Tobias Donadon review | Hosts blocked by the sandbox allowlist. The owner has decided to leave it blocked | Owner decision |
-| Reading all copy aloud | Needs a person | Copy sign-off |
-| Typography and palette sign-off by Lesley | They are proposals, not client approved | Client review |
+| Reading all copy aloud, and Lesley's tone | Needs a person. I have no source for Lesley's own voice beyond the brief | Copy sign-off |
+| Typography and palette sign-off | They are proposals, not client approved | Client review |
 | Aligning the two service looks with the CASS and Wedding Crèche identities | Those builders own them | Before client review |
 | Production-build Lighthouse and field INP | Needs a live, indexable build | Launch |
 | Firefox and Safari | Chromium only here | Client review |
@@ -82,4 +91,4 @@ Lighthouse on the first redesigned build showed **layout shift of 0.131 on About
 
 ## Outstanding dependencies
 
-`FACTS-NEEDED.md` (typography and palette confirmation added), `SHARED-REQUESTS.md`, `COPY-REVIEW.md` (questions for Lesley). Search Console data and domain ownership are still needed for the overlap decision.
+`FACTS-NEEDED.md`, `SHARED-REQUESTS.md`, `COPY-REVIEW.md` (questions for Lesley). Search Console data and domain ownership are still needed for the overlap decision.

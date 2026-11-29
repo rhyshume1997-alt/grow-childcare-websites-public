@@ -1,191 +1,226 @@
-/* Grow Childcare. Parent brand: established, understated, compact.
-   Type: Libre Baskerville for headings and the wordmark (the face the current Grow site uses for its "Grow Childcare" wordmark),
-   Spectral for text, navigation and buttons (proposed). Both self-hosted, SIL Open Font Licence 1.1.
+/* Grow Childcare. Parent brand: established, understated, warm.
+   Type (proposed, not client approved): Baskervville for headings, Libre Baskerville for the wordmark only (the face the live Grow site
+   uses for its own name), Spectral for text, navigation and buttons. All SIL Open Font Licence 1.1, self-hosted. Comparison: evidence/type-comparison.
    Palette (proposed, not client approved): chalk, pale eucalyptus, muted sage, botanical green, deep evergreen. */
+@font-face { font-family: "Baskervville"; src: url("@fontsource/baskervville/files/baskervville-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Baskervville"; src: url("@fontsource/baskervville/files/baskervville-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Libre Baskerville"; src: url("@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Libre Baskerville"; src: url("@fontsource/libre-baskerville/files/libre-baskerville-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
   --chalk: #faf7f0; --eucalyptus: #e4e6d5; --sage: #a8b49b; --green: #536f59; --evergreen: #233d32;
   --paper: #fffefb; --line: #c9cfba;
   --flag-bg: #f3e3a7; --flag-ink: #4a3500;
-  --head: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
+  --head: "Baskervville", "Baskerville Old Face", Baskerville, Georgia, serif;
+  --mark: "Libre Baskerville", Baskerville, Georgia, serif;
   --text: "Spectral", Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-grow: cubic-bezier(0.45, 0.05, 0.35, 1);
   --wrap: 72rem; --pad: clamp(1.25rem, 5vw, 3rem);
+  --grain-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.19 0.19 0.19 0 -0.26'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
 body { margin: 0; background: var(--chalk); color: var(--evergreen); font: 400 1.125rem/1.65 var(--text); text-rendering: optimizeLegibility; font-kerning: normal; }
-a { color: var(--evergreen); text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; }
+a { color: inherit; text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; }
 @media (hover: hover) and (pointer: fine) { a:hover { text-decoration-thickness: 0.12em; } }
-:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 3px; border-radius: 1px; }
-.skip { position: absolute; left: 1rem; top: -4rem; background: var(--evergreen); color: var(--chalk); padding: 0.75rem 1rem; z-index: 20; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 1px; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--chalk); color: var(--evergreen); padding: 0.75rem 1rem; z-index: 20; }
 .skip:focus { top: 1rem; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 .small { font-size: 0.9375rem; }
 p, li, dd, dt { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 
-.preview-bar { margin: 0; padding: 0.35rem var(--pad); background: var(--evergreen); color: var(--chalk); font-size: 0.8125rem; letter-spacing: 0.02em; text-align: center; }
+/* Tones: strong steps between sections, with a faint paper grain on each. The grain is a MASK on a pseudo-element, coloured
+   by the section. It must not be a background-image: a background image on a large section becomes the page's Largest
+   Contentful Paint candidate, and rendering the noise delayed it (measured: Lighthouse mobile LCP 1.2 s to 2.3 s). */
+.tone-dark { background: var(--evergreen); color: var(--chalk); --grain-ink: #fffaf0; }
+.tone-green { background: var(--green); color: var(--chalk); --grain-ink: #143026; } /* dark fibres: light ones would lower the contrast of chalk text */
+.tone-eucalyptus { background: var(--eucalyptus); color: var(--evergreen); --grain-ink: #143026; }
+.tone-dark, .tone-green, .tone-eucalyptus { position: relative; isolation: isolate; }
+.tone-dark::before, .tone-green::before, .tone-eucalyptus::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-ink); -webkit-mask-image: var(--grain-mask); mask-image: var(--grain-mask); }
+
+.preview-bar { margin: 0; padding: 0.35rem var(--pad); background: var(--green); color: var(--chalk); font-size: 0.8125rem; letter-spacing: 0.02em; text-align: center; }
 
 /* Header */
-header.site { padding: 0.9rem 0 0.2rem; }
-header.site .wrap { display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--evergreen); padding: 0.35rem 0; }
-.brand-mark { width: 1.7rem; height: 1.7rem; color: var(--green); flex: none; }
-.brand-word { font-family: var(--head); font-size: 1.55rem; line-height: 1; letter-spacing: -0.01em; }
-.brand-sub { font-family: var(--text); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; align-self: flex-end; padding-bottom: 0.1rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; margin: 0; padding: 0; }
-nav a { display: inline-block; padding: 0.65rem 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0.015em; text-decoration: none; background: linear-gradient(var(--green), var(--green)) left calc(100% - 0.45rem) / 0 1px no-repeat; transition: background-size 220ms var(--ease-out); }
+header.site { padding: 0.8rem 0 0.2rem; }
+header.site .wrap { display: flex; gap: 0 1.5rem; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; padding: 0.35rem 0; }
+.brand-mark { width: 1.6rem; height: 1.6rem; color: var(--sage); flex: none; }
+.brand-word { font-family: var(--mark); font-size: 1.5rem; line-height: 1; letter-spacing: -0.01em; }
+.brand-sub { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; align-self: flex-end; padding-bottom: 0.1rem; }
+nav ul { display: flex; flex-wrap: nowrap; gap: 0 1.75rem; list-style: none; margin: 0; padding: 0; }
+nav a { display: inline-block; white-space: nowrap; padding: 0.65rem 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0.015em; text-decoration: none; background: linear-gradient(var(--sage), var(--sage)) left calc(100% - 0.45rem) / 0 1px no-repeat; transition: background-size 220ms var(--ease-out); }
 nav a[aria-current="page"] { background-size: 100% 1px; }
-@media (hover: hover) and (pointer: fine) { nav a:hover { background-size: 100% 1px; color: var(--evergreen); } }
+@media (hover: hover) and (pointer: fine) { nav a:hover { background-size: 100% 1px; } }
+@media (max-width: 30rem) {
+  header.site .wrap { gap: 0 0.75rem; } .brand-word { font-size: 1.4rem; } nav ul { gap: 0 0.8rem; } nav a { font-size: 0.92rem; letter-spacing: 0.005em; }
+  .brand-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* still in the link's name, visually dropped to fit one row */
+}
 
 main { display: block; }
 main:focus { outline: none; }
-section { padding-block: clamp(2.75rem, 7vw, 5.5rem); }
-.tone-eucalyptus { background: var(--eucalyptus); }
+section { padding-block: clamp(2.75rem, 7vw, 5.25rem); }
 
-/* Type */
-h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: -0.012em; margin: 0; }
-h1 { font-size: clamp(2.2rem, 4.9vw, 4.1rem); line-height: 1.13; }
-h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.22; }
-h3, .service h2 { font-size: 1.4rem; line-height: 1.3; }
-.lede { font-style: italic; font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.5; max-width: 31rem; margin: 1.25rem 0 0; }
+/* Type: light weights throughout. Headings are regular, never bold. */
+h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.08; }
+h2 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.18; }
+h3, .service h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.2; }
+.lede { font-style: italic; font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.5; max-width: 31rem; margin: 1.1rem 0 0; }
 .prose { max-width: 36rem; }
 .prose p { margin: 1rem 0 0; }
-.section-head { max-width: 36rem; margin-bottom: 2rem; }
+.section-head { max-width: 36rem; }
 .section-head p { margin: 0.8rem 0 0; }
 
 /* Unconfirmed facts and draft copy stay visible */
-.fact-flag { background: var(--flag-bg); color: var(--flag-ink); padding: 0.05em 0.4em; border-radius: 2px; font-family: var(--text); font-size: 0.78rem; font-weight: 600; letter-spacing: 0; line-height: 1.6; font-style: normal; }
-h1 .fact-flag { display: table; margin-top: 0.85rem; }
-.draft { display: inline-block; background: var(--flag-bg); color: var(--flag-ink); font-family: var(--text); font-style: normal; font-size: 0.75rem; font-weight: 600; padding: 0.1em 0.5em; border-radius: 2px; vertical-align: middle; margin-left: 0.4rem; }
+.fact-flag { background: var(--flag-bg); color: var(--flag-ink); padding: 0.05em 0.4em; border-radius: 2px; font-family: var(--text); font-size: 0.78rem; font-weight: 500; letter-spacing: 0; line-height: 1.6; font-style: normal; }
+h1 .fact-flag { display: table; margin-top: 0.8rem; }
+.draft { display: inline-block; background: var(--flag-bg); color: var(--flag-ink); font-family: var(--text); font-style: normal; font-size: 0.75rem; font-weight: 500; padding: 0.1em 0.5em; border-radius: 2px; vertical-align: middle; margin-left: 0.4rem; }
 
-/* Buttons: square-cornered, a hairline set inside the border, small tracked type, a fine arrow */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.1rem; min-height: 3.25rem; padding: 0.8rem 1.35rem; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; text-decoration: none; cursor: pointer; border: 1px solid var(--evergreen); border-radius: 2px; background: var(--evergreen); color: var(--chalk); transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out); }
-.btn::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.3; border-radius: 1px; pointer-events: none; }
+/* Buttons: square-cornered, a hairline set inside the border, a fine arrow. Colours follow the section they sit in. */
+.btn { --b-bg: var(--evergreen); --b-ink: var(--chalk); --b-line: var(--evergreen); position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.1rem; min-height: 3.25rem; padding: 0.8rem 1.35rem; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; text-decoration: none; cursor: pointer; border: 1px solid var(--b-line); border-radius: 2px; background: var(--b-bg); color: var(--b-ink); transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out); }
+.btn::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.28; border-radius: 1px; pointer-events: none; }
 .btn:active { transform: scale(0.985); }
 .btn .arrow { width: 1.2rem; height: 1.2rem; flex: none; }
-.btn--ghost { background: transparent; color: var(--evergreen); }
-.btn--light { background: transparent; color: var(--chalk); border-color: var(--chalk); }
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover { background: var(--green); border-color: var(--green); color: var(--chalk); }
-  .btn--ghost:hover { background: var(--evergreen); border-color: var(--evergreen); color: var(--chalk); }
-  .btn--light:hover { background: var(--chalk); border-color: var(--chalk); color: var(--evergreen); }
-}
-.routes { list-style: none; margin: 1.9rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 25rem; }
+.btn--ghost { --b-bg: transparent; --b-ink: var(--evergreen); }
+.tone-dark .btn, .tone-green .btn { --b-bg: var(--chalk); --b-ink: var(--evergreen); --b-line: var(--chalk); }
+.tone-dark .btn--ghost, .tone-green .btn--ghost { --b-bg: transparent; --b-ink: var(--chalk); }
+@media (hover: hover) and (pointer: fine) { .btn:hover, .btn.is-active { --b-bg: var(--green); --b-ink: var(--chalk); --b-line: var(--green); } .tone-dark .btn:hover, .tone-dark .btn.is-active { --b-bg: var(--eucalyptus); --b-ink: var(--evergreen); --b-line: var(--eucalyptus); } .tone-dark .btn--ghost:hover, .tone-dark .btn--ghost.is-active { --b-bg: var(--chalk); --b-ink: var(--evergreen); --b-line: var(--chalk); } .btn--ghost:hover { --b-bg: var(--evergreen); --b-ink: var(--chalk); --b-line: var(--evergreen); } }
+.btn.is-active { outline: 1px solid var(--sage); outline-offset: 3px; }
+.routes { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 25rem; }
 .routes .btn { width: 100%; }
 
-/* Hero: copy left, the botanical drawing right. Stacks on narrow screens with the links above the drawing. */
-.hero { padding-block: clamp(1.75rem, 5vw, 4rem) clamp(1.75rem, 5vw, 3.5rem); }
-.hero-grid { display: grid; gap: 1.25rem; align-items: center; }
-.hero-art { display: flex; justify-content: center; }
-.hero-plant { display: block; height: 15.5rem; width: auto; max-width: 100%; }
-@media (min-width: 40rem) and (max-width: 55.99rem) { .hero-plant { height: 21rem; } }
+/* Hero: copy left, the growing plant right. On narrow screens the plant sits directly beneath the links. */
+.hero { padding-block: clamp(1.1rem, 3.5vw, 3rem) clamp(1.25rem, 4vw, 3.5rem); }
+.hero-grid { display: grid; gap: 0.6rem; align-items: center; }
+.hero-art { display: flex; justify-content: center; margin-top: 0.9rem; }
+.hero-plant { height: 16.5rem; width: auto; max-width: 100%; }
+@media (min-width: 40rem) and (max-width: 55.99rem) { .hero-plant { height: 26rem; } }
 @media (min-width: 56rem) {
-  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 3rem; }
-  .hero-plant { height: auto; width: 100%; max-height: 35rem; }
-  .hero-art { justify-content: flex-end; }
+  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 3rem; }
+  .hero-plant { height: auto; width: min(100%, 31rem); }
+  .hero-art { justify-content: flex-end; margin-top: 0; }
 }
 
-/* Botanical drawing. Fine lines, engraving style. Colours come from custom properties so each context can set its own. */
-.plant { --ink: var(--evergreen); --ink-2: var(--green); --wash: #ecede0; overflow: visible; }
-.plant .stem { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-.plant .stem.twig { stroke-width: 0.8; }
+/* The plant. Fine lines, engraving style. Colours come from custom properties so each context can set its own. */
+.plant-box { position: relative; display: block; --ink: var(--evergreen); --ink-2: var(--green); --wash: #ecede0; }
+.hero-plant { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #2c473a; }
+.plant { display: block; width: 100%; height: 100%; overflow: visible; }
+.plant .stem { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.plant .stem.twig { stroke-width: 0.85; }
 .plant .hatch { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
 .plant .lo { fill: var(--wash); stroke: var(--ink); stroke-width: 0.9; stroke-linejoin: round; }
 .plant .lv { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
 .plant .lh { fill: none; stroke: var(--ink-2); stroke-width: 0.45; stroke-linecap: round; }
-.plant .item { transform-box: fill-box; }
+.plant .leader { fill: none; stroke: var(--ink-2); stroke-width: 0.7; stroke-linecap: round; }
+.plant .leaf, .plant .petal, .plant .bloom-core, .plant .seed { transform-box: fill-box; }
 .plant .leaf { transform-origin: 0% 50%; }
-.plant .bloom { transform-origin: 50% 50%; }
+.plant .petal { transform-origin: 50% 100%; }
+.plant .bloom-core, .plant .seed { transform-origin: 50% 50%; }
+.plant .branch.is-active .stem { stroke-width: 1.9; } .plant .branch.is-active .stem.twig { stroke-width: 1.3; }
+.plant .leader.is-active { stroke: var(--chalk); stroke-width: 1; }
+.plant-label { position: absolute; transform: translate(-50%, -100%); width: max-content; max-width: 6.8rem; text-align: center; font: italic 400 0.8125rem/1.25 var(--text); color: var(--sage); text-decoration: none; padding-bottom: 0.15rem; }
+.plant-label i { font-family: var(--head); font-style: italic; color: var(--chalk); }
+.plant-label.is-active { color: var(--chalk); text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 56rem) { .plant-label { max-width: 11rem; font-size: 1rem; } }
 
-/* The drawing grows once, on first view. Reduced motion, or no JavaScript, shows it complete. */
+/* The plant grows once, on first view, in order: seed, stem, branches, then each leaf unfolds as the stem reaches it,
+   then blossoms open and the labels are printed. Reduced motion, or no JavaScript, shows the finished plant at once. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .plant .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .js .plant .hatch { opacity: 0; }
-  .js .plant .item { opacity: 0; transform: scale(0.55); }
-  .js .plant.is-drawn .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms var(--ease-out) var(--dl); }
-  .js .plant.is-drawn .hatch { opacity: 1; transition: opacity 500ms ease var(--dl); }
-  .js .plant.is-drawn .item { opacity: 1; transform: scale(1); transition: opacity 420ms ease calc(1500ms + var(--o) * 32ms), transform 520ms var(--ease-out) calc(1500ms + var(--o) * 32ms); }
+  .js .plant-box .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .plant-box .grow-in, .js .plant-box .plant-label { opacity: 0; }
+  .js .plant-box .seed { opacity: 0; transform: scale(0.3); }
+  .js .plant-box .leaf { opacity: 0; transform: rotate(var(--fold)) scale(0.2, 0.04); }
+  .js .plant-box .petal { opacity: 0; transform: scale(0.1); }
+  .js .plant-box .bloom-core { opacity: 0; transform: scale(0.2); }
+  .js .plant-box.is-drawn .draw { stroke-dashoffset: 0; transition: stroke-dashoffset var(--du, 1000ms) var(--ease-grow) var(--dl, 0ms), stroke-width 200ms ease; }
+  .js .plant-box.is-drawn .grow-in { opacity: 1; transition: opacity 500ms ease var(--dl, 0ms); }
+  .js .plant-box.is-drawn .plant-label { opacity: 1; transition: opacity 600ms ease var(--dl, 0ms), color 200ms ease; }
+  .js .plant-box.is-drawn .seed { opacity: 1; transform: none; transition: opacity 200ms ease var(--dl, 0ms), transform 450ms var(--ease-out) var(--dl, 0ms); }
+  .js .plant-box.is-drawn .leaf { opacity: 1; transform: none; transition: opacity 120ms linear var(--dl, 0ms), transform 720ms cubic-bezier(0.2, 0.85, 0.25, 1.04) var(--dl, 0ms); }
+  .js .plant-box.is-drawn .petal { opacity: 1; transform: none; transition: opacity 120ms linear var(--dl, 0ms), transform 520ms cubic-bezier(0.2, 0.85, 0.25, 1.04) var(--dl, 0ms); }
+  .js .plant-box.is-drawn .bloom-core { opacity: 1; transform: none; transition: opacity 200ms ease var(--dl, 0ms), transform 400ms var(--ease-out) var(--dl, 0ms); }
 }
 
-/* Services: each business has its own look. A proposal, to align with the sister sites' own identities. */
-.services { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
-.service-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
-@media (min-width: 48rem) { .service-list { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2rem; align-items: stretch; } }
-.service { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1.5rem; padding: 1.75rem; }
+/* Services: two different presentations, not repeated cards. A proposal, to align with the sister sites' own identities. */
+.services-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.service-list { list-style: none; margin: 0; padding: 0; }
+.service { padding-block: clamp(2.25rem, 6vw, 4.5rem); }
+.svc-grid { display: grid; gap: 1.6rem; align-items: center; }
 .svc-body { display: flex; flex-direction: column; align-items: flex-start; }
-.svc-body .btn, .svc-body .pending { margin-top: auto; }
-.service p { margin: 0 0 1rem; max-width: 30rem; }
-.svc-line { font-style: italic; font-size: 1.0625rem; margin: 0.15rem 0 0.9rem !important; }
-.frame { margin: 0; display: flex; flex-direction: column; align-items: center; position: relative; height: 13.5rem; overflow: hidden; padding: 1.3rem 0.5rem 0.5rem; }
+.svc-body p { margin: 0 0 1rem; max-width: 30rem; }
+.svc-body h2[data-plate]::before, .svc-body h3[data-plate]::before { content: attr(data-plate) " " / ""; font-style: italic; color: var(--sage); margin-right: 0.1em; }
+.svc--ledger h2[data-plate]::before, .svc--ledger h3[data-plate]::before { color: var(--green); }
+.svc-line { font-style: italic; font-size: 1.0625rem; margin: 0.2rem 0 0.9rem !important; }
+.svc-body .btn, .svc-body .pending { margin-top: 0.4rem; }
+.pending { background: var(--paper); color: var(--evergreen); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
+.frame { margin: 0; display: flex; flex-direction: column; align-items: center; position: relative; height: 14rem; overflow: hidden; padding: 1.3rem 0.5rem 0.5rem; }
 .frame figcaption { font-size: 0.8125rem; letter-spacing: 0.03em; padding-top: 0.35rem; }
 .sprig { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; }
 .sprig .stem { stroke-width: 1.5; } .sprig .stem.twig { stroke-width: 1.2; } .sprig .lo { stroke-width: 1.2; } .sprig .lv { stroke-width: 0.8; } .sprig .lh, .sprig .hatch { stroke-width: 0.7; }
-.pending { background: var(--paper); color: var(--evergreen); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
 
-/* CASS: a ledger. Chalk page, evergreen rule with a second fine rule inside, a square window. */
-.svc--ledger { background: var(--chalk); border: 1px solid var(--evergreen); }
-.svc--ledger::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--sage); pointer-events: none; }
-.svc--ledger .frame { background: var(--eucalyptus); border: 1px solid var(--green); color: var(--evergreen); }
-
-/* Wedding Crèche Scotland: an arch. Deep evergreen, chalk type, an arched window, italic heading. */
-.svc--arch { background: var(--evergreen); color: var(--chalk); border: 1px solid var(--evergreen); }
-.svc--arch h2, .svc--arch h3 { font-style: italic; }
-.svc--arch a { color: var(--chalk); }
-.svc--arch .frame { background: rgba(250, 247, 240, 0.06); border: 1px solid var(--sage); border-radius: 999px 999px 0 0; color: var(--eucalyptus); }
-.svc--arch .sprig { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #34503f; }
+/* CASS: a ledger. Chalk page, an evergreen rule with a second fine rule just outside, a square window. */
+.svc--ledger { background: var(--chalk); }
+.svc--ledger .frame { background: var(--eucalyptus); border: 1px solid var(--evergreen); outline: 1px solid var(--sage); outline-offset: 6px; margin: 7px; color: var(--evergreen); }
 .svc--ledger .sprig { --wash: #f1f2e7; }
-.svc--arch .frame { padding-top: 1.6rem; }
+
+/* Wedding Crèche Scotland: an arch. Deep evergreen, chalk type, italic heading, an arched window with a second arch inside. */
+.svc--arch h2, .svc--arch h3 { font-style: italic; }
+.svc--arch .frame { border: 1px solid var(--sage); border-radius: 999px 999px 0 0; color: var(--eucalyptus); background: rgba(250, 247, 240, 0.05); padding-top: 1.7rem; }
+.svc--arch .frame::before { content: ""; position: absolute; inset: 7px 7px 0; border: 1px solid rgba(168, 180, 155, 0.45); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+.svc--arch .sprig { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #34503f; }
 .svc--arch .pending { background: rgba(250, 247, 240, 0.08); color: var(--chalk); border-color: var(--sage); }
-.svc--arch .draft, .svc--arch .fact-flag { background: var(--flag-bg); color: var(--flag-ink); }
+@media (min-width: 48rem) {
+  .frame { height: 16.5rem; }
+  .svc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; }
+  .svc--arch .svc-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .svc--arch .frame { order: 2; }
+}
 
 /* About and facts */
 .split { display: grid; gap: 2.25rem; }
 @media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; align-items: start; } }
 dl.glance { margin: 0; display: grid; gap: 1.1rem; }
-dl.glance dt { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
+dl.glance dt { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 dl.glance dd { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
 dl.glance > div { border-top: 1px solid var(--sage); padding-top: 0.8rem; }
-.tone-eucalyptus dl.glance dt { color: var(--evergreen); }
 
-/* Contact and form. Every control shares one width, one left edge and one height. */
+/* Contact and form on botanical green. Every control shares one width, one left edge and one height. */
 .contact-grid { display: grid; gap: 2.25rem; }
 @media (min-width: 56rem) { .contact-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; } }
 .direct { margin: 1.5rem 0 0; display: grid; gap: 0.4rem; }
 form.enquiry { display: grid; gap: 1.1rem; max-width: 36rem; width: 100%; }
 form.enquiry > * { min-width: 0; }
-form.enquiry label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; }
-form.enquiry input, form.enquiry select, form.enquiry textarea { display: block; width: 100%; margin: 0; font: 400 1.0625rem/1.4 var(--text); color: var(--evergreen); padding: 0.7rem 0.85rem; border: 1px solid var(--green); border-radius: 2px; background: var(--paper); min-height: 3rem; -webkit-appearance: none; appearance: none; }
+form.enquiry label { display: block; font-weight: 500; font-size: 1.0625rem; margin-bottom: 0.3rem; }
+form.enquiry input, form.enquiry select, form.enquiry textarea { display: block; width: 100%; margin: 0; font: 400 1.0625rem/1.4 var(--text); color: var(--evergreen); padding: 0.7rem 0.85rem; border: 1px solid var(--chalk); border-radius: 2px; background: var(--paper); min-height: 3rem; -webkit-appearance: none; appearance: none; }
 form.enquiry select { padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23233d32' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.95rem center; background-size: 0.8rem; }
 form.enquiry textarea { min-height: 7.5rem; resize: vertical; }
-form.enquiry button { display: flex; align-items: center; justify-content: center; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; padding: 0.8rem 1.5rem; min-height: 3.25rem; border: 1px solid var(--evergreen); border-radius: 2px; background: var(--evergreen); color: var(--chalk); cursor: pointer; justify-self: start; position: relative; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
-form.enquiry button::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.3; border-radius: 1px; pointer-events: none; }
+form.enquiry :focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+form.enquiry button { display: flex; align-items: center; justify-content: center; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; padding: 0.8rem 1.5rem; min-height: 3.25rem; border: 1px solid var(--chalk); border-radius: 2px; background: var(--chalk); color: var(--evergreen); cursor: pointer; justify-self: start; position: relative; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+form.enquiry button::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.28; border-radius: 1px; pointer-events: none; }
 form.enquiry button:active { transform: scale(0.985); }
-@media (hover: hover) and (pointer: fine) { form.enquiry button:hover { background: var(--green); border-color: var(--green); } }
+@media (hover: hover) and (pointer: fine) { form.enquiry button:hover { background: var(--eucalyptus); } }
 @media (max-width: 40rem) { .btn { font-size: 1rem; padding-inline: 1.05rem; gap: 0.7rem; } form.enquiry button { width: 100%; justify-self: stretch; } .routes { max-width: none; } }
-.field-error { color: #8a1c1c; font-weight: 600; margin: 0.3rem 0 0; }
-.hint { color: #3d4f45; margin: 0.3rem 0 0; font-size: 0.9375rem; }
-.nudge { background: var(--chalk); border: 1px solid var(--sage); border-radius: 2px; padding: 0.75rem 1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
+.field-error { color: #8a1c1c; background: var(--chalk); border: 1px solid #8a1c1c; border-radius: 2px; font-weight: 500; margin: 0.35rem 0 0; padding: 0.25rem 0.6rem; font-size: 0.9375rem; }
+.hint { margin: 0.3rem 0 0; font-size: 0.9375rem; }
+.nudge { background: var(--chalk); color: var(--evergreen); border-radius: 2px; padding: 0.75rem 1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
 [data-enquiry-result] { margin-top: 0.25rem; }
-[data-enquiry-result]:not(:empty) { background: var(--chalk); border: 1px solid var(--sage); border-radius: 2px; padding: 0.85rem 1rem; }
+[data-enquiry-result]:not(:empty) { background: var(--chalk); color: var(--evergreen); border-radius: 2px; padding: 0.85rem 1rem; }
 
 /* Inner page headers */
-.page-head { padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem); }
-.page-head h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); max-width: 20ch; }
+.page-head { padding-block: clamp(1.75rem, 5vw, 4rem) clamp(2rem, 4vw, 3.25rem); }
+.page-head h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); max-width: 20ch; }
+.page-head .lede { margin-top: 0.9rem; }
 
 /* Footer */
-footer.site { background: var(--evergreen); color: var(--chalk); padding: 3rem 0 2rem; }
-footer.site a { color: var(--chalk); }
+footer.site { padding: 3rem 0 2rem; }
 .foot-grid { display: grid; gap: 2rem; }
 @media (min-width: 48rem) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
-.foot-h { font-family: var(--text); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.75rem; color: var(--sage); }
+.foot-h { font-family: var(--text); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.75rem; color: var(--sage); }
 footer.site p { margin: 0 0 0.4rem; }
 footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
 .legal { margin-top: 2.25rem; padding-top: 1.1rem; border-top: 1px solid rgba(250, 247, 240, 0.25); opacity: 0.9; }

@@ -18,7 +18,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: Number(w), height: VP[w] }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto('http://127.0.0.1:4303' + url, { waitUntil: 'networkidle' });
-    await page.screenshot({ path: path.join(out, `${name}-${w}.png`), fullPage: true });
+    await page.screenshot({ path: path.join(out, `${name}-${w}.jpg`), fullPage: true, type: 'jpeg', quality: 86 });
     await ctx.close();
   }
 } finally { await browser.close(); server.kill(); }
