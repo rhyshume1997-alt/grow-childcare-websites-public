@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import CassFact from '../components/CassFact.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { SERVICE_IDS, fact, telHref } from '../lib/cass';
-const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`services.${id}.phone`) }));
+const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`cass.directory.services.${id}.phone`) }));
 ---
 <Base
   path="/contact-us"
@@ -30,8 +30,8 @@ const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`services.${id}.na
             <span>
               {r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}
               <br />
-              {r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`services.${r.id}.phone`} />}
-              {' '}<CassFact path={`services.${r.id}.phone`} flagOnly />
+              {r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`cass.directory.services.${r.id}.phone`} />}
+              {' '}<CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />
             </span>
           </li>
         ))}
@@ -43,11 +43,11 @@ const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`services.${id}.na
     <div class="wrap">
       <h2 id="hours-h">Opening times</h2>
       <dl class="kv">
-        <div><dt>Days</dt><dd><CassFact path="svc.days" /></dd></div>
+        <div><dt>Days</dt><dd><CassFact path="cass.directory.svc.days" /></dd></div>
         <div><dt>Breakfast club</dt><dd>From <CassFact path="cass.breakfast_club_start" placeholder="a start time" /> until school starts</dd></div>
         <div><dt>After school care</dt><dd>From the end of the school day until <CassFact path="cass.after_school_finish" /></dd></div>
-        <div><dt>Holiday club</dt><dd>Full day <CassFact path="hc.full_day" /></dd></div>
-        <div><dt>Weekends</dt><dd><CassFact path="svc.weekend" /></dd></div>
+        <div><dt>Holiday club</dt><dd>Full day <CassFact path="cass.directory.hc.full_day" /></dd></div>
+        <div><dt>Weekends</dt><dd><CassFact path="cass.directory.svc.weekend" /></dd></div>
       </dl>
     </div>
   </section>

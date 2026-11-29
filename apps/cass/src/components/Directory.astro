@@ -12,8 +12,8 @@ const { class: extra = '' } = Astro.props;
 
 const rows = SERVICE_IDS.map((id) => {
   const email = fact(`route.${id}.inbox`);
-  const phone = fact(`services.${id}.phone`);
-  return { id, name: fact(`services.${id}.name`).value as string, email, phone };
+  const phone = fact(`cass.directory.services.${id}.phone`);
+  return { id, name: fact(`cass.directory.services.${id}.name`).value as string, email, phone };
 });
 const holidayEmail = fact('route.holiday-club.inbox');
 ---
@@ -22,17 +22,17 @@ const holidayEmail = fact('route.holiday-club.inbox');
     <details class="service" data-service={r.id}>
       <summary>
         <span class="chev" aria-hidden="true"></span>
-        <span class="s-name"><CassFact path={`services.${r.id}.name`} variant="inline" /></span>
-        <span class="s-schools">Serves <CassFact path={`services.${r.id}.schools`} variant="inline" /></span>
+        <span class="s-name"><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" /></span>
+        <span class="s-schools">Serves <CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" /></span>
       </summary>
       <div class="panel" id={r.id}>
         <dl class="meta">
           <div>
             <dt>Venue and address</dt>
             <dd>
-              <CassFact path={`services.${r.id}.venue`} variant="inline" />
+              <CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" />
               <br />
-              <CassFact path={`services.${r.id}.address`} />
+              <CassFact path={`cass.directory.services.${r.id}.address`} />
             </dd>
           </div>
           <div>
@@ -46,11 +46,11 @@ const holidayEmail = fact('route.holiday-club.inbox');
           </div>
           <div>
             <dt>Childcare available</dt>
-            <dd><CassFact path={`services.${r.id}.offers`} /></dd>
+            <dd><CassFact path={`cass.directory.services.${r.id}.offers`} /></dd>
           </div>
           <div>
             <dt>Service manager</dt>
-            <dd><CassFact path={`services.${r.id}.manager`} placeholder="Name" /></dd>
+            <dd><CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" /></dd>
           </div>
         </dl>
         <div class="actions">
@@ -65,8 +65,8 @@ const holidayEmail = fact('route.holiday-club.inbox');
             <li>
               {r.phone.showValue
                 ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a>
-                : <CassFact path={`services.${r.id}.phone`} />}
-              {r.phone.showValue && <CassFact path={`services.${r.id}.phone`} flagOnly />}
+                : <CassFact path={`cass.directory.services.${r.id}.phone`} />}
+              {r.phone.showValue && <CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />}
             </li>
           </ul>
         </div>
@@ -77,31 +77,31 @@ const holidayEmail = fact('route.holiday-club.inbox');
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="s-name">Holiday club</span>
-      <span class="s-schools">For <CassFact path="svc.age_group" variant="inline" /> across <CassFact path="svc.coverage" variant="inline" /></span>
+      <span class="s-schools">For <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" /></span>
     </summary>
     <div class="panel" id="holiday-club">
       <dl class="meta">
         <div>
           <dt>Venue and address</dt>
-          <dd><CassFact path="hc.venue" /></dd>
+          <dd><CassFact path="cass.directory.hc.venue" /></dd>
         </div>
         <div>
           <dt>Opening times</dt>
           <dd>
             <ul class="plain">
-              <li>Full day: <CassFact path="hc.full_day" /></li>
-              <li>Shorter session: <CassFact path="hc.short_session" /></li>
-              <li>Dates and closures: <CassFact path="hc.closures" /></li>
+              <li>Full day: <CassFact path="cass.directory.hc.full_day" /></li>
+              <li>Shorter session: <CassFact path="cass.directory.hc.short_session" /></li>
+              <li>Dates and closures: <CassFact path="cass.directory.hc.closures" /></li>
             </ul>
           </dd>
         </div>
         <div>
           <dt>Childcare available</dt>
-          <dd>Full day holiday club. Children get <CassFact path="hc.activities" variant="inline" />.</dd>
+          <dd>Full day holiday club. Children get <CassFact path="cass.directory.hc.activities" variant="inline" />.</dd>
         </div>
         <div>
           <dt>Service manager</dt>
-          <dd><CassFact path="hc.manager" placeholder="Name" /></dd>
+          <dd><CassFact path="cass.directory.hc.manager" placeholder="Name" /></dd>
         </div>
       </dl>
       <div class="actions">

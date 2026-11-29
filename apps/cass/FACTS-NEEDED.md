@@ -2,14 +2,14 @@
 
 Builder adds a row for every fact the design needs that isn't in `facts/business.yaml`. The lead adds it to the register with a source.
 
-**Workaround in place:** the register has no per-service facts, so this app keeps them in `src/data/cass-facts.json` (same shape: value, status, source) and renders them through the lead's `resolveForRender` guard. Every value there is copied from the live site and marked unverified. Rows 1 and 2 ask the lead to promote them into the register, so there is one source of truth.
+**One register.** The per-service facts the design uses are in `facts/business.yaml` under `cass.directory` (`svc.*`, `hc.*`, `services.<id>.*`), promoted by the lead on 2026-11-29. This app has no copy of them. Every value there is copied from the live site and unverified. Rows 1 and 2 are done. New facts the design needs go in the table below.
 
 | # | Fact path wanted | Why | Page | Date asked |
 |---|---|---|---|---|
-| 1 | `cass.services.<id>.name`, `.schools`, `.venue`, `.address`, `.phone` for all six services (values in `src/data/cass-facts.json`) | Directory, school finder, contacts, structured data later | `/`, `/our-services`, `/contact-us` | 2026-11-29 |
-| 2 | `cass.hc.*`, `cass.svc.*` (holiday club venue and hours, coverage area, age group, payment, vouchers, extra fees; values in the same file) | Holiday club, prices and contact pages | `/holiday-club`, `/prices`, `/` | 2026-11-29 |
-| 3 | `cass.services.<id>.manager` (name, role, introduction, portrait, written consent to publish) for six services plus holiday club | Directory, managers list, later the lanyard badges | `/`, `/our-services` | 2026-11-29 |
-| 4 | `cass.services.<id>.opening_times` and which of breakfast club, after school care and holiday club each service offers | The live site gives hours site wide only. After the C1 decision, per-service times are still needed | `/our-services` | 2026-11-29 |
+| 1 | **Done:** `cass.directory.services.<id>.name`, `.schools`, `.venue`, `.address`, `.phone` for all six services | Directory, school finder, contacts, structured data later | `/`, `/our-services`, `/contact-us` | 2026-11-29 |
+| 2 | **Done:** `cass.directory.hc.*`, `cass.directory.svc.*` (holiday club venue and hours, coverage area, age group, payment, vouchers, extra fees) | Holiday club, prices and contact pages | `/holiday-club`, `/prices`, `/` | 2026-11-29 |
+| 3 | `cass.directory.services.<id>.manager` (the fact exists as missing. Real values needed) (name, role, introduction, portrait, written consent to publish) for six services plus holiday club | Directory, managers list, later the lanyard badges | `/`, `/our-services` | 2026-11-29 |
+| 4 | `cass.directory.services.<id>.opening_times` and which of breakfast club, after school care and holiday club each service offers | The live site gives hours site wide only. After the C1 decision, per-service times are still needed | `/our-services` | 2026-11-29 |
 | 5 | Carlibar street address and postcode | Live site says only "in Carlibar Primary School" | `/our-services` | 2026-11-29 |
 | 6 | Decision on conflicts C1 to C6 (breakfast start 7.30 or 7.45, five or six settings, holiday closures, holiday scope, price date, term time meaning) | Cannot be chosen by the builder | all | 2026-11-29 |
 | 7 | Prices, price effective date, definition of "term time" and "non term time" families, late payment and late collection amounts | Prices page shows rows with no amounts | `/prices`, `/holiday-club` | 2026-11-29 |

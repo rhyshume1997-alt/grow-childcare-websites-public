@@ -19,8 +19,8 @@ pnpm build:cass                          # builds apps/cass/dist
 | `src/components/Finder.astro` | School finder |
 | `src/components/Managers.astro` | Static manager list (placeholders). The lanyard is not built yet |
 | `src/components/Noticeboard.astro` | Life at CASS. Renders nothing until photographs are approved |
-| `src/components/CassFact.astro`, `src/lib/cass.ts` | Facts through the shared production guard |
-| `src/data/cass-facts.json` | Per-service facts from the live site, all unverified |
+| `src/components/CassFact.astro`, `src/lib/cass.ts` | Facts through the shared production guard. Per-service facts are in the register: `facts/business.yaml` under `cass.directory` |
+| `src/data/noticeboard.json` | Approved photographs for Life at CASS (empty, so nothing renders) |
 | `src/scripts/enhance.ts` | Deep links, finder filter, analytics events |
 | `e2e/`, `test/` | CASS browser and unit tests |
 | `evidence/` | Screenshots, results, font comparison, copy as built |

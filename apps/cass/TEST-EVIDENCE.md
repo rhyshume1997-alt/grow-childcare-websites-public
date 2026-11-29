@@ -1,21 +1,21 @@
 # CASS test evidence
 
-Run against the final build on 2026-11-29. Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
+Last run 2026-11-29 on `cass/review-fixes`, rebased onto `lead/scaffold` b24c362 after the lead's review (the first run, on `cass/foundation` 89f00a1, had the same CASS results). Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
 
 ## Results
 
 | Gate | Command | Result |
 |---|---|---|
-| Lead unit tests | `pnpm test:unit` | 30 of 30 pass |
+| Lead unit tests | `pnpm test:unit` | 31 of 31 pass |
 | CASS unit tests | `node --test apps/cass/test/*.test.mjs` | 11 of 11 pass. They cover the facts data, held back items, no hard coded emails, no demonstration staff, no lanyard code, the five URLs, and **a production build that stops** while rendered facts are unverified |
-| Facts register | `pnpm check:facts` | Valid. 0 of 51 facts verified, so a production build fails by design |
+| Facts register | `pnpm check:facts` | Valid. The register now holds 140 facts for all three sites, 0 verified, so a production build fails by design |
 | Copy lint | `pnpm check:copy` | 0 errors, 1 warning (the price table's cell text counts as one long "sentence") |
 | SEO | `pnpm check:seo cass` | 0 failures: 5 indexable pages, unique titles and descriptions, one h1, canonicals, sitemap equals indexable pages, noindex everywhere |
 | Shared end to end | `GROW_APP=cass pnpm test:e2e` | **40 of 40 pass** (8 tests at each of 360, 390, 768, 1440 and 1920): axe with 0 serious or critical violations on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry with no network request, before-hydration fallback |
 | CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **210 of 210 pass** (42 tests at each of the five viewports). Detail below |
 | Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass.** Findings: 1 per check, always `cream-palette` (warning). Maximum 1 against a limit of 7. 0 errors. Configured and raw counts are identical, and no ignore exists |
-| Impeccable safety | `pnpm check:impeccable-safety` and the live-apply control | 15 of 15, and the control behaves as the lead documented. Live mode was never run |
-| Ownership | `pnpm check:ownership origin/lead/scaffold` | Passes: 89 files changed, all under `apps/cass/**`. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
+| Impeccable safety | `pnpm check:impeccable-safety` and the live-apply control | 17 of 17, and the control behaves as the lead documented. Live mode was never run |
+| Ownership | `pnpm check:ownership origin/lead/scaffold` | Passes: only `apps/cass/**` changed. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
 
 ## What the CASS end to end tests prove
 
@@ -47,6 +47,8 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | Screenshot review | Contact list text split into broken grid cells. Review strip lines ran to the screen edge on mobile. Doubled "Newford Grove". Capital letters mid sentence in lists. Placeholders that repeated their own tag ("to be decided to be decided"). "school day" said twice. An unsupported "plenty of outdoor play" in the holiday club description | All fixed |
 | Impeccable | "Straggler": a single word alone on the last line of several paragraphs | `text-wrap: pretty` |
 | CASS e2e (finder) | A test failed about 1 run in 36 under load | The cause was the test, not the page: the script moves focus one frame after a click, and the test typed in that window. The test now waits for the focus move. 288 loaded runs pass |
+| Lead review | The CASS e2e config wrote its report, and the spec wrote performance and accessibility-tree files, into tracked `evidence/results/`, so every CI run would change tracked files | They now write to the ignored `reports/cass-e2e/`. Evidence is refreshed by copying files across by hand |
+| Lead review | Two fact registers (the lead's and `src/data/cass-facts.json`) | The 70 per-service facts are in the register under `cass.directory`. I compared them first: same values and statuses, nothing extra on either side. The app file is deleted. The built copy of all pages is byte-identical before and after the switch |
 
 ## Not tested, or not possible here. Please don't read these as passes
 
@@ -64,6 +66,8 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | **Deployment protection** | No Vercel project exists. Nothing was deployed |
 
 ## Re-run
+
+Test runs write to the ignored `reports/cass-e2e/` (CASS e2e) and `reports/impeccable/` (detector). To refresh the evidence, copy `results.json` to `evidence/results/e2e-cass.json`, and the `performance-*.json` and aria snapshot files across.
 
 ```bash
 pnpm install --frozen-lockfile

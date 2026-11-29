@@ -46,7 +46,7 @@ Nothing animates before the call to action. The only motion is the directory ope
 
 ## Facts, marks and the production guard
 
-Every business fact renders through `CassFact.astro`, which uses the lead's `resolveForRender`. Unconfirmed facts show a red tag (or a dotted underline in running text). Conflicts and gaps show a tag and never a value. A production build stops while any rendered fact is unverified (tested). The footer explains the marks. The final site, with verified facts, shows none of them.
+Every business fact renders through `CassFact.astro`, which reads the one register (`facts/business.yaml`, per-service facts under `cass.directory`) with the lead's `resolveForRender`. `CassFact` is only a presentation layer: it gives compact tags, a dotted-underline form for running text and a tag-only form for gaps, none of which the shared `<Fact>` offers (it prints a long bracketed label). It adds no data and no logic of its own. Unconfirmed facts show a red tag (or a dotted underline in running text). Conflicts and gaps show a tag and never a value. A production build stops while any rendered fact is unverified (tested). The footer explains the marks. The final site, with verified facts, shows none of them.
 
 ## Enquiry
 

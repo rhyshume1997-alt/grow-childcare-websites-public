@@ -15,7 +15,7 @@ const email = fact('route.holiday-club.inbox');
   <section class="page-head" aria-labelledby="page-h">
     <div class="wrap">
       <h1 id="page-h" class="page-title">Holiday club in East Renfrewshire</h1>
-      <p class="lede">A full day of activities for <CassFact path="svc.age_group" variant="inline" /> in the school holidays. <CassFact path="hc.flexible_booking" variant="inline" /></p>
+      <p class="lede">A full day of activities for <CassFact path="cass.directory.svc.age_group" variant="inline" /> in the school holidays. <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></p>
       <p class="hero-actions"><a class="btn btn--primary btn--lg" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Ask about holiday club</a></p>
     </div>
   </section>
@@ -24,11 +24,11 @@ const email = fact('route.holiday-club.inbox');
     <div class="wrap">
       <h2 id="dates-h">Dates and closures</h2>
       <dl class="kv">
-        <div><dt>Holiday club dates</dt><dd><CassFact path="hc.dates" /></dd></div>
-        <div><dt>Closures</dt><dd><CassFact path="hc.closures" /></dd></div>
-        <div><dt>Where</dt><dd><CassFact path="hc.venue" /></dd></div>
-        <div><dt>Full day</dt><dd><CassFact path="hc.full_day" /></dd></div>
-        <div><dt>Shorter session</dt><dd><CassFact path="hc.short_session" /></dd></div>
+        <div><dt>Holiday club dates</dt><dd><CassFact path="cass.directory.hc.dates" /></dd></div>
+        <div><dt>Closures</dt><dd><CassFact path="cass.directory.hc.closures" /></dd></div>
+        <div><dt>Where</dt><dd><CassFact path="cass.directory.hc.venue" /></dd></div>
+        <div><dt>Full day</dt><dd><CassFact path="cass.directory.hc.full_day" /></dd></div>
+        <div><dt>Shorter session</dt><dd><CassFact path="cass.directory.hc.short_session" /></dd></div>
       </dl>
     </div>
   </section>
@@ -36,8 +36,8 @@ const email = fact('route.holiday-club.inbox');
   <section class="band" aria-labelledby="day-h">
     <div class="wrap prose">
       <h2 id="day-h">A day at holiday club</h2>
-      <p>Children get <CassFact path="hc.activities" variant="inline" />.</p>
-      <p><CassFact path="hc.sample_day" placeholder="An example day, written with CASS" /></p>
+      <p>Children get <CassFact path="cass.directory.hc.activities" variant="inline" />.</p>
+      <p><CassFact path="cass.directory.hc.sample_day" placeholder="An example day, written with CASS" /></p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@ const email = fact('route.holiday-club.inbox');
   <section class="band" aria-labelledby="book-h">
     <div class="wrap prose">
       <h2 id="book-h">How to book</h2>
-      <p>Send an enquiry and the holiday club team will reply. <CassFact path="hc.booking_note" /></p>
+      <p>Send an enquiry and the holiday club team will reply. <CassFact path="cass.directory.hc.booking_note" /></p>
       <p class="hero-actions">
         <a class="btn btn--primary" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Send an enquiry</a>
         {email.showValue && <a href={`mailto:${email.value}`} data-contact="email" data-route="holiday-club">{email.value}</a>}
