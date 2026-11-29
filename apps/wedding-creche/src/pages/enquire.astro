@@ -23,7 +23,7 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
             <p>A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.</p>
             <p class="form-head-note">We'll be in touch to talk it through. Nothing is booked until you say so.</p>
           </div>
-          <EnquiryForm client:load table={table} variant="full" bookingTerms={bookingTerms} />
+          <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} />
         </div>
         <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
       </div>

@@ -252,7 +252,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             <h2>Thank you{thanks.first ? `, ${thanks.first}` : ''}</h2>
             <p>Your reply has arrived. We're looking forward to hearing more about your day.</p>
             <p className="ack">{thanks.ack}</p>
-            <p className="thanks-small">Your date isn't reserved yet. <span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>
+            <p className="thanks-small"><span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>
             <p><a className="btn btn-quiet" href="/our-childcare">Read about our childcare</a> <a className="text-link" href="/">Back to the home page</a></p>
           </>
         )}

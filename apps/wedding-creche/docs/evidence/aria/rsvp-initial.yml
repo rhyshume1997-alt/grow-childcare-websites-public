@@ -1,0 +1,63 @@
+- paragraph: This form is a simulation. Nothing you type is sent or saved.
+- group "The day":
+  - text: The day Date of your wedding or event (optional)
+  - textbox "Date of your wedding or event (optional)"
+  - checkbox "We haven't fixed a date yet"
+  - text: We haven't fixed a date yet Venue (optional) Just the name and town is fine.
+  - textbox "Venue (optional)"
+  - checkbox "We haven't chosen a venue yet"
+  - text: We haven't chosen a venue yet
+  - group "Which parts of the day? (optional)":
+    - text: Which parts of the day? (optional)
+    - checkbox "Ceremony"
+    - text: Ceremony
+    - checkbox "Drinks reception"
+    - text: Drinks reception
+    - checkbox "Wedding breakfast"
+    - text: Wedding breakfast
+    - checkbox "Speeches"
+    - text: Speeches
+    - checkbox "Evening"
+    - text: Evening
+    - checkbox "Not sure yet"
+    - text: Not sure yet
+- group "The little guests":
+  - text: The little guests Roughly how many? (optional)
+  - combobox "Roughly how many? (optional)":
+    - option "Choose a rough number" [selected]
+    - option "1 to 5"
+    - option "6 to 10"
+    - option "11 to 20"
+    - option "21 to 30"
+    - option "More than 30"
+    - option "Not sure yet"
+  - group "Roughly what ages? (optional)":
+    - text: Roughly what ages? (optional) Tick any that apply. No names or other details about the children, please.
+    - checkbox "Under 1"
+    - text: Under 1
+    - checkbox "1 to 2"
+    - text: 1 to 2
+    - checkbox "3 to 5"
+    - text: 3 to 5
+    - checkbox "6 to 8"
+    - text: 6 to 8
+    - checkbox "9 to 12"
+    - text: 9 to 12
+    - checkbox "Not sure yet"
+    - text: Not sure yet
+- group "Your details":
+  - text: Your details Your name
+  - textbox "Your name"
+  - text: Email address
+  - textbox "Email address"
+  - text: Phone number (optional) Only if you'd like a call.
+  - textbox "Phone number (optional)"
+- group "Anything else":
+  - text: Anything else Anything else we should know? (optional) Please don't include medical, support or safeguarding details here. We'll talk about those with you directly.
+  - textbox "Anything else we should know? (optional)"
+- button "Send your enquiry"
+- paragraph:
+  - text: Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you.
+  - link "Privacy notice":
+    - /url: /privacy
+  - text: .
