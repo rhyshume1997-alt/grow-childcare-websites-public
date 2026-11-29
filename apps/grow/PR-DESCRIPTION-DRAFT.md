@@ -1,41 +1,41 @@
 # Grow Childcare: private prototype (Room to Grow)
 
-**Private prototype. No deploys or live integrations.** Base `main`, head `grow/pr` (rebased from `grow/review-fixes` onto `d06fdef`; two commits). Not for merge by the author.
+**Private prototype. No deploys or live integrations.** Base `main`, head to be chosen when the PR is opened (from `grow/review-fixes`, rebased onto `main`). Not for merge by the author.
 
-## What's built (`apps/grow/**` only, plus the `pnpm-lock.yaml` change for two OFL fonts)
+## What's built (`apps/grow/**` only, plus `pnpm-lock.yaml` for the OFL font packages)
+
+Creative revision 3, from the owner's fuller brief. **Fonts and palette are proposals, not client approved.**
 
 - Five pages: Home, About, Our services, Contact, and a privacy **placeholder**. 404 and the no-JavaScript fallback page.
-- "Room to Grow", revision 2: warm chalk, pale eucalyptus, muted sage, botanical green and deep evergreen, with Libre Baskerville headings (the face the live site uses for its wordmark) and Spectral text. Both fonts self-hosted, OFL 1.1. **Fonts and palette are proposals, not client approved.**
-- A botanical engraving in the hero (generated in code): a stem that divides into one branch per service, drawn once on first view in about three seconds. Links are real HTML and never wait for it. Reduced motion and no-JavaScript show it complete. On mobile it sits under the links, inside the first screen.
-- Each sister business gets its own look in the services section (ledger frame and broad leaves for CASS, arch and blossoms for Wedding Crèche Scotland). A proposal to align with their own builders.
-- Data-driven services (`src/data/services.mjs`): add one object and the branch, card, hero route, footer link and enquiry option all follow (tested).
-- Simulated enquiry with a route chooser (general, after school care, weddings and events). Nothing is sent, stored or followed up. No children's data, files or medical fields.
-- Every fact comes from the register through `<Fact>` and shows its status. Credential claims from the current site are held back and never render. No prices or detailed wedding copy on Grow.
-- SEO foundations: unique titles and descriptions, canonicals, sitemap (five pages), preview `Disallow: /` and `noindex`, Open Graph, JSON-LD limited to `Organization` (name and URL) and `WebSite`. No sub-organisation, review, rating or credential markup.
-- Analytics events only (`sister_link_clicked`, `service_selected`, `enquiry_*`, `email_clicked`, `phone_clicked`). No provider, no network call, no personal data.
+- **Typography, chosen after a private comparison** on the real copy (`evidence/type-comparison/`): Baskervville headings, Libre Baskerville for the wordmark only (the face the live site uses for its own name), Spectral text. Rounded sans removed. All OFL 1.1, self-hosted, nothing bold.
+- **Palette** as proposed (chalk, pale eucalyptus, muted sage, botanical green, deep evergreen) with stronger steps between sections, a faint paper grain, no gradients, no pill buttons.
+- **The growing plant** (hero, right half on desktop): a bespoke botanical engraving generated in code. A seed, a stem, organic branching, leaves that **unfold** as the stem reaches them, blossoms that open, then printed labels for Clarkston After School Service and Wedding Crèche Scotland. About 3.9 s, once, no loop, plain SVG, no dependency. Complete at once under reduced motion or without JavaScript. Hovering a service link highlights its branch.
+- **Mobile**: the full animation is kept, recomposed under the headline and links. At 360 by 800 and 390 by 844 the headline, both links, the plant and its labels are all in the first screen.
+- **Service sections**: two different presentations (a ledger window on chalk, an arched window on evergreen), not repeated cards. A proposal, to align with the sister builders' identities.
+- **Room for more services**: one branch and one label per service from `src/data/services.mjs`, laid out so labels never overlap. Tested for 1 to 6.
+- Data-driven services, simulated enquiry with a route chooser (nothing sent or stored), analytics events only, the facts register and its flags (credential claims held back), no prices or wedding detail on Grow, JSON-LD limited to verified properties, all SEO foundations unchanged.
 
-## Gate results (rebased branch, run locally)
+## Gate results (final build, run locally)
 
 | Gate | Result |
 |---|---|
-| `pnpm build` (all three apps) | Pass |
-| `pnpm test:unit` | 31 of 31 |
-| `pnpm check` (facts, copy, SEO, Impeccable safety) | Copy 0 errors, 0 warnings. SEO 0 failures. Safety 17 of 17 |
-| `pnpm test:e2e` (all apps, five viewports) | 120 of 120 |
-| Grow app tests | 30 pass, 2 skipped by design |
-| `GROW_APP=grow pnpm gate:impeccable` | 35 of 35. At most 1 finding per page and viewport (limit 7), 0 errors |
-| `pnpm check:ownership origin/main` | Pass |
-| Production guard | **Fails as designed** while rendered facts are unverified (0 of 140 facts verified) |
+| Unit tests | 31 of 31 |
+| Copy lint, SEO check, Impeccable safety | 0 errors and 0 warnings, 0 failures, 17 of 17 |
+| Shared e2e (five viewports, axe) | 40 of 40 |
+| Grow app tests | 70 of 70 (growth order, unfolding leaves, labels, hero fold, future services, typography, form alignment) |
+| Impeccable detector | 35 of 35. No page above 1 finding (limit 7). The only finding is `cream-palette` on 19 of 35, recorded in `EXCEPTIONS.md` and `docs/exceptions.md` |
+| Production guard | Fails as designed while rendered facts are unverified |
+| Ownership | Pass |
 
-The one Impeccable finding everywhere is `cream-palette`. The brief mandates cream, so it is counted, never suppressed, and recorded as a proposed exception for the owner (`apps/grow/EXCEPTIONS.md`, `docs/exceptions.md`).
+I ran the detector only. Impeccable's critique and audit skills and the Chrome overlay were not run.
 
 ## Lighthouse 13.6.0 (lab data, not field data)
 
-Local build, headless Chromium, default mobile and desktop presets, all six pages. Performance, accessibility and best practices are **100** on all 12 runs. SEO is 66 on every page, caused only by `is-crawlable` (previews are `noindex` on purpose). LCP 201 to 901 ms, total blocking time at most 17 ms, layout shift at most 0.024. INP needs field data after launch. A production-build run is still needed.
+All six pages, mobile and desktop: performance, accessibility and best practices **100** on all 12 runs. **LCP equals FCP on every run** (home mobile 1.2 s), layout shift 0, blocking time 0. SEO is 66 only because of `is-crawlable` (previews are `noindex`). INP needs field data and a production-build run is still needed. Lighthouse caught a real regression mid-build (grain as a background image delayed LCP to 2.3 s, and 3.2 s on Contact); it is fixed by using the grain as a CSS mask.
 
 ## Evidence
 
-`apps/grow/evidence/`: screenshots at 360, 390, 768, 1440 and 1920 (`screenshots/`), the drawing at four moments (`screenshots/growth/`), Lighthouse (`lighthouse/summary.json` plus two full reports), accessibility-tree snapshots (`a11y-tree/`, evidence only, **not a screen reader pass**) and gate output. Write-ups in `apps/grow/`: `TEST-EVIDENCE.md`, `COPY-REVIEW.md`, `SEO-AND-URLS.md`, `WEDDING-OVERLAP.md`, `DESIGN-NOTES.md`, `EXCEPTIONS.md`.
+`apps/grow/evidence/`: screenshots at 360, 390, 768, 1440 and 1920; **recordings of the full growth** (desktop, mobile, and reduced motion), timed frames and contact sheets; the type comparison; Lighthouse; accessibility-tree snapshots (evidence only, not a screen reader pass); future-services renders. Write-ups in `apps/grow/`: `TEST-EVIDENCE.md`, `DESIGN-NOTES.md`, `COPY-REVIEW.md`, `SEO-AND-URLS.md`, `WEDDING-OVERLAP.md`, `EXCEPTIONS.md`.
 
 ## Open facts (see `apps/grow/FACTS-NEEDED.md` and `COPY-REVIEW.md`)
 

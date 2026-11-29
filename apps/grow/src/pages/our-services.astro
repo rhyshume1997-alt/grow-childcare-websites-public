@@ -6,15 +6,13 @@ import { SITE_KEY } from '../site.mjs';
 import { SERVICES } from '../data/services.mjs';
 ---
 <Base path="/our-services" title="Our services | Grow Childcare" description="Find the right Grow Childcare service: after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.webSite(SITE_KEY)]}>
-  <section class="page-head"><div class="wrap">
+  <section class="page-head tone-dark"><div class="wrap">
     <h1>Find the right service</h1>
-    <p class="lede">Each service has its own team and its own website. Choose the one that fits.</p>
+    <p class="lede">Each service has its own website. Choose the one that fits.</p>
   </div></section>
-  <section class="services tone-eucalyptus"><div class="wrap">
-    <ServiceList level="h2" />
-  </div></section>
-  <section><div class="wrap prose">
+  <ServiceList level="h2" />
+  <section><div class="wrap"><div class="prose">
     <h2>Not sure which one you need?</h2>
     <p>That's fine. <a href="/contact#enquire">Send us a message</a> and we'll point you the right way.</p>
-  </div></section>
+  </div></div></section>
 </Base>

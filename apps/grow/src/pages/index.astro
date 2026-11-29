@@ -14,14 +14,14 @@ const site = getSite(SITE_KEY);
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
 ---
 <Base path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
-  <section class="hero" aria-labelledby="hero-h">
+  <section class="hero tone-dark" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
         <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
         <ul class="routes" aria-label="Choose a service">
           {SERVICES.map((s, i) => (
-            <li><a class={`btn${i === 0 ? '' : ' btn--ghost'}`} href={s.routeHref} data-cross-site={s.siteKey}><span>{s.label}</span>
+            <li><a class={`btn${i === 0 ? '' : ' btn--ghost'}`} href={s.routeHref} data-cross-site={s.siteKey} data-svc={s.key}><span>{s.label}</span>
               <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
           ))}
         </ul>
@@ -30,21 +30,21 @@ const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
     </div>
   </section>
 
-  <section class="services tone-eucalyptus" aria-labelledby="services-h">
+  <section class="services-head" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-h">Our services</h2>
         <p>Each service has its own website, so you can go straight to the one you need.</p>
       </div>
-      <ServiceList />
     </div>
   </section>
+  <ServiceList />
 
-  <section aria-labelledby="about-h">
+  <section class="tone-eucalyptus" aria-labelledby="about-h">
     <div class="wrap split">
       <div class="prose">
         <h2 id="about-h">About Grow</h2>
-        <p>Grow Childcare is the name that brings our childcare services together. <span class="draft">Draft</span></p>
+        <p>Grow Childcare is the name behind our childcare services. <span class="draft">Draft</span></p>
         <p>We keep things simple. Tell us what you need and we'll point you to the right people.</p>
         <p><a href="/about">Read more about Grow</a></p>
       </div>
@@ -52,7 +52,7 @@ const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
     </div>
   </section>
 
-  <section class="tone-eucalyptus">
+  <section class="tone-green">
     <div class="wrap"><ContactSection /></div>
   </section>
 </Base>

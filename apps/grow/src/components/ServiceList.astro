@@ -1,30 +1,34 @@
 ---
-// One section per service, from data/services.mjs. Each has its own visual identity (theme) and botanical motif.
+// One band per service, from data/services.mjs. Each theme has its own structure, not a repeated card:
+// "ledger" (light, window on the left, double rule) and "arch" (dark, window on the right, arched).
 import Plant from './Plant.astro';
 import { sprig } from '../../lib/botanical.mjs';
 import { SERVICES } from '../data/services.mjs';
 interface Props { level?: 'h2' | 'h3' }
 const { level: Heading = 'h3' } = Astro.props;
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
+const numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'];
 ---
-<ul class="service-list" style={`--n:${SERVICES.length}`}>
+<ul class="service-list">
   {SERVICES.map((s) => (
-    <li class={`service svc--${s.theme}`} id={s.key} style={`--i:${s.index}`} data-service={s.key}>
-      <figure class="frame" data-frame={s.theme}>
-        <Plant data={sprig(s.motif)} class="sprig" />
-        <figcaption>Approved photograph to come</figcaption>
-      </figure>
-      <div class="svc-body">
-        <Heading>{s.name}</Heading>
-        <p class="svc-line">{s.label}</p>
-        <p>{s.summary} <span class="draft">Draft</span></p>
-        {s.href ? (
-          <a class={`btn ${s.theme === 'arch' ? 'btn--light' : 'btn--ghost'}`} href={s.href} data-cross-site={s.siteKey}><span>{s.linkLabel}</span>
-            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg>
-          </a>
-        ) : (
-          <p class="pending">Their website address is still to be confirmed. <a href={`/contact?topic=${s.routeKey}#enquire`}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>
-        )}
+    <li class={`service svc--${s.theme} ${s.theme === 'arch' ? 'tone-dark' : ''}`} id={s.key} data-service={s.key}>
+      <div class="wrap svc-grid">
+        <figure class="frame" data-frame={s.theme}>
+          <Plant data={sprig(s.motif)} class="sprig" labels={false} />
+          <figcaption>Approved photograph to come</figcaption>
+        </figure>
+        <div class="svc-body">
+          <Heading data-plate={numerals[s.index] ?? ''}>{s.name}</Heading>
+          <p class="svc-line">{s.label}</p>
+          <p>{s.summary} <span class="draft">Draft</span></p>
+          {s.href ? (
+            <a class="btn btn--ghost" href={s.href} data-cross-site={s.siteKey}><span>{s.linkLabel}</span>
+              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg>
+            </a>
+          ) : (
+            <p class="pending">Their website address is still to be confirmed. <a href={`/contact?topic=${s.routeKey}#enquire`}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>
+          )}
+        </div>
       </div>
     </li>
   ))}

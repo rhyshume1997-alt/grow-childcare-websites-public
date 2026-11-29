@@ -18,7 +18,7 @@ Read aloud: not done by a person yet. Please read each page aloud before sign-of
 | Home, hero routes | "After school care in Clarkston" / "Childcare for weddings and events" | Builder brief says wording is to be confirmed | Are these the names you'd use for the two routes? |
 | Home and Our services, CASS card | "After school care and a holiday club for primary school children, run by the team at Clarkston After School Service." | Holiday club is on the live CASS site (unverified). Conflict C4 on its scope is open, so I haven't described it | Is this a fair one-line summary? Is "run by the team at" correct? |
 | Wedding card | "Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details." | Wedding Crèche brand name (name-similarity risk X6) and the relationship between the two | Is this the right wording, and does the business keep this name? |
-| Home About | "Grow Childcare is the name that brings our childcare services together." | `grow.role_as_parent_brand` is **proposed**, not stated on any live site | Is Grow the parent name for both? Are they separate companies or branches? |
+| Home About | "Grow Childcare is the name behind our childcare services." | `grow.role_as_parent_brand` is **proposed**, not stated on any live site | Is Grow the parent name for both? Are they separate companies or branches? |
 | About | "We look after children, and we've built our services around how families actually live." | Nothing verifiable. Reads as an opinion | Keep, change or drop? |
 | About | "Why are there separate websites? Because the services are different..." | None. Explains the structure | OK? |
 | Contact | "Tell us what you're looking for and we'll point you to the right team." | Routing is simulated. Real routing is not set up | Who answers general enquiries, and how fast do you reply? (No promise of a reply time is made.) |
@@ -42,6 +42,19 @@ About, footer and contact show these from the register, flagged: role as parent 
 
 No approved photographs exist. Every photo slot says "Approved photograph to come". No images of children, no staff, no stock. Needed from the client: genuine, consented images for each service (see `FACTS-NEEDED.md`).
 
-## 6. Typography and palette (revision 2)
+## 6. Changes in revision 3 (all still draft)
 
-The brief asked to inspect the original Grow typography before deciding. On the live site, **Libre Baskerville sets the "Grow Childcare" wordmark itself**, Italiana the old H1, Gentium Basic the section headings and Quicksand the body. So revision 2 uses **Libre Baskerville for headings** (back to the original) and **Spectral for text, navigation and buttons** (proposed). Quicksand and Italiana are removed. **Please confirm with Lesley** that Libre Baskerville is the face she means. Fonts and palette are proposals, not client approved. Details in `DESIGN-NOTES.md`.
+| Where | Was | Now | Why |
+|---|---|---|---|
+| About (home and page) | "Grow Childcare is the name behind our childcare services." | "Grow Childcare is the name behind our childcare services." | Plainer. Still depends on `grow.role_as_parent_brand`, which is proposed |
+| About page | "Each has its own team and its own website." | "Each has its own website." | "Its own team" can't be verified |
+| Our services page | "Each service has its own team and its own website." | "Each service has its own website." | Same |
+| Contact | "If you know which service you need, choose it and we'll send you to the people who run it." | "Not sure which service you need? Just ask. We'd rather point you the right way than have you guess." | Warmer and more honest about what the form does. Makes no promise about replies |
+| Service headings | Plain | Numbered "i." and "ii." (decorative) | Echoes the printed labels on the hero plant. Not part of the accessible name |
+| Hero labels | none | "i Clarkston After School Service", "ii Wedding Crèche Scotland" | Printed labels on the plant. Names only, no claims |
+
+**Tone.** The brief asks for Lesley's own tone: warm, personal, down to earth. **I have no source for her own voice** beyond the brief and the draft direction, so I kept the copy plain and made no personal claims (no founder story, no "since", no "we love"). If she has a few sentences in her own words, they should replace the About copy. Read all copy aloud before sign-off.
+
+## 7. Typography and palette (revision 3)
+
+I inspected the original Grow typography, then made a private comparison on the real copy (`evidence/type-comparison/`). On the live site **Libre Baskerville sets the "Grow Childcare" wordmark**. Revision 3 uses **Baskervville for headings** (lighter and warmer), keeps **Libre Baskerville for the wordmark only**, and uses **Spectral for text**. The rounded sans is gone. **Please confirm with Lesley** that Libre Baskerville is the face she means, and whether she would rather have it for the headings too (one CSS variable). Fonts and palette are proposals, not client approved. Details in `DESIGN-NOTES.md`.

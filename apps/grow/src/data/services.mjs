@@ -37,6 +37,7 @@ export const SERVICES = RAW.map((s, index) => {
   return {
     ...s,
     index,
+    theme: s.theme ?? (index % 2 ? 'arch' : 'ledger'), // alternate light and dark bands for any new service
     name: site.name,
     href: pending ? null : site.origin + '/',
     pending,
