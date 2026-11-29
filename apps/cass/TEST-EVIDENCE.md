@@ -78,7 +78,7 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 |---|---|
 | Layout shift (CLS) | 0 to 0.028 (limit 0.1). The font swap moved nothing |
 | Largest contentful paint | 24 to 68 ms (limit 2,500) |
-| Transfer, home | 205 KB uncompressed (was 128 KB before the serif fonts: Fraunces and Source Serif 4 are 118 KB against 62 KB for the sans pair), 7 requests, 2.4 KB of JavaScript before the lanyard and form start |
+| Transfer, home | 196 KB uncompressed (was 128 KB before the serif fonts: Fraunces and Source Serif 4 are 109 KB against 62 KB for the sans pair), 7 requests, 2.4 KB of JavaScript before the lanyard and form start |
 | Transfer, `/contact-us` when the form is in view | about 376 KB uncompressed, **223 KB of JavaScript** because React hydrates the form (SHARED-REQUESTS 5) |
 
 ## Defects the tests found, and fixed
