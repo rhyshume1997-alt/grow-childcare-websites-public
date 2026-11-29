@@ -14,6 +14,7 @@ for (const w of WIDTHS) {
   const p = await c.newPage();
   for (const page of ['/enquire', '/']) {
     await p.goto('http://127.0.0.1:4301' + page);
+    if (page === '/') { await p.click('[data-invitation-open]'); await p.waitForSelector('[data-invitation][data-state="open"]'); }
     const form = p.locator('form[data-simulated-enquiry]');
     await form.scrollIntoViewIfNeeded();
     await p.waitForSelector('form[data-hydrated="true"]');

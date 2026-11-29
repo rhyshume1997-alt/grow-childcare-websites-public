@@ -301,12 +301,95 @@ Screenshots in `docs/screenshots/`:
 - the clean view at 390 and 1440 (`clean-*.jpg`);
 - the form states.
 
+## Update: creative revision, the invitation envelope (29 November 2026)
+
+This replaces the earlier, shorter visual brief. Fonts and palette remain **owner proposals, not client approved**. Functionality, SEO, enquiry logic and page structure are unchanged.
+
+### Typography
+- Five pairings were set with the real copy at 1440 and 390 (`docs/typography/README.md` and the two comparison images): Bodoni Moda, GFS Didot, EB Garamond, Cormorant Garamond and Lora.
+- **Chosen: Pinyon Script plus EB Garamond only**, two families in all. Bodoni's hairlines break up on phones, GFS Didot has one weight and sets wide, and Cormorant is too thin for running text.
+- EB Garamond carries headings, running text, navigation, labels and form controls, at 18 to 19px body size on phones. Calligraphy stays for signature lines only.
+- No sans, no rounded type, nothing heavier than 500, and no spaced-out capitals: labels are italic notes in label rose.
+- Licences: both are SIL OFL 1.1, self-hosted with their licence files. Cormorant and Lora are removed (`ASSET-LICENCES.md`), and the font preloads now point at the files actually shipped.
+
+### Palette
+Ivory `#F9F4EC`, dusty blush `#E9C9BC`, antique rose `#C99F8A`, champagne `#D8C4A5` and deep cocoa `#493B35`. Sage appears only on the thistle and one print. Text colours and contrast are as in the table further down.
+
+### The invitation (home page enquiry)
+- **Closed:** a paper envelope with a wax seal, addressed "To the happy couple and their little guests", under "Open your invitation". It replaces the hero enquiry button. The nav "Enquire" link and a "Prefer a plain form?" link to `/enquire` stay.
+- **Opening:**
+  1. the seal releases;
+  2. the flap swings back on its hinge;
+  3. the card slides up out of the pocket, comes forward, and unfolds into the RSVP form.
+
+  About a second in all, using composite-only properties.
+- **Nobody has to watch it:**
+  - focus moves to the card's heading the moment it starts;
+  - any key or tap finishes the sequence at once;
+  - reduced motion opens it instantly;
+  - without JavaScript the card is already open and the form posts to `/enquiry-simulated`.
+- **Closing:** Escape or "Put it back in the envelope" folds it away and returns focus to the envelope.
+- **While sealed:** the card is `inert` and isn't drawn.
+- **Elsewhere on the page:** the closing "Kindly reply" note opens the same invitation.
+- **The invitation form** asks for the essentials plus the little guests' rough number and ages. Submission is simulated only.
+
+### Hero, place card and seating plan
+- **Hero:** less vertical space. The words sit on the left and the invitation on the right; on phones the invitation follows the words directly. The whole envelope is in the first screen at 390×844.
+  - "Every little guest deserves a place" stays as the headline.
+  - The Little Guest Experience is a place card linking to the full explanation.
+  - The old linen ledge is removed: it cut through the links in the new layout.
+- **Seating plan:** printed place cards pinned to a framed board. The prints stay as Polaroids, now holding the planned shot as text ("Photograph to come") rather than clip art.
+
+### Impeccable after the revision
+- **Gate:** 25/25.
+- **Remaining findings:** exactly one per page and viewport, `cream-palette`, which the brief pins (ivory). That leaves zero generic AI-design findings and zero errors.
+- **Fixed on the way:**
+  - nested-card styling on the print placeholders;
+  - card text drawn behind the sealed envelope (occlusion and a contrast advisory);
+  - an 86-character measure in the intro;
+  - a one-word caption line at 360.
+- **`/privacy`** isn't in the shared gate, so it was run separately at 390 and 1440: `cream-palette` only.
+- **The open invitation**, checked by forcing the open state, shows two things:
+  - `text-occlusion` on the card heading. This is a false positive: a hit test at the centre of each line returns the card's own text, because the card is painted above the envelope (z-index 6).
+  - `first-viewport-column-overflow` at 1440. That's expected once the form is open, and it isn't the landing state.
+- **One real problem found the same way:** the opened flap rose into the hero's approval flag on phones. Fixed by shortening the flap to 52% of the envelope and reserving the room for it.
+
+### Evidence after the creative revision
+
+| Check | Result |
+|---|---|
+| Unit tests | 31/31 |
+| `pnpm check` | Copy 0/0, SEO 0 failures, safety 17/17 |
+| App tests | 28 pass, 18 skipped by design. Seven of the passing tests cover the invitation: keyboard, Escape and focus; skipping; reduced motion; phone tap and send; no JavaScript; the closing-note opener; analytics once |
+| Mobile form widths | 320, 360, 390, 430 and 768, on `/enquire` and inside the open invitation: every control shares one width, nothing overflows (`reports/wedding-form-widths/`) |
+| Shared end-to-end | 30/40. The 10 failures are the two "simulated enquiry" tests at five widths, because on `/` the form is inside the closed envelope. The four-line change in `SHARED-REQUESTS.md` (click the opener first) passes 40/40 on a temporary copy. One reduced-motion failure was seen once in a full run, then passed 31 times in a row |
+| Ownership against `main` | Wedding files only |
+
+Lighthouse on mobile, local build, lab data:
+
+| Page | Simulated | DevTools-throttled |
+|---|---|---|
+| Home | 87, LCP 3.6 s | 97, LCP 2.1 s |
+| Our childcare | 97, LCP 2.4 s | 97, LCP 2.1 s |
+| Enquire | 97, LCP 2.4 s | 97, LCP 2.0 s |
+
+- **Home's simulated LCP:** this is the simulation artefact already noted for `/enquire`. The envelope's paper grain is a data-URI background, which the simulation chains behind the scripts. The observed LCP is 149 ms.
+- **Every page:** accessibility 100, best practices 100, CLS 0.
+- **SEO 66:** this is the prototype's deliberate `noindex`, the only failing SEO audit.
+
+Screenshots in `docs/screenshots/`:
+- every page at 360, 390, 768, 1440 and 1920, with full-page shots at 390 and 1440;
+- the clean view, full page, for Home, Our childcare and Enquire;
+- the invitation sealed, mid-opening and open at 390 and 1440, plus the open card at 320, 430 and 768 (`invitation-*.jpg`).
+
+Recordings of the envelope opening, filling in a name and folding away, desktop 1440 and phone 390: `docs/evidence/invitation-recording/*.webm`. They're made by `tests/record.mjs`.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.
 - **Real performance on a production host:** nothing is deployed. The lab numbers are above.
 - **A screen reader pass:** VoiceOver on iOS and macOS, and NVDA on Windows, on the seating board and the RSVP form. This needs a person. The accessibility-tree snapshots in `evidence/aria/` show what those tools will be given.
-- **A real device check:** emulated phones only so far (320 to 430, plus iPhone 13 touch emulation). Above all, confirm on a real iPhone that the date field now matches the other fields' width.
+- **A real device check:** emulated phones only so far (320 to 430, plus iPhone 13 touch emulation). Above all, confirm on a real iPhone that the date field now matches the other fields' width, and that the envelope opens smoothly in Safari.
 - **Creative master (05):** couldn't be exported, according to the owner. The visual direction follows the brief.
 - **Conflicts X1, X2 and X6:** owner decisions, all documented in `docs/SEO.md`.
 - **Grow wedding-overlap keyword split:** not agreed. It's the lead's decision through `docs/discovery/grow/wedding-overlap.md`.

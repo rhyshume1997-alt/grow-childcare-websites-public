@@ -62,8 +62,9 @@ const moments = [
 ];
 ---
 <div class="board" data-seating>
-  <p class="board-title"><span class="script" aria-hidden="true">Seating plan</span><span class="visually-hidden">Seating plan for the little guests</span></p>
   <div class="board-layout">
+    <div class="board-frame">
+    <p class="board-title"><span class="script" aria-hidden="true">Seating plan</span><span class="visually-hidden">Seating plan for the little guests</span></p>
     <ul class="seat-cards" role="tablist" aria-label="Moments in the wedding day">
       {moments.map((m, i) => (
         <li role="presentation">
@@ -76,6 +77,7 @@ const moments = [
         </li>
       ))}
     </ul>
+    </div>
     <div class="seat-panels">
       {moments.map((m) => (
         <section class:list={['seat-panel', { 'is-feature': m.feature }]} role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`panel-${m.id}-title`} tabindex="0"

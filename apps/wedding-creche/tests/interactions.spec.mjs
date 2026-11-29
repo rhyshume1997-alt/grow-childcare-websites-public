@@ -7,14 +7,15 @@ async function listen(page) {
   await page.addInitScript(() => { window.__events = []; window.addEventListener('grow:analytics', (e) => window.__events.push(e.detail)); });
 }
 
-test('the welcome message and enquiry button are on screen straight away, with no animation', async ({ page }) => {
+test('the welcome message and the invitation are on screen straight away, with no animation', async ({ page }) => {
   await page.goto('/');
-  const h1 = await page.locator('h1').boundingBox();
-  const cta = await page.locator('.sign-actions .btn').first().boundingBox();
   const vh = page.viewportSize().height;
+  const h1 = await page.locator('h1').boundingBox();
+  const lede = await page.locator('.welcome-text .lede').boundingBox();
   expect(h1.y + h1.height).toBeLessThanOrEqual(vh);
-  expect(cta.y + cta.height).toBeLessThanOrEqual(vh);
+  expect(lede.y + lede.height).toBeLessThanOrEqual(vh);
   expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+  await expect(page.locator('[data-invitation-open]')).toBeVisible();
 });
 
 test('seating board: arrows, Home and End move and select; Tab goes into the open panel', async ({ page }, info) => {
@@ -158,6 +159,7 @@ for (const width of [320, 360, 390, 430, 768]) {
     const page = await ctx.newPage();
     for (const path of ['/enquire', '/']) {
       await page.goto(path);
+      if (path === '/') { await page.click('[data-invitation-open]'); await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open'); }
       const form = page.locator('form[data-simulated-enquiry]');
       await form.scrollIntoViewIfNeeded();
       await expect(form).toHaveAttribute('data-hydrated', 'true');
@@ -186,10 +188,94 @@ for (const [w, h] of [[1280, 720], [1366, 768], [1440, 900]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
     await page.goto('/');
-    for (const sel of ['.sign .lede', '.sign-actions .btn']) {
+    for (const sel of ['.welcome-text .lede', '.env-seal']) {
       const b = await page.locator(sel).first().boundingBox();
       expect(b.y + b.height, sel).toBeLessThanOrEqual(h);
     }
     await ctx.close();
   });
 }
+
+// ---------- The wedding invitation (home page enquiry) ----------
+
+async function openState(page) { return page.locator('[data-invitation]').getAttribute('data-state'); }
+
+test('invitation: keyboard opens it, focus goes to the card at once, Escape folds it away and returns focus', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await listen(page);
+  await page.goto('/');
+  const opener = page.locator('[data-invitation-open]');
+  await expect(page.locator('[data-invitation-card]')).toHaveAttribute('inert', '');
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  await expect(opener).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#inv-card-title')).toBeFocused(); // no waiting for the animation
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+  await expect(page.getByLabel('Your name')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  await expect(opener).toHaveAttribute('aria-expanded', 'false');
+  await expect(opener).toBeFocused();
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'closed', { timeout: 2000 });
+  await expect(page.locator('[data-invitation-card]')).toHaveAttribute('inert', '');
+  const ev = (await events(page)).filter((e) => e.event === 'disclosure_opened' && e.props.item === 'invitation');
+  expect(ev).toHaveLength(1);
+});
+
+test('invitation: any key during the animation skips straight to the open card', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/');
+  await page.click('[data-invitation-open]');
+  expect(await openState(page)).toBe('opening');
+  await page.keyboard.press('Shift');
+  expect(await openState(page)).toBe('open');
+  await expect(page.getByLabel('Your name')).toBeVisible();
+});
+
+test('invitation: with reduced motion it opens instantly', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.click('[data-invitation-open]');
+  expect(await openState(page)).toBe('open');
+  await expect(page.getByLabel('Your name')).toBeVisible();
+  await ctx.close();
+});
+
+test('invitation: a tap opens it on a phone, and the reply can be sent from inside the card', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await listen(page);
+  await page.goto('/');
+  await page.locator('[data-invitation-open]').tap();
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+  const form = page.locator('form[data-simulated-enquiry]');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await form.getByLabel('Your name').fill('Robin Privatename');
+  await form.getByLabel('Email address').fill('robin.private@example.com');
+  await form.getByRole('button', { name: /send your reply/i }).tap();
+  await expect(page.locator('[data-enquiry-result]')).toContainText('not a booking confirmation');
+  const dump = JSON.stringify(await events(page));
+  expect(dump).not.toContain('Robin');
+  expect(dump).not.toContain('robin.private');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('invitation: without JavaScript the card is already open and the form is in the page', async ({ browser }, info) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('[data-invitation-open]')).toBeHidden();
+  await expect(page.getByLabel('Your name')).toBeVisible();
+  await ctx.close();
+});
+
+test('invitation: the closing "Kindly reply" button opens it, and the plain form stays one click away', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/');
+  await expect(page.locator('.inv-plain a[href="/enquire"]')).toBeVisible();
+  await expect(page.locator('.site-nav a[href="/enquire"]')).toBeVisible();
+  await page.locator('[data-open-invitation]').click();
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', /opening|open/);
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+});

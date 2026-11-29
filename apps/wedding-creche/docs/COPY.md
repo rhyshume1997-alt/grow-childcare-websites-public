@@ -12,9 +12,47 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Meta description:** Childcare for the children at your wedding, across Scotland. Tell us your date and venue and we'll talk through what would work.
 - **H1:** Every little guest deserves a place.(Proposed, awaiting approval)
 - **Paragraph:** Professional wedding and event childcare across Scotland, built around your celebration.(Proposed, awaiting approval)
-- **Link:** Start your enquiry
-- **Link:** See how the day works
-- **Link:** Reserved for little guestsThe Little Guest Experience(Proposed, awaiting approval)What it includes is still to be agreed. See how it might work.
+- **Link:** Reserved for little guestsThe Little Guest Experience(Proposed, awaiting approval)Our proposed way of making room for every child at your celebration. See how it might work.
+- **Paragraph:** See how the day works
+- **Paragraph:** Open your invitation
+- **Button:** Open your invitation: the enquiry formTo the happy coupleand their little guests
+- **Paragraph:** With love from Wedding Crèche Scotland
+- **H2:** Kindly reply
+- **Paragraph:** Tell us about your day. A name and an email are all we need to start, and rough is fine.
+- **H2:** Please check the details below
+- **Paragraph:** This form is a simulation. Nothing you type is sent or saved.
+- **Group label:** The day
+- **Label:** Date of your wedding or event (optional)
+- **Label:** We haven't fixed a date yet
+- **Label:** Venue (optional)
+- **Hint:** Just the name and town is fine.
+- **Label:** We haven't chosen a venue yet
+- **Group label:** The little guests
+- **Label:** Roughly how many? (optional)
+- **Option:** Choose a rough number
+- **Option:** 1 to 5
+- **Option:** 6 to 10
+- **Option:** 11 to 20
+- **Option:** 21 to 30
+- **Option:** More than 30
+- **Option:** Not sure yet
+- **Group label:** Roughly what ages? (optional) **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Hint:** Tick any that apply. No names or other details about the children, please. **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Label:** Under 1 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Label:** 1 to 2 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Label:** 3 to 5 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Label:** 6 to 8 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Label:** 9 to 12 **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Label:** Not sure yet **[TO CONFIRM: Age bands, and the youngest and oldest ages accepted]**
+- **Group label:** Your details
+- **Label:** Your name
+- **Label:** Email address
+- **H2:** Sorry, that didn't send
+- **Paragraph:** Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.
+- **Button:** Send your reply
+- **Paragraph:** Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you. Privacy notice.
+- **Paragraph:** Put it back in the envelope
+- **Paragraph:** Prefer a plain form? Go straight to it.
 - **H2:** Bring the children. Leave the planning to us.
 - **Paragraph:** You want the children you love at your wedding. You also want to hear your vows, enjoy your meal and dance without checking the door.
 - **Paragraph:** That's where we come in. We set up a crèche at your venue and look after your little guests through the parts of the day you choose. They're close by, they're having fun, and they're with people who look after children for a living.
@@ -85,13 +123,13 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** These are ideas, not a fixed package. You choose the moments, we plan the care.
 - **H2:** Little moments, kept
 - **Paragraph:** Weddings are full of small moments. We make sure the children get theirs.
-- **List item:** Confetti at the ready
-- **List item:** Their name on a place card
-- **List item:** A den for after dinner
-- **List item:** Dressed for the occasion
-- **List item:** Colouring the order of the day
-- **List item:** Fairy lights for the evening
-- **Paragraph:** Illustrations stand in here until approved photographs are ready. None of them show real events, staff or children. Approved photographs to come(Missing, to be supplied)
+- **List item:** Photograph to comeConfetti in small hands, just after the vowsConfetti at the ready
+- **List item:** Photograph to comeA child finding their name on a place cardTheir name on a place card
+- **List item:** Photograph to comeBuilding a den in the crèche after dinnerA den for after dinner
+- **List item:** Photograph to comeBest shoes off, mid-danceDressed for the occasion
+- **List item:** Photograph to comeColouring in at the little guests’ tableColouring the order of the day
+- **List item:** Photograph to comeFairy lights and sleepy faces at the end of the nightFairy lights for the evening
+- **Paragraph:** Each print describes a photograph we'd like to take. No child is shown without their family's consent. Real photographs: to come, once approved(Missing, to be supplied)
 - **Script line:** Team photograph
 - **Caption:** Names and roles will appear once they're approved.
 - **H2:** The people looking after them
@@ -118,23 +156,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **FAQ answer:** Not quite. A nanny usually looks after one family's children. A crèche is a team and a space at your venue for several families. Both can be excellent. Here's an honest comparison.
 - **Paragraph:** More questions about our childcare
 - **H2:** Kindly reply
-- **Paragraph:** Tell us about your day. A name and an email are all we need to start.
-- **H2:** Please check the details below
-- **Paragraph:** This form is a simulation. Nothing you type is sent or saved.
-- **Group label:** The day
-- **Label:** Date of your wedding or event (optional)
-- **Label:** We haven't fixed a date yet
-- **Label:** Venue (optional)
-- **Hint:** Just the name and town is fine.
-- **Label:** We haven't chosen a venue yet
-- **Group label:** Your details
-- **Label:** Your name
-- **Label:** Email address
-- **H2:** Sorry, that didn't send
-- **Paragraph:** Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.
-- **Button:** Send your enquiry
-- **Paragraph:** Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you. Privacy notice.
-- **Paragraph:** Want to tell us more now? Use the full RSVP.
+- **Paragraph:** Your invitation is waiting at the top of the page. Open it and tell us about your day.
+- **Paragraph:** Open your invitationOr use the plain form
 
 ## Our childcare
 
@@ -315,6 +338,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Please enter the date as day, month and year.
 - That date has already passed. Please check the year.
 - Simulation only. Nothing has been sent.
+- Send your reply
 - Send your enquiry
 - Please check the details below
 - This form is a simulation. Nothing you type is sent or saved.

@@ -10,33 +10,26 @@
   font-display: swap; /* the fallback is Georgia, not cursive, so a brief serif flash is acceptable and keeps LCP fast */
 }
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/cormorant-garamond-wght.woff2") format("woff2-variations"),
-       url("/fonts/cormorant-garamond-wght.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-wght.woff2") format("woff2-variations"),
+       url("/fonts/eb-garamond-wght.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Lora";
-  src: url("/fonts/lora-wght.woff2") format("woff2-variations"),
-       url("/fonts/lora-wght.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Lora";
-  src: url("/fonts/lora-wght-italic.woff2") format("woff2-variations"),
-       url("/fonts/lora-wght-italic.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-wght-italic.woff2") format("woff2-variations"),
+       url("/fonts/eb-garamond-wght-italic.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: italic;
   font-display: swap;
 }
 
 :root {
   /* Palette proposed by the owner, 29 Nov 2026 (not yet client approved):
-     ivory #F9F4EC, dusty blush #E9C9BC, muted rose #C99F8A, soft sage #929984, deep cocoa #493B35.
+     warm ivory #F9F4EC, dusty blush #E9C9BC, antique rose #C99F8A, champagne #D8C4A5, deep cocoa #493B35.
+     Sage is used sparingly.
      The rest are paper shades and text tones derived from them. Contrast is checked in docs/QA.md. */
   --ivory: #f9f4ec;        /* page */
   --cream: #f3ebe0;        /* quiet bands */
@@ -50,7 +43,9 @@
   --field-border: #8c7a71; /* 4:1 on white */
 
   --blush: #e9c9bc;
-  --rose: #c99f8a;         /* decorative only: 2:1 on ivory */
+  --rose: #c99f8a;         /* antique rose, decorative only: 2:1 on ivory */
+  --champagne: #d8c4a5;    /* decorative only */
+  --champagne-paper: #f1e8d8;
   --rose-ink: #8a5745;     /* small labels and accents in text: 4.7 to 6:1 */
   --sage: #929984;         /* decorative only, used sparingly */
   --sage-pale: #e7e8df;
@@ -59,12 +54,12 @@
 
   /* Type: calligraphy for signature lines, an editorial serif pair for everything else */
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
-  --display: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
-  --text: "Lora", Georgia, "Times New Roman", serif;
+  --display: "EB Garamond", Garamond, Georgia, serif;
+  --text: "EB Garamond", Garamond, Georgia, serif;
 
-  --step--1: 0.875rem;
-  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
-  --step-1: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
+  --step--1: 1rem;
+  --step-0: clamp(1.125rem, 1.09rem + 0.15vw, 1.1875rem); /* EB Garamond has a small x-height: 18 to 19px */
+  --step-1: clamp(1.2rem, 1.12rem + 0.35vw, 1.375rem);
   --step-2: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem);
   --display-2: clamp(2rem, 1.55rem + 1.9vw, 3.1rem);
   --script-2: clamp(2.5rem, 1.9rem + 2.6vw, 4.1rem);
@@ -526,7 +521,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (min-width: 56rem) {
   .intro-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
 }
-.intro-grid .prose p { font-size: var(--step-0); }
+.intro-grid .prose p { font-size: var(--step-0); max-width: 30em; }
 .intro-grid .prose p:first-of-type { font-size: var(--step-1); color: var(--ink); line-height: 1.55; }
 
 /* An order-of-service style card listing what's included */
@@ -1514,8 +1509,8 @@ select.input {
 
 /* ==========================================================================
    Visual revision (owner, 29 Nov 2026). Fonts and palette are proposals, not client approved.
-   Calligraphy stays for signature lines and stationery details. Headings move to Cormorant
-   Garamond, and running text, navigation and form controls to Lora.
+   Calligraphy (Pinyon Script) stays for signature lines and stationery details. Everything else
+   is EB Garamond: see docs/typography/README.md for the comparison that chose it.
    ========================================================================== */
 
 body { font-family: var(--text); line-height: 1.7; }
@@ -1687,7 +1682,7 @@ textarea.input { display: block; }
    two or three when there's room, and never a word broken mid-way */
 .check-grid, .check-grid.three { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
 
-/* Very small phones (320px): the Lora nav is wider than the old sans, so the header tightens */
+/* Very small phones (320px): the serif nav is wider than the old sans, so the header tightens */
 @media (max-width: 22.5rem) {
   .site-header .wrap { gap: 0.5rem; }
   .brand-script { font-size: 1.22rem; }
@@ -1712,3 +1707,325 @@ textarea.input { display: block; }
 .placecard .kicker { letter-spacing: 0.14em; }
 .placecard-name { font-size: clamp(1.8rem, 1.55rem + 0.7vw, 2.1rem); }
 .proto-bar fieldset { gap: 0.25rem 0.75rem; }
+
+/* ==========================================================================
+   Creative revision (owner brief, 29 Nov 2026). Proposals, not client approved.
+   Type: Pinyon Script for signature lines and stationery details, EB Garamond for everything else.
+   No tracked capitals and no heavy bold: labels are set in italic, like handwritten stationery notes.
+   ========================================================================== */
+
+body { font-size: var(--step-0); line-height: 1.6; }
+strong, b { font-weight: 600; }
+h1, h2, h3, h4 { font-weight: 500; }
+.section-title, .page-hero h1 { font-weight: 500; letter-spacing: -0.01em; }
+.section-title { font-size: clamp(2.15rem, 1.6rem + 2vw, 3.3rem); line-height: 1.08; }
+.seat-panel h3, .service-card h3, .order h3, .compare-col h3, .legal h2 { font-weight: 500; }
+.btn { font-weight: 500; font-size: 1.125rem; letter-spacing: 0; }
+.faq summary { font-weight: 500; font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.35rem); }
+.field > label, .field-label, .rsvp-form legend.sub-legend { font-weight: 500; font-size: 1.125rem; }
+.compare-lead { font-weight: 500; }
+.hint, .optional { font-size: 1rem; }
+
+/* Labels: italic notes, never spaced-out capitals */
+.kicker, .seat-num, .rsvp-form legend, .seat-panel dt, .site-footer h2, .rsvp-aside h2,
+.service-card li strong, .order-num, .placecard-for, .inv-from {
+  font-family: var(--text);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--rose-ink);
+}
+.kicker, .seat-num, .placecard-for, .inv-from { font-size: 1.05rem; }
+.rsvp-form legend { font-size: 1.25rem; margin-bottom: 0.9rem; }
+.seat-panel dt { font-size: 1.1rem; }
+.site-footer h2 { font-size: 1.15rem; color: var(--blush); }
+.rsvp-aside h2 { font-size: 1.3rem; }
+.service-card li strong { font-size: 1.15rem; margin-bottom: 0.1rem; }
+.brand-caps { font-variant-caps: all-small-caps; text-transform: none; letter-spacing: 0.08em; font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); }
+.site-footer .brand-caps { color: var(--blush); }
+.proto-bar { font-family: var(--text); font-size: 0.95rem; }
+.proto-bar legend { font-weight: 600; }
+.seat[aria-selected="true"] .seat-hint::after {
+  content: "Seated" / "";
+  text-transform: none; letter-spacing: 0; font-style: italic; font-weight: 400; font-size: 0.95rem;
+  border: 0; border-top: 1px solid currentColor; padding: 0.1rem 0.4rem 0; margin-top: 0.35rem;
+}
+.fact-flag { font-family: var(--text); font-size: 0.875rem; font-weight: 500; font-style: italic; }
+
+/* Paper surfaces: ivory page, blush and champagne stationery, warm linen; sage only as a quiet accent */
+.panorama-frame { background: var(--champagne-paper); }
+.panorama-frame .script { color: var(--rose-ink); }
+.flourish { color: var(--champagne); }
+.flourish span { border-color: var(--rose); }
+.band { background-color: var(--champagne-paper); }
+.seat-panel { border-top-color: var(--champagne); }
+.seat-panel.is-feature { border-top-color: var(--rose); }
+.service-card { border-color: var(--champagne); outline-color: var(--champagne); }
+
+/* ---------- Hero: words on the left, the invitation on the right, both on the linen ledge ---------- */
+.welcome { padding-block: clamp(1.25rem, 0.75rem + 2vw, 2.75rem) calc(var(--ledge) * 0.45); }
+.welcome-grid { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); align-items: end; }
+@media (min-width: 56rem) {
+  .welcome-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
+}
+.welcome-text { position: relative; padding-top: clamp(0.5rem, 0.2rem + 1.5vw, 1.5rem); }
+.welcome-text .sprig { position: static; width: 3.4rem; margin-bottom: 0.5rem; transform: none; }
+.welcome-text h1 {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 1.9rem + 3.4vw, 4.8rem);
+  line-height: 1.06;
+  max-width: 10.5em;
+  margin: 0;
+  padding-bottom: 0.08em;
+}
+.welcome-text h1 .fact-flag { display: table; margin: 0.4rem 0 0; }
+.welcome-text .lede { margin-top: 0.9rem; color: var(--ink); max-width: 31rem; font-size: var(--step-1); }
+.welcome-more { margin-top: 1.1rem; }
+.welcome-extra .placecard { position: relative; width: min(24rem, 100%); margin: 1.5rem 0 0; transform: rotate(-0.6deg); }
+.welcome-extra .placecard-face { text-align: left; padding: 1rem 1.25rem 1.05rem; }
+.welcome-extra .placecard-name { font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.1rem); }
+.welcome-extra .placecard-name .fact-flag { display: inline-block; margin: 0.25rem 0 0; }
+.placecard-for { display: block; }
+
+/* ---------- The invitation envelope ---------- */
+.invitation { position: relative; z-index: 1; }
+.inv-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(31rem, 100%);
+  margin-inline: auto;
+  container-type: inline-size;
+  --pad: 24cqw;                  /* room above the envelope for the opened flap */
+  --eh: calc(100cqw / 1.42);     /* envelope height */
+  padding-top: var(--pad);
+}
+.inv-hint {
+  position: absolute; left: 0; right: 0; top: calc(var(--pad) - 3.6rem);
+  margin: 0; text-align: center; z-index: 0;
+  transition: opacity 240ms ease, transform 240ms var(--ease-out);
+}
+.inv-hint .script { font-size: clamp(2rem, 1.7rem + 1.5vw, 2.6rem); line-height: 1.2; color: var(--ink); }
+.invitation:not([data-state="closed"]) .inv-hint { opacity: 0; transform: translateY(-6px); }
+
+.env-button {
+  display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.env-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 10px; }
+.env { position: relative; display: block; width: 100%; aspect-ratio: 1.42; }
+.env-back {
+  position: absolute; inset: 0; z-index: 1;
+  background-color: #e4c6b7; background-image: var(--paper-grain);
+  box-shadow: var(--lift-2);
+  border-radius: 2px;
+}
+.env-piece { position: absolute; inset: 0; z-index: 3; filter: drop-shadow(0 0 0.6px rgb(73 59 53 / 0.35)) drop-shadow(0 -1px 2px rgb(73 59 53 / 0.08)); }
+.env-piece > span { position: absolute; inset: 0; background-image: var(--paper-grain); }
+.env-left > span { background-color: #f3e2d6; clip-path: polygon(0 0, 52% 55%, 0 100%); }
+.env-right > span { background-color: #f3e2d6; clip-path: polygon(100% 0, 48% 55%, 100% 100%); }
+.env-bottom > span { background-color: #f7eadf; clip-path: polygon(0 100%, 50% 44%, 100% 100%); }
+.env-address {
+  position: absolute; left: 0; right: 0; bottom: 9%; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; pointer-events: none;
+}
+.env-address .script { font-size: clamp(1.35rem, 1rem + 2.6cqw, 1.9rem); line-height: 1.2; color: var(--ink); }
+.env-address-sub { font-style: italic; font-size: clamp(0.95rem, 0.8rem + 1.2cqw, 1.1rem); color: var(--ink-soft); }
+.env-flap {
+  bottom: auto; height: 52%; z-index: 4;
+  transform-origin: 50% 0;
+  transform: perspective(900px) rotateX(0deg);
+  filter: drop-shadow(0 2px 1.5px rgb(73 59 53 / 0.2));
+  transition: transform 560ms cubic-bezier(0.45, 0.05, 0.2, 1) 160ms, z-index 0s linear 430ms;
+}
+.env-flap > span { background-color: #efdccf; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.env-seal {
+  position: absolute; left: 50%; top: calc(52% - 1.85rem); z-index: 5;
+  width: clamp(3rem, 2.4rem + 3cqw, 3.8rem); aspect-ratio: 1;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 2px rgb(73 59 53 / 0.35));
+  transition: transform 340ms cubic-bezier(0.5, 0, 0.75, 0), opacity 260ms ease 90ms;
+}
+.env-seal svg { width: 100%; height: 100%; }
+@media (hover: hover) and (pointer: fine) {
+  .invitation[data-state="closed"] .env-button:hover .env-seal { transform: translateX(-50%) scale(1.05) rotate(-3deg); transition-duration: 220ms; }
+  .invitation[data-state="closed"] .env-button:hover .env-flap { transform: perspective(900px) rotateX(-7deg); transition-delay: 0ms; }
+  .invitation[data-state="closed"] .env-button:hover .env-back { box-shadow: var(--lift-3); }
+}
+.invitation[data-state="closed"] .env-button:active .env-seal { transform: translateX(-50%) scale(0.97); }
+
+/* the card inside the envelope */
+.inv-card {
+  position: absolute; z-index: 2;
+  left: 7cqw; width: 86cqw;
+  top: calc(var(--pad) + var(--eh) * 0.07);
+  height: calc(var(--eh) * 0.84);
+  overflow: hidden;
+  background-color: var(--card); background-image: var(--paper-grain);
+  border: 1px solid var(--rule);
+  outline: 1px solid var(--champagne); outline-offset: -8px;
+  box-shadow: var(--lift-1);
+  transform: translateY(0);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inv-cover { text-align: center; padding: clamp(1.1rem, 0.6rem + 3cqw, 1.9rem) clamp(1rem, 0.5rem + 4cqw, 2.2rem) 0.75rem; }
+.inv-from { display: block; margin: 0; }
+.inv-title {
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(2.4rem, 1.8rem + 4cqw, 3.4rem); line-height: 1.1;
+  margin: 0.15rem 0 0.3rem; padding-bottom: 0.06em;
+}
+.inv-title:focus { outline: none; }
+.inv-title:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.inv-intro { color: var(--ink-soft); max-width: 24rem; margin-inline: auto; }
+.inv-fold { padding: 0 clamp(1rem, 0.5rem + 4cqw, 2.2rem) clamp(1.25rem, 0.8rem + 3cqw, 2rem); transform-origin: 50% 0; }
+.inv-fold .rsvp-form { margin-top: 1rem; }
+.inv-fold .form-foot .btn { width: 100%; }
+.inv-actions { text-align: center; margin-top: 1rem; }
+.inv-close {
+  background: none; border: 0; padding: 0.5rem 0.25rem; min-height: 2.75rem; cursor: pointer;
+  font: italic 1.05rem var(--text); color: var(--rose-ink);
+  text-decoration: underline; text-decoration-color: var(--rose); text-underline-offset: 0.2em;
+}
+.inv-plain { text-align: center; margin-top: 1rem; font-size: 1.05rem; color: var(--ink-soft); }
+
+/* opening: the seal lifts, the flap swings back on its hinge, the card slides up out of the pocket */
+.invitation[data-state="opening"] .env-seal,
+.invitation[data-state="open"] .env-seal { transform: translate(-50%, -2.4rem) rotate(-18deg) scale(0.84); opacity: 0; }
+.invitation[data-state="opening"] .env-flap,
+.invitation[data-state="open"] .env-flap { transform: perspective(900px) rotateX(180deg); z-index: 1; }
+.invitation[data-state="opening"] .inv-card { transform: translateY(calc(var(--eh) * -0.64)); transition-delay: 620ms; }
+
+/* open: the card comes forward, in front of the envelope, and becomes part of the page */
+.invitation[data-state="open"] .inv-card,
+.invitation[data-state="closing"] .inv-card {
+  position: relative; left: auto; top: auto; z-index: 6;
+  width: 92%; height: auto; overflow: visible;
+  margin: calc(var(--eh) * -0.52) auto 0;
+  transform: none;
+  box-shadow: var(--lift-3);
+}
+.invitation[data-state="closing"] .inv-card { opacity: 0; transition: opacity 220ms ease; }
+.invitation[data-state="closing"] .env-flap { transition-delay: 160ms, 0ms; }
+.invitation[data-state="closing"] .env-seal { transition: transform 300ms var(--ease-out) 380ms, opacity 200ms ease 380ms; }
+.js .invitation:not([data-state="open"]) .inv-fold { display: none; }
+/* sealed inside the envelope the card isn't drawn at all: nothing half-hidden behind the paper, and its
+   paper-grain background can't become the page's largest paint while nobody can see it */
+.js .invitation[data-state="closed"] .inv-card { visibility: hidden; }
+.invitation.no-transition, .invitation.no-transition * { transition: none !important; }
+
+/* without JavaScript the invitation is already open: the form is always in the page */
+html:not(.js) .env-button, html:not(.js) .inv-hint, html:not(.js) .inv-close { display: none; }
+html:not(.js) .inv-stage { padding-top: 0; }
+html:not(.js) .inv-card { position: relative; left: auto; top: auto; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- Closing note ---------- */
+.rsvp-note {
+  max-width: 34rem; margin-inline: auto; text-align: center;
+  background-color: var(--card); background-image: var(--paper-grain);
+  border: 1px solid var(--rule); outline: 1px solid var(--champagne); outline-offset: -8px;
+  padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  box-shadow: var(--lift-1);
+}
+.rsvp-note h2 { font-family: var(--script); font-weight: 400; font-size: var(--script-2); line-height: 1.1; margin: 0 0 0.6rem; padding-bottom: 0.06em; }
+.rsvp-note p { color: var(--ink-soft); }
+.rsvp-note-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+
+/* ---------- Seating board: printed escort cards pinned to a framed linen board ---------- */
+.board { max-width: 72rem; }
+.board-frame {
+  padding: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  background-color: #eadbcd; background-image: var(--paper-grain);
+  border: 10px solid #d8c4a5;
+  box-shadow: inset 0 0 0 1px rgb(73 59 53 / 0.18), inset 0 2px 6px rgb(73 59 53 / 0.12), 0 1px 0 #c8b192, var(--lift-2);
+}
+.board-title { margin-bottom: clamp(1rem, 0.75rem + 1vw, 1.75rem); }
+.seat-cards { gap: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem) clamp(0.9rem, 0.6rem + 1vw, 1.5rem); }
+.seat {
+  --tilt: 0deg;
+  border-radius: 1px;
+  padding-top: 1.7rem;
+  transform: rotate(var(--tilt));
+  box-shadow: 0 1px 1px rgb(73 59 53 / 0.12), 0 6px 10px -6px rgb(73 59 53 / 0.35);
+}
+.seat-cards > li:nth-child(1) .seat { --tilt: -1.2deg; }
+.seat-cards > li:nth-child(2) .seat { --tilt: 0.8deg; }
+.seat-cards > li:nth-child(3) .seat { --tilt: 0.4deg; }
+.seat-cards > li:nth-child(4) .seat { --tilt: -0.9deg; }
+.seat-cards > li:nth-child(5) .seat { --tilt: 1.1deg; }
+.seat-cards > li:nth-child(6) .seat { --tilt: -0.5deg; }
+/* the pin holding each card to the board */
+.seat::before {
+  top: 0.55rem; left: 50%; right: auto; height: 0.7rem; width: 0.7rem;
+  margin-left: -0.35rem; border-radius: 50%;
+  background: #b39066; opacity: 1;
+  box-shadow: inset -1px -1px 0 rgb(73 59 53 / 0.35), inset 1px 1px 0 rgb(255 255 255 / 0.45), 0 2px 2px rgb(73 59 53 / 0.35);
+}
+.seat-feature::before { background: #b47e69; }
+.seat::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .seat:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 2px 2px rgb(73 59 53 / 0.1), 0 14px 18px -10px rgb(73 59 53 / 0.4); }
+}
+.seat[aria-selected="true"] { transform: rotate(0deg) translateY(-6px); box-shadow: 0 2px 2px rgb(73 59 53 / 0.1), 0 18px 22px -12px rgb(73 59 53 / 0.45), 0 0 0 1px var(--ink); }
+.seat-feature[aria-selected="true"] { box-shadow: 0 2px 2px rgb(73 59 53 / 0.1), 0 18px 22px -12px rgb(73 59 53 / 0.45), 0 0 0 1px var(--rose-ink); }
+.seat-name { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.15rem); line-height: 1.1; }
+.seat-hint { font-style: italic; font-size: 1.02rem; }
+.seat-num { font-size: 1rem; }
+.seat-panel { background-color: var(--card); }
+
+.seating .board-layout { align-items: start; }
+@media (max-width: 39.99rem) { .board-frame { border-width: 7px; padding: 0.9rem 0.6rem 0.4rem; } }
+
+/* Placeholder prints: toned photographic paper with the planned shot written on it */
+.print-to-come {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 1.25rem; text-align: center;
+  background-image: var(--paper-grain);
+}
+.print-shot { font-size: 0.95rem; font-style: italic; color: var(--ink-soft); }
+.print-brief { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem); line-height: 1.35; color: var(--ink); max-width: 14rem; }
+.print.tone-blush .print-image { background-color: #f0d9cf; }
+.print.tone-cream .print-image { background-color: var(--champagne-paper); }
+.print.tone-sage .print-image { background-color: #e6e3d6; }
+.print.tone-peach .print-image { background-color: #efd8c8; }
+.print.tone-linen .print-image { background-color: #ece0d2; }
+
+/* Fixes: the space above the envelope lives on a child, because cqw units on the container itself
+   resolve against the page; and the hero columns align to the top so the words stay in view */
+.inv-stage { padding-top: 0; --pad: 30cqw; }
+.inv-hint {
+  position: relative; top: auto; height: var(--pad);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0.6rem;
+}
+.welcome-grid { align-items: start; }
+
+/* Review view: clean always wins over component rules */
+html[data-view="clean"] .fact-flag { display: none !important; }
+
+/* Room for the opened flap: it stands 52% of the envelope's height (1/1.42 of its width) above the pocket */
+.inv-stage { --pad: 38cqw; }
+
+/* Hero order: on phones the invitation comes straight after the words; on desktop it sits on the right */
+.welcome-grid { grid-template-areas: "text" "invite" "extra"; }
+.welcome-text { grid-area: text; }
+.welcome-grid > .invitation { grid-area: invite; }
+.welcome-extra { grid-area: extra; }
+@media (min-width: 56rem) {
+  .welcome-grid { grid-template-areas: "text invite" "extra invite"; grid-template-rows: auto 1fr; }
+}
+.welcome-extra .placecard { margin-top: 0.25rem; }
+@media (max-width: 55.99rem) {
+  .welcome-grid { gap: 0.75rem; }
+}
+
+/* The swipeable card row must scroll inside its frame, not widen the grid */
+.board-layout > *, .board-frame, .seat-panels { min-width: 0; }
+
+.keepsakes-note { max-width: 40rem; margin-inline: auto; }
+.panorama figcaption { text-wrap: balance; }
+
+/* The linen ledge belonged to the earlier standing-sign hero. With the words beside the invitation,
+   it cut through the links under both columns, so the hero now ends on plain ivory. */
+.welcome::after { content: none; }
+.welcome { padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }

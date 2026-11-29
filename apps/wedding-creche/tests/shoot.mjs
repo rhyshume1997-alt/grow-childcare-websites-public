@@ -69,12 +69,32 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   for (const [k, u] of [['home', '/?view=clean'], ['our-childcare', '/our-childcare?view=clean'], ['enquire', '/enquire?view=clean']]) {
     await p.goto(BASE + u, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(OUT, `clean-${k}-${w}.jpg`), type: 'jpeg', quality: 80 });
-    if (k === 'home') {
+    {
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); });
       await p.waitForTimeout(900);
-      await p.screenshot({ path: path.join(OUT, `clean-home-${w}-full.jpg`), type: 'jpeg', quality: 75, fullPage: true });
+      await p.screenshot({ path: path.join(OUT, `clean-${k}-${w}-full.jpg`), type: 'jpeg', quality: 75, fullPage: true });
     }
   }
+  await ctx.close();
+}
+// the invitation: sealed, mid-opening, open with the form, and the open form's fields at phone widths
+for (const [w, h] of [[320, 640], [390, 844], [430, 932], [768, 1024], [1440, 900]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-GB' });
+  const p = await ctx.newPage();
+  const shot = (n, opts = {}) => p.screenshot({ path: path.join(OUT, `invitation-${n}-${w}.jpg`), type: 'jpeg', quality: 82, ...opts });
+  await p.goto(BASE + '/?view=clean', { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+  const inv = p.locator('[data-invitation]');
+  await inv.scrollIntoViewIfNeeded();
+  await p.locator('form[data-hydrated="true"]').waitFor({ state: 'attached' });
+  if ([390, 1440].includes(w)) await inv.screenshot({ path: path.join(OUT, `invitation-closed-${w}.jpg`), type: 'jpeg', quality: 82 });
+  await p.click('[data-invitation-open]');
+  if ([390, 1440].includes(w)) { await p.waitForTimeout(800); await inv.screenshot({ path: path.join(OUT, `invitation-opening-${w}.jpg`), type: 'jpeg', quality: 82 }); }
+  await p.waitForFunction(() => document.querySelector('[data-invitation]').dataset.state === 'open');
+  await p.waitForTimeout(900);
+  await p.evaluate(() => { const r = document.querySelector('.inv-card').getBoundingClientRect(); scrollBy(0, r.top - 70); });
+  await p.waitForTimeout(300);
+  await shot('open');
+  await p.locator('.inv-card').screenshot({ path: path.join(OUT, `invitation-card-${w}.jpg`), type: 'jpeg', quality: 82 });
   await ctx.close();
 }
 await b.close();

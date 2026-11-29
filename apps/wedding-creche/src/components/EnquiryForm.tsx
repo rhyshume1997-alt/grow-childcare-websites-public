@@ -9,7 +9,7 @@ import { track } from '@grow/analytics';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type BookingTerms = { text: string; status: string; flagged: boolean };
-type Props = { table: Table; variant?: 'compact' | 'full'; bookingTerms: BookingTerms };
+type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
@@ -31,6 +31,8 @@ function shouldFail() {
 export default function EnquiryForm({ table, variant = 'full', bookingTerms }: Props) {
   const id = useId();
   const full = variant === 'full';
+  // The invitation card asks for the essentials: the day, rough numbers and ages, and how to reply.
+  const guests = full || variant === 'invitation';
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const sendErrorRef = useRef<HTMLDivElement>(null);
@@ -176,7 +178,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           )}
         </fieldset>
 
-        {full && (
+        {guests && (
           <fieldset>
             <legend>The little guests</legend>
             <div className="field">
@@ -241,7 +243,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             <h2>Sorry, that didn't send</h2>
             <p>Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.</p>
           </div>
-          <button className="btn" type="submit" aria-busy={busy ? 'true' : 'false'} disabled={busy}>{busy ? 'Sending…' : 'Send your enquiry'}</button>
+          <button className="btn" type="submit" aria-busy={busy ? 'true' : 'false'} disabled={busy}>{busy ? 'Sending…' : variant === 'invitation' ? 'Send your reply' : 'Send your enquiry'}</button>
           <p>Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you. <a href="/privacy">Privacy notice</a>.</p>
         </div>
         </div>
