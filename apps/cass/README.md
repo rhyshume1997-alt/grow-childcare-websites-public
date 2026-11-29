@@ -17,7 +17,8 @@ pnpm build:cass                          # builds apps/cass/dist
 | `src/pages/` | The five existing URLs kept exactly (`/`, `/our-services`, `/holiday-club`, `/prices`, `/contact-us`), plus 404 and the no-JavaScript enquiry page |
 | `src/components/Directory.astro` | The service directory (native details and summary) |
 | `src/components/Finder.astro` | School finder |
-| `src/components/Managers.astro` | Static manager list (placeholders). The lanyard is not built yet |
+| `src/components/lanyard/` | The staff lanyard rail: `TeamLanyardRail.tsx` (MIT, DHxWhy, ported), `lanyard.css`, and `StaffLanyard.tsx` (the island) |
+| `src/components/Managers.astro` | "Contact a manager directly": the plain list outside the rail. All the staff content when scripting is off |
 | `src/components/Noticeboard.astro` | Life at CASS. Renders nothing until photographs are approved |
 | `src/components/CassFact.astro`, `src/lib/cass.ts` | Facts through the shared production guard. Per-service facts are in the register: `facts/business.yaml` under `cass.directory` |
 | `src/data/noticeboard.json` | Approved photographs for Life at CASS (empty, so nothing renders) |
@@ -35,7 +36,8 @@ pnpm build:cass                          # builds apps/cass/dist
 | `CONTENT-KEEP-LIST.md` | Every live URL and what happens to its content |
 | `FACTS-NEEDED.md` | Facts the client must supply or decide |
 | `SHARED-REQUESTS.md` | What the lead needs to decide or change |
-| `ASSET-LICENCES.md` | Fonts and dependencies, and the unverified lanyard |
+| `ASSET-LICENCES.md` | Fonts, dependencies and the lanyard component |
+| `THIRD-PARTY-NOTICES.md` | The lanyard's author credit and MIT notice, and the font licences |
 | `evidence/README.md` | Screenshots, how to regenerate them |
 
 ## Rules this app follows

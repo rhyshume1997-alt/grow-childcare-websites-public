@@ -1,0 +1,133 @@
+/* Styles for TeamLanyardRail (see TeamLanyardRail.tsx for the licence and credit).
+   The original used Tailwind classes and shadcn colour tokens. This repo has neither, so the classes were ported to plain
+   CSS and the tokens mapped to the CASS palette. Geometry and effects that the original set inline stay inline there.
+   Text sizes are in em of the badge font size (badge width / 11.2). The badge is never narrower than 150px, so the
+   smallest text (0.9em) is never below 12px. */
+
+.lr {
+  --color-background: var(--lr-bg, #f7f2e8);
+  --color-foreground: #1b2a21;
+  --color-muted-foreground: #4a5a4f;
+  --color-muted: #e4ebdd;
+  --color-card: #fcfaf5;
+  --color-border: #d3cdbb;
+  --color-ring: #1e3b2a;
+  --lr-tone-1: #1e3b2a;
+  --lr-tone-2: #4f7248;
+  --lr-tone-3: #2c5039;
+  --lr-tone-4: #6b8a5a;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  color: var(--color-foreground);
+}
+.lr *, .lr *::before, .lr *::after { box-sizing: border-box; }
+.lr-tone-1 { color: var(--lr-tone-1); }
+.lr-tone-2 { color: var(--lr-tone-2); }
+.lr-tone-3 { color: var(--lr-tone-3); }
+.lr-tone-4 { color: var(--lr-tone-4); }
+
+.lr-vignette { pointer-events: none; position: absolute; inset: 0; z-index: -10; background: radial-gradient(closest-side at 50% 46%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent); }
+
+.lr-stage { position: relative; margin-top: 1rem; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+
+/* The rail */
+.lr-rail { pointer-events: none; position: absolute; inset-inline: 0; z-index: 0; }
+.lr-rail-shadow { position: absolute; inset-inline: 0; height: 0.75rem; border-radius: 999px; background: color-mix(in oklab, var(--color-foreground) 10%, transparent); filter: blur(5px); }
+.lr-rail-body, .lr-rail-grain { position: absolute; inset: 0; border-radius: 999px; }
+.lr-rail-grain { opacity: 0.4; mix-blend-mode: overlay; }
+.lr-rail-end { position: absolute; top: 50%; height: 1.75rem; width: 1rem; translate: 0 -50%; border-radius: 3px; }
+.lr-pin { position: absolute; left: 50%; translate: -50% 0; width: 0.25rem; height: 0.25rem; border-radius: 999px; background: color-mix(in oklab, var(--color-foreground) 35%, transparent); }
+.lr-pin--top { top: 0.25rem; }
+.lr-pin--bottom { bottom: 0.25rem; }
+
+/* One lanyard: hook ring, strap, reel, cord, clip and badge */
+.lr-slot { pointer-events: none; position: absolute; left: 0; top: 0; }
+.lr-ring { position: absolute; display: block; border-radius: 999px; }
+.lr-swing, .lr-strapbox { position: absolute; inset: 0; display: block; }
+.lr-strap-shadow { position: absolute; display: block; background: rgb(0 0 0 / 0.15); filter: blur(2px); }
+.lr-strap { position: absolute; display: block; }
+.lr-strap-edge { position: absolute; inset-block: 0; left: 1.5px; right: 1.5px; display: block; border-inline: 1px dashed rgb(255 255 255 / 0.35); }
+.lr-strap-top { position: absolute; inset-inline: 0; top: 0; display: block; background: rgb(0 0 0 / 0.25); }
+.lr-strap-seam { position: absolute; inset-inline: 2px; display: block; border-top: 1px dashed rgb(255 255 255 / 0.45); }
+.lr-hook { position: absolute; overflow: visible; }
+.lr-crimp { position: absolute; display: block; border-radius: 2px; }
+.lr-reel { position: absolute; display: block; border-radius: 999px; }
+.lr-reel-ring { position: absolute; inset: 14%; display: block; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.2); }
+.lr-reel-hub { position: absolute; left: 50%; top: 50%; width: 32%; height: 32%; translate: -50% -50%; display: block; border-radius: 999px; }
+.lr-cord { position: absolute; display: block; width: 1.5px; background: color-mix(in oklab, var(--color-foreground) 60%, transparent); }
+.lr-hang { position: absolute; left: 0; display: block; }
+.lr-shadow-wrap { position: absolute; left: 0; display: block; }
+.lr-shadow { position: absolute; inset: 0; display: block; border-radius: 10px; background: rgb(0 0 0 / 0.25); }
+
+/* The badge itself. The button holds the two faces. */
+.lr-badge { pointer-events: auto; position: absolute; left: 0; cursor: pointer; margin: 0; padding: 0; border: 0; border-radius: 0.85em; background: none; color: inherit; font: inherit; text-align: left; outline: none; }
+.lr-badge:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 4px; }
+.lr-flip { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.lr-face { position: absolute; inset: 0; overflow: hidden; border-radius: 0.85em; border: 1px solid var(--color-border); background: var(--color-card); color: var(--color-foreground); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lr-front { display: flex; flex-direction: column; align-items: center; padding: 0 0.8em 0.6em; }
+.lr-edge { position: absolute; inset-block: 0.85em; display: block; width: 2px; }
+
+.lr-band { position: absolute; inset-inline: 0; top: 0; display: block; height: 2.15em; }
+.lr-band--tall { height: 4.3em; }
+.lr-band-edge { position: absolute; inset-inline: 0; bottom: 0; height: 1px; background: rgb(0 0 0 / 0.15); }
+.lr-hole { position: absolute; left: 50%; top: 0.72em; display: block; height: 0.56em; width: 2.7em; translate: -50% 0; border-radius: 999px; background: var(--color-background); }
+.lr-sheen { pointer-events: none; position: absolute; inset-block: 0; left: -50%; display: block; width: 200%; opacity: 0.7; }
+.lr-shade { pointer-events: none; position: absolute; inset: 0; display: block; background: #000; }
+
+.lr-photo-ring { position: relative; margin-top: 2.05em; display: block; width: 4.4em; height: 4.4em; flex-shrink: 0; border-radius: 999px; background: var(--color-card); padding: 0.2em; }
+.lr-photo { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 999px; background: var(--color-muted); }
+.lr-sil { display: block; width: 100%; height: 100%; color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent); }
+.lr-img { pointer-events: none; position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+
+.lr-name, .lr-role, .lr-team, .lr-back-name, .lr-bio { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; width: 100%; }
+.lr-name { margin-top: 0.45em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font: 700 1.2em/1.15 var(--display, system-ui); letter-spacing: -0.01em; }
+.lr-role { margin-top: 0.12em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font-size: 0.95em; line-height: 1.3; color: var(--color-muted-foreground); }
+.lr-team { margin-top: 0.35em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font-size: 0.9em; font-weight: 600; line-height: 1.25; color: #3f6139; }
+.lr-foot { margin-top: auto; width: 100%; border-top: 1px dashed var(--color-border); padding-top: 0.4em; text-align: center; font-size: 0.9em; line-height: 1.25; color: var(--color-muted-foreground); }
+
+.lr-back-body { position: absolute; inset: 2.5em 0.85em 6.6em; display: flex; flex-direction: column; }
+.lr-back-body > * { flex-shrink: 0; }
+.lr-back-name { -webkit-line-clamp: 2; line-clamp: 2; font: 700 1em/1.15 var(--display, system-ui); }
+.lr-bio { margin-top: 0.35em; -webkit-line-clamp: 2; line-clamp: 2; font-size: 0.95em; line-height: 1.35; }
+.lr-tags { margin-top: 0.4em; display: flex; flex-wrap: wrap; gap: 0.3em; }
+.lr-tag { display: block; border: 1px solid var(--color-border); border-radius: 999px; background: color-mix(in oklab, var(--color-muted) 60%, transparent); padding: 0.15em 0.6em; font-size: 0.9em; line-height: 1.2; color: var(--color-muted-foreground); }
+
+/* Contact links on the back. The drawn copy is part of the face. The real links sit in a layer above the 3D transform. */
+.lr-links-drawn, .lr-links-stack { position: absolute; bottom: 0.75em; left: 0.6em; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15em; }
+.lr-links-layer { pointer-events: none; position: absolute; left: 0; }
+.lr-link { display: inline-flex; align-items: center; gap: 0.3em; min-height: 1.8em; border-radius: 0.4em; padding: 0.14em 0.45em; font-size: 0.9em; font-weight: 600; line-height: 1.2; color: var(--color-foreground); text-decoration: underline; text-underline-offset: 0.18em; }
+a.lr-link { pointer-events: auto; outline: none; }
+a.lr-link:hover { background: var(--color-muted); }
+a.lr-link:focus-visible { outline: 2px solid var(--color-ring); }
+.lr-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+
+/* Phone and tablet: the carousel */
+.lr-fade { pointer-events: none; position: absolute; inset-block: 0; z-index: 50; width: 3rem; }
+.lr-fade--l { left: 0; background: linear-gradient(to right, var(--color-background) 25%, transparent); }
+.lr-fade--r { right: 0; background: linear-gradient(to left, var(--color-background) 25%, transparent); }
+.lr-dots { position: relative; z-index: 10; margin-top: 0.25rem; display: flex; justify-content: center; }
+.lr-dot { display: grid; place-items: center; min-width: 1.75rem; height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; outline: none; }
+.lr-dot::before { content: ""; display: block; height: 0.5rem; width: 0.5rem; border-radius: 999px; background: color-mix(in oklab, var(--color-foreground) 30%, transparent); }
+.lr-dot:hover::before { background: color-mix(in oklab, var(--color-foreground) 55%, transparent); }
+.lr-dot[aria-current="true"]::before { width: 1.5rem; background: var(--color-foreground); }
+.lr-dot:focus-visible { outline: 2px solid var(--color-ring); border-radius: 0.5rem; }
+
+.lr-bottom { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem 1.75rem; text-align: center; }
+.lr-caption { min-height: 3.4rem; }
+.lr-cap1 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.lr-cap2 { margin: 0.15rem 0 0; font-size: 0.9375rem; line-height: 1.4; color: var(--color-muted-foreground); }
+.lr-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lr-links-drawn, .lr-links-layer { transition: opacity 150ms; }
+  .lr-dot::before { transition: width 300ms, background-color 300ms; }
+}
+
+/* Until it has measured itself the section is empty. It takes the exact height it will have once mounted, so the page
+   observes a real box (a zero height box is easy to scroll straight past) and nothing shifts when the badges appear.
+   The stage height is 2.8508 x badge width + 23.28px (least squares fit over 9 widths, error 0px), plus the caption and, on narrow screens, the dots. Checked with no shift at widths from 320 to 1920.
+   Badge width is the same sum the component makes. The page's .lanyard-reserve is the size container (cqw). */
+.lr[data-mode="pending"] { min-height: calc(2.8508 * clamp(150px, 46cqw, 184px) + 181.7px); }
+@container (min-width: 1144px) { .lr[data-mode="pending"] { min-height: calc(2.8508 * min(168px, (100cqw - 40px) / 7.36) + 133.7px); } }

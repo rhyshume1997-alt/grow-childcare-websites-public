@@ -278,7 +278,7 @@ test.describe('draft facts are always marked', () => {
 });
 
 test.describe('managers and noticeboard', () => {
-  test('six placeholder badges, no photographs, no images, no fake identifiers, each with a contact route outside any animation', async ({ page }) => {
+  test('the contact list has six rows of placeholders, no photographs, no fake identifiers, and a contact route outside the rail', async ({ page }) => {
     await page.goto('/');
     const items = page.locator('[data-managers] li');
     await expect(items).toHaveCount(6);
@@ -286,7 +286,7 @@ test.describe('managers and noticeboard', () => {
     const text = await page.locator('[data-managers]').innerText();
     expect(text).not.toMatch(/\b\d{6,}\b/); // no generated ID numbers
     for (let i = 0; i < 6; i++) {
-      await expect(items.nth(i).locator('a')).toHaveAttribute('href', /\/contact-us\?service=.+#enquire/);
+      await expect(items.nth(i).locator('a').first()).toHaveAttribute('href', /\/contact-us\?service=.+#enquire/);
       await expect(items.nth(i)).toContainText(/to be supplied/i);
     }
   });

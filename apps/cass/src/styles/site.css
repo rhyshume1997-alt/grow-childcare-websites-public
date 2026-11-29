@@ -174,18 +174,16 @@ h3 { font-weight: 700; letter-spacing: -0.01em; font-size: 1.25rem; line-height:
 .contact-list { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
 .contact-list a { display: inline-block; padding-block: 0.4rem; font-weight: 600; }
 
-/* Managers */
-.badges { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-.badge { position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.1rem; align-content: start; background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: 1.6rem 1.1rem 1.1rem; }
-.badge-slot { position: absolute; top: 0.6rem; left: 50%; translate: -50% 0; width: 2.75rem; height: 0.5rem; border-radius: 999px; background: var(--sage); }
-.badge-photo { grid-row: 1 / span 4; width: 5.5rem; aspect-ratio: 4 / 5; border: 1.5px dashed var(--field); border-radius: 0.5rem; background: var(--sage-soft); display: grid; place-items: center; padding: 0.4rem; text-align: center; }
-.badge-photo span { font-size: 0.8125rem; line-height: 1.25; color: var(--muted); }
-.badge p { margin: 0; grid-column: 2; }
-.badge-name { font: 700 1.0625rem/1.3 var(--display); color: var(--forest); }
-.badge-role { color: var(--muted); font-size: 0.9375rem; }
-.badge-service { font-weight: 600; font-size: 0.9375rem; color: var(--fern-text); }
-.badge-action { margin-top: 0.5rem !important; font-size: 0.9375rem; }
-.badge-action a { display: inline-block; padding-block: 0.35rem; font-weight: 600; }
+/* Managers: the lanyard rail reserves its height so nothing shifts when it starts. The contact list sits outside it. */
+.lanyard-reserve { container-type: inline-size; margin-top: 1.5rem; }
+.manager-head { margin-top: 2.5rem; }
+.manager-list { margin-top: 1rem; max-width: 52rem; border-top: 1px solid var(--line); }
+.manager-list li { display: grid; gap: 0.1rem 1.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { .manager-list li { grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: center; } }
+.manager-list .who { font: 700 1rem/1.4 var(--display); color: var(--forest); }
+.manager-list .role { color: var(--muted); font-size: 0.9375rem; }
+.manager-list .acts { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.manager-list .acts a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 
 /* Noticeboard (renders only with approved photographs, or in the labelled preview) */
 .demo-note { margin-bottom: 1.5rem; }
@@ -268,7 +266,7 @@ footer.site li a { display: inline-block; padding-block: 0.3rem; }
 .spaced { margin-top: 1rem; }
 
 /* Tap targets: every standalone link is at least 44px tall (2.75rem). Links inside running text keep their line height. */
-header.site nav a, .text-link, .contact-list a, .routes a, .service-contacts a, .badge-action a, footer.site li a, .hero-actions a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+header.site nav a, .text-link, .contact-list a, .routes a, .service-contacts a, footer.site li a, .hero-actions a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* Body copy never ends on a single word (Impeccable "straggler"). Chrome and Safari honour this. */
 p, li, dd, figcaption, .section-intro, .lede { text-wrap: pretty; }

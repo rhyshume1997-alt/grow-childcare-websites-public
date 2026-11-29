@@ -3,6 +3,7 @@
 // rendered fact that is not verified.
 import { loadFacts, resolveForRender } from '@grow/facts';
 import { loadRouting } from '@grow/enquiry/routing';
+import type { LanyardMember } from '../components/lanyard/TeamLanyardRail';
 import { SITE_KEY } from '../site.mjs';
 
 export const SERVICE_IDS = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'] as const;
@@ -46,4 +47,29 @@ export function andList(items: string[]) {
 
 export function telHref(display: string) {
   return 'tel:' + display.replace(/\s+/g, '');
+}
+
+// Badges for the lanyard rail. Placeholders only: no real names, no photographs. Every contact link comes from a fact, so a
+// production build stops while any of them is unverified. The manager name is a fact that is missing, so it shows a gap.
+export function staffBadges(): LanyardMember[] {
+  return SERVICE_IDS.map((id, i) => {
+    const service = String(fact(`cass.directory.services.${id}.name`).value);
+    const manager = fact(`cass.directory.services.${id}.manager`);
+    const email = fact(`route.${id}.inbox`);
+    const phone = fact(`cass.directory.services.${id}.phone`);
+    const links: NonNullable<LanyardMember['links']> = [{ label: 'Enquire', href: `/contact-us?service=${id}#enquire`, kind: 'enquire', route: id }];
+    if (email.showValue) links.push({ label: 'Email', href: `mailto:${email.value}`, kind: 'email', route: id });
+    if (phone.showValue) links.push({ label: 'Call', href: telHref(String(phone.value)), kind: 'phone', route: id });
+    return {
+      id,
+      name: manager.showValue ? String(manager.value) : 'Name to be supplied',
+      role: 'Service manager',
+      team: service,
+      bio: 'Introduction to be supplied by CASS.',
+      tags: ['Unconfirmed'],
+      footnote: 'Name and photo to be approved',
+      links,
+      tone: ((i % 4) + 1) as 1 | 2 | 3 | 4,
+    };
+  });
 }

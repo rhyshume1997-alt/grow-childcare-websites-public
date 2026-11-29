@@ -1,6 +1,6 @@
 # CASS test evidence
 
-Last run 2026-11-29 on `cass/review-fixes`, rebased onto `lead/scaffold` b24c362 after the lead's review (the first run, on `cass/foundation` 89f00a1, had the same CASS results). Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
+Last run 2026-11-29 on `cass/lanyard`, which is `cass/review-fixes` rebased onto `main` d06fdef, with the staff lanyard added. Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
 
 ## Results
 
@@ -11,9 +11,9 @@ Last run 2026-11-29 on `cass/review-fixes`, rebased onto `lead/scaffold` b24c362
 | Facts register | `pnpm check:facts` | Valid. The register now holds 140 facts for all three sites, 0 verified, so a production build fails by design |
 | Copy lint | `pnpm check:copy` | 0 errors, 1 warning (the price table's cell text counts as one long "sentence") |
 | SEO | `pnpm check:seo cass` | 0 failures: 5 indexable pages, unique titles and descriptions, one h1, canonicals, sitemap equals indexable pages, noindex everywhere |
-| Shared end to end | `GROW_APP=cass pnpm test:e2e` | **40 of 40 pass** (8 tests at each of 360, 390, 768, 1440 and 1920): axe with 0 serious or critical violations on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry with no network request, before-hydration fallback |
-| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **210 of 210 pass** (42 tests at each of the five viewports). Detail below |
-| Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass.** Findings: 1 per check, always `cream-palette` (warning). Maximum 1 against a limit of 7. 0 errors. Configured and raw counts are identical, and no ignore exists |
+| Shared end to end | `pnpm test:e2e` | **120 of 120 pass** across all three apps, of which 40 are CASS (8 tests at each of 360, 390, 768, 1440 and 1920): axe with 0 serious or critical violations on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry with no network request, before-hydration fallback |
+| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **304 pass, 0 fail, 0 flaky, 11 skipped by design** (the directory, finder, enquiry and layout tests at every viewport, plus the lanyard tests, some of which apply to the rail only or the carousel only). Detail below |
+| Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass.** Findings: `cream-palette` (warning) on all 35, and `repeating-stripes-gradient` (advisory) on the home page at each of the 5 viewports. Maximum 2 against a limit of 7. 0 errors. Configured and raw counts are identical, and no ignore exists. The detector did see the mounted rail (the stripes are its strap, band and rail textures) |
 | Impeccable safety | `pnpm check:impeccable-safety` and the live-apply control | 17 of 17, and the control behaves as the lead documented. Live mode was never run |
 | Ownership | `pnpm check:ownership origin/lead/scaffold` | Passes: only `apps/cass/**` changed. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
 
@@ -26,6 +26,36 @@ Last run 2026-11-29 on `cass/review-fixes`, rebased onto `lead/scaffold` b24c362
 - **Managers and noticeboard:** six placeholder badges with no image, no ID number and a contact route outside any animation. The noticeboard renders nothing.
 - **Layout:** no external request, no console error or warning, fonts self-hosted, every standalone link, button, field and summary at least 44px tall, no text below 12px.
 - **Performance (lab):** see below.
+
+## The lanyard: what the tests prove
+
+All with real input, in `e2e/lanyard.spec.mjs`, at 360, 390, 768, 1440 and 1920 wide. The rail is a rail from 1145px up and a carousel below.
+
+- **It is what it should be.** Six badges. A rail on wide screens and a carousel with six dots on narrow ones. No QR code, no barcode, no ID number, no image, no canvas, no 21st.dev media, none of the eight demonstration names. The caption has no em dash and says "tap".
+- **Nothing moves by itself.** Six seconds after it settles no badge has flipped, and the page requested no animation frames while idle (the animation loop stops when the springs settle).
+- **Mouse.** A badge follows a drag along the rail and returns to its place. The cord stretches when pulled and settles back. A click turns a badge over, a second click turns it back.
+- **Touch** (synthetic touch events through the browser's own input pipeline, not a finger). A sideways swipe moves the carousel on by exactly one badge. **A swipe that starts on a badge scrolls the page up and down** (a vertical pan is never taken from the browser). Tapping the centred badge turns it over and back.
+- **Keyboard.** One badge is in the tab order. Arrow keys, Home and End move focus. Enter and Space turn a badge over. The three contact links are reachable by Tab with a visible focus ring. Escape turns the badge back and returns focus to it.
+- **Readable.** No text under 12px in either face at any width (smallest measured: 12.1px at 320). Dots are 44px tall. Contact links on a badge back are at least 24px tall.
+- **Reduced motion.** A flip is instant (the final rotation is applied at once), no animation loop is left running, and there are no running animations.
+- **JavaScript off.** The rail is hidden and the contact list shows all six services with their links.
+- **Before it starts.** The empty section draws nothing, holds its space, and starting it moves the page by 2px or less and adds 0.005 layout shift or less.
+- **Events.** Turning a badge over sends `disclosure_opened` with a service id only. Email and Call links send `email_clicked` and `phone_clicked`. No name, address or number is in any event.
+- **Accessibility.** Axe finds nothing serious or critical with the rail running and with a badge turned over, and the page has no horizontal overflow.
+
+### Lanyard performance (lab)
+
+Headless Chromium, a 4x CPU slowdown, a scripted mouse drag, 200 to 220 frames each. Not a device test.
+
+| Viewport | Mode | Median frame | 95th percentile | Slowest frame | Median rate |
+|---|---|---|---|---|---|
+| 360 | carousel | 16.7 ms | 16.8 ms | 50 ms | 60 fps |
+| 390 | carousel | 16.7 ms | 16.8 ms | 49.9 ms | 60 fps |
+| 768 | carousel | 16.7 ms | 16.8 ms | 33.4 ms | 60 fps |
+| 1440 | rail | 16.7 ms | 16.8 ms | 66.7 ms | 60 fps |
+| 1920 | rail | 16.7 ms | 16.8 ms | 33.4 ms | 60 fps |
+
+The reserved height matches the mounted height within 1px at 17 widths from 320 to 1920 (measured), so starting the rail moves nothing. Weight of the built files (measured): the lanyard's own code is 28.8 KB, or 9.6 KB compressed, and its styles are part of the page CSS. It shares the React runtime (212 KB, 65 KB compressed) with the enquiry form, which the home page already loaded when the form came into view. Both start only when scrolled into view.
 
 ## Performance (lab, not field)
 
@@ -47,6 +77,12 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | Screenshot review | Contact list text split into broken grid cells. Review strip lines ran to the screen edge on mobile. Doubled "Newford Grove". Capital letters mid sentence in lists. Placeholders that repeated their own tag ("to be decided to be decided"). "school day" said twice. An unsupported "plenty of outdoor play" in the holiday club description | All fixed |
 | Impeccable | "Straggler": a single word alone on the last line of several paragraphs | `text-wrap: pretty` |
 | CASS e2e (finder) | A test failed about 1 run in 36 under load | The cause was the test, not the page: the script moves focus one frame after a click, and the test typed in that window. The test now waits for the focus move. 288 loaded runs pass |
+| Lanyard: measuring | In rail mode the page wrapper capped the badges at about 149px wide, so text was 11.4px, below my 12px floor. My assumption that badges are at least 150px was wrong | The rail is full width, outside the wrapper, and only runs when badges can be 150px or wider. Below that it is the carousel |
+| Lanyard: measuring | An empty, zero height rail is easy to scroll straight past, and `client:visible` never started it | The empty section takes its final height, so the page observes a real box |
+| Lanyard: measuring | The rail was 620px tall against a 544px reserve, a 76px shift when it started | Exact reserved height from a fitted formula (error 0px). 0 to 1px shift at every width |
+| Lanyard: screenshot review | The badge back was cramped: a clipped name, and a chip that collided with the links | A taller badge (104:62), a one-word chip, no flex shrinking |
+| Lanyard: axe | `label-content-name-mismatch` (WCAG 2.5.3) on every badge: the `aria-label` did not contain the visible text. The original also exposed both faces' text at once | No `aria-label`. The name is the face that is showing, and the other face is hidden from assistive technology |
+| Lanyard: tests | My own tests were wrong in three places (clicking an off-screen badge, a value the browser normalises, a regex that matched a timestamp) | Fixed in the tests. The page was right |
 | Lead review | The CASS e2e config wrote its report, and the spec wrote performance and accessibility-tree files, into tracked `evidence/results/`, so every CI run would change tracked files | They now write to the ignored `reports/cass-e2e/`. Evidence is refreshed by copying files across by hand |
 | Lead review | Two fact registers (the lead's and `src/data/cass-facts.json`) | The 70 per-service facts are in the register under `cass.directory`. I compared them first: same values and statuses, nothing extra on either side. The app file is deleted. The built copy of all pages is byte-identical before and after the switch |
 
@@ -58,10 +94,10 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | **Impeccable browser overlay** | A person must run the Chrome extension at 390 and 1440 (technical standards) |
 | **Real devices, Safari, Firefox** | Only Chromium here. The open animation needs Chrome, Edge or recent Firefox and Safari. Without it, rows open instantly, which still works |
 | **Screen reader testing** | Only the accessibility tree was inspected. Nobody ran VoiceOver, NVDA, JAWS or TalkBack |
-| **Touch scrolling and dragging** | There is no draggable component yet (the lanyard isn't built). Taps are tested, not swipes |
+| **A real finger on a real phone** | Touch tests use synthetic touch events through the browser, which exercise the same code but not a real screen, thumb or palm |
 | **Read aloud copy review** | Needs a person |
 | **Lighthouse and throttled CPU** | Not run. The page has almost no JavaScript apart from the contact form |
-| **Lanyard** | Not built, so none of its drag, flip, carousel or performance behaviour is tested |
+| **Lanyard in Safari and Firefox** | It uses 3D transforms, `backface-visibility`, `color-mix`, container query units and `line-clamp`. All are supported by current browsers, but only Chromium was run |
 | **Cross-site links** | Related-site links go to the Grow domain, which is unverified |
 | **Deployment protection** | No Vercel project exists. Nothing was deployed |
 

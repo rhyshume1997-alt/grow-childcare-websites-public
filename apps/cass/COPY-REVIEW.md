@@ -29,6 +29,22 @@ Status: draft for review. Not approved by CASS. The exact words on every page, a
 | `/prices` | Prices and how to pay | Every row is present with **no amount**, because pricing is conflict C5 and C6. Payment answers come from the live page |
 | `/contact-us` | Enquire, or contact a service directly | Famly link kept. The breakfast time is a gap (C1) |
 
+## The lanyard (new copy)
+
+Every string a visitor can read on the badges. All of it is placeholder or a direction, none of it is a claim.
+
+| Where | Text |
+|---|---|
+| Section intro | "Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them." |
+| Caption under the rail | "Choose a badge to see more. Contact links are in the list below." |
+| Caption when a badge is selected | "Name to be supplied, Service manager" then "Tap or press Enter to turn the badge over" (back: "Tap again or press Esc to turn it back") |
+| Front of each badge | "Name to be supplied", "Service manager", the service name, "Name and photo to be approved" |
+| Back of each badge | The same name, role and service, "Introduction to be supplied by CASS.", an "Unconfirmed" mark, and the links "Enquire", "Email", "Call" |
+| Heading of the list below | "Contact a manager directly". Each row: the service, "Name" with a "to be supplied" mark, "Service manager", and the same three links |
+| Carousel dots (screen reader) | "Show Name to be supplied, Riverside" and so on |
+
+The hint text says "tap" because most parents will be on a phone. The original said "click", and its caption used an em dash. Both are changed. Decision for the reviewer: once real names exist, should the caption read "Name, Role" (as now) or put the service first?
+
 ## Claims that need CASS to confirm
 
 Each of these is rendered through the facts guard, so a production build stops until it is verified. Marks on the page: dotted underline in running text means unconfirmed.

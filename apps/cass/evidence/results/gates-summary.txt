@@ -1,25 +1,29 @@
-Re-run after review fixes, on cass/review-fixes rebased onto lead/scaffold b24c362. Date: 2026-11-29T01:04Z
-== pnpm test:unit (lead, all packages)
+Lanyard added on cass/lanyard (from cass/pr, on origin/main d06fdef). Date: 2026-11-29T08:40Z
+== pnpm test:unit
 # tests 31
 # pass 31
 # fail 0
 # skipped 0
-== node --test apps/cass/test (CASS unit, includes the production guard build)
+== node --test apps/cass/test
 # tests 11
 # pass 11
 # fail 0
 # skipped 0
-== check:facts, check:copy, check:seo cass, check:impeccable-safety
+== pnpm check
 facts: 140 total {
 production readiness: 0/140 verified. A production build will fail while any rendered fact is not verified.
-warn  apps/cass/dist/prices.html: long sentence (61 words): "Price for each session, per child Session Price Breakfast club to be d..."
-copy lint: 0 errors, 1 warnings
+copy lint: 0 errors, 2 warnings
+wedding-creche: checked 3 pages, 1 indexable (https://wedding-creche-scotland.invalid)
 cass: checked 7 pages, 5 indexable (https://clarkstonafterschool.com)
+grow: checked 3 pages, 1 indexable (https://growchildcare.co.uk)
 seo check: 0 failures
 impeccable safety: 17/17 checks pass
-== shared e2e (GROW_APP=cass) at 360 390 768 1440 1920
-  40 passed (17.5s)
-== CASS e2e at 360 390 768 1440 1920
-  210 passed (57.1s)
-== impeccable gate (via tools/impeccable-guard/run.sh)
+== pnpm test:e2e (all three apps)
+  120 passed (35.4s)
+== CASS e2e (cass.spec + lanyard.spec)
+  11 skipped
+  304 passed (4.1m)
+== GROW_APP=cass pnpm gate:impeccable
 impeccable gate: 35/35 page-viewport checks pass
+== pnpm check:ownership origin/main
+branch cass/lanyard: owner CASS builder, 88 files changed

@@ -138,30 +138,14 @@ Enquire about holiday club hello@clarkstonafterschool.com [unconfirmed]
 
 ### Meet the managers
 Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.
-Photo to be approved Name [to be supplied]
-Service manager
-Riverside
-Enquire about Riverside
-Photo to be approved Name [to be supplied]
-Service manager
-Carlibar
-Enquire about Carlibar
-Photo to be approved Name [to be supplied]
-Service manager
-Netherlee
-Enquire about Netherlee
-Photo to be approved Name [to be supplied]
-Service manager
-St Clare’s and Calderwood Lodge
-Enquire about St Clare’s and Calderwood Lodge
-Photo to be approved Name [to be supplied]
-Service manager
-Eaglesham
-Enquire about Eaglesham
-Photo to be approved Name [to be supplied]
-Service manager
-Giffnock
-Enquire about Giffnock
+
+### Contact a manager directly
+Riverside Name [to be supplied] Service manager Enquire Email Call
+Carlibar Name [to be supplied] Service manager Enquire Email Call
+Netherlee Name [to be supplied] Service manager Enquire Email Call
+St Clare’s and Calderwood Lodge Name [to be supplied] Service manager Enquire Email Call
+Eaglesham Name [to be supplied] Service manager Enquire Email Call
+Giffnock Name [to be supplied] Service manager Enquire Email Call
 
 ### Parent information
 Prices and payment Fees, how to pay and childcare vouchers.

@@ -10,7 +10,8 @@ Record every font, image, icon, component (including 21st.dev and the lanyard) a
 | DM Sans (variable, latin subset, `public/fonts/dm-sans-latin-wght-normal.woff2`) | https://www.npmjs.com/package/@fontsource-variable/dm-sans 5.3.0, from https://github.com/googlefonts/dm-fonts | SIL Open Font License 1.1 (`public/fonts/DM-SANS-OFL.txt`) | Yes | As above | CASS builder, 2026-11-29 |
 | Chevron icon (inline SVG in `site.css`) | Drawn for this project (one path) | Own work | Yes | No | CASS builder, 2026-11-29 |
 | Photographs | None used | n/a | n/a | n/a | n/a |
-| TeamLanyardRail | Prompt supplied in `docs/source-pack/original/sources/`. 21st.dev page and author unknown | **Unverified. Not used, not copied.** The demonstration staff names and photographs in it are never used (a unit test checks the names appear nowhere) | **Unknown** | Unknown | Blocked, see SHARED-REQUESTS 6 |
+| TeamLanyardRail (ported to `src/components/lanyard/`) | https://21st.dev/@dhxwhy/components/team-lanyard-rail, author DHxWhy | **MIT.** Checked by the project owner on the 21st.dev page, 2026-11-29. The licence covers the component code only | Yes | **Yes.** Author credit and MIT notice are in the file header and in `THIRD-PARTY-NOTICES.md` | Owner, 2026-11-29. Builder could not open 21st.dev, so the year in the copyright line is still to be confirmed |
+| TeamLanyardRail demonstration photographs and names | 21st.dev | **Not covered by the licence. Not used.** Tests check none appear | n/a | n/a | n/a |
 | Playwright, axe-core, Impeccable 4.12.0 (repo dev tools) | npm | Lead's record | Dev tools only | No | lead |
 
 Fonts are self-hosted from the app's own `public/fonts/`. No page requests a font from Google or any other host (a test checks every page).

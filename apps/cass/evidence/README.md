@@ -9,12 +9,16 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `screenshots/state-directory-keyboard-focus-*.png` | Keyboard focus on a service row |
 | `screenshots/state-enquiry-error-*.png`, `state-enquiry-simulated-success-*.png` | The enquiry form's error and simulated acknowledgement |
 | `screenshots/state-no-javascript-directory-*.png` | The directory with JavaScript off |
+| `screenshots/lanyard-<width>.png`, `lanyard-flipped-<width>.png` | The staff lanyard as a rail (1440) and as a carousel (768 and 390), then a badge turned over by keyboard |
+| `screenshots/lanyard-reduced-motion-flipped-1440.png` | The same flip under reduced motion (instant) |
+| `screenshots/state-no-javascript-managers-*.png` | The managers section with JavaScript off: the rail is hidden and the contact list carries everything |
 | `screenshots/preview-noticeboard-demo-*.png` | The noticeboard treatment with blank, labelled frames (preview build only) |
 | `results/gates-summary.txt` | Output of every gate in the final run |
 | `results/e2e-cass.json` | Playwright results for the CASS tests (copied by hand from `reports/cass-e2e/results.json`) |
 | `results/impeccable-gate.json` | Impeccable detector results per page and viewport |
 | `results/performance-<width>.json` | Lab layout shift, paint time and transfer size |
 | `results/directory-aria-snapshot-390.txt` | The directory's accessibility tree |
+| `results/lanyard-frames-<width>.json` | Frame times while dragging the lanyard under a 4x CPU slowdown (lab) |
 | `font-comparison/` | Manrope against DM Sans on the real hero copy |
 | `copy-as-built.md` | The exact text of every page, with marks |
 

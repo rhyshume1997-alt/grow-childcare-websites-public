@@ -69,11 +69,20 @@ test('the demonstration staff from the supplied lanyard prompt appear nowhere in
   for (const f of targets) { const t = read(f); for (const n of names) assert.ok(!t.includes(n), `${path.relative(repo, f)} contains demo staff name "${n}"`); }
 });
 
-test('TeamLanyardRail is not copied into the app and no fake badge identifiers exist', () => {
-  for (const f of files(path.join(app, 'src'), ['.astro', '.ts', '.tsx', '.mjs'])) {
-    const t = read(f);
-    assert.ok(!/TeamLanyardRail|LANYARD_DEMO_TEAM|qrPath|barcode/i.test(t.replace(/^\s*(\/\/|\*).*$/gm, '').replace(/\/\/.*$/gm, '')), `${path.relative(repo, f)} uses the unverified component`);
-  }
+test('the lanyard has no fake badge identifiers, no autoplay, no demonstration media, and carries its author credit and MIT notice', () => {
+  const comp = read(path.join(app, 'src/components/lanyard/TeamLanyardRail.tsx'));
+  const code = comp.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  // The original printed a generated QR code, a barcode and a 9 digit ID, and could flip badges by itself.
+  for (const banned of [/qrPath/, /barcode/i, /LANYARD_DEMO_TEAM/, /autoplay/i, /FIRST_DELAY/, /FLIP_DELAY/, /swayed/, /cdn\.21st\.dev/, /unsplash/i, /—/]) assert.ok(!banned.test(code), `the component code contains ${banned}`);
+  // Credit and licence, as the owner asked (MIT, DHxWhy).
+  assert.match(comp, /DHxWhy/);
+  assert.match(comp, /21st\.dev\/@dhxwhy\/components\/team-lanyard-rail/);
+  assert.match(comp, /Permission is hereby granted, free of charge/);
+  assert.match(comp, /THE SOFTWARE IS PROVIDED "AS IS"/);
+  const notices = read(path.join(app, 'THIRD-PARTY-NOTICES.md'));
+  for (const needle of [/DHxWhy/, /MIT/, /Permission is hereby granted/, /demonstration photographs/i, /not used/i]) assert.match(notices, needle);
+  // No other file in the app may bring the demonstration media in.
+  for (const f of files(path.join(app, 'src'), ['.astro', '.ts', '.tsx', '.mjs', '.json', '.css'])) assert.ok(!/cdn\.21st\.dev/.test(read(f)), `${path.relative(repo, f)} points at demonstration media`);
 });
 
 test('built pages: the five existing URLs exist, with no trailing-slash variants and nothing extra indexable', { skip: !fs.existsSync(dist) }, () => {

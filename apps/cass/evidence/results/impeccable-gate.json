@@ -3,65 +3,70 @@
   "site": "cass",
   "page": "/",
   "viewport": 360,
-  "total": 1,
+  "total": 2,
   "errors": 0,
-  "raw": 1,
+  "raw": 2,
   "pass": true,
   "error": null,
   "rules": [
-   "warning:cream-palette"
+   "warning:cream-palette",
+   "advisory:repeating-stripes-gradient"
   ]
  },
  {
   "site": "cass",
   "page": "/",
   "viewport": 390,
-  "total": 1,
+  "total": 2,
   "errors": 0,
-  "raw": 1,
+  "raw": 2,
   "pass": true,
   "error": null,
   "rules": [
-   "warning:cream-palette"
+   "warning:cream-palette",
+   "advisory:repeating-stripes-gradient"
   ]
  },
  {
   "site": "cass",
   "page": "/",
   "viewport": 768,
-  "total": 1,
+  "total": 2,
   "errors": 0,
-  "raw": 1,
+  "raw": 2,
   "pass": true,
   "error": null,
   "rules": [
-   "warning:cream-palette"
+   "warning:cream-palette",
+   "advisory:repeating-stripes-gradient"
   ]
  },
  {
   "site": "cass",
   "page": "/",
   "viewport": 1440,
-  "total": 1,
+  "total": 2,
   "errors": 0,
-  "raw": 1,
+  "raw": 2,
   "pass": true,
   "error": null,
   "rules": [
-   "warning:cream-palette"
+   "warning:cream-palette",
+   "advisory:repeating-stripes-gradient"
   ]
  },
  {
   "site": "cass",
   "page": "/",
   "viewport": 1920,
-  "total": 1,
+  "total": 2,
   "errors": 0,
-  "raw": 1,
+  "raw": 2,
   "pass": true,
   "error": null,
   "rules": [
-   "warning:cream-palette"
+   "warning:cream-palette",
+   "advisory:repeating-stripes-gradient"
   ]
  },
  {

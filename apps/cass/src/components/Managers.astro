@@ -1,21 +1,25 @@
 ---
-// Meet the managers: the plain, static staff list. This is the real content and the accessible default.
-// TeamLanyardRail is NOT used yet: its author and licence are unverified (docs/discovery/cass/lanyard-review.md).
-// When it is cleared it enhances this list inside a container with reserved height. Until then every manager is a
-// placeholder: no real names, no photographs, no demonstration staff from the supplied component.
+// Contact a manager directly. This list is outside the lanyard rail, so nobody has to use the rail to reach a manager.
+// It is also the whole of the staff content when scripting is off. Placeholders only: no real names or photographs.
 import CassFact from './CassFact.astro';
-import { SERVICE_IDS, fact } from '../lib/cass';
-const rows = SERVICE_IDS.map((id) => ({ id, service: String(fact(`cass.directory.services.${id}.name`).value) }));
+import { SERVICE_IDS, fact, telHref } from '../lib/cass';
+const rows = SERVICE_IDS.map((id) => ({
+  id,
+  service: String(fact(`cass.directory.services.${id}.name`).value),
+  email: fact(`route.${id}.inbox`),
+  phone: fact(`cass.directory.services.${id}.phone`),
+}));
 ---
-<ul class="badges" data-managers>
+<ul class="plain manager-list" data-managers>
   {rows.map((r) => (
-    <li class="badge">
-      <span class="badge-slot" aria-hidden="true"></span>
-      <span class="badge-photo" aria-hidden="true"><span>Photo to be approved</span></span>
-      <p class="badge-name"><CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" /></p>
-      <p class="badge-role">Service manager</p>
-      <p class="badge-service">{r.service}</p>
-      <p class="badge-action"><a href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire about {r.service}</a></p>
+    <li>
+      <span class="who">{r.service}</span>
+      <span class="mgr"><CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" /> <span class="role">Service manager</span></span>
+      <span class="acts">
+        <a href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire<span class="visually-hidden"> about {r.service}</span></a>
+        {r.email.showValue && <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>Email<span class="visually-hidden"> {r.service}</span></a>}
+        {r.phone.showValue && <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>Call<span class="visually-hidden"> {r.service}</span></a>}
+      </span>
     </li>
   ))}
 </ul>

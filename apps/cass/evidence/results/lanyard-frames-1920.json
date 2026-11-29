@@ -1,0 +1,10 @@
+{
+  "note": "Headless Chromium, 4x CPU throttle, scripted mouse drag. Lab data, not a device test.",
+  "mode": "rail",
+  "throttle": "4x CPU",
+  "frames": 198,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "maxMs": 33.4,
+  "fpsMedian": 60
+}

@@ -21,6 +21,13 @@ await new Promise((r) => setTimeout(r, 800));
 const base = `http://127.0.0.1:${PORT}`;
 const pages = [['home', '/'], ['our-services', '/our-services'], ['holiday-club', '/holiday-club'], ['prices', '/prices'], ['contact-us', '/contact-us']];
 
+// The lanyard rail starts when it scrolls into view. Mount it, let it settle, then go back to the top.
+async function mountRail(page) {
+  await page.evaluate(() => document.querySelector('[data-lanyard-reserve]')?.scrollIntoView({ block: 'center' }));
+  await page.waitForSelector('[data-slot="team-lanyard-rail"]:not([data-mode="pending"])');
+  await page.waitForTimeout(1600);
+}
+
 const browser = await chromium.launch();
 try {
   for (const v of VIEWPORTS) {
@@ -29,6 +36,7 @@ try {
     for (const [name, p] of pages) {
       await page.goto(base + p, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
+      if (name === 'home') { await mountRail(page); await page.evaluate(() => window.scrollTo(0, 0)); }
       await page.screenshot({ path: path.join(out, `${name}-${v.width}.jpg`), fullPage: true, type: 'jpeg', quality: 86 });
     }
     if (states && [390, 1440].includes(v.width)) {
@@ -55,6 +63,29 @@ try {
       await form.scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(out, `state-enquiry-simulated-success-${v.width}.png`) });
     }
+    if (states && [390, 768, 1440].includes(v.width)) {
+      // Staff lanyard: the rail (or carousel) as it starts, then a badge turned over by keyboard.
+      await page.goto(base + '/', { waitUntil: 'networkidle' });
+      await mountRail(page);
+      const reserve = page.locator('[data-lanyard-reserve]');
+      await reserve.screenshot({ path: path.join(out, `lanyard-${v.width}.png`) });
+      await page.locator('[data-badge]').nth(Number((await page.locator('[data-slot="team-lanyard-rail"]').getAttribute('data-active')) || 0)).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(1700);
+      await reserve.screenshot({ path: path.join(out, `lanyard-flipped-${v.width}.png`) });
+    }
+    if (states && v.width === 1440) {
+      // Reduced motion: the same flip, instantly, with no spring.
+      const rm = await browser.newContext({ viewport: { width: v.width, height: v.height }, reducedMotion: 'reduce' });
+      const p3 = await rm.newPage();
+      await p3.goto(base + '/', { waitUntil: 'networkidle' });
+      await mountRail(p3);
+      await p3.locator('[data-badge]').nth(1).focus();
+      await p3.keyboard.press('Enter');
+      await p3.waitForTimeout(300);
+      await p3.locator('[data-lanyard-reserve]').screenshot({ path: path.join(out, `lanyard-reduced-motion-flipped-${v.width}.png`) });
+      await rm.close();
+    }
     if (states && [390, 1440].includes(v.width)) {
       // JavaScript off: the same page, everything still in the HTML, rows closed, search box hidden.
       const noJs = await browser.newContext({ viewport: { width: v.width, height: v.height }, javaScriptEnabled: false });
@@ -62,6 +93,9 @@ try {
       await p2.goto(base + '/our-services', { waitUntil: 'load' });
       await p2.locator('.directory').scrollIntoViewIfNeeded();
       await p2.screenshot({ path: path.join(out, `state-no-javascript-directory-${v.width}.png`) });
+      await p2.goto(base + '/', { waitUntil: 'load' });
+      await p2.locator('#managers').scrollIntoViewIfNeeded();
+      await p2.locator('#managers').screenshot({ path: path.join(out, `state-no-javascript-managers-${v.width}.png`) });
       await noJs.close();
     }
     await ctx.close();
