@@ -148,9 +148,9 @@ wedding_creche:
     status: proposed
     source: source pack Rev 1, Wedding builder.md (copy example, proposed)
   supporting_lines:
-    value: ["Professional wedding and event childcare across Scotland, built around your celebration.", "Tell us about your day."]
+    value: ["Whether you're planning a wedding or joining the celebrations, we'll help make sure the little guests are part of the day too.", "Tell us about the celebration."]
     status: proposed
-    source: source pack Rev 1, Wedding builder.md (copy examples, all proposed)
+    source: Wedding builder Revision 4 draft, 2026-11-29, widening the audience beyond couples. Replaces the source pack Rev 1 examples. Client to approve or replace.
   signature_offer_name:
     value: The Little Guest Experience
     status: proposed
@@ -194,9 +194,19 @@ wedding_creche:
     status: missing
     source: null
   booking_terms:
-    value: "Your date is only booked once you've agreed a plan with us and we've confirmed it in writing."
+    value: "Nothing is booked until a plan has been agreed and we've confirmed it in writing."
     status: proposed
-    source: Wedding builder draft copy, 2026-11-29. A suggested process, not a confirmed one. Client to approve or replace it, including lead times and deposits.
+    source: Wedding builder draft copy, 2026-11-29, reworded in Revision 4 so it reads for every audience. A suggested process, not a confirmed one. Client to approve or replace it, including lead times and any booking deposit.
+  guest_enquiries:
+    value: null
+    status: missing
+    source: null
+    note: "How enquiries from wedding guests are handled: whose agreement is needed (couple, organiser or venue), and whether guests can arrange childcare directly. The site says it checks with the couple or venue first and promises no place until confirmed. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  planners_and_venues:
+    value: null
+    status: missing
+    source: null
+    note: "Whether Lesley works with planners and venues on an ongoing basis, and on what terms. The site only invites them to get in touch. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
   age_range:
     value: null
     status: missing
