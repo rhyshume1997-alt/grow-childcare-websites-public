@@ -24,11 +24,11 @@ test('table plan: one framed board with eight tables, and The Little Guests read
   await plan.scrollIntoViewIfNeeded();
   await expect(plan.locator('.tp-frame .tp-mat .tp-plan')).toHaveCount(1);
   await expect(plan.locator('#tp-little-title')).toHaveText('The Little Guests');
-  await expect(plan.locator('.tp-panel:visible')).toHaveCount(1); // the first moment is already open
-  await expect(plan.locator('#moment-panel-ceremony')).toBeVisible();
+  await expect(page.locator('.tp-note:visible')).toHaveCount(1); // the first moment's note is already showing
+  await expect(page.locator('#moment-panel-ceremony')).toBeVisible();
   await expect(plan.locator('figcaption')).toContainText('invented');
   const visibleTables = await plan.locator('.tp-table').evaluateAll((ts) => ts.filter((t) => t.getBoundingClientRect().height > 0).length);
-  expect(visibleTables).toBe(info.project.name === 'phone' ? 4 : 8); // the phone sheet is recomposed, not replaced
+  expect(visibleTables).toBe(8); // every table stays, on phones too: the sheet is recomposed, not cut down
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
@@ -76,7 +76,7 @@ test('without JavaScript all five moments and all six keepsakes are readable', a
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
   const page = await ctx.newPage();
   await page.goto('/');
-  expect(await page.locator('.tp-panel').evaluateAll((ps) => ps.filter((p) => p.getBoundingClientRect().height > 0).length)).toBe(5);
+  expect(await page.locator('.tp-note').evaluateAll((ps) => ps.filter((p) => p.getBoundingClientRect().height > 0).length)).toBe(5);
   expect(await page.locator('.print').evaluateAll((ps) => ps.filter((p) => getComputedStyle(p).opacity === '1').length)).toBe(6);
   await ctx.close();
 });
@@ -113,7 +113,7 @@ test('full RSVP: not-decided boxes, past date, success with focus and title, no 
   await form.getByLabel('Your name').fill('Alex Privatename');
   await form.getByLabel('Email address').fill('alex.private@example.com');
   await form.getByLabel(/phone/i).fill('07700 900123');
-  await form.getByLabel(/anything else/i).fill('Secret note about our day');
+  await form.getByLabel(/what childcare would help/i).fill('Secret note about our day');
   await form.getByRole('button', { name: /send/i }).click();
   await expect(form.getByRole('button', { name: /sending/i })).toBeDisabled();
   const thanks = page.locator('[data-enquiry-result]');
@@ -271,7 +271,7 @@ test('invitation: a tap opens it on a phone, and the reply can be sent from insi
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await form.getByLabel('Your name').fill('Robin Privatename');
   await form.getByLabel('Email address').fill('robin.private@example.com');
-  await form.getByRole('button', { name: /send your reply/i }).tap();
+  await form.getByRole('button', { name: /send your enquiry/i }).tap();
   await expect(page.locator('[data-enquiry-result]')).toContainText('not a booking confirmation');
   const dump = JSON.stringify(await events(page));
   expect(dump).not.toContain('Robin');
@@ -313,8 +313,8 @@ test('the clean-view notice only shows in clean view', async ({ page }, info) =>
 // gets only a category, never what was typed.
 const PATHS = [
   { label: "We're getting married", key: 'couple', date: 'Date of your wedding', count: /roughly how many children are coming/i, note: null, org: false, thanks: 'hearing more about your day', terms: true },
-  { label: "I'm attending as a guest", key: 'guest', date: 'Date of the wedding', count: /how many of your children/i, note: /check with the couple or the venue/i, org: false, thanks: 'check the arrangements with the couple or the venue', terms: false },
-  { label: "I'm a parent or relative helping organise the wedding", key: 'family', date: 'Date of the wedding', count: /roughly how many children are coming/i, note: /whoever is organising the day/i, org: false, thanks: 'speak to the couple too', terms: true },
+  { label: "I'm attending as a guest", key: 'guest', date: 'Date of the wedding', count: /how many of your children/i, note: /check with whoever is organising the wedding/i, org: false, thanks: 'check the arrangements with whoever is organising the wedding', terms: false },
+  { label: "I'm a parent or relative helping organise the wedding", key: 'family', date: 'Date of the wedding', count: /roughly how many children are coming/i, note: /whoever is organising the wedding/i, org: false, thanks: 'speak to the couple too', terms: true },
   { label: "I'm a wedding planner or event organiser", key: 'planner', date: 'Date of the event', count: /expected/i, note: /more than one event/i, org: true, thanks: 'work alongside you', terms: true },
   { label: "I'm enquiring on behalf of a venue", key: 'venue', date: 'Date of the event', count: /if you know/i, note: /working with us more generally/i, org: false, thanks: 'talk about your venue', terms: false },
   { label: 'Other', key: 'other', date: 'Date of the event', count: /roughly how many children\?/i, note: /how you're involved/i, org: false, thanks: 'the celebration and the little guests', terms: true },
@@ -381,7 +381,7 @@ test('invitation: a wedding guest can reply on a phone, and is told the couple o
   await expect(form.locator('.who-note')).toContainText("doesn't mean a place is available");
   await form.getByLabel('Your name').fill('Sam Example');
   await form.getByLabel('Email address').fill('sam@example.com');
-  await form.getByRole('button', { name: /send your reply/i }).tap();
-  await expect(page.locator('[data-invitation] [data-enquiry-result]')).toContainText('check the arrangements with the couple or the venue');
+  await form.getByRole('button', { name: /send your enquiry/i }).tap();
+  await expect(page.locator('[data-invitation] [data-enquiry-result]')).toContainText('check the arrangements with whoever is organising the wedding');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });

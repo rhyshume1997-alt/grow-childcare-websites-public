@@ -26,7 +26,7 @@ const moments = [
     rows: [
       ['The little guests', 'They can join in for the aisle and the confetti, then come back to us, or settle in with us before it starts.'],
       ['The grown-ups', 'Parents get to watch the vows without one eye on the door.'],
-      ['How we plan it', 'We agree who comes in, when, and where they sit, with whoever is organising the day.'],
+      ['How we plan it', 'We agree who comes in, when, and where they sit, with whoever is organising the wedding.'],
     ],
   },
   {
@@ -50,10 +50,10 @@ const moments = [
   },
   {
     id: 'speeches', name: 'The speeches', hint: 'Stories and toasts',
-    lede: 'The best man has been practising for weeks. We\'ll make sure he gets to finish his story.',
+    lede: 'Someone has been practising their speech for weeks. We\'ll make sure they get to finish the story.',
     rows: [
       ['The little guests', 'Something calm with us, like stories, with the option to come back in for the toast.'],
-      ['The grown-ups', 'Every word heard, and every joke gets its laugh.'],
+      ['The grown-ups', 'The speeches heard in peace.'],
       ['How we plan it', 'We follow the order of the day, so the children are settled before the first speaker stands up.'],
     ],
   },
@@ -71,6 +71,7 @@ const moments = [
 const top = tables.slice(0, 4);
 const bottom = tables.slice(4);
 ---
+<div class="tp-layout">
 <figure class="tp" data-table-plan aria-labelledby="tp-caption">
   <svg class="tp-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
@@ -99,10 +100,11 @@ const bottom = tables.slice(4);
           <svg class="tp-sprig tp-sprig-l" aria-hidden="true" focusable="false"><use href="#tp-sprig" /></svg>
           <svg class="tp-sprig tp-sprig-r" aria-hidden="true" focusable="false"><use href="#tp-sprig" /></svg>
           <p class="tp-couple"><span class="script">Isla &amp; Callum</span></p>
+          <p class="tp-date">Saturday, 12 June</p>
           <p class="tp-sub">Please find your seat</p>
         </header>
 
-        <p class="visually-hidden">An illustrative wedding table plan. Eight tables of invented guests, named Rowan, Heather, Bluebell, Thistle, Primrose, Juniper, Bramble and Foxglove, with a place in the middle for the little guests.</p>
+        <p class="visually-hidden">An illustrative wedding table plan. Eight tables of invented guests, named Rowan, Heather, Bluebell, Thistle, Primrose, Juniper, Bramble and Foxglove, and a table for the little guests.</p>
 
         <div class="tp-tables" aria-hidden="true">
           {top.map((t) => (
@@ -115,12 +117,11 @@ const bottom = tables.slice(4);
         </div>
 
         <section class="tp-little" aria-labelledby="tp-little-title" data-moments>
-          <div class="tp-little-intro">
-            <p class="tp-num">A table for</p>
-            <h3 class="tp-little-title" id="tp-little-title">The Little Guests</h3>
-            <p>Wherever the grown-ups are sitting, the children have a place too. Choose a moment to see how childcare can fit around the celebration.</p>
-          </div>
-          <ul class="tp-moments" role="tablist" aria-label="Moments of the day" aria-orientation="vertical">
+          <svg class="tp-little-sprig" aria-hidden="true" focusable="false"><use href="#tp-sprig" /></svg>
+          <p class="tp-num">A table for</p>
+          <h3 class="tp-little-title" id="tp-little-title">The Little Guests</h3>
+          <p class="tp-little-line">Wherever the grown-ups are sitting, the children have a place too.</p>
+          <ol class="tp-moments" role="tablist" aria-label="Moments of the day" aria-orientation="vertical">
             {moments.map((m, i) => (
               <li role="presentation">
                 <button class="tp-moment" role="tab" type="button" id={`moment-${m.id}`} aria-controls={`moment-panel-${m.id}`}
@@ -130,20 +131,8 @@ const bottom = tables.slice(4);
                 </button>
               </li>
             ))}
-          </ul>
-          <div class="tp-panels">
-            {moments.map((m) => (
-              <div class="tp-panel" role="tabpanel" id={`moment-panel-${m.id}`} aria-labelledby={`moment-${m.id}`} tabindex="0">
-                <p class="tp-panel-title" aria-hidden="true">{m.name}</p>
-                <p class="tp-panel-lede">{m.lede}</p>
-                <dl>
-                  {m.rows.map(([dt, dd, fact]) => (
-                    <div><dt>{dt}</dt><dd>{dd}{fact && <> <Fact path={fact} placeholder="to be confirmed" /></>}</dd></div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
+          </ol>
+          <p class="tp-little-choose" aria-hidden="true">Choose a moment to read how childcare could fit around it.</p>
         </section>
 
         <div class="tp-tables tp-tables-more" aria-hidden="true">
@@ -157,13 +146,29 @@ const bottom = tables.slice(4);
         </div>
 
         <footer class="tp-foot" aria-hidden="true">
-          <p><span class="tp-key"></span> Bringing little guests, who join The Little Guests</p>
+          <p><span class="tp-key"></span> Bringing little ones</p>
         </footer>
       </div>
     </div>
   </div>
   <figcaption id="tp-caption">An illustrative table plan. The couple and guests are invented. These are ideas, not a fixed package: the moments covered are agreed for each celebration.</figcaption>
 </figure>
+
+<div class="tp-notes">
+  {moments.map((m) => (
+    <section class="tp-note" role="tabpanel" id={`moment-panel-${m.id}`} aria-labelledby={`moment-${m.id}`} tabindex="0">
+      <p class="tp-note-kicker" aria-hidden="true">The Little Guests</p>
+      <p class="tp-note-title" aria-hidden="true">{m.name}</p>
+      <p class="tp-note-lede">{m.lede}</p>
+      <dl>
+        {m.rows.map(([dt, dd, fact]) => (
+          <div><dt>{dt}</dt><dd>{dd}{fact && <> <Fact path={fact} placeholder="to be confirmed" /></>}</dd></div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</div>
+</div>
 
 <script>
   import { track } from '@grow/analytics';
@@ -188,7 +193,7 @@ const bottom = tables.slice(4);
       t.addEventListener('click', () => {
         if (t.getAttribute('aria-selected') === 'true') return;
         select(i, { user: true });
-        // On phones the detail sits under the list: bring it into view if it's off screen.
+        // The note sits beside the board on wide screens and under it elsewhere: bring it into view if it's off screen.
         const r = panels[i].getBoundingClientRect();
         if (r.top > window.innerHeight - 80) panels[i].scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
       });

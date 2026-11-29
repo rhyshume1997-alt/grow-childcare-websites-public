@@ -2135,13 +2135,6 @@ html[data-view="clean"] .proto-control { display: none; }
   .print-shot { font-size: 0.9rem; }
 }
 
-/* Seating board on phones: a third card peeks in, and a line says there are six */
-.board-swipe { display: none; }
-@media (max-width: 39.99rem) {
-  .seat-cards > li { flex-basis: min(10rem, 41%); }
-  .js .board-swipe { display: block; margin: 0.1rem 0 0.4rem; text-align: center; font-style: italic; font-size: 1rem; color: var(--ink-soft); }
-}
-
 /* Our childcare: the Little Guest Experience place card stands beside the page heading */
 .page-hero-grid { display: grid; gap: clamp(1.75rem, 1rem + 2vw, 3rem); align-items: center; }
 @media (min-width: 56rem) {
@@ -2153,171 +2146,6 @@ html[data-view="clean"] .proto-control { display: none; }
 
 /* Once the invitation is open the form is on the page, so the plain-form link isn't needed */
 .invitation[data-state="open"] .inv-plain { display: none; }
-
-/* ==========================================================================
-   The table plan (Creative revision 3). A painted champagne frame, a recessed linen mat,
-   and one printed plan mounted inside. Proposals, awaiting Lesley's approval.
-   ========================================================================== */
-.tp { margin: 0; max-width: 72rem; margin-inline: auto; }
-.tp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.tp-frame {
-  position: relative;
-  padding: clamp(0.75rem, 0.4rem + 1.4vw, 1.6rem);
-  border-radius: 3px;
-  /* painted wood: a champagne base, soft brush grain and a gilded bead along the inner edge */
-  background-color: #cbb28c;
-  background-image:
-    linear-gradient(135deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 38%, rgb(73 59 53 / 0.08) 70%, rgb(73 59 53 / 0.16)),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 2px, rgb(73 59 53 / 0.035) 2px 5px, rgb(255 255 255 / 0.03) 5px 9px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    inset 0 -2px 3px rgb(73 59 53 / 0.22),
-    0 2px 3px rgb(73 59 53 / 0.18),
-    0 28px 60px -26px rgb(73 59 53 / 0.5);
-}
-.tp-frame::before {
-  /* the gilt bead between frame and mat */
-  content: ""; position: absolute; pointer-events: none;
-  inset: calc(clamp(0.75rem, 0.4rem + 1.4vw, 1.6rem) - 4px);
-  border: 2px solid #e6d6b6;
-  box-shadow: 0 0 0 1px rgb(120 92 60 / 0.35), inset 0 0 0 1px rgb(120 92 60 / 0.25);
-}
-.tp-mat {
-  position: relative;
-  padding: clamp(0.85rem, 0.4rem + 2.2vw, 2.6rem);
-  background-color: #efe5d8;
-  background-image: var(--paper-grain);
-  box-shadow: inset 0 3px 8px rgb(73 59 53 / 0.28), inset 0 0 0 1px rgb(73 59 53 / 0.12);
-}
-.tp-plan {
-  position: relative;
-  padding: clamp(1.4rem, 0.9rem + 2.4vw, 3.4rem) clamp(1rem, 0.4rem + 2.6vw, 3.4rem) clamp(1.2rem, 0.8rem + 1.6vw, 2.4rem);
-  background-color: var(--card);
-  background-image: var(--paper-grain);
-  outline: 1px solid var(--champagne); outline-offset: -12px;
-  box-shadow: 0 1px 1px rgb(73 59 53 / 0.18), 0 10px 18px -12px rgb(73 59 53 / 0.45);
-  color: var(--ink);
-}
-.tp-head { position: relative; text-align: center; padding-inline: 4.5rem; }
-.tp-sprig { position: absolute; top: -0.4rem; width: clamp(4.5rem, 3rem + 4vw, 7.5rem); height: auto; aspect-ratio: 2; color: var(--sage); }
-.tp-sprig-l { left: 0; }
-.tp-sprig-r { right: 0; transform: scaleX(-1); }
-.tp-couple { margin: 0; line-height: 1.1; }
-.tp-couple .script { font-size: clamp(2.6rem, 1.9rem + 2.6vw, 4.2rem); color: var(--ink); }
-.tp-sub { margin: 0.35rem 0 0; font-style: italic; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); color: var(--rose-ink); }
-.tp-sub::before, .tp-sub::after { content: ""; display: inline-block; width: 2.5rem; height: 1px; background: var(--champagne); vertical-align: middle; margin-inline: 0.8rem; }
-
-.tp-tables {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem clamp(1rem, 0.5rem + 1.5vw, 2.25rem);
-  margin-top: clamp(1.6rem, 1rem + 1.8vw, 2.6rem);
-  text-align: center;
-}
-.tp-table { min-width: 0; }
-.tp-num { margin: 0; font-style: italic; font-size: 0.98rem; color: var(--rose-ink); }
-.tp-name { margin: 0.05rem 0 0.5rem; font-family: var(--script); font-size: clamp(1.9rem, 1.6rem + 0.9vw, 2.4rem); line-height: 1.15; }
-.tp-name::after { content: ""; display: block; width: 2.25rem; height: 1px; margin: 0.35rem auto 0; background: var(--champagne); }
-.tp-table ul { list-style: none; margin: 0; padding: 0; font-size: 1.02rem; line-height: 1.75; color: var(--ink); }
-.tp-table li.has-little::after, .tp-key {
-  content: ""; display: inline-block; width: 0.42rem; height: 0.42rem; border-radius: 50%;
-  background: var(--rose); margin-left: 0.4rem; vertical-align: 0.2em;
-}
-.tp-key { margin: 0 0.35rem 0 0; }
-
-/* The Little Guests: printed on the same sheet, set apart with a double rule and a blush wash */
-.tp-little {
-  display: grid; gap: 1.25rem 2rem;
-  margin-top: clamp(1.8rem, 1rem + 2vw, 2.8rem);
-  padding: clamp(1.4rem, 1rem + 1.4vw, 2.2rem) clamp(0.4rem, 0rem + 1.5vw, 1.75rem);
-  border-block: 3px double var(--rose);
-  background-color: rgb(233 201 188 / 0.22);
-}
-@media (min-width: 60rem) {
-  .tp-little { grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.85fr) minmax(0, 1.35fr); align-items: start; }
-}
-.tp-little-intro { text-align: center; }
-@media (min-width: 60rem) { .tp-little-intro { text-align: left; } }
-.tp-little-title { font-family: var(--script); font-weight: 400; font-size: clamp(2.5rem, 2rem + 1.6vw, 3.3rem); line-height: 1.1; margin: 0.1rem 0 0.6rem; letter-spacing: 0; }
-.tp-little-intro p:last-child { margin: 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; max-width: 24rem; margin-inline: auto; }
-@media (min-width: 60rem) { .tp-little-intro p:last-child { margin-inline: 0; } }
-
-.tp-moments { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.tp-moments li { border-bottom: 1px solid var(--rule); }
-.tp-moment {
-  display: grid; width: 100%; min-height: 3.4rem; padding: 0.55rem 0.75rem 0.55rem 1.1rem;
-  text-align: left; background: none; border: 0; cursor: pointer; color: var(--ink); position: relative;
-  font: inherit;
-}
-.tp-moment-name { font-size: 1.15rem; line-height: 1.3; }
-.tp-moment-hint { font-style: italic; font-size: 0.95rem; color: var(--ink-soft); }
-.tp-moment::before {
-  content: ""; position: absolute; left: 0; top: 50%; width: 0.45rem; height: 0.45rem; margin-top: -0.22rem;
-  border-radius: 50%; border: 1px solid var(--rose); background: transparent;
-  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
-}
-.tp-moment[aria-selected="true"] .tp-moment-name { color: var(--rose-ink); }
-.tp-moment[aria-selected="true"]::before { background: var(--rose-ink); border-color: var(--rose-ink); transform: scale(1.15); }
-@media (hover: hover) and (pointer: fine) { .tp-moment:hover .tp-moment-name { color: var(--rose-ink); } }
-.tp-moment:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-html:not(.js) .tp-moment { cursor: default; }
-
-.tp-panel { min-width: 0; }
-.tp-panel:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-.tp-panel + .tp-panel { margin-top: 1.5rem; }
-.tabs-ready .tp-panel + .tp-panel { margin-top: 0; }
-.tp-panel-title { margin: 0 0 0.3rem; font-family: var(--display); font-size: var(--step-1); font-weight: 500; line-height: 1.25; }
-.tabs-ready .tp-panel-title { display: none; }
-.tp-panel-lede { margin: 0 0 0.9rem; font-size: 1.08rem; line-height: 1.6; }
-.tp-panel dl { margin: 0; }
-.tp-panel dl > div { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
-.tp-panel dt { font-style: italic; color: var(--rose-ink); font-size: 1rem; }
-.tp-panel dd { margin: 0.1rem 0 0; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; }
-@media (prefers-reduced-motion: no-preference) {
-  .tp-panel.is-entering { animation: tp-panel-in 260ms var(--ease-out); }
-  @keyframes tp-panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-}
-
-.tp-foot { margin-top: clamp(1.4rem, 1rem + 1vw, 2rem); text-align: center; }
-.tp-foot p { margin: 0; font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
-.tp figcaption { margin: 1.1rem auto 0; max-width: 40rem; text-align: center; font-size: 1rem; color: var(--ink-soft); text-wrap: balance; }
-
-/* Phones and small tablets: the same framed plan, recomposed. Four tables in two columns,
-   then The Little Guests stacked; the second row of tables is left off the smaller sheet. */
-@media (max-width: 59.99rem) {
-  .tp-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
-  .tp-tables-more { display: none; }
-}
-@media (max-width: 39.99rem) {
-  .tp-head { padding-inline: 2.75rem; }
-  .tp-sprig { width: 3.25rem; top: 0.1rem; }
-  .tp-sub::before, .tp-sub::after { width: 1rem; margin-inline: 0.45rem; }
-  .tp-plan { outline-offset: -7px; }
-  .tp-name { font-size: 1.7rem; }
-  .tp-table ul { font-size: 0.95rem; line-height: 1.6; }
-  .tp-little { padding-inline: 0.25rem; }
-  .tp-moment { min-height: 3rem; }
-}
-
-/* Table plan: tighter proportions, so the whole board sits closer to one screen on a laptop */
-.tp-mat { padding: clamp(0.6rem, 0.2rem + 1.8vw, 2rem); }
-.tp-plan { padding-top: clamp(1.2rem, 0.8rem + 1.8vw, 2.6rem); }
-.tp-tables { margin-top: clamp(1.2rem, 0.8rem + 1.2vw, 2rem); }
-.tp-table ul { line-height: 1.65; }
-.tp-little { margin-top: clamp(1.4rem, 0.9rem + 1.4vw, 2.2rem); padding-block: clamp(1.1rem, 0.8rem + 1vw, 1.75rem); }
-.tp-moment { min-height: 3.1rem; padding-block: 0.45rem; }
-@media (max-width: 39.99rem) {
-  .tp-frame { padding: 0.6rem; }
-  .tp-frame::before { inset: calc(0.6rem - 3px); border-width: 1.5px; }
-  .tp-plan { padding-inline: 0.85rem; outline-offset: -6px; }
-  .tp-head { padding-inline: 2.4rem; }
-  .tp-sprig { width: 2.6rem; }
-  .tp-couple .script { font-size: 2.3rem; }
-  .tp-sub { font-size: 1rem; }
-  .tp-sub::before, .tp-sub::after { display: none; }
-  .tp-tables { gap: 1rem 0.5rem; }
-  .tp-name { font-size: 1.55rem; }
-  .tp-moment-hint { font-size: 0.9rem; }
-}
 
 /* Envelope hint: the action, and what it starts */
 .inv-hint { flex-direction: column; align-items: center; justify-content: flex-end; }
@@ -2351,29 +2179,174 @@ html:not(.js) .tp-moment { cursor: default; }
 }
 .who-head .section-title { margin-bottom: 0.6em; }
 
-/* Table plan materials, refined: the frame's brush grain comes from the paper-grain noise rather than
-   repeating stripes, and the mounted sheet casts its shadow as a drop shadow on the mat */
-.tp-frame {
-  background-image:
-    linear-gradient(135deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 38%, rgb(73 59 53 / 0.08) 70%, rgb(73 59 53 / 0.16)),
-    var(--paper-grain);
-}
-.tp-plan { box-shadow: none; filter: drop-shadow(0 1px 1px rgb(73 59 53 / 0.18)) drop-shadow(0 8px 9px rgb(73 59 53 / 0.2)); }
-/* the printed border line and the mat's recess live on decorative layers, so the sheet and the mat read as
-   paper and card stock, not as boxes nested in boxes */
-.tp-plan { outline: 0; }
-.tp-plan::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--champagne); pointer-events: none; }
-.tp-mat { box-shadow: none; }
-.tp-mat::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 3px 8px rgb(73 59 53 / 0.28), inset 0 0 0 1px rgb(73 59 53 / 0.12); }
-@media (max-width: 39.99rem) { .tp-plan::before { inset: 6px; } }
 
 .form-required-note { margin: 0 0 1.25rem; font-style: italic; color: var(--ink-soft); }
 
-/* Table plan on tablets: four tables to a row and The Little Guests in two columns (moments beside the detail) */
-@media (min-width: 46rem) and (max-width: 59.99rem) {
-  .tp-tables { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0.75rem; }
-  .tp-tables-more { display: grid; }
-  .tp-table ul { font-size: 0.95rem; }
-  .tp-little { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
-  .tp-little-intro { grid-column: 1 / -1; }
+
+/* ==========================================================================
+   The table plan (revisions 3 and 4). A reception seating board: a painted champagne moulding with
+   mitred corners, a bevelled linen mat, glass, and one continuous printed sheet mounted inside.
+   The Little Guests is a table on the same sheet; a printed note tucked beside the frame says how
+   childcare fits each moment. Proposals, awaiting Lesley's approval.
+   ========================================================================== */
+.tp-layout { display: grid; gap: 0; max-width: 74rem; margin-inline: auto; }
+@media (min-width: 75rem) {
+  .tp-layout { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
 }
+.tp { margin: 0; min-width: 0; }
+.tp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* the frame: four mitred sides, lit from the top left */
+.tp-frame {
+  --mould: clamp(1.1rem, 0.5rem + 2.2vw, 2.6rem);
+  position: relative;
+  border: var(--mould) solid;
+  border-color: rgb(255 255 255 / 0.34) rgb(73 59 53 / 0.1) rgb(73 59 53 / 0.24) rgb(255 255 255 / 0.12);
+  background-color: #c9ae86;
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 40%, rgb(73 59 53 / 0.1)), var(--paper-grain);
+  background-origin: border-box;
+  box-shadow:
+    0 0 0 1px rgb(110 84 56 / 0.45),
+    0 3px 4px rgb(73 59 53 / 0.2),
+    0 34px 60px -28px rgb(73 59 53 / 0.55);
+}
+/* the gilt bead and inner lip, where the moulding meets the mat */
+.tp-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px #e8d9bb,
+    inset 0 0 0 3px rgb(110 84 56 / 0.4),
+    inset 0 5px 7px -2px rgb(73 59 53 / 0.35),
+    inset 4px 0 6px -3px rgb(73 59 53 / 0.2);
+}
+/* glass: a faint diagonal sheen across the whole board */
+.tp-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.13) 0%, rgb(255 255 255 / 0) 26%, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / 0.07) 74%, rgb(255 255 255 / 0) 84%);
+}
+.tp-mat {
+  position: relative;
+  padding: clamp(0.9rem, 0.3rem + 2.6vw, 3rem);
+  background-color: #efe5d8;
+  background-image: var(--paper-grain);
+}
+.tp-plan {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: clamp(1.4rem, 0.8rem + 2.2vw, 3rem) clamp(0.9rem, 0.3rem + 2.4vw, 3rem) clamp(1.1rem, 0.7rem + 1.4vw, 2.2rem);
+  background-color: var(--card);
+  background-image: var(--paper-grain);
+  color: var(--ink);
+  filter: drop-shadow(0 1px 1px rgb(73 59 53 / 0.18)) drop-shadow(0 6px 7px rgb(73 59 53 / 0.16));
+}
+/* the bevelled cut of the mat around the sheet, and the printed border line on it */
+.tp-plan::after { content: ""; position: absolute; inset: -6px; border: 6px solid #f7f0e5; border-right-color: #eadfcf; border-bottom-color: #e4d7c4; pointer-events: none; }
+.tp-plan::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--champagne); pointer-events: none; }
+
+.tp-head { position: relative; text-align: center; padding: 0.4rem 4.5rem 0; }
+.tp-sprig { position: absolute; top: 1.1rem; width: clamp(4.5rem, 3rem + 3.5vw, 7rem); aspect-ratio: 2; height: auto; color: var(--sage); }
+.tp-sprig-l { left: 0.9rem; }
+.tp-sprig-r { right: 0.9rem; transform: scaleX(-1); }
+.tp-couple { margin: 0; line-height: 1.1; }
+.tp-couple .script { font-size: clamp(2.4rem, 1.8rem + 2.4vw, 4rem); color: var(--ink); }
+.tp-date { margin: 0.25rem 0 0; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); color: var(--ink-soft); }
+.tp-sub { margin: 0.6rem 0 0; font-style: italic; font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.25rem); color: var(--rose-ink); }
+.tp-sub::before, .tp-sub::after { content: ""; display: inline-block; width: 2.5rem; height: 1px; background: var(--champagne); vertical-align: middle; margin-inline: 0.8rem; }
+
+.tp-tables {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem clamp(0.75rem, 0.3rem + 1.4vw, 2rem);
+  margin-top: clamp(1.3rem, 0.9rem + 1.3vw, 2.2rem);
+  text-align: center;
+}
+.tp-table { min-width: 0; }
+.tp-num { margin: 0; font-style: italic; font-size: 0.98rem; color: var(--rose-ink); }
+.tp-name { margin: 0.05rem 0 0.45rem; font-family: var(--script); font-size: clamp(1.8rem, 1.5rem + 0.9vw, 2.35rem); line-height: 1.15; }
+.tp-name::after { content: ""; display: block; width: 2.25rem; height: 1px; margin: 0.3rem auto 0; background: var(--champagne); }
+.tp-table ul { list-style: none; margin: 0; padding: 0; font-size: 1.02rem; line-height: 1.65; }
+.tp-table li.has-little::after, .tp-key {
+  content: ""; display: inline-block; width: 0.42rem; height: 0.42rem; border-radius: 50%;
+  background: var(--rose); margin-left: 0.4rem; vertical-align: 0.2em;
+}
+.tp-key { margin: 0 0.35rem 0 0; }
+
+/* The Little Guests: a table on the same sheet, printed larger, with a double rule and a sprig */
+.tp-little {
+  position: relative;
+  align-self: center; width: min(32rem, 100%);
+  margin-top: clamp(1.8rem, 1.2rem + 1.6vw, 2.8rem);
+  padding: clamp(1.4rem, 1rem + 1.2vw, 2rem) clamp(0.6rem, 0.2rem + 2vw, 2rem) clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
+  text-align: center;
+}
+.tp-little::before { content: ""; position: absolute; inset: 0; border: 3px double var(--rose); pointer-events: none; }
+.tp-little-sprig { display: block; width: 4.5rem; aspect-ratio: 2; height: auto; margin: 0 auto 0.35rem; color: var(--rose); }
+.tp-little-title { font-family: var(--script); font-weight: 400; font-size: clamp(2.5rem, 2rem + 1.6vw, 3.3rem); line-height: 1.1; margin: 0.05rem 0 0.35rem; letter-spacing: 0; }
+.tp-little-line { margin: 0 auto 0.9rem; max-width: 24rem; color: var(--ink-soft); font-style: italic; line-height: 1.5; }
+.tp-moments { list-style: none; margin: 0; padding: 0; }
+.tp-moment {
+  display: block; width: 100%; min-height: 2.75rem; padding: 0.35rem 0.5rem;
+  background: none; border: 0; cursor: pointer; color: var(--ink); font: inherit; text-align: center; line-height: 1.3;
+}
+.tp-moment-name { font-size: 1.12rem; }
+.tp-moment-hint { display: block; font-style: italic; font-size: 0.95rem; color: var(--ink-soft); }
+.tp-moment-name { text-decoration: underline 1px transparent; text-underline-offset: 0.25em; transition: text-decoration-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.tp-moment[aria-selected="true"] .tp-moment-name { color: var(--rose-ink); text-decoration-color: var(--rose); }
+@media (hover: hover) and (pointer: fine) { .tp-moment:hover .tp-moment-name { text-decoration-color: var(--champagne); } }
+.tp-moment:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.tp-little-choose { display: none; margin: 0.6rem 0 0; font-size: 0.95rem; font-style: italic; color: var(--ink-soft); }
+.tabs-ready .tp-little-choose { display: block; }
+html:not(.js) .tp-moment { cursor: default; }
+
+.tp-foot { margin-top: clamp(1.3rem, 0.9rem + 1vw, 2rem); text-align: center; }
+.tp-foot p { margin: 0; font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
+.tp figcaption { margin: 1.1rem auto 0; max-width: 40rem; text-align: center; font-size: 1rem; color: var(--ink-soft); text-wrap: balance; }
+
+/* the note: a printed card tucked into the side of the frame (wide screens) or under it */
+.tp-notes { position: relative; z-index: 5; width: min(34rem, 100%); justify-self: center; margin-top: 1.25rem; }
+@media (min-width: 75rem) {
+  .tp-notes { position: sticky; top: 7rem; width: auto; margin: clamp(6rem, 4rem + 4vw, 10rem) 0 0 -2.25rem; }
+}
+.tp-note {
+  padding: 1.5rem 1.5rem 1.25rem;
+  background-color: var(--card); background-image: var(--paper-grain);
+  border-top: 3px double var(--rose);
+  box-shadow: 0 2px 3px rgb(73 59 53 / 0.16), 0 16px 26px -14px rgb(73 59 53 / 0.4);
+  transform: rotate(1deg);
+}
+.tp-note + .tp-note { margin-top: 1rem; }
+.tabs-ready .tp-note + .tp-note { margin-top: 0; }
+.tp-note:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.tp-note-kicker { margin: 0; font-style: italic; font-size: 0.95rem; color: var(--rose-ink); }
+.tp-note-title { margin: 0 0 0.5rem; font-family: var(--script); font-size: 2rem; line-height: 1.15; }
+.tp-note-lede { margin: 0 0 0.8rem; line-height: 1.6; }
+.tp-note dl { margin: 0; }
+.tp-note dl > div { padding-block: 0.5rem; border-top: 1px solid var(--rule); }
+.tp-note dt { font-style: italic; color: var(--rose-ink); font-size: 1rem; }
+.tp-note dd { margin: 0.1rem 0 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .tp-note.is-entering { animation: tp-note-in 260ms var(--ease-out); }
+  @keyframes tp-note-in { from { opacity: 0; transform: rotate(1deg) translateY(6px); } to { opacity: 1; transform: rotate(1deg); } }
+}
+
+/* Tablets and phones: the same board, recomposed. All eight tables stay; on phones they sit two to a row,
+   tighter, and The Little Guests moves to the foot of the sheet so its note follows straight after */
+@media (max-width: 45.99rem) {
+  .tp-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.5rem; }
+  .tp-little { order: 5; }
+  .tp-foot { order: 6; }
+  .tp-tables-more { margin-top: 1rem; }
+}
+@media (max-width: 39.99rem) {
+  .tp-head { padding-inline: 2.6rem; }
+  .tp-sprig { width: 2.8rem; top: 0.9rem; left: 0.5rem; }
+  .tp-sprig-r { left: auto; right: 0.5rem; }
+  .tp-couple .script { font-size: 2.3rem; }
+  .tp-sub::before, .tp-sub::after { display: none; }
+  .tp-plan::before { inset: 6px; }
+  .tp-plan::after { inset: -4px; border-width: 4px; }
+  .tp-name { font-size: 1.5rem; }
+  .tp-table ul { font-size: 0.92rem; line-height: 1.55; }
+  .tp-num { font-size: 0.92rem; }
+  .tp-note { padding: 1.25rem 1.1rem 1rem; transform: rotate(0.6deg); }
+}
+.rsvp-form fieldset.field { clear: both; width: 100%; }

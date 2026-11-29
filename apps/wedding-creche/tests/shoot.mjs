@@ -105,7 +105,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080]]) {
   await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('.site-header').style.position = 'static'; });
   await p.locator('[data-table-plan]').screenshot({ path: path.join(OUT, `table-plan-${w}.jpg`), type: 'jpeg', quality: 82 });
   if ([390, 1440].includes(w)) {
-    for (const [k, label] of [['guest', "I'm attending as a guest"], ['venue', "I'm enquiring on behalf of a venue"], ['planner', "I'm a wedding planner or event organiser"]]) {
+    for (const [k, label] of [['couple', "We're getting married"], ['guest', "I'm attending as a guest"], ['family', "I'm a parent or relative helping organise the wedding"], ['planner', "I'm a wedding planner or event organiser"], ['venue', "I'm enquiring on behalf of a venue"], ['other', 'Other']]) {
       await p.goto(BASE + '/enquire?view=clean', { waitUntil: 'networkidle' });
       await p.locator('form[data-hydrated="true"]').waitFor();
       await p.getByLabel(label, { exact: true }).check();
