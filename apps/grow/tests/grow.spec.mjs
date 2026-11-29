@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SERVICES } from '../src/data/services.mjs';
+import { SERVICES, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
 import { growth, sprig } from '../lib/botanical.mjs';
 
 test.describe('service routes are always reachable', () => {
@@ -190,6 +190,27 @@ test.describe('future services (the generator, 1 to 6 services)', () => {
   }
   test('the same services always draw the same plant', () => { expect(JSON.stringify(growth(mk(3)))).toBe(JSON.stringify(growth(mk(3)))); });
   test('a service sprig has no seed and no labels, so it works as a small window drawing', () => { const s = sprig('blossom'); expect(s.labels).toHaveLength(0); expect(s.ground).toBeNull(); });
+});
+
+test.describe('section looks come from one object per service', () => {
+  test('every service has a complete look in the data file, and the markup reflects it', async ({ page }) => {
+    await page.goto('/');
+    for (const s of SERVICES) {
+      for (const k of ['band', 'frame', 'side', 'heading']) expect(s.look[k], `${s.key}.look.${k}`).toBeTruthy();
+      const li = page.locator(`#${s.key}`);
+      await expect(li).toHaveAttribute('data-band', s.look.band); await expect(li).toHaveAttribute('data-frame', s.look.frame);
+      await expect(li).toHaveAttribute('data-side', s.look.side); await expect(li).toHaveAttribute('data-heading', s.look.heading);
+    }
+  });
+  test('a service with no look alternates the defaults, and any field can be overridden alone', () => {
+    expect(lookFor(0).band).toBe('light'); expect(lookFor(1).band).toBe('dark'); expect(lookFor(2)).toEqual(lookFor(0)); expect(lookFor(3)).toEqual(lookFor(1));
+    expect(lookFor(0, { heading: 'italic' })).toEqual({ ...DEFAULT_LOOKS[0], heading: 'italic' });
+  });
+  test('changing a look changes only that section (the heading style follows the data)', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('#cass h2, #cass h3').first().evaluate((e) => getComputedStyle(e).fontStyle)).toBe(SERVICES[0].look.heading === 'italic' ? 'italic' : 'normal');
+    expect(await page.locator('#wedding h2, #wedding h3').first().evaluate((e) => getComputedStyle(e).fontStyle)).toBe(SERVICES[1].look.heading === 'italic' ? 'italic' : 'normal');
+  });
 });
 
 test.describe('typography and sections', () => {

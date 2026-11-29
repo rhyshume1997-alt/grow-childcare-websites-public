@@ -1,6 +1,7 @@
 ---
-// One band per service, from data/services.mjs. Each theme has its own structure, not a repeated card:
-// "ledger" (light, window on the left, double rule) and "arch" (dark, window on the right, arched).
+// One band per service, from data/services.mjs. Each band's presentation comes from its `look` object in that file and is
+// exposed as data attributes (band, frame, side, heading) that the stylesheet follows. Not a repeated card: for example
+// a "ledger" (light, window on the left, double rule) and an "arch" (dark, window on the right, arched).
 import Plant from './Plant.astro';
 import { sprig } from '../../lib/botanical.mjs';
 import { SERVICES } from '../data/services.mjs';
@@ -11,9 +12,9 @@ const numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'];
 ---
 <ul class="service-list">
   {SERVICES.map((s) => (
-    <li class={`service svc--${s.theme} ${s.theme === 'arch' ? 'tone-dark' : ''}`} id={s.key} data-service={s.key}>
+    <li class={`service ${s.look.band === 'dark' ? 'tone-dark' : ''}`} id={s.key} data-service={s.key} data-band={s.look.band} data-frame={s.look.frame} data-side={s.look.side} data-heading={s.look.heading}>
       <div class="wrap svc-grid">
-        <figure class="frame" data-frame={s.theme}>
+        <figure class="frame">
           <Plant data={sprig(s.motif)} class="sprig" labels={false} />
           <figcaption>Approved photograph to come</figcaption>
         </figure>

@@ -2,9 +2,24 @@
 // Adding a service: add one object here (and its site to @grow/config). The growth illustration, the hero routes,
 // the service cards, the footer and the enquiry route chooser all read this list, so nothing else needs editing.
 //
-// `motif` and `theme` give each service its own look on Grow. A new service needs only a motif ('leaf' or 'blossom') and a theme.
+// `motif` (the plant it draws) and `look` (how its section is presented) give each service its own look on Grow.
+// A new service needs only a motif ('leaf' or 'blossom'). Leave `look` out and it alternates light and dark bands.
+// Everything about a section's presentation is in its `look` object, in this file, and nowhere else. To restyle one
+// section (for example if a sister site's own identity changes), edit that one object. Grow keeps its own five colours.
 // Copy in `summary` is DRAFT and needs the client's approval (see COPY-REVIEW.md).
 import { getSite } from '@grow/config';
+
+// What each `look` field means (all of them are optional):
+//   band     'light' (chalk) or 'dark' (deep evergreen, chalk type)
+//   frame    'ledger' (a square window with a double rule) or 'arch' (an arched window)
+//   side     'left' or 'right': which side the picture window sits on, on wide screens
+//   heading  'roman' or 'italic'
+export const DEFAULT_LOOKS = [
+  { band: 'light', frame: 'ledger', side: 'left', heading: 'roman' },
+  { band: 'dark', frame: 'arch', side: 'right', heading: 'italic' },
+];
+// A service with no `look` alternates the two defaults, so a third service is light again, a fourth dark, and so on.
+export const lookFor = (index, look = {}) => ({ ...DEFAULT_LOOKS[index % DEFAULT_LOOKS.length], ...look });
 
 const RAW = [
   {
@@ -12,7 +27,7 @@ const RAW = [
     siteKey: 'cass',
     routeKey: 'cass', // key in facts/routing.yaml
     motif: 'leaf', // botanical motif drawn for this service: broad leaves
-    theme: 'ledger', // visual identity of its section on Grow (see site.css). A proposal, to align with the CASS builder's identity
+    look: { band: 'light', frame: 'ledger', side: 'left', heading: 'roman' }, // A proposal. The CASS builder owns CASS's real identity
     label: 'After school care in Clarkston', // wording to be confirmed (builder brief)
     summary: 'After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.',
     linkLabel: 'Visit the after school care website',
@@ -23,7 +38,7 @@ const RAW = [
     siteKey: 'wedding-creche',
     routeKey: 'wedding',
     motif: 'blossom', // slender leaves and blossoms
-    theme: 'arch', // arched frame, dark panel. A proposal, to align with the Wedding Crèche builder's identity
+    look: { band: 'dark', frame: 'arch', side: 'right', heading: 'italic' }, // A proposal. The Wedding Crèche builder owns its real identity
     label: 'Childcare for weddings and events',
     summary: 'Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.',
     linkLabel: 'Visit the weddings and events website',
@@ -37,7 +52,7 @@ export const SERVICES = RAW.map((s, index) => {
   return {
     ...s,
     index,
-    theme: s.theme ?? (index % 2 ? 'arch' : 'ledger'), // alternate light and dark bands for any new service
+    look: lookFor(index, s.look),
     name: site.name,
     href: pending ? null : site.origin + '/',
     pending,

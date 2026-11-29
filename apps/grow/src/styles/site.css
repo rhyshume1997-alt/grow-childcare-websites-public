@@ -154,7 +154,6 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .svc-body { display: flex; flex-direction: column; align-items: flex-start; }
 .svc-body p { margin: 0 0 1rem; max-width: 30rem; }
 .svc-body h2[data-plate]::before, .svc-body h3[data-plate]::before { content: attr(data-plate) " " / ""; font-style: italic; color: var(--sage); margin-right: 0.1em; }
-.svc--ledger h2[data-plate]::before, .svc--ledger h3[data-plate]::before { color: var(--green); }
 .svc-line { font-style: italic; font-size: 1.0625rem; margin: 0.2rem 0 0.9rem !important; }
 .svc-body .btn, .svc-body .pending { margin-top: 0.4rem; }
 .pending { background: var(--paper); color: var(--evergreen); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
@@ -163,22 +162,27 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .sprig { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; }
 .sprig .stem { stroke-width: 1.5; } .sprig .stem.twig { stroke-width: 1.2; } .sprig .lo { stroke-width: 1.2; } .sprig .lv { stroke-width: 0.8; } .sprig .lh, .sprig .hatch { stroke-width: 0.7; }
 
-/* CASS: a ledger. Chalk page, an evergreen rule with a second fine rule just outside, a square window. */
-.svc--ledger { background: var(--chalk); }
-.svc--ledger .frame { background: var(--eucalyptus); border: 1px solid var(--evergreen); outline: 1px solid var(--sage); outline-offset: 6px; margin: 7px; color: var(--evergreen); }
-.svc--ledger .sprig { --wash: #f1f2e7; }
+/* Each band follows its `look` in data/services.mjs (data-band, data-frame, data-side, data-heading). */
+.service[data-band="light"] { background: var(--chalk); }
+.service[data-heading="italic"] h2, .service[data-heading="italic"] h3 { font-style: italic; }
+.service[data-band="light"] h2[data-plate]::before, .service[data-band="light"] h3[data-plate]::before { color: var(--green); }
 
-/* Wedding Crèche Scotland: an arch. Deep evergreen, chalk type, italic heading, an arched window with a second arch inside. */
-.svc--arch h2, .svc--arch h3 { font-style: italic; }
-.svc--arch .frame { border: 1px solid var(--sage); border-radius: 999px 999px 0 0; color: var(--eucalyptus); background: rgba(250, 247, 240, 0.05); padding-top: 1.7rem; }
-.svc--arch .frame::before { content: ""; position: absolute; inset: 7px 7px 0; border: 1px solid rgba(168, 180, 155, 0.45); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
-.svc--arch .sprig { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #34503f; }
-.svc--arch .pending { background: rgba(250, 247, 240, 0.08); color: var(--chalk); border-color: var(--sage); }
+/* frame "ledger": a square window with an evergreen rule and a second fine rule just outside */
+.service[data-frame="ledger"] .frame { background: var(--eucalyptus); border: 1px solid var(--evergreen); outline: 1px solid var(--sage); outline-offset: 6px; margin: 7px; color: var(--evergreen); }
+.service[data-band="light"] .sprig { --wash: #f1f2e7; }
+
+/* frame "arch": an arched window with a second arch inside */
+.service[data-frame="arch"] .frame { border: 1px solid var(--sage); border-radius: 999px 999px 0 0; color: var(--eucalyptus); background: rgba(250, 247, 240, 0.05); padding-top: 1.7rem; }
+.service[data-frame="arch"] .frame::before { content: ""; position: absolute; inset: 7px 7px 0; border: 1px solid rgba(168, 180, 155, 0.45); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+
+/* a dark band: sage and eucalyptus line work, a lifted panel */
+.service[data-band="dark"] .sprig { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #34503f; }
+.service[data-band="dark"] .pending { background: rgba(250, 247, 240, 0.08); color: var(--chalk); border-color: var(--sage); }
 @media (min-width: 48rem) {
   .frame { height: 16.5rem; }
   .svc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; }
-  .svc--arch .svc-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .svc--arch .frame { order: 2; }
+  .service[data-side="right"] .svc-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .service[data-side="right"] .frame { order: 2; }
 }
 
 /* About and facts */
