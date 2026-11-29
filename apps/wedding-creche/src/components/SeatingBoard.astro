@@ -1,0 +1,130 @@
+---
+// The seating board: printed escort cards for the moments of the day. Owned by the Wedding Crèche builder.
+// An ARIA tab set when JavaScript runs (arrows, Home, End, roving tabindex, Tab into the panel).
+// Without JavaScript every panel shows in reading order. Opening a card fires disclosure_opened.
+// Copy is proposed and awaiting client approval. Operational details are marked data-verify.
+const moments = [
+  {
+    id: 'ceremony', num: 'Moment one', name: 'The Ceremony', hint: 'Vows, then confetti', title: 'The Ceremony',
+    lede: 'Some couples want the children in the room for the vows. Others would love a hush. Both are fine. We\'ll plan whichever suits you.',
+    rows: [
+      ['The little guests', 'They can join you for the aisle and the confetti, then come back to us. Or they can settle in with us before you walk in.'],
+      ['You and your guests', 'Parents get to watch the vows without one eye on the door.'],
+      ['How we plan it', 'We\'ll agree with you who comes in, when, and where they sit.'],
+    ],
+  },
+  {
+    id: 'reception', num: 'Moment two', name: 'Drinks Reception', hint: 'Photos and catching up', title: 'Drinks Reception',
+    lede: 'The photos take a while and little legs get restless. We keep the children busy while the grown-ups catch up.',
+    rows: [
+      ['The little guests', 'Games and play close by, and a hand to hold for any family photos you\'d like them in.'],
+      ['You and your guests', 'Your photographer gets the family shots without a search party.'],
+      ['How we plan it', 'We\'ll check your photo list and timings, so we know where to be and when.'],
+    ],
+  },
+  {
+    id: 'breakfast', num: 'Moment three', name: 'Wedding Breakfast', hint: 'Dinner is served', title: 'Wedding Breakfast',
+    lede: 'A long meal is a lot to ask of a four-year-old. The children can eat with us, or sit at their own table with one of us beside them.',
+    rows: [
+      ['The little guests', 'A relaxed meal at their pace, then off to play.'],
+      ['You and your guests', 'Every course enjoyed in peace.'],
+      ['How we plan it', 'We\'ll agree meal timings with you and your venue in advance.', 'How children\'s meals and dietary needs are arranged with venues'],
+    ],
+  },
+  {
+    id: 'speeches', num: 'Moment four', name: 'The Speeches', hint: 'Stories and toasts', title: 'The Speeches',
+    lede: 'The best man has been practising for weeks. We\'ll make sure he gets to finish his story.',
+    rows: [
+      ['The little guests', 'Something calm in the crèche, like stories, with the option to come back in for the toast.'],
+      ['You and your guests', 'Every word heard. Every joke gets its laugh.'],
+      ['How we plan it', 'We follow your timings, so the children are settled before the first speaker stands up.'],
+    ],
+  },
+  {
+    id: 'evening', num: 'Moment five', name: 'The Evening', hint: 'First dance and the ceilidh', title: 'The Evening',
+    lede: 'They\'ll want to see the first dance. After that, a cosy space to wind down while the ceilidh carries on.',
+    rows: [
+      ['The little guests', 'A quieter room and a familiar face. Little ones can rest and older ones can relax.'],
+      ['You and your guests', 'Parents stay for the dancing and collect their children when they\'re ready.'],
+      ['How we plan it', 'We\'ll agree a finish time with you and include it in your plan.', 'Latest finish time, sleep provision and how late evenings are priced'],
+    ],
+  },
+  {
+    id: 'table', num: 'Table for', name: 'The Little Guests', hint: 'A table of their own', title: 'A table of their own', feature: true,
+    lede: 'Want the children in the room for the meal? They can have a table of their own, with one of our team beside them.',
+    rows: [
+      ['The little guests', 'They\'re part of the celebration, in the room and in the photos.'],
+      ['You and your guests', 'Nobody\'s parent misses their dinner.'],
+      ['How we plan it', 'Where the table goes, who sits there and what\'s on it are all planned with you.', 'Whether a little guests\' table is offered, and what it includes'],
+    ],
+  },
+];
+---
+<div class="board" data-seating>
+  <p class="board-title"><span class="script" aria-hidden="true">Seating plan</span><span class="visually-hidden">Seating plan for the little guests</span></p>
+  <div class="board-layout">
+    <ul class="seat-cards" role="tablist" aria-label="Moments in the wedding day">
+      {moments.map((m, i) => (
+        <li role="presentation">
+          <button class:list={['seat', { 'seat-feature': m.feature }]} role="tab" id={`seat-${m.id}`} aria-controls={`panel-${m.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1} type="button" data-moment={m.id}>
+            <span class="seat-num">{m.num}</span>
+            <span class="seat-name">{m.name}</span>
+            <span class="seat-hint">{m.hint}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="seat-panels">
+      {moments.map((m) => (
+        <section class:list={['seat-panel', { 'is-feature': m.feature }]} role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`seat-${m.id}`} tabindex="0"
+          data-verify={m.feature ? 'Whether a little guests\' table is offered, and what it includes' : undefined}>
+          <h3>{m.title}</h3>
+          <p class="panel-lede">{m.lede}</p>
+          <dl>
+            {m.rows.map(([dt, dd, verify]) => (
+              <div data-verify={verify}><dt>{dt}</dt><dd>{dd}</dd></div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </div>
+  <p class="board-foot">These are ideas, not a fixed package. You choose the moments, we plan the care.</p>
+</div>
+
+<script>
+  import { track } from '@grow/analytics';
+  const board = document.querySelector<HTMLElement>('[data-seating]');
+  if (board) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tabs = Array.from(board.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls') ?? '') as HTMLElement);
+    const select = (i: number, opts: { focus?: boolean; user?: boolean } = {}) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        panels[j].classList.remove('is-entering');
+      });
+      if (opts.user && !reduce.matches) { void panels[i].offsetWidth; panels[i].classList.add('is-entering'); }
+      if (opts.focus) tabs[i].focus();
+      // On phones the cards are a swipeable row: keep the chosen card in view.
+      if (opts.user) tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+      if (opts.user) track('disclosure_opened', { item: tabs[i].dataset.moment ?? '', where: 'seating-board' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { if (t.getAttribute('aria-selected') !== 'true') select(i, { user: true }); });
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const next = ({ ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, { focus: true, user: true });
+      });
+    });
+    select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')));
+    board.classList.add('tabs-ready');
+  }
+</script>

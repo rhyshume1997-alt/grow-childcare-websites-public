@@ -1,0 +1,1553 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/grow-childcare-websites/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "packages/testing/playwright.config.mjs"
+    ],
+    "configFile": "/home/user/grow-childcare-websites/packages/testing/playwright.config.mjs",
+    "rootDir": "/home/user/grow-childcare-websites/packages/testing/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "site": "wedding-creche",
+          "viewport": {
+            "name": "w360",
+            "width": 360,
+            "height": 800
+          }
+        },
+        "id": "wedding-creche@360",
+        "name": "wedding-creche@360",
+        "testDir": "/home/user/grow-childcare-websites/packages/testing/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "site": "wedding-creche",
+          "viewport": {
+            "name": "w390",
+            "width": 390,
+            "height": 844
+          }
+        },
+        "id": "wedding-creche@390",
+        "name": "wedding-creche@390",
+        "testDir": "/home/user/grow-childcare-websites/packages/testing/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "site": "wedding-creche",
+          "viewport": {
+            "name": "w768",
+            "width": 768,
+            "height": 1024
+          }
+        },
+        "id": "wedding-creche@768",
+        "name": "wedding-creche@768",
+        "testDir": "/home/user/grow-childcare-websites/packages/testing/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "site": "wedding-creche",
+          "viewport": {
+            "name": "w1440",
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "id": "wedding-creche@1440",
+        "name": "wedding-creche@1440",
+        "testDir": "/home/user/grow-childcare-websites/packages/testing/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/user/grow-childcare-websites/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "site": "wedding-creche",
+          "viewport": {
+            "name": "w1920",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "id": "wedding-creche@1920",
+        "name": "wedding-creche@1920",
+        "testDir": "/home/user/grow-childcare-websites/packages/testing/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/user/grow-childcare-websites/reports/e2e/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "site.spec.mjs",
+      "file": "site.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "all pages",
+          "file": "site.spec.mjs",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "axe: no serious or critical violations, one h1, no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3603,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:46.096Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-da28bf219f4980b6e831",
+              "file": "site.spec.mjs",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "keyboard: skip link is first and moves focus to main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 379,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:46.077Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-22950958ca198edae3d0",
+              "file": "site.spec.mjs",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "reduced motion: no running animations or transitions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:46.609Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-b4f9a7c53d8b2362d9a8",
+              "file": "site.spec.mjs",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "submitting before hydration falls back to the simulated page and sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 379,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:46.896Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-9dc0e1111041b0a0f9c8",
+              "file": "site.spec.mjs",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "JavaScript off: content, navigation and contact fallback still present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:47.294Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-e091e7ea609d2e823dcd",
+              "file": "site.spec.mjs",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "preview pages are noindex",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:47.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-6c61e326e48ad635f63d",
+              "file": "site.spec.mjs",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "axe: no serious or critical violations, one h1, no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3772,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:50.355Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-18e766936d3126b39e63",
+              "file": "site.spec.mjs",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "keyboard: skip link is first and moves focus to main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:50.614Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-50e8fabe5aa8a9f2c5fa",
+              "file": "site.spec.mjs",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "reduced motion: no running animations or transitions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:51.136Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-e58558505be7fa8916d2",
+              "file": "site.spec.mjs",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "submitting before hydration falls back to the simulated page and sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 394,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:51.424Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-09f5dd5a2b8fa7158ed9",
+              "file": "site.spec.mjs",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "JavaScript off: content, navigation and contact fallback still present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 334,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:51.836Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-6ae95426596c717e6ec2",
+              "file": "site.spec.mjs",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "preview pages are noindex",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 270,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:52.182Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-a3a7ab28c8811a445f30",
+              "file": "site.spec.mjs",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "axe: no serious or critical violations, one h1, no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3763,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:54.932Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-c182dff9b7828266a5f3",
+              "file": "site.spec.mjs",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "keyboard: skip link is first and moves focus to main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:55.065Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-88a82693b24dc5e2cf3c",
+              "file": "site.spec.mjs",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "reduced motion: no running animations or transitions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 367,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:55.633Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-4930013d91c8ee5f4bbf",
+              "file": "site.spec.mjs",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "submitting before hydration falls back to the simulated page and sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 437,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:56.017Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-47a8f0278caae70ff1bc",
+              "file": "site.spec.mjs",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "JavaScript off: content, navigation and contact fallback still present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 364,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:56.472Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-357f9077380bc0c71d0e",
+              "file": "site.spec.mjs",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "preview pages are noindex",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 381,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:56.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-7c4ec879ea3078376a3c",
+              "file": "site.spec.mjs",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "axe: no serious or critical violations, one h1, no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3795,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:59.393Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-6bd8bfb00f27fc781bfa",
+              "file": "site.spec.mjs",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "keyboard: skip link is first and moves focus to main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 542,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:00.040Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-83cc42cabf39c360660f",
+              "file": "site.spec.mjs",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "reduced motion: no running animations or transitions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 403,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:00.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-1bdd8cebdf91442bc347",
+              "file": "site.spec.mjs",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "submitting before hydration falls back to the simulated page and sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 343,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:01.117Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-abe62e365b28588d7520",
+              "file": "site.spec.mjs",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "JavaScript off: content, navigation and contact fallback still present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 529,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:01.468Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-68bf8898a275a971f820",
+              "file": "site.spec.mjs",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "preview pages are noindex",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 459,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:02.006Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-6603f193fff644467264",
+              "file": "site.spec.mjs",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "axe: no serious or critical violations, one h1, no horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:04.569Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-5bb4a4a3838942e4f73d",
+              "file": "site.spec.mjs",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "keyboard: skip link is first and moves focus to main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:04.781Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-54d1748c74a2e0d510ed",
+              "file": "site.spec.mjs",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "reduced motion: no running animations or transitions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 464,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:05.532Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-16136e6533cbeb4b1e1d",
+              "file": "site.spec.mjs",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "submitting before hydration falls back to the simulated page and sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:06.010Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-14c29d4651c0f8a45895",
+              "file": "site.spec.mjs",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "JavaScript off: content, navigation and contact fallback still present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 535,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:06.467Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-da870919476acee1173f",
+              "file": "site.spec.mjs",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "preview pages are noindex",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 587,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:07.015Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-f6034df73cd28403cc50",
+              "file": "site.spec.mjs",
+              "line": 66,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "simulated enquiry",
+          "file": "site.spec.mjs",
+          "line": 73,
+          "column": 6,
+          "specs": [
+            {
+              "title": "routes, shows the simulation notice, makes no network request and fires one analytics event",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1419,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:47.948Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-dc9ba69f2a2f0c7f704d",
+              "file": "site.spec.mjs",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "validation errors are announced and linked to fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@360",
+                  "projectName": "wedding-creche@360",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 533,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:49.385Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-f3d0199eee4979ee6d56",
+              "file": "site.spec.mjs",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "routes, shows the simulation notice, makes no network request and fires one analytics event",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1417,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:52.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-0e6e11e65c502b37279c",
+              "file": "site.spec.mjs",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "validation errors are announced and linked to fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@390",
+                  "projectName": "wedding-creche@390",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 536,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:53.897Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-b29d266aae464f32ae3c",
+              "file": "site.spec.mjs",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "routes, shows the simulation notice, makes no network request and fires one analytics event",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:57.242Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-385bc0e05f5ea75dd414",
+              "file": "site.spec.mjs",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "validation errors are announced and linked to fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@768",
+                  "projectName": "wedding-creche@768",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 670,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:41:58.732Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-8f0a6efcdc0a81e940c6",
+              "file": "site.spec.mjs",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "routes, shows the simulation notice, makes no network request and fires one analytics event",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1643,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:02.475Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-8ddf66554e837940acdb",
+              "file": "site.spec.mjs",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "validation errors are announced and linked to fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1440",
+                  "projectName": "wedding-creche@1440",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 679,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:03.292Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-ea427d5aaf1dc5cee87d",
+              "file": "site.spec.mjs",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "routes, shows the simulation notice, makes no network request and fires one analytics event",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1578,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:07.617Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-08c58bacfc12f870ef6d",
+              "file": "site.spec.mjs",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "validation errors are announced and linked to fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "wedding-creche@1920",
+                  "projectName": "wedding-creche@1920",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 750,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T23:42:08.751Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "892f01ebe3c3cd11efb8-e30c52995c16d0f4413b",
+              "file": "site.spec.mjs",
+              "line": 107,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T23:41:45.330Z",
+    "duration": 24249.516,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

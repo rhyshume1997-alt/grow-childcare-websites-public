@@ -6,3 +6,7 @@ Record every font, image, icon, component (including 21st.dev and the lanyard) a
 |---|---|---|---|---|---|
 | astro 7.4.13 | npm | MIT | Yes | No | lead, 2026-11-28 |
 | react, react-dom 19.3.1 | npm | MIT | Yes | No | lead, 2026-11-28 |
+| Pinyon Script 400 (latin subset, woff2), self-hosted in `public/fonts/` | https://github.com/SorkinType/Pinyon via the @fontsource/pinyon-script npm package | SIL Open Font License 1.1 (`public/fonts/PINYON-SCRIPT-OFL.txt`) | Yes | No (licence file shipped) | Wedding builder, 2026-11-28 |
+| DM Sans variable (opsz and wght, latin subset, woff2), self-hosted in `public/fonts/` | https://github.com/googlefonts/dm-fonts via the @fontsource-variable/dm-sans npm package | SIL Open Font License 1.1 (`public/fonts/DM-SANS-OFL.txt`) | Yes | No (licence file shipped) | Wedding builder, 2026-11-28 |
+| Polaroid line illustrations (6 inline SVGs), thistle (`src/components/Thistle.astro`), favicon | Drawn by the Wedding builder for this project | Project-owned | Yes | No | Wedding builder, 2026-11-28 |
+| Fonts compared and not used: Allura, Italianno, Mrs Saint Delafield, Great Vibes | Google Fonts via @fontsource | All SIL OFL 1.1 | n/a | n/a | Wedding builder, 2026-11-28 |
