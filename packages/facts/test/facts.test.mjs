@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getFact, resolveForRender, validateFacts, listFacts, loadFacts } from '../index.mjs';
+import { getFact, resolveForRender, validateFacts, listFacts, loadFacts, displayValue } from '../index.mjs';
 
 const data = {
   a: { value: 'x', status: 'verified', source: 'client email' },
@@ -32,4 +32,12 @@ test('the real register is valid and has no verified facts yet', () => {
   const real = loadFacts();
   assert.deepEqual(validateFacts(real), []);
   assert.equal(listFacts(real).filter((f) => f.status === 'verified').length, 0);
+});
+test('list items render one at a time, with placeholders when hidden or out of range', () => {
+  const d = { l: { value: ['first', 'second'], status: 'proposed', source: 'brief' }, m: { value: null, status: 'missing', source: null }, s: { value: 'x', status: 'unverified', source: 'site' } };
+  assert.equal(displayValue(resolveForRender('l', { env: {}, data: d }), 1), 'second');
+  assert.equal(displayValue(resolveForRender('l', { env: {}, data: d }), 5), '[l[5]]');
+  assert.equal(displayValue(resolveForRender('m', { env: {}, data: d }), 0, 'TBC'), 'TBC');
+  assert.throws(() => displayValue(resolveForRender('s', { env: {}, data: d }), 0), /not a list/);
+  assert.throws(() => resolveForRender('l', { env: { SITE_ENV: 'production' }, data: d }), /Production build blocked/);
 });

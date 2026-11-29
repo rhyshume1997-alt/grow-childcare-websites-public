@@ -45,6 +45,19 @@ export function resolveForRender(dotted, { env = process.env, data } = {}) {
   return { ...fact, mode, showValue, flagged: fact.status !== 'verified' };
 }
 
+// What <Fact> shows. With an index it renders one item of a list fact
+// (shared request from the Wedding builder, 2026-11-29).
+export function displayValue(f, index, placeholder) {
+  const label = index === undefined ? `[${f.path}]` : `[${f.path}[${index}]]`;
+  if (!f.showValue) return placeholder ?? label;
+  if (index === undefined) return Array.isArray(f.value) ? f.value.join(', ') : String(f.value);
+  if (!Array.isArray(f.value)) throw new Error(`Fact "${f.path}" is not a list, so it can't take an index`);
+  const item = f.value[index];
+  if (item === undefined || item === null) return placeholder ?? label;
+  if (typeof item === 'object') throw new Error(`Fact "${f.path}[${index}]" is an object; render its fields explicitly`);
+  return String(item);
+}
+
 export function listFacts(data = loadFacts()) {
   const out = [];
   (function walk(node, prefix) {

@@ -155,6 +155,65 @@ wedding_creche:
     value: null
     status: missing
     source: null
+  booking_terms:
+    value: "Your date is only booked once you've agreed a plan with us and we've confirmed it in writing."
+    status: proposed
+    source: Wedding builder draft copy, 2026-11-29. A suggested process, not a confirmed one. Client to approve or replace it, including lead times and deposits.
+  age_range:
+    value: null
+    status: missing
+    source: null
+    note: "Ages looked after (FAQ and enquiry age bands). Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  staffing_approach:
+    value: null
+    status: missing
+    source: null
+    note: "How staff numbers are worked out (ratios or method). Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  insurance:
+    value: null
+    status: missing
+    source: null
+    note: "Public liability cover, including events away from a childcare setting. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  meals_and_dietary:
+    value: null
+    status: missing
+    source: null
+    note: "How children's meals and dietary needs are arranged with venues. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  evening_care:
+    value: null
+    status: missing
+    source: null
+    note: "Latest finish time, sleep provision, nappy changing and late-evening arrangements. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  little_guests_table:
+    value: null
+    status: missing
+    source: null
+    note: "Whether a little guests' table is offered and what it includes. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  reply_time:
+    value: null
+    status: missing
+    source: null
+    note: "Usual reply time to enquiries. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  parent_visits:
+    value: null
+    status: missing
+    source: null
+    note: "Whether parents can check in during the day. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  team_photo:
+    value: null
+    status: missing
+    source: null
+    note: "Approved panoramic team photo, names and roles, with consent recorded. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  event_photos:
+    value: null
+    status: missing
+    source: null
+    note: "Approved photos to replace the Polaroid illustrations. No identifiable children without recorded consent. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  privacy_notice:
+    value: null
+    status: missing
+    source: null
+    note: "Approved privacy notice text. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
   name_similarity_risk:
     value: Close to "Scottish Wedding Crèchers" and the "Wedding Crèchers Scotland" Facebook page
     status: unverified
