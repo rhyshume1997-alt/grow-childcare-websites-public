@@ -1,0 +1,26 @@
+---
+// Scaffold home page. The CASS builder replaces this content. Keep: one h1, SeoHead via Base, facts via <Fact>.
+import Base from '../layouts/Base.astro';
+import Fact from '@grow/facts/Fact.astro';
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import { loadRouting } from '@grow/enquiry/routing';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+const table = loadRouting(SITE_KEY);
+const routeOptions = [["cass-general","Not sure yet"],["riverside","Riverside"],["carlibar","Carlibar"],["netherlee","Netherlee"],["st-clares-and-calderwood-lodge","St Clare's and Calderwood Lodge"],["eaglesham","Eaglesham"],["giffnock","Giffnock"],["holiday-club","Holiday club"]];
+---
+<Base path="/" title="Clarkston After School Service | Scaffold" description="Private scaffold for the Clarkston After School Service prototype. Not a public page." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <h1>Clarkston After School Service scaffold</h1>
+  <p class="notice">This is the shared technical scaffold, not a design. The CASS builder owns the visual identity and content from here. Every fact below comes from the facts register and shows its status.</p>
+  <h2>Facts register sample</h2>
+  <dl class="facts">
+      <dt>Breakfast club start</dt><dd><Fact path="cass.breakfast_club_start" /></dd>
+      <dt>After school finish</dt><dd><Fact path="cass.after_school_finish" /></dd>
+      <dt>Number of services</dt><dd><Fact path="cass.number_of_services" /></dd>
+      <dt>Service managers</dt><dd><Fact path="cass.service_managers" /></dd>
+      <dt>Lanyard component</dt><dd><Fact path="cass.lanyard_component" /></dd>
+  </dl>
+  <h2 id="enquire">Enquire</h2>
+  <p data-contact-fallback>Each service also has its own email and phone on the live site. They come from the facts register. Contact: <Fact path="cass.general_email" /></p>
+  <EnquiryForm client:visible table={table} routeOptions={routeOptions} />
+</Base>

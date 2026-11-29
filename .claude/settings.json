@@ -1,0 +1,22 @@
+{
+  "env": {
+    "IMPECCABLE_LIVE_COPY_AGENT": "chat",
+    "IMPECCABLE_NO_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(npx impeccable live:*)",
+      "Bash(impeccable live:*)",
+      "Bash(pnpm exec impeccable live:*)",
+      "Bash(*IMPECCABLE_LIVE_COPY_AGENT=claude*)",
+      "Bash(*IMPECCABLE_LIVE_COPY_AGENT=codex*)",
+      "Bash(*--permission-mode bypassPermissions*)",
+      "Bash(*--dangerously-bypass-approvals-and-sandbox*)",
+      "Bash(*--dangerously-skip-permissions*)",
+      "Bash(vercel --prod:*)",
+      "Bash(vercel deploy --prod:*)",
+      "Bash(npx vercel --prod:*)"
+    ]
+  }
+}

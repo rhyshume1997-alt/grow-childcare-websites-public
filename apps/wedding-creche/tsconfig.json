@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": [
+    "src",
+    "astro.config.mjs"
+  ],
+  "compilerOptions": {
+    "jsxImportSource": "react"
+  }
+}

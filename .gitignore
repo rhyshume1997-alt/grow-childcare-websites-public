@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+reports/
+.impeccable/config.local.json
+.impeccable/live/
+.DS_Store
+# Source pack "private discovery" (raw meeting records, workbook exports): never commit (START HERE, Rev 1)
+private discovery/
+private-discovery/
+**/private discovery/**
+**/private-discovery/**
+*.docx
+*.pdf

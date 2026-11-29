@@ -1,0 +1,666 @@
+# Shared business facts register. THE source of truth for every fact on all three sites.
+# Owner: technical lead. Builders request additions in apps/<site>/FACTS-NEEDED.md.
+#
+# Each fact: { value, status, source, note? }
+# status:
+#   verified    confirmed in writing by the client. The only status allowed in a production build.
+#   unverified  seen on a live site or another source, not yet confirmed by the client.
+#   proposed    our suggestion, awaiting client approval (offer names, plans).
+#   conflict    sources disagree. Needs a client decision. Never pick one.
+#   held_back   publicly available, but not to be shown until the client confirms (regulatory and payment references).
+#   missing     not known. Renders as a visible placeholder in previews.
+#
+# Rules: never fill a value from memory or inference. Every value has a source.
+# Evidence for "live site" sources: docs/discovery/<site>/evidence/.
+# Source pack Rev 1: START HERE.md and the three builder briefs received 2026-11-28 (docs/source-pack/original/). Other sources pending.
+# Private discovery files (meeting records, workbook exports) are never copied here. Only sanitised, sourced facts.
+
+meta:
+  last_reviewed: "2026-11-28"
+  production_rule: Only status verified may render when SITE_ENV=production. The build fails otherwise.
+
+client:
+  contact_name:
+    value: Lesley
+    status: unverified
+    source: owner brief and CASS discovery notes. Surname, role and authority to sign off not confirmed.
+  legal_entity:
+    value: null
+    status: missing
+    source: null
+    note: Needed for footers, privacy notices and schema.org Organization. Confirms how Grow, CASS and Wedding Crèche relate.
+
+grow:
+  name:
+    value: Grow Childcare
+    status: unverified
+    source: live site title and og:title, https://growchildcare.co.uk/ (captured 2026-11-28)
+  domain:
+    value: growchildcare.co.uk
+    status: unverified
+    source: owner message 2026-11-28. Ownership of the domain still needs confirmation.
+  www_variant:
+    value: null
+    status: missing
+    source: https://www.growchildcare.co.uk/ connection reset through the proxy on 2026-11-28. Behaviour unknown.
+  platform:
+    value: GoDaddy Website Builder 8.0.0000
+    status: unverified
+    source: generator meta tag on the live home page, 2026-11-28
+  live_indexable_urls:
+    value: ["https://growchildcare.co.uk/"]
+    status: unverified
+    source: live sitemap.website.xml, 2026-11-28. sitemap.ols.xml returned 401.
+  current_positioning:
+    value: Bespoke childcare services for weddings and events
+    status: unverified
+    source: live home page title and H1, 2026-11-28
+    note: The current Grow site IS the wedding and events site. This is the overlap to resolve. See docs/discovery/grow/wedding-overlap.md.
+  services:
+    cass:
+      summary:
+        value: null
+        status: missing
+        source: null
+        note: "Approved one-line description of CASS for the Grow cards. The card uses builder draft copy until then. Requested by the Grow builder, 2026-11-29."
+    wedding:
+      summary:
+        value: null
+        status: missing
+        source: null
+        note: "Approved one-line description of Wedding Crèche Scotland for the Grow cards. Requested by the Grow builder, 2026-11-29."
+  relationship_to_services:
+    value: null
+    status: missing
+    source: null
+    note: "Separate companies, branches or trading names. Needed before any parent or child wording or subOrganization markup. Legal entity is client.legal_entity. Requested by the Grow builder, 2026-11-29."
+  privacy_notice:
+    value: null
+    status: missing
+    source: null
+    note: "Approved privacy notice text and controller. Requested by the Grow builder, 2026-11-29."
+  photography:
+    value: null
+    status: missing
+    source: null
+    note: "Approved images, alt text and consent. No og:image until then. Requested by the Grow builder, 2026-11-29."
+  typography_on_current_site:
+    value: Quicksand, Italiana, Libre Baskerville, Gentium Basic, Sofia and Cabin are preloaded by the live site
+    status: unverified
+    source: live growchildcare.co.uk response headers (Link preload), captured 2026-11-28 (docs/discovery/grow/evidence/live-snapshot-2026-11-28/home.response-headers.txt)
+    note: "The Grow builder assumes Quicksand and Italiana. Which typefaces Lesley actually wants is a client preference, still to ask."
+  general_enquiry_owner:
+    value: null
+    status: missing
+    source: null
+    note: "Who replies to general Grow enquiries, and how quickly. Requested by the Grow builder, 2026-11-29. History and credentials map to grow.established, grow.history_summary and grow.credential_claims (held back)."
+  identity_name:
+    value: Room to Grow
+    status: proposed
+    source: source pack Rev 1, Grow builder.md (identity direction)
+  offer_direction:
+    value: Growing with families.
+    status: proposed
+    source: source pack Rev 1, Grow builder.md
+  companies_house_record:
+    value: Grow Childcare Limited, Busby Road, Clarkston
+    status: unverified
+    source: SEO research 28 Nov 2026 (Companies House result seen as a Google snippet, not opened)
+    note: Relationship to CASS and Wedding Crèche Scotland still unconfirmed (separate companies or branches).
+  role_as_parent_brand:
+    value: parent brand of CASS and Wedding Crèche Scotland
+    status: proposed
+    source: owner brief. Not stated on any live site.
+  established:
+    value: 2014
+    status: unverified
+    source: live Grow home page ("since 2014"). The same year appears on the CASS site.
+  history_summary:
+    value: Started as an out of school care service for primary school children, then added events and crèche services.
+    status: unverified
+    source: live Grow home page, About Us
+  address:
+    value: Sheddens Mews, 119a Busby Road, Clarkston, Glasgow
+    status: unverified
+    source: live Grow home page contact section. Postcode not shown.
+    note: Matches the "119 A Busby Rd" address in the CASS home page JSON-LD, which resolves CASS conflict C8 in part (likely an office, not a care venue). Confirm.
+  email:
+    value: hello@growchildcare.co.uk
+    status: unverified
+    source: live Grow home page mailto link
+  phone:
+    value: "07496 894265"
+    status: unverified
+    source: live Grow home page tel link
+  credential_claims:
+    value: Fully insured. Staff enhanced disclosure checked and registered with the Scottish Social Services Council.
+    status: held_back
+    source: live Grow home page, About Us
+    note: Credentials. Do not repeat on any new site until the client supplies evidence (insurer, PVG or disclosure process, SSSC registration).
+
+wedding_creche:
+  domain:
+    value: null
+    status: missing
+    source: owner message 2026-11-28 ("exact Wedding Crèche domain remains outstanding")
+  core_message:
+    value: Every little guest deserves a place.
+    status: proposed
+    source: source pack Rev 1, Wedding builder.md (copy example, proposed)
+  supporting_lines:
+    value: ["Professional wedding and event childcare across Scotland, built around your celebration.", "Tell us about your day."]
+    status: proposed
+    source: source pack Rev 1, Wedding builder.md (copy examples, all proposed)
+  signature_offer_name:
+    value: The Little Guest Experience
+    status: proposed
+    source: owner brief, subject to client approval
+  complimentary_childcare_plan:
+    value: null
+    status: proposed
+    source: owner brief. Contents and conditions not defined.
+  services_on_current_grow_site:
+    value:
+      - Babysitting services
+      - Curated play spaces
+      - Parent helpers
+      - Children's parties
+      - Event pet sitting
+    status: unverified
+    source: live Grow home page, What we do
+    note: Pet sitting is not childcare. Client to decide whether it moves to Wedding Crèche Scotland.
+  price_list_on_current_grow_site:
+    value:
+      - { item: Small staffed play space, price: "£300", detail: "Daytime 2.5 hour session with 2 staff, up to 6 children" }
+      - { item: Additional staff and evening service, price: "From £30 per hour" }
+      - { item: Curated play spaces, price: POA }
+      - { item: Teepee and bell tent hire, price: "From £25 per teepee" }
+      - { item: Children's party bags, price: "From £10 per bag" }
+      - { item: Pet care, price: "From £25 per hour" }
+    status: unverified
+    source: live Grow home page, Menu / Price List, 2026-11-28
+    note: Whether prices appear on the new site is a client decision (C-11).
+  service_area:
+    value: null
+    status: missing
+    source: null
+  registration_and_staff_checks:
+    value: null
+    status: missing
+    source: null
+    note: Confirm whether Care Inspectorate registration applies to the event crèche service. Nothing claimed until verified.
+  evidence_of_experience:
+    value: null
+    status: missing
+    source: null
+  booking_terms:
+    value: "Your date is only booked once you've agreed a plan with us and we've confirmed it in writing."
+    status: proposed
+    source: Wedding builder draft copy, 2026-11-29. A suggested process, not a confirmed one. Client to approve or replace it, including lead times and deposits.
+  age_range:
+    value: null
+    status: missing
+    source: null
+    note: "Ages looked after (FAQ and enquiry age bands). Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  staffing_approach:
+    value: null
+    status: missing
+    source: null
+    note: "How staff numbers are worked out (ratios or method). Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  insurance:
+    value: null
+    status: missing
+    source: null
+    note: "Public liability cover, including events away from a childcare setting. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  meals_and_dietary:
+    value: null
+    status: missing
+    source: null
+    note: "How children's meals and dietary needs are arranged with venues. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  evening_care:
+    value: null
+    status: missing
+    source: null
+    note: "Latest finish time, sleep provision, nappy changing and late-evening arrangements. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  little_guests_table:
+    value: null
+    status: missing
+    source: null
+    note: "Whether a little guests' table is offered and what it includes. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  reply_time:
+    value: null
+    status: missing
+    source: null
+    note: "Usual reply time to enquiries. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  parent_visits:
+    value: null
+    status: missing
+    source: null
+    note: "Whether parents can check in during the day. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  team_photo:
+    value: null
+    status: missing
+    source: null
+    note: "Approved panoramic team photo, names and roles, with consent recorded. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  event_photos:
+    value: null
+    status: missing
+    source: null
+    note: "Approved photos to replace the Polaroid illustrations. No identifiable children without recorded consent. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  privacy_notice:
+    value: null
+    status: missing
+    source: null
+    note: "Approved privacy notice text. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  name_similarity_risk:
+    value: Close to "Scottish Wedding Crèchers" and the "Wedding Crèchers Scotland" Facebook page
+    status: unverified
+    source: SEO research 28 Nov 2026 (verified both exist). Client decision whether this matters.
+  url_slug_spelling:
+    value: Use "creche" without the accent in URLs, and the accent in visible copy
+    status: proposed
+    source: SEO research 28 Nov 2026 (practical note, partly inference)
+
+cass:
+  name:
+    value: Clarkston After School Service
+    status: unverified
+    source: live site title, https://clarkstonafterschool.com/
+  domain:
+    value: clarkstonafterschool.com
+    status: unverified
+    source: owner message 2026-11-28. Live site reachable.
+  platform:
+    value: GoDaddy Website Builder 8.0.0000
+    status: unverified
+    source: CASS discovery (other session), generator tag
+  live_indexable_urls:
+    value: ["/", "/our-services", "/holiday-club", "/prices", "/contact-us"]
+    status: unverified
+    source: live sitemap, captured 2026-11-28. Detail in facts/url-baselines/cass/url-inventory.csv
+  established:
+    value: 2014
+    status: conflict
+    source: live /our-services says 2014. Carlibar and Giffnock Care Inspectorate numbers look like 2025 and 2023 registrations.
+    note: Conflict C7 in docs/discovery/cass/missing-information-and-dependencies.md
+  number_of_services:
+    value: null
+    status: conflict
+    source: live site says "6 services" and also "five settings" (conflict C2). SEO research (28 Nov 2026) saw home and Our Services both say 6 branches and 10 schools. The discovery data lists six. Client to confirm.
+  schools_total:
+    value: 10
+    status: unverified
+    source: live /our-services
+  breakfast_club_start:
+    value: null
+    status: conflict
+    source: live site says 7.30am (home, /our-services) and 7.45am (/contact-us, /prices). Conflict C1.
+  after_school_finish:
+    value: "6pm"
+    status: unverified
+    source: live site (holiday full day 7.45am to 6pm). Per-service times not stated.
+  services_detail:
+    value: see docs/discovery/cass/services.draft.json
+    status: unverified
+    source: live /our-services. Every field carries its own status in that file.
+    note: Service emails, phones and addresses are from the live site. Care Inspectorate references are held_back. Managers are missing for all six.
+  service_managers:
+    value: null
+    status: missing
+    source: none on the live site. Names, roles, portraits, introductions and written consent all needed.
+  holiday_club_closure_wording:
+    value: null
+    status: conflict
+    source: conflict C3 (public holidays and Christmas break, versus public holidays and the week between Christmas and New Year)
+  holiday_club_scope:
+    value: null
+    status: conflict
+    source: conflict C4 ("year round care" versus council school holidays)
+  prices:
+    value: null
+    status: conflict
+    source: live /prices labelled "applicable from 1st January 2027". Which prices apply now is unknown. Conflict C5 and C6.
+  google_reviews_listing:
+    value: Clarkston After School Service Riverside Unit, 4.0 from 4 reviews
+    status: held_back
+    source: SEO research 28 Nov 2026 (Google local result)
+    note: Never rendered as a rating or in Review or AggregateRating markup. Branch Google Business Profiles are for the client to check.
+  care_inspectorate_listing_giffnock:
+    value: Clarkston After School Service (Giffnock), up to 64 school age children
+    status: held_back
+    source: SEO research 28 Nov 2026 (Care Inspectorate listing seen as a snippet)
+  famly_enquiry_form:
+    value: https://app.famly.co/#/customInquiryForm/af63eba2-1288-4a95-a69c-c9125c3b216a/to/50278c03-51a6-4a65-aa7d-67f2403e04be/submit
+    status: unverified
+    source: live site. Keep this exact URL working.
+  general_email:
+    value: hello@clarkstonafterschool.com
+    status: unverified
+    source: live site
+  six_expandable_sections:
+    value: [riverside, carlibar, netherlee, st-clares-and-calderwood-lodge, eaglesham, giffnock]
+    status: unverified
+    source: live /our-services (CASS discovery) and source pack Rev 1, CASS builder.md, which names the same six plus holiday club. Client still confirms names, schools, addresses, times, prices and routes.
+  offer_direction:
+    value: ["Childcare that fits around family life.", "Find your local service."]
+    status: proposed
+    source: source pack Rev 1, CASS builder.md
+  lanyard_component:
+    value: TeamLanyardRail
+    status: missing
+    source: prompt received 2026-11-28 (docs/source-pack/original/sources/). Licence and author NOT verified, so it counts as missing for use. Review in docs/discovery/cass/lanyard-review.md.
+  # Per-service directory facts, promoted on 2026-11-29 from the CASS builder's apps/cass/src/data/cass-facts.json (D-027).
+  # Every value comes from the live site as recorded by the builder. Care Inspectorate and payment references are deliberately absent (held back).
+  directory:
+    svc:
+      coverage:
+        value: East Renfrewshire
+        status: unverified
+        source: live home page tagline, captured 2026-11-28
+      age_group:
+        value: primary school aged children
+        status: unverified
+        source: live home and /holiday-club
+      offerings:
+        value: breakfast club, after school care and holiday club
+        status: unverified
+        source: live home page and /our-services
+      breakfast_description:
+        value: healthy breakfast options
+        status: unverified
+        source: live /our-services
+      after_school_description:
+        value: outdoor play, games, arts and crafts, and support for children who want to do their homework
+        status: unverified
+        source: live /our-services
+      schools_listed:
+        value: ten
+        status: unverified
+        source: 'live /our-services lists ten schools (register: cass.schools_total)'
+      family_handbook:
+        value: The Family Handbook has the full fees structure and charging policy. It's given out on request.
+        status: unverified
+        source: live /prices
+      payment_terms:
+        value: Fees are paid monthly in advance, by the 28th of the month.
+        status: unverified
+        source: live /prices
+      vouchers:
+        value: Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too.
+        status: unverified
+        source: live /prices. The scheme reference numbers are held back.
+      no_registration_fees:
+        value: There are no registration or amendment fees.
+        status: unverified
+        source: live /prices
+      late_collection:
+        value: A late collection fee applies after 6pm.
+        status: unverified
+        source: live /prices. The amount is not shown, because pricing is conflict C5.
+      late_payment:
+        value: A late payment charge applies to each invoice.
+        status: unverified
+        source: live /prices. The amount is not shown, because pricing is conflict C5.
+      price_effective:
+        value: null
+        status: conflict
+        source: live /prices says prices apply from 1 January 2027. Which prices apply today is unknown (conflict C5).
+      term_time_definition:
+        value: null
+        status: conflict
+        source: live /prices has separate holiday club prices for term time and non term time families and never defines them (conflict C6).
+      days:
+        value: Monday to Friday
+        status: unverified
+        source: live /contact-us
+      weekend:
+        value: Closed on Saturdays and Sundays.
+        status: unverified
+        source: live /contact-us
+      price_basis:
+        value: All prices are per session and per child.
+        status: unverified
+        source: live /prices
+      hiring:
+        value: We’re hiring
+        status: unverified
+        source: live home page ('We’re Hiring'). Open roles not stated.
+    hc:
+      venue:
+        value: Riverside base, Newford Grove, Clarkston, G76 8QZ
+        status: unverified
+        source: live /holiday-club
+      full_day:
+        value: 7.45am to 6pm
+        status: unverified
+        source: live /prices and /contact-us
+      short_session:
+        value: 10am to 3pm
+        status: unverified
+        source: live /prices
+      activities:
+        value: a planned programme with themed weeks, games and activities, and outings on public transport or the CASS minibus, Cassie
+        status: unverified
+        source: live /holiday-club
+      flexible_booking:
+        value: Families can book as many or as few sessions as they like.
+        status: unverified
+        source: live /holiday-club
+      dates:
+        value: null
+        status: missing
+        source: No holiday club dates on the live site. CASS to supply.
+      closures:
+        value: null
+        status: conflict
+        source: live /holiday-club and /our-services word the closures differently (conflict C3).
+      manager:
+        value: null
+        status: missing
+        source: None on the live site. Name, role and consent needed.
+      sample_day:
+        value: null
+        status: missing
+        source: No daily timetable on the live site. CASS to supply a real example day.
+      booking_note:
+        value: null
+        status: missing
+        source: Live site only says to email hello@ to book. A booking process (and whether Famly is used) is for CASS to confirm.
+    services:
+      riverside:
+        name:
+          value: Riverside
+          status: unverified
+          source: live /our-services
+        schools:
+          value:
+          - Carolside Primary School
+          - Busby Primary School
+          status: unverified
+          source: live /our-services
+        venue:
+          value: Riverside base
+          status: unverified
+          source: live /our-services and /holiday-club
+        address:
+          value: Newford Grove, Clarkston, G76 8QZ
+          status: unverified
+          source: live /our-services
+        phone:
+          value: 07710 618891
+          status: unverified
+          source: live /our-services
+        manager:
+          value: null
+          status: missing
+          source: None on the live site. Name, role and consent needed.
+        offers:
+          value:
+          - Breakfast club
+          - after school care
+          - holiday club base
+          status: unverified
+          source: live /our-services and /holiday-club. Listed site wide, so each service needs confirming.
+      carlibar:
+        name:
+          value: Carlibar
+          status: unverified
+          source: live /our-services
+        schools:
+          value:
+          - Carlibar Primary School
+          - St John’s Primary School
+          status: unverified
+          source: live /our-services
+        venue:
+          value: Carlibar Primary School
+          status: unverified
+          source: live /our-services
+        address:
+          value: null
+          status: missing
+          source: The live site gives no street address or postcode for Carlibar.
+        phone:
+          value: 07307 456625
+          status: unverified
+          source: live /our-services
+        manager:
+          value: null
+          status: missing
+          source: None on the live site. Name, role and consent needed.
+        offers:
+          value:
+          - Breakfast club
+          - after school care
+          status: unverified
+          source: live /our-services. Listed site wide, so each service needs confirming.
+      netherlee:
+        name:
+          value: Netherlee
+          status: unverified
+          source: live /our-services
+        schools:
+          value:
+          - Netherlee Primary School
+          status: unverified
+          source: live /our-services
+        venue:
+          value: Netherlee Church Halls
+          status: unverified
+          source: live /our-services
+        address:
+          value: Ormond Drive, G44 3SL
+          status: unverified
+          source: live /our-services
+        phone:
+          value: 07561 411728
+          status: unverified
+          source: live /our-services
+        manager:
+          value: null
+          status: missing
+          source: None on the live site. Name, role and consent needed.
+        offers:
+          value:
+          - Breakfast club
+          - after school care
+          status: unverified
+          source: live /our-services. Listed site wide, so each service needs confirming.
+      st-clares-and-calderwood-lodge:
+        name:
+          value: St Clare’s and Calderwood Lodge
+          status: unverified
+          source: live /our-services
+        schools:
+          value:
+          - St Clare’s Primary School
+          - Calderwood Lodge Primary School
+          status: unverified
+          source: live /our-services
+        venue:
+          value: St Clare’s and Calderwood Lodge building
+          status: unverified
+          source: live /our-services
+        address:
+          value: Waterfoot Road, Newton Mearns, G77 5GU
+          status: unverified
+          source: live /our-services
+        phone:
+          value: 07738 245943
+          status: unverified
+          source: live /our-services
+        manager:
+          value: null
+          status: missing
+          source: None on the live site. Name, role and consent needed.
+        offers:
+          value:
+          - Breakfast club
+          - after school care
+          status: unverified
+          source: live /our-services. Listed site wide, so each service needs confirming.
+      eaglesham:
+        name:
+          value: Eaglesham
+          status: unverified
+          source: live /our-services
+        schools:
+          value:
+          - Eaglesham Primary School
+          status: unverified
+          source: live /our-services
+        venue:
+          value: Eaglesham Primary School
+          status: unverified
+          source: live /our-services
+        address:
+          value: 35 Strathaven Road, G76 0LF
+          status: unverified
+          source: live /our-services
+        phone:
+          value: 07949 328053
+          status: unverified
+          source: live /our-services
+        manager:
+          value: null
+          status: missing
+          source: None on the live site. Name, role and consent needed.
+        offers:
+          value:
+          - Breakfast club
+          - after school care
+          status: unverified
+          source: live /our-services. Listed site wide, so each service needs confirming.
+      giffnock:
+        name:
+          value: Giffnock
+          status: unverified
+          source: live /our-services
+        schools:
+          value:
+          - Giffnock Primary School
+          - Braidbar Primary School
+          status: unverified
+          source: live /our-services
+        venue:
+          value: Glasgow Maccabi
+          status: unverified
+          source: live /our-services
+        address:
+          value: May Terrace, Giffnock, G46 6LD
+          status: unverified
+          source: live /our-services
+        phone:
+          value: 07949 328295
+          status: unverified
+          source: live /our-services
+        manager:
+          value: null
+          status: missing
+          source: None on the live site. Name, role and consent needed.
+        offers:
+          value:
+          - Breakfast club
+          - after school care
+          status: unverified
+          source: live /our-services. Listed site wide, so each service needs confirming.

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stand-in installed by tools/impeccable-guard. Impeccable must never launch a coding agent in this repository.
+echo "impeccable-guard: refused to run 'codex' $*" >&2
+echo "impeccable-guard: live-mode Apply goes through a polling chat session only (IMPECCABLE_LIVE_COPY_AGENT=chat), never a subprocess." >&2
+exit 97

@@ -1,0 +1,25 @@
+---
+// Scaffold home page. The Wedding Crèche builder replaces this content. Keep: one h1, SeoHead via Base, facts via <Fact>.
+import Base from '../layouts/Base.astro';
+import Fact from '@grow/facts/Fact.astro';
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import { loadRouting } from '@grow/enquiry/routing';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+const table = loadRouting(SITE_KEY);
+const routeOptions = null;
+---
+<Base path="/" title="Wedding Crèche Scotland | Scaffold" description="Private scaffold for the Wedding Crèche Scotland prototype. Not a public page." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <h1>Wedding Crèche Scotland scaffold</h1>
+  <p class="notice">This is the shared technical scaffold, not a design. The Wedding Crèche builder owns the visual identity and content from here. Every fact below comes from the facts register and shows its status.</p>
+  <h2>Facts register sample</h2>
+  <dl class="facts">
+      <dt>Proposed signature offer</dt><dd><Fact path="wedding_creche.signature_offer_name" /></dd>
+      <dt>Complimentary childcare plan</dt><dd><Fact path="wedding_creche.complimentary_childcare_plan" /></dd>
+      <dt>Service area</dt><dd><Fact path="wedding_creche.service_area" /></dd>
+      <dt>Domain</dt><dd><Fact path="wedding_creche.domain" /></dd>
+  </dl>
+  <h2 id="enquire">Enquire</h2>
+  <p data-contact-fallback>Wedding enquiries currently go through the Grow Childcare details below. A wedding inbox has not been supplied. Contact: <Fact path="grow.email" /> · <Fact path="grow.phone" /></p>
+  <EnquiryForm client:visible table={table} routeOptions={routeOptions} />
+</Base>

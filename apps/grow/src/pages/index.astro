@@ -1,0 +1,25 @@
+---
+// Scaffold home page. The Grow builder replaces this content. Keep: one h1, SeoHead via Base, facts via <Fact>.
+import Base from '../layouts/Base.astro';
+import Fact from '@grow/facts/Fact.astro';
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import { loadRouting } from '@grow/enquiry/routing';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+const table = loadRouting(SITE_KEY);
+const routeOptions = null;
+---
+<Base path="/" title="Grow Childcare | Scaffold" description="Private scaffold for the Grow Childcare prototype. Not a public page." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <h1>Grow Childcare scaffold</h1>
+  <p class="notice">This is the shared technical scaffold, not a design. The Grow builder owns the visual identity and content from here. Every fact below comes from the facts register and shows its status.</p>
+  <h2>Facts register sample</h2>
+  <dl class="facts">
+      <dt>Parent brand role</dt><dd><Fact path="grow.role_as_parent_brand" /></dd>
+      <dt>Current site positioning</dt><dd><Fact path="grow.current_positioning" /></dd>
+      <dt>Established</dt><dd><Fact path="grow.established" /></dd>
+      <dt>Credential claims on the current site</dt><dd><Fact path="grow.credential_claims" /></dd>
+  </dl>
+  <h2 id="enquire">Enquire</h2>
+  <p data-contact-fallback>Contact: <Fact path="grow.email" /> · <Fact path="grow.phone" /></p>
+  <EnquiryForm client:visible table={table} routeOptions={routeOptions} />
+</Base>

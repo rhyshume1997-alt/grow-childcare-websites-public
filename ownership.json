@@ -1,0 +1,13 @@
+{
+  "_comment": "File ownership. Enforced by packages/testing/scripts/ownership-check.mjs on builder branches. Lead owns everything not listed under a builder.",
+  "lead": {
+    "name": "technical lead",
+    "paths": ["packages/**", "facts/**", "docs/**", "tools/**", ".github/**", ".claude/**", "package.json", "pnpm-workspace.yaml", "tsconfig.base.json", "ownership.json", ".gitignore", ".npmrc", ".nvmrc", ".env.example", "README.md"]
+  },
+  "builders": [
+    { "name": "Wedding Crèche Scotland builder", "branchPrefix": "wedding", "paths": ["apps/wedding-creche/**"] },
+    { "name": "CASS builder", "branchPrefix": "cass", "paths": ["apps/cass/**"] },
+    { "name": "Grow Childcare builder", "branchPrefix": "grow", "paths": ["apps/grow/**"] }
+  ],
+  "allowedForEveryBuilder": ["pnpm-lock.yaml"]
+}

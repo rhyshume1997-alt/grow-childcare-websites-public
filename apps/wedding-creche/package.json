@@ -1,0 +1,26 @@
+{
+  "name": "@grow/app-wedding-creche",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:production-guard": "SITE_ENV=production astro build"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "astro": "7.4.13",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@grow/config": "workspace:*",
+    "@grow/facts": "workspace:*",
+    "@grow/seo": "workspace:*",
+    "@grow/enquiry": "workspace:*",
+    "@grow/analytics": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.2.3"
+  }
+}
