@@ -21,7 +21,6 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
           <div class="form-head">
             <h1><Fact path="wedding_creche.supporting_lines" index={1} /></h1>
             <p>A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.</p>
-            <p class="form-head-note">We'll be in touch to talk it through. Nothing is booked until you say so.</p>
           </div>
           <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} />
         </div>
@@ -33,13 +32,8 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
           <ol class="next-steps">
             <li><div><strong>We'll be in touch</strong><span>By phone or email, whichever suits you.</span></div></li>
             <li><div><strong>We'll talk it through</strong><span>Your day, your venue and your little guests.</span></div></li>
-            <li><div><strong>You'll get a plan</strong><span>The moments, the team and the price. Complimentary? <Fact path="wedding_creche.complimentary_childcare_plan" placeholder="not agreed yet" /></span></div></li>
+            <li><div><strong>You'll get a plan</strong><span data-verify="Whether the personalised childcare plan is complimentary (client decision)">The moments, the team and the price, in writing.</span></div></li>
           </ol>
-        </div>
-        <div class="aside-card">
-          <h2>Good to know</h2>
-          <p>An enquiry doesn't reserve your date or commit you to anything.</p>
-          <p>Please don't send medical, support or safeguarding details here. We'll talk about those with each family directly.</p>
         </div>
       </aside>
     </div>

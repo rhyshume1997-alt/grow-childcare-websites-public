@@ -2,6 +2,7 @@
 // Our childcare. Owned by the Wedding Crèche builder. Proposed copy, awaiting client approval.
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
+import Thistle from '../components/Thistle.astro';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
@@ -16,23 +17,19 @@ const provider = { '@type': 'Organization', name: site.name };
   ]}>
 
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
-      <h1 id="page-title">Childcare that fits around your day</h1>
-      <div class="flourish" aria-hidden="true"><span></span></div>
-      <p class="lede">A crèche at your venue, so the children can be part of your wedding and you don't have to manage them.</p>
-    </div>
-  </section>
-
-  <section class="section flush-top" id="little-guest-experience" aria-labelledby="lge-title">
-    <div class="wrap two-col">
-      <div class="prose">
-        <h2 class="section-title" id="lge-title"><Fact path="wedding_creche.signature_offer_name" /></h2>
-        <p>The name we'd like to give the way we look after your little guests on the day. What it includes still needs to be agreed, so nothing is listed here yet.</p>
+    <div class="wrap page-hero-grid">
+      <div class="page-hero-text">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
+        <Thistle class="sprig" />
+        <h1 id="page-title">Childcare that fits around your day</h1>
+        <p class="lede">A crèche at your venue, so the children can be part of your wedding and you don't have to manage them.</p>
       </div>
-      <div class="trust-placeholders">
-        <p class="placeholder-card"><strong>What's included</strong>To be agreed with the client. Nothing is promised until it is.</p>
-        <p class="placeholder-card"><strong>Complimentary personalised childcare plan</strong><Fact path="wedding_creche.complimentary_childcare_plan" placeholder="Proposed only. No terms agreed" /></p>
+      <div class="placecard lge-card" id="little-guest-experience">
+        <span class="placecard-face">
+          <span class="placecard-for">Reserved for little guests</span>
+          <h2 class="placecard-name" id="lge-title"><Fact path="wedding_creche.signature_offer_name" /></h2>
+          <span class="placecard-text" data-verify="What the Little Guest Experience includes, and whether a complimentary personalised childcare plan comes with it (client decisions)">Our name for the way we look after your little guests, from the first hello to the last dance. What it includes will be set out here once it's agreed.</span>
+        </span>
       </div>
     </div>
   </section>
@@ -42,7 +39,7 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="prose">
         <h2 class="section-title" id="provide-title">What we bring to your venue</h2>
         <p>We bring the people, the plan and the play. Your venue provides the room.</p>
-        <p class="inline-cta"><a class="btn btn-quiet" href="/enquire">Tell us about your day</a></p>
+        <p class="inline-cta"><a class="btn btn-quiet" href="/enquire">Start your enquiry</a></p>
       </div>
       <div class="service-card provide-sheet">
         <h3>The plan</h3>
@@ -60,17 +57,18 @@ const provider = { '@type': 'Organization', name: site.name };
 
   <section class="section" id="how-it-works" aria-labelledby="process-title">
     <div class="wrap">
-      <div class="section-head centre">
-        <h2 class="section-title" id="process-title">How it works</h2>
-        <p class="lede">Five steps, and the childcare is off your list.</p>
-      </div>
-      <ol class="order">
+      <div class="order-card">
+      <p class="order-card-title"><span class="script" aria-hidden="true">Order of the day</span></p>
+      <h2 class="section-title" id="process-title">How it works</h2>
+      <p class="order-card-lede">Five steps, and the childcare is off your list.</p>
+      <ol class="order order-printed">
         <li><h3>Tell us about your day</h3><p>Our short RSVP asks for your date, venue and a rough idea of the children coming. Not sure about some of it? Say so.</p></li>
         <li><h3>We'll be in touch</h3><p>By phone or email, whichever suits you, to talk about your day and the parts you'd like covered.</p></li>
-        <li><h3>You'll get a plan</h3><p>A clear written plan with the moments, the team and the price. Whether it's complimentary is still to be agreed: <Fact path="wedding_creche.complimentary_childcare_plan" placeholder="not agreed yet" /></p></li>
+        <li><h3>You'll get a plan</h3><p data-verify="Whether the personalised childcare plan is complimentary (client decision)">A clear written plan with the moments, the team and the price.</p></li>
         <li><h3>We plan with your venue and families</h3><p>Once you've booked, we'll speak to your venue and to each family.</p></li>
         <li><h3>We look after the little guests</h3><p>We arrive early, set up, welcome the children and hand them back happy at the end.</p></li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -115,14 +113,13 @@ const provider = { '@type': 'Organization', name: site.name };
       </div>
       <div id="costs">
         <h2 class="section-title" id="pricing-title">How much does wedding childcare cost?</h2>
-        <p class="lede lede-gap">It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day.</p>
+        <p class="lede lede-gap" data-verify="Whether prices are published on the new site (client decision)">It depends on four things. Prices aren't published yet, so your plan sets out the cost for your day.</p>
         <ul class="pricing-list" aria-labelledby="pricing-title">
           <li><strong>The number of children</strong><span>Their ages set how many of our team you need.</span></li>
           <li><strong>The hours</strong><span>Which parts of the day you'd like covered.</span></li>
           <li><strong>Your venue</strong><span>Where it is and how far our team travels.</span></li>
           <li><strong>Any extras</strong><span>Agreed with you in your plan.</span></li>
         </ul>
-        <p class="placeholder-card price-note" data-verify="Whether prices are published on the new site (client decision)">Prices aren't shown yet. Whether to publish them is the client's decision.</p>
       </div>
     </div>
   </section>

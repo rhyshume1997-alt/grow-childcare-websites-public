@@ -88,7 +88,8 @@ const { table, bookingTerms } = Astro.props;
           { duration: 560, delay: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
       }
       const r = card.getBoundingClientRect();
-      if (r.top < 70 || r.top > window.innerHeight * 0.75) {
+      // Bring the card into view if it opened low down (phones) or under the header.
+      if (r.top < 70 || r.top > window.innerHeight * (window.innerWidth < 896 ? 0.45 : 0.75)) {
         window.scrollTo({ top: window.scrollY + r.top - 90, behavior: reduce.matches || !animate ? 'auto' : 'smooth' });
       }
     }

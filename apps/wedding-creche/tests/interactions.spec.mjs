@@ -143,6 +143,9 @@ test('clean review view hides the status flags but keeps them, and the register 
   test.skip(info.project.name !== 'desktop');
   await page.goto('/?view=clean');
   await expect(page.locator('html')).toHaveAttribute('data-view', 'clean');
+  // a shared ?view=clean link must still say that details are unconfirmed
+  await expect(page.locator('.proto-bar .clean-note')).toBeVisible();
+  await expect(page.locator('.proto-bar .clean-note')).toContainText("Some details aren't confirmed yet");
   const flags = page.locator('.fact-flag');
   expect(await flags.count()).toBeGreaterThan(0);
   await expect(flags.first()).toBeHidden();
@@ -278,4 +281,15 @@ test('invitation: the closing "Kindly reply" button opens it, and the plain form
   await page.locator('[data-open-invitation]').click();
   await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', /opening|open/);
   await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+});
+
+test('the clean-view notice only shows in clean view', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-view', 'annotated');
+  await expect(page.locator('.proto-bar .clean-note')).toBeHidden();
+  await page.getByLabel('Clean').check();
+  await expect(page.locator('.proto-bar .clean-note')).toBeVisible();
+  await page.getByLabel('Notes').check();
+  await expect(page.locator('.proto-bar .clean-note')).toBeHidden();
 });
