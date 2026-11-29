@@ -40,9 +40,9 @@ test.describe('lanyard: what it is', () => {
     // No aria-label: the name is the text printed on the face that is showing (WCAG 2.5.3, label in name).
     await expect(badges.first()).not.toHaveAttribute('aria-label', /.+/);
     const wanted = ['Riverside', 'Carlibar', 'Netherlee', 'St Clare’s and Calderwood Lodge', 'Eaglesham', 'Giffnock'];
-    for (let i = 0; i < 6; i++) await expect(badges.nth(i)).toHaveAccessibleName(new RegExp(`^Name to be supplied\\s+Service manager\\s+${wanted[i]}\\s+Name and photo to be approved$`));
+    for (let i = 0; i < 6; i++) await expect(badges.nth(i)).toHaveAccessibleName(new RegExp(`^Name to be supplied\\s+Service manager\\s+${wanted[i]}\\s+Photo to be approved$`));
     await expect(page.locator('.lr-foot')).toHaveCount(6);
-    await expect(page.locator('.lr-foot').first()).toHaveText('Name and photo to be approved');
+    await expect(page.locator('.lr-foot').first()).toHaveText('Photo to be approved');
   });
 
   test('no QR code, no barcode, no ID number, no photograph, no canvas, no demonstration staff', async ({ page }) => {

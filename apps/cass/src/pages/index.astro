@@ -36,25 +36,22 @@ const famlyOk = fact('cass.famly_enquiry_form');
   </section>
 
   <section class="band band--fern" aria-labelledby="offer-h">
-    <div class="wrap">
+    <div class="wrap offer-layout">
       <h2 id="offer-h">What we offer</h2>
-      <div class="offer-grid">
-        <article class="offer">
-          <h3>Breakfast club</h3>
-          <p class="when">From <CassFact path="cass.breakfast_club_start" placeholder="a start time" /></p>
+      <ul class="offer-list">
+        <li>
+          <div class="offer-top"><h3>Breakfast club</h3><span class="lead" aria-hidden="true"></span><p class="when">From <CassFact path="cass.breakfast_club_start" placeholder="a start time" /></p></div>
           <p>Start the school day with <CassFact path="cass.directory.svc.breakfast_description" variant="inline" />.</p>
-        </article>
-        <article class="offer">
-          <h3>After school care</h3>
-          <p class="when">Until <CassFact path="cass.after_school_finish" /></p>
+        </li>
+        <li>
+          <div class="offer-top"><h3>After school care</h3><span class="lead" aria-hidden="true"></span><p class="when">Until <CassFact path="cass.after_school_finish" /></p></div>
           <p>Time for <CassFact path="cass.directory.svc.after_school_description" variant="inline" />.</p>
-        </article>
-        <article class="offer">
-          <h3>Holiday club</h3>
-          <p class="when">Full day <CassFact path="cass.directory.hc.full_day" /></p>
+        </li>
+        <li>
+          <div class="offer-top"><h3>Holiday club</h3><span class="lead" aria-hidden="true"></span><p class="when">Full day <CassFact path="cass.directory.hc.full_day" /></p></div>
           <p>Children get <CassFact path="cass.directory.hc.activities" variant="inline" />. <a href="/holiday-club">Holiday club details</a></p>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 

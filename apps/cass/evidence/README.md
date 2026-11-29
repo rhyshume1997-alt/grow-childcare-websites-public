@@ -19,7 +19,8 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `results/performance-<width>.json` | Lab layout shift, paint time and transfer size |
 | `results/directory-aria-snapshot-390.txt` | The directory's accessibility tree |
 | `results/lanyard-frames-<width>.json` | Frame times while dragging the lanyard under a 4x CPU slowdown (lab) |
-| `font-comparison/` | The weight-only and optical-size builds of Newsreader and Source Serif 4 on the real hero copy |
+| `font-comparison/` | The private comparison of Fraunces, Newsreader, Crimson Pro and Source Serif 4 on the real hero headline, lede, service information and button, at 760 and 320 wide (A to E). Fraunces headings with Source Serif 4 body was chosen |
+| `results/gates-summary.txt` and the files beside it | Gate output, Playwright results (cass, lanyard, mobile and widths specs), detector results, performance and lanyard frame times |
 | `recordings/mobile-lanyard.mp4`, `.webm` | The lanyard on a 390px phone: swipe, tap to turn over, tap a neighbour, vertical scroll from a badge. A circle marks each touch. Synthetic touch in Chromium, not a handset. Made by `record-mobile-lanyard.mjs` |
 | `copy-as-built.md` | The exact text of every page, with marks |
 

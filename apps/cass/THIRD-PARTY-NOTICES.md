@@ -49,7 +49,7 @@ SOFTWARE.
 
 | Font | Copyright | Where |
 |---|---|---|
-| Newsreader | 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader) | `public/fonts/newsreader-latin-wght-normal.woff2`, licence in `public/fonts/NEWSREADER-OFL.txt` |
+| Fraunces | 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces) | `public/fonts/fraunces-latin-opsz-normal.woff2`, licence in `public/fonts/FRAUNCES-OFL.txt` |
 | Source Serif 4 | Copyright as named in the shipped licence file (Google Inc.; the upstream project is https://github.com/adobe-fonts/source-serif) | `public/fonts/source-serif-4-latin-wght-normal.woff2`, licence in `public/fonts/SOURCE-SERIF-4-OFL.txt` |
 
-Both were copied unchanged from the `@fontsource-variable` npm packages (version 5.3.0), weight-only builds, latin subset. The full licence text travels with each file. Both licences allow commercial use and self-hosting. Neither font is sold on its own. The fonts are a proposal and are not client approved.
+Both were copied unchanged from the `@fontsource-variable` npm packages (version 5.3.0), latin subset (Fraunces: the optical size build, SOFT and WONK at 0. Source Serif 4: the weight-only build). The full licence text travels with each file. Both licences allow commercial use and self-hosting. Neither font is sold on its own. The fonts are a proposal and are not client approved.

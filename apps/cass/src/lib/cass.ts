@@ -67,7 +67,8 @@ export function staffBadges(): LanyardMember[] {
       team: service,
       bio: 'Introduction to be supplied by CASS.',
       tags: ['Unconfirmed'],
-      footnote: 'Name and photo to be approved',
+      footnote: 'Photo to be approved',
+      org: String(fact('cass.name').value),
       links,
       tone: ((i % 4) + 1) as 1 | 2 | 3 | 4,
     };

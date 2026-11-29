@@ -46,7 +46,7 @@ Children get a planned programme with themed weeks, games and activities, and ou
 
 ### Our services
 Open your service to see its address, opening times, manager and how to get in touch.
-Riverside Serves Carolside Primary School and Busby Primary School
+Riverside Serves Carolside Primary School and Busby Primary School Show details Hide details
 Venue and address
 Riverside base
 Newford Grove, Clarkston, G76 8QZ [unconfirmed]
@@ -59,7 +59,7 @@ Service manager
 Name [to be supplied]
 Enquire about Riverside riverside@clarkstonafterschool.com [unconfirmed]
 07710 618891 [unconfirmed]
-Carlibar Serves Carlibar Primary School and St John’s Primary School
+Carlibar Serves Carlibar Primary School and St John’s Primary School Show details Hide details
 Venue and address
 Carlibar Primary School
 [to be supplied]
@@ -72,7 +72,7 @@ Service manager
 Name [to be supplied]
 Enquire about Carlibar carlibar@clarkstonafterschool.com [unconfirmed]
 07307 456625 [unconfirmed]
-Netherlee Serves Netherlee Primary School
+Netherlee Serves Netherlee Primary School Show details Hide details
 Venue and address
 Netherlee Church Halls
 Ormond Drive, G44 3SL [unconfirmed]
@@ -85,7 +85,7 @@ Service manager
 Name [to be supplied]
 Enquire about Netherlee netherlee@clarkstonafterschool.com [unconfirmed]
 07561 411728 [unconfirmed]
-St Clare’s and Calderwood Lodge Serves St Clare’s Primary School and Calderwood Lodge Primary School
+St Clare’s and Calderwood Lodge Serves St Clare’s Primary School and Calderwood Lodge Primary School Show details Hide details
 Venue and address
 St Clare’s and Calderwood Lodge building
 Waterfoot Road, Newton Mearns, G77 5GU [unconfirmed]
@@ -98,7 +98,7 @@ Service manager
 Name [to be supplied]
 Enquire about St Clare’s and Calderwood Lodge stclares@clarkstonafterschool.com [unconfirmed]
 07738 245943 [unconfirmed]
-Eaglesham Serves Eaglesham Primary School
+Eaglesham Serves Eaglesham Primary School Show details Hide details
 Venue and address
 Eaglesham Primary School
 35 Strathaven Road, G76 0LF [unconfirmed]
@@ -111,7 +111,7 @@ Service manager
 Name [to be supplied]
 Enquire about Eaglesham eaglesham@clarkstonafterschool.com [unconfirmed]
 07949 328053 [unconfirmed]
-Giffnock Serves Giffnock Primary School and Braidbar Primary School
+Giffnock Serves Giffnock Primary School and Braidbar Primary School Show details Hide details
 Venue and address
 Glasgow Maccabi
 May Terrace, Giffnock, G46 6LD [unconfirmed]
@@ -124,7 +124,7 @@ Service manager
 Name [to be supplied]
 Enquire about Giffnock giffnock@clarkstonafterschool.com [unconfirmed]
 07949 328295 [unconfirmed]
-Holiday club For primary school aged children across East Renfrewshire
+Holiday club For primary school aged children across East Renfrewshire Show details Hide details
 Venue and address
 Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
 Opening times
@@ -225,7 +225,7 @@ No match yet. Try fewer letters, or open a service below.
 
 ### Addresses, times and contacts
 Each service has its own manager. Open a service to see where it is, when it opens and how to contact it.
-Riverside Serves Carolside Primary School and Busby Primary School
+Riverside Serves Carolside Primary School and Busby Primary School Show details Hide details
 Venue and address
 Riverside base
 Newford Grove, Clarkston, G76 8QZ [unconfirmed]
@@ -238,7 +238,7 @@ Service manager
 Name [to be supplied]
 Enquire about Riverside riverside@clarkstonafterschool.com [unconfirmed]
 07710 618891 [unconfirmed]
-Carlibar Serves Carlibar Primary School and St John’s Primary School
+Carlibar Serves Carlibar Primary School and St John’s Primary School Show details Hide details
 Venue and address
 Carlibar Primary School
 [to be supplied]
@@ -251,7 +251,7 @@ Service manager
 Name [to be supplied]
 Enquire about Carlibar carlibar@clarkstonafterschool.com [unconfirmed]
 07307 456625 [unconfirmed]
-Netherlee Serves Netherlee Primary School
+Netherlee Serves Netherlee Primary School Show details Hide details
 Venue and address
 Netherlee Church Halls
 Ormond Drive, G44 3SL [unconfirmed]
@@ -264,7 +264,7 @@ Service manager
 Name [to be supplied]
 Enquire about Netherlee netherlee@clarkstonafterschool.com [unconfirmed]
 07561 411728 [unconfirmed]
-St Clare’s and Calderwood Lodge Serves St Clare’s Primary School and Calderwood Lodge Primary School
+St Clare’s and Calderwood Lodge Serves St Clare’s Primary School and Calderwood Lodge Primary School Show details Hide details
 Venue and address
 St Clare’s and Calderwood Lodge building
 Waterfoot Road, Newton Mearns, G77 5GU [unconfirmed]
@@ -277,7 +277,7 @@ Service manager
 Name [to be supplied]
 Enquire about St Clare’s and Calderwood Lodge stclares@clarkstonafterschool.com [unconfirmed]
 07738 245943 [unconfirmed]
-Eaglesham Serves Eaglesham Primary School
+Eaglesham Serves Eaglesham Primary School Show details Hide details
 Venue and address
 Eaglesham Primary School
 35 Strathaven Road, G76 0LF [unconfirmed]
@@ -290,7 +290,7 @@ Service manager
 Name [to be supplied]
 Enquire about Eaglesham eaglesham@clarkstonafterschool.com [unconfirmed]
 07949 328053 [unconfirmed]
-Giffnock Serves Giffnock Primary School and Braidbar Primary School
+Giffnock Serves Giffnock Primary School and Braidbar Primary School Show details Hide details
 Venue and address
 Glasgow Maccabi
 May Terrace, Giffnock, G46 6LD [unconfirmed]
@@ -303,7 +303,7 @@ Service manager
 Name [to be supplied]
 Enquire about Giffnock giffnock@clarkstonafterschool.com [unconfirmed]
 07949 328295 [unconfirmed]
-Holiday club For primary school aged children across East Renfrewshire
+Holiday club For primary school aged children across East Renfrewshire Show details Hide details
 Venue and address
 Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
 Opening times

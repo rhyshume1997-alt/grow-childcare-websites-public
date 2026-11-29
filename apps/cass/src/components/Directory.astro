@@ -21,9 +21,9 @@ const holidayEmail = fact('route.holiday-club.inbox');
   {rows.map((r) => (
     <details class="service" data-service={r.id}>
       <summary>
-        <span class="chev" aria-hidden="true"></span>
         <span class="s-name"><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" /></span>
         <span class="s-schools">Serves <CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" /></span>
+        <span class="s-toggle" aria-hidden="true"><span class="t-closed">Show details</span><span class="t-open">Hide details</span></span>
       </summary>
       <div class="panel" id={r.id}>
         <dl class="meta">
@@ -75,9 +75,9 @@ const holidayEmail = fact('route.holiday-club.inbox');
   ))}
   <details class="service service--holiday" data-service="holiday-club">
     <summary>
-      <span class="chev" aria-hidden="true"></span>
       <span class="s-name">Holiday club</span>
       <span class="s-schools">For <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" /></span>
+      <span class="s-toggle" aria-hidden="true"><span class="t-closed">Show details</span><span class="t-open">Hide details</span></span>
     </summary>
     <div class="panel" id="holiday-club">
       <dl class="meta">

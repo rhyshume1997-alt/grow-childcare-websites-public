@@ -57,14 +57,15 @@ test.describe('service directory on phones', () => {
 
 test.describe('school finder on phones', () => {
   for (const w of [320, 390, 430]) {
-    test(`${w}px: single column, no leader dots, typing filters, a tap opens the service`, async ({ page }, info) => {
+    test(`${w}px: single column, typing filters, a tap opens the service`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto('/');
       await noOverflow(page, `home at ${w}`);
       const dir = await page.locator('.school-list a').first().evaluate((a) => getComputedStyle(a).flexDirection);
       expect(dir, 'service sits under the school on a phone').toBe('column');
-      await expect(page.locator('.school-list .lead').first()).toBeHidden();
+      const cols = await page.locator('.school-list').evaluate((u) => getComputedStyle(u).gridTemplateColumns.split(' ').length);
+      expect(cols, 'one column of schools on a phone').toBe(1);
       const input = page.locator('[data-finder] input[type="search"]').first();
       expect(parseFloat(await input.evaluate((e) => getComputedStyle(e).fontSize)), 'at least 16px, so the page does not zoom on focus').toBeGreaterThanOrEqual(16);
       await input.tap();

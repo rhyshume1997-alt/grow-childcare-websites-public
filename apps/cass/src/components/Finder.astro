@@ -1,8 +1,8 @@
 ---
 // "Find your local service". The whole school list is in the HTML and works as plain links.
 // With scripting on, enhance.ts reveals a search box that filters the list as you type.
-// Laid out like a printed school list: the title and search on the left, the schools with dotted leaders on the right
-// when there is room, and one column on a phone.
+// Laid out like a printed notice pinned to a board: the title and search on the left, the schools in two columns on the right
+// when there is room (each school with its service underneath), and one column on a phone.
 import { schoolIndex } from '../lib/cass';
 interface Props { idSuffix?: string }
 const { idSuffix = '' } = Astro.props;
@@ -27,7 +27,6 @@ const inputId = `school-search${idSuffix}`;
           <li data-school={r.school.toLowerCase()}>
             <a href={`#${r.serviceId}`} data-service-link data-route={r.serviceId}>
               <span class="school">{r.school}</span>
-              <span class="lead" aria-hidden="true"></span>
               <span class="to">{r.serviceName} service</span>
             </a>
           </li>

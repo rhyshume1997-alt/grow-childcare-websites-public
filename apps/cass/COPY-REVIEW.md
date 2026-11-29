@@ -30,6 +30,17 @@ Status: draft for review. Not approved by CASS. The exact words on every page, a
 | `/prices` | Prices and how to pay | Every row is present with **no amount**, because pricing is conflict C5 and C6. Payment answers come from the live page |
 | `/contact-us` | Enquire, or contact a service directly | Famly link kept. The breakfast time is a gap (C1) |
 
+## Interface wording added or changed in the creative revision
+
+| Where | Text |
+|---|---|
+| Directory expansion control, each service | "Show details", then "Hide details" when open (decorative, hidden from assistive technology: the row's own name and the native open state carry the meaning) |
+| Badge header, front (decoration) | "Clarkston After School Service" (the business name already on every page) |
+| Badge footnote | "Photo to be approved" (the name already says "Name to be supplied") |
+| "What we offer" | Same words as before, laid out as a timetable. No new claims |
+
+No wording was added about CASS, its staff or its history, and no sample of Lesley's own voice beyond the live site's words was found in the repository or the source pack, so the copy keeps the live wording. The lead was asked whether another source exists.
+
 ## The lanyard (new copy)
 
 Every string a visitor can read on the badges. All of it is placeholder or a direction, none of it is a claim.
@@ -40,7 +51,7 @@ Every string a visitor can read on the badges. All of it is placeholder or a dir
 | Caption under the rail (wide screens) | "Choose a badge to see more. Contact links are in the list below." |
 | Caption under the rail (touch sized screens) | "Swipe to see each manager. Tap a badge to turn it over." |
 | Caption when a badge is selected | "Name to be supplied, Service manager" then "Tap or press Enter to turn the badge over" (back: "Tap again or press Esc to turn it back") |
-| Front of each badge | "Name to be supplied", "Service manager", the service name, "Name and photo to be approved" |
+| Front of each badge | "Name to be supplied", "Service manager", the service name, "Photo to be approved" |
 | Back of each badge | The same name, role and service, "Introduction to be supplied by CASS.", an "Unconfirmed" mark, and the links "Enquire", "Email", "Call" |
 | Heading of the list below | "Contact a manager directly". Each row: the service, "Name" with a "to be supplied" mark, "Service manager", and the same three links |
 | Carousel dots (screen reader) | "Show Name to be supplied, Riverside" and so on |

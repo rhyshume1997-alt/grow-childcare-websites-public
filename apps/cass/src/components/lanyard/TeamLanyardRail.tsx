@@ -71,6 +71,8 @@ export interface LanyardMember {
   tags?: string[];
   /** Short line at the foot of the front, such as "Photo to be approved". */
   footnote?: string;
+  /** The organisation, printed in the header of the front like a staff ID card. Decoration only (hidden from assistive technology). */
+  org?: string;
   /** Contact links on the back. */
   links?: LanyardLink[];
   /** Colour of the strap and the badge band, 1 to 4. */
@@ -271,11 +273,7 @@ function LinkIcon({ kind }: { kind?: string }) {
 
 function Band({ tone, tall }: { tone: string; tall?: boolean }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`lr-band ${tone} ${tall ? "lr-band--tall" : ""}`}
-      style={{ background: "repeating-linear-gradient(135deg, transparent 0 0.45em, color-mix(in oklab, white 10%, transparent) 0.45em 0.56em), linear-gradient(180deg, color-mix(in oklab, currentColor 80%, white), currentColor 72%, color-mix(in oklab, currentColor 86%, black))" }}
-    >
+    <span aria-hidden="true" className={`lr-band ${tone} ${tall ? "lr-band--tall" : ""}`}>
       <span className="lr-band-edge" />
     </span>
   );
@@ -318,7 +316,8 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped }: { ite
       <span data-face="front" aria-hidden={flipped || undefined} className="lr-face lr-front" style={{ transform: "translateZ(1px)" }}>
         <Band tone={tone} tall />
         <Hole />
-        <span className="lr-photo-ring" style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}>
+        {item.org && <span aria-hidden="true" className="lr-org">{item.org}</span>}
+        <span className="lr-photo-ring">
           <span className="lr-photo">
             <Silhouette />
             {item.image && !failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="lr-img" />}
@@ -933,7 +932,7 @@ export function TeamLanyardRail({
         <div aria-hidden="true" data-rail className="lr-rail" style={{ top: g.railY - g.railR, height: g.railR * 2 }}>
           <div className="lr-rail-shadow" style={{ top: g.railR * 2 + 2 }} />
           <div className="lr-rail-body" style={{ background: "linear-gradient(to bottom, color-mix(in oklab, var(--color-muted-foreground) 35%, white) 0%, white 20%, color-mix(in oklab, var(--color-muted-foreground) 70%, white) 40%, var(--color-muted-foreground) 64%, color-mix(in oklab, var(--color-muted-foreground) 55%, black) 100%)", boxShadow: "0 1px 0 color-mix(in oklab, var(--color-foreground) 18%, transparent)" }} />
-          <div className="lr-rail-grain" style={{ background: "repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, white 40%, transparent) 2px 3px, transparent 3px 7px)" }} />
+          <div className="lr-rail-grain" />
           {!size.carousel && [0, 1].map((side) => (
             <div key={side} className="lr-rail-end" style={{ [side ? "right" : "left"]: 6, background: "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 60%, white), var(--color-muted-foreground) 55%, color-mix(in oklab, var(--color-muted-foreground) 60%, black))", boxShadow: "0 3px 6px color-mix(in oklab, var(--color-foreground) 18%, transparent)" }}>
               <span className="lr-pin lr-pin--top" />
@@ -971,8 +970,6 @@ export function TeamLanyardRail({
                       width: g.strapW,
                       height: strap + 2,
                       background: [
-                        "repeating-linear-gradient(135deg, color-mix(in oklab, white 16%, transparent) 0 1px, transparent 1px 3px)",
-                        "repeating-linear-gradient(45deg, color-mix(in oklab, black 13%, transparent) 0 1px, transparent 1px 3px)",
                         "linear-gradient(90deg, color-mix(in oklab, currentColor 68%, black) 0%, currentColor 16%, color-mix(in oklab, currentColor 86%, white) 48%, currentColor 80%, color-mix(in oklab, currentColor 66%, black) 100%)",
                       ].join(","),
                     }}
