@@ -9,7 +9,10 @@ let failures = 0;
 const fail = (m) => { failures++; console.log('FAIL  ' + m); };
 for (const app of APPS.filter((a) => !only || a === only)) {
   const dist = path.join(REPO, 'apps', app, 'dist');
-  if (!fs.existsSync(dist)) { fail(`${app}: no dist, run the build first`); continue; }
+  if (!fs.existsSync(dist)) {
+    if (process.env.CI || only) { fail(`${app}: no dist, run the build first`); continue; }
+    console.log(`skip  ${app}: no dist here (run its build to check it; CI checks all three)`); continue;
+  }
   const titles = new Map(), descs = new Map(), indexable = [];
   for (const file of walk(dist, ['.html'])) {
     const rel = path.relative(dist, file);

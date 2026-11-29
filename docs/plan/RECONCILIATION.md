@@ -17,10 +17,10 @@ The plan files in this folder are preserved as written, apart from the confident
 | Wedding Crèche domain | Unknown | Still outstanding (`.invalid` placeholder) | Owner |
 | Grow wedding overlap | "Some wedding pages" | The **whole** current Grow site is the wedding and events offer (one URL) | Capture |
 | "Six expandable service sections" | Names unknown | Taken to be the six CASS services on `/our-services`, plus holiday club. **Confirm** | CASS discovery |
-| Impeccable live mode | Set `chat` or `off` | **`off`, with refusing stand-ins and a deny list. Live mode banned.** Behaviour tested | Lead |
+| Impeccable live mode | Set `chat` or `off` | **`chat`** (owner, 2026-11-29), with the guard kept: refusing stand-ins, deny list, behaviour tested | Owner |
 | Source pack / START HERE.md | Not supplied | START HERE and the three builder briefs received (Rev 1). Sources 05 and 07 to 10 still missing | Owner |
 | App folder | `apps/wedding` suggested by the source pack | Kept as `apps/wedding-creche` (the "documented equivalent" START HERE allows) | Lead |
-| Impeccable live agent | `chat` (source pack) | `off`. Both tested safe. Owner to confirm | Lead, tested |
+| Impeccable live agent | `chat` (source pack) | `chat`, as the owner confirmed on 2026-11-29 | Owner |
 | Production guard | Blocks any unverified fact | Blocks only **rendered** unverified facts (as START HERE asks). It already worked this way. The CI "must fail" step was removed so it won't block launch once rendered facts are verified | Source pack |
 | Search Console window | 16 months | Up to 12 months, when authorised | Source pack |
 | Analytics events | `cross_site_link_clicked` and others | Source pack set added: `service_selected`, `sister_link_clicked`, `enquiry_started`, `enquiry_submitted` (only after success) | Source pack |

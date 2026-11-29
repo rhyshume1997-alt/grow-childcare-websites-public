@@ -1,10 +1,12 @@
 {
   "name": "grow-childcare-websites",
   "private": true,
-  "description": "Private monorepo: Wedding Crèche Scotland, Clarkston After School Service and Grow Childcare. Prototype stage. Nothing here is production.",
+  "description": "Private monorepo: Wedding Cr\u00e8che Scotland, Clarkston After School Service and Grow Childcare. Prototype stage. Nothing here is production.",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "build": "pnpm -r --filter @grow/app-* build",
     "build:wedding": "pnpm --filter @grow/app-wedding-creche build",
@@ -18,7 +20,8 @@
     "check:impeccable-safety": "node tools/impeccable-guard/verify.mjs",
     "test:e2e": "playwright test -c packages/testing/playwright.config.mjs",
     "gate:impeccable": "sh tools/impeccable-guard/run.sh node packages/testing/scripts/impeccable-gate.mjs",
-    "check": "pnpm check:facts && pnpm check:copy && pnpm check:seo && pnpm check:impeccable-safety"
+    "check": "pnpm check:facts && pnpm check:copy && pnpm check:seo && pnpm check:impeccable-safety",
+    "impeccable:live": "sh tools/impeccable-guard/run.sh impeccable live"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -27,6 +30,9 @@
     "yaml": "2.9.1"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }

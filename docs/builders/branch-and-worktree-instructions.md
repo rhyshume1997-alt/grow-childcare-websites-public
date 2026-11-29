@@ -92,7 +92,7 @@ Open a pull request into `main` (or into `lead/scaffold` while `main` lacks it) 
 - Edit only your owned path. Need a shared change? Use `apps/<site>/SHARED-REQUESTS.md`. Need a fact? Use `apps/<site>/FACTS-NEEDED.md`.
 - **Impeccable:**
   - Only through `pnpm gate:impeccable`, or `sh tools/impeccable-guard/run.sh <command>`.
-  - Never run `impeccable live` or `/impeccable live`. Never set `IMPECCABLE_LIVE_COPY_AGENT` to anything but `off`.
+  - Live mode only through `pnpm impeccable:live`, which runs it inside the guard with `IMPECCABLE_LIVE_COPY_AGENT=chat`. Apply then goes to your chat session, never a subprocess. Direct `impeccable live` commands are blocked. Never set the variable to anything but `chat`.
   - Never add an `impeccable:manual-edit-validate` script.
   - `.claude/settings.json` blocks these, so don't weaken it.
 - **Private discovery files** (meeting transcripts, workbook exports) are never committed, quoted in code, or put in the facts register. Ask the lead for a sanitised fact.

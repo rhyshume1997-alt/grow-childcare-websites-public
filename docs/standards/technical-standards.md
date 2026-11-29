@@ -30,7 +30,7 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 | Copy lint | `pnpm check:copy` | 0 errors: no em dashes, American spellings or filler. Long sentences are warnings |
 | SEO | `pnpm check:seo` | `lang="en-GB"`, unique titles and descriptions, one h1, absolute canonicals, sitemap equals indexable pages, preview robots `Disallow: /`, valid JSON-LD, `noindex` in `vercel.json` |
 | End to end | `pnpm test:e2e` | Every page at every viewport: 0 serious or critical axe violations, no horizontal overflow, one h1. Plus skip link, reduced motion, JS off, noindex, simulated enquiry and the before-hydration fallback |
-| App-specific tests | `pnpm exec playwright test -c apps/<site>/playwright.config.mjs` (or `apps/<site>/tests/playwright.config.mjs`) | All pass. CI runs every app config it finds |
+| App-specific tests | `pnpm exec playwright test -c apps/<site>/playwright.config.mjs` (or `apps/<site>/tests/` or `apps/<site>/e2e/playwright.config.mjs`). Reports go to the ignored `reports/` or `test-results/` folders, never tracked files | All pass. CI runs every app config it finds |
 | Impeccable | `pnpm gate:impeccable` | Per page and viewport: 7 findings or fewer, 0 at `error` severity. Raw (`--no-config`) and configured counts are both recorded |
 | Impeccable safety | `pnpm check:impeccable-safety` and `node tools/impeccable-guard/live-apply-check.mjs --chat --control` | All checks pass |
 | Ownership | `pnpm check:ownership origin/main` | Builder branches touch only their owned paths |
@@ -38,11 +38,11 @@ Owner: technical lead. These replace `docs/plan/06-testing-and-acceptance.md` wh
 ### Impeccable rules
 
 - Version pinned at **4.12.0**. The engine binary is checked against the package's own checksum list.
-- **Every run goes through `tools/impeccable-guard/run.sh`.** It forces `IMPECCABLE_LIVE_COPY_AGENT=off` and telemetry off, and puts refusing `claude` and `codex` stand-ins first on `PATH`.
-- **Live mode is banned in this repo.** Tested 2026-11-28 (`live-apply-check.mjs --control`):
+- **Every run goes through `tools/impeccable-guard/run.sh`.** It forces `IMPECCABLE_LIVE_COPY_AGENT=chat` and telemetry off, and puts refusing `claude` and `codex` stand-ins first on `PATH`.
+- **Live mode runs only inside the guard** (`pnpm impeccable:live`), with `chat` set (owner decision 2026-11-29, as START HERE asks). Direct `impeccable live` commands are denied in `.claude/settings.json`. Tested 2026-11-28 and 29 (`live-apply-check.mjs --control`):
   - With the setting unset, live Apply launched `codex exec ... --dangerously-bypass-approvals-and-sandbox`.
   - With `off`, it launched nothing and applied nothing.
-  - With `chat`, it launched nothing and waited for a chat session. The source pack asks for `chat`. The repo uses the stricter `off` (see `docs/architecture.md`). Owner to confirm.
+  - With `chat` (the repo setting), it launched nothing and waited for a polling chat session.
 - **Exceptions:**
   - Only with `impeccable ignores add-value <rule> <value> --file <glob> --reason "<why>"`, plus a row in `docs/exceptions.md`.
   - Never disable a rule globally. Never use `--no-advisory` or `--scope` in the gate. Unused ignores fail the gate.

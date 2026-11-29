@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 env:
   IMPECCABLE_NO_TELEMETRY: '1'
-  IMPECCABLE_LIVE_COPY_AGENT: 'off'
+  IMPECCABLE_LIVE_COPY_AGENT: 'chat'
   DO_NOT_TRACK: '1'
 jobs:
   checks:
@@ -34,7 +34,7 @@ jobs:
       - run: pnpm check:facts
       - run: pnpm check:impeccable-safety
       - name: Impeccable live mode cannot launch an agent (behavioural, with control)
-        run: node tools/impeccable-guard/live-apply-check.mjs --chat --control
+        run: node tools/impeccable-guard/live-apply-check.mjs --control
       - run: pnpm build
       - run: pnpm check:copy
       - run: pnpm check:seo
@@ -43,7 +43,7 @@ jobs:
       - name: App-specific tests (each app's own Playwright config, if present)
         run: |
           set -e
-          for cfg in apps/*/playwright.config.mjs apps/*/tests/playwright.config.mjs; do
+          for cfg in apps/*/playwright.config.mjs apps/*/tests/playwright.config.mjs apps/*/e2e/playwright.config.mjs; do
             [ -f "$cfg" ] || continue
             echo "::group::$cfg"; pnpm exec playwright test -c "$cfg"; echo "::endgroup::"
           done

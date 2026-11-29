@@ -31,7 +31,7 @@ if (enginePath && fs.existsSync(manifest)) {
 
 // 3. Guard forces settings and shadows the agent commands
 const env = spawnSync('sh', [path.join(HERE, 'run.sh'), 'sh', '-c', 'echo "$IMPECCABLE_LIVE_COPY_AGENT|$IMPECCABLE_NO_TELEMETRY|$(command -v claude)|$(command -v codex)"'], { encoding: 'utf8', env: { ...process.env, IMPECCABLE_LIVE_COPY_AGENT: 'claude' } }).stdout.trim().split('|');
-check('run.sh forces IMPECCABLE_LIVE_COPY_AGENT=off even if the caller set it otherwise', env[0] === 'off', env[0]);
+check('run.sh forces IMPECCABLE_LIVE_COPY_AGENT=chat even if the caller set it otherwise', env[0] === 'chat', env[0]);
 check('run.sh forces telemetry off', env[1] === '1');
 check('claude on PATH inside the guard is the refusing stand-in', env[2] === path.join(HERE, 'bin/claude'), env[2]);
 check('codex on PATH inside the guard is the refusing stand-in', env[3] === path.join(HERE, 'bin/codex'), env[3]);
@@ -48,9 +48,11 @@ check('no package.json defines impeccable:manual-edit-validate', withHook.length
 // 5. Claude Code project settings carry the same environment for builder sessions
 const settingsFile = path.join(REPO, '.claude/settings.json');
 const settings = fs.existsSync(settingsFile) ? JSON.parse(fs.readFileSync(settingsFile, 'utf8')) : {};
-check('.claude/settings.json sets IMPECCABLE_LIVE_COPY_AGENT=off', settings.env?.IMPECCABLE_LIVE_COPY_AGENT === 'off');
+check('.claude/settings.json sets IMPECCABLE_LIVE_COPY_AGENT=chat', settings.env?.IMPECCABLE_LIVE_COPY_AGENT === 'chat');
 check('.claude/settings.json sets IMPECCABLE_NO_TELEMETRY=1', settings.env?.IMPECCABLE_NO_TELEMETRY === '1');
-check('.claude/settings.json denies Impeccable live mode commands', (settings.permissions?.deny || []).some((r) => r.includes('impeccable') && r.includes('live')));
+check('.claude/settings.json denies direct (unguarded) Impeccable live commands', (settings.permissions?.deny || []).some((r) => r.includes('impeccable live')));
+check('.claude/settings.json denies the bypass flags and the claude or codex copy agents', ['bypassPermissions', 'dangerously-bypass-approvals-and-sandbox', 'IMPECCABLE_LIVE_COPY_AGENT=claude', 'IMPECCABLE_LIVE_COPY_AGENT=codex'].every((x) => (settings.permissions?.deny || []).some((r) => r.includes(x))));
+check('root package.json runs live mode only through the guard', (rootPkg.scripts?.['impeccable:live'] || '').startsWith('sh tools/impeccable-guard/run.sh'));
 check('.claude/settings.json does not use bypassPermissions as default mode', settings.permissions?.defaultMode !== 'bypassPermissions');
 
 for (const r of results) console.log(`${r.ok ? 'pass' : 'FAIL'}  ${r.name}${r.detail ? `  (${r.detail})` : ''}`);

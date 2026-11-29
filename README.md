@@ -30,4 +30,4 @@ pnpm test:e2e
 pnpm gate:impeccable
 ```
 
-`pnpm check` runs the facts, copy, SEO and Impeccable safety checks. Run `pnpm build` before `pnpm test:e2e` and `pnpm gate:impeccable`. Run Impeccable only through `pnpm gate:impeccable` or `tools/impeccable-guard/run.sh`. Never use live mode.
+`pnpm check` runs the facts, copy, SEO and Impeccable safety checks. Run `pnpm build` before `pnpm test:e2e` and `pnpm gate:impeccable`. Run Impeccable only through `pnpm gate:impeccable`, `pnpm impeccable:live` or `tools/impeccable-guard/run.sh`. Live mode uses `IMPECCABLE_LIVE_COPY_AGENT=chat` and is never run directly.

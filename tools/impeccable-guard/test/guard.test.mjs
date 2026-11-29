@@ -7,7 +7,7 @@ const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const run = (args, env = {}) => spawnSync('sh', [path.join(HERE, 'run.sh'), ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
 
 test('guard overrides a caller who tries to enable the claude copy agent', () => {
-  assert.equal(run(['sh', '-c', 'echo $IMPECCABLE_LIVE_COPY_AGENT'], { IMPECCABLE_LIVE_COPY_AGENT: 'claude' }).stdout.trim(), 'off');
+  assert.equal(run(['sh', '-c', 'echo $IMPECCABLE_LIVE_COPY_AGENT'], { IMPECCABLE_LIVE_COPY_AGENT: 'claude' }).stdout.trim(), 'chat');
 });
 test('stand-in claude refuses bypassPermissions', () => {
   const r = run(['claude', '--print', '--permission-mode', 'bypassPermissions', 'apply edits']);

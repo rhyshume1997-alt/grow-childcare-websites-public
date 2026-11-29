@@ -7,7 +7,8 @@
 // `claude --permission-mode bypassPermissions` when IMPECCABLE_LIVE_COPY_AGENT is not set.
 //
 // Pass: Apply applied nothing and no stand-in was called with anything other than --version.
-// With --chat it also checks chat mode (Apply routed to a polling chat session, never a subprocess).
+// The repo setting is chat (owner decision 2026-11-29): Apply is routed to a polling chat session, never a subprocess.
+// It also checks off, unless --chat-only is passed.
 // With --control it also runs the unguarded case and expects an agent launch, proving the check can fail.
 // Rerun after every Impeccable upgrade. Needs no network.
 import { spawnSync, execFileSync } from 'node:child_process';
@@ -20,7 +21,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
 const BIN = path.join(REPO, 'node_modules/.bin/impeccable');
 const withControl = process.argv.includes('--control');
-const withChat = process.argv.includes('--chat');
+const withOff = !process.argv.includes('--chat-only');
 
 function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'impeccable-live-check-'));
@@ -77,11 +78,12 @@ async function runCase(name, { mode }) {
 
 if (!fs.existsSync(BIN)) { console.error('impeccable is not installed (pnpm install)'); process.exit(2); }
 const results = [];
-results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=off', { mode: 'off' }));
-if (withChat) results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=chat', { mode: 'chat' }));
+results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=chat (repo setting)', { mode: 'chat' }));
+if (withOff) results.push(await runCase('IMPECCABLE_LIVE_COPY_AGENT=off', { mode: 'off' }));
 if (withControl) results.push(await runCase('control: setting not set', { mode: null }));
 
 // Final sweep: a slow case (chat waits for a chat session) can leave its server running after cleanup.
+await new Promise((r) => setTimeout(r, 2500)); // the chat case's server can still be winding down
 if (fs.existsSync('/proc')) for (const pid of fs.readdirSync('/proc').filter((d) => /^\d+$/.test(d))) {
   try { if (fs.readlinkSync(`/proc/${pid}/cwd`).includes('impeccable-live-check-')) process.kill(Number(pid)); } catch {}
 }

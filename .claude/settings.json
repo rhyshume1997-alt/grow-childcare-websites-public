@@ -1,6 +1,6 @@
 {
   "env": {
-    "IMPECCABLE_LIVE_COPY_AGENT": "off",
+    "IMPECCABLE_LIVE_COPY_AGENT": "chat",
     "IMPECCABLE_NO_TELEMETRY": "1",
     "DO_NOT_TRACK": "1"
   },

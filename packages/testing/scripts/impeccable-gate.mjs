@@ -1,13 +1,13 @@
 // Impeccable design gate. Per page and viewport: at most 7 findings in total and 0 at error severity.
 // Also records a raw run with --no-config so any gap between raw and configured counts is visible.
-// Run through tools/impeccable-guard/run.sh (pnpm gate:impeccable), which forces telemetry off and live-mode Apply off.
+// Run through tools/impeccable-guard/run.sh (pnpm gate:impeccable), which forces telemetry off and live-mode Apply to the chat route.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITES, VIEWPORTS, IMPECCABLE_LIMITS } from '@grow/config';
 import { REPO } from './lib.mjs';
 
-if (process.env.IMPECCABLE_LIVE_COPY_AGENT !== 'off' || process.env.IMPECCABLE_NO_TELEMETRY !== '1') {
+if (process.env.IMPECCABLE_LIVE_COPY_AGENT !== 'chat' || process.env.IMPECCABLE_NO_TELEMETRY !== '1') {
   console.error('Refusing to run: start this through tools/impeccable-guard/run.sh'); process.exit(2);
 }
 const BIN = path.join(REPO, 'node_modules/.bin/impeccable');
