@@ -1,31 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
+import Plant from '../components/Plant.astro';
 import ServiceList from '../components/ServiceList.astro';
 import AboutGlance from '../components/AboutGlance.astro';
 import ContactSection from '../components/ContactSection.astro';
+import { growth } from '../../lib/botanical.mjs';
 import { SERVICES } from '../data/services.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
 const site = getSite(SITE_KEY);
-const arrow = 'M4 10h11M11 5l5 5-5 5';
+const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
 ---
 <Base path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
-      <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
-      <ul class="routes" aria-label="Choose a service">
-        {SERVICES.map((s, i) => (
-          <li><a class={`btn${i === 0 ? '' : ' btn--ghost'}`} href={s.routeHref} data-cross-site={s.siteKey}>{s.label}
-            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
-        ))}
-      </ul>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
+        <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
+        <ul class="routes" aria-label="Choose a service">
+          {SERVICES.map((s, i) => (
+            <li><a class={`btn${i === 0 ? '' : ' btn--ghost'}`} href={s.routeHref} data-cross-site={s.siteKey}><span>{s.label}</span>
+              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="hero-art"><Plant data={growth(SERVICES)} class="hero-plant" /></div>
     </div>
   </section>
 
-  <section class="services" aria-labelledby="services-h">
+  <section class="services tone-eucalyptus" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-h">Our services</h2>
@@ -35,7 +40,7 @@ const arrow = 'M4 10h11M11 5l5 5-5 5';
     </div>
   </section>
 
-  <section class="band" aria-labelledby="about-h">
+  <section aria-labelledby="about-h">
     <div class="wrap split">
       <div class="prose">
         <h2 id="about-h">About Grow</h2>
@@ -47,7 +52,7 @@ const arrow = 'M4 10h11M11 5l5 5-5 5';
     </div>
   </section>
 
-  <section>
+  <section class="tone-eucalyptus">
     <div class="wrap"><ContactSection /></div>
   </section>
 </Base>

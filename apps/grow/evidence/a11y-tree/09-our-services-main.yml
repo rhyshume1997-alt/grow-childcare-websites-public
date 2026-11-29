@@ -3,14 +3,16 @@
   - paragraph: Each service has its own team and its own website. Choose the one that fits.
   - list:
     - listitem:
-      - figure: Approved photograph to come
+      - figure "Approved photograph to come"
       - heading "Clarkston After School Service" [level=2]
+      - paragraph: After school care in Clarkston
       - paragraph: After school care and a holiday club for primary school children, run by the team at Clarkston After School Service. Draft
       - link "Visit the after school care website":
         - /url: https://clarkstonafterschool.com/
     - listitem:
-      - figure: Approved photograph to come
+      - figure "Approved photograph to come"
       - heading "Wedding Crèche Scotland" [level=2]
+      - paragraph: Childcare for weddings and events
       - paragraph: Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details. Draft
       - paragraph:
         - text: Their website address is still to be confirmed.

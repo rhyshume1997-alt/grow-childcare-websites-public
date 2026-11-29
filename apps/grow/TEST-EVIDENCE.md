@@ -1,98 +1,85 @@
-# Grow: test evidence (run 2026-11-28 to 29, local, against `apps/grow/dist`)
+# Grow: test evidence (revision 2, 2026-11-29, branch `grow/review-fixes`)
 
-Raw output of the final run: `evidence/gate-run-2026-11-28.txt`. Nothing was deployed. No network request leaves the local server.
+Everything below was run locally against `apps/grow/dist`. Nothing was deployed and no request leaves the local server. Raw output of the final gate run: `evidence/gate-run-2026-11-29-redesign.txt`. Earlier rounds: `evidence/gate-run-2026-11-28.txt` and `evidence/gate-run-2026-11-29-review-fixes.txt`.
+
+## Gates on the final build
 
 | Gate | Result |
 |---|---|
-| `pnpm test:unit` | 30 of 30 pass |
-| `pnpm check:facts` | Valid. 0 of 51 facts verified, as expected |
+| `pnpm test:unit` | 31 of 31 |
+| `pnpm check:facts` | Valid. 0 of 140 facts verified, as expected |
 | `pnpm check:copy` | 0 errors, 0 warnings |
 | `pnpm check:seo grow` | 0 failures (7 pages, 5 indexable) |
-| Shared e2e (`GROW_APP=grow pnpm test:e2e`) | 40 of 40 pass: 7 pages at 360, 390, 768, 1440 and 1920, axe (0 serious or critical), one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, no-JavaScript form fallback, noindex, simulated enquiry, validation errors |
-| Grow-specific e2e (`apps/grow/tests`) | 30 pass, 2 skipped by design (desktop-only drawing checks on mobile) |
-| `pnpm gate:impeccable` | 35 of 35 page-viewport checks pass. **Maximum 1 finding per page and viewport** (limit 7), 0 errors. The one finding everywhere is `cream-palette`, the brief's mandated palette. Documented in `EXCEPTIONS.md`, awaiting owner approval. Raw and configured counts match. No ignores used |
-| `pnpm check:impeccable-safety` | 15 of 15 pass. Impeccable ran only through the guard. Live mode never used |
-| Production guard | **Fails as designed**: `Production build blocked: fact "grow.address" is unverified`. The site can't ship until rendered facts are verified |
+| `pnpm check:impeccable-safety` | 17 of 17 |
+| Shared e2e (`GROW_APP=grow`, five viewports) | 40 of 40: axe 0 serious or critical on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry, validation errors |
+| Grow app tests (`apps/grow/tests`) | 38 pass, 0 fail, 0 skipped |
+| `pnpm gate:impeccable` | 35 of 35. **At most 1 finding per page and viewport** (limit 7), 0 errors. The one finding everywhere is `cream-palette`, now the chalk and eucalyptus palette. Recorded in `EXCEPTIONS.md` and `docs/exceptions.md`. No ignores used |
+| Production guard | **Fails as designed**: `Production build blocked: fact "grow.address" is unverified` |
+| `pnpm check:ownership origin/main` | Pass |
 
-## What the Grow-specific tests prove
+## What the Grow tests prove
 
-- Both service routes are links in the initial HTML with JavaScript off, and point where the registry says.
-- Links are usable before the drawing runs, so there's no animation gate.
-- One SVG branch per service. The drawing starts hidden, completes on first view and doesn't replay. Under reduced motion, or with no JavaScript, it shows complete and `document.getAnimations()` is empty.
-- Choosing a route shows its nudge, fires `service_selected`, routes the simulation correctly and leaks no personal data. `?topic=cass` preselects CASS.
-- The form asks for no medical, support, safeguarding, CV or file details.
-- Held-back credential claims never render. Every unverified or proposed fact on Home shows a visible flag.
-- No prices, teepees, party bags or pet care on any Grow page.
-- JSON-LD parses and contains no sub-organisation, review, rating, founding date or credential.
-- Total transfer on Home under 500 KB, and layout shift under 0.1 (both measured, with the drawing running).
+- **Hero, mobile:** at 360 by 800 and 390 by 844, both service links and the whole drawing sit inside the first screen, with no scrolling. **Hero, desktop:** the drawing is in the right half beside the copy.
+- **Animation:** a timeline sampled every 50 ms shows the stem starts undrawn, passes through partial states, ends complete, and does not replay after scrolling away and back. There are more than 20 leaves and blossoms. One drawn branch per service.
+- **Without motion:** under reduced motion, and with JavaScript off, the drawing is complete from the first frame, and `document.getAnimations()` is empty.
+- **Links never wait for the drawing.** Both hero routes are real links in the initial HTML and point where `data/services.mjs` says.
+- **Form controls** (name, email, select, message, button) share one width and one left edge at 360, 390, 768 and 1440, are at least 44 px tall, use at least 16 px text so iOS doesn't zoom, never overflow, and the button is full width on phones.
+- The route chooser, `?topic=` preselect, analytics (no personal data), simulated routing, no medical or CV fields, held-back claims never rendered, every unconfirmed fact flagged, no prices or wedding detail on Grow, JSON-LD limited to verified properties, robots and sitemap, page weight under 500 KB and layout shift under 0.1 (all carried over and still pass).
 
-## Screenshots (real renders, built output, `evidence/screenshots/`)
+## Lighthouse 13.6.0 (lab data, not field data)
 
-- Home at 360, 390, 768, 1440, 1920: `home-<width>.png`
-- About, Our services, Contact at 390 and 1440. Privacy at 390.
-- Drawing sequence at 150, 700, 1400 and 3000 ms, desktop and mobile: `growth/`. Static shots use reduced motion, so they show the finished state.
+Local build, headless Chromium, default mobile (simulated slow 4G, 4x CPU) and desktop presets. Each cell is mobile / desktop. Source: `evidence/lighthouse/summary.json`, plus full Home reports.
 
-## Bugs found and fixed during testing
-
-1. Axe `label-content-name-mismatch` on the brand link. Fixed.
-2. Impeccable flagged side-tab border, stragglers, unbalanced headings, kicker above heading and a skipped heading level (h1 to h3 on Our services). Fixed in CSS and markup, with no rules suppressed.
-3. The desktop drawing rendered as broken dashes. Found only by capturing frames. Replaced with a clip reveal (see `DESIGN-NOTES.md`).
-
-## Review round 2 (2026-11-29, branch `grow/review-fixes`)
-
-All gates re-run after the changes below: `evidence/gate-run-2026-11-29-review-fixes.txt` (unit 31/31, shared e2e 40/40, Grow e2e 30 pass and 2 skipped by design, Impeccable 35/35 with at most 1 finding, safety 17/17, copy and SEO clean).
-
-### Lighthouse 13.6.0 (`evidence/lighthouse/summary.json`, plus full reports for Home)
-
-Local build on loopback, headless Chromium, Lighthouse's default mobile (simulated slow 4G, 4x CPU) and desktop presets. **Lab data, not field data.**
-
-| Page | Perf (m / d) | Accessibility | Best practices | SEO | LCP m / d (ms) | TBT m / d (ms) | CLS (max) | Transfer |
+| Page | Performance | Accessibility | Best practices | SEO | LCP (ms) | TBT (ms) | CLS | Transfer |
 |---|---|---|---|---|---|---|---|---|
-| Home | 100 / 100 | 100 | 100 | 66 | 901 / 241 | 17 / 0 | 0 | 69 KB |
-| About | 100 / 100 | 100 | 100 | 66 | 751 / 201 | 0 / 0 | 0.024 | 56 KB |
-| Our services | 100 / 100 | 100 | 100 | 66 | 751 / 201 | 0 / 0 | 0 | 56 KB |
-| Contact | 100 / 100 | 100 | 100 | 66 | 751 / 203 | 0 / 0 | 0.001 | 284 KB |
-| Privacy | 100 / 100 | 100 | 100 | 66 | 750 / 201 | 0 / 0 | 0.001 | 54 KB |
-| 404 | 100 / 100 | 100 | 100 | 66 | 752 / 201 | 0 / 0 | 0.001 | 54 KB |
+| Home | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 1203 / 338 | 0 / 0 | 0.0 / 0.0 | 236 KB |
+| About | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 751 / 202 | 0 / 0 | 0.0 / 0.0 | 131 KB |
+| Our services | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 1051 / 284 | 0 / 0 | 0 / 0 | 199 KB |
+| Contact | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 751 / 263 | 0 / 0 | 0.0 / 0.0 | 359 KB |
+| Privacy | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 750 / 260 | 0 / 0 | 0.0 / 0.0 | 129 KB |
+| 404 | 100 / 100 | 100 / 100 | 100 / 100 | 66 / 66 | 750 / 201 | 0 / 0 | 0.0 / 0.0 | 128 KB |
 
-- Every page is 100 on performance, accessibility and best practices, on mobile and desktop.
-- **SEO is 66 everywhere for one reason: `is-crawlable`.** Previews are `noindex` on purpose. It is the only failing binary audit. It must pass at launch, so rerun on the production build.
-- LCP is below 2.5 s, CLS below 0.1 and TBT below 200 ms on every run. TBT is only a stand-in for INP. **INP needs field data after launch.**
-- Contact is heavier (284 KB) because it loads the React form island. Home has the form too, but the island only loads when the form scrolls into view.
-- Lighthouse was run with `pnpm dlx lighthouse@13.6.0`. It is not added as a dependency.
+- **SEO is 66 on every page for one reason: `is-crawlable`.** Previews are `noindex` on purpose. It must pass on a production build, which still needs to be run.
+- INP can't be measured in the lab. TBT of 0 is only a stand-in. **INP needs field data after launch.**
+- Home transfers 236 KB in the lab run (it was 69 KB before the redesign): the six web font files are about 130 KB, the HTML is 93 KB (mostly the markup for the three drawings) and the stylesheet is 13 KB. The local test server doesn't compress, so a real host would send less HTML. Contact is 359 KB because the form island loads React.
 
-### Accessibility-tree snapshots (`evidence/a11y-tree/`)
+## Regression found and fixed in this round
 
-Playwright `ariaSnapshot()` of the header and nav, hero routes, service list, form initial, form with errors, form with the wedding route nudge, form after the simulated success, and Our services. **This is evidence of what the browser exposes. It is not a screen reader pass.** What it shows:
+Lighthouse on the first redesigned build showed **layout shift of 0.131 on About (mobile)**, above the 0.1 threshold, and blocking time of 126 ms on Home (mobile). The shifts were paragraphs reflowing as the wider web fonts replaced the fallback. Fix: preload the four above-the-fold font files. Re-run: **layout shift 0.000 and blocking time 0 on every page**.
 
-- The growth SVG is `aria-hidden` and absent from the tree. Each service is a list item with a heading and a link.
-- The hero routes are a labelled list of two links. The wedding route goes to its on-page explanation, not a dead link.
-- Invalid fields are exposed as `[invalid]` with their message next to them. The route nudge appears in the tree when a route is chosen. The simulated success is in the `status` region.
-- The h1 includes the proposed-fact flag in its accessible name (see `SHARED-REQUESTS.md`). The lead has decided this is intended in previews.
-
-### Fixes made in this round
+## Other fixes made in this round
 
 | Found by | Problem | Fix |
 |---|---|---|
-| A11y tree | The pending wedding link read "Ask us about it here", meaningless when links are listed | Now "Ask us about childcare for weddings and events", built from the service label |
-| Motion review | Hover styles applied on touch devices, where they stick after a tap | All hover rules are inside `@media (hover: hover) and (pointer: fine)` |
-| Motion review | Leaf stagger of 120 ms (mobile 250 ms) was slow, and leaves started at 20% scale | 80 ms (mobile 150 ms) and 50% start scale |
+| Close-up at 2x | Vein ticks poked past leaf outlines | Veins now stop inside the leaf's width at that point |
+| Close-up at 2x | Overlapping translucent leaves showed each other's lines through | Opaque fills, so later leaves sit in front |
+| Frame capture | First animation sketch (stroke-dash on a stretched SVG) drew broken dashes (earlier round) | Replaced, and the new drawing is sampled in a test |
+| Contrast calculation | Botanical green on eucalyptus is 4.4:1 | Never used for text there. Link hover is now a thicker underline |
+| Copy lint | SVG path strings read as copy | Generator moved out of `src/` (noted in `SHARED-REQUESTS.md`) |
+| Tablet screenshot | Drawing small at 768 | Scaled up between 640 and 895 px |
+
+## Screenshots and animation evidence (real renders, `evidence/screenshots/`)
+
+- Home at 360, 390, 768, 1440 and 1920 (`home-<width>.png`). About, Our services and Contact at 390 and 1440. Privacy at 390.
+- **Animation frames** from page load at 100, 500, 900, 1400, 2000, 2700 and 4000 ms, desktop and mobile (`growth/`), plus the reduced-motion first frame for both (`growth/*-reduced-motion-at-0ms.png`).
+- Screenshots use reduced motion, so they show the finished state.
+- Accessibility-tree snapshots in `evidence/a11y-tree/`. **These are evidence of what the browser exposes, not a screen reader pass.** They show the three drawings are `aria-hidden`, each service is a list item with a heading and a link, and the form's invalid, nudge and success states.
 
 ## Not done, and who needs to do it
 
-These need a person or a different environment. **They are not done.**
-
 | Check | Why it can't be done here | Needed before |
 |---|---|---|
-| Impeccable Chrome extension overlay at 390 and 1440, notes in `docs/reviews/grow-<date>.md` | Needs a real Chrome with the extension | Client review |
-| VoiceOver (macOS and iOS) and NVDA (Windows) walkthroughs | No screen reader available | Client review |
-| A real phone, iOS Safari and Android Chrome | No device. Touch hover, the 100vh bar, text size and form zoom are untested on hardware | Client review |
-| Motion, 21st.dev and Tobias Donadon review | **Those hosts return 403 from the sandbox proxy**, so I couldn't read them. See `DESIGN-NOTES.md`. Needs someone with access, or the hosts allowed | Client review |
+| Impeccable Chrome extension overlay at 390 and 1440 | Needs a real Chrome with the extension | Client review |
+| VoiceOver and NVDA walkthroughs | No screen reader available | Client review |
+| A real phone, iOS Safari and Android Chrome | No device. Touch behaviour, the address-bar height and the select control on iOS are untested on hardware | Client review |
+| Motion, 21st.dev and Tobias Donadon review | Hosts blocked by the sandbox allowlist. The owner has decided to leave it blocked | Owner decision |
 | Reading all copy aloud | Needs a person | Copy sign-off |
-| Production-build Lighthouse (SEO crawlable audit) and field INP | Needs a live, indexable build | Launch |
-| Cross-browser (Firefox, Safari) | Chromium only here | Client review |
-| Deployment Protection check | No preview has been deployed | First preview |
+| Typography and palette sign-off by Lesley | They are proposals, not client approved | Client review |
+| Aligning the two service looks with the CASS and Wedding Crèche identities | Those builders own them | Before client review |
+| Production-build Lighthouse and field INP | Needs a live, indexable build | Launch |
+| Firefox and Safari | Chromium only here | Client review |
+| Deployment Protection check | No preview deployed. Must be on before any preview | First preview |
 
 ## Outstanding dependencies
 
-See `FACTS-NEEDED.md` (11 items), `SHARED-REQUESTS.md` (4 items) and `COPY-REVIEW.md` (questions for Lesley). Search Console data and domain ownership are still needed for the overlap decision. Hosting, access protection and the commercial account are owner decisions.
+`FACTS-NEEDED.md` (typography and palette confirmation added), `SHARED-REQUESTS.md`, `COPY-REVIEW.md` (questions for Lesley). Search Console data and domain ownership are still needed for the overlap decision.

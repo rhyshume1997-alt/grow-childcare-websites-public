@@ -1,154 +1,193 @@
-/* Grow Childcare. "Room to Grow": warm cream, muted botanical green, deep forest type, generous space.
-   Typefaces kept from the current Grow site (Quicksand, Italiana), self-hosted, both SIL Open Font Licence 1.1. */
-@font-face { font-family: "Quicksand"; src: url("@fontsource-variable/quicksand/files/quicksand-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Italiana"; src: url("@fontsource/italiana/files/italiana-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* Grow Childcare. Parent brand: established, understated, compact.
+   Type: Libre Baskerville for headings and the wordmark (the face the current Grow site uses for its "Grow Childcare" wordmark),
+   Spectral for text, navigation and buttons (proposed). Both self-hosted, SIL Open Font Licence 1.1.
+   Palette (proposed, not client approved): chalk, pale eucalyptus, muted sage, botanical green, deep evergreen. */
+@font-face { font-family: "Libre Baskerville"; src: url("@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url("@fontsource/libre-baskerville/files/libre-baskerville-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
-  --cream: #f6f0e2; --paper: #fbf8f0; --band: #ece4d0;
-  --forest: #1e3b2e; --forest-2: #2f5441; --moss: #4f7a5c; --sage: #c9d6bf; --sage-soft: #e1e8d6;
-  --line: #d6cdb4; --muted: #4a5a50;
+  --chalk: #faf7f0; --eucalyptus: #e4e6d5; --sage: #a8b49b; --green: #536f59; --evergreen: #233d32;
+  --paper: #fffefb; --line: #c9cfba;
   --flag-bg: #f3e3a7; --flag-ink: #4a3500;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --head: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
+  --text: "Spectral", Georgia, "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --wrap: 72rem; --pad: clamp(1.25rem, 5vw, 3rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
-body { margin: 0; background: var(--cream); color: var(--forest); font: 500 1.0625rem/1.65 "Quicksand", "Avenir Next", "Segoe UI", system-ui, sans-serif; text-rendering: optimizeLegibility; }
-a { color: var(--forest); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
-@media (hover: hover) and (pointer: fine) { a:hover { color: var(--forest-2); } }
-:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 0.2rem; }
-.skip { position: absolute; left: 1rem; top: -4rem; background: var(--forest); color: var(--cream); padding: 0.75rem 1rem; z-index: 20; }
+body { margin: 0; background: var(--chalk); color: var(--evergreen); font: 400 1.125rem/1.65 var(--text); text-rendering: optimizeLegibility; font-kerning: normal; }
+a { color: var(--evergreen); text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; }
+@media (hover: hover) and (pointer: fine) { a:hover { text-decoration-thickness: 0.12em; } }
+:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 3px; border-radius: 1px; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--evergreen); color: var(--chalk); padding: 0.75rem 1rem; z-index: 20; }
 .skip:focus { top: 1rem; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 .small { font-size: 0.9375rem; }
-
-.preview-bar { margin: 0; padding: 0.4rem var(--pad); background: var(--forest); color: var(--cream); font-size: 0.8125rem; text-align: center; }
-
-/* Header */
-header.site { padding: 1.1rem 0 0.4rem; }
-header.site .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; align-items: baseline; gap: 0.5rem; text-decoration: none; color: var(--forest); padding: 0.4rem 0; }
-.brand-leaf { align-self: center; width: 0.95rem; height: 0.95rem; background: var(--moss); border-radius: 0 100% 0 100%; transform: rotate(-12deg); }
-.brand-word { font-family: "Italiana", Georgia, serif; font-size: 2.1rem; line-height: 1; letter-spacing: 0.02em; }
-.brand-sub { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
-nav a { display: inline-block; padding: 0.7rem 0; font-weight: 600; text-decoration: none; background: linear-gradient(var(--moss), var(--moss)) left bottom / 0 2px no-repeat; transition: background-size 220ms var(--ease-out); }
-nav a[aria-current="page"] { background-size: 100% 2px; }
-@media (hover: hover) and (pointer: fine) { nav a:hover { background-size: 100% 2px; } }
-
-main { display: block; }
 p, li, dd, dt { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
+
+.preview-bar { margin: 0; padding: 0.35rem var(--pad); background: var(--evergreen); color: var(--chalk); font-size: 0.8125rem; letter-spacing: 0.02em; text-align: center; }
+
+/* Header */
+header.site { padding: 0.9rem 0 0.2rem; }
+header.site .wrap { display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--evergreen); padding: 0.35rem 0; }
+.brand-mark { width: 1.7rem; height: 1.7rem; color: var(--green); flex: none; }
+.brand-word { font-family: var(--head); font-size: 1.55rem; line-height: 1; letter-spacing: -0.01em; }
+.brand-sub { font-family: var(--text); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; align-self: flex-end; padding-bottom: 0.1rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; margin: 0; padding: 0; }
+nav a { display: inline-block; padding: 0.65rem 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0.015em; text-decoration: none; background: linear-gradient(var(--green), var(--green)) left calc(100% - 0.45rem) / 0 1px no-repeat; transition: background-size 220ms var(--ease-out); }
+nav a[aria-current="page"] { background-size: 100% 1px; }
+@media (hover: hover) and (pointer: fine) { nav a:hover { background-size: 100% 1px; color: var(--evergreen); } }
+
+main { display: block; }
 main:focus { outline: none; }
-section { padding-block: clamp(3rem, 8vw, 6rem); }
-.band { background: var(--band); }
+section { padding-block: clamp(2.75rem, 7vw, 5.5rem); }
+.tone-eucalyptus { background: var(--eucalyptus); }
 
 /* Type */
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.012em; margin: 0; }
-h1 { font-size: clamp(2.6rem, 7.4vw, 5.25rem); line-height: 1.04; max-width: 14ch; }
-h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15; }
-h3 { font-size: 1.375rem; line-height: 1.25; }
-.lede { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.55; max-width: 34rem; margin: 1.5rem 0 0; }
-.prose { max-width: 38rem; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: -0.012em; margin: 0; }
+h1 { font-size: clamp(2.2rem, 4.9vw, 4.1rem); line-height: 1.13; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.22; }
+h3, .service h2 { font-size: 1.4rem; line-height: 1.3; }
+.lede { font-style: italic; font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.5; max-width: 31rem; margin: 1.25rem 0 0; }
+.prose { max-width: 36rem; }
 .prose p { margin: 1rem 0 0; }
-.section-head { max-width: 38rem; margin-bottom: 2rem; }
-.section-head p { margin: 0.9rem 0 0; }
+.section-head { max-width: 36rem; margin-bottom: 2rem; }
+.section-head p { margin: 0.8rem 0 0; }
 
 /* Unconfirmed facts and draft copy stay visible */
-.fact-flag { background: var(--flag-bg); color: var(--flag-ink); padding: 0.05em 0.4em; border-radius: 0.25em; font-size: 0.78rem; font-weight: 700; letter-spacing: 0; line-height: 1.6; white-space: normal; }
-h1 .fact-flag { display: table; margin-top: 0.9rem; font-family: "Quicksand", system-ui, sans-serif; text-transform: none; }
-.draft { display: inline-block; background: var(--flag-bg); color: var(--flag-ink); font-size: 0.75rem; font-weight: 700; padding: 0.1em 0.5em; border-radius: 0.25em; vertical-align: middle; margin-left: 0.5rem; }
+.fact-flag { background: var(--flag-bg); color: var(--flag-ink); padding: 0.05em 0.4em; border-radius: 2px; font-family: var(--text); font-size: 0.78rem; font-weight: 600; letter-spacing: 0; line-height: 1.6; font-style: normal; }
+h1 .fact-flag { display: table; margin-top: 0.85rem; }
+.draft { display: inline-block; background: var(--flag-bg); color: var(--flag-ink); font-family: var(--text); font-style: normal; font-size: 0.75rem; font-weight: 600; padding: 0.1em 0.5em; border-radius: 2px; vertical-align: middle; margin-left: 0.4rem; }
 
-/* Buttons and routes */
-.btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.7rem 1.4rem; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--forest); background: var(--forest); color: var(--cream); transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--forest-2); border-color: var(--forest-2); color: var(--cream); } }
-.btn:active { transform: scale(0.97); }
-.btn--ghost { background: transparent; color: var(--forest); }
-@media (hover: hover) and (pointer: fine) { .btn--ghost:hover { background: var(--forest); color: var(--cream); border-color: var(--forest); } }
-.arrow { width: 1.1em; height: 1.1em; flex: none; }
-.routes { list-style: none; margin: 2.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+/* Buttons: square-cornered, a hairline set inside the border, small tracked type, a fine arrow */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.1rem; min-height: 3.25rem; padding: 0.8rem 1.35rem; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; text-decoration: none; cursor: pointer; border: 1px solid var(--evergreen); border-radius: 2px; background: var(--evergreen); color: var(--chalk); transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out); }
+.btn::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.3; border-radius: 1px; pointer-events: none; }
+.btn:active { transform: scale(0.985); }
+.btn .arrow { width: 1.2rem; height: 1.2rem; flex: none; }
+.btn--ghost { background: transparent; color: var(--evergreen); }
+.btn--light { background: transparent; color: var(--chalk); border-color: var(--chalk); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--green); border-color: var(--green); color: var(--chalk); }
+  .btn--ghost:hover { background: var(--evergreen); border-color: var(--evergreen); color: var(--chalk); }
+  .btn--light:hover { background: var(--chalk); border-color: var(--chalk); color: var(--evergreen); }
+}
+.routes { list-style: none; margin: 1.9rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 25rem; }
+.routes .btn { width: 100%; }
 
-/* Hero */
-.hero { padding-block: clamp(3rem, 9vw, 7.5rem) clamp(2rem, 5vw, 4rem); }
-
-/* Services and the growth illustration */
-.services { padding-top: 0; }
-.growth { position: relative; }
-.growth-wide { display: none; width: 100%; height: 9rem; overflow: visible; }
-.growth-wide path { fill: none; stroke: var(--moss); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.service-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem; position: relative; }
-.service { position: relative; padding-left: 2.25rem; }
-.service::before { content: ""; position: absolute; left: 0; top: 0.8rem; width: 1.5rem; height: 2.5px; background: var(--moss); transform-origin: left; }
-.service::after { content: ""; position: absolute; left: 1.35rem; top: 0.45rem; width: 0.8rem; height: 0.8rem; background: var(--moss); border-radius: 0 100% 0 100%; transform: rotate(-10deg); }
-.service-list::before { content: ""; position: absolute; left: 0; top: 0.8rem; bottom: 2rem; width: 2.5px; background: var(--moss); transform-origin: top; border-radius: 2px; }
-.photo { display: grid; place-items: center; aspect-ratio: 4 / 3; margin: 0 0 1.25rem; background: var(--sage-soft); border: 1px dashed var(--moss); border-radius: 0.75rem; color: var(--forest-2); text-align: center; padding: 1rem; font-size: 0.9375rem; }
-.photo svg { width: 3rem; height: 3rem; margin-bottom: 0.4rem; }
-.service h2, .service h3 { font-size: 1.375rem; line-height: 1.25; margin-bottom: 0.6rem; }
-.service p { margin: 0 0 1.1rem; max-width: 30rem; }
-.pending { background: var(--paper); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 0.6rem; font-size: 0.9375rem; }
-
-@media (min-width: 48rem) {
-  .growth-wide { display: block; }
-  .service-list { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; }
-  .service-list::before, .service::before { display: none; }
-  .service { padding: 1.75rem clamp(1rem, 3vw, 2.25rem) 0; }
-  .service::after { left: 50%; top: -0.55rem; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; transform: rotate(-10deg); }
+/* Hero: copy left, the botanical drawing right. Stacks on narrow screens with the links above the drawing. */
+.hero { padding-block: clamp(1.75rem, 5vw, 4rem) clamp(1.75rem, 5vw, 3.5rem); }
+.hero-grid { display: grid; gap: 1.25rem; align-items: center; }
+.hero-art { display: flex; justify-content: center; }
+.hero-plant { display: block; height: 15.5rem; width: auto; max-width: 100%; }
+@media (min-width: 40rem) and (max-width: 55.99rem) { .hero-plant { height: 21rem; } }
+@media (min-width: 56rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 3rem; }
+  .hero-plant { height: auto; width: 100%; max-height: 35rem; }
+  .hero-art { justify-content: flex-end; }
 }
 
-/* Growth drawing: once, on first view. Without JavaScript or with reduced motion it simply shows complete. */
+/* Botanical drawing. Fine lines, engraving style. Colours come from custom properties so each context can set its own. */
+.plant { --ink: var(--evergreen); --ink-2: var(--green); --wash: #ecede0; overflow: visible; }
+.plant .stem { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.plant .stem.twig { stroke-width: 0.8; }
+.plant .hatch { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
+.plant .lo { fill: var(--wash); stroke: var(--ink); stroke-width: 0.9; stroke-linejoin: round; }
+.plant .lv { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
+.plant .lh { fill: none; stroke: var(--ink-2); stroke-width: 0.45; stroke-linecap: round; }
+.plant .item { transform-box: fill-box; }
+.plant .leaf { transform-origin: 0% 50%; }
+.plant .bloom { transform-origin: 50% 50%; }
+
+/* The drawing grows once, on first view. Reduced motion, or no JavaScript, shows it complete. */
 @media (prefers-reduced-motion: no-preference) {
-  /* A top-down reveal, so the trunk appears first and the branches follow. (Dash-drawing is unreliable with non-scaling strokes.) */
-  .js .growth-wide { clip-path: inset(0 -1rem 100% -1rem); }
-  .js .growth.is-drawn .growth-wide { clip-path: inset(-0.5rem -1rem -0.5rem -1rem); transition: clip-path 1500ms var(--ease-out); }
-  .js .service::after { opacity: 0; scale: 0.5; }
-  .js .growth.is-drawn .service::after { opacity: 1; scale: 1; transition: opacity 400ms ease calc(1100ms + var(--i) * 80ms), scale 500ms var(--ease-out) calc(1100ms + var(--i) * 80ms); }
-  @media (max-width: 47.99rem) {
-    .js .service-list::before { transform: scaleY(0); }
-    .js .growth.is-drawn .service-list::before { transform: scaleY(1); transition: transform 1000ms var(--ease-out); }
-    .js .service::before { transform: scaleX(0); }
-    .js .growth.is-drawn .service::before { transform: scaleX(1); transition: transform 500ms var(--ease-out) calc(500ms + var(--i) * 150ms); }
-    .js .growth.is-drawn .service::after { transition-delay: calc(800ms + var(--i) * 150ms), calc(800ms + var(--i) * 150ms); }
-  }
+  .js .plant .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .plant .hatch { opacity: 0; }
+  .js .plant .item { opacity: 0; transform: scale(0.55); }
+  .js .plant.is-drawn .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms var(--ease-out) var(--dl); }
+  .js .plant.is-drawn .hatch { opacity: 1; transition: opacity 500ms ease var(--dl); }
+  .js .plant.is-drawn .item { opacity: 1; transform: scale(1); transition: opacity 420ms ease calc(1500ms + var(--o) * 32ms), transform 520ms var(--ease-out) calc(1500ms + var(--o) * 32ms); }
 }
+
+/* Services: each business has its own look. A proposal, to align with the sister sites' own identities. */
+.services { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.service-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) { .service-list { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2rem; align-items: stretch; } }
+.service { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1.5rem; padding: 1.75rem; }
+.svc-body { display: flex; flex-direction: column; align-items: flex-start; }
+.svc-body .btn, .svc-body .pending { margin-top: auto; }
+.service p { margin: 0 0 1rem; max-width: 30rem; }
+.svc-line { font-style: italic; font-size: 1.0625rem; margin: 0.15rem 0 0.9rem !important; }
+.frame { margin: 0; display: flex; flex-direction: column; align-items: center; position: relative; height: 13.5rem; overflow: hidden; padding: 1.3rem 0.5rem 0.5rem; }
+.frame figcaption { font-size: 0.8125rem; letter-spacing: 0.03em; padding-top: 0.35rem; }
+.sprig { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; }
+.sprig .stem { stroke-width: 1.5; } .sprig .stem.twig { stroke-width: 1.2; } .sprig .lo { stroke-width: 1.2; } .sprig .lv { stroke-width: 0.8; } .sprig .lh, .sprig .hatch { stroke-width: 0.7; }
+.pending { background: var(--paper); color: var(--evergreen); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
+
+/* CASS: a ledger. Chalk page, evergreen rule with a second fine rule inside, a square window. */
+.svc--ledger { background: var(--chalk); border: 1px solid var(--evergreen); }
+.svc--ledger::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--sage); pointer-events: none; }
+.svc--ledger .frame { background: var(--eucalyptus); border: 1px solid var(--green); color: var(--evergreen); }
+
+/* Wedding Crèche Scotland: an arch. Deep evergreen, chalk type, an arched window, italic heading. */
+.svc--arch { background: var(--evergreen); color: var(--chalk); border: 1px solid var(--evergreen); }
+.svc--arch h2, .svc--arch h3 { font-style: italic; }
+.svc--arch a { color: var(--chalk); }
+.svc--arch .frame { background: rgba(250, 247, 240, 0.06); border: 1px solid var(--sage); border-radius: 999px 999px 0 0; color: var(--eucalyptus); }
+.svc--arch .sprig { --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #34503f; }
+.svc--ledger .sprig { --wash: #f1f2e7; }
+.svc--arch .frame { padding-top: 1.6rem; }
+.svc--arch .pending { background: rgba(250, 247, 240, 0.08); color: var(--chalk); border-color: var(--sage); }
+.svc--arch .draft, .svc--arch .fact-flag { background: var(--flag-bg); color: var(--flag-ink); }
 
 /* About and facts */
-.split { display: grid; gap: 2.5rem; }
+.split { display: grid; gap: 2.25rem; }
 @media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; align-items: start; } }
-dl.glance { margin: 0; display: grid; gap: 1.25rem; }
-dl.glance dt { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest-2); }
+dl.glance { margin: 0; display: grid; gap: 1.1rem; }
+dl.glance dt { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
 dl.glance dd { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
-dl.glance > div { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+dl.glance > div { border-top: 1px solid var(--sage); padding-top: 0.8rem; }
+.tone-eucalyptus dl.glance dt { color: var(--evergreen); }
 
-/* Contact and form */
-.contact-grid { display: grid; gap: 2.5rem; }
+/* Contact and form. Every control shares one width, one left edge and one height. */
+.contact-grid { display: grid; gap: 2.25rem; }
 @media (min-width: 56rem) { .contact-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; } }
-.direct { margin: 1.5rem 0 0; display: grid; gap: 0.5rem; }
-form.enquiry { display: grid; gap: 1.1rem; max-width: 36rem; }
-form.enquiry label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
-form.enquiry input, form.enquiry select, form.enquiry textarea { width: 100%; font: inherit; color: var(--forest); padding: 0.7rem 0.85rem; border: 1.5px solid var(--forest-2); border-radius: 0.6rem; background: var(--paper); min-height: 3rem; }
-form.enquiry textarea { min-height: 7rem; resize: vertical; }
-form.enquiry button { font: inherit; font-weight: 700; padding: 0.75rem 1.5rem; min-height: 3rem; border: 2px solid var(--forest); border-radius: 999px; background: var(--forest); color: var(--cream); cursor: pointer; justify-self: start; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { form.enquiry button:hover { background: var(--forest-2); } }
-form.enquiry button:active { transform: scale(0.97); }
-.field-error { color: #8a1c1c; font-weight: 700; margin: 0.3rem 0 0; }
-.hint { color: var(--muted); margin: 0.3rem 0 0; font-size: 0.9375rem; }
-.nudge { background: var(--sage-soft); border-radius: 0.6rem; padding: 0.8rem 1rem; margin: 0; font-size: 0.9375rem; }
-[data-enquiry-result] { margin-top: 0.5rem; }
-[data-enquiry-result]:not(:empty) { background: var(--sage-soft); border-radius: 0.6rem; padding: 0.9rem 1rem; }
+.direct { margin: 1.5rem 0 0; display: grid; gap: 0.4rem; }
+form.enquiry { display: grid; gap: 1.1rem; max-width: 36rem; width: 100%; }
+form.enquiry > * { min-width: 0; }
+form.enquiry label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; }
+form.enquiry input, form.enquiry select, form.enquiry textarea { display: block; width: 100%; margin: 0; font: 400 1.0625rem/1.4 var(--text); color: var(--evergreen); padding: 0.7rem 0.85rem; border: 1px solid var(--green); border-radius: 2px; background: var(--paper); min-height: 3rem; -webkit-appearance: none; appearance: none; }
+form.enquiry select { padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23233d32' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.95rem center; background-size: 0.8rem; }
+form.enquiry textarea { min-height: 7.5rem; resize: vertical; }
+form.enquiry button { display: flex; align-items: center; justify-content: center; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; padding: 0.8rem 1.5rem; min-height: 3.25rem; border: 1px solid var(--evergreen); border-radius: 2px; background: var(--evergreen); color: var(--chalk); cursor: pointer; justify-self: start; position: relative; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+form.enquiry button::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.3; border-radius: 1px; pointer-events: none; }
+form.enquiry button:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) { form.enquiry button:hover { background: var(--green); border-color: var(--green); } }
+@media (max-width: 40rem) { .btn { font-size: 1rem; padding-inline: 1.05rem; gap: 0.7rem; } form.enquiry button { width: 100%; justify-self: stretch; } .routes { max-width: none; } }
+.field-error { color: #8a1c1c; font-weight: 600; margin: 0.3rem 0 0; }
+.hint { color: #3d4f45; margin: 0.3rem 0 0; font-size: 0.9375rem; }
+.nudge { background: var(--chalk); border: 1px solid var(--sage); border-radius: 2px; padding: 0.75rem 1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
+[data-enquiry-result] { margin-top: 0.25rem; }
+[data-enquiry-result]:not(:empty) { background: var(--chalk); border: 1px solid var(--sage); border-radius: 2px; padding: 0.85rem 1rem; }
 
-/* Page headers for inner pages */
-.page-head { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3rem); }
-.page-head h1 { font-size: clamp(2.2rem, 5.6vw, 3.9rem); max-width: 18ch; }
+/* Inner page headers */
+.page-head { padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem); }
+.page-head h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); max-width: 20ch; }
 
 /* Footer */
-footer.site { background: var(--forest); color: var(--cream); padding: 3rem 0 2rem; margin-top: 0; }
-footer.site a { color: var(--cream); }
-footer.site .fact-flag { background: var(--flag-bg); color: var(--flag-ink); }
+footer.site { background: var(--evergreen); color: var(--chalk); padding: 3rem 0 2rem; }
+footer.site a { color: var(--chalk); }
 .foot-grid { display: grid; gap: 2rem; }
 @media (min-width: 48rem) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
-.foot-h { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.foot-h { font-family: var(--text); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.75rem; color: var(--sage); }
 footer.site p { margin: 0 0 0.4rem; }
 footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
-.legal { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(246, 240, 226, 0.3); opacity: 0.9; }
+.legal { margin-top: 2.25rem; padding-top: 1.1rem; border-top: 1px solid rgba(250, 247, 240, 0.25); opacity: 0.9; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

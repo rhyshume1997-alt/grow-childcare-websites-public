@@ -2,6 +2,7 @@
 // Adding a service: add one object here (and its site to @grow/config). The growth illustration, the hero routes,
 // the service cards, the footer and the enquiry route chooser all read this list, so nothing else needs editing.
 //
+// `motif` and `theme` give each service its own look on Grow. A new service needs only a motif ('leaf' or 'blossom') and a theme.
 // Copy in `summary` is DRAFT and needs the client's approval (see COPY-REVIEW.md).
 import { getSite } from '@grow/config';
 
@@ -10,6 +11,8 @@ const RAW = [
     key: 'cass',
     siteKey: 'cass',
     routeKey: 'cass', // key in facts/routing.yaml
+    motif: 'leaf', // botanical motif drawn for this service: broad leaves
+    theme: 'ledger', // visual identity of its section on Grow (see site.css). A proposal, to align with the CASS builder's identity
     label: 'After school care in Clarkston', // wording to be confirmed (builder brief)
     summary: 'After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.',
     linkLabel: 'Visit the after school care website',
@@ -19,6 +22,8 @@ const RAW = [
     key: 'wedding',
     siteKey: 'wedding-creche',
     routeKey: 'wedding',
+    motif: 'blossom', // slender leaves and blossoms
+    theme: 'arch', // arched frame, dark panel. A proposal, to align with the Wedding Crèche builder's identity
     label: 'Childcare for weddings and events',
     summary: 'Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.',
     linkLabel: 'Visit the weddings and events website',

@@ -1,15 +1,16 @@
-# The .growth wrapper holds the decorative SVG (aria-hidden) and the service list.
-# Expect: the SVG is absent from the tree and every service is a list item with a heading and a link.
+# Each service is a list item with its own heading and link. The decorative drawings (aria-hidden) are absent from the tree.
 - list:
   - listitem:
-    - figure: Approved photograph to come
+    - figure "Approved photograph to come"
     - heading "Clarkston After School Service" [level=3]
+    - paragraph: After school care in Clarkston
     - paragraph: After school care and a holiday club for primary school children, run by the team at Clarkston After School Service. Draft
     - link "Visit the after school care website":
       - /url: https://clarkstonafterschool.com/
   - listitem:
-    - figure: Approved photograph to come
+    - figure "Approved photograph to come"
     - heading "Wedding Crèche Scotland" [level=3]
+    - paragraph: Childcare for weddings and events
     - paragraph: Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details. Draft
     - paragraph:
       - text: Their website address is still to be confirmed.
