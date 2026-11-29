@@ -1,23 +1,16 @@
 - 'figure "An illustrative table plan. The couple and guests are invented. These are ideas, not a fixed package: the moments covered are agreed for each celebration."':
   - paragraph: Isla & Callum
+  - paragraph: Saturday, 12 June
   - paragraph: Please find your seat
-  - paragraph: An illustrative wedding table plan. Eight tables of invented guests, named Rowan, Heather, Bluebell, Thistle, Primrose, Juniper, Bramble and Foxglove, with a place in the middle for the little guests.
+  - paragraph: An illustrative wedding table plan. Eight tables of invented guests, named Rowan, Heather, Bluebell, Thistle, Primrose, Juniper, Bramble and Foxglove, and a table for the little guests.
   - region "The Little Guests":
     - paragraph: A table for
     - heading "The Little Guests" [level=3]
-    - paragraph: Wherever the grown-ups are sitting, the children have a place too. Choose a moment to see how childcare can fit around the celebration.
+    - paragraph: Wherever the grown-ups are sitting, the children have a place too.
     - tablist "Moments of the day":
       - tab "The ceremony The vows, then confetti"
       - tab "Drinks and photos Catching up outside"
       - tab "The wedding breakfast Dinner is served"
       - tab "The speeches Stories and toasts"
       - tab "The evening The first dance and the ceilidh" [selected]
-    - tabpanel "The evening The first dance and the ceilidh":
-      - paragraph: They'll want to see the first dance. After that, a cosy space to wind down while the ceilidh carries on.
-      - term: The little guests
-      - definition: A quieter room and a familiar face. Little ones can rest and older ones can relax.
-      - term: The grown-ups
-      - definition: Parents stay for the dancing and collect their children when they're ready.
-      - term: How we plan it
-      - definition: "Finish times and evening care: to be confirmed (Missing, to be supplied)"
   - text: "An illustrative table plan. The couple and guests are invented. These are ideas, not a fixed package: the moments covered are agreed for each celebration."

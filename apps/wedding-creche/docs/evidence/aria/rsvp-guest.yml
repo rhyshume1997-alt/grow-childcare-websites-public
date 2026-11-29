@@ -14,7 +14,7 @@
   - text: I'm enquiring on behalf of a venue
   - radio "Other"
   - text: Other
-  - paragraph: Lovely that you're thinking ahead. Before anything can be arranged, we'll need to check with the couple or the venue that childcare can be provided, and agree how it would work on the day. Sending this doesn't mean a place is available.
+  - paragraph: Lovely that you're thinking ahead. Before anything can be arranged, we'll check with whoever is organising the wedding, or with the venue, that childcare can be provided. Then we'll agree how it would work on the day. Sending this doesn't mean a place is available.
 - group "The day":
   - text: The day Date of the wedding
   - textbox "Date of the wedding"
@@ -23,29 +23,14 @@
   - textbox "Where is the wedding?"
   - checkbox "I'm not sure of the venue yet"
   - text: I'm not sure of the venue yet
-  - group "Which parts of the day?":
-    - text: Which parts of the day?
-    - checkbox "Ceremony"
-    - text: Ceremony
-    - checkbox "Drinks reception"
-    - text: Drinks reception
-    - checkbox "Wedding breakfast"
-    - text: Wedding breakfast
-    - checkbox "Speeches"
-    - text: Speeches
-    - checkbox "Evening"
-    - text: Evening
-    - checkbox "Not sure yet"
-    - text: Not sure yet
 - group "The little guests":
   - text: The little guests How many of your children would need looking after?
   - combobox "How many of your children would need looking after?":
-    - option "Choose a rough number" [selected]
-    - option "1 to 5"
-    - option "6 to 10"
-    - option "11 to 20"
-    - option "21 to 30"
-    - option "More than 30"
+    - option "Choose a number" [selected]
+    - option "1"
+    - option "2"
+    - option "3"
+    - option "4 or more"
     - option "Not sure yet"
   - group "Roughly what ages?":
     - text: Roughly what ages? Tick any that apply. We don't need names or any other details about the children at this stage.
@@ -61,6 +46,24 @@
     - text: 9 to 12
     - checkbox "Not sure yet"
     - text: Not sure yet
+- group "Childcare needs":
+  - text: Childcare needs
+  - group "Which parts of the day?":
+    - text: Which parts of the day?
+    - checkbox "Ceremony"
+    - text: Ceremony
+    - checkbox "Drinks reception"
+    - text: Drinks reception
+    - checkbox "Wedding breakfast"
+    - text: Wedding breakfast
+    - checkbox "Speeches"
+    - text: Speeches
+    - checkbox "Evening"
+    - text: Evening
+    - checkbox "Not sure yet"
+    - text: Not sure yet
+  - text: Whose wedding is it, and what childcare would help? For example, a quiet space for naps, or activities for older children. Please don't include children's names, or medical, support or safeguarding details. We'll talk about those with each family directly.
+  - textbox "Whose wedding is it, and what childcare would help?"
 - group "Your details":
   - text: Your details The grown-up we should reply to. Your name
   - textbox "Your name"
@@ -68,9 +71,6 @@
   - textbox "Email address"
   - text: Phone number Only if you'd like a call.
   - textbox "Phone number"
-- group "Anything else":
-  - text: Anything else Anything else we should know? Please don't include medical, support or safeguarding details here. We'll talk about those with you directly.
-  - textbox "Anything else we should know?"
 - button "Send your enquiry"
 - paragraph:
   - text: Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you.

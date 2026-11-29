@@ -419,6 +419,102 @@ What's left is mostly deliberate:
 - **Mild template patterns it noted:** centred section heads, the FAQ accordion, and the twin nanny and crèche comparison cards. The FAQ and comparison come from the SEO research; restyle them if the owner wants.
 - **Clean view:** the prototype bar now says "Flags are hidden in this view. Some details aren't confirmed yet." (lead request). Annotated stays the default.
 
+## Update: revisions 3 and 4, the table plan and every audience (29 November 2026)
+
+Typography, colours and the envelope animation are unchanged. All wording is proposed, awaiting Lesley's approval. Enquiries remain simulated.
+
+### The table plan (replaces the seating board)
+- **The board:** one framed reception seating board.
+  - A painted champagne moulding with mitred corners, lit from the top left.
+  - A gilt bead and inner lip, a bevelled linen mat, and a faint glass sheen.
+  - One continuous printed sheet mounted inside.
+- **The sheet:**
+  - an invented couple ("Isla & Callum", Saturday, 12 June), "Please find your seat" and botanical sprigs;
+  - eight tables named after Scottish plants, each with five invented guests;
+  - a small blush mark against guests "bringing little ones", with a key.
+
+  The names are illustrative: the caption and the visually hidden summary say so, and the name lists are hidden from screen readers.
+- **The Little Guests:** a table printed on the same sheet, with a double rule and a sprig.
+  - It lists the five moments of the day (ceremony, drinks and photos, wedding breakfast, speeches, evening).
+  - Choosing a moment (an ARIA tab set: arrows, Home, End) shows a printed note tucked beside the frame on wide screens, and under it on smaller ones.
+  - The note says how childcare fits that moment, with unconfirmed details through `<Fact>`.
+  - Without JavaScript every note shows. The board reads complete without any interaction.
+- **Phones and tablets:**
+  - The same frame and sheet, recomposed. All eight tables stay: four to a row on tablets, two on phones.
+  - On phones The Little Guests moves to the foot of the sheet, so its note follows straight after the board.
+- **Removed:** the old seating board component, its styles and tests.
+
+### Every audience
+- **Hero:** keeps "Every little guest deserves a place." with the new supporting line: "Whether you're planning a wedding or joining the celebrations, we'll help make sure the little guests are part of the day too."
+- **New "Whoever you are at the wedding" section:** couples, guests, family helping out, planners and organisers, and venues.
+- **New FAQs:**
+  - "I'm a guest. Can I ask about childcare for my own children?"
+  - "I'm a planner or a venue. Can we talk?"
+- **Neutral wording throughout:** headings, buttons, FAQs, steps, meta descriptions and the service description now say "the celebration", "the venue" and "the day", not "your wedding" and "your venue".
+- **Guest arrangements are never promised.** Everywhere the site says it will check with "whoever is organising the wedding, or the venue" before anything is arranged, and that no place is promised until confirmed. These lines are marked `data-verify`, because Lesley still has to confirm the process (`FACTS-NEEDED.md`).
+- **Over-promises removed:** "Parents always know where their children are", "every joke gets its laugh" and "hand them back happy".
+
+### Envelope and enquiry form
+- **Envelope:** "For the little guests / An invitation to talk about childcare". Above it: "Open your invitation / to start a childcare enquiry". The button's accessible name says the same. Underneath: "Prefer a standard form? Use the enquiry page."
+- **The card says:** "An enquiry about childcare, not an RSVP to the wedding." The button reads "Send your enquiry" everywhere.
+- **"Who's making the enquiry?"** comes first, with the six options from the brief. It adapts:
+  - the date and venue labels;
+  - the "still being arranged" boxes;
+  - the number choices (a guest gets 1, 2, 3, 4 or more);
+  - the childcare-needs question (a guest is asked whose wedding it is);
+  - an organisation field for planners;
+  - a short note for guests, family, planners, venues and others;
+  - the thank-you message.
+
+  Booking terms aren't shown to guests or venues.
+- **"Childcare needs":** a new section in both forms, covering which parts of the day and what would help. It says not to include children's names, or medical, support or safeguarding details.
+- **Children:** the form asks only for rough numbers and age bands, never anything that identifies a child.
+- **Under the button:** "Sending this doesn't confirm that childcare is available or reserve a date."
+- **"Optional":** the form says once that only the name and email are needed, instead of eight "(optional)" tags.
+- **Analytics:** gets the enquirer category only (`enquirer: guest`), never anything typed.
+- **Every pathway:** `docs/evidence/enquiry-pathways.md` records what the form asks and says for all six answers, on the enquiry page (desktop) and in the invitation (phone), including the analytics event.
+
+### Design review (Impeccable critique, isolated)
+- **Revision 3 first pass:**
+  - Serious: The Little Guests read as a web tab widget, and phones hid four tables.
+  - Moderate: a flat frame; couple-only and RSVP wording; guest number bands up to "More than 30"; no message box in the envelope.
+- **All fixed in revision 4:** as above, plus the frame moulding, a portrait sheet, a date line, and the key reading "Bringing little ones".
+- **Kept deliberately:** the six enquirer options use the exact wording of the brief.
+- **Detector findings fixed on the way:**
+  - nested cards on the mounted sheet: its border line and the mat's recess moved to decorative layers, and it casts a drop shadow;
+  - repeating stripes in the frame grain;
+  - "(optional)" repeated eight times.
+
+### Evidence after revisions 3 and 4
+| Check | Result |
+|---|---|
+| Unit tests | 31/31 |
+| `pnpm check` | Copy 0 errors, 0 warnings. SEO 0 failures. Safety 17/17 |
+| App tests | 35 pass, 21 skipped by design. New since revision 3: the table plan (board, keyboard, tap, no-JS), all six enquiry pathways, the "confirms nothing, identifies no child" check, and a guest replying through the envelope on a phone |
+| Every enquiry pathway | 12/12: six answers on `/enquire` at 1440 and six inside the invitation at 390 (`docs/evidence/enquiry-pathways.md`) |
+| Mobile form widths | 320, 360, 390, 430 and 768, on both forms: one shared width, nothing overflows |
+| Impeccable gate | 25/25. One finding per page and viewport (`cream-palette`, pinned by the brief); `/privacy` checked separately, same result |
+| Shared end-to-end | 30/40 against `main`: the same two "simulated enquiry" tests at five widths. 40/40 with the lead's fix on `lead/e2e-enquiry-opener` (dd7f64a in the public repo) |
+| Ownership against `main` | Wedding files only |
+
+Lighthouse on mobile, local build, lab data:
+
+| Page | Simulated | DevTools-throttled |
+|---|---|---|
+| Home | 96, LCP 2.5 s | 97, LCP 2.2 s |
+| Our childcare | 96, LCP 2.5 s | 97, LCP 2.1 s |
+| Enquire | 86, LCP 3.8 s (the known simulation artefact) | 97, LCP 2.1 s |
+
+Every page scores accessibility 100, best practices 100 and CLS 0. SEO 66 is the prototype's deliberate `noindex`.
+
+New in `docs/screenshots/`:
+- `table-plan-390.jpg`, `-768`, `-1440` and `-1920`;
+- `state-table-plan-moment-*.jpg`;
+- `enquire-<couple|guest|family|planner|venue|other>-<390|1440>.jpg`;
+- the full-page clean views, refreshed.
+
+The envelope recordings are refreshed, and the accessibility-tree snapshots now cover the table plan and the guest pathway.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.
