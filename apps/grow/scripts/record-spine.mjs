@@ -32,18 +32,35 @@ try {
     for (let y = 0; y <= end; y += 14) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(24); }
     await page.waitForTimeout(1200);
     for (const key of ['cass', 'wedding']) { const l = page.locator(`.branch-link[data-svc="${key}"]`); await l.scrollIntoViewIfNeeded(); await l.hover(); await page.waitForTimeout(900); await l.focus(); await page.waitForTimeout(900); await page.mouse.move(2, 2); }
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(500);
+    await page.locator('.branch-link[data-svc="wedding"]').click(); await page.waitForTimeout(1600); // the unconfirmed route lands on the enquiry, never an invented domain
     const v = page.video(); await ctx.close();
     const dst = path.join(rec, name + '.mp4');
     spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', await v.path(), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-movflags', '+faststart', dst]);
     const p = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst], { encoding: 'utf8' });
     console.log(name, 'duration s:', (+p.stdout).toFixed(1), 'KB:', Math.round(fs.statSync(dst).size / 1024));
   }
+  // 3a. both links, both ways (branch end and the normal visible button): where they point, keyboard reach, and what a click does
+  { const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
+    const external = []; await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { external.push(r.request().url()); r.fulfill({ status: 200, contentType: 'text/html', body: '<title>external site (stubbed offline)</title>' }); });
+    const rows = [];
+    for (const key of ['cass', 'wedding']) for (const kind of ['branch-link', 'button']) {
+      await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on');
+      const sel = kind === 'branch-link' ? `.branch-link[data-svc="${key}"]` : `#${key} .btn, #${key} .pending a`;
+      const el = page.locator(sel).first(); const href = await el.getAttribute('href');
+      await el.focus(); const focused = await el.evaluate((e) => e === document.activeElement);
+      let tabbable = false; await page.evaluate(() => document.body.focus());
+      for (let i = 0; i < 40 && !tabbable; i++) { await page.keyboard.press('Tab'); tabbable = await el.evaluate((e) => e === document.activeElement); }
+      const role = await el.evaluate((e) => e.tagName.toLowerCase()); await el.scrollIntoViewIfNeeded(); await el.click(); await page.waitForTimeout(500);
+      rows.push({ service: key, link: kind, href, role, focusable: focused, reachedByTab: tabbable, afterClickUrl: page.url(), unconfirmedMarked: kind === 'branch-link' && key === 'wedding' ? await page.goBack().then(() => page.locator('.branch-link[data-svc="wedding"] .draft').count()).catch(() => -1) : null });
+    }
+    fs.writeFileSync(path.resolve(here, '../evidence/links-check.json'), JSON.stringify({ externalRequestsStubbed: [...new Set(external)], rows }, null, 1)); console.log(JSON.stringify(rows.map((r) => [r.service, r.link, r.afterClickUrl, r.reachedByTab])));
+    await ctx.close(); }
   // 3. a short numeric record of growth against scroll, for the write-up
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on'); await page.waitForTimeout(1500);
   const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight); const rows = [];
-  for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1]) { await page.evaluate((y) => scrollTo(0, y), H * f); await page.waitForTimeout(1800); rows.push({ scrollPx: Math.round(H * f), grown: +(await page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink--dark path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; })).toFixed(2) }); }
+  for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1]) { await page.evaluate((y) => scrollTo(0, y), H * f); await page.waitForTimeout(1800); rows.push({ scrollPx: Math.round(H * f), grown: +(await page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; })).toFixed(2) }); }
   fs.writeFileSync(path.resolve(here, '../evidence/spine-growth-vs-scroll.json'), JSON.stringify(rows, null, 1)); console.log(JSON.stringify(rows));
   await ctx.close();
 } finally { await browser.close(); server.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

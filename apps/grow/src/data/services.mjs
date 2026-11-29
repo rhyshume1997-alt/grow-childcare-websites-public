@@ -75,7 +75,7 @@ export const SERVICES = RAW.map((s, index) => {
     routeHref: pending ? `/our-services#${s.key}` : site.origin + '/',
     // The printed link on the branch. Its text and address come from the configured destination, never invented:
     // a confirmed business shows its web address, a business with no address yet points at the on-page enquiry.
-    branchLink: pending ? { text: s.pendingLinkText ?? 'Ask about this service', href: `/contact?topic=${s.routeKey}#enquire` } : { text: new URL(site.origin).host, href: site.origin + '/' },
+    branchLink: pending ? { unconfirmed: true, text: s.pendingLinkText ?? 'Ask about this service', href: `/contact?topic=${s.routeKey}#enquire` } : { text: new URL(site.origin).host, href: site.origin + '/' },
     photo: null, // approved photography path goes here once supplied. null renders a clearly marked placeholder.
   };
 });

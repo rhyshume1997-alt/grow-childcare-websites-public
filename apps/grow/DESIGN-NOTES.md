@@ -128,3 +128,16 @@ The plant is no longer an isolated hero illustration. One continuous stem is the
 **Mobile.** The stem runs down the left margin (the page gets extra left padding at narrow widths) and each branch reaches in to its label. It is composed for narrow screens, not the desktop drawing scaled down. Desktop mode starts at 56rem.
 
 **Known limits.** The page is short, so growth finishes early: about half the stem grows on arrival and the rest by roughly a fifth of the way down (`evidence/spine-growth-vs-scroll.json`). More services make the page longer and the effect more gradual.
+
+---
+
+## Revision 4: one continuous stem
+
+From the design review: the drawing read as several separate pictures across the background changes. Changes, and only these:
+- **One ink.** The stem is drawn once, in a single mid-tone ink (`#6f8f78`, about 3.3:1 on chalk and 3.4:1 on evergreen, decorative only). The earlier light-over-dark and dark-over-pale copies, and the clip at the hero edge, are gone, so the line no longer changes colour at the seam. Branches use the same ink and line weight as the trunk, so each branch is visibly part of the same plant.
+- **No competing drawings.** The sprig illustrations inside the service picture windows are removed. The only plant on the page is the main stem. The windows keep their "Approved photograph to come" labels. The static hero plant remains only as the no-JavaScript fallback.
+- **Branch ends.** The first branch ends at the Clarkston After School Service label, the second at the Wedding Crèche Scotland label. Both are real links, reachable by keyboard, and the normal visible buttons are unchanged.
+- **Destinations.** CASS uses its confirmed address from the site registry. Wedding Crèche Scotland has no confirmed domain, so its branch label links to the Contact enquiry route and carries a visible "Address unconfirmed" flag. No domain is invented.
+- Mobile keeps the full stem along the left margin. Reduced motion shows the finished drawing at once.
+
+Evidence: `evidence/screenshots/spine-*.jpg`, `evidence/recordings/spine-scroll-*.mp4` (ends with a click on the Wedding branch link), `evidence/links-check.json` (all four links: where they point, keyboard reach, and where a click lands; the external CASS request is stubbed offline), `evidence/spine-growth-vs-scroll.json`.

@@ -1,0 +1,47 @@
+{
+ "externalRequestsStubbed": [
+  "https://clarkstonafterschool.com/"
+ ],
+ "rows": [
+  {
+   "service": "cass",
+   "link": "branch-link",
+   "href": "https://clarkstonafterschool.com/",
+   "role": "a",
+   "focusable": true,
+   "reachedByTab": true,
+   "afterClickUrl": "https://clarkstonafterschool.com/",
+   "unconfirmedMarked": null
+  },
+  {
+   "service": "cass",
+   "link": "button",
+   "href": "https://clarkstonafterschool.com/",
+   "role": "a",
+   "focusable": true,
+   "reachedByTab": true,
+   "afterClickUrl": "https://clarkstonafterschool.com/",
+   "unconfirmedMarked": null
+  },
+  {
+   "service": "wedding",
+   "link": "branch-link",
+   "href": "/contact?topic=wedding#enquire",
+   "role": "a",
+   "focusable": true,
+   "reachedByTab": true,
+   "afterClickUrl": "http://127.0.0.1:4303/contact?topic=wedding#enquire",
+   "unconfirmedMarked": 1
+  },
+  {
+   "service": "wedding",
+   "link": "button",
+   "href": "/contact?topic=wedding#enquire",
+   "role": "a",
+   "focusable": true,
+   "reachedByTab": true,
+   "afterClickUrl": "http://127.0.0.1:4303/contact?topic=wedding#enquire",
+   "unconfirmedMarked": null
+  }
+ ]
+}

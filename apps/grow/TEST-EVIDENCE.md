@@ -114,3 +114,9 @@ Local build, headless Chromium, default mobile (simulated slow 4G, 4x CPU) and d
 - Scripts: `scripts/record-spine.mjs` regenerates all of it.
 
 **Not done (people-only):** Chrome overlay review, screen reader passes, a real phone, Firefox and Safari, field INP. Performance is lab data only. Older hero-plant screenshots and recordings were replaced by the above.
+
+---
+
+## Revision 4: one continuous stem
+
+Grow app tests 108 of 108 (the sprig test now asserts there are none; spine selectors follow the single ink layer). Shared e2e, Impeccable detector and Lighthouse results are recorded in the commit's gate run (`evidence/gate-run-2026-11-29-revision-4.txt`). Link evidence: `evidence/links-check.json`. Same people-only checks remain open as above.

@@ -49,14 +49,14 @@ test.describe('hero composition', () => {
     await page.goto('http://127.0.0.1:4303/');
     await page.waitForSelector('html.spine-on');
     const copy = await page.locator('.hero-copy').boundingBox();
-    const first = await page.locator('.spine-ink--light path.stem').first().boundingBox();
+    const first = await page.locator('.spine-ink path.stem').first().boundingBox();
     expect(first.x + first.width / 2, 'the stem sits in the right half, beside the copy').toBeGreaterThan(copy.x + copy.width - 40);
     await ctx.close();
   });
 });
 
 const spineReady = async (page) => { await page.goto('/'); await page.waitForSelector('html.spine-on'); };
-const progress = (page) => page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink--dark path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; });
+const progress = (page) => page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; });
 
 test.describe('botanical spine', () => {
   test('one continuous overlay, hidden from assistive tech, ignoring the pointer, behind no content', async ({ page }) => {
@@ -71,11 +71,11 @@ test.describe('botanical spine', () => {
     expect(await page.evaluate(() => document.querySelectorAll('.spine a, .spine [tabindex]').length)).toBe(0);
   });
 
-  test('one branch per service, each ending at its own printed link, and every service band holds its sprig', async ({ page }) => {
+  test('one branch per service, each ending at its own printed link, and no decorative sprigs compete with the stem', async ({ page }) => {
     await spineReady(page);
-    const keys = await page.evaluate(() => [...new Set([...document.querySelectorAll('.spine-ink--light .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean))]);
+    const keys = await page.evaluate(() => [...new Set([...document.querySelectorAll('.spine-ink .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean))]);
     expect(keys.sort()).toEqual(SERVICES.map((s) => s.key).sort());
-    await expect(page.locator('.sprig')).toHaveCount(SERVICES.length);
+    await expect(page.locator('.sprig')).toHaveCount(0);
     for (const s of SERVICES) {
       const l = page.locator(`.branch-link[data-svc="${s.key}"]`);
       await expect(l).toContainText(s.branchLink.text);
@@ -87,8 +87,8 @@ test.describe('botanical spine', () => {
     await spineReady(page);
     await page.waitForTimeout(1500);
     const top = await progress(page);
-    const dark0 = await page.evaluate(() => [...document.querySelectorAll('.spine-ink--dark path.stem')].filter((p) => parseFloat(p.style.strokeDashoffset) < 0.5).length);
-    expect(dark0, 'the services part has not grown while the visitor is still at the top').toBeLessThan(await page.locator('.spine-ink--dark path.stem').count());
+    const dark0 = await page.evaluate(() => [...document.querySelectorAll('.spine-ink path.stem')].filter((p) => parseFloat(p.style.strokeDashoffset) < 0.5).length);
+    expect(dark0, 'the services part has not grown while the visitor is still at the top').toBeLessThan(await page.locator('.spine-ink path.stem').count());
     const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     let prev = top; const seen = [];
     for (const f of [0.25, 0.5, 0.75, 1]) { await page.evaluate((y) => scrollTo(0, y), H * f); await page.waitForTimeout(1800); const p = await progress(page); seen.push(p); expect(p).toBeGreaterThanOrEqual(prev - 1e-6); prev = p; }
@@ -105,7 +105,7 @@ test.describe('botanical spine', () => {
     let partial = false;
     for (let y = 700; y < H && !partial; y += 90) {
       await page.evaluate((v) => window.__growSpine.apply(v), y);
-      partial = await page.evaluate(() => [...document.querySelectorAll('.spine-ink--dark .item.leaf')].some((g) => { return g.style.opacity === '1' && g.style.transform && g.style.transform !== 'none'; }));
+      partial = await page.evaluate(() => [...document.querySelectorAll('.spine-ink .item.leaf')].some((g) => { return g.style.opacity === '1' && g.style.transform && g.style.transform !== 'none'; }));
     }
     expect(partial, 'a leaf is mid-unfold at some point').toBe(true);
   });
@@ -137,7 +137,7 @@ test.describe('botanical spine', () => {
     await expect(link).toBeFocused();
     expect(await link.evaluate((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'visible focus indicator').toBe(true);
     await expect(link).toHaveClass(/is-active/);
-    expect(await page.locator(`.spine-ink--light .stem-g[data-svc="${key}"]`).first().evaluate((g) => g.classList.contains('is-active'))).toBe(true);
+    expect(await page.locator(`.spine-ink .stem-g[data-svc="${key}"]`).first().evaluate((g) => g.classList.contains('is-active'))).toBe(true);
     await page.locator('h1').focus(); await page.keyboard.press('Tab');
     // tab order stays in document order: hero routes come before the band links
     const order = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.className + a.getAttribute('data-svc')));
@@ -160,7 +160,7 @@ test.describe('botanical spine', () => {
       const hits = await page.evaluate(() => {
         const boxes = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .pending, .svc-body, ul.routes a')].map((e) => ({ n: e.tagName, r: e.getBoundingClientRect() })).filter((b) => b.r.width > 0);
         const out = [];
-        for (const p of document.querySelectorAll('.spine-ink--dark path.stem[data-st], .spine-ink--light path.stem[data-st]')) {
+        for (const p of document.querySelectorAll('.spine-ink path.stem[data-st], .spine-ink path.stem[data-st]')) {
           const len = p.getTotalLength(); const m = p.getScreenCTM();
           for (let i = 0; i <= len; i += 12) { const pt = p.getPointAtLength(i); const x = m.a * pt.x + m.e, y = m.d * pt.y + m.f;
             for (const b of boxes) if (x > b.r.left + 2 && x < b.r.right - 2 && y > b.r.top + 2 && y < b.r.bottom - 2) { out.push(b.n); break; } }
@@ -183,7 +183,7 @@ test.describe('botanical spine', () => {
 
   test('the same page always grows the same plant (deterministic)', async ({ page }) => {
     await spineReady(page);
-    const shape = () => page.evaluate(() => [...document.querySelectorAll('.spine-ink--light path')].map((p) => p.getAttribute('d')).join('|'));
+    const shape = () => page.evaluate(() => [...document.querySelectorAll('.spine-ink path')].map((p) => p.getAttribute('d')).join('|'));
     const a = await shape();
     await page.reload(); await page.waitForSelector('html.spine-on');
     expect(await shape()).toBe(a);
@@ -191,7 +191,7 @@ test.describe('botanical spine', () => {
 
   test('Our services carries the same spine, one branch per service', async ({ page }) => {
     await page.goto('/our-services'); await page.waitForSelector('html.spine-on');
-    expect(await page.evaluate(() => new Set([...document.querySelectorAll('.spine-ink--light .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean)).size)).toBe(SERVICES.length);
+    expect(await page.evaluate(() => new Set([...document.querySelectorAll('.spine-ink .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean)).size)).toBe(SERVICES.length);
   });
 });
 
