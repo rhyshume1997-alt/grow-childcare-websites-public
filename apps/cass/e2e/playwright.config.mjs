@@ -12,7 +12,8 @@ export default defineConfig({
   testDir: '.',
   testMatch: '*.spec.mjs',
   outputDir: path.join(REPO, 'test-results/cass'),
-  reporter: [['list'], ['json', { outputFile: path.join(REPO, 'apps/cass/evidence/results/e2e-cass.json') }]],
+  // Ignored folder, so a run never changes a tracked file (CI runs this config). Copy results into evidence/results by hand when refreshing the evidence.
+  reporter: [['list'], ['json', { outputFile: path.join(REPO, 'reports/cass-e2e/results.json') }]],
   fullyParallel: true,
   retries: 0,
   use: { trace: 'off', screenshot: 'only-on-failure', deviceScaleFactor: 1 },

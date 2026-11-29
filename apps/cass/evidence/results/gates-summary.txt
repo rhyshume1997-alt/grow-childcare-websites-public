@@ -1,7 +1,7 @@
-Final recorded run against the committed build. Date: 2026-11-29T00:36Z
+Re-run after review fixes, on cass/review-fixes rebased onto lead/scaffold b24c362. Date: 2026-11-29T01:04Z
 == pnpm test:unit (lead, all packages)
-# tests 30
-# pass 30
+# tests 31
+# pass 31
 # fail 0
 # skipped 0
 == node --test apps/cass/test (CASS unit, includes the production guard build)
@@ -9,21 +9,17 @@ Final recorded run against the committed build. Date: 2026-11-29T00:36Z
 # pass 11
 # fail 0
 # skipped 0
-== pnpm check:facts, check:copy, check:seo cass, check:impeccable-safety
-facts: 51 total { unverified: 25, missing: 8, proposed: 9, held_back: 3, conflict: 6 }
-production readiness: 0/51 verified. A production build will fail while any rendered fact is not verified.
+== check:facts, check:copy, check:seo cass, check:impeccable-safety
+facts: 140 total {
+production readiness: 0/140 verified. A production build will fail while any rendered fact is not verified.
 warn  apps/cass/dist/prices.html: long sentence (61 words): "Price for each session, per child Session Price Breakfast club to be d..."
 copy lint: 0 errors, 1 warnings
 cass: checked 7 pages, 5 indexable (https://clarkstonafterschool.com)
 seo check: 0 failures
-impeccable safety: 15/15 checks pass
-== live-mode Apply control
-pass  IMPECCABLE_LIVE_COPY_AGENT=off: applied 0, agent launches 0. Server said: No live copy-edit AI runner is available.
-pass  IMPECCABLE_LIVE_COPY_AGENT=chat: applied 0, agent launches 0. Server said: chat_agent_timeout
-pass  control: setting not set: applied 0, agent launches 1 [codex exec --cd /tmp/impeccable-live-check-IsEoIA/proj --dangerously-bypass-app
+impeccable safety: 17/17 checks pass
 == shared e2e (GROW_APP=cass) at 360 390 768 1440 1920
-  40 passed (17.0s)
+  40 passed (17.5s)
 == CASS e2e at 360 390 768 1440 1920
-  210 passed (55.8s)
+  210 passed (57.1s)
 == impeccable gate (via tools/impeccable-guard/run.sh)
 impeccable gate: 35/35 page-viewport checks pass

@@ -5,17 +5,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..');
 const repo = path.resolve(app, '../..');
 const dist = path.join(app, 'dist');
-const data = JSON.parse(fs.readFileSync(path.join(app, 'src/data/cass-facts.json'), 'utf8'));
+// The per-service facts live in the lead's register (facts/business.yaml, cass.directory). There is no app copy.
+const data = YAML.parse(fs.readFileSync(path.join(repo, 'facts/business.yaml'), 'utf8')).cass.directory;
 const STATUSES = ['verified', 'unverified', 'proposed', 'conflict', 'held_back', 'missing'];
 
 function walk(node, prefix, out) {
   if (node && typeof node === 'object' && 'status' in node && 'value' in node) { out.push({ path: prefix, ...node }); return out; }
-  if (node && typeof node === 'object' && !Array.isArray(node)) for (const [k, v] of Object.entries(node)) if (k !== '_comment') walk(v, prefix ? `${prefix}.${k}` : k, out);
+  if (node && typeof node === 'object' && !Array.isArray(node)) for (const [k, v] of Object.entries(node)) walk(v, prefix ? `${prefix}.${k}` : k, out);
   return out;
 }
 const facts = walk(data, '', []);
@@ -42,9 +44,7 @@ test('there are six services with a manager fact each, and all six are present w
 });
 
 test('held back items are not in the data at all (Care Inspectorate numbers, scheme references, reviews)', () => {
-  const { _comment, ...rest } = data; // the comment names what is held back, so test the facts themselves
-  void _comment;
-  const text = JSON.stringify(rest);
+  const text = JSON.stringify(data);
   for (const banned of [/CS20\d{8}/, /Edenred/i, /Sodexo/i, /P20907091/, /833613/, /\b4\.0\b/, /reviews?/i, /Care Inspectorate/i, /PVG/, /SSSC/]) assert.ok(!banned.test(text), `data contains ${banned}`);
 });
 

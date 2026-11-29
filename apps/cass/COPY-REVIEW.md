@@ -35,16 +35,16 @@ Each of these is rendered through the facts guard, so a production build stops u
 
 | Claim as written | Where | Fact | Status |
 |---|---|---|---|
-| East Renfrewshire; primary school aged children; breakfast club, after school care and holiday club | Home lede, holiday club | `svc.coverage`, `svc.age_group`, `svc.offerings` | unconfirmed |
-| Each service's name, schools, venue, address, phone, email | Directory, finder, contact | `services.<id>.*`, `route.<id>.inbox` | unconfirmed |
+| East Renfrewshire; primary school aged children; breakfast club, after school care and holiday club | Home lede, holiday club | `cass.directory.svc.coverage`, `cass.directory.svc.age_group`, `cass.directory.svc.offerings` | unconfirmed |
+| Each service's name, schools, venue, address, phone, email | Directory, finder, contact | `cass.directory.services.<id>.*`, `route.<id>.inbox` (from `facts/routing.yaml`) | unconfirmed |
 | Breakfast club start | Home, directory, our services, contact, FAQ | `cass.breakfast_club_start` | **to be decided (C1)** |
 | After school care until 6pm | Same pages | `cass.after_school_finish` | unconfirmed |
-| Holiday club: 7.45am to 6pm, 10am to 3pm, Riverside base, themed weeks, outings, minibus "Cassie", flexible booking | Home, holiday club, directory | `hc.*` | unconfirmed |
-| Holiday dates, closures, a sample day, booking steps | Holiday club | `hc.dates`, `hc.closures`, `hc.sample_day`, `hc.booking_note` | missing or **to be decided (C3)** |
-| Every price, the price date, term time meaning | Prices, holiday club, FAQ | `cass.prices`, `svc.price_effective`, `svc.term_time_definition` | **to be decided (C5, C6)** |
-| Fees paid monthly in advance by the 28th; vouchers accepted; no registration fees; late fees apply; handbook on request | Prices, FAQ | `svc.payment_terms` and others | unconfirmed |
-| "We're hiring" | Home | `svc.hiring` | unconfirmed |
-| Service managers | Directory, managers list | `services.<id>.manager` | missing |
+| Holiday club: 7.45am to 6pm, 10am to 3pm, Riverside base, themed weeks, outings, minibus "Cassie", flexible booking | Home, holiday club, directory | `cass.directory.hc.*` | unconfirmed |
+| Holiday dates, closures, a sample day, booking steps | Holiday club | `cass.directory.hc.dates`, `cass.directory.hc.closures`, `cass.directory.hc.sample_day`, `cass.directory.hc.booking_note` | missing or **to be decided (C3)** |
+| Every price, the price date, term time meaning | Prices, holiday club, FAQ | `cass.prices`, `cass.directory.svc.price_effective`, `cass.directory.svc.term_time_definition` | **to be decided (C5, C6)** |
+| Fees paid monthly in advance by the 28th; vouchers accepted; no registration fees; late fees apply; handbook on request | Prices, FAQ | `cass.directory.svc.payment_terms` and others | unconfirmed |
+| "We're hiring" | Home | `cass.directory.svc.hiring` | unconfirmed |
+| Service managers | Directory, managers list | `cass.directory.services.<id>.manager` | missing |
 
 **Left out on purpose:** "since 2014", the number of services, Care Inspectorate registration, PVG and SSSC statements, "secular and inclusive", the Google rating, payment scheme reference numbers. All are on the live site or in the research but are conflicting, regulatory or unverified (FACTS-NEEDED rows 9, 12 and 14).
 

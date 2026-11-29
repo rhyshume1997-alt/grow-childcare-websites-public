@@ -4,7 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const results = path.resolve(here, '../evidence/results');
+// Run output goes to an ignored folder. Copy files into apps/cass/evidence/results by hand when refreshing the evidence.
+const results = path.resolve(here, '../../../reports/cass-e2e');
 fs.mkdirSync(results, { recursive: true });
 
 const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
