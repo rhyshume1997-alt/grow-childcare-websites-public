@@ -145,7 +145,32 @@ Every gate was rerun afterwards, with the same results:
 - copy lint clean;
 - SEO check clean for Wedding Crèche.
 
-This commit sits on top of the already-pushed `c9df59b` rather than being rebased, so the shared branch is never force-pushed. It only touches `apps/wedding-creche/**`, so the lead can rebase it onto `1002dff` cleanly at merge time.
+The lead then asked for a rebase onto `lead/scaffold`. The branch was rebased onto `eddcecb` and pushed with `--force-with-lease` at the lead's request.
+
+## Update: lead review fixes (29 November 2026, rebased onto lead/scaffold eddcecb)
+
+- **Required.** "Your date is only booked once you've agreed a plan with us and we've confirmed it in writing." is no longer hard-coded. It renders through `<Fact path="wedding_creche.booking_terms">` (proposed, flagged) in the home FAQ and the Our childcare FAQ. In the React thank-you card, the Astro page resolves it with `resolveForRender`, so the production guard still applies, and passes it in with the same flag markup.
+- **Same principle, applied wider.** The other operational claims now go through their new register entries, shown as placeholders with a "Missing" flag, or are dropped:
+  - staffing (home card, plan sheet, FAQ);
+  - ages, meals and dietary, and parent visits (FAQs);
+  - evening care and meals (seating cards);
+  - the little guests' table;
+  - team and event photos;
+  - set-up specifics (dropped).
+
+  Two `data-verify` markers remain, and both are open decisions rather than claims: the form's age bands, and whether to publish prices.
+- **Structured data.** `/enquire` has no BreadcrumbList. The `Service` description on `/our-childcare` now matches the visible lede word for word.
+- **Lists.** `FactItem.astro` is replaced by the lead's `<Fact path index>`. The shared request is closed.
+- **Process check.** No Impeccable process or live-server port (84xx) is running in this container (`ps` and `ss` checked).
+
+Every gate was rerun afterwards:
+- unit 31/31;
+- shared end-to-end 40/40;
+- app interactions 12 pass;
+- Impeccable 25/25, at most 4 findings, 0 errors;
+- copy lint 0 errors and 0 warnings;
+- SEO and safety clean;
+- ownership clean (only `apps/wedding-creche/**`).
 
 ## Not done, and why
 

@@ -1,8 +1,9 @@
 ---
+import Fact from '@grow/facts/Fact.astro';
 // The seating board: printed escort cards for the moments of the day. Owned by the Wedding Crèche builder.
 // An ARIA tab set when JavaScript runs (arrows, Home, End, roving tabindex, Tab into the panel).
 // Without JavaScript every panel shows in reading order. Opening a card fires disclosure_opened.
-// Copy is proposed and awaiting client approval. Operational details are marked data-verify.
+// Copy is proposed and awaiting client approval. Operational details come from the facts register through <Fact>.
 const moments = [
   {
     id: 'ceremony', num: 'Moment one', name: 'The Ceremony', hint: 'Vows, then confetti', title: 'The Ceremony',
@@ -28,7 +29,7 @@ const moments = [
     rows: [
       ['The little guests', 'A relaxed meal at their pace, then off to play.'],
       ['You and your guests', 'Every course enjoyed in peace.'],
-      ['How we plan it', 'We\'ll agree meal timings with you and your venue in advance.', 'How children\'s meals and dietary needs are arranged with venues'],
+      ['How we plan it', 'Meals and dietary needs:', null, 'wedding_creche.meals_and_dietary'],
     ],
   },
   {
@@ -46,7 +47,7 @@ const moments = [
     rows: [
       ['The little guests', 'A quieter room and a familiar face. Little ones can rest and older ones can relax.'],
       ['You and your guests', 'Parents stay for the dancing and collect their children when they\'re ready.'],
-      ['How we plan it', 'We\'ll agree a finish time with you and include it in your plan.', 'Latest finish time, sleep provision and how late evenings are priced'],
+      ['How we plan it', 'Finish times and evening care:', null, 'wedding_creche.evening_care'],
     ],
   },
   {
@@ -55,7 +56,7 @@ const moments = [
     rows: [
       ['The little guests', 'They\'re part of the celebration, in the room and in the photos.'],
       ['You and your guests', 'Nobody\'s parent misses their dinner.'],
-      ['How we plan it', 'Where the table goes, who sits there and what\'s on it are all planned with you.', 'Whether a little guests\' table is offered, and what it includes'],
+      ['How we plan it', 'Whether it\'s offered and what it includes:', null, 'wedding_creche.little_guests_table'],
     ],
   },
 ];
@@ -78,12 +79,12 @@ const moments = [
     <div class="seat-panels">
       {moments.map((m) => (
         <section class:list={['seat-panel', { 'is-feature': m.feature }]} role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`seat-${m.id}`} tabindex="0"
-          data-verify={m.feature ? 'Whether a little guests\' table is offered, and what it includes' : undefined}>
+          >
           <h3>{m.title}</h3>
           <p class="panel-lede">{m.lede}</p>
           <dl>
-            {m.rows.map(([dt, dd, verify]) => (
-              <div data-verify={verify}><dt>{dt}</dt><dd>{dd}</dd></div>
+            {m.rows.map(([dt, dd, , fact]) => (
+              <div><dt>{dt}</dt><dd>{dd}{fact && <> <Fact path={fact} placeholder="to be confirmed" /></>}</dd></div>
             ))}
           </dl>
         </section>

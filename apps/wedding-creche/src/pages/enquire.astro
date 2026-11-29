@@ -1,12 +1,15 @@
 ---
 // Enquire: the full RSVP card. Owned by the Wedding Crèche builder. Simulated routing only.
 import Base from '../layouts/Base.astro';
-import FactItem from '../components/FactItem.astro';
 import Fact from '@grow/facts/Fact.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import { loadRouting } from '@grow/enquiry/routing';
+import { resolveForRender, displayValue } from '@grow/facts';
 import { SITE_KEY } from '../site.mjs';
 const table = loadRouting(SITE_KEY);
+// Booking terms render inside the React island, so resolve them here: the production guard still applies.
+const booking = resolveForRender('wedding_creche.booking_terms');
+const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged };
 ---
 <Base path="/enquire" title="Tell Us About Your Day | Wedding Crèche Scotland"
   description="Tell us your date, venue and roughly how many children are coming. Not sure of the details yet? That's fine. An enquiry doesn't book anything."
@@ -16,11 +19,11 @@ const table = loadRouting(SITE_KEY);
       <div class="form-card">
         <div class="form-card-inner">
           <div class="form-head">
-            <h1><FactItem path="wedding_creche.supporting_lines" index={1} /></h1>
+            <h1><Fact path="wedding_creche.supporting_lines" index={1} /></h1>
             <p>A name and an email are all we need. If you haven't decided something yet, tick the box or leave it blank.</p>
             <p class="form-head-note">We'll be in touch to talk it through. Nothing is booked until you say so.</p>
           </div>
-          <EnquiryForm client:load table={table} variant="full" />
+          <EnquiryForm client:load table={table} variant="full" bookingTerms={bookingTerms} />
         </div>
         <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
       </div>
@@ -28,7 +31,7 @@ const table = loadRouting(SITE_KEY);
         <div class="aside-card">
           <h2 id="aside-title">What happens next</h2>
           <ol class="next-steps">
-            <li><div><strong>We'll be in touch</strong><span data-verify="Usual reply time">By phone or email, whichever suits you.</span></div></li>
+            <li><div><strong>We'll be in touch</strong><span>By phone or email, whichever suits you.</span></div></li>
             <li><div><strong>We'll talk it through</strong><span>Your day, your venue and your little guests.</span></div></li>
             <li><div><strong>You'll get a plan</strong><span>The moments, the team and the price. Complimentary? <Fact path="wedding_creche.complimentary_childcare_plan" placeholder="not agreed yet" /></span></div></li>
           </ol>

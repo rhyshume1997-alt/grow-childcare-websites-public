@@ -8,7 +8,12 @@ import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
 import { track } from '@grow/analytics';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
-type Props = { table: Table; variant?: 'compact' | 'full' };
+type BookingTerms = { text: string; status: string; flagged: boolean };
+type Props = { table: Table; variant?: 'compact' | 'full'; bookingTerms: BookingTerms };
+const FLAG_LABELS: Record<string, string> = {
+  unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
+  held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
+};
 type Errors = Record<string, string>;
 
 const FIELD_ORDER = ['name', 'email', 'date', 'message'];
@@ -23,7 +28,7 @@ function shouldFail() {
   return /[?&]simulate=failure\b/.test(window.location.search) || Boolean(box?.checked);
 }
 
-export default function EnquiryForm({ table, variant = 'full' }: Props) {
+export default function EnquiryForm({ table, variant = 'full', bookingTerms }: Props) {
   const id = useId();
   const full = variant === 'full';
   const formRef = useRef<HTMLFormElement>(null);
@@ -247,7 +252,7 @@ export default function EnquiryForm({ table, variant = 'full' }: Props) {
             <h2>Thank you{thanks.first ? `, ${thanks.first}` : ''}</h2>
             <p>Your reply has arrived. We're looking forward to hearing more about your day.</p>
             <p className="ack">{thanks.ack}</p>
-            <p className="thanks-small">Your date isn't reserved yet. It's only booked once you've agreed a plan with us and we've confirmed it in writing.</p>
+            <p className="thanks-small">Your date isn't reserved yet. <span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>
             <p><a className="btn btn-quiet" href="/our-childcare">Read about our childcare</a> <a className="text-link" href="/">Back to the home page</a></p>
           </>
         )}

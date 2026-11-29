@@ -1,18 +1,20 @@
 ---
 // Home. Owned by the Wedding Crèche builder. One h1. Every registered fact goes through <Fact>.
-// All copy is proposed and awaiting client approval. Claims beyond the facts register are marked data-verify.
+// All copy is proposed and awaiting client approval. Business claims go through <Fact>; data-verify marks decisions still open.
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
-import FactItem from '../components/FactItem.astro';
 import SeatingBoard from '../components/SeatingBoard.astro';
 import Keepsakes from '../components/Keepsakes.astro';
 import Thistle from '../components/Thistle.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import { loadRouting } from '@grow/enquiry/routing';
+import { resolveForRender, displayValue } from '@grow/facts';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
 const table = loadRouting(SITE_KEY);
+const booking = resolveForRender('wedding_creche.booking_terms'); // production guard applies
+const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged };
 const site = getSite(SITE_KEY);
 ---
 <Base path="/" title="Wedding Crèche Scotland | Wedding Childcare for Your Guests"
@@ -27,7 +29,7 @@ const site = getSite(SITE_KEY);
           <div class="sign-inner">
             <h1 id="welcome-title"><Fact path="wedding_creche.core_message" /></h1>
             <div class="flourish" aria-hidden="true"><span></span></div>
-            <p class="lede"><FactItem path="wedding_creche.supporting_lines" index={0} /></p>
+            <p class="lede"><Fact path="wedding_creche.supporting_lines" index={0} /></p>
             <div class="sign-actions">
               <a class="btn" href="/enquire">Start your enquiry</a>
               <a class="btn btn-quiet" href="#the-day">See how the day works</a>
@@ -58,7 +60,7 @@ const site = getSite(SITE_KEY);
         <h3>On the day</h3>
         <ul>
           <li><strong>A space of their own</strong>A crèche room at your venue, set up before guests arrive.</li>
-          <li data-verify="How staff numbers are worked out"><strong>A team who know children</strong>Childcare staff, with numbers planned around the children's ages.</li>
+          <li><strong>A team who know children</strong>How many of us depends on the children coming: <Fact path="wedding_creche.staffing_approach" placeholder="method to be confirmed" /></li>
           <li><strong>Plans that fit your timings</strong>We work to your order of the day, not the other way round.</li>
           <li><strong>Parents who can relax</strong>Parents always know where their children are.</li>
         </ul>
@@ -89,10 +91,10 @@ const site = getSite(SITE_KEY);
   <section class="section team" aria-labelledby="team-title">
     <div class="wrap">
       <figure class="panorama">
-        <div class="panorama-frame" data-verify="Approved team photograph, with consent from everyone in it">
+        <div class="panorama-frame">
           <div>
             <span class="script" aria-hidden="true">Team photograph</span>
-            <small>Placeholder. Not a client photograph. The approved team photo goes here.</small>
+            <small>Placeholder. Not a client photograph. <Fact path="wedding_creche.team_photo" placeholder="Approved team photo to come" /></small>
           </div>
         </div>
         <figcaption>Names and roles will appear once they're approved.</figcaption>
@@ -134,7 +136,7 @@ const site = getSite(SITE_KEY);
       <div class="faqs">
         <details class="faq" data-faq="reserve">
           <summary>Does an enquiry reserve our date?</summary>
-          <div class="faq-body"><p>No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.</p></div>
+          <div class="faq-body"><p>No. An enquiry starts the conversation. <Fact path="wedding_creche.booking_terms" /></p></div>
         </details>
         <details class="faq" data-faq="numbers">
           <summary>Do we need final numbers to get in touch?</summary>
@@ -164,7 +166,7 @@ const site = getSite(SITE_KEY);
         <div class="rsvp-card">
           <h2 id="rsvp-title">Kindly reply</h2>
           <p>Tell us about your day. A name and an email are all we need to start.</p>
-          <EnquiryForm client:visible table={table} variant="compact" />
+          <EnquiryForm client:visible table={table} variant="compact" bookingTerms={bookingTerms} />
           <p class="small">Want to tell us more now? <a href="/enquire">Use the full RSVP</a>.</p>
         </div>
       </div>

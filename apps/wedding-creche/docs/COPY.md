@@ -22,7 +22,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** How our wedding childcare works
 - **H3:** On the day
 - **List item:** A space of their own: A crèche room at your venue, set up before guests arrive.
-- **List item:** A team who know children: Childcare staff, with numbers planned around the children's ages. **[TO CONFIRM: How staff numbers are worked out]**
+- **List item:** A team who know children: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
 - **List item:** Plans that fit your timings: We work to your order of the day, not the other way round.
 - **List item:** Parents who can relax: Parents always know where their children are.
 - **H2:** Find their place at every moment
@@ -56,8 +56,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Detail:** A relaxed meal at their pace, then off to play.
 - **Term:** You and your guests
 - **Detail:** Every course enjoyed in peace.
-- **Term:** How we plan it **[TO CONFIRM: How children's meals and dietary needs are arranged with venues]**
-- **Detail:** We'll agree meal timings with you and your venue in advance. **[TO CONFIRM: How children's meals and dietary needs are arranged with venues]**
+- **Term:** How we plan it
+- **Detail:** Meals and dietary needs: to be confirmed(Missing, to be supplied)
 - **H3:** The Speeches
 - **Paragraph:** The best man has been practising for weeks. We'll make sure he gets to finish his story.
 - **Term:** The little guests
@@ -72,16 +72,16 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Detail:** A quieter room and a familiar face. Little ones can rest and older ones can relax.
 - **Term:** You and your guests
 - **Detail:** Parents stay for the dancing and collect their children when they're ready.
-- **Term:** How we plan it **[TO CONFIRM: Latest finish time, sleep provision and how late evenings are priced]**
-- **Detail:** We'll agree a finish time with you and include it in your plan. **[TO CONFIRM: Latest finish time, sleep provision and how late evenings are priced]**
-- **H3:** A table of their own **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Paragraph:** Want the children in the room for the meal? They can have a table of their own, with one of our team beside them. **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Term:** The little guests **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Detail:** They're part of the celebration, in the room and in the photos. **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Term:** You and your guests **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Detail:** Nobody's parent misses their dinner. **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Term:** How we plan it **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
-- **Detail:** Where the table goes, who sits there and what's on it are all planned with you. **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
+- **Term:** How we plan it
+- **Detail:** Finish times and evening care: to be confirmed(Missing, to be supplied)
+- **H3:** A table of their own
+- **Paragraph:** Want the children in the room for the meal? They can have a table of their own, with one of our team beside them.
+- **Term:** The little guests
+- **Detail:** They're part of the celebration, in the room and in the photos.
+- **Term:** You and your guests
+- **Detail:** Nobody's parent misses their dinner.
+- **Term:** How we plan it
+- **Detail:** Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
 - **Paragraph:** These are ideas, not a fixed package. You choose the moments, we plan the care.
 - **H2:** Little moments, kept
 - **Paragraph:** Weddings are full of small moments. We make sure the children get theirs.
@@ -91,8 +91,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** Dressed for the occasion
 - **List item:** Colouring the order of the day
 - **List item:** Fairy lights for the evening
-- **Paragraph:** Illustrations stand in here until approved photographs are ready. None of them show real events, staff or children. **[TO CONFIRM: Approved event photography to replace the illustrations]**
-- **Script line:** Team photograph **[TO CONFIRM: Approved team photograph, with consent from everyone in it]**
+- **Paragraph:** Illustrations stand in here until approved photographs are ready. None of them show real events, staff or children. Approved photographs to come(Missing, to be supplied)
+- **Script line:** Team photograph
 - **Caption:** Names and roles will appear once they're approved.
 - **H2:** The people looking after them
 - **Paragraph:** Weddings are new to some children and busy for all of them. That's why your little guests are looked after by people who work in childcare every day.
@@ -107,7 +107,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** The full five steps
 - **H2:** Questions couples ask
 - **FAQ question:** Does an enquiry reserve our date?
-- **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.
+- **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.(Proposed, awaiting approval)
 - **FAQ question:** Do we need final numbers to get in touch?
 - **FAQ answer:** No. Rough is fine. Tell us what you know and we'll work out the rest together.
 - **FAQ question:** How much does wedding childcare cost?
@@ -152,12 +152,12 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** We bring the people, the plan and the play. Your venue provides the room.
 - **Paragraph:** Tell us about your day
 - **H3:** The plan
-- **List item:** A childcare team: Staff numbers planned around how many children are coming and how old they are. **[TO CONFIRM: How staff numbers are worked out]**
-- **List item:** A welcoming space: A crèche room set up before your guests arrive, with play, a calm corner and room to rest. **[TO CONFIRM: What set-up and equipment are brought to each venue]**
+- **List item:** A childcare team: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
+- **List item:** A welcoming space: A crèche room at your venue, set up before your guests arrive.
 - **List item:** The moments you choose: The ceremony, the meal, the speeches, the evening. One part of the day or all of it.
-- **List item:** A table of their own: If you'd like the children at the meal, one of our team can sit with them. **[TO CONFIRM: Whether a little guests' table is offered, and what it includes]**
+- **List item:** A table of their own: Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
 - **List item:** A plan with your venue: The room, the timings and the practical details, agreed with your venue coordinator.
-- **List item:** Each family, directly: Needs, allergies and routines are discussed with each family directly, never through this website. **[TO CONFIRM: How and when family information is collected and who holds it]**
+- **List item:** Each family, directly: Needs, allergies and routines are discussed with each family directly, never through this website.
 - **H2:** How it works
 - **Paragraph:** Five steps, and the childcare is off your list.
 - **List item:** Tell us about your dayOur short RSVP asks for your date, venue and a rough idea of the children coming. Not sure about some of it? Say so.
@@ -192,17 +192,17 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** Prices aren't shown yet. Whether to publish them is the client's decision. **[TO CONFIRM: Whether prices are published on the new site (client decision)]**
 - **H2:** Questions couples ask us
 - **FAQ question:** Does an enquiry reserve our date?
-- **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.
+- **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.(Proposed, awaiting approval)
 - **FAQ question:** Do we need final numbers to get in touch?
 - **FAQ answer:** No. Rough is fine. Tell us what you know and we'll work out the rest together.
 - **FAQ question:** What ages do you look after?
-- **FAQ answer:** The age range is being confirmed. Tell us the ages of your little guests in your RSVP and we'll let you know. **[TO CONFIRM: Youngest and oldest ages accepted]**
+- **FAQ answer:** Tell us the ages of your little guests and we'll let you know. Age range: to be supplied(Missing, to be supplied)
 - **FAQ question:** How many staff will there be?
-- **FAQ answer:** That depends on how many children are coming and how old they are. It's set out in your plan. **[TO CONFIRM: How staff numbers are worked out]**
+- **FAQ answer:** It's set out in your plan. How the number is worked out: method to be confirmed(Missing, to be supplied)
 - **FAQ question:** What about food and allergies?
-- **FAQ answer:** We'll agree meal timings with you and your venue. Allergies and dietary needs are discussed with each family directly, not through this website. **[TO CONFIRM: How children's meals and dietary needs are arranged]**
+- **FAQ answer:** Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: to be confirmed(Missing, to be supplied)
 - **FAQ question:** Can parents pop in during the day?
-- **FAQ answer:** Of course. Parents can check in whenever they like, and we'll find them if their child needs them. **[TO CONFIRM: Parent visiting arrangements]**
+- **FAQ answer:** That's being confirmed: to be supplied(Missing, to be supplied)
 - **FAQ question:** How far ahead should we get in touch?
 - **FAQ answer:** Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.
 - **FAQ question:** Do you provide wedding nannies?
@@ -299,6 +299,10 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 
 ## Form messages and states (src/components/EnquiryForm.tsx and @grow/enquiry)
 
+- Proposed, awaiting approval
+- Conflicting sources, needs a decision
+- Held back until confirmed
+- Missing, to be supplied
 - Drinks reception
 - Wedding breakfast
 - Not sure yet
@@ -337,7 +341,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Sending this doesn't reserve your date or confirm a booking. We'll only use your details to reply and plan with you.
 - Privacy notice
 - Your reply has arrived. We're looking forward to hearing more about your day.
-- Your date isn't reserved yet. It's only booked once you've agreed a plan with us and we've confirmed it in writing.
+- Your date isn't reserved yet.
 - Read about our childcare
 - Back to the home page
 - Shared validation and acknowledgement text comes from `@grow/enquiry` (owned by the lead).

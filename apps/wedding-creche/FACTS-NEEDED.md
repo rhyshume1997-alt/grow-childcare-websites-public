@@ -17,3 +17,5 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 | `wedding_creche.event_photos` and consent | Approved photos to replace the six Polaroid illustrations. No identifiable children without recorded consent | / | 2026-11-29 |
 | `wedding_creche.privacy_notice` | Approved notice text or the lead's template | /privacy | 2026-11-29 |
 | Routing `wedding-creche.wedding-general.inbox` | Already marked missing in `facts/routing.yaml`. Footer falls back to the Grow contact (unverified) until it's supplied | all pages | 2026-11-29 |
+
+**2026-11-29:** the lead added every row above to `facts/business.yaml` as `missing`, plus `wedding_creche.booking_terms` (proposed). The pages now render them through `<Fact>`, which shows a placeholder and a flag. `docs/QA.md` lists where each one appears.
