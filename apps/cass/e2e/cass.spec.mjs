@@ -302,12 +302,12 @@ test.describe('client feedback: handbook information', () => {
     await expect(page.locator('#care-inspectorate')).toContainText('checked against the Care Inspectorate register');
   });
 
-  test('enquiries: general, service specific and recruitment routes are signposted, and Famly stays a link', async ({ page }) => {
+  test('enquiries: general and service specific routes are signposted (no recruitment route), and Famly stays a link', async ({ page }) => {
     await page.goto('/contact-us');
     const kinds = page.locator('[data-enquiry-kinds] a');
-    await expect(kinds).toHaveCount(3);
+    await expect(kinds).toHaveCount(2);
     await expect(kinds.nth(0)).toHaveAttribute('href', /service=cass-general#enquire/);
-    await expect(kinds.nth(2)).toHaveAttribute('href', /service=recruitment#enquire/);
+    await expect(page.locator('a[href*="service=recruitment"], a[href*="service=training"]')).toHaveCount(0);
     await expect(page.locator('#enquire a[data-famly]')).toHaveCount(1);
   });
 
@@ -336,14 +336,14 @@ test.describe('enquiry and routing (simulated)', () => {
     return form;
   }
 
-  test('links preselect the service, and unknown values fall back to "Not sure yet"', async ({ page }) => {
+  test('links preselect the service, and unknown values (including the removed recruitment route) fall back to the general enquiry', async ({ page }) => {
     let form = await ready(page, '/contact-us?service=eaglesham#enquire');
     await expect(form.getByLabel(/which service/i)).toHaveValue('eaglesham');
     form = await ready(page, '/contact-us?service=nonsense#enquire');
     await expect(form.getByLabel(/which service/i)).toHaveValue('cass-general');
   });
 
-  for (const [value, label] of [['riverside', 'Riverside service manager'], ['st-clares-and-calderwood-lodge', 'St Clare'], ['holiday-club', 'Holiday club'], ['recruitment', 'Recruitment'], ['cass-general', 'CASS general enquiries']]) {
+  for (const [value, label] of [['riverside', 'Riverside service manager'], ['st-clares-and-calderwood-lodge', 'St Clare'], ['holiday-club', 'Holiday club'], ['cass-general', 'General enquiries']]) {
     test(`routes "${value}" to "${label}" with nothing sent and no personal details in analytics`, async ({ page }) => {
       const external = []; const nonGet = [];
       page.on('request', (r) => { if (new URL(r.url()).hostname !== '127.0.0.1') external.push(r.url()); if (r.method() !== 'GET') nonGet.push(r.method()); });
@@ -364,9 +364,10 @@ test.describe('enquiry and routing (simulated)', () => {
     });
   }
 
-  test('working with us: says no CV is needed, and offers no file field', async ({ page }) => {
+  test('there is no recruitment route, and no file field anywhere on the form', async ({ page }) => {
     const form = await ready(page, '/contact-us?service=recruitment#enquire');
-    await expect(form.getByText(/don't send a CV/i)).toBeVisible();
+    await expect(form.getByLabel(/which service/i)).toHaveValue('cass-general');
+    await expect(form.locator('option[value="recruitment"], option[value="training"]')).toHaveCount(0);
     await expect(form.locator('input[type="file"]')).toHaveCount(0);
     await expect(page.locator('input[type="file"]')).toHaveCount(0);
   });

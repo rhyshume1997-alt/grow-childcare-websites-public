@@ -6,6 +6,7 @@ import family from '../data/family.json';
 import { SITE_KEY } from '../site.mjs';
 import VersionBar from '../components/VersionBar.astro';
 import { vlink, VERSION_LABELS } from '../lib/versions';
+import CassFact from '../components/CassFact.astro';
 // The stylesheet is linked, not imported, so the designed styles load only on the designed pages and never leak into plain or mix.
 import siteCss from '../styles/site.css?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
@@ -45,6 +46,7 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
         <div>
           <p class="foot-brand">{site.name}</p>
           <p class="foot-note">Private prototype. Not for publication.</p>
+          <p class="foot-note" data-company-note><CassFact path="local.trust.company" variant="inline" /></p>
         </div>
         <nav aria-label="Footer">
           <ul>

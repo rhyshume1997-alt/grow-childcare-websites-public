@@ -1,0 +1,32 @@
+{
+  "_how": "Where general enquiries go, ready to switch on once sending is approved. Sending is SIMULATED today: nothing is emailed, stored or followed up, and the build refuses any other mode. General enquiries go to the general mailbox, and each service enquiry goes to that service's own manager mailbox from the facts register (facts/routing.yaml). This site is for customers, so there is no recruitment or training route. To change the general address, edit it here. The delivery block holds the sending settings that are still to be supplied: nothing secret is ever written in this file.",
+  "mode": "simulated",
+  "routes": {
+    "cass-general": {
+      "label": "General enquiries",
+      "inbox": "hello@growchildcare.co.uk",
+      "status": "unverified",
+      "source": "Client email, 30 Nov 2026",
+      "handledBy": "General enquiries. Name to be supplied privately."
+    }
+  },
+  "services": "Each service enquiry goes to that service's own manager mailbox (route.<service>.inbox in facts/routing.yaml).",
+  "delivery": {
+    "mode": "simulated",
+    "provider": "smtp",
+    "settings": {
+      "host": null,
+      "port": null,
+      "secure": null,
+      "fromAddress": null,
+      "fromName": null
+    },
+    "credentials": "The SMTP user name and password are set as private environment settings on the host (SMTP_USER and SMTP_PASS) when sending is switched on. They are never written in this repository.",
+    "switchOn": [
+      "Supply the SMTP host, port, secure setting and the address the emails are sent from (the settings above).",
+      "Set SMTP_USER and SMTP_PASS as private environment settings on the host.",
+      "The lead approves and builds the live enquiry handler (a separate piece of work). This file is what it reads for who gets what.",
+      "Send a test from each route to its own mailbox and check it arrives before anything else changes."
+    ]
+  }
+}

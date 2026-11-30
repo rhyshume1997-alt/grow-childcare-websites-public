@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
+import FamlyLink from '../components/FamlyLink.astro';
 import { fact } from '../lib/cass';
 const email = fact('route.holiday-club.inbox');
 import { vlink } from '../lib/versions';
@@ -62,6 +63,7 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
         <a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Send an enquiry</a>
         {email.showValue && <a href={`mailto:${email.value}`} data-contact="email" data-route="holiday-club">{email.value}</a>}
         {email.showValue && <CassFact path="route.holiday-club.inbox" flagOnly />}
+        <FamlyLink />
       </p>
     </div>
   </section>

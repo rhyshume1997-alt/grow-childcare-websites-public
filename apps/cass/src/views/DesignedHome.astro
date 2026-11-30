@@ -77,15 +77,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
 
   <CareInspectorate />
 
-  <section class="band band--forest" id="recruitment" aria-labelledby="recruit-h">
-    <div class="wrap">
-      <h2 id="recruit-h">Work with us</h2>
-      <p class="section-intro"><CassFact path="cass.directory.svc.hiring" variant="inline" />. Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.</p>
-      <a class="btn btn--light" href={L("/contact-us?service=recruitment#enquire")} data-service-link data-route="recruitment">Ask about working with us</a>
-    </div>
-  </section>
-
-  <GrowFamily />
+    <GrowFamily />
 
   <ContactSection />
 </Base>

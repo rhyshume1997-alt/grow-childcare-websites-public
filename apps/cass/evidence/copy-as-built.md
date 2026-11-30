@@ -250,6 +250,10 @@ Enquire about holiday club Or use our Famly enquiry form [unconfirmed] Holiday c
 Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them. Contact links for each service are in the list below the badges.
 
 ### Contact a manager directly
+Service manager
+Each service has a service manager. They lead the service, run the day and are your first point of contact.
+How a service runs
+A service is based in its own venue, covers named schools, and runs the childcare options listed for it: breakfast club, collection from school and after school care, with holiday club from the Riverside base.
 Riverside Name [to be supplied] Service manager Enquire Email Call
 Carlibar Name [to be supplied] Service manager Enquire Email Call
 Netherlee Name [to be supplied] Service manager Enquire Email Call
@@ -259,6 +263,7 @@ Giffnock Name [to be supplied] Service manager Enquire Email Call
 
 ### Our story and how we work
 Clarkston After School Service has provided childcare since August 2014.
+Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.
 
 ### Settling in
 New children can come to settling in sessions before they start, so they get to know the service and the people there.
@@ -325,7 +330,7 @@ Enquiry form on Famly [unconfirmed]
 The Family Handbook has the full fees structure and charging policy. It's given out on request. [unconfirmed]
 
 ### Care Inspectorate
-Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.
+Our services are registered with the Care Inspectorate, which inspects them. We don't use review widgets or star ratings. The inspection reports are the public record of the quality of our care, and you can read them on the Care Inspectorate website.
 Riverside Registered for up to 33 children Inspection report link [to be verified]
 Carlibar Registered for up to 60 children Inspection report link [to be verified]
 Netherlee Registered for up to 60 children Inspection report link [to be verified]
@@ -333,10 +338,6 @@ St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection r
 Eaglesham Registered for up to 60 children Inspection report link [to be verified]
 Giffnock Registered for up to 64 children Inspection report link [to be verified]
 Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
-
-### Work with us
-We’re hiring . Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.
-Ask about working with us
 
 ### Part of the Grow family
 Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.
@@ -354,15 +355,14 @@ Pick your service from the list and send us a message. The team will get back to
 Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
 A general question Send a general enquiry
 A place at one service Choose your service and use its Enquire button, or pick it in the form.
-Working with us Ask about working at CASS
-Email the team hello@clarkstonafterschool.com [unconfirmed]
+Email the team hello@growchildcare.co.uk [unconfirmed]
 Use our enquiry form on Famly Open the Famly form [unconfirmed]
 Call your service Each service’s phone number is in Our services .
 This form is a simulation. Nothing you type is sent or saved.
 Your name
 Email address
 Which service is this about?
-Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+General enquiry Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club
 Message (optional)
 Please don't include medical or support needs here. We'll talk about those with you directly.
 Leave this empty
@@ -569,7 +569,7 @@ See the prices page
 
 ### How to book
 Send an enquiry and the holiday club team will reply. [to be supplied]
-Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
+Send an enquiry hello@clarkstonafterschool.com [unconfirmed] Or use our Famly enquiry form [unconfirmed]
 
 ---
 
@@ -583,8 +583,8 @@ Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
 All prices are per session and per child. The Family Handbook has the full fees structure.
 
 ### What we charge
-Charges are being revised. The revised charges apply from January 2027 . The approved amounts will be added here once CASS confirms them.
-Price for each session, per child Session Current charges date to be supplied [to be supplied] Revised charges from January 2027
+The charges increase from January 2027 . The January increase is shown in its own column, so you can see the charges now and the charges from January side by side. The approved amounts will be added here once CASS confirms them.
+Price for each session, per child Session Current charges date to be supplied [to be supplied] January increase from January 2027
 Breakfast club [to be supplied] [to be supplied]
 After school session [to be supplied] [to be supplied]
 Holiday club, short session (10am until 3pm) [to be supplied] [to be supplied]
@@ -622,15 +622,14 @@ Pick your service from the list and send us a message. The team will get back to
 Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
 A general question Send a general enquiry
 A place at one service Choose your service and use its Enquire button, or pick it in the form.
-Working with us Ask about working at CASS
-Email the team hello@clarkstonafterschool.com [unconfirmed]
+Email the team hello@growchildcare.co.uk [unconfirmed]
 Use our enquiry form on Famly Open the Famly form [unconfirmed]
 Call your service Each service’s phone number is in Our services .
 This form is a simulation. Nothing you type is sent or saved.
 Your name
 Email address
 Which service is this about?
-Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+General enquiry Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club
 Message (optional)
 Please don't include medical or support needs here. We'll talk about those with you directly.
 Leave this empty
@@ -675,6 +674,7 @@ We help families manage the school day: breakfast club before school, collection
 Send an enquiry Phone and email
 On this page:
 Phone and email
+School drop off and collection
 Opening times
 How to enquire
 Our services
@@ -694,6 +694,11 @@ St Clare’s and Calderwood Lodge 07738 245943 [unconfirmed] stclares@clarkstona
 Eaglesham 07949 328053 [unconfirmed] eaglesham@clarkstonafterschool.com [unconfirmed]
 Giffnock 07949 328295 [unconfirmed] giffnock@clarkstonafterschool.com [unconfirmed]
 
+### School drop off and collection
+The school run is a big part of what we do. We collect children from school and bring them to the service, and at some services a walking bus does the journey with them. What happens at your child's school depends on the service.
+Walking buses operate from Riverside, Giffnock and Netherlee [unconfirmed] . At Eaglesham, Jackton Primary pupils can attend after school care, but parents must arrange transport.
+See school collection for each service
+
 ### Opening times
 Breakfast club
 7:30am until 9am [unconfirmed] , at the services that run it
@@ -707,7 +712,7 @@ Monday to Friday [unconfirmed]
 ### How to enquire
 Send an enquiry
 Or use our Famly enquiry form [unconfirmed] .
-Or email the team: hello@clarkstonafterschool.com [unconfirmed]
+Or email the team: hello@growchildcare.co.uk [unconfirmed]
 
 ### Our services
 Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours, its manager and how to enquire. Not every service runs every kind of childcare.
@@ -898,6 +903,10 @@ Holiday club has activities and outings , for primary school aged children in th
 
 ### Our managers
 Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.
+Service manager
+Each service has a service manager. They lead the service, run the day and are your first point of contact.
+How a service runs
+A service is based in its own venue, covers named schools, and runs the childcare options listed for it: breakfast club, collection from school and after school care, with holiday club from the Riverside base.
 Riverside Name [to be supplied] Service manager Enquire Email Call
 Carlibar Name [to be supplied] Service manager Enquire Email Call
 Netherlee Name [to be supplied] Service manager Enquire Email Call
@@ -907,6 +916,7 @@ Giffnock Name [to be supplied] Service manager Enquire Email Call
 
 ### Our story and how we work
 Clarkston After School Service has provided childcare since August 2014.
+Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.
 
 ### Settling in
 New children can come to settling in sessions before they start, so they get to know the service and the people there.
@@ -968,7 +978,7 @@ Each service covers particular schools, listed under Our services . Jackton Prim
 Fees are paid monthly in advance, by the 28th of the month. Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too. The fees are on the prices page .
 
 ### Care Inspectorate
-Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.
+Our services are registered with the Care Inspectorate, which inspects them. We don't use review widgets or star ratings. The inspection reports are the public record of the quality of our care, and you can read them on the Care Inspectorate website.
 Riverside Registered for up to 33 children Inspection report link [to be verified]
 Carlibar Registered for up to 60 children Inspection report link [to be verified]
 Netherlee Registered for up to 60 children Inspection report link [to be verified]
@@ -976,10 +986,6 @@ St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection r
 Eaglesham Registered for up to 60 children Inspection report link [to be verified]
 Giffnock Registered for up to 64 children Inspection report link [to be verified]
 Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
-
-### Work with us
-We’re hiring . Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.
-Ask about working with us
 
 ### Part of the Grow family
 Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.
@@ -997,15 +1003,14 @@ Pick your service from the list and send us a message. The team will get back to
 Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
 A general question Send a general enquiry
 A place at one service Choose your service and use its Enquire button, or pick it in the form.
-Working with us Ask about working at CASS
-Email the team hello@clarkstonafterschool.com [unconfirmed]
+Email the team hello@growchildcare.co.uk [unconfirmed]
 Use our enquiry form on Famly Open the Famly form [unconfirmed]
 Call your service Each service’s phone number is in Our services .
 This form is a simulation. Nothing you type is sent or saved.
 Your name
 Email address
 Which service is this about?
-Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+General enquiry Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club
 Message (optional)
 Please don't include medical or support needs here. We'll talk about those with you directly.
 Leave this empty
@@ -1213,7 +1218,7 @@ See the prices page
 
 ### How to book
 Send an enquiry and the holiday club team will reply. [to be supplied]
-Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
+Send an enquiry hello@clarkstonafterschool.com [unconfirmed] Or use our Famly enquiry form [unconfirmed]
 
 ---
 
@@ -1227,8 +1232,8 @@ Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
 All prices are per session and per child. The Family Handbook has the full fees structure.
 
 ### What we charge
-Charges are being revised. The revised charges apply from January 2027 . The approved amounts will be added here once CASS confirms them.
-Price for each session, per child Session Current charges date to be supplied [to be supplied] Revised charges from January 2027
+The charges increase from January 2027 . The January increase is shown in its own column, so you can see the charges now and the charges from January side by side. The approved amounts will be added here once CASS confirms them.
+Price for each session, per child Session Current charges date to be supplied [to be supplied] January increase from January 2027
 Breakfast club [to be supplied] [to be supplied]
 After school session [to be supplied] [to be supplied]
 Holiday club, short session (10am until 3pm) [to be supplied] [to be supplied]
@@ -1266,15 +1271,14 @@ Pick your service from the list and send us a message. The team will get back to
 Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
 A general question Send a general enquiry
 A place at one service Choose your service and use its Enquire button, or pick it in the form.
-Working with us Ask about working at CASS
-Email the team hello@clarkstonafterschool.com [unconfirmed]
+Email the team hello@growchildcare.co.uk [unconfirmed]
 Use our enquiry form on Famly Open the Famly form [unconfirmed]
 Call your service Each service’s phone number is in Our services .
 This form is a simulation. Nothing you type is sent or saved.
 Your name
 Email address
 Which service is this about?
-Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+General enquiry Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club
 Message (optional)
 Please don't include medical or support needs here. We'll talk about those with you directly.
 Leave this empty
@@ -1319,6 +1323,7 @@ We help families manage the school day: breakfast club before school, collection
 Send an enquiry Phone and email
 On this page:
 Phone and email
+School drop off and collection
 Opening times
 How to enquire
 Our services
@@ -1338,6 +1343,11 @@ St Clare’s and Calderwood Lodge 07738 245943 [unconfirmed] stclares@clarkstona
 Eaglesham 07949 328053 [unconfirmed] eaglesham@clarkstonafterschool.com [unconfirmed]
 Giffnock 07949 328295 [unconfirmed] giffnock@clarkstonafterschool.com [unconfirmed]
 
+### School drop off and collection
+The school run is a big part of what we do. We collect children from school and bring them to the service, and at some services a walking bus does the journey with them. What happens at your child's school depends on the service.
+Walking buses operate from Riverside, Giffnock and Netherlee [unconfirmed] . At Eaglesham, Jackton Primary pupils can attend after school care, but parents must arrange transport.
+See school collection for each service
+
 ### Opening times
 Breakfast club
 7:30am until 9am [unconfirmed] , at the services that run it
@@ -1351,7 +1361,7 @@ Monday to Friday [unconfirmed]
 ### How to enquire
 Send an enquiry
 Or use our Famly enquiry form [unconfirmed] .
-Or email the team: hello@clarkstonafterschool.com [unconfirmed]
+Or email the team: hello@growchildcare.co.uk [unconfirmed]
 
 ### Our services
 Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours, its manager and how to enquire. Not every service runs every kind of childcare.
@@ -1542,6 +1552,10 @@ Holiday club has activities and outings , for primary school aged children in th
 
 ### Our managers
 Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.
+Service manager
+Each service has a service manager. They lead the service, run the day and are your first point of contact.
+How a service runs
+A service is based in its own venue, covers named schools, and runs the childcare options listed for it: breakfast club, collection from school and after school care, with holiday club from the Riverside base.
 Riverside Name [to be supplied] Service manager Enquire Email Call
 Carlibar Name [to be supplied] Service manager Enquire Email Call
 Netherlee Name [to be supplied] Service manager Enquire Email Call
@@ -1551,6 +1565,7 @@ Giffnock Name [to be supplied] Service manager Enquire Email Call
 
 ### Our story and how we work
 Clarkston After School Service has provided childcare since August 2014.
+Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.
 
 ### Settling in
 New children can come to settling in sessions before they start, so they get to know the service and the people there.
@@ -1612,7 +1627,7 @@ Each service covers particular schools, listed under Our services . Jackton Prim
 Fees are paid monthly in advance, by the 28th of the month. Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too. The fees are on the prices page .
 
 ### Care Inspectorate
-Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.
+Our services are registered with the Care Inspectorate, which inspects them. We don't use review widgets or star ratings. The inspection reports are the public record of the quality of our care, and you can read them on the Care Inspectorate website.
 Riverside Registered for up to 33 children Inspection report link [to be verified]
 Carlibar Registered for up to 60 children Inspection report link [to be verified]
 Netherlee Registered for up to 60 children Inspection report link [to be verified]
@@ -1620,10 +1635,6 @@ St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection r
 Eaglesham Registered for up to 60 children Inspection report link [to be verified]
 Giffnock Registered for up to 64 children Inspection report link [to be verified]
 Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
-
-### Work with us
-We’re hiring . Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.
-Ask about working with us
 
 ### Part of the Grow family
 Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.
@@ -1641,15 +1652,14 @@ Pick your service from the list and send us a message. The team will get back to
 Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
 A general question Send a general enquiry
 A place at one service Choose your service and use its Enquire button, or pick it in the form.
-Working with us Ask about working at CASS
-Email the team hello@clarkstonafterschool.com [unconfirmed]
+Email the team hello@growchildcare.co.uk [unconfirmed]
 Use our enquiry form on Famly Open the Famly form [unconfirmed]
 Call your service Each service’s phone number is in Our services .
 This form is a simulation. Nothing you type is sent or saved.
 Your name
 Email address
 Which service is this about?
-Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+General enquiry Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club
 Message (optional)
 Please don't include medical or support needs here. We'll talk about those with you directly.
 Leave this empty
@@ -1857,7 +1867,7 @@ See the prices page
 
 ### How to book
 Send an enquiry and the holiday club team will reply. [to be supplied]
-Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
+Send an enquiry hello@clarkstonafterschool.com [unconfirmed] Or use our Famly enquiry form [unconfirmed]
 
 ---
 
@@ -1871,8 +1881,8 @@ Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
 All prices are per session and per child. The Family Handbook has the full fees structure.
 
 ### What we charge
-Charges are being revised. The revised charges apply from January 2027 . The approved amounts will be added here once CASS confirms them.
-Price for each session, per child Session Current charges date to be supplied [to be supplied] Revised charges from January 2027
+The charges increase from January 2027 . The January increase is shown in its own column, so you can see the charges now and the charges from January side by side. The approved amounts will be added here once CASS confirms them.
+Price for each session, per child Session Current charges date to be supplied [to be supplied] January increase from January 2027
 Breakfast club [to be supplied] [to be supplied]
 After school session [to be supplied] [to be supplied]
 Holiday club, short session (10am until 3pm) [to be supplied] [to be supplied]
@@ -1910,15 +1920,14 @@ Pick your service from the list and send us a message. The team will get back to
 Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
 A general question Send a general enquiry
 A place at one service Choose your service and use its Enquire button, or pick it in the form.
-Working with us Ask about working at CASS
-Email the team hello@clarkstonafterschool.com [unconfirmed]
+Email the team hello@growchildcare.co.uk [unconfirmed]
 Use our enquiry form on Famly Open the Famly form [unconfirmed]
 Call your service Each service’s phone number is in Our services .
 This form is a simulation. Nothing you type is sent or saved.
 Your name
 Email address
 Which service is this about?
-Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+General enquiry Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club
 Message (optional)
 Please don't include medical or support needs here. We'll talk about those with you directly.
 Leave this empty

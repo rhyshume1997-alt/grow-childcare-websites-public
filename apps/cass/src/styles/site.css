@@ -367,3 +367,9 @@ a:not(.btn) { overflow-wrap: anywhere; }
 .ci-name { font: 500 1.25rem/1.25 var(--display); color: var(--forest); }
 .ci-link a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .th-sub { display: block; font-weight: 400; font-size: 0.9375rem; color: var(--muted); }
+.company-note { max-width: 42rem; margin: -1.25rem 0 2rem; font-size: 1.0625rem; color: var(--muted); }
+.roles { margin: 1.5rem 0 0; max-width: 52rem; }
+.roles > div { display: grid; gap: 0.1rem 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--fern-deep); }
+@media (min-width: 48rem) { .roles > div { grid-template-columns: 13rem minmax(0, 1fr); } }
+.roles dt { font: 600 1.1875rem/1.4 var(--display); color: var(--forest); }
+.roles dd { margin: 0; }

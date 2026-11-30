@@ -9,6 +9,7 @@ import family from '../data/family.json';
 import { SITE_KEY } from '../site.mjs';
 import VersionBar from '../components/VersionBar.astro';
 import { vlink, VERSION_LABELS } from '../lib/versions';
+import CassFact from '../components/CassFact.astro';
 import simpleCss from '../styles/simple.css?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
@@ -44,6 +45,7 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
     <footer class="site"><div class="wrap">
       <p class="foot-brand">{site.name}</p>
       <p>Private prototype. Not for publication.</p>
+      <p data-company-note><CassFact path="local.trust.company" variant="inline" /></p>
       <nav aria-label="Footer">
         <ul>
           <li><a href={L('/our-services')}>Our services</a></li>

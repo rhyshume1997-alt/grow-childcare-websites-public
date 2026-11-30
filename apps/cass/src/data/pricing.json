@@ -1,5 +1,6 @@
 {
- "_how": "Editable pricing. Each cell below is a fact: value is the amount as it should read (for example \"12.50\" is shown as written, so include the pound sign), status starts as missing. When the owner supplies approved values, set value, set status to unverified until CASS signs them off, then verified, and fill source. Effective dates are in the periods block. This repository is public, so enter amounts only once the owner has approved publication.",
+ "_how": "Editable prices with the dates they apply from. Every amount starts empty and shows as 'to be supplied'. To set one, put the amount as it should read (for example \"£0.00\") in value, set status to \"unverified\" until the owner has signed it off and then \"verified\", and say who supplied it in source. The repository is public, so amounts may only be typed in here once the owner has approved that and approvedForRepo is set to true. Otherwise use the private build setting CASS_PRICING_JSON, which keeps amounts out of the repository (see CONTENT-GUIDE.md). Every mistake stops the build with a plain message.",
+ "approvedForRepo": false,
  "periods": {
   "current": {
    "label": "Current charges",
@@ -10,7 +11,7 @@
    }
   },
   "revised": {
-   "label": "Revised charges",
+   "label": "January increase",
    "effective": {
     "value": "January 2027",
     "status": "unverified",

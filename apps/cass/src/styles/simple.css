@@ -228,3 +228,12 @@ form.enquiry textarea { min-height: 8rem; }
 .choose h2 a { text-decoration: none; }
 .choose li > :last-child { margin-bottom: 0; }
 #school-collection { margin-top: 2rem; }
+
+.run-callout { border-top: 0; padding-block: 0.5rem 1rem; }
+.run-callout .keybox p { max-width: 42rem; }
+.company-note { margin: -0.5rem 0 1.5rem; font-size: 1.0625rem; color: var(--muted); }
+.roles { margin: 1rem 0 0; }
+.roles > div { display: grid; gap: 0.1rem 1.5rem; padding: 0.6rem 0; border-top: 1px solid var(--rule-soft); }
+@media (min-width: 48rem) { .roles > div { grid-template-columns: 14rem minmax(0, 1fr); } }
+.roles dt { font: 700 1.2rem/1.4 var(--head); }
+.roles dd { margin: 0; }

@@ -272,3 +272,85 @@ test('built pages: hover text, labels, data attributes and comments are client s
   }
   assert.ok(tips > 50, 'the marks carry hover text');
 });
+
+// Enquiry routing and prices (the client's email)
+const routingConfig = JSON.parse(read(path.join(app, 'src/data/enquiry-routing.json')));
+const { checkEnquiryRouting, deliveryReady } = await import(path.join(app, 'src/lib/enquiry-routing.ts'));
+const { checkPricing, amountsInRepo, applyPrivatePricing, loadPricing } = await import(path.join(app, 'src/lib/pricing.ts'));
+
+test('enquiry routing: general goes to the general mailbox, there is no recruitment or training route, and it stays simulated', () => {
+  assert.deepEqual(checkEnquiryRouting(routingConfig), []);
+  assert.equal(routingConfig.mode, 'simulated');
+  assert.equal(routingConfig.delivery.mode, 'simulated');
+  assert.equal(routingConfig.routes['cass-general'].inbox, 'hello@growchildcare.co.uk');
+  assert.deepEqual(Object.keys(routingConfig.routes), ['cass-general']);
+  assert.notEqual(routingConfig.routes['cass-general'].status, 'verified');
+});
+
+test('enquiry routing: sending is ready to switch on later (settings listed, none supplied), and no secret or staff name is in the file', () => {
+  assert.equal(deliveryReady(routingConfig), false, 'the sending settings are still to be supplied');
+  for (const k of ['host', 'port', 'secure', 'fromAddress', 'fromName']) assert.ok(k in routingConfig.delivery.settings, `settings has ${k}`);
+  assert.ok(routingConfig.delivery.switchOn.length >= 3);
+  const text = JSON.stringify(routingConfig);
+  assert.doesNotMatch(text, /password\s*"\s*:|smtp_pass\s*=|secret\s*"\s*:|token\s*"\s*:/i);
+  assert.doesNotMatch(text, /Thomson|Rushworth/, 'staff names stay out of the public repository');
+});
+
+test('enquiry routing: the check catches a live mode, a missing or bad address, a recruitment route and a secret setting', () => {
+  const bad = (f) => checkEnquiryRouting(f(JSON.parse(JSON.stringify(routingConfig))));
+  assert.match(bad((c) => { c.mode = 'live'; return c; }).join(' '), /Only "simulated"/);
+  assert.match(bad((c) => { c.delivery.mode = 'smtp'; return c; }).join(' '), /delivery\.mode/);
+  assert.match(bad((c) => { c.routes['cass-general'].inbox = 'nope'; return c; }).join(' '), /valid email/);
+  assert.match(bad((c) => { delete c.routes['cass-general']; return c; }).join(' '), /missing/);
+  assert.match(bad((c) => { c.routes.recruitment = { label: 'x', inbox: 'a@b.co', status: 'unverified' }; return c; }).join(' '), /no recruitment or training/);
+  assert.match(bad((c) => { c.delivery.settings.password = 'x'; return c; }).join(' '), /looks like a secret/);
+});
+
+test('built pages: customers only. No recruitment, hiring, careers, HR or training content in any version', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of files(dist, ['.html'])) {
+    const t = read(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(t, /recruit|we.re hiring|careers?\b|vacanc|work(ing)? with us|hr@growchildcare|training course/i, `${path.basename(f)} has staff or recruitment content`);
+  }
+});
+
+test('built pages: the company note is in every page of every version, and no Google Business Profile, review or map feature exists', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of files(dist, ['.html'])) {
+    const html = read(f);
+    if (/^(404|enquiry-simulated)\.html$/.test(path.basename(f)) || path.basename(f) === 'index.html') continue;
+    assert.match(html, /Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014\./, `${path.basename(f)} has the company note`);
+  }
+  for (const f of files(dist, ['.html'])) assert.doesNotMatch(read(f), /business profile|google reviews?|leave a review|maps\.google|google\.com\/maps|g\.page|<iframe/i, `${path.basename(f)}`);
+});
+
+test('pricing: the repository file is valid, has no amounts and says so, and every mistake is caught in plain words', () => {
+  assert.deepEqual(checkPricing(pricing), []);
+  assert.equal(pricing.approvedForRepo, false, 'amounts are not approved for the public repository');
+  assert.deepEqual(amountsInRepo(pricing), []);
+  assert.equal(pricing.periods.revised.effective.value, 'January 2027');
+  const clone = () => JSON.parse(JSON.stringify(pricing));
+  let c = clone(); c.rows.breakfast.revised = { value: 'AMOUNT', status: 'unverified', source: 'test' };
+  assert.deepEqual(checkPricing(c), []);
+  assert.throws(() => loadPricing(c, undefined), /approvedForRepo is false/, 'typing an amount into the public file needs approval');
+  c.approvedForRepo = true;
+  assert.doesNotThrow(() => loadPricing(c, undefined));
+  c = clone(); c.rows.breakfast.revised = { value: 'AMOUNT', status: 'missing', source: null };
+  assert.match(checkPricing(c).join(' '), /cannot be "missing"/);
+  c = clone(); c.rows.breakfast.revised = { value: 'AMOUNT', status: 'unverified', source: null };
+  assert.match(checkPricing(c).join(' '), /needs a source/);
+  c = clone(); c.rows.breakfast.revised = { value: null, status: 'unverified', source: 'x' };
+  assert.match(checkPricing(c).join(' '), /status must be "missing"/);
+  c = clone(); c.rows.breakfast.revised = { value: 'x', status: 'maybe', source: 'x' };
+  assert.match(checkPricing(c).join(' '), /unknown status/);
+});
+
+test('pricing: the private build setting merges amounts in without any file change, and rejects unknown rows, periods and bad JSON', () => {
+  const merged = applyPrivatePricing(pricing, JSON.stringify({ rows: { breakfast: { revised: 'AMOUNT' } }, effective: { current: 'a date' } }));
+  assert.equal(merged.rows.breakfast.revised.value, 'AMOUNT');
+  assert.equal(merged.rows.breakfast.revised.status, 'unverified');
+  assert.equal(merged.periods.current.effective.value, 'a date');
+  assert.equal(pricing.rows.breakfast.revised.value, null, 'the repository data is not changed');
+  assert.equal(applyPrivatePricing(pricing, undefined), pricing);
+  assert.throws(() => applyPrivatePricing(pricing, '{not json'), /not valid JSON/);
+  assert.throws(() => applyPrivatePricing(pricing, JSON.stringify({ rows: { nope: { revised: 'x' } } })), /no price row called "nope"/);
+  assert.throws(() => applyPrivatePricing(pricing, JSON.stringify({ rows: { breakfast: { never: 'x' } } })), /no period called "never"/);
+});

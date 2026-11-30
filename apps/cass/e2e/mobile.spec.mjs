@@ -145,7 +145,7 @@ test.describe('enquiry form on phones, including the native controls', () => {
     const form = await ready(page);
     const select = form.getByLabel(/which service/i);
     const values = await select.locator('option').evaluateAll((os) => os.map((o) => o.value));
-    expect(values).toEqual(['cass-general', 'riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock', 'holiday-club', 'recruitment']);
+    expect(values).toEqual(['cass-general', 'riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock', 'holiday-club']);
     for (const v of values) { await select.selectOption(v); await expect(select).toHaveValue(v); }
     // Keyboard: arrow keys change the choice, as they do on a phone's external keyboard.
     await select.selectOption('riverside');
@@ -178,13 +178,14 @@ test.describe('enquiry form on phones, including the native controls', () => {
     await expect(form.locator('[data-enquiry-result]')).toBeInViewport();
   });
 
-  test('the service in the link is preselected on a phone, and the working-with-us note has no CV field', async ({ page }, info) => {
+  test('the service in the link is preselected on a phone, and an unknown one falls back to the general enquiry', async ({ page }, info) => {
     only390(info);
     await page.setViewportSize({ width: 360, height: 740 });
-    const form = await ready(page, '/contact-us?service=recruitment#enquire');
-    await expect(form.getByLabel(/which service/i)).toHaveValue('recruitment');
-    await expect(form.getByText(/don't send a CV/i)).toBeVisible();
-    await noOverflow(page, 'recruitment note at 360');
+    let form = await ready(page, '/contact-us?service=giffnock#enquire');
+    await expect(form.getByLabel(/which service/i)).toHaveValue('giffnock');
+    form = await ready(page, '/contact-us?service=recruitment#enquire');
+    await expect(form.getByLabel(/which service/i)).toHaveValue('cass-general');
+    await noOverflow(page, 'enquiry form at 360');
   });
 });
 

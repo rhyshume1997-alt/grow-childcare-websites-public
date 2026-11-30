@@ -24,7 +24,7 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
 const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`cass.directory.services.${id}.phone`) }));
 const walking = walkingBusServices();
 const general = fact('route.cass-general.inbox');
-const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#hours', 'Opening times'], ['#enquire-how', 'How to enquire'], ['#services', 'Our services'], ['#school-day', 'The school day'], ['#offer', 'What we offer'], ['#managers', 'Managers'], ['#our-story', 'Our story'], ['#parents', 'Parent information'], ['#enquire', 'Enquiry form']];
+const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-off', 'School drop off and collection'], ['#hours', 'Opening times'], ['#enquire-how', 'How to enquire'], ['#services', 'Our services'], ['#school-day', 'The school day'], ['#offer', 'What we offer'], ['#managers', 'Managers'], ['#our-story', 'Our story'], ['#parents', 'Parent information'], ['#enquire', 'Enquiry form']];
 ---
 <Simple
   path="/"
@@ -57,6 +57,17 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#hours'
           ))}
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="band run-callout" id="drop-off" aria-labelledby="dropoff-h">
+    <div class="wrap">
+      <div class="keybox">
+        <h2 id="dropoff-h">School drop off and collection</h2>
+        <p><CassFact path="local.school_run.intro" variant="inline" /></p>
+        <p>Walking buses operate from {andList(walking.map((w) => w.name))} <CassFact path="local.school_run.walking_bus" flagOnly />. At Eaglesham, <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /></p>
+        <p><a class="btn btn--primary" href="#school-collection">See school collection for each service</a></p>
+      </div>
     </div>
   </section>
 
@@ -175,15 +186,7 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#hours'
 
   <CareInspectorate />
 
-  <section class="band" id="recruitment" aria-labelledby="recruit-h">
-    <div class="wrap">
-      <h2 id="recruit-h">Work with us</h2>
-      <p class="section-intro"><CassFact path="cass.directory.svc.hiring" variant="inline" />. Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.</p>
-      <p><a class="btn btn--primary" href={L('/contact-us?service=recruitment#enquire')} data-service-link data-route="recruitment">Ask about working with us</a></p>
-    </div>
-  </section>
-
-  <GrowFamily />
+    <GrowFamily />
 
   <ContactSection />
 </Simple>

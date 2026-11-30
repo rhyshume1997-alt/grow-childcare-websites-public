@@ -120,7 +120,7 @@ for (const v of SIMPLE) {
       await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(0);
       await expect(page.locator('#grow-family a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app');
       await expect(page.locator('footer.site a[data-cross-site]')).toHaveCount(2);
-      await expect(page.locator('#recruitment a.btn')).toHaveAttribute('href', `/${v}/contact-us?service=recruitment#enquire`);
+      await expect(page.locator('#recruitment')).toHaveCount(0); // this site is for customers: no recruitment section
     });
 
     test('nothing moves: no animations, no transitions, no smooth scrolling, whatever the visitor prefers', async ({ page }) => {

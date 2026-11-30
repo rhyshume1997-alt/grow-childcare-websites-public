@@ -37,3 +37,5 @@ Search Console data is still missing, so nothing here is based on traffic or ran
 2. A before and after crawl of the five URLs (status, title, description, canonical, H1).
 3. Confirmed DNS and email records. Mailboxes (hello@, riverside@ and so on) are cited by school websites, so they must not change.
 4. CASS decisions on conflicts C1 to C8.
+
+**Update (30 Nov 2026, client email):** the live site's "We're Hiring" form is not carried over. This site is for customers only, so it has no recruitment or training content.

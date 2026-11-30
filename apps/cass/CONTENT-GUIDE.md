@@ -7,12 +7,13 @@ There is no admin area and no CMS. Everything a person is likely to change lives
 | Opening times, service names, schools covered, venues, addresses, phone numbers, managers | `facts/business.yaml` under `cass.directory` (owned by the technical lead) | One register for the whole site. Each value has a status and a source. Change the status to `verified` only when CASS has confirmed it |
 | School collection wording, the journey steps, the Life at CASS intro, the Grow family wording, the snack and registration answers | `src/data/local-facts.json` | Each entry is `{ value, status, source }`. Start as `unverified`. Set `verified` only once CASS has confirmed it. `null` with `missing` means "to be supplied" and shows a marked gap |
 | Opening times, per service options, registered capacities, walking buses, the offer wording, the history and the Care Inspectorate introduction | `src/data/local-facts.json` (`hours`, `svc.<service>`, `school_run`, `offer`, `trust`) | Client supplied from the family handbook on 30 Nov 2026 and marked unconfirmed until checked against official records. `svc.<id>.offers` wins over the register's list, so a service only shows the options it runs |
-| Charges and the dates they apply from | `src/data/pricing.json` | Two columns, current and revised (from January 2027). Every amount starts as a gap. See Pricing below |
+| Charges and the dates they apply from | `src/data/pricing.json` or the private build setting | Two columns, current and January increase (from January 2027). Every amount starts as a gap. See Pricing below |
 | The six manager profiles | `src/data/managers.json` | name, role, intro, photo and approver per service. See Managers below |
 | Care Inspectorate report links | `src/data/inspections.json` | One row per service. See Care Inspectorate below |
 | Photographs | `src/data/photos.json` | See below |
 | Links to Grow Childcare and Wedding Crèche Scotland | `src/data/family.json` | `href` is the protected preview address for now. Change it when a domain is confirmed. `null` shows "address to be confirmed" and no link |
-| Which mailbox an enquiry goes to | `facts/routing.yaml` (technical lead) | The service chosen in the form picks the mailbox. Sending is simulated until the owner says otherwise |
+| Which mailbox an enquiry goes to | `src/data/enquiry-routing.json` (general enquiries) and `facts/routing.yaml` (each service, technical lead) | The service chosen in the form picks the mailbox. General enquiries go to hello@growchildcare.co.uk. Sending is simulated until the owner says otherwise. See Enquiry routing below |
+| The team and how the service runs | `src/data/team.json` | One entry per role from the Family Handbook, in your own words. Do not copy the handbook into the repository |
 
 ## Photographs
 
@@ -25,9 +26,39 @@ Each slot in `photos.json` is one frame on the page. A frame is a clearly marked
 
 Borders, cream surrounds, proportions and captions are set in one place (`src/components/Photo.astro` and `.photo*` in `site.css`), so every frame looks the same. Frames do not round, cast shadows or animate.
 
-## Pricing
+## Pricing (editable, with the dates they apply from)
 
-`pricing.json` holds one cell per session type and period (`current`, `revised`). Each cell is a fact: set `value` to the amount as it should read (including the pound sign), set `status` to `unverified` until CASS has signed it off and then `verified`, and fill `source`. The effective dates are in `periods` (`revised` is January 2027, unconfirmed). Rename a row label or add a row by copying an existing one. **The repository is public, so enter amounts only once the owner has approved publishing them.** A production build stops while any shown amount is not verified.
+`src/data/pricing.json` holds the five session types and two columns: **Current charges** and **January increase** (the effective date, "January 2027", is in `periods`). Every amount starts empty and shows as "to be supplied" on the prices page in all three versions. **Real prices are not in this repository.**
+
+### How to update prices later, step by step (free)
+
+There are two free ways. Pick one.
+
+**A. Keep the amounts out of the repository (recommended until the owner approves publishing them).**
+1. Write the amounts in a small piece of text, for example `{"rows":{"breakfast":{"current":"£0.00","revised":"£0.00"}},"effective":{"current":"1 September 2026"}}` (use the real figures; row names are `breakfast`, `after_school`, `holiday_short`, `holiday_full_term`, `holiday_full_non_term`; periods are `current` and `revised`).
+2. Put it in the private build setting `CASS_PRICING_JSON` on the existing preview project. Nothing is written to any file in the repository.
+3. Rebuild. Each amount shows "unconfirmed" until it is given a source and status `verified` (a value can be `{ "value": "£0.00", "status": "verified", "source": "Signed off by CASS on 1 Dec" }`).
+4. A mistake (an unknown row, an unknown period, bad JSON) stops the build with a plain message and changes nothing.
+
+**B. Edit the file (only once the owner has approved publishing prices in the public repository).**
+1. Sign in to GitHub, open `apps/cass/src/data/pricing.json` and press the pencil icon (Edit this file).
+2. Set `approvedForRepo` to `true`. Then for each price set `value` (for example `"£0.00"`), `status` (`unverified` until signed off, then `verified`) and `source` (who supplied it and when).
+3. Commit. The build checks every cell and stops with a plain message if something is wrong (a value with status `missing`, a missing source, amounts with `approvedForRepo` still `false`).
+
+### Login options and cost (nothing paid has been built)
+
+| Option | Cost | What it means |
+|---|---|---|
+| GitHub Free account, added as a collaborator on the public repository | **£0 / $0** | Edit the file in the browser as in B. GitHub's free plan allows unlimited collaborators on public repositories. The cheapest real login. Amounts typed here are public |
+| The private build setting (A) | **£0** | No login for Lesley: the owner or the lead sets the value. Amounts never appear in the repository. Vercel's Hobby plan is free for one user. A second person logging in to Vercel needs a Pro seat: $20 per month platform fee (includes one deploying seat) and $20 per month for each extra seat |
+| TinaCMS Cloud | $0 for up to 2 users, then $24 per project per month | Forms instead of raw JSON, but it needs building and connecting: not built |
+| Decap CMS | $0 for the software | Needs a small login service for GitHub (a separate serverless function): not built |
+
+Costs are from the suppliers' public pricing pages and can change: check before relying on them.
+
+## Enquiry routing (simulated, ready to switch on)
+
+`src/data/enquiry-routing.json` says where general enquiries go (`hello@growchildcare.co.uk`, unconfirmed). Each service enquiry goes to that service's own mailbox from the facts register. This site is for customers, so there is **no recruitment, HR or training route**. The form validates (name, email, message length), shows a simulated success naming where the enquiry would go, and shows a clear "nothing was sent" message if anything unexpected fails. **Nothing is ever sent.** The `delivery` block lists the sending settings still to be supplied (host, port, secure, from address and name); the user name and password are never written in the repository but set as private settings (`SMTP_USER`, `SMTP_PASS`) when sending is switched on. The build refuses any mode other than `simulated`. Switching on is a separate piece of work for the technical lead; the steps are in the file.
 
 ## Managers
 

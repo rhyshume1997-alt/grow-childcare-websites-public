@@ -3,6 +3,9 @@
 // It is also the whole of the staff content when scripting is off. Placeholders only: no real names or photographs.
 import CassFact from './CassFact.astro';
 import { SERVICE_IDS, fact, telHref, profileOf } from '../lib/cass';
+import teamData from '../data/team.json';
+const roleIds = Object.keys(teamData.roles);
+const roleTitle = (id: string) => (teamData.roles as Record<string, { title: string }>)[id].title;
 const rows = SERVICE_IDS.map((id) => ({
   id,
   service: String(fact(`cass.directory.services.${id}.name`).value),
@@ -13,6 +16,11 @@ const rows = SERVICE_IDS.map((id) => ({
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 ---
+<dl class="roles" data-team-roles>
+  {roleIds.map((id) => (
+    <div><dt>{roleTitle(id)}</dt><dd><CassFact path={`team.roles.${id}.description`} variant="inline" /></dd></div>
+  ))}
+</dl>
 <ul class="plain manager-list" data-managers>
   {rows.map((r) => (
     <li>

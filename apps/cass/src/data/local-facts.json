@@ -300,9 +300,14 @@
    "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
   },
   "ci_intro": {
-   "value": "Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.",
+   "value": "Our services are registered with the Care Inspectorate, which inspects them. We don't use review widgets or star ratings. The inspection reports are the public record of the quality of our care, and you can read them on the Care Inspectorate website.",
    "status": "unverified",
    "source": "Client request for a Care Inspectorate section. Registration must be checked against the official register before publication."
+  },
+  "company": {
+   "value": "Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.",
+   "status": "unverified",
+   "source": "Client email, 30 Nov 2026. To be checked against Companies House before publication."
   }
  },
  "home": {

@@ -13,18 +13,18 @@ Fonts and palette are **proposals, not client approved.** The owner supplied the
 
   | Colour | Hex | Used for | Contrast |
   |---|---|---|---|
-  | Warm linen | `#f5f1e7` | Page and the "parents" and "recruitment" bands | n/a |
+  | Warm linen | `#f5f1e7` | Page and the "parents" band | n/a |
   | Paper (a lighter linen) | `#fbf9f4` | Services, contact and cards, so not every section is the same cream | n/a |
   | Light fern | `#dde3cb` | Offer, managers and lanyard bands, the finder's list | n/a |
   | Muted olive | `#6c805b` | Rules, straps, badge tops, large type. **Not small text** | 3.8 on linen, 3.3 on fern |
-  | Soft terracotta | `#b87560` | The recruitment band's top border, badge tops, large accents. **Not small text** | 3.2 on linen, 2.8 on fern |
-  | Deep forest | `#263f35` | Headings, buttons, the recruitment band, the footer | 10.1 on linen, 8.6 on fern |
+  | Soft terracotta | `#b87560` | Badge tops, large accents. **Not small text** | 3.2 on linen, 2.8 on fern |
+  | Deep forest | `#263f35` | Headings, buttons, the footer | 10.1 on linen, 8.6 on fern |
   | Ink | `#1f2d27` | Body text | 12.7 on linen |
   | Olive text | `#4c5f3c` | Links and small olive accents | 6.2 on linen, 5.3 on fern |
   | Terracotta text | `#8a4a37` | Draft marks, errors, the current page underline | 6.0 on linen, 5.2 on fern |
 
   The owner's olive and terracotta fail the 4.5 ratio for small text on every background, so each has a darker text-safe shade of the same hue, and the owner's exact colours go where contrast is not about reading: fills, rules, badge tops and large type. Linen on forest is 10.1. Olive and terracotta are never used for text on forest (2.6 and 3.1).
-- **Section rhythm:** home is linen (hero), paper (Services we cover), fern (the school day), linen (What we offer), fern (managers), paper (Life at CASS), linen (Parent information), forest (recruitment, terracotta top border), fern (Part of the Grow family), paper (contact), forest-deep footer. The inner pages alternate in the same way.
+- **Section rhythm:** home is linen (hero), paper (Services we cover), fern (the school day), linen (What we offer), fern (managers), paper (Life at CASS), linen (Parent information), fern (Part of the Grow family), paper (contact), forest-deep footer. The inner pages alternate in the same way.
 - **Type: Fraunces for headings, Source Serif 4 for body, navigation and service information.** Both are SIL OFL 1.1 and self-hosted (58 KB and 51 KB, latin subset; Fraunces has its weight axis limited to 400 to 600, see ASSET-LICENCES.md), and are recorded in `ASSET-LICENCES.md` and `THIRD-PARTY-NOTICES.md`. The choice came from a private comparison on real headings, paragraphs, service information and buttons, at 760 and 320 wide (`evidence/font-comparison/`), of Fraunces, Newsreader, Crimson Pro and Source Serif 4:
   - **Fraunces** (optical size build, SOFT 0, WONK 0, weight 450 to 500) has the most personal letterforms: a slightly soft, old-style hand that reads as a person, not a template. Restrained settings, so it is not playful or rounded. Chosen for headings.
   - **Newsreader** (the first revision's choice) is good but the most generic editorial serif of the four, and looked like a newspaper at large sizes in its optical size build.
@@ -176,3 +176,7 @@ Every business fact renders through `CassFact.astro`, which reads the one regist
 
 One form on `/` and `/contact-us`. The service picks the simulated route from `facts/routing.yaml` (six services, holiday club, working with us, general). `?service=` preselects. No file field, no child details, no medical or support fields. Nothing is sent or stored, and no follow-up exists. The Famly form stays linked.
 
+
+## Customers only (client email, 30 Nov 2026)
+
+The site is for customers. The "Work with us" section, the recruitment and training routes, the HR mailbox and the "We're hiring" line were removed from all three versions, and a test scans every built page for staff or recruitment wording. The service managers stay as the customer's first point of contact (contact list, role line, badges), and the team and how the service runs live in `src/data/team.json`.

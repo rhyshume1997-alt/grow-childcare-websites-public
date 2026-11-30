@@ -98,7 +98,7 @@ Risk to weigh: the live site ranks first for several local searches (a one day s
 ## Decisions for the reviewer
 
 1. Is "Familiar faces, happy afternoons." the headline, with "Childcare that fits around family life." as the supporting line?
-2. Is "Working with us" (the route label in the form) the right name for recruitment?
+2. (Closed: the site is customers only and has no recruitment route.)
 3. The FAQ has six questions. Which are genuine questions parents ask? (Only genuine ones are kept. FAQ markup is not output until the answers are verified.)
 4. Should the managers be introduced by first name only, with a role and a short line? (Needs consent.)
 5. The preview shows a legend and tags. Should the final site use any visible "last checked" wording? (Probably not. Verified facts show no mark.)
