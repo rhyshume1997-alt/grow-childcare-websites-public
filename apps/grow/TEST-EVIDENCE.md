@@ -170,3 +170,6 @@ Not done (people-only): the preview websites were not opened from here (they nee
 | Lighthouse 13.6.0 (lab) | see `evidence/lighthouse/summary.json` |
 
 Evidence: first-screen shots and full-page screenshots of every page at 1440 and 390 (`evidence/screenshots/page-<page>-desktop-1440.jpg` and `page-<page>-mobile-390.jpg`), the scroll recording and the link check (`evidence/recordings/`, `evidence/links-check.json`). Not done (people-only): screen readers, a real phone, Firefox and Safari, and the preview websites themselves (sign-in needed).
+
+## Revision 8: client-safe provenance
+Grow app tests 232 of 232 (eight new: built-output scan for internal provenance, hover notes are client-safe, the label rule, comments and attributes on the home page). Unit 31 of 31, `pnpm check` 17 of 17, shared e2e 120 of 120. The Impeccable gate result for this commit is in `evidence/gate-run-2026-11-30-revision-8.txt`.

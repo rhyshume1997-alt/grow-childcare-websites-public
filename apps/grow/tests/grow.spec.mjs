@@ -7,6 +7,10 @@ import { ENQUIRY_ROUTES, ROUTE_OPTIONS, ROUTING_TABLE, RECIPIENTS } from '../src
 import { simulateEnquiry } from '@grow/enquiry';
 import { TEAM } from '../src/data/team.mjs';
 import { VACANCIES } from '../src/data/careers.mjs';
+import { clientSourceLabel } from '../lib/client-labels.mjs';
+import fs from 'node:fs';
+import nodePath from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { growth, sprig } from '../lib/botanical.mjs';
 import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
@@ -724,5 +728,40 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
   });
   test('?topic=recruitment, training and professional open the form on that route (the links from the pages)', async ({ page }) => {
     for (const k of ['recruitment', 'training', 'professional']) { await page.goto(`/contact?topic=${k}`); const form = page.locator('form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form.getByLabel(/what is your enquiry about/i)).toHaveValue(k); }
+  });
+});
+
+test.describe('nothing internal reaches the client (built output scan)', () => {
+  const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]));
+  // Provenance and working vocabulary that must never be client-visible: the owner, briefs, builders, the source pack, the lead, Rhys,
+  // file names, fact paths, conflict and decision IDs, discovery notes. (The verb "lead", as in "the people who lead Grow", is fine.)
+  const INTERNAL = /\b(owner|brief|builder|source pack|project lead|lead session|technical lead|Rhys|discovery|session_[0-9A-Za-z]+)\b|\.(md|yaml|yml)\b|\[(grow|client|cass|wedding)\.[a-z_.]+\]|\b(C[0-9]{1,2}|X[0-9]{1,2}|D-[0-9]{2,3})\b|Not stated on any live site|source pack|Grow builder/;
+  test('the built pages, sitemap, robots and svg contain none of it: visible text, attributes (title, aria, alt, data), and HTML comments', () => {
+    const files = walk(DIST).filter((f) => /\.(html|xml|txt|svg|json)$/.test(f));
+    expect(files.length).toBeGreaterThan(10);
+    const hits = [];
+    for (const f of files) {
+      const text = fs.readFileSync(f, 'utf8');
+      const m = text.match(INTERNAL); if (m) hits.push(`${nodePath.relative(DIST, f)}: "${m[0]}" near "${text.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ')}"`);
+    }
+    expect(hits).toEqual([]);
+  });
+  test('every hover note on a flagged fact is client-safe wording', async ({ page }) => {
+    for (const route of ['/', '/about', '/contact']) {
+      await page.goto(route);
+      const titles = await page.locator('.fact-flag[title]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('title')))]);
+      expect(titles.length, route).toBeGreaterThan(0);
+      for (const t of titles) expect(['Not supplied yet. Please provide this.', 'Taken from your current website. Please confirm it is still correct.', 'Draft wording for your approval.', 'Your current website gives different answers. Please confirm which is right.'], `${route}: "${t}"`).toContain(t);
+    }
+  });
+  test('the label rule: unsupported or internal sources never come through', () => {
+    for (const src of ['owner brief, subject to approval', 'source pack Rev 1, Grow builder.md', 'live site says 7.30am. Conflict C1.', 'SEO research 28 Nov 2026']) expect(clientSourceLabel({ status: 'proposed', source: src })).toMatch(/^(Draft wording for your approval\.|Taken from your current website\. Please confirm it is still correct\.)$/);
+    expect(clientSourceLabel({ status: 'missing', source: null })).toMatch(/Not supplied/); expect(clientSourceLabel({ status: 'conflict', source: 'x' })).toMatch(/different answers/);
+  });
+  test('the plant labels, data attributes and comments are client-safe too (the home page, source order)', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    for (const m of html.matchAll(/<!--([\s\S]*?)-->/g)) expect(m[1].trim(), 'HTML comment').toMatch(/^(astro:[a-z-]+|\s*)$/);
+    expect(html).not.toMatch(INTERNAL);
   });
 });
