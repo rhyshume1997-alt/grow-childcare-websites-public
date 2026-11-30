@@ -765,3 +765,16 @@ test.describe('nothing internal reaches the client (built output scan)', () => {
     expect(html).not.toMatch(INTERNAL);
   });
 });
+
+test.describe('a missing headline fact cannot push the page sideways', () => {
+  for (const [w, h] of [[360, 800], [390, 844], [768, 1024]]) for (const placeholder of ['[grow.offer_direction] (Missing, to be supplied)', 'To be supplied (Missing, to be supplied)']) {
+    test(`home at ${w}: the h1 wraps with the placeholder "${placeholder.slice(0, 24)}…"`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303/');
+      await page.evaluate((t) => { const f = document.querySelector('h1 .fact'); f.firstChild.textContent = t.split(' (')[0]; f.querySelector('.fact-flag').textContent = ' (' + t.split(' (')[1]; }, placeholder);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 'sideways overflow in px').toBeLessThanOrEqual(0);
+      const b = await page.locator('h1').boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w);
+      await ctx.close();
+    });
+  }
+});

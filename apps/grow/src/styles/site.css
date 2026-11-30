@@ -395,3 +395,7 @@ form.enquiry button { line-height: 1.4; }
   .hero .work-routes { margin-top: 0.7rem; }
   .family-routes { margin-top: 0.5rem; }
 }
+
+/* A fact that is missing or hidden shows a short placeholder; if it is ever long, let it wrap instead of pushing the page sideways */
+.fact, .fact-flag { overflow-wrap: anywhere; }
+h1 .fact-flag { max-width: 100%; white-space: normal; }

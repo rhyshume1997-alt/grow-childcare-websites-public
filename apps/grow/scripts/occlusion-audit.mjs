@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(here, '../../..');
 export async function occlusion(page) {
   // only the painted shapes become hit-testable (not the svg boxes), and stem lines are drawn 3px wide so a near miss counts
-  await page.addStyleTag({ content: '.spine path, .spine circle, .spine ellipse, .hp-svg path, .hp-svg circle, .hp-svg text { pointer-events: visiblePainted !important; } .spine path.stem, .hp-svg path.hp-stem { stroke-width: 3px !important; }' });
+  // A constructable stylesheet (not addStyleTag) so the audit also runs under a strict style-src CSP.
+  await page.evaluate((css) => { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]; },
+    '.spine path, .spine circle, .spine ellipse, .hp-svg path, .hp-svg circle, .hp-svg text { pointer-events: visiblePainted !important; } .spine path.stem, .hp-svg path.hp-stem { stroke-width: 3px !important; }');
   return page.evaluate(() => {
     const out = [];
     const desc = (e) => { const c = e.getAttribute('class'); const g = e.closest('.hp-g, .stem-g'); const gc = g ? (g.getAttribute('class') || '').replace(/\s+/g, '.') + (g.dataset.svc ? `[${g.dataset.svc}]` : '') : ''; const wd = e.closest('.hp-word'); return (e.tagName.toLowerCase() + (c ? '.' + c.trim().split(/\s+/).join('.') : '') + (wd ? ` (word leaf: ${wd.textContent.trim()})` : gc ? ` in ${gc}` : '')).slice(0, 110); };
