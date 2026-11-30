@@ -3,10 +3,12 @@
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
 import Thistle from '../components/Thistle.astro';
+import { familyLinks } from '../lib/family';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
 const site = getSite(SITE_KEY);
+const [grow, cass] = familyLinks();
 const provider = { '@type': 'Organization', name: site.name };
 ---
 <Base path="/our-childcare" title="Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland"
@@ -130,6 +132,7 @@ const provider = { '@type': 'Organization', name: site.name };
         <h2 class="section-title" id="coverage-title">Where we work</h2>
         <p>Our service area is being confirmed: <Fact path="wedding_creche.service_area" placeholder="area to be supplied" /></p>
         <p>Planning another kind of celebration? <a href="/enquire">Tell us about it</a> and we'll let you know if we can help.</p>
+        <p data-verify="How Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related (client to confirm)">Looking for childcare beyond a wedding? We're part of the Grow family, alongside <a href={grow.href} data-cross-site="grow">{grow.name}</a> and <a href={cass.href} data-cross-site="cass">{cass.name}</a> (a proposed relationship, still to be confirmed).</p>
       </div>
       <div id="costs">
         <h2 class="section-title" id="pricing-title">How much does wedding childcare cost?</h2>

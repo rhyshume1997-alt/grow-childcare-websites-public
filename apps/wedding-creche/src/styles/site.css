@@ -1315,11 +1315,10 @@ select.input {
 
 /* ---------- Reduced motion: keep everything, drop the movement ---------- */
 @media (prefers-reduced-motion: reduce) {
+  /* No motion at all, rather than 1ms of it: nothing animates, so nothing can be caught mid-change */
   *, *::before, *::after {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
-    transition-delay: 0ms !important;
+    animation: none !important;
+    transition: none !important;
   }
   .seat:hover, .seat[aria-selected="true"], .print:hover { transform: rotate(var(--r, 0deg)); }
 }
@@ -2493,7 +2492,6 @@ html:not(.js) .tp-moment { cursor: default; }
   position: relative; justify-self: center; width: min(24rem, 100%); margin: 0;
   padding: 1.6rem 1.75rem 1.5rem; transform: rotate(-1deg);
   background-color: var(--card);
-  background-image: repeating-linear-gradient(180deg, transparent 0 1.95rem, rgb(201 159 138 / 0.22) 1.95rem 2rem), var(--paper-grain);
   background-position: 0 0.4rem;
   box-shadow: 0 2px 3px rgb(73 59 53 / 0.12), 0 20px 30px -18px rgb(73 59 53 / 0.45);
 }
@@ -2524,3 +2522,71 @@ html:not(.js) .tp-moment { cursor: default; }
 }
 .rsvp-page .form-head h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.2rem, 1.7rem + 2vw, 3.2rem); line-height: 1.1; }
 .print figcaption { font-family: var(--display); font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem); line-height: 1.35; padding-block: 0.6rem 0.7rem; }
+
+
+/* ==========================================================================
+   Design check fixes (owner, 30 Nov). Same look; the measurements below come from the design check.
+   ========================================================================== */
+
+/* Text occlusion, fixed in the layout: the opened card now rests in front of the envelope's bottom edge, below
+   the address, like a reply card propped against its envelope, so "For the little guests" stays readable */
+
+/* Hairline border with a wide shadow: these pieces of paper keep their shadow and their inner printed line,
+   and lose the outer hairline */
+.inv-card { border: 0; }
+.service-card { border: 0; }
+.placecard-link .placecard-face { border: 0; }
+/* the success card sits inside the form card, so it lifts with a drop shadow rather than a second card shadow */
+.date-card { box-shadow: none; filter: drop-shadow(0 1px 1px rgb(73 59 53 / 0.14)) drop-shadow(0 8px 10px rgb(73 59 53 / 0.14)); }
+
+/* Tight line height on text that wraps: at least 1.3 */
+.who-list dt { line-height: 1.35; }
+.guestbook-title { font-size: 1.6rem; line-height: 2rem; }
+.tp-couple { line-height: 1.3; }
+.tp-little-title, .otd-title, .thanks .date-card-title, .menu-title { line-height: 1.25; }
+
+/* Cramped padding: the review flags and the date line get room inside their edges */
+.fact-flag { padding: 0.35rem 0.65rem; line-height: 1.45; }
+.placecard-name .fact-flag { padding-block: 0.35rem; }
+.date-card-date { padding-top: 0.8rem; }
+
+/* Line length: keep running text under about 75 characters at every width */
+.faq-body p, .steps-plain .order-printed p, .booklet-page .order-printed p, .rsvp-form .hint, .form-foot p,
+.legal p, .legal li, .team-grid .prose p, .tp-note dd, .tp-note-lede, .who-list dd { max-width: 34em; }
+.intro-grid .prose p { max-width: 28em; }
+@media (max-width: 74.99rem) { .tp-notes { width: min(31rem, 100%); } }
+.fact-flag { padding: 0.5rem 0.7rem; }
+.placecard-name .fact-flag { padding-block: 0.5rem; }
+.tp-couple .script { line-height: 1.3; }
+.date-card-date { padding-inline: 0.5rem; }
+.booklet-cover-title, .booklet-cover-title .script { line-height: 1.3; }
+/* EB Garamond sets narrow: 29em is about 75 characters */
+.faq-body p, .steps-plain .order-printed p, .booklet-page .order-printed p, .rsvp-form .hint, .form-foot p,
+.legal p, .legal li, .team-grid .prose p, .tp-note dd, .tp-note-lede, .who-list dd { max-width: 29em; }
+
+/* Part of the Grow family: a small printed family tree on the page itself, botanical branches joining the names */
+.family-tree { position: relative; max-width: 46rem; margin: 1.25rem auto 0; }
+.family-branches { position: absolute; left: 12%; right: 12%; top: 3.6rem; width: 76%; height: 6.5rem; color: var(--sage); }
+.family-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; row-gap: 7rem; text-align: center; position: relative; }
+.family-names li { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.family-root { grid-column: 1 / -1; }
+.family-name { font-family: var(--display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.3; color: var(--ink); }
+.family-names a { text-decoration: underline; text-decoration-color: var(--rose); text-underline-offset: 0.25em; text-decoration-thickness: 1px; padding: 0.35rem 0.5rem; }
+.family-names a:hover .family-name { color: var(--rose-ink); }
+.family-role { font-style: italic; font-size: 1rem; color: var(--ink-soft); }
+.family-here .family-name { color: var(--rose-ink); }
+.family-note { margin: 2.25rem auto 0; max-width: 29em; text-align: center; font-size: 0.98rem; font-style: italic; color: var(--ink-soft); }
+@media (max-width: 39.99rem) {
+  .family-branches { display: none; }
+  .family-names { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .family-names li + li { padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+}
+
+/* Footer: the Grow family, with the relationship marked as proposed */
+.footer-family-note { margin: 0.4rem 0 0.9rem; font-size: 0.95rem; font-style: italic; opacity: 0.85; }
+.family-branches { top: 5.4rem; height: 6rem; }
+.family-names { row-gap: 7.5rem; }
+.family-here .family-name { padding: 0.35rem 0.5rem; }
+
+.invitation[data-state="open"] .inv-card,
+.invitation[data-state="closing"] .inv-card { margin-top: calc(var(--eh) * -0.06); }

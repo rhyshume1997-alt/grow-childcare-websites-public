@@ -1,0 +1,42 @@
+---
+// Part of the Grow family: how Wedding Crèche Scotland sits beside its sister services, drawn as a small printed
+// family tree in this site's own style (not a shared navigation). The relationship is a proposal, so it is
+// marked in the visible copy as well as through <Fact> and data-verify. Links come from src/lib/family.ts.
+import Fact from '@grow/facts/Fact.astro';
+import { familyLinks } from '../lib/family';
+const [grow, cass] = familyLinks();
+---
+<section class="section family" aria-labelledby="family-title">
+  <div class="wrap">
+    <div class="section-head centre">
+      <h2 class="section-title" id="family-title">Part of the Grow family</h2>
+      <p class="lede" data-verify="How Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related (client to confirm)">Wedding Crèche Scotland sits alongside Grow Childcare and Clarkston After School Service. If you're looking for childcare beyond the wedding day, our sister services are here too.</p>
+    </div>
+
+    <div class="family-tree">
+      <svg class="family-branches" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M300 0 C300 40 300 50 300 60 M300 60 C250 60 150 62 120 120 M300 60 C350 60 450 62 480 120" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+        <g fill="currentColor" fill-opacity=".5">
+          <ellipse cx="214" cy="66" rx="9" ry="3.6" transform="rotate(-24 214 66)" /><ellipse cx="386" cy="66" rx="9" ry="3.6" transform="rotate(24 386 66)" />
+          <ellipse cx="160" cy="86" rx="8" ry="3.2" transform="rotate(-48 160 86)" /><ellipse cx="440" cy="86" rx="8" ry="3.2" transform="rotate(48 440 86)" />
+        </g>
+      </svg>
+      <ul class="family-names">
+        <li class="family-root">
+          <a href={grow.href} data-cross-site="grow"><span class="family-name">{grow.name}</span></a>
+          <span class="family-role">The family's home</span>
+        </li>
+        <li class="family-leaf">
+          <a href={cass.href} data-cross-site="cass"><span class="family-name">{cass.name}</span></a>
+          <span class="family-role">After-school care in Clarkston</span>
+        </li>
+        <li class="family-leaf family-here">
+          <span class="family-name">Wedding Crèche Scotland</span>
+          <span class="family-role">You are here</span>
+        </li>
+      </ul>
+    </div>
+
+    <p class="family-note">Proposed relationship, still to be confirmed. Grow Childcare: <Fact path="grow.role_as_parent_brand" /></p>
+  </div>
+</section>

@@ -565,6 +565,53 @@ At Rhys's request, Pinyon Script is replaced with **Petit Formal Script**: free 
   - shared e2e (including axe contrast) 30/40 against `main`, and 40/40 with the lead's fix;
   - form widths pass; Wedding files only.
 
+## Update: design check fixes and the Grow family (30 November 2026)
+
+### Design check findings: what each was, and the fix
+I measured each finding on the pages and in the interactive states the URL scan can't reach: the opened invitation, the success card and the guest note. For that I used static snapshots of those states plus a browser audit of the same rules. Nothing was hidden, and no rule or check was disabled.
+
+| Finding | Cause | Fix |
+|---|---|---|
+| Text occluded (2) | The opened RSVP card rested over the lower half of the envelope, where "For the little guests / An invitation to talk about childcare" is printed. The layering is intentional; the overlap wasn't | The card now rests in front of the envelope's bottom edge, below the address, like a reply card propped against its envelope. The address stays readable, and the opening animation is unchanged |
+| Repeating-gradient stripes (1) | An overridden repeating-gradient rule for the guestbook's ruled lines was still in the stylesheet | Removed. The lines are a small SVG tile |
+| Hairline border with wide shadow (3, measured 4) | The opened invitation card, the "On the day" and "The plan" cards, and the place card each had an outer hairline plus a soft wide shadow | Each keeps its shadow and its inner printed line, and loses the outer hairline. The success card inside the form card now lifts with a drop shadow |
+| Tight line height (2, plus script headings) | "Whoever you are" labels, the guestbook title, the couple's names and "Order of Service" wrap with line height below 1.3 | Raised to 1.3 or more (1.25 for the script headings) |
+| Cramped padding (2) | The review flags had 3px of vertical padding inside their dashed border, and the success card's date line sat tight to its rule | Flags 8px by 11px; the date line has more room |
+| Line length (1, measured more at tablet widths) | Single-column paragraphs ran to 82 to 103 characters at 768 to 1920 (FAQ answers, steps, notes, form hints, privacy) | A 29em measure (about 75 characters in EB Garamond). Re-measured at 390 to 1920: none over 80 |
+
+**Also fixed (found while testing):** the shared reduced-motion test failed intermittently when the whole suite ran at once. The site shortened motion to 1ms rather than removing it, so a style change on load could be caught mid-transition. Reduced motion now means no animations or transitions at all. Result: 50 repeats pass, and three full runs with the lead's fix pass 40/40.
+
+**Still outstanding, by design:**
+- `cream-palette`: the brief pins the ivory.
+- Large display headings at a line height of 1.08 to 1.12: normal for display type, and readable.
+
+### Part of the Grow family
+- **Home:** a new section after the team. It's a small printed family tree with botanical branches: Grow Childcare at the top, then Clarkston After School Service and Wedding Crèche Scotland ("You are here").
+- **Footer:** "The Grow family", with both links, on every page.
+- **Our childcare:** one line in "Where we work".
+- **The relationship is marked proposed everywhere:**
+  - the visible words "proposed relationship, still to be confirmed", which stay in clean view;
+  - `grow.role_as_parent_brand` through `<Fact>` (proposed);
+  - `data-verify`.
+- **Links:**
+  - Previews go to the approved protected preview addresses (https://gcw-grow-preview.vercel.app and https://gcw-cass-preview.vercel.app).
+  - A production build uses the domains in `@grow/config`, and is blocked until they're verified (`src/lib/family.ts`).
+  - Shared request filed to move this into `@grow/config`.
+  - Clicks are tracked as `sister_link_clicked`.
+
+### Evidence
+| Check | Result |
+|---|---|
+| Unit tests | 31/31 |
+| `pnpm check` | Copy 0 errors, 0 warnings. SEO 0 failures. Safety 17/17 |
+| App tests | 40 pass, 24 skipped by design (new: Grow family links and proposed marking) |
+| Impeccable gate | 25/25, with only `cream-palette`. The detector without project config, on the pages and on the open, success and guest states: `cream-palette` only |
+| Shared end-to-end | 30/40 against `main` (the same known enquiry tests), 40/40 with the lead's fix |
+| Form widths, enquiry pathways | Pass; 12/12 |
+| Ownership | Wedding files only |
+
+New screenshots: `family-<390|1440>.jpg` and `invitation-open-propped-<390|1440>.jpg`, plus the refreshed full set.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.

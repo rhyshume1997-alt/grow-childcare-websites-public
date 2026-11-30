@@ -230,6 +230,12 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Paragraph:** Lesley's own words of welcome will go here (Missing, to be supplied) **[TO CONFIRM: Lesley's welcome, in her own words from the discovery notes, once she has approved it]**
 - **Paragraph:** Lesley
 - **Caption:** A guestbook page with a welcome from Lesley. Her photograph and wording are still to come.
+- **H2:** Part of the Grow family
+- **Paragraph:** Wedding Crèche Scotland sits alongside Grow Childcare and Clarkston After School Service. If you're looking for childcare beyond the wedding day, our sister services are here too. **[TO CONFIRM: How Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related (client to confirm)]**
+- **List item:** Grow ChildcareThe family's home
+- **List item:** Clarkston After School ServiceAfter-school care in Clarkston
+- **List item:** Wedding Crèche ScotlandYou are here
+- **Paragraph:** Proposed relationship, still to be confirmed. Grow Childcare: parent brand of CASS and Wedding Crèche Scotland(Proposed, awaiting approval)
 - **H2:** From first hello to the last dance
 - **Paragraph:** Three steps, whoever is getting in touch.
 - **List item:** Tell us about the celebrationThe date, the venue and roughly how many children are coming. If you don't know everything yet, that's fine.
@@ -323,6 +329,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **H2:** Where we work
 - **Paragraph:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **Paragraph:** Planning another kind of celebration? Tell us about it and we'll let you know if we can help.
+- **Paragraph:** Looking for childcare beyond a wedding? We're part of the Grow family, alongside Grow Childcare and Clarkston After School Service (a proposed relationship, still to be confirmed). **[TO CONFIRM: How Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related (client to confirm)]**
 - **H2:** How much does wedding childcare cost?
 - **Paragraph:** It depends on four things. Prices aren't published yet, so the plan sets out the cost for the day. **[TO CONFIRM: Whether prices are published on the new site (client decision)]**
 - **List item:** The number of children: Their ages set how many of our team you need.

@@ -4,12 +4,12 @@
 // one [data-contact-fallback] per page, sister links tracked with sister_link_clicked.
 import SeoHead from '@grow/seo/SeoHead.astro';
 import Fact from '@grow/facts/Fact.astro';
-import { crossSiteLinks } from '@grow/config';
+import { familyLinks } from '../lib/family';
 import { SITE_KEY } from '../site.mjs';
 import '../styles/site.css';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
-const links = crossSiteLinks(SITE_KEY);
+const links = familyLinks();
 const current = (href: string) => (path === href ? 'page' : undefined);
 ---
 <!doctype html>
@@ -80,12 +80,13 @@ const current = (href: string) => (path === href ? 'page' : undefined);
               <li><a href="/enquire">Enquire</a></li>
             </ul>
           </nav>
-          <div>
-            <h2>Related sites</h2>
+          <div class="footer-family">
+            <h2>The Grow family</h2>
             <ul>
-              {links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}
-              <li><a href="/privacy">Privacy notice</a></li>
+              {links.map((l) => <li><a href={l.href} data-cross-site={l.key}>{l.name}</a></li>)}
             </ul>
+            <p class="footer-family-note">A proposed relationship, still to be confirmed.</p>
+            <p><a href="/privacy">Privacy notice</a></p>
           </div>
         </div>
         <div class="footer-small">

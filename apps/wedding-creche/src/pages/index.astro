@@ -8,6 +8,7 @@ import Keepsakes from '../components/Keepsakes.astro';
 import Thistle from '../components/Thistle.astro';
 import Invitation from '../components/Invitation.astro';
 import OrderOfTheDay from '../components/OrderOfTheDay.astro';
+import GrowFamily from '../components/GrowFamily.astro';
 import { loadRouting } from '@grow/enquiry/routing';
 import { resolveForRender, displayValue } from '@grow/facts';
 import { jsonld } from '@grow/seo';
@@ -127,6 +128,8 @@ const site = getSite(SITE_KEY);
       </div>
     </div>
   </section>
+
+  <GrowFamily />
 
   <section class="section" aria-labelledby="how-title">
     <div class="wrap">

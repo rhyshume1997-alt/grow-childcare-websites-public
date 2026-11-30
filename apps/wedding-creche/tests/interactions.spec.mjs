@@ -448,3 +448,20 @@ test('invitation: a wedding guest can reply on a phone, and is told the couple o
   await expect(page.locator('[data-invitation] [data-enquiry-result]')).toContainText('check the arrangements with whoever is organising the wedding');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
+
+test('Grow family: sister links go to the approved preview addresses, and the relationship is marked proposed', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  for (const path of ['/', '/our-childcare', '/enquire']) {
+    await page.goto(path + '?view=clean'); // proposed wording must survive the clean view too
+    const footer = page.locator('.footer-family');
+    await expect(footer.locator('a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app/');
+    await expect(footer.locator('a[data-cross-site="cass"]')).toHaveAttribute('href', 'https://gcw-cass-preview.vercel.app/');
+    await expect(footer).toContainText('proposed relationship, still to be confirmed');
+  }
+  await page.goto('/');
+  const family = page.locator('.family');
+  await expect(family.locator('h2')).toHaveText('Part of the Grow family');
+  await expect(family.locator('.family-note')).toContainText('Proposed relationship, still to be confirmed');
+  await expect(family.locator('[data-fact="grow.role_as_parent_brand"]')).toHaveAttribute('data-fact-status', 'proposed');
+  await expect(family.locator('a[data-cross-site]')).toHaveCount(2);
+});
