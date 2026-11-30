@@ -3,7 +3,9 @@ import { linker } from '../../lib/versions.mjs';
 import AboutGlance from '../components/AboutGlance.astro';
 import CrossLink from '../components/CrossLink.astro';
 import Fact from '../components/Fact.astro';
+import Claim from '../components/Claim.astro';
 import { SERVICES } from '../data/services.mjs';
+import { PURPOSE, HISTORY, NAME } from '../data/company.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
@@ -15,19 +17,21 @@ const L = linker(Astro);
 <Layout path={L('/about')} title="About Grow Childcare | Our organisation" description="Who Grow Childcare is, when we began providing childcare, and how we relate to Clarkston After School Service and Wedding Crèche Scotland." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name })]}>
   <section class="page-head tone-dark"><div class="wrap">
     <h1>About Grow Childcare</h1>
-    <p class="lede">The organisation behind our childcare services, and the people who work in them. <span class="draft">Draft</span></p>
+    <p class="lede">Our company, its history and its name, and who this website is for. <span class="draft">Draft</span></p>
   </div></section>
   <section class="tone-eucalyptus"><div class="wrap split">
     <div class="prose">
-      <h2>Where we started</h2>
-      <p>We began providing childcare in <Fact path="grow.established" />, and we have grown since then. <span class="draft">Draft</span></p>
+      <h2>Our history</h2>
+      {HISTORY.map((h) => <Claim text={h.text} />)}
       <p><Fact path="grow.history_summary" /></p>
-      <h2 class="spaced">How the pieces fit together</h2>
-      <p>Grow Childcare is the organisation behind <CrossLink s={first}>{first.name}</CrossLink> and <CrossLink s={second}>{second.name}</CrossLink>{second.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}. Each has its own website for families, so a parent looking for after school care and a couple planning a wedding each go straight to the right place. <span class="draft">Draft</span></p>
-      <p>Whether these are separate companies or branches of one is still to be confirmed, so this site does not say. <span class="draft">To be confirmed</span></p>
+      <h2 class="spaced">Our name</h2>
+      <Claim text={NAME.text} />
       <h2 class="spaced">Who this website is for</h2>
-      <p>This site is for people who work with us or would like to, and for schools, childcare professionals and organisations who want to talk to us. Families looking for childcare should use the two websites above.</p>
-      <p><a href={L('/careers')}>Careers</a>, <a href={L('/training')}>training</a>, <a href={L('/team')}>our management team</a> and <a href={L('/partnerships')}>professional partnerships</a>, or <a href={L('/contact')}>get in touch</a>.</p>
+      <Claim text={PURPOSE.text} />
+      <p><a href={L('/careers')}>Careers</a>, <a href={L('/training')}>training</a>, <a href={L('/team')}>our management team</a> and <a href={L('/partnerships')}>professional enquiries</a>, or <a href={L('/contact')}>get in touch</a>.</p>
+      <h2 class="spaced">How the pieces fit together</h2>
+      <p>Families looking for childcare should use <CrossLink s={first}>{first.name}</CrossLink> or <CrossLink s={second}>{second.name}</CrossLink>{second.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}. Each has its own website. <span class="draft">Draft</span></p>
+      <p>Whether these are separate companies, branches or trading names of Grow Childcare is still to be confirmed, so this site does not say. <span class="draft">To be confirmed</span></p>
     </div>
     <AboutGlance />
   </div></section>

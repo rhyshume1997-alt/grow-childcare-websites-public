@@ -7,6 +7,8 @@ import ServiceList from '../components/ServiceList.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { SERVICES, SHARED_VALUES } from '../data/services.mjs';
 import { enquiryHref } from '../data/enquiry.mjs';
+import Claim from '../components/Claim.astro';
+import { HISTORY } from '../data/company.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
@@ -23,20 +25,23 @@ const { Layout } = Astro.props;
 const L = linker(Astro);
 const E = (k: string) => L(enquiryHref(k));
 ---
-<Layout spine path={L('/')} title="Grow Childcare | Growing with families" description="Grow Childcare is the organisation behind Clarkston After School Service and Wedding Crèche Scotland. Careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+<Layout spine path={L('/')} title="Grow Childcare | Growing with families" description="Grow Childcare is for staff, people who would like to work with us, and childcare professionals: careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
   <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
     <div class="wrap hero-stack">
       <div class="hero-copy">
         <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
-        <p class="lede">Grow Childcare is the organisation behind {first.name} and {second.name}. <span class="draft">Draft</span></p>
+        <p class="lede">For staff, people who would like to work with us, and childcare professionals. <span class="draft">Draft</span></p>
       </div>
-      <div class="hero-routes">
+      <div class="hero-work">
         <ul class="work-routes" aria-label="Working with Grow Childcare">
           <li><a class="btn" href={L('/careers')}><span>Careers at Grow</span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
           <li><a class="btn btn--ghost" href={E('professional')}><span>Professional enquiries</span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
         </ul>
+      </div>
+      <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
+      <div class="hero-family">
         <div class="family-routes">
           <p id="family-routes-h">Looking for childcare for your family?</p>
           <ul class="routes" aria-labelledby="family-routes-h">
@@ -47,19 +52,28 @@ const E = (k: string) => L(enquiryHref(k));
           </ul>
         </div>
       </div>
-      <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
     </div>
   </section>
 
   <section class="services-head" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="services-h">One organisation, two services</h2>
-        <p>We began providing childcare in <Fact path="grow.established" />, and we now run two services, each with its own website for families.</p>
+        <h2 id="services-h">For families</h2>
+        <p>Clarkston After School Service and Wedding Crèche Scotland are exclusively for customers, and each has its own website. This site only points you to them.</p>
       </div>
     </div>
   </section>
   <ServiceList />
+
+  <section aria-labelledby="org-h">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="org-h">About Grow Childcare</h2>
+        {HISTORY.slice(0, 2).map((h) => <Claim text={h.text} />)}
+        <p><a href={L('/about')}>Our history, our name and who this website is for</a></p>
+      </div>
+    </div>
+  </section>
 
   <section class="tone-eucalyptus" aria-labelledby="work-h">
     <div class="wrap">

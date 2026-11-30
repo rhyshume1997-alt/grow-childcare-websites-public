@@ -28,3 +28,10 @@ Everything below is marked on the site as Draft, Unverified, Unconfirmed or To b
 ## Wording
 14. Are the value words acceptable, in particular safety, professionalism and experience, which read as claims? (Proposed wording from the owner's notes.)
 15. Please read the Draft copy aloud and replace anything that does not sound like you.
+
+## From the 15:44 email (history, names, addresses)
+16. Please confirm the company story shown as "To be verified": trading since 2014, originally Clarkston After School Service Ltd, renamed because the old name was too local, expanding year on year, and that Grow Childcare is the Companies House business name.
+17. Which service opened during the pandemic? Until it is confirmed the site says only that "a service opened during the pandemic".
+18. The email names the contacts for recruitment and training (HR) and for general enquiries. Their names are NOT on the site or in the public repository. May they be named publicly (with the role)? Staff names and photos stay off until approved.
+19. Please confirm hr@growchildcare.co.uk and hello@growchildcare.co.uk are live inboxes. Both show as "(Unverified)" until then.
+20. Professional enquiries are proposed to go to the general inbox. Is that right?

@@ -7,10 +7,10 @@ import { SERVICES } from '../data/services.mjs';
 const { Layout } = Astro.props;
 const L = linker(Astro);
 ---
-<Layout spine path={L('/our-services')} title="Our services | Grow Childcare" description="Find the right Grow Childcare service: after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+<Layout spine path={L('/our-services')} title="For families | Grow Childcare" description="Looking for childcare for your family? Clarkston After School Service and Wedding Crèche Scotland have their own websites." jsonLd={[jsonld.webSite(SITE_KEY)]}>
   <section class="page-head tone-dark" data-spine-start><div class="wrap">
-    <h1>Find the right service</h1>
-    <p class="lede">Each service has its own website. Choose the one that fits.</p>
+    <h1>Childcare for your family</h1>
+    <p class="lede">Clarkston After School Service and Wedding Crèche Scotland are for families and have their own websites. Choose the one that fits. <span class="draft">Draft</span></p>
   </div></section>
   <ServiceList level="h2" />
   <section><div class="wrap"><div class="prose">

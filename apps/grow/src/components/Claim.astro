@@ -1,0 +1,7 @@
+---
+// A statement the client has supplied but we have not yet verified: shown with a visible "To be verified" flag.
+import { CLAIM_FLAG, CLAIM_NOTE } from '../data/company.mjs';
+interface Props { text: string; as?: 'p' | 'li' | 'span' }
+const { text, as: Tag = 'p' } = Astro.props;
+---
+<Tag class="claim" data-claim>{text} <span class="draft" title={CLAIM_NOTE}>{CLAIM_FLAG}</span></Tag>

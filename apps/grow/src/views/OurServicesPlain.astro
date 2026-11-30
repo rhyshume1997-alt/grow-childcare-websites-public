@@ -6,12 +6,12 @@ import { linker } from '../../lib/versions.mjs';
 const { Layout } = Astro.props;
 const L = linker(Astro);
 ---
-<Layout path={L('/our-services')} title="Our services | Grow Childcare" description="Find the right Grow Childcare service: after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+<Layout path={L('/our-services')} title="For families | Grow Childcare" description="Looking for childcare for your family? Clarkston After School Service and Wedding Crèche Scotland have their own websites." jsonLd={[jsonld.webSite(SITE_KEY)]}>
   <section class="page-head"><div class="wrap">
-    <h1>Find the right service</h1>
-    <p class="lede">Each service has its own website. Choose the one that fits.</p>
+    <h1>Childcare for your family</h1>
+    <p class="lede">Clarkston After School Service and Wedding Crèche Scotland are for families and have their own websites. Choose the one that fits. <span class="draft">Draft</span></p>
   </div></section>
-  <section aria-labelledby="biz-h"><div class="wrap"><h2 id="biz-h" class="sr-only">Our two businesses</h2><BusinessList level="h3" /></div></section>
+  <section aria-labelledby="biz-h"><div class="wrap"><h2 id="biz-h" class="sr-only">Clarkston After School Service and Wedding Crèche Scotland</h2><BusinessList level="h3" /></div></section>
   <section><div class="wrap"><div class="prose">
     <h2>Not sure which one you need?</h2>
     <p>That's fine. <a href={L('/contact#enquire')}>Send us a message</a> and we'll point you the right way.</p>

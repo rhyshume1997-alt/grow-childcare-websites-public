@@ -1,0 +1,8 @@
+---
+// An inbox shown as a working mailto link, flagged because the address is client-supplied and not yet verified.
+import { RECIPIENTS } from '../data/enquiry.mjs';
+interface Props { team: 'office-administration' | 'hr' }
+const { team } = Astro.props;
+const r = RECIPIENTS[team];
+---
+<span class="fact" data-inbox={team} data-fact-status={r.status}><a href={`mailto:${r.inbox}`} data-contact="mail">{r.inbox}</a><span class="fact-flag" title="From the client's email. Still to be verified."> (Unverified)</span></span>

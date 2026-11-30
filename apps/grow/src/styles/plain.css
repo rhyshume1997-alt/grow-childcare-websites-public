@@ -48,6 +48,8 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: 4px; 
 @media (min-width: 46rem) { .quick-businesses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .quick-businesses li { display: grid; gap: 0.3rem; align-content: start; }
 .quick-businesses .button { width: 100%; font-size: 1.25rem; }
+.quick-families { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.6rem; }
+.family-link { font-weight: 700; font-size: 1.1rem; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0; }
 .quick-touch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.8rem; }
 .touch-line { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
 .quick-more { padding-top: 0.5rem; border-top: 1px solid var(--rule); }

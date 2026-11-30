@@ -5,7 +5,9 @@ import { SITE_KEY } from '../site.mjs';
 import { SERVICES } from '../data/services.mjs';
 import { VACANCIES, CAREER_AREAS } from '../data/careers.mjs';
 import { approvedVacancies, vacanciesHtml } from '../../lib/vacancies.mjs';
-import { enquiryHref } from '../data/enquiry.mjs';
+import { enquiryHref, ROUTING_TABLE } from '../data/enquiry.mjs';
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import InboxLink from '../components/InboxLink.astro';
 const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
 const open = approvedVacancies(VACANCIES);
@@ -45,9 +47,20 @@ const E = (k: string) => L(enquiryHref(k));
         <div class="empty-state" data-no-vacancies>
           <p>We do not have any vacancies listed at the moment.</p>
           <p>If you would like us to keep you in mind, send us a general expression of interest and tell us a little about what you are looking for. <span class="draft">Draft</span></p>
-          <p><a class="btn" href={E('recruitment')}><span>Send an expression of interest</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></p>
+          <p><a class="btn" href="#register"><span>Register your interest</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></p>
         </div>
       )}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="register-h" id="register">
+    <div class="wrap contact-grid">
+      <div class="section-head">
+        <h2 id="register-h">Register your interest</h2>
+        <p>If you would like us to keep you in mind, tell us who you are and what you are interested in. Your message goes to HR. <span class="draft">Draft</span></p>
+        <p class="small">This is a simulation for now: nothing is sent or saved. You can also email HR at <InboxLink team="hr" />.</p>
+      </div>
+      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" />
     </div>
   </section>
 

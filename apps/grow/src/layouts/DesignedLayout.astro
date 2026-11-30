@@ -27,7 +27,7 @@ const L = linker(Astro);
 const vLabel = VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label;
 const seoTitle = vLabel ? `${title} · ${vLabel}` : title;
 const seoDescription = vLabel ? `${description} [${vLabel}]` : description;
-const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
+const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'For families'], ['/contact', 'Contact']];
 const here = path.replace(/\/$/, '') || '/';
 const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
 ---
@@ -79,7 +79,7 @@ const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
           </ul>
         </section>
         <section aria-labelledby="foot-services">
-          <h2 id="foot-services" class="foot-h">Our services</h2>
+          <h2 id="foot-services" class="foot-h">For families</h2>
           <ul class="foot-biz">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
           <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
         </section>

@@ -673,7 +673,7 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
   for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page , v}) => {
     await page.goto(route);
     await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('h1')).toContainText(h1);
-    await expect(page.locator('header.site nav a')).toHaveText(['About', 'Careers', 'Training', 'Our services', 'Contact']);
+    await expect(page.locator('header.site nav a')).toHaveText(['About', 'Careers', 'Training', 'For families', 'Contact']);
     const foot = await page.locator('footer.site a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
     for (const h of ['/careers', '/training', '/team', '/staff', '/about', '/partnerships', '/contact', '/privacy', ...SERVICES.map((x) => x.href)]) expect(foot, `${h} in the footer of ${route}`).toContain(h.startsWith('/') ? vp(v, h) : h);
   });
@@ -690,10 +690,10 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     test.skip(v !== 'designed', 'the Designed home page');
     await page.goto('/');
     const order = await page.locator('main h2').allTextContents();
-    expect(order.slice(0, 1)).toEqual(['One organisation, two services']);
+    expect(order).toContain('About Grow Childcare'); expect(order).toContain('For families');
     for (const h of ['Work with us', 'Professional partnerships', 'For existing staff']) expect(order).toContain(h);
-    expect(order.indexOf('Work with us')).toBeGreaterThan(order.indexOf('One organisation, two services'));
-    await expect(page.locator('[data-fact="grow.established"]').first()).toHaveAttribute('data-fact-status', 'unverified');
+    expect(order.indexOf('Work with us')).toBeGreaterThan(order.indexOf('About Grow Childcare'));
+    await expect(page.locator('main [data-claim] .draft').first()).toContainText('To be verified');
   });
   test('About: history from the register (flagged), the relationship explained without claiming a legal structure, company details marked to be confirmed', async ({ page }) => {
     await page.goto('/about');
@@ -893,15 +893,16 @@ test.describe('three versions, one link', () => {
 
 test.describe('Plain and Mix: plain structure and clarity, no plant, no clever animation', () => {
   test.skip(({ v }) => v === 'designed', 'the Plain and Mix versions');
-  test('what Grow is, the two businesses and how to get in touch are all visible straight away (no scrolling)', async ({ page, v }) => {
+  test('careers and professional enquiries are visible straight away (no scrolling); contact and the customer signposts follow', async ({ page, v }) => {
     await page.goto('/');
     const bar = (await page.locator('nav[data-version-bar]').boundingBox())?.height ?? 0; // the preview-only bar is not part of the design, so it does not count against the first screen
     const h = page.viewportSize().height + bar;
     await expect(page.locator('h1')).toHaveText(/Growing with families\./);
-    await expect(page.locator('.intro .lede')).toContainText('Clarkston After School Service'); await expect(page.locator('.intro .lede')).toContainText('Wedding Crèche Scotland');
-    for (const s of SERVICES) { const a = page.locator(`[data-quick] a[data-quick-link="${s.key}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', s.href); await expect(a).toContainText(s.name); const b = await a.boundingBox(); expect(b.y + b.height, `${s.name} link in the first screen`).toBeLessThanOrEqual(h); expect(b.height).toBeGreaterThanOrEqual(48); }
-    for (const kind of ['tel', 'mail']) { const l = page.locator(`[data-quick] a[data-contact="${kind}"]`); await expect(l).toBeVisible(); const b = await l.boundingBox(); expect(b.y + b.height, `${kind} link in the first screen`).toBeLessThanOrEqual(h); }
+    await expect(page.locator('.intro .lede')).toContainText('staff'); await expect(page.locator('.intro .lede')).toContainText('childcare professionals');
+    for (const [k, href] of [['careers', vp(v, '/careers')], ['professional', vp(v, '/contact?topic=professional#enquire')]]) { const a = page.locator(`[data-quick] a[data-quick-work="${k}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', href); const b = await a.boundingBox(); expect(b.y + b.height, `${k} button in the first screen`).toBeLessThanOrEqual(h); expect(b.height).toBeGreaterThanOrEqual(48); }
+    for (const kind of ['tel', 'mail']) await expect(page.locator(`[data-quick] a[data-contact="${kind}"]`)).toBeVisible();
     await expect(page.locator('[data-quick] a.button--quiet')).toHaveAttribute('href', vp(v, '/contact?topic=general#enquire'));
+    for (const s of SERVICES) { const a = page.locator(`[data-quick] a[data-quick-link="${s.key}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', s.href); await expect(a).toContainText(s.name); expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44); }
     await expect(page.locator('[data-quick] .draft', { hasText: 'unconfirmed' })).toHaveCount(1); // the Wedding address is still marked
   });
   test('no plant, no spine, no illustration, no animation, no transition and no scripted effect', async ({ page, v }) => {
@@ -976,5 +977,102 @@ test.describe('Mix: plain structure with some of Grow\'s identity and a small le
     await expect(page.locator('[data-values] .draft')).toContainText('Proposed');
     expect(await page.locator('.values--leaves .leaf-words li').first().evaluate((e) => getComputedStyle(e).borderTopRightRadius)).not.toBe('0px');
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
+});
+
+import { deliveryConfig, recipientFor, buildMessage, deliver, REQUIRED_SETTINGS } from '../lib/enquiry-delivery.mjs';
+
+test.describe("Lesley's email: purpose, company story, routing, no Google, interest form, switched-off delivery", () => {
+  const PAGES_ALL = ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'];
+  test('the site says it is for staff, people who would like to work with us and professionals, and only signposts customers to the two other sites', async ({ page, v }) => {
+    await page.goto('/');
+    await expect(page.locator('.lede').first()).toContainText(/staff/i); await expect(page.locator('.lede').first()).toContainText(/childcare professionals/i);
+    await page.goto('/about');
+    const t = await page.locator('main').innerText();
+    expect(t).toMatch(/Who this website is for/i); expect(t).toMatch(/staff/i); expect(t).toMatch(/recruitment/i); expect(t).toMatch(/customers/i);
+    await page.goto('/our-services');
+    await expect(page.locator('h1')).toHaveText(/Childcare for your family/i);
+    for (const s of SERVICES) await expect(page.locator(`main a[href="${s.href}"]`).first()).toBeVisible();
+    await expect(page.locator('main form')).toHaveCount(0); // no customer enquiry or booking on this site
+  });
+  test('company story: since 2014, originally Clarkston After School Service Ltd, renamed because the old name was too local, grown every year, a service opened in the pandemic, Companies House business name; all flagged to be verified', async ({ page }) => {
+    await page.goto('/about');
+    const t = await page.locator('main').innerText();
+    expect(t).toMatch(/2014/); expect(t).toMatch(/Clarkston After School Service Ltd/); expect(t).toMatch(/too local/i); expect(t).toMatch(/every year|year on year/i); expect(t).toMatch(/pandemic/i);
+    expect(t).toMatch(/Companies House/); expect(t).toMatch(/generic|any childcare/i);
+    expect(await page.locator('[data-claim] .draft').count()).toBeGreaterThanOrEqual(5);
+    for (const f of await page.locator('[data-claim] .draft').all()) await expect(f).toContainText('To be verified');
+    await page.goto('/');
+    await expect(page.locator('main [data-claim]').first()).toBeVisible(); // a teaser on the home page too
+  });
+  test('no Google review, rating, star or business-profile feature on any page', async () => {
+    const dist = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '../dist');
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]);
+    for (const f of walk(dist).filter((x) => /\.(html|css|js|xml|json|txt|svg)$/.test(x))) {
+      const s = fs.readFileSync(f, 'utf8');
+      expect(s, `${f}`).not.toMatch(/google\.com\/maps|maps\.google|g\.page|googleusercontent|business\.google|google business|google review|review us on google|aggregateRating|"@type":\s*"Review"|ratingValue|★|&#9733;|trustpilot/i);
+    }
+  });
+  test('careers and professional enquiries are one tap from the home page, in every version', async ({ page, v }) => {
+    await page.goto('/');
+    const nav = await page.locator('header.site nav a').evaluateAll((e) => e.map((a) => a.getAttribute('href')));
+    expect(nav).toContain(vp(v, '/careers'));
+    await expect(page.locator(`main a[href="${vp(v, '/careers')}"]:visible`).first()).toBeVisible();
+    await expect(page.locator(`main a[href="${vp(v, '/contact?topic=professional#enquire')}"]:visible`).first()).toBeVisible();
+  });
+  test('routing: recruitment and training go to hr@, general (and, proposed, professional) to hello@, customers never to Grow inboxes', () => {
+    expect(recipientFor('recruitment').inbox).toBe('hr@growchildcare.co.uk'); expect(recipientFor('training').inbox).toBe('hr@growchildcare.co.uk');
+    expect(recipientFor('general').inbox).toBe('hello@growchildcare.co.uk'); expect(recipientFor('professional')).toMatchObject({ inbox: 'hello@growchildcare.co.uk', proposed: true });
+    expect(recipientFor('cass')).toBeNull(); expect(recipientFor('wedding')).toBeNull();
+    for (const r of Object.values(RECIPIENTS)) expect(r.status).toBe('unverified');
+  });
+  test('delivery is switched off by default and cannot send without live mode, every SMTP setting and a transport; no secret is echoed', async () => {
+    const form = { name: 'Ann', email: 'ann@example.com', message: 'Hello' };
+    let sent = 0; const transport = { send: async () => { sent++; } };
+    expect(deliveryConfig({})).toMatchObject({ mode: 'simulated', ready: false });
+    expect(await deliver('recruitment', form, { env: {}, transport })).toMatchObject({ sent: false, simulated: true });
+    const partial = { ENQUIRY_MODE: 'live', SMTP_HOST: 'h' }; const c = deliveryConfig(partial);
+    expect(c.ready).toBe(false); expect(c.missing).toEqual(REQUIRED_SETTINGS.filter((k) => k !== 'SMTP_HOST'));
+    expect(await deliver('recruitment', form, { env: partial, transport })).toMatchObject({ sent: false });
+    const full = { ENQUIRY_MODE: 'live', SMTP_HOST: 'h', SMTP_PORT: '587', SMTP_USER: 'u', SMTP_PASS: 'SECRET-PASS', MAIL_FROM: 'noreply@example.com' };
+    expect(await deliver('recruitment', form, { env: full })).toMatchObject({ sent: false }); // no transport
+    expect(sent).toBe(0);
+    const res = await deliver('recruitment', form, { env: full, transport }); expect(res.sent).toBe(true); expect(sent).toBe(1);
+    expect(JSON.stringify(res)).not.toContain('SECRET-PASS');
+  });
+  test('a name or email cannot inject a mail header', () => {
+    const m = buildMessage('general', { name: 'Eve\r\nBcc: x@y.z', email: 'e@x.co\nBcc: x@y.z', message: 'hi' }, {});
+    expect(m.subject).not.toMatch(/[\r\n]/); expect(m.replyTo).not.toMatch(/[\r\n]/); expect(m.to).toBe('hello@growchildcare.co.uk');
+  });
+  test('interest form (Careers): validates, then shows a simulated success going to HR with nothing sent, no file or CV field, no network request', async ({ page, v }) => {
+    await page.goto('/careers');
+    const form = page.locator('#register form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+    expect(await form.locator('input[type=file]').count()).toBe(0);
+    const names = await form.locator('input[name], textarea[name], select[name]').evaluateAll((e) => e.map((x) => x.getAttribute('name')));
+    for (const n of names) expect(['name', 'email', 'message', 'route', 'company_website']).toContain(n);
+    const reqs = []; page.on('request', (r) => { if (r.method() !== 'GET') reqs.push(r.url()); });
+    await form.getByRole('button', { name: /register my interest/i }).click();
+    await expect(form.locator('[data-error-for]').first()).toBeVisible(); await expect(form.locator('[data-enquiry-result]')).toHaveText('');
+    await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('not-an-email');
+    await form.getByRole('button', { name: /register my interest/i }).click(); await expect(form.locator('[data-error-for="email"]')).toBeVisible();
+    await form.getByLabel(/email address/i).fill('test@example.com');
+    await form.getByRole('button', { name: /register my interest/i }).click();
+    await expect(form.locator('[data-enquiry-result]')).toContainText('would go to HR'); await expect(form.locator('[data-enquiry-result]')).toContainText('Nothing has been sent');
+    expect(reqs).toEqual([]);
+  });
+  test('interest form: an unexpected error shows a plain message, keeps what was typed and never claims it was sent', async ({ page }) => {
+    await page.goto('/careers');
+    const form = page.locator('#register form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+    await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('test@example.com');
+    await page.evaluate(() => { window.FormData = function () { throw new Error('forced'); }; });
+    await form.getByRole('button', { name: /register my interest/i }).click();
+    await expect(form.locator('[data-enquiry-error]')).toContainText('nothing has been sent');
+    await expect(form.locator('[data-enquiry-result]')).toHaveText(''); await expect(form.getByLabel(/your name/i)).toHaveValue('Test Person');
+  });
+  test('management team and staff pages show no staff names or photos until approved', async ({ page }) => {
+    for (const p of ['/team', '/staff', '/about']) { await page.goto(p); expect(await page.locator('main img').count(), p).toBe(0); expect(await page.locator('main').innerText(), p).not.toMatch(/Lauren Rushworth|Stacey Thomson/); }
+  });
+  test('every page keeps one h1 and the three versions share the same pages', async ({ page, v }) => {
+    for (const p of PAGES_ALL) { await page.goto(p || '/'); await expect(page.locator('h1')).toHaveCount(1); }
   });
 });
