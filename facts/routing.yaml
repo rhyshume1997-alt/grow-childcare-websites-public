@@ -11,15 +11,15 @@ sites:
     default: wedding-general
     routes:
       wedding-general:
-        label: Wedding Crèche Scotland enquiries
-        inbox: null
-        status: missing
-        note: Wedding inbox not supplied. The current Grow site uses hello@growchildcare.co.uk.
+        label: the Grow Childcare office (general enquiries)
+        inbox: hello@growchildcare.co.uk
+        status: unverified
+        note: Client feedback 30 Nov. General enquiries go to the Grow Childcare office. Confirm once the email service is verified.
       wedding-director:
-        label: Wedding Crèche Scotland director (event bookings)
+        label: Lesley (wedding and event bookings)
         inbox: null
         status: missing
-        note: Booking enquiries go to the director, general enquiries to the office. Inbox not supplied.
+        note: Client feedback 30 Nov. Booking enquiries go straight to Lesley. Her address stays private and is supplied at deploy time as WCS_BOOKINGS_INBOX, never committed.
 
   cass:
     default: cass-general
