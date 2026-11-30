@@ -8,4 +8,4 @@ Impeccable detector after the animation / hydrated (CDP, 1440 and 390, ten pages
 occlusion audit (every letter hit-tested, finished state, 1440 and 390, 60 page-viewports): 0 items
 type audit (contrast, line height, line length, padding): contrast 0, leading 0, measure 0 except one tool estimate (see DESIGN-NOTES Revision 9b), padding: only borders above text (rules, not boxes)
 Lighthouse 13.6.0 (lab), home, careers and contact of each version, mobile and desktop (18 runs): performance, accessibility and best practices 100 on all; LCP equals FCP and layout shift 0 on all
-Impeccable CLI gate (first paint, ten pages x three versions x five viewports): running at the time of this commit; the result is reported separately
+Impeccable CLI gate (first paint; ten pages x three versions plus the enquiry fallback and 404, five viewports): 160 of 160 page-viewport checks pass, 0 errors. Plain pages have 0 findings; Designed and Mix pages have only cream-palette (the documented exception)
