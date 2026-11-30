@@ -227,3 +227,21 @@ test('built home page: no option is implied at every location, and the new secti
   for (const id of ['school-day', 'school-collection', 'offer', 'our-story', 'life-at-cass', 'parents', 'care-inspectorate', 'grow-family', 'enquire']) assert.match(html, new RegExp(`id="${id}"`), `home has #${id}`);
   assert.match(html, /to be verified/);
 });
+
+test('built pages: hover text, labels, data attributes and comments are client safe (no file names, owner, brief, builder, source pack, conflict ids, live site)', { skip: !fs.existsSync(dist) }, () => {
+  const internal = /facts\/|\.ya?ml\b|\bowner\b|\bbrief\b|\bbuilder\b|source pack|discovery|\bC[1-9]\b|\bconflicts?\b|apps\/cass|FACTS-NEEDED|live site|\(simulated\)/i;
+  const allowedTips = new Set([
+    'Taken from your current website. Please confirm it is still correct.', 'Supplied by you. Please confirm it is correct.', 'Draft wording for your approval.',
+    'Not supplied yet. Please provide this.', 'Your current website gives different answers. Please confirm which is right.', 'Not shown until you confirm it.',
+  ]);
+  let tips = 0;
+  for (const f of files(dist, ['.html'])) {
+    const html = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+    for (const m of html.matchAll(/\b(title|aria-label|alt|placeholder|data-[a-z-]+)="([^"]*)"/g)) {
+      assert.doesNotMatch(m[2], internal, `${path.basename(f)}: ${m[1]}="${m[2].slice(0, 80)}" has internal wording`);
+      if (m[1] === 'title') { tips++; assert.ok(allowedTips.has(m[2].replace(/&#39;/g, "'")), `${path.basename(f)}: unexpected title "${m[2].slice(0, 80)}"`); }
+    }
+    for (const m of html.matchAll(/<!--([\s\S]*?)-->/g)) if (!/^astro:/.test(m[1].trim())) assert.fail(`${path.basename(f)}: HTML comment "${m[1].slice(0, 60)}"`);
+  }
+  assert.ok(tips > 50, 'the marks carry hover text');
+});

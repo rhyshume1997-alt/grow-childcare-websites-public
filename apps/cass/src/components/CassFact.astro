@@ -4,7 +4,7 @@
 // inline: the value with a dotted underline when not verified, plus screen reader text. Used inside sentences.
 // flagOnly: just the tag, for a value already shown as a link.
 // conflict, missing and held_back facts never show a value. They show the placeholder (or just the tag) and always use the chip.
-import { fact, andList } from '../lib/cass';
+import { fact, andList, clientSourceLabel } from '../lib/cass';
 interface Props { path: string; placeholder?: string; variant?: 'chip' | 'inline'; list?: 'and' | 'comma'; flagOnly?: boolean; }
 const { path, placeholder, variant = 'chip', list = 'and', flagOnly = false } = Astro.props;
 const f = fact(path);
@@ -14,6 +14,8 @@ const labels: Record<string, string> = {
 const fallback: Record<string, string> = {
   conflict: 'To be decided by CASS', missing: 'To be supplied by CASS', held_back: 'Held back until confirmed', unverified: 'To be confirmed', proposed: 'To be confirmed',
 };
+const tip = clientSourceLabel(f.status, f.path, f.source);
+const mark = f.status === 'conflict' ? 'undecided' : f.status;
 const shown = f.showValue;
 const display = shown ? (Array.isArray(f.value) ? (list === 'and' ? andList(f.value as string[]) : (f.value as string[]).join(', ')) : String(f.value)) : (placeholder ?? fallback[f.status]);
 const useInline = variant === 'inline' && shown;
@@ -21,9 +23,9 @@ const useInline = variant === 'inline' && shown;
 const tagOnly = !shown && placeholder === undefined;
 ---
 {flagOnly
-  ? (f.flagged && <span class="fact-flag" data-fact={f.path} data-fact-status={f.status} title={f.source ?? undefined}>{labels[f.status]}</span>)
+  ? (f.flagged && <span class="fact-flag" data-fact-status={mark} title={tip}>{labels[f.status]}</span>)
   : tagOnly
-  ? <span class="fact" data-fact={f.path} data-fact-status={f.status}><span class="fact-flag" title={f.source ?? undefined}>{labels[f.status]}</span></span>
+  ? <span class="fact" data-fact-status={mark}><span class="fact-flag" title={tip}>{labels[f.status]}</span></span>
   : useInline
-  ? <span class="fact fact--inline" data-fact={f.path} data-fact-status={f.status}>{display}{f.flagged && <span class="visually-hidden"> ({labels[f.status]})</span>}</span>
-  : <span class="fact" data-fact={f.path} data-fact-status={f.status}>{display}{f.flagged && <> <span class="fact-flag" title={f.source ?? undefined}>{labels[f.status]}</span></>}</span>}
+  ? <span class="fact fact--inline" data-fact-status={mark}>{display}{f.flagged && <span class="visually-hidden"> ({labels[f.status]})</span>}</span>
+  : <span class="fact" data-fact-status={mark}>{display}{f.flagged && <> <span class="fact-flag" title={tip}>{labels[f.status]}</span></>}</span>}

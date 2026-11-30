@@ -22,6 +22,17 @@ const routeFacts = Object.fromEntries(
 // and go through the same guard, so a production build stops on any of them that is not verified.
 export const dataset = { ...loadFacts(), route: routeFacts, local: localFacts, pricing: pricingData };
 
+// What a visitor sees when they hover a mark. Client-safe wording only: nothing about files, registers, notes, conflicts or who wrote what.
+// It depends on the status and on where the claim came from, never on the stored source text, which is internal.
+export function clientSourceLabel(status: string, path: string, source: string | null): string {
+  if (status === 'missing') return 'Not supplied yet. Please provide this.';
+  if (status === 'conflict') return 'Your current website gives different answers. Please confirm which is right.';
+  if (status === 'held_back') return 'Not shown until you confirm it.';
+  if (status === 'proposed' || /builder draft/i.test(source ?? '')) return 'Draft wording for your approval.';
+  if (path.startsWith('local.') || path.startsWith('pricing.')) return 'Supplied by you. Please confirm it is correct.';
+  return 'Taken from your current website. Please confirm it is still correct.';
+}
+
 export function fact(path: string) {
   return resolveForRender(path, { data: dataset });
 }

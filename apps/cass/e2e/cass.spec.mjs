@@ -418,7 +418,7 @@ test.describe('draft facts are always marked', () => {
           const isFlag = el.classList.contains('fact-flag');
           const inline = el.classList.contains('fact--inline');
           const hasFlag = isFlag || el.querySelector('.fact-flag');
-          if (!hasFlag && !(inline && status === 'unverified')) problems.push(`${el.getAttribute('data-fact')} (${status}) has no visible mark`);
+          if (!hasFlag && !(inline && status === 'unverified')) problems.push(`${(el.textContent || '').trim().slice(0, 40)} (${status}) has no visible mark`);
           if (['conflict', 'missing', 'held_back'].includes(status) && !isFlag) {
             const shown = el.cloneNode(true); shown.querySelectorAll('.fact-flag').forEach((n) => n.remove());
             if (/[\d£]/.test(shown.textContent)) problems.push(`${el.getAttribute('data-fact')} (${status}) shows a value: ${shown.textContent}`);

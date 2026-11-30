@@ -7,7 +7,7 @@ Last run 2026-11-30 on `cass/creative-revision`. This is the client feedback rev
 | Gate | Command | Result |
 |---|---|---|
 | Lead unit tests | `pnpm test:unit` | 31 of 31 pass |
-| CASS unit tests | `node --test apps/cass/test/*.test.mjs` | 22 of 22 pass. They cover the facts data, the client supplied hours, capacities and per service options, the Care Inspectorate, manager, pricing and photograph data files, held back items, no hard coded emails, no demonstration staff, no lanyard code, the five URLs, and **a production build that stops** while rendered facts are unverified |
+| CASS unit tests | `node --test apps/cass/test/*.test.mjs` | 23 of 23 pass. They cover the facts data, the client supplied hours, capacities and per service options, the Care Inspectorate, manager, pricing and photograph data files, held back items, no hard coded emails, no demonstration staff, no lanyard code, the five URLs, and **a production build that stops** while rendered facts are unverified |
 | Facts register | `pnpm check:facts` | Valid. The register now holds 140 facts for all three sites, 0 verified, so a production build fails by design |
 | Copy lint | `pnpm check:copy` | 0 errors, 6 warnings (long sentences in cells, template strings and the data files' guidance text) |
 | SEO | `pnpm check:seo cass` | 0 failures: 5 indexable pages, unique titles and descriptions, one h1, canonicals, sitemap equals indexable pages, noindex everywhere |
@@ -26,6 +26,7 @@ Last run 2026-11-30 on `cass/creative-revision`. This is the client feedback rev
 - **Pricing:** the table has current and revised (from January 2027) columns and 10 amount cells, all marked as missing, with no pound sign anywhere. Unit tests check that none of the amounts is committed.
 - **Managers:** six profiles, role shown, nothing shown without an approver (unit test and build check).
 - **Enquiries:** three signposted routes (general, a service, working with us) and the Famly link are present.
+- **Client safe hover text:** a unit test scans every built page. Every title is one of six fixed client wordings (for example "Taken from your current website. Please confirm it is still correct."), and no title, label, data attribute or HTML comment contains a file name, "owner", "brief", "builder", "source pack", a conflict number or "live site".
 - **Design audit (`evidence/design-audit.mjs`, hydrated pages, five pages at 1440 and 390, in three states: as loaded with accordions closed, accordions open, and a badge turned over):** 0 occluded text hits, 0 cramped padding, 0 side-tab accent borders, 0 hairline borders with a wide shadow, in all 22 checks. This is not the Impeccable extension itself, which cannot be run here. The first run of this audit in the closed state found 715 hits, all closed accordion content, which led to the fix described in DESIGN-NOTES.md. Results: `evidence/results/design-audit.json`.
 
 ## What the CASS end to end tests prove
