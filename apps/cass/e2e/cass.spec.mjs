@@ -298,7 +298,9 @@ test.describe('client feedback: handbook information', () => {
     await page.goto('/');
     await expect(page.locator('#care-inspectorate .ci-list li')).toHaveCount(6);
     await expect(page.locator('#care-inspectorate .ci-link .fact-flag')).toHaveCount(6);
-    await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(0);
+    await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(1); // only St Clare's, from the public search, marked unconfirmed
+    await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
+    await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
     await expect(page.locator('#care-inspectorate')).toContainText('checked against the Care Inspectorate register');
   });
 

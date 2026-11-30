@@ -334,7 +334,7 @@ Our services are registered with the Care Inspectorate, which inspects them. We 
 Riverside Registered for up to 33 children Inspection report link [to be verified]
 Carlibar Registered for up to 60 children Inspection report link [to be verified]
 Netherlee Registered for up to 60 children Inspection report link [to be verified]
-St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection report link [to be verified]
+St Clare’s and Calderwood Lodge Registered for up to 100 children Read the inspection report [unconfirmed]
 Eaglesham Registered for up to 60 children Inspection report link [to be verified]
 Giffnock Registered for up to 64 children Inspection report link [to be verified]
 Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
@@ -982,7 +982,7 @@ Our services are registered with the Care Inspectorate, which inspects them. We 
 Riverside Registered for up to 33 children Inspection report link [to be verified]
 Carlibar Registered for up to 60 children Inspection report link [to be verified]
 Netherlee Registered for up to 60 children Inspection report link [to be verified]
-St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection report link [to be verified]
+St Clare’s and Calderwood Lodge Registered for up to 100 children Read the inspection report [unconfirmed]
 Eaglesham Registered for up to 60 children Inspection report link [to be verified]
 Giffnock Registered for up to 64 children Inspection report link [to be verified]
 Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
@@ -1631,7 +1631,7 @@ Our services are registered with the Care Inspectorate, which inspects them. We 
 Riverside Registered for up to 33 children Inspection report link [to be verified]
 Carlibar Registered for up to 60 children Inspection report link [to be verified]
 Netherlee Registered for up to 60 children Inspection report link [to be verified]
-St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection report link [to be verified]
+St Clare’s and Calderwood Lodge Registered for up to 100 children Read the inspection report [unconfirmed]
 Eaglesham Registered for up to 60 children Inspection report link [to be verified]
 Giffnock Registered for up to 64 children Inspection report link [to be verified]
 Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.

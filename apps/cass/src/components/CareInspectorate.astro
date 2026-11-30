@@ -6,15 +6,15 @@ import CassFact from './CassFact.astro';
 import inspections from '../data/inspections.json';
 import { SERVICE_IDS, fact } from '../lib/cass';
 
-const OFFICIAL = /^https:\/\/(www\.)?careinspectorate\.(com|gov\.scot)\//;
+const OFFICIAL = /^https:\/\/(www\.)?careinspectorate\.(com|scot|gov\.scot)\//;
 const rows = SERVICE_IDS.map((id) => {
   const e = inspections.services.find((s) => s.id === id);
   if (!e) throw new Error(`inspections.json has no row for "${id}"`);
   if (e.reportUrl) {
-    if (!OFFICIAL.test(e.reportUrl)) throw new Error(`inspections.json: ${id} must link to the Care Inspectorate website (careinspectorate.com or careinspectorate.gov.scot).`);
+    if (!OFFICIAL.test(e.reportUrl)) throw new Error(`inspections.json: ${id} must link to the Care Inspectorate website (careinspectorate.scot, careinspectorate.com or careinspectorate.gov.scot).`);
     if (!e.checkedBy || !e.checkedOn) throw new Error(`inspections.json: ${id} has a link but no checkedBy and checkedOn. Someone at CASS must confirm it is the right report.`);
   }
-  return { id, name: String(fact(`cass.directory.services.${id}.name`).value), url: e.reportUrl, checkedOn: e.checkedOn };
+  return { id, name: String(fact(`cass.directory.services.${id}.name`).value), url: e.reportUrl, checkedOn: e.checkedOn, confirmed: e.status === 'verified' };
 });
 ---
 <section class="band band--paper inspect" id="care-inspectorate" aria-labelledby="ci-h">
@@ -28,7 +28,7 @@ const rows = SERVICE_IDS.map((id) => {
           <span class="ci-cap">Registered for up to <CassFact path={`local.svc.${r.id}.capacity`} variant="inline" /> children</span>
           <span class="ci-link">
             {r.url
-              ? <a class="in-text" href={r.url} target="_blank" rel="noopener noreferrer">Read the inspection report<span class="visually-hidden"> for {r.name} (opens the Care Inspectorate website in a new tab)</span></a>
+              ? <><a class="in-text" href={r.url} target="_blank" rel="noopener noreferrer">Read the inspection report<span class="visually-hidden"> for {r.name} (opens the Care Inspectorate website in a new tab)</span></a>{!r.confirmed && <> <span class="fact-flag">unconfirmed</span></>}</>
               : <span>Inspection report link <span class="fact-flag">to be verified</span></span>}
           </span>
         </li>

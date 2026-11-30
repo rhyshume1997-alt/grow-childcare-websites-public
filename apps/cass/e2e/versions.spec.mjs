@@ -117,7 +117,9 @@ for (const v of SIMPLE) {
       await expect(page.locator('#life-at-cass img')).toHaveCount(0);
       await expect(page.locator('#parents h3')).toHaveCount(8);
       await expect(page.locator('#care-inspectorate .ci-list li')).toHaveCount(6);
-      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(0);
+      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(1); // only St Clare's, from the public search, marked unconfirmed
+      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
+      await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
       await expect(page.locator('#grow-family a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app');
       await expect(page.locator('footer.site a[data-cross-site]')).toHaveCount(2);
       await expect(page.locator('#recruitment')).toHaveCount(0); // this site is for customers: no recruitment section

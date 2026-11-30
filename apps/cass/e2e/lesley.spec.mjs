@@ -198,7 +198,9 @@ for (const v of VERSIONS) {
       await page.goto(at(v));
       await expect(page.locator('#care-inspectorate .ci-list li')).toHaveCount(6);
       await expect(page.locator('#care-inspectorate .ci-link .fact-flag')).toHaveCount(6);
-      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(0);
+      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(1); // only St Clare's, from the public search, marked unconfirmed
+      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
+      await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
     });
 
     test('six services each show schools, hours, base and facilities, manager and contact, and holiday club is there too', async ({ page }) => {

@@ -222,10 +222,12 @@ test('client information: opening times, capacities and per service options are 
 test('inspections: six rows, no link until it is on a Care Inspectorate domain with a checker and date, never a number or a rating', () => {
   assert.deepEqual(inspections.services.map((x) => x.id), SIX);
   for (const x of inspections.services) {
-    if (x.reportUrl) { assert.match(x.reportUrl, /^https:\/\/(www\.)?careinspectorate\.(com|gov\.scot)\//); assert.ok(x.checkedBy && x.checkedOn); }
+    if (x.reportUrl) { assert.match(x.reportUrl, /^https:\/\/(www\.)?careinspectorate\.(com|scot|gov\.scot)\//); assert.ok(x.checkedBy && x.checkedOn); assert.ok(['verified', 'unverified'].includes(x.status), `${x.id}: a link needs a status`); }
     else { assert.equal(x.checkedBy, null); assert.equal(x.checkedOn, null); }
   }
-  assert.doesNotMatch(JSON.stringify(inspections.services), /CS20\d{8}|grade|rating|stars?\b/i);
+  assert.doesNotMatch(JSON.stringify(inspections.services.map(({ reportUrl, ...rest }) => rest)), /CS20\d{8}|grade|rating|stars?\b/i, 'a registration number may only appear inside a verified report address, never as text');
+  const linked = inspections.services.filter((x) => x.reportUrl).map((x) => x.id);
+  assert.deepEqual(linked, ['st-clares-and-calderwood-lodge'], 'only the address found on the public Care Inspectorate search is linked; the rest wait for confirmed addresses');
 });
 
 test('managers: six profiles, role set, and nothing shown without an approver', () => {

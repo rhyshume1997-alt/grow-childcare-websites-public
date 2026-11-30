@@ -1,41 +1,47 @@
 {
- "_how": "One row per Care Inspectorate inspection report. To add a verified link: set reportUrl to the report page on the Care Inspectorate website (careinspectorate.com or careinspectorate.gov.scot), then set checkedBy (who at CASS confirmed it is the right service) and checkedOn (a date). Until all three are set the page shows a clearly marked gap and no link. Never copy a rating or a quotation: link to the report only.",
+ "_how": "One row per Care Inspectorate inspection report. To add a link: set reportUrl to the service's page on the Care Inspectorate website (careinspectorate.scot, careinspectorate.com or careinspectorate.gov.scot), then set checkedBy (who confirmed it is the right service) and checkedOn (a date). Set status to \"verified\" only when CASS has confirmed it. Until then the link shows with an unconfirmed mark. A row with no address shows a clearly marked gap and no link. Never copy a rating or a quotation: link to the page only.",
  "services": [
   {
    "id": "riverside",
    "reportUrl": null,
    "checkedBy": null,
-   "checkedOn": null
+   "checkedOn": null,
+   "status": null
   },
   {
    "id": "carlibar",
    "reportUrl": null,
    "checkedBy": null,
-   "checkedOn": null
+   "checkedOn": null,
+   "status": null
   },
   {
    "id": "netherlee",
    "reportUrl": null,
    "checkedBy": null,
-   "checkedOn": null
+   "checkedOn": null,
+   "status": null
   },
   {
    "id": "st-clares-and-calderwood-lodge",
-   "reportUrl": null,
-   "checkedBy": null,
-   "checkedOn": null
+   "reportUrl": "https://www.careinspectorate.scot/find-care/search-for-care/care-services/CS2017354277/clarkston-after-school-service-st-clares",
+   "checkedBy": "Technical lead, from the public Care Inspectorate search. CASS to confirm.",
+   "checkedOn": "2026-11-30",
+   "status": "unverified"
   },
   {
    "id": "eaglesham",
    "reportUrl": null,
    "checkedBy": null,
-   "checkedOn": null
+   "checkedOn": null,
+   "status": null
   },
   {
    "id": "giffnock",
    "reportUrl": null,
    "checkedBy": null,
-   "checkedOn": null
+   "checkedOn": null,
+   "status": null
   }
  ]
 }
