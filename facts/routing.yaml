@@ -32,7 +32,6 @@ sites:
       eaglesham:      { label: Eaglesham service manager,           inbox: eaglesham@clarkstonafterschool.com,  status: unverified }
       giffnock:       { label: Giffnock service manager,            inbox: giffnock@clarkstonafterschool.com,   status: unverified }
       holiday-club:   { label: Holiday club,                        inbox: hello@clarkstonafterschool.com,      status: unverified, note: Needs its own approved route }
-      recruitment:    { label: Recruitment,                         inbox: null,                                status: missing, note: No CV upload in the prototype }
 
   grow:
     default: grow-general
