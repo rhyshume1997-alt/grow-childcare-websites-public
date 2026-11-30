@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getFact, resolveForRender, validateFacts, listFacts, loadFacts, displayValue } from '../index.mjs';
+import { clientSourceLabel, getFact, resolveForRender, validateFacts, listFacts, loadFacts, displayValue } from '../index.mjs';
 
 const data = {
   a: { value: 'x', status: 'verified', source: 'client email' },
@@ -40,4 +40,19 @@ test('list items render one at a time, with placeholders when hidden or out of r
   assert.equal(displayValue(resolveForRender('m', { env: {}, data: d }), 0, 'TBC'), 'TBC');
   assert.throws(() => displayValue(resolveForRender('s', { env: {}, data: d }), 0), /not a list/);
   assert.throws(() => resolveForRender('l', { env: { SITE_ENV: 'production' }, data: d }), /Production build blocked/);
+});
+
+test('tooltips never expose internal provenance', () => {
+  const cases = [
+    [{ status: 'unverified', source: 'live /our-services' }, /current website/],
+    [{ status: 'proposed', source: 'owner brief, subject to client approval' }, /Draft wording/],
+    [{ status: 'proposed', source: 'source pack Rev 1, Wedding builder.md' }, /Draft wording/],
+    [{ status: 'missing', source: null }, /Not supplied/],
+    [{ status: 'conflict', source: 'live site says 7.30am. Conflict C1.' }, /different answers/],
+  ];
+  for (const [f, re] of cases) {
+    const label = clientSourceLabel(f);
+    assert.match(label, re);
+    assert.doesNotMatch(label, /owner|brief|builder|source pack|Conflict C\d|\.md|\.yaml/i);
+  }
 });

@@ -58,6 +58,18 @@ export function displayValue(f, index, placeholder) {
   return String(item);
 }
 
+// What a reviewer sees when they hover a flagged fact. The register's `source`
+// field is internal provenance (briefs, owner notes, conflict IDs) and must
+// never reach a page, so the tooltip only says where the wording came from in
+// terms the client recognises.
+export function clientSourceLabel(f) {
+  const src = String(f.source ?? '').trim();
+  if (f.status === 'missing' || !src) return 'Not supplied yet. Please provide this.';
+  if (f.status === 'conflict') return 'Your current website gives different answers. Please confirm which is right.';
+  if (/^live\b/i.test(src)) return 'Taken from your current website. Please confirm it is still correct.';
+  return 'Draft wording for your approval.';
+}
+
 export function listFacts(data = loadFacts()) {
   const out = [];
   (function walk(node, prefix) {
