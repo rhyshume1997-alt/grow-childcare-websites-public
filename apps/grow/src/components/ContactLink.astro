@@ -1,0 +1,14 @@
+---
+// A contact detail as a working link, still flagged by its fact status. Values come from the register only.
+import { resolveForRender } from '@grow/facts';
+import { clientSourceLabel } from '../../lib/client-labels.mjs';
+interface Props { path: string; kind: 'mail' | 'tel' }
+const { path, kind } = Astro.props;
+const f = resolveForRender(path);
+const value = f.showValue ? String(f.value) : null;
+const href = value ? (kind === 'mail' ? `mailto:${value}` : `tel:${value.replace(/\s+/g, '')}`) : null;
+---
+<span class="fact" data-fact={f.path} data-fact-status={f.status}>
+  {href ? <a href={href} data-contact={kind}>{value}</a> : <span>To be supplied</span>}
+  {f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> (Unverified)</span>}
+</span>

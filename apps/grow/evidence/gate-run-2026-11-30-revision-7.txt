@@ -1,0 +1,12 @@
+# pass 31
+# fail 0
+impeccable safety: 17/17 checks pass
+
+  120 passed (58.1s)
+branch grow/pr: owner Grow Childcare builder, 124 files changed
+
+Grow app tests: 224 passed (pnpm exec playwright test -c apps/grow/playwright.config.mjs)
+Impeccable CLI gate (60 page-viewport checks, ten pages, five viewports, first paint): 60/60 pass, only cream-palette (EXCEPTIONS.md)
+Impeccable detector after the animation (hydrated, plant finished, stem fully grown, 1440 and 390, ten pages): only cream-palette; see impeccable-post-animation.txt
+Occlusion audit (every letter hit-tested, finished state): total 0; see occlusion-audit.txt
+Type audit: contrast 0, leading 0, measure 0, one deliberate padding note; see type-audit.txt

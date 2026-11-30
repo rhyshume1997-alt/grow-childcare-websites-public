@@ -1,25 +1,90 @@
 ---
-// Scaffold home page. The Grow builder replaces this content. Keep: one h1, SeoHead via Base, facts via <Fact>.
 import Base from '../layouts/Base.astro';
-import Fact from '@grow/facts/Fact.astro';
-import EnquiryForm from '../components/EnquiryForm.tsx';
-import { loadRouting } from '@grow/enquiry/routing';
+import Fact from '../components/Fact.astro';
+import HeroPlant from '../components/HeroPlant.astro';
+import CrossLink from '../components/CrossLink.astro';
+import ServiceList from '../components/ServiceList.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SERVICES, SHARED_VALUES } from '../data/services.mjs';
+import { enquiryHref } from '../data/enquiry.mjs';
 import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
-const table = loadRouting(SITE_KEY);
-const routeOptions = null;
+const site = getSite(SITE_KEY);
+const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
+const [first, second] = SERVICES;
+const work = [
+  ['Careers', 'What working in childcare with us is like, and how to ask about roles.', '/careers'],
+  ['Training and development', 'How we approach learning at work, and where to ask a question.', '/training'],
+  ['Meet the management team', 'The people who lead Grow Childcare.', '/team'],
+];
+const roman = ['i', 'ii', 'iii'];
 ---
-<Base path="/" title="Grow Childcare | Scaffold" description="Private scaffold for the Grow Childcare prototype. Not a public page." jsonLd={[jsonld.webSite(SITE_KEY)]}>
-  <h1>Grow Childcare scaffold</h1>
-  <p class="notice">This is the shared technical scaffold, not a design. The Grow builder owns the visual identity and content from here. Every fact below comes from the facts register and shows its status.</p>
-  <h2>Facts register sample</h2>
-  <dl class="facts">
-      <dt>Parent brand role</dt><dd><Fact path="grow.role_as_parent_brand" /></dd>
-      <dt>Current site positioning</dt><dd><Fact path="grow.current_positioning" /></dd>
-      <dt>Established</dt><dd><Fact path="grow.established" /></dd>
-      <dt>Credential claims on the current site</dt><dd><Fact path="grow.credential_claims" /></dd>
-  </dl>
-  <h2 id="enquire">Enquire</h2>
-  <p data-contact-fallback>Contact: <Fact path="grow.email" /> · <Fact path="grow.phone" /></p>
-  <EnquiryForm client:visible table={table} routeOptions={routeOptions} />
+<Base spine path="/" title="Grow Childcare | Growing with families" description="Grow Childcare is the organisation behind Clarkston After School Service and Wedding Crèche Scotland. Careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+  <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
+    <div class="wrap hero-stack">
+      <div class="hero-copy">
+        <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
+        <p class="lede">Grow Childcare is the organisation behind {first.name} and {second.name}. <span class="draft">Draft</span></p>
+      </div>
+      <div class="hero-routes">
+        <ul class="work-routes" aria-label="Working with Grow Childcare">
+          <li><a class="btn" href="/careers"><span>Careers at Grow</span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+          <li><a class="btn btn--ghost" href={enquiryHref('professional')}><span>Professional enquiries</span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+        </ul>
+        <div class="family-routes">
+          <p id="family-routes-h">Looking for childcare for your family?</p>
+          <ul class="routes" aria-labelledby="family-routes-h">
+            {SERVICES.map((s) => (
+              <li><CrossLink s={s} class="route-link" data-svc={s.key}><span>{s.label}</span>
+                <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
+    </div>
+  </section>
+
+  <section class="services-head" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">One organisation, two services</h2>
+        <p>We began providing childcare in <Fact path="grow.established" />, and we now run two services, each with its own website for families.</p>
+      </div>
+    </div>
+  </section>
+  <ServiceList />
+
+  <section class="tone-eucalyptus" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="work-h">Work with us</h2><p>For people who work with us, or would like to. <span class="draft">Draft</span></p></div>
+      <ol class="plates plates--three">
+        {work.map(([t, x, href], i) => (
+          <li class="plate"><span class="plate-no" aria-hidden="true">{roman[i]}.</span><h3><a href={href}>{t}</a></h3><p>{x}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="pro-h">
+    <div class="wrap two-up">
+      <div class="prose">
+        <h2 id="pro-h">Professional partnerships</h2>
+        <p>For schools, childcare professionals, potential partners and organisations who would like to contact us. <span class="draft">Draft</span></p>
+        <p><a href="/partnerships">Professional partnerships</a></p>
+      </div>
+      <div class="prose">
+        <h2>For existing staff</h2>
+        <p>Signposts to the resources you already use. This is not a staff portal. <span class="draft">Draft</span></p>
+        <p><a href="/staff">For existing staff</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone-green">
+    <div class="wrap"><ContactSection /></div>
+  </section>
 </Base>

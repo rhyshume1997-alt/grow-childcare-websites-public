@@ -1,0 +1,88 @@
+{
+ "measuredIn": "headless Chromium canvas measureText at 100px, regular weight",
+ "metrics": [
+  {
+   "name": "Libre Baskerville",
+   "xHeight": 0.53,
+   "capHeight": 0.77,
+   "headlineEm": 11.62,
+   "avgCharEm": 0.521,
+   "italicLoaded": true
+  },
+  {
+   "name": "Libre Caslon Display",
+   "xHeight": 0.43,
+   "capHeight": 0.69,
+   "headlineEm": 8.21,
+   "avgCharEm": 0.371,
+   "italicLoaded": true
+  },
+  {
+   "name": "Baskervville",
+   "xHeight": 0.44,
+   "capHeight": 0.72,
+   "headlineEm": 10.06,
+   "avgCharEm": 0.445,
+   "italicLoaded": true
+  },
+  {
+   "name": "Instrument Serif",
+   "xHeight": 0.51,
+   "capHeight": 0.72,
+   "headlineEm": 7.73,
+   "avgCharEm": 0.341,
+   "italicLoaded": true
+  },
+  {
+   "name": "Spectral",
+   "xHeight": 0.45,
+   "capHeight": 0.66,
+   "headlineEm": 10.16,
+   "avgCharEm": 0.446,
+   "italicLoaded": true
+  },
+  {
+   "name": "Newsreader",
+   "xHeight": 0.45,
+   "capHeight": 0.68,
+   "headlineEm": 9.63,
+   "avgCharEm": 0.426,
+   "italicLoaded": true
+  },
+  {
+   "name": "Source Serif 4",
+   "xHeight": 0.5,
+   "capHeight": 0.67,
+   "headlineEm": 10.88,
+   "avgCharEm": 0.482,
+   "italicLoaded": true
+  },
+  {
+   "name": "Source Sans 3",
+   "xHeight": 0.49,
+   "capHeight": 0.66,
+   "headlineEm": 9.27,
+   "avgCharEm": 0.416,
+   "italicLoaded": true
+  }
+ ],
+ "woff2_kb": {
+  "baskervville-400-italic.woff2": 18.6,
+  "baskervville-400-normal.woff2": 17.7,
+  "instrument-serif-400-italic.woff2": 21.6,
+  "instrument-serif-400-normal.woff2": 20.5,
+  "libre-baskerville-400-italic.woff2": 21.1,
+  "libre-baskerville-400-normal.woff2": 19.6,
+  "libre-caslon-display-400-normal.woff2": 23.7,
+  "newsreader-400-italic.woff2": 23.8,
+  "newsreader-400-normal.woff2": 22,
+  "source-sans-3-400-normal.woff2": 15.3,
+  "source-sans-3-500-normal.woff2": 15.3,
+  "source-sans-3-600-normal.woff2": 15.3,
+  "source-serif-4-400-italic.woff2": 19.6,
+  "source-serif-4-400-normal.woff2": 19.6,
+  "spectral-400-italic.woff2": 22.2,
+  "spectral-400-normal.woff2": 21.2,
+  "spectral-500-normal.woff2": 22.3
+ }
+}

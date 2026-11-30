@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SITE_KEY } from '../site.mjs';
+import { jsonld } from '@grow/seo';
+---
+<Base path="/contact" title="Contact Grow Childcare" description="Get in touch with Grow Childcare. Choose a service and we'll send you to the right team." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <section class="tone-green"><div class="wrap"><ContactSection headingLevel="h1" /></div></section>
+</Base>
