@@ -1,0 +1,7 @@
+---
+// One of the three versions of this page (/plain, /designed, /mix). The view picks its layout from the version.
+import { VERSIONS } from '../../lib/versions';
+import View from '../../views/HolidayClub.astro';
+export function getStaticPaths() { return VERSIONS.map((version) => ({ params: { version } })); }
+---
+<View />

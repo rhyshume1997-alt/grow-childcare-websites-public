@@ -2,7 +2,7 @@
 // the browser's own input pipeline, scroll handling and touch-action rules. This is EMULATED touch in desktop Chromium. It is not a handset.
 // iOS Safari and Android Chrome on a real device were not available to the builder, so nothing here proves how a real thumb feels.
 // These tests set their own viewports, so they run once (in the 390 project).
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 const WIDTHS = [320, 360, 390, 430];
 const only390 = (info) => test.skip(!info.project.name.endsWith('@390'), 'sets its own viewports');

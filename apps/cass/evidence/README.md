@@ -4,7 +4,9 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 
 | Folder or file | What |
 |---|---|
-| `screenshots/<page>-<width>.jpg` | Full page, five existing URLs, at 360, 390, 768, 1440 and 1920 wide (JPEG, quality 86) |
+| `screenshots/<version>/<page>-<width>.jpg` | Full page, five pages of each of the three versions (plain, designed, mix), at 390 and 1440 wide (JPEG, quality 80) |
+| `screenshots/<version>/first-screen-<width>.png` | What a visitor sees first on each version's home page at 1440 and 390 |
+| `screenshots/choose-a-version-<width>.png` | The choose-a-version page at 1440 and 390 |
 | `screenshots/state-directory-riverside-open-*.png` | A deep link (`/our-services#riverside`) opening a service |
 | `screenshots/state-directory-keyboard-focus-*.png` | Keyboard focus on a service row |
 | `screenshots/state-enquiry-error-*.png`, `state-enquiry-simulated-success-*.png` | The enquiry form's error and simulated acknowledgement |

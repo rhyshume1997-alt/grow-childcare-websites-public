@@ -85,11 +85,38 @@ test('the lanyard has no fake badge identifiers, no autoplay, no demonstration m
   for (const f of files(path.join(app, 'src'), ['.astro', '.ts', '.tsx', '.mjs', '.json', '.css'])) assert.ok(!/cdn\.21st\.dev/.test(read(f)), `${path.relative(repo, f)} points at demonstration media`);
 });
 
-test('built pages: the five existing URLs exist, with no trailing-slash variants and nothing extra indexable', { skip: !fs.existsSync(dist) }, () => {
-  for (const f of ['index.html', 'our-services.html', 'holiday-club.html', 'prices.html', 'contact-us.html', '404.html', 'enquiry-simulated.html']) assert.ok(fs.existsSync(path.join(dist, f)), f);
+const VERSIONS = ['plain', 'designed', 'mix'];
+const PAGE_PATHS = ['', '/our-services', '/holiday-club', '/prices', '/contact-us'];
+test('built pages: the five existing pages exist once per version (/plain, /designed, /mix), the site address is the choose-a-version page, nothing else is indexable', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of ['index.html', '404.html', 'enquiry-simulated.html']) assert.ok(fs.existsSync(path.join(dist, f)), f);
+  for (const v of VERSIONS) for (const p of PAGE_PATHS) assert.ok(fs.existsSync(path.join(dist, p ? `${v}${p}.html` : `${v}.html`)), `${v}${p}`);
   const sitemap = read(path.join(dist, 'sitemap.xml'));
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-  assert.deepEqual(locs, ['/', '/contact-us', '/holiday-club', '/our-services', '/prices']);
+  assert.deepEqual(locs, ['/', ...VERSIONS.flatMap((v) => PAGE_PATHS.map((p) => `/${v}${p}`))].sort());
+  const choose = read(path.join(dist, 'index.html'));
+  for (const v of VERSIONS) assert.match(choose, new RegExp(`href="/${v}"`), `the choose page links to /${v}`);
+});
+
+test('versions: every internal link on a version page stays inside that version, and the version bar is on every version page but not on the choose page', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of VERSIONS) for (const p of PAGE_PATHS) {
+    const full = read(path.join(dist, p ? `${v}${p}.html` : `${v}.html`));
+    assert.match(full, /data-version-bar/, `${v}${p} has the version bar`);
+    const html = full.replace(/<nav class="vbar[\s\S]*?<\/nav>/, ''); // the bar itself links to the other versions, by design
+    for (const m of html.matchAll(/\bhref="(\/[^"]*)"/g)) {
+      const href = m[1];
+      if (/^\/(_astro|fonts|favicon)/.test(href) || href === '/') continue; // assets, and the one link back to the choose page
+      assert.ok(href.startsWith(`/${v}`) || href.startsWith('/enquiry-simulated'), `${v}${p}: link ${href} leaves the version`);
+    }
+  }
+  assert.doesNotMatch(read(path.join(dist, 'index.html')), /data-version-bar/);
+});
+
+test('versions: the switcher is preview only (off when SITE_ENV is production) and removable in one place', () => {
+  assert.match(read(path.join(app, 'src/components/VersionBar.astro')), /switcherOn\(\)/);
+  assert.match(read(path.join(app, 'src/lib/versions.ts')), /process\.env\.SITE_ENV !== 'production'/);
+  assert.match(read(path.join(app, 'src/lib/versions.ts')), /export const VERSION_SWITCHER = true/);
+  const users = files(path.join(app, 'src'), ['.astro']).filter((f) => /<VersionBar /.test(read(f)) && !f.endsWith('VersionBar.astro')).map((f) => path.relative(app, f)).sort();
+  assert.deepEqual(users, ['src/layouts/Base.astro', 'src/layouts/Simple.astro'], 'the bar is included from the two layouts only');
 });
 
 test('built pages: nothing from the held back list, no prices, no registration numbers, no ratings, stars, testimonials or review widgets', { skip: !fs.existsSync(dist) }, () => {
@@ -220,7 +247,7 @@ test('pricing: editable fields with effective dates, no amounts committed, rows 
 });
 
 test('built home page: no option is implied at every location, and the new sections are present', { skip: !fs.existsSync(dist) }, () => {
-  const html = read(path.join(dist, 'index.html'));
+  const html = read(path.join(dist, 'designed.html'));
   const carlibar = html.match(/<details class="service" data-service="carlibar"[\s\S]*?<\/details>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.match(carlibar, /Breakfast club: not available at this service/);
   assert.doesNotMatch(carlibar, /7:30am/);

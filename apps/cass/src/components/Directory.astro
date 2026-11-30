@@ -7,18 +7,16 @@
 // (the browser reveals closed <details> that contain a fragment target). enhance.ts then scrolls the row into view.
 import CassFact from './CassFact.astro';
 import FamlyLink from './FamlyLink.astro';
-import { SERVICE_IDS, fact, telHref, offersPath, offersOf, profileOf } from '../lib/cass';
+import { fact, telHref } from '../lib/cass';
+import { serviceRows } from '../lib/services';
 
 interface Props { class?: string }
 const { class: extra = '' } = Astro.props;
 
-const rows = SERVICE_IDS.map((id) => {
-  const email = fact(`route.${id}.inbox`);
-  const phone = fact(`cass.directory.services.${id}.phone`);
-  const offers = offersOf(id);
-  return { id, name: fact(`cass.directory.services.${id}.name`).value as string, email, phone, offersPath: offersPath(id), basePath: fact(`local.svc.${id}.base`).status === 'missing' ? `cass.directory.services.${id}.venue` : `local.svc.${id}.base`, breakfast: offers.some((o) => /breakfast/i.test(o)), after: offers.some((o) => /after school/i.test(o)), manager: profileOf(id) };
-});
+const rows = serviceRows();
 const holidayEmail = fact('route.holiday-club.inbox');
+import { vlink } from '../lib/versions';
+const L = (p: string) => vlink(Astro.locals.version, p);
 ---
 <div class={`directory ${extra}`} data-directory>
   {rows.map((r) => (
@@ -71,7 +69,7 @@ const holidayEmail = fact('route.holiday-club.inbox');
           </div>
         </dl>
         <div class="actions">
-          <span class="enquire-pair"><a class="btn btn--primary" href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink /></span>
+          <span class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink /></span>
           <ul class="plain contact-list">
             <li>
               {r.email.showValue
@@ -127,7 +125,7 @@ const holidayEmail = fact('route.holiday-club.inbox');
         </div>
       </dl>
       <div class="actions">
-        <span class="enquire-pair"><a class="btn btn--primary" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /></span>
+        <span class="enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /></span>
         <ul class="plain contact-list">
           <li>
             {holidayEmail.showValue

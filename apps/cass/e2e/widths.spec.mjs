@@ -1,10 +1,12 @@
 // Every page at every width in the brief (320, 360, 390, 430, 768, 1440 and 1920): no horizontal scroll, nothing sticking out of
 // the screen, every expander open, the form and its native select inside the screen. The lanyard rail is full width on purpose
 // and is left out of the "sticks out" check (its own tests cover it). These tests set their own viewports, so they run once.
-import { test, expect } from '@playwright/test';
+import { test, expect, VERSIONS } from './fixtures.mjs';
 
 const WIDTHS = [320, 360, 390, 430, 768, 1440, 1920];
-const PAGES = ['/', '/our-services', '/holiday-club', '/prices', '/contact-us', '/enquiry-simulated', '/this-page-does-not-exist'];
+const BASE_PAGES = ['/', '/our-services', '/holiday-club', '/prices', '/contact-us'];
+// Every page of every version, plus the shared fallback and not-found pages.
+const PAGES = [...VERSIONS.flatMap((v) => BASE_PAGES.map((p) => (p === '/' ? `/${v}` : `/${v}${p}`))), '/enquiry-simulated', '/this-page-does-not-exist'];
 const only390 = (info) => test.skip(!info.project.name.endsWith('@390'), 'sets its own viewports');
 
 for (const w of WIDTHS) {

@@ -3,14 +3,15 @@
  "states": [
   "hydrated",
   "accordions open",
-  "badge turned over (home only)"
+  "badge turned over (designed and mix homes)",
+  "enquiry sent"
  ],
  "widths": [
   1440,
   390
  ],
  "pages": [
-  "/",
+  "",
   "/our-services",
   "/holiday-club",
   "/prices",
@@ -24,7 +25,7 @@
  },
  "results": [
   {
-   "page": "/",
+   "page": "/plain",
    "width": 1440,
    "state": "hydrated",
    "occluded": [],
@@ -33,7 +34,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/",
+   "page": "/plain",
    "width": 1440,
    "state": "accordions open",
    "occluded": [],
@@ -42,7 +43,115 @@
    "hairlineShadow": []
   },
   {
-   "page": "/",
+   "page": "/plain",
+   "width": 1440,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/our-services",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/our-services",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/holiday-club",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/holiday-club",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/prices",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/prices",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/contact-us",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/contact-us",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/contact-us",
+   "width": 1440,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed",
    "width": 1440,
    "state": "badge turned over",
    "occluded": [],
@@ -51,7 +160,16 @@
    "hairlineShadow": []
   },
   {
-   "page": "/our-services",
+   "page": "/designed",
+   "width": 1440,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed/our-services",
    "width": 1440,
    "state": "hydrated",
    "occluded": [],
@@ -60,7 +178,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/our-services",
+   "page": "/designed/our-services",
    "width": 1440,
    "state": "accordions open",
    "occluded": [],
@@ -69,7 +187,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/holiday-club",
+   "page": "/designed/holiday-club",
    "width": 1440,
    "state": "hydrated",
    "occluded": [],
@@ -78,7 +196,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/holiday-club",
+   "page": "/designed/holiday-club",
    "width": 1440,
    "state": "accordions open",
    "occluded": [],
@@ -87,7 +205,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/prices",
+   "page": "/designed/prices",
    "width": 1440,
    "state": "hydrated",
    "occluded": [],
@@ -96,7 +214,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/prices",
+   "page": "/designed/prices",
    "width": 1440,
    "state": "accordions open",
    "occluded": [],
@@ -105,7 +223,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/contact-us",
+   "page": "/designed/contact-us",
    "width": 1440,
    "state": "hydrated",
    "occluded": [],
@@ -114,7 +232,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/contact-us",
+   "page": "/designed/contact-us",
    "width": 1440,
    "state": "accordions open",
    "occluded": [],
@@ -123,7 +241,133 @@
    "hairlineShadow": []
   },
   {
-   "page": "/",
+   "page": "/designed/contact-us",
+   "width": 1440,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 1440,
+   "state": "badge turned over",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 1440,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/our-services",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/our-services",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/holiday-club",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/holiday-club",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/prices",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/prices",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/contact-us",
+   "width": 1440,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/contact-us",
+   "width": 1440,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/contact-us",
+   "width": 1440,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain",
    "width": 390,
    "state": "hydrated",
    "occluded": [],
@@ -132,7 +376,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/",
+   "page": "/plain",
    "width": 390,
    "state": "accordions open",
    "occluded": [],
@@ -141,7 +385,115 @@
    "hairlineShadow": []
   },
   {
-   "page": "/",
+   "page": "/plain",
+   "width": 390,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/our-services",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/our-services",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/holiday-club",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/holiday-club",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/prices",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/prices",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/contact-us",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/contact-us",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/plain/contact-us",
+   "width": 390,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed",
    "width": 390,
    "state": "badge turned over",
    "occluded": [],
@@ -150,7 +502,16 @@
    "hairlineShadow": []
   },
   {
-   "page": "/our-services",
+   "page": "/designed",
+   "width": 390,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed/our-services",
    "width": 390,
    "state": "hydrated",
    "occluded": [],
@@ -159,7 +520,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/our-services",
+   "page": "/designed/our-services",
    "width": 390,
    "state": "accordions open",
    "occluded": [],
@@ -168,7 +529,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/holiday-club",
+   "page": "/designed/holiday-club",
    "width": 390,
    "state": "hydrated",
    "occluded": [],
@@ -177,7 +538,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/holiday-club",
+   "page": "/designed/holiday-club",
    "width": 390,
    "state": "accordions open",
    "occluded": [],
@@ -186,7 +547,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/prices",
+   "page": "/designed/prices",
    "width": 390,
    "state": "hydrated",
    "occluded": [],
@@ -195,7 +556,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/prices",
+   "page": "/designed/prices",
    "width": 390,
    "state": "accordions open",
    "occluded": [],
@@ -204,7 +565,7 @@
    "hairlineShadow": []
   },
   {
-   "page": "/contact-us",
+   "page": "/designed/contact-us",
    "width": 390,
    "state": "hydrated",
    "occluded": [],
@@ -213,9 +574,135 @@
    "hairlineShadow": []
   },
   {
-   "page": "/contact-us",
+   "page": "/designed/contact-us",
    "width": 390,
    "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/designed/contact-us",
+   "width": 390,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 390,
+   "state": "badge turned over",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix",
+   "width": 390,
+   "state": "enquiry sent",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/our-services",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/our-services",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/holiday-club",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/holiday-club",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/prices",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/prices",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/contact-us",
+   "width": 390,
+   "state": "hydrated",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/contact-us",
+   "width": 390,
+   "state": "accordions open",
+   "occluded": [],
+   "cramped": [],
+   "sideTab": [],
+   "hairlineShadow": []
+  },
+  {
+   "page": "/mix/contact-us",
+   "width": 390,
+   "state": "enquiry sent",
    "occluded": [],
    "cramped": [],
    "sideTab": [],

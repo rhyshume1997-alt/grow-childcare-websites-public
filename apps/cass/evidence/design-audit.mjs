@@ -1,5 +1,6 @@
 // Design audit for the four findings the owner's Impeccable overlay reported on the preview, run on the hydrated pages in
-// three states: as loaded, with every accordion open, and (home only) with a staff badge turned over.
+// these states: as loaded, with every accordion open, with a staff badge turned over (designed and mix homes), and with the enquiry form sent.
+// It runs on every page of all three versions (plain, designed, mix).
 //   text occluded by an overlapping element: the middle of the on-screen part of each text box is hit-tested (document.elementFromPoint)
 //   cramped padding: boxed inline elements (chips, links, buttons) with very small padding
 //   side-tab accent border: a single 2px or wider border on the left or right only
@@ -15,7 +16,8 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
 const outFile = path.resolve(process.argv[2] || path.join(here, 'results/design-audit.json'));
-const PAGES = ['/', '/our-services', '/holiday-club', '/prices', '/contact-us'];
+const VERSIONS = ['plain', 'designed', 'mix'];
+const PAGES = ['', '/our-services', '/holiday-club', '/prices', '/contact-us'];
 const WIDTHS = [1440, 390];
 const PORT = 4311;
 const srv = spawn('node', ['packages/testing/scripts/static-server.mjs', 'apps/cass/dist', String(PORT)], { cwd: repo, stdio: 'ignore' });
@@ -86,23 +88,37 @@ async function measure(page) {
 }
 
 const results = [];
-for (const w of WIDTHS) for (const p of PAGES) {
+for (const w of WIDTHS) for (const v of VERSIONS) for (const p of PAGES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, hasTouch: w < 800, isMobile: w < 800 });
   const page = await ctx.newPage();
-  await page.goto(`http://127.0.0.1:${PORT}${p}`, { waitUntil: 'networkidle' });
+  const url = `${v}${p}`;
+  await page.goto(`http://127.0.0.1:${PORT}/${url}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  if (p === '/') { await page.locator('[data-lanyard-reserve]').scrollIntoViewIfNeeded(); await page.waitForSelector('[data-slot="team-lanyard-rail"]:not([data-mode="pending"])'); await page.waitForTimeout(1500); await page.evaluate(() => window.scrollTo(0, 0)); }
-  results.push({ page: p, width: w, state: 'hydrated', ...(await measure(page)) });
+  const hasLanyard = (await page.locator('[data-lanyard-reserve]').count()) > 0;
+  if (hasLanyard) { await page.locator('[data-lanyard-reserve]').scrollIntoViewIfNeeded(); await page.waitForSelector('[data-slot="team-lanyard-rail"]:not([data-mode="pending"])'); await page.waitForTimeout(1500); await page.evaluate(() => window.scrollTo(0, 0)); }
+  results.push({ page: `/${url}`, width: w, state: 'hydrated', ...(await measure(page)) });
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await page.waitForTimeout(500);
-  results.push({ page: p, width: w, state: 'accordions open', ...(await measure(page)) });
-  if (p === '/') {
+  results.push({ page: `/${url}`, width: w, state: 'accordions open', ...(await measure(page)) });
+  if (hasLanyard) {
     // Turn a badge over by keyboard, then wait for the flip to finish, so the hidden face and the drawn controls are tested in their settled state.
     await page.locator('[data-lanyard-reserve]').scrollIntoViewIfNeeded();
     await page.locator('[data-badge]').nth(Number((await page.locator('[data-slot="team-lanyard-rail"]').getAttribute('data-active')) || 0)).focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(1800);
-    results.push({ page: p, width: w, state: 'badge turned over', ...(await measure(page)) });
+    results.push({ page: `/${url}`, width: w, state: 'badge turned over', ...(await measure(page)) });
+  }
+  const form = page.locator('form[data-simulated-enquiry]');
+  if (await form.count()) {
+    // The enquiry form after it has been sent (simulated): the result box appears, and must pass the same checks.
+    await form.scrollIntoViewIfNeeded();
+    await form.waitFor();
+    await page.waitForFunction(() => document.querySelector('form[data-simulated-enquiry]')?.getAttribute('data-hydrated') === 'true');
+    await form.getByLabel(/your name/i).fill('Test Person');
+    await form.getByLabel(/email/i).fill('test@example.com');
+    await form.getByRole('button', { name: /send/i }).click();
+    await page.waitForTimeout(400);
+    results.push({ page: `/${url}`, width: w, state: 'enquiry sent', ...(await measure(page)) });
   }
   await ctx.close();
 }
@@ -112,6 +128,6 @@ srv.kill();
 const keys = ['occluded', 'cramped', 'sideTab', 'hairlineShadow'];
 const totals = Object.fromEntries(keys.map((k) => [k, results.reduce((a, r) => a + r[k].length, 0)]));
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
-fs.writeFileSync(outFile, JSON.stringify({ tool: 'apps/cass/evidence/design-audit.mjs', states: ['hydrated', 'accordions open', 'badge turned over (home only)'], widths: WIDTHS, pages: PAGES, totals, results }, null, 1));
+fs.writeFileSync(outFile, JSON.stringify({ tool: 'apps/cass/evidence/design-audit.mjs', states: ['hydrated', 'accordions open', 'badge turned over (designed and mix homes)', 'enquiry sent'], widths: WIDTHS, pages: PAGES, totals, results }, null, 1));
 console.log('totals', JSON.stringify(totals), 'checks', results.length);
 for (const r of results) for (const k of keys) for (const x of r[k]) console.log(r.page, r.width, r.state, k, JSON.stringify(x));

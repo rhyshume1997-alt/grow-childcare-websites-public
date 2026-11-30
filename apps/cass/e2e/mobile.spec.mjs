@@ -1,7 +1,7 @@
 // Mobile checks for the service directory, the home page sections and the enquiry form: many phone widths, a tablet and
 // landscape phones, 200% text, and the native controls (the service select, the email field, the keyboard).
 // These tests set their own viewports, so they run once (in the 390 project) instead of once per project.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 // Phone sized, with touch, as a phone would be. Every test below uses it.
 test.use({ hasTouch: true, isMobile: true });

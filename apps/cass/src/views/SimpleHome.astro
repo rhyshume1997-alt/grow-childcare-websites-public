@@ -1,0 +1,189 @@
+---
+// Home for the plain and mix versions. One long page in a plain order, with jump links at the top: the things a parent came for first
+// (opening times, how to enquire, phone and email for every service), then each service in full, then the rest. Nothing is collapsed and
+// nothing moves. The plain look and the mix look share this page: the mix version adds the staff lanyards and a numbered line for the school day.
+// Same fact paths as the designed version, so the facts stay in one place.
+import Simple from '../layouts/Simple.astro';
+import CassFact from '../components/CassFact.astro';
+import FamlyLink from '../components/FamlyLink.astro';
+import ServiceList from '../components/simple/ServiceList.astro';
+import Managers from '../components/Managers.astro';
+import StaffLanyard from '../components/lanyard/StaffLanyard.tsx';
+import Trust from '../components/Trust.astro';
+import LifeAtCass from '../components/LifeAtCass.astro';
+import CareInspectorate from '../components/CareInspectorate.astro';
+import GrowFamily from '../components/GrowFamily.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+import { SERVICE_IDS, fact, staffBadges, telHref, walkingBusServices, andList } from '../lib/cass';
+import { vlink } from '../lib/versions';
+const v = Astro.locals.version;
+const L = (p: string) => vlink(v, p);
+const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.name').value) });
+const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`cass.directory.services.${id}.phone`) }));
+const walking = walkingBusServices();
+const general = fact('route.cass-general.inbox');
+const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#hours', 'Opening times'], ['#enquire-how', 'How to enquire'], ['#services', 'Our services'], ['#school-day', 'The school day'], ['#offer', 'What we offer'], ['#managers', 'Managers'], ['#our-story', 'Our story'], ['#parents', 'Parent information'], ['#enquire', 'Enquiry form']];
+---
+<Simple
+  path="/"
+  title="After School Care East Renfrewshire | Clarkston After School"
+  description="Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch."
+  jsonLd={[jsonld.webSite(SITE_KEY), org]}
+>
+  <section class="page-head home-head" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h" class="page-title">Clarkston After School Service</h1>
+      <p class="lede"><CassFact path="local.home.lede" variant="inline" /> We cover primary schools across <CassFact path="cass.directory.svc.coverage" variant="inline" />.</p>
+      <p class="hero-actions"><a class="btn btn--primary btn--lg" href="#enquire">Send an enquiry</a><a class="btn btn--light btn--lg" href="#phone-email">Phone and email</a></p>
+      <nav class="jump" aria-label="On this page"><p class="jump-label">On this page:</p><ul>{jump.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
+    </div>
+  </section>
+
+  <section class="band" id="phone-email" aria-labelledby="pe-h">
+    <div class="wrap">
+      <h2 id="pe-h">Phone and email for each service</h2>
+      <table class="contact-table">
+        <caption class="visually-hidden">Phone and email for each service</caption>
+        <thead><tr><th scope="col">Service</th><th scope="col">Phone</th><th scope="col">Email</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row"><a href={`#${r.id}`}>{r.name}</a></th>
+              <td>{r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`cass.directory.services.${r.id}.phone`} />}{r.phone.showValue && <> <CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly /></>}</td>
+              <td>{r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}{r.email.showValue && <> <CassFact path={`route.${r.id}.inbox`} flagOnly /></>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band keyfacts" aria-label="The main things">
+    <div class="wrap keyfacts-grid">
+      <div class="keybox" id="hours">
+        <h2>Opening times</h2>
+        <dl class="kv">
+          <div><dt>Breakfast club</dt><dd><CassFact path="local.hours.breakfast" />, at the services that run it</dd></div>
+          <div><dt>After school care</dt><dd><CassFact path="local.hours.after_school" /></dd></div>
+          <div><dt>Holiday club</dt><dd><CassFact path="local.hours.holiday_full" />, or <CassFact path="local.hours.holiday_short" /></dd></div>
+          <div><dt>Days</dt><dd><CassFact path="cass.directory.svc.days" /></dd></div>
+        </dl>
+      </div>
+      <div class="keybox" id="enquire-how">
+        <h2>How to enquire</h2>
+        <p><a class="btn btn--primary btn--lg" href="#enquire">Send an enquiry</a></p>
+        <p>Or <FamlyLink label="use our Famly enquiry form" />.</p>
+        <p>Or email the team: {general.showValue ? <a href={`mailto:${general.value}`} data-contact="email" data-route="cass-general">{general.value}</a> : <CassFact path="route.cass-general.inbox" />}{general.showValue && <> <CassFact path="route.cass-general.inbox" flagOnly /></>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h">Our services</h2>
+      <p class="section-intro">Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours, its manager and how to enquire. Not every service runs every kind of childcare.</p>
+      <ServiceList />
+    </div>
+  </section>
+
+  <section class="band journey" id="school-day" aria-labelledby="journey-h">
+    <div class="wrap">
+      <h2 id="journey-h">From breakfast to home time</h2>
+      <p class="section-intro"><CassFact path="local.journey.lead" variant="inline" /></p>
+      <ol class="steps">
+        <li><h3>Parent drop off</h3><p><CassFact path="local.journey.dropoff" variant="inline" /></p></li>
+        <li><h3>Breakfast club</h3><p>Breakfast, games and activities from <CassFact path="local.hours.breakfast" variant="inline" />, at the services that run it.</p></li>
+        <li><h3>To school</h3><p><CassFact path="local.journey.to_school" variant="inline" /> Walking buses operate from {andList(walking.map((w) => w.name))} <CassFact path="local.school_run.walking_bus" flagOnly />.</p></li>
+        <li><h3>Collected from school</h3><p><CassFact path="local.journey.from_school" variant="inline" /></p></li>
+        <li><h3>After school activities</h3><p>Time for <CassFact path="local.offer.after_school" variant="inline" />.</p></li>
+        <li><h3>Parent collection</h3><p>You collect your child from the service, any time up to <CassFact path="cass.after_school_finish" variant="inline" />.</p></li>
+      </ol>
+      <p class="hint"><CassFact path="local.journey.note" variant="inline" /></p>
+      <h3 id="school-collection">School collection</h3>
+      <p><CassFact path="local.school_run.intro" variant="inline" /></p>
+      <dl class="kv">
+        {SERVICE_IDS.map((id) => (
+          <div><dt>{String(fact(`cass.directory.services.${id}.name`).value)}</dt><dd><CassFact path={`local.svc.${id}.schoolrun`} placeholder="Collection arrangements to be supplied" /></dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band offers" id="offer" aria-labelledby="offer-h">
+    <div class="wrap">
+      <h2 id="offer-h">What we offer</h2>
+      <div class="offer-s" id="breakfast-club">
+        <h3>Breakfast club</h3>
+        <p>Starts the school day with <CassFact path="local.offer.breakfast" variant="inline" />. It runs at selected services only. Opening times: <CassFact path="local.hours.breakfast" variant="inline" />. Walking buses operate from {andList(walking.map((w) => w.name))}.</p>
+      </div>
+      <div class="offer-s" id="after-school-care">
+        <h3>After school care</h3>
+        <p>Time after school for <CassFact path="local.offer.after_school" variant="inline" />. Opening times: <CassFact path="local.hours.after_school" variant="inline" />. <CassFact path="cass.directory.svc.late_collection" variant="inline" /></p>
+      </div>
+      <div class="offer-s" id="holiday-club-offer">
+        <h3>Holiday club</h3>
+        <p>Holiday club has <CassFact path="local.offer.holiday" variant="inline" />, for <CassFact path="cass.directory.svc.age_group" variant="inline" /> in the school holidays. Full day: <CassFact path="local.hours.holiday_full" variant="inline" />. Shorter session: <CassFact path="local.hours.holiday_short" variant="inline" />. <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <a href={L('/holiday-club')}>More about holiday club</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="managers" aria-labelledby="managers-h">
+    <div class="wrap">
+      <h2 id="managers-h">Our managers</h2>
+      <p class="section-intro">Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.</p>
+    </div>
+    {v === 'mix' && (
+      <div class="lanyard-reserve" data-lanyard-reserve>
+        <StaffLanyard client:visible items={staffBadges(v)} label="Service managers" caption="Click a badge for details. Contact links are in the list below." captionCarousel="Swipe to see each manager. Tap a badge for details." />
+      </div>
+      <noscript><style is:inline>[data-lanyard-reserve] { display: none; }</style></noscript>
+    )}
+    <div class="wrap">
+      <Managers />
+    </div>
+  </section>
+
+  <Trust />
+
+  <LifeAtCass />
+
+  <section class="band" id="parents" aria-labelledby="parents-h">
+    <div class="wrap">
+      <h2 id="parents-h">Parent information</h2>
+      <div class="qa">
+        <h3>What childcare do you offer?</h3>
+        <p><CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />. Not every service runs every option: each lists what it offers under <a class="in-text" href="#services">Our services</a>.</p>
+        <h3>How do children get to and from school?</h3>
+        <p><CassFact path="local.journey.from_school" variant="inline" /> <CassFact path="local.journey.to_school" variant="inline" /> Walking buses operate from {andList(walking.map((w) => w.name))}. <CassFact path="local.faq.school_collections" variant="inline" /> Each service's arrangements are under <a class="in-text" href="#school-collection">School collection</a>.</p>
+        <h3>What are your opening times?</h3>
+        <p>Breakfast club: <CassFact path="local.hours.breakfast" variant="inline" />, at the services that run it. After school care: <CassFact path="local.hours.after_school" variant="inline" />. Holiday club: <CassFact path="local.hours.holiday_full" variant="inline" />, with a shorter session from <CassFact path="local.hours.holiday_short" variant="inline" />. <CassFact path="cass.directory.svc.days" variant="inline" />. <CassFact path="cass.directory.svc.weekend" variant="inline" /></p>
+        <h3>What about snacks and breakfast?</h3>
+        <p>After school care includes drinks and snacks <CassFact path="local.offer.after_school" flagOnly />. Breakfast club includes breakfast <CassFact path="local.offer.breakfast" flagOnly />. <CassFact path="local.faq.snacks" placeholder="Menus and allergy arrangements are to be supplied by CASS." /></p>
+        <h3>Is there holiday care?</h3>
+        <p>Yes. Holiday club has <CassFact path="local.offer.holiday" variant="inline" />. <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> See the <a class="in-text" href={L('/holiday-club')}>holiday club page</a>.</p>
+        <h3>How do I register?</h3>
+        <p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /> To ask about a place, use the form below, call or email your service, or <FamlyLink label="use our Famly enquiry form" flag={false} />.</p>
+        <h3>Can children from other schools come?</h3>
+        <p>Each service covers particular schools, listed under <a class="in-text" href="#services">Our services</a>. <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /> If your child's school is not listed, ask your nearest service before assuming either way.</p>
+        <h3>Fees and childcare vouchers</h3>
+        <p><CassFact path="cass.directory.svc.payment_terms" variant="inline" /> <CassFact path="cass.directory.svc.vouchers" variant="inline" /> The fees are on the <a class="in-text" href={L('/prices')}>prices page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <CareInspectorate />
+
+  <section class="band" id="recruitment" aria-labelledby="recruit-h">
+    <div class="wrap">
+      <h2 id="recruit-h">Work with us</h2>
+      <p class="section-intro"><CassFact path="cass.directory.svc.hiring" variant="inline" />. Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.</p>
+      <p><a class="btn btn--primary" href={L('/contact-us?service=recruitment#enquire')} data-service-link data-route="recruitment">Ask about working with us</a></p>
+    </div>
+  </section>
+
+  <GrowFamily />
+
+  <ContactSection />
+</Simple>

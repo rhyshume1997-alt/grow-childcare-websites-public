@@ -1,0 +1,32 @@
+---
+// PREVIEW ONLY. A small bar at the top of every page of a version that lets the client flip between the plain, designed and mix
+// versions on the same link, landing on the same page in the other version. It is not part of any version's design, so it has its own
+// look. It renders nothing when VERSION_SWITCHER is false in lib/versions.ts or when the build is SITE_ENV=production.
+// To remove it at launch: delete the <VersionBar /> lines in the layouts (grep VersionBar), then delete this file. See OPTIONS.md.
+import { VERSIONS, VERSION_LABELS, switcherOn, vlink } from '../lib/versions';
+interface Props { path: string }
+const { path } = Astro.props;
+const current = Astro.locals.version;
+---
+{switcherOn() && current !== 'root' && (
+  <nav class="vbar" aria-label="Choose a version of the site" data-version-bar>
+    <span class="vbar-label">Version:</span>
+    <ul>
+      {VERSIONS.map((v) => (
+        <li><a href={vlink(v, path)} aria-current={v === current ? 'page' : undefined} data-version={v}>{VERSION_LABELS[v]}</a></li>
+      ))}
+    </ul>
+    <a class="vbar-choose" href="/">About these versions</a>
+  </nav>
+)}
+<style>
+  .vbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; background: #1d1d1d; color: #fff; padding: 0 1rem; min-height: 2.75rem; font: 600 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .vbar-label { padding: 0.5rem 0; }
+  .vbar ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+  .vbar a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 0.9rem; color: #fff; text-decoration: none; }
+  .vbar ul a { border-bottom: 3px solid transparent; }
+  .vbar ul a:hover { background: #3a3a3a; }
+  .vbar ul a[aria-current="page"] { background: #fff; color: #1d1d1d; }
+  .vbar .vbar-choose { margin-left: auto; font-weight: 400; text-decoration: underline; padding: 0.5rem 0.25rem; }
+  .vbar a:focus-visible { outline: 3px solid #ffd54a; outline-offset: -3px; }
+</style>

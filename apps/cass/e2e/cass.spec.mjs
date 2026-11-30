@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, VERSIONS } from './fixtures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,8 @@ fs.mkdirSync(results, { recursive: true });
 const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
 const ALL_DETAILS = [...SERVICES, 'holiday-club'];
 const PAGES = ['/', '/our-services', '/holiday-club', '/prices', '/contact-us'];
+// Every page in every version, for the checks that apply to all three (marks, targets, requests, text size).
+const ALL = VERSIONS.flatMap((v) => PAGES.map((p) => ({ v, p, url: p === '/' ? `/${v}` : `/${v}${p}` })));
 
 async function js(browser, info, opts = {}) {
   const ctx = await browser.newContext({ viewport: info.project.use.viewport, baseURL: info.project.use.baseURL, ...opts });
@@ -407,9 +409,9 @@ test.describe('enquiry and routing (simulated)', () => {
 });
 
 test.describe('draft facts are always marked', () => {
-  for (const p of PAGES) {
-    test(`${p}: conflicts, gaps and unconfirmed details are all visibly marked, and no conflicted value appears`, async ({ page }) => {
-      await page.goto(p);
+  for (const { v, p, url } of ALL) {
+    test(`${v} ${p}: conflicts, gaps and unconfirmed details are all visibly marked, and no conflicted value appears`, async ({ page }) => {
+      await page.goto(url);
       const bad = await page.evaluate(() => {
         const problems = [];
         for (const el of document.querySelectorAll('[data-fact-status]')) {
@@ -463,21 +465,22 @@ test.describe('managers and photographs', () => {
 });
 
 test.describe('layout, targets and requests', () => {
-  for (const p of PAGES) {
-    test(`${p}: no external requests, no console errors, fonts are self-hosted`, async ({ page }) => {
+  for (const { v, p, url } of ALL) {
+    test(`${v} ${p}: no external requests, no console errors, fonts are self-hosted`, async ({ page }) => {
       const external = []; const errors = []; const fonts = [];
       page.on('request', (r) => { const u = new URL(r.url()); if (u.hostname !== '127.0.0.1') external.push(r.url()); if (/\.woff2?$/.test(u.pathname)) fonts.push(u.pathname); });
       page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
       page.on('pageerror', (e) => errors.push(String(e)));
-      await page.goto(p, { waitUntil: 'networkidle' });
+      await page.goto(url, { waitUntil: 'networkidle' });
       expect(external).toEqual([]);
       expect(errors).toEqual([]);
-      expect(fonts.length).toBeGreaterThan(0);
+      if (v !== 'plain') expect(fonts.length).toBeGreaterThan(0); // the plain version uses the visitor's own fonts, so it loads none
+      else expect(fonts).toEqual([]);
       for (const f of fonts) expect(f).toMatch(/^\/fonts\//);
     });
 
-    test(`${p}: links, buttons, form fields and summaries are at least 44px tall`, async ({ page }) => {
-      await page.goto(p);
+    test(`${v} ${p}: links, buttons, form fields and summaries are at least 44px tall`, async ({ page }) => {
+      await page.goto(url);
       const small = await page.evaluate(() => {
         const out = [];
         // Links inside running text are exempt (WCAG 2.2 inline exception). Everything else must be easy to hit.
@@ -495,8 +498,8 @@ test.describe('layout, targets and requests', () => {
     });
   }
 
-  test('text never drops below 12px and body text is at least 16px', async ({ page }) => {
-    await page.goto('/');
+  for (const v of VERSIONS) test(`${v}: text never drops below 12px and body text is at least 16px`, async ({ page }) => {
+    await page.goto(`/${v}`);
     const sizes = await page.evaluate(() => {
       const min = { v: 99, el: '' };
       for (const el of document.querySelectorAll('main *, header *, footer *')) {

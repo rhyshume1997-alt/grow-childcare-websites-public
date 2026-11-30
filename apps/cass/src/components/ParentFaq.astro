@@ -6,6 +6,8 @@ import FamlyLink from './FamlyLink.astro';
 import { walkingBusServices, andList } from '../lib/cass';
 const walking = walkingBusServices();
 const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span>';
+import { vlink } from '../lib/versions';
+const L = (p: string) => vlink(Astro.locals.version, p);
 ---
 <section class="band" id="parents" aria-labelledby="parents-h">
   <div class="wrap info-grid">
@@ -14,11 +16,11 @@ const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show
       <div class="folds folds--faq">
         <details class="fold">
           <summary><span class="s-name">What childcare do you offer?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />. Not every service runs every option: each lists what it offers under <a class="in-text" href="/#services">Services we cover</a>.</p></div>
+          <div class="fold-body"><p><CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />. Not every service runs every option: each lists what it offers under <a class="in-text" href={L("/#services")}>Services we cover</a>.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">How do children get to and from school?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="local.journey.from_school" variant="inline" /> <CassFact path="local.journey.to_school" variant="inline" /></p><p>Walking buses operate from {andList(walking.map((w) => w.name))} <CassFact path="local.school_run.walking_bus" flagOnly />. <CassFact path="local.faq.school_collections" variant="inline" /> Each service's arrangements are under <a class="in-text" href="/#school-collection">School collection</a>.</p></div>
+          <div class="fold-body"><p><CassFact path="local.journey.from_school" variant="inline" /> <CassFact path="local.journey.to_school" variant="inline" /></p><p>Walking buses operate from {andList(walking.map((w) => w.name))} <CassFact path="local.school_run.walking_bus" flagOnly />. <CassFact path="local.faq.school_collections" variant="inline" /> Each service's arrangements are under <a class="in-text" href={L("/#school-collection")}>School collection</a>.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">What are your opening times?</span><Fragment set:html={t} /></summary>
@@ -35,7 +37,7 @@ const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show
         </details>
         <details class="fold">
           <summary><span class="s-name">Is there holiday care?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p>Yes. Holiday club has <CassFact path="local.offer.holiday" variant="inline" />. It runs from <CassFact path="local.hours.holiday_full" variant="inline" />, with a shorter session from <CassFact path="local.hours.holiday_short" variant="inline" />. <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> See the <a class="in-text" href="/holiday-club">holiday club page</a>.</p></div>
+          <div class="fold-body"><p>Yes. Holiday club has <CassFact path="local.offer.holiday" variant="inline" />. It runs from <CassFact path="local.hours.holiday_full" variant="inline" />, with a shorter session from <CassFact path="local.hours.holiday_short" variant="inline" />. <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> See the <a class="in-text" href={L("/holiday-club")}>holiday club page</a>.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">How do I register?</span><Fragment set:html={t} /></summary>
@@ -43,20 +45,20 @@ const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show
         </details>
         <details class="fold">
           <summary><span class="s-name">Can children from other schools come?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p>Each service covers particular schools, listed under <a class="in-text" href="/#services">Services we cover</a>. <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /> If your child's school is not listed, ask your nearest service before assuming either way.</p></div>
+          <div class="fold-body"><p>Each service covers particular schools, listed under <a class="in-text" href={L("/#services")}>Services we cover</a>. <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /> If your child's school is not listed, ask your nearest service before assuming either way.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">Fees and childcare vouchers</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="cass.directory.svc.payment_terms" variant="inline" /> <CassFact path="cass.directory.svc.vouchers" variant="inline" /> The fees are on the <a class="in-text" href="/prices">prices page</a>.</p></div>
+          <div class="fold-body"><p><CassFact path="cass.directory.svc.payment_terms" variant="inline" /> <CassFact path="cass.directory.svc.vouchers" variant="inline" /> The fees are on the <a class="in-text" href={L("/prices")}>prices page</a>.</p></div>
         </details>
       </div>
     </div>
     <aside class="info-aside" aria-labelledby="more-h">
       <h2 id="more-h" class="aside-h">More information</h2>
       <ul class="info-list">
-        <li><a href="/prices">Prices and payment<small>Fees, how to pay and childcare vouchers.</small></a></li>
-        <li><a href="/holiday-club">Holiday club<small>Dates, hours and how to book.</small></a></li>
-        <li><a href="/our-services">Hours and addresses<small>Every service in one place.</small></a></li>
+        <li><a href={L("/prices")}>Prices and payment<small>Fees, how to pay and childcare vouchers.</small></a></li>
+        <li><a href={L("/holiday-club")}>Holiday club<small>Dates, hours and how to book.</small></a></li>
+        <li><a href={L("/our-services")}>Hours and addresses<small>Every service in one place.</small></a></li>
       </ul>
       <p class="hint spaced"><FamlyLink label="Enquiry form on Famly" /></p>
       <p class="hint spaced"><CassFact path="cass.directory.svc.family_handbook" /></p>

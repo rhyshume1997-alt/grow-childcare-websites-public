@@ -1,0 +1,62 @@
+---
+// Layout for the plain and mix versions (and the choose-a-version page). Same structure for both: skip link first, a plain header with the
+// name and the five links, one main, a plain footer. The look comes from styles/simple.css, switched by the version class on <body>:
+// plain (black on white, Georgia) or mix (the palette and type of the designed version, with a few of its touches).
+// Nothing in this layout animates. Skip link first, then the preview-only version bar.
+import SeoHead from '@grow/seo/SeoHead.astro';
+import { getSite } from '@grow/config';
+import family from '../data/family.json';
+import { SITE_KEY } from '../site.mjs';
+import VersionBar from '../components/VersionBar.astro';
+import { vlink, VERSION_LABELS } from '../lib/versions';
+import simpleCss from '../styles/simple.css?url';
+interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
+const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
+const site = getSite(SITE_KEY);
+const v = Astro.locals.version;
+const L = (p: string) => vlink(v, p);
+const look = v === 'mix' ? 'mix' : 'plain'; // the choose-a-version page looks plain
+const tag = v === 'plain' || v === 'mix' ? VERSION_LABELS[v] : ''; // the designed version keeps the titles it had
+const vtitle = tag ? `${title} [${tag}]` : title;
+const vdesc = tag ? `${description} [${tag}]` : description;
+const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={look === 'mix' ? '#263f35' : '#ffffff'} />
+    {look === 'mix' && <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />}
+    {look === 'mix' && <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
+    <link rel="stylesheet" href={simpleCss} />
+    <SeoHead siteKey={SITE_KEY} path={L(path)} title={vtitle} description={vdesc} noindex={noindex} jsonLd={jsonLd} />
+  </head>
+  <body class={`s-${look}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <VersionBar path={path} />
+    <p class="review-strip"><span class="wrap">Private prototype. Details marked in red are unconfirmed or missing.</span></p>
+    <header class="site"><div class="wrap">
+      <a class="brand" href={L('/')} aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href)} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
+    </div></header>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
+    <footer class="site"><div class="wrap">
+      <p class="foot-brand">{site.name}</p>
+      <p>Private prototype. Not for publication.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href={L('/our-services')}>Our services</a></li>
+          <li><a href={L('/holiday-club')}>Holiday club</a></li>
+          <li><a href={L('/prices')}>Prices</a></li>
+          <li><a href={L('/contact-us')}>Contact us</a></li>
+        </ul>
+      </nav>
+      <p class="foot-head">Part of the Grow family</p>
+      <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name} (address to be confirmed)</span>}</li>)}</ul>
+      <p class="foot-head">Reading the marks</p>
+      <p><span class="fact-flag">unconfirmed</span> comes from the current website or from the family handbook and needs CASS to check it. <span class="fact-flag">to be decided</span> means the current website gives different answers. <span class="fact-flag">to be supplied</span> means we have nothing yet. A dotted underline in running text means unconfirmed.</p>
+    </div></footer>
+    <script>import '../scripts/enhance.ts';</script>
+  </body>
+</html>

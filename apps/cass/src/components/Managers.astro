@@ -10,6 +10,8 @@ const rows = SERVICE_IDS.map((id) => ({
   phone: fact(`cass.directory.services.${id}.phone`),
   profile: profileOf(id),
 }));
+import { vlink } from '../lib/versions';
+const L = (p: string) => vlink(Astro.locals.version, p);
 ---
 <ul class="plain manager-list" data-managers>
   {rows.map((r) => (
@@ -17,7 +19,7 @@ const rows = SERVICE_IDS.map((id) => ({
       <span class="who">{r.service}</span>
       <span class="mgr">{r.profile.name ?? <CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" />} <span class="role">{r.profile.role}</span></span>
       <span class="acts">
-        <a href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire<span class="visually-hidden"> about {r.service}</span></a>
+        <a href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire<span class="visually-hidden"> about {r.service}</span></a>
         {r.email.showValue && <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>Email<span class="visually-hidden"> {r.service}</span></a>}
         {r.phone.showValue && <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>Call<span class="visually-hidden"> {r.service}</span></a>}
       </span>

@@ -1,6 +1,6 @@
 // Tests for the staff lanyard rail (TeamLanyardRail, MIT, DHxWhy). Real pointer, touch and keyboard input.
 // The rail is a rail from 1145px up and a carousel below that, so some tests apply to one mode only.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -205,7 +205,7 @@ test.describe('lanyard: keyboard', () => {
     await expect(links.first()).toBeVisible({ timeout: 4000 });
     await page.waitForTimeout(600);
     expect(await links.allInnerTexts()).toEqual(['Enquire', 'Email', 'Call']);
-    await expect(links.nth(0)).toHaveAttribute('href', '/contact-us?service=netherlee#enquire');
+    await expect(links.nth(0)).toHaveAttribute('href', '/designed/contact-us?service=netherlee#enquire');
     await expect(links.nth(1)).toHaveAttribute('href', /^mailto:netherlee@/);
     await expect(links.nth(2)).toHaveAttribute('href', /^tel:\d+$/);
     for (let i = 0; i < 3; i++) {

@@ -10,6 +10,8 @@ const breakfastAt = servicesOffering(/breakfast/i);
 const afterAt = servicesOffering(/after school/i);
 const names = (rows: { name: string }[]) => andList(rows.map((r) => r.name));
 const walking = names(walkingBusServices());
+import { vlink } from '../lib/versions';
+const L = (p: string) => vlink(Astro.locals.version, p);
 ---
 <section class="band offers" id="offer" aria-labelledby="offer-h">
   <div class="wrap">
@@ -36,7 +38,7 @@ const walking = names(walkingBusServices());
           </details>
           <details class="fold">
             <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
-            <div class="fold-body enquire-pair"><a class="btn btn--primary" href="/contact-us#enquire">Enquire about breakfast club</a><FamlyLink /></div>
+            <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us#enquire")}>Enquire about breakfast club</a><FamlyLink /></div>
           </details>
         </div>
       </div>
@@ -61,7 +63,7 @@ const walking = names(walkingBusServices());
           </details>
           <details class="fold">
             <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
-            <div class="fold-body enquire-pair"><a class="btn btn--primary" href="/contact-us#enquire">Enquire about after school care</a><FamlyLink /></div>
+            <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us#enquire")}>Enquire about after school care</a><FamlyLink /></div>
           </details>
         </div>
       </div>
@@ -89,7 +91,7 @@ const walking = names(walkingBusServices());
         </details>
         <details class="fold">
           <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
-          <div class="fold-body enquire-pair"><a class="btn btn--primary" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /><a class="in-text" href="/holiday-club">Holiday club page</a></div>
+          <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /><a class="in-text" href={L("/holiday-club")}>Holiday club page</a></div>
         </details>
       </div>
     </article>

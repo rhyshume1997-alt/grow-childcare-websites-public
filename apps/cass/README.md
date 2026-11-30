@@ -14,7 +14,8 @@ pnpm build:cass                          # builds apps/cass/dist
 
 | Path | What |
 |---|---|
-| `src/pages/` | The five existing URLs kept exactly (`/`, `/our-services`, `/holiday-club`, `/prices`, `/contact-us`), plus 404 and the no-JavaScript enquiry page |
+| `src/pages/` | The choose-a-version page (`/`), the 404 page, the no-JavaScript enquiry page, and `[version]/` which renders the five pages (home, `/our-services`, `/holiday-club`, `/prices`, `/contact-us`) once per version: `/plain`, `/designed`, `/mix`. See `OPTIONS.md` |
+| `src/views/`, `src/layouts/` | The page bodies and the two layouts (designed, and simple for plain and mix) |
 | `src/components/Directory.astro` | The service directory (native details and summary) |
 | `src/components/Journey.astro`, `Offer.astro`, `LifeAtCass.astro`, `ParentFaq.astro`, `GrowFamily.astro` | The home page sections: the school day, What we offer, Life at CASS, Parent information, Part of the Grow family |
 | `src/components/Photo.astro`, `FamlyLink.astro` | One photograph frame (placeholder until approved), and the plain Famly enquiry link |
@@ -35,6 +36,7 @@ pnpm build:cass                          # builds apps/cass/dist
 | `COPY-REVIEW.md` | The separate copy review, with claims that need confirming |
 | `DESIGN-NOTES.md` | Decisions: palette, type, directory, staff list, photographs |
 | `CONTENT-KEEP-LIST.md` | Every live URL and what happens to its content |
+| `OPTIONS.md` | The three versions on one link, what is shared, and how to remove the switcher at launch |
 | `CONTENT-GUIDE.md` | How to change photographs, opening times and wording without code |
 | `FACTS-NEEDED.md` | Facts the client must supply or decide |
 | `SHARED-REQUESTS.md` | What the lead needs to decide or change |

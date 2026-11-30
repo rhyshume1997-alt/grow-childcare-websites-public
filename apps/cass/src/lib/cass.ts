@@ -6,6 +6,7 @@ import { loadRouting } from '@grow/enquiry/routing';
 import type { LanyardMember } from '../components/lanyard/TeamLanyardRail';
 import { SITE_KEY } from '../site.mjs';
 import localFacts from '../data/local-facts.json';
+import { vlink, type VersionOrRoot } from './versions';
 import pricingData from '../data/pricing.json';
 import managersData from '../data/managers.json';
 
@@ -97,13 +98,13 @@ export function profileOf(id: string): ManagerProfile {
   return p;
 }
 
-export function staffBadges(): LanyardMember[] {
+export function staffBadges(version: VersionOrRoot = 'root'): LanyardMember[] {
   return SERVICE_IDS.map((id, i) => {
     const service = String(fact(`cass.directory.services.${id}.name`).value);
     const profile = profileOf(id);
     const email = fact(`route.${id}.inbox`);
     const phone = fact(`cass.directory.services.${id}.phone`);
-    const links: NonNullable<LanyardMember['links']> = [{ label: 'Enquire', href: `/contact-us?service=${id}#enquire`, kind: 'enquire', route: id }];
+    const links: NonNullable<LanyardMember['links']> = [{ label: 'Enquire', href: vlink(version, `/contact-us?service=${id}#enquire`), kind: 'enquire', route: id }];
     if (email.showValue) links.push({ label: 'Email', href: `mailto:${email.value}`, kind: 'email', route: id });
     if (phone.showValue) links.push({ label: 'Call', href: telHref(String(phone.value)), kind: 'phone', route: id });
     return {

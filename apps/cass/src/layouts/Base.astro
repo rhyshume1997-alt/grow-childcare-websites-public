@@ -4,10 +4,19 @@ import SeoHead from '@grow/seo/SeoHead.astro';
 import { getSite } from '@grow/config';
 import family from '../data/family.json';
 import { SITE_KEY } from '../site.mjs';
-import '../styles/site.css';
+import VersionBar from '../components/VersionBar.astro';
+import { vlink, VERSION_LABELS } from '../lib/versions';
+// The stylesheet is linked, not imported, so the designed styles load only on the designed pages and never leak into plain or mix.
+import siteCss from '../styles/site.css?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const site = getSite(SITE_KEY);
+const v = Astro.locals.version;
+const L = (p: string) => vlink(v, p);
+// Titles and descriptions are unique across the three versions in the preview. The version name is only added in the preview.
+const tag = v === 'plain' || v === 'mix' ? VERSION_LABELS[v] : ''; // the designed version keeps the titles it had
+const vtitle = tag ? `${title} [${tag}]` : title;
+const vdesc = tag ? `${description} [${tag}]` : description;
 // The five existing URLs, kept exactly. The brand links home.
 const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
 ---
@@ -19,14 +28,16 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
     <meta name="theme-color" content="#263f35" />
     <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
+    <link rel="stylesheet" href={siteCss} />
+    <SeoHead siteKey={SITE_KEY} path={L(path)} title={vtitle} description={vdesc} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <VersionBar path={path} />
     <p class="review-strip"><span class="wrap">Private prototype. Details marked in red are unconfirmed or missing.</span></p>
     <header class="site"><div class="wrap">
-      <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
-      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
+      <a class="brand" href={L('/')} aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href)} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
     </div></header>
     <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
     <footer class="site"><div class="wrap">
@@ -37,10 +48,10 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
         </div>
         <nav aria-label="Footer">
           <ul>
-            <li><a href="/our-services">Our services</a></li>
-            <li><a href="/holiday-club">Holiday club</a></li>
-            <li><a href="/prices">Prices</a></li>
-            <li><a href="/contact-us">Contact us</a></li>
+            <li><a href={L('/our-services')}>Our services</a></li>
+            <li><a href={L('/holiday-club')}>Holiday club</a></li>
+            <li><a href={L('/prices')}>Prices</a></li>
+            <li><a href={L('/contact-us')}>Contact us</a></li>
           </ul>
         </nav>
         <div>

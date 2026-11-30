@@ -289,7 +289,7 @@ form.enquiry button { justify-self: start; }
 .hint { color: var(--muted); margin: 0.3rem 0 0; font-size: 1rem; }
 .field-error { color: var(--terra-text); font-weight: 600; margin: 0.3rem 0 0; }
 form.enquiry [aria-invalid="true"] { border-color: var(--terra-text); border-width: 2px; }
-.enquiry-result:not(:empty) { margin-top: 0.5rem; padding: 1rem 1.1rem; border-left: 4px solid var(--olive); background: var(--fern); border-radius: 0 0.5rem 0.5rem 0; }
+.enquiry-result:not(:empty) { margin-top: 0.5rem; padding: 1rem 1.1rem; border: 1px solid var(--olive); background: var(--fern); border-radius: 0.5rem; }
 
 /* Content pages */
 .page-head { padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem); }

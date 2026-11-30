@@ -5,7 +5,7 @@ Marks such as [unconfirmed] show where a fact is not yet confirmed by CASS.
 
 ---
 
-## Home (/)
+## Home, designed version (/designed)
 
 - Title (60 characters): After School Care East Renfrewshire | Clarkston After School
 - Description (133 characters): Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch.
@@ -370,7 +370,7 @@ Send enquiry (simulation)
 
 ---
 
-## Our services (/our-services)
+## Our services, designed version (/designed/our-services)
 
 - Title (55 characters): After School Club in Clarkston | Clarkston After School
 - Description (132 characters): Find the Clarkston After School service that covers your child’s school, with addresses, opening times and contact details for each.
@@ -535,7 +535,7 @@ Enquire about a place
 
 ---
 
-## Holiday club (/holiday-club)
+## Holiday club, designed version (/designed/holiday-club)
 
 - Title (58 characters): Holiday Club in East Renfrewshire | Clarkston After School
 - Description (138 characters): Full day holiday club for primary school children in East Renfrewshire, with themed weeks, games and outings. Ask about dates and booking.
@@ -573,7 +573,7 @@ Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
 
 ---
 
-## Prices (/prices)
+## Prices, designed version (/designed/prices)
 
 - Title (53 characters): After School Service Pricing | Clarkston After School
 - Description (116 characters): Fees for breakfast club, after school care and holiday club, with how to pay and which childcare vouchers we accept.
@@ -608,7 +608,7 @@ The Family Handbook has the full fees structure and charging policy. It's given 
 
 ---
 
-## Contact us (/contact-us)
+## Contact us, designed version (/designed/contact-us)
 
 - Title (58 characters): Contact Clarkston After School Service | East Renfrewshire
 - Description (100 characters): Contact details, opening times and an enquiry form. Choose your service and tell us how we can help.
@@ -664,24 +664,1289 @@ Closed on Saturdays and Sundays. [unconfirmed]
 
 ---
 
-## Not found (/404)
+## Home, plain version (/plain)
 
-- Title (39 characters): Page not found | Clarkston After School
-- Description (65 characters): We couldn't find that page. Head back to find your local service.
+- Title (68 characters): After School Care East Renfrewshire | Clarkston After School [Plain]
+- Description (141 characters): Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch. [Plain]
 
 
-### We couldn't find that page
-It may have moved. Go to the home page or find your local service .
+### Clarkston After School Service
+We help families manage the school day: breakfast club before school, collection from school, and care after school until 6pm. We cover primary schools across East Renfrewshire .
+Send an enquiry Phone and email
+On this page:
+Phone and email
+Opening times
+How to enquire
+Our services
+The school day
+What we offer
+Managers
+Our story
+Parent information
+Enquiry form
+
+### Phone and email for each service
+Phone and email for each service Service Phone Email
+Riverside 07710 618891 [unconfirmed] riverside@clarkstonafterschool.com [unconfirmed]
+Carlibar 07307 456625 [unconfirmed] carlibar@clarkstonafterschool.com [unconfirmed]
+Netherlee 07561 411728 [unconfirmed] netherlee@clarkstonafterschool.com [unconfirmed]
+St Clare’s and Calderwood Lodge 07738 245943 [unconfirmed] stclares@clarkstonafterschool.com [unconfirmed]
+Eaglesham 07949 328053 [unconfirmed] eaglesham@clarkstonafterschool.com [unconfirmed]
+Giffnock 07949 328295 [unconfirmed] giffnock@clarkstonafterschool.com [unconfirmed]
+
+### Opening times
+Breakfast club
+7:30am until 9am [unconfirmed] , at the services that run it
+After school care
+from school closure until 6pm [unconfirmed]
+Holiday club
+7:45am until 6pm [unconfirmed] , or 10am until 3pm [unconfirmed]
+Days
+Monday to Friday [unconfirmed]
+
+### How to enquire
+Send an enquiry
+Or use our Famly enquiry form [unconfirmed] .
+Or email the team: hello@clarkstonafterschool.com [unconfirmed]
+
+### Our services
+Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours, its manager and how to enquire. Not every service runs every kind of childcare.
+
+### Riverside
+Serves Carolside Primary School and Busby Primary School
+Phone 07710 618891 [unconfirmed] Email riverside@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club, after school care and holiday club base [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Riverside base. This is also the holiday club location.
+Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Registered capacity
+33 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Riverside Or use our Famly enquiry form [unconfirmed]
+
+### Carlibar
+Serves Carlibar Primary School and St John’s Primary School
+Phone 07307 456625 [unconfirmed] Email carlibar@clarkstonafterschool.com [unconfirmed]
+Childcare options
+After school care [unconfirmed]
+Opening times
+Breakfast club: not available at this service
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Carlibar Primary School
+[to be supplied]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Carlibar Or use our Famly enquiry form [unconfirmed]
+
+### Netherlee
+Serves Netherlee Primary School
+Phone 07561 411728 [unconfirmed] Email netherlee@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Netherlee Church
+Ormond Drive, G44 3SL [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Netherlee Or use our Famly enquiry form [unconfirmed]
+
+### St Clare’s and Calderwood Lodge
+Serves St Clare’s Primary School and Calderwood Lodge Primary School
+Phone 07738 245943 [unconfirmed] Email stclares@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Within the shared school building
+Waterfoot Road, Newton Mearns, G77 5GU [unconfirmed]
+Registered capacity
+100 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about St Clare’s and Calderwood Lodge Or use our Famly enquiry form [unconfirmed]
+
+### Eaglesham
+Serves Eaglesham Primary School
+Phone 07949 328053 [unconfirmed] Email eaglesham@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and After school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Jackton Primary pupils can attend after school care, but parents must arrange transport. [unconfirmed]
+Base and facilities
+Eaglesham Primary School
+35 Strathaven Road, G76 0LF [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Eaglesham Or use our Famly enquiry form [unconfirmed]
+
+### Giffnock
+Serves Giffnock Primary School and Braidbar Primary School
+Phone 07949 328295 [unconfirmed] Email giffnock@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Maccabi Youth and Sports Centre
+May Terrace, Giffnock, G46 6LD [unconfirmed]
+Registered capacity
+64 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Giffnock Or use our Famly enquiry form [unconfirmed]
+
+### Holiday club
+For primary school aged children across East Renfrewshire
+Email hello@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Holiday club has activities and outings . It is based at Riverside.
+Opening times
+Full day: 7:45am until 6pm [unconfirmed]
+Shorter session: 10am until 3pm [unconfirmed]
+Children bring a packed lunch.
+Dates and closures: [to be decided]
+Service manager
+Name [to be supplied]
+Where to find us
+Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Enquire about holiday club Or use our Famly enquiry form [unconfirmed]
+
+### From breakfast to home time
+The school day is the hardest part of the day to cover. We take care of the journey as well as the childcare: breakfast before school, the school run, and care after school until 6pm.
+
+### Parent drop off
+You bring your child to their service.
+
+### Breakfast club
+Breakfast, games and activities from 7:30am until 9am , at the services that run it.
+
+### To school
+At the services with a walking bus, children are walked to school from the service. Walking buses operate from Riverside, Giffnock and Netherlee [unconfirmed] .
+
+### Collected from school
+At the end of the school day, children are collected from school and taken to their service. How this works depends on the service.
+
+### After school activities
+Time for drinks, snacks, indoor and outdoor activities, independent play and organised activities .
+
+### Parent collection
+You collect your child from the service, any time up to 6pm .
+These steps describe the usual day. School run arrangements differ between services and schools. Each service lists its own under Services we cover.
+
+### School collection
+The school run is a big part of what we do. We collect children from school and bring them to the service, and at some services a walking bus does the journey with them. What happens at your child's school depends on the service.
+Riverside
+A walking bus operates from this service. [unconfirmed]
+Carlibar
+Collection arrangements to be supplied [to be supplied]
+Netherlee
+A walking bus operates from this service. [unconfirmed]
+St Clare’s and Calderwood Lodge
+Collection arrangements to be supplied [to be supplied]
+Eaglesham
+Jackton Primary pupils can attend after school care, but parents must arrange transport. [unconfirmed]
+Giffnock
+A walking bus operates from this service. [unconfirmed]
+
+### What we offer
+
+### Breakfast club
+Starts the school day with breakfast, games and activities before school . It runs at selected services only. Opening times: 7:30am until 9am . Walking buses operate from Riverside, Giffnock and Netherlee.
+
+### After school care
+Time after school for drinks, snacks, indoor and outdoor activities, independent play and organised activities . Opening times: from school closure until 6pm . A late collection fee applies after 6pm.
+
+### Holiday club
+Holiday club has activities and outings , for primary school aged children in the school holidays. Full day: 7:45am until 6pm . Shorter session: 10am until 3pm . Children bring a packed lunch. More about holiday club .
+
+### Our managers
+Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.
+Riverside Name [to be supplied] Service manager Enquire Email Call
+Carlibar Name [to be supplied] Service manager Enquire Email Call
+Netherlee Name [to be supplied] Service manager Enquire Email Call
+St Clare’s and Calderwood Lodge Name [to be supplied] Service manager Enquire Email Call
+Eaglesham Name [to be supplied] Service manager Enquire Email Call
+Giffnock Name [to be supplied] Service manager Enquire Email Call
+
+### Our story and how we work
+Clarkston After School Service has provided childcare since August 2014.
+
+### Settling in
+New children can come to settling in sessions before they start, so they get to know the service and the people there.
+
+### Children take part
+Children take part in choosing and shaping what they do, so the days are theirs as much as ours.
+
+### Outdoor play
+Outdoor play is part of the day, in the open air as well as indoors.
+
+### Working with families
+We work in partnership with families, and keep talking with you about how your child is getting on.
+
+### Life at CASS
+A look at our settings and the things children make, eat and play with. Our photographs show rooms, equipment, food and finished work. They don't show children.
+[placeholder] Photograph to take A finished collage or painting drying on a table, with brushes, paper and pots around it. No hands. To be approved. It will show no children.
+Arts and crafts
+[placeholder] Photograph to take A finished construction or experiment set out on a table: blocks, ramps or a simple kit, taken from above. No hands. To be approved. It will show no children.
+STEAM
+[placeholder] Photograph to take A messy play tray set up before the session: water, foam or sand with scoops and bowls. No hands. To be approved. It will show no children.
+Messy play
+[placeholder] Photograph to take A tidy arrangement of loose parts on a low shelf: shells, fabric, wooden rings and tubes. To be approved. It will show no children.
+Loose parts
+[placeholder] Photograph to take Finished baking cooling on a rack beside a mixing bowl and a wooden spoon. To be approved. It will show no children.
+Baking
+[placeholder] Photograph to take The outdoor play space: planters, logs and equipment, taken from a low angle. Empty. To be approved. It will show no children.
+Outdoor play
+[placeholder] Photograph to take Breakfast laid out on a table: bowls, cereal, fruit and toast, close up. To be approved. It will show no children.
+Breakfast
+[placeholder] Photograph to take A snack table with fruit and plates ready for the afternoon, close up. To be approved. It will show no children.
+Snacks
+[placeholder] Photograph to take A wide, bright shot of an empty room, showing its layout and tidy shelves. To be approved. It will show no children.
+Our settings
+
+### Parent information
+
+### What childcare do you offer?
+breakfast club, after school care and holiday club for primary school aged children across East Renfrewshire . Not every service runs every option: each lists what it offers under Our services .
+
+### How do children get to and from school?
+At the end of the school day, children are collected from school and taken to their service. How this works depends on the service. At the services with a walking bus, children are walked to school from the service. Walking buses operate from Riverside, Giffnock and Netherlee. How children get to and from school depends on the service and the school. Each service confirms its own arrangements, so ask your service manager. Each service's arrangements are under School collection .
+
+### What are your opening times?
+Breakfast club: 7:30am until 9am , at the services that run it. After school care: from school closure until 6pm . Holiday club: 7:45am until 6pm , with a shorter session from 10am until 3pm . Monday to Friday . Closed on Saturdays and Sundays.
+
+### What about snacks and breakfast?
+After school care includes drinks and snacks [unconfirmed] . Breakfast club includes breakfast [unconfirmed] . Menus and allergy arrangements are to be supplied by CASS. [to be supplied]
+
+### Is there holiday care?
+Yes. Holiday club has activities and outings . Children bring a packed lunch. Families can book as many or as few sessions as they like. See the holiday club page .
+
+### How do I register?
+There are no registration or amendment fees. How to register is to be supplied by CASS. [to be supplied] To ask about a place, use the form below, call or email your service, or use our Famly enquiry form .
+
+### Can children from other schools come?
+Each service covers particular schools, listed under Our services . Jackton Primary pupils can attend after school care, but parents must arrange transport. If your child's school is not listed, ask your nearest service before assuming either way.
+
+### Fees and childcare vouchers
+Fees are paid monthly in advance, by the 28th of the month. Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too. The fees are on the prices page .
+
+### Care Inspectorate
+Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.
+Riverside Registered for up to 33 children Inspection report link [to be verified]
+Carlibar Registered for up to 60 children Inspection report link [to be verified]
+Netherlee Registered for up to 60 children Inspection report link [to be verified]
+St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection report link [to be verified]
+Eaglesham Registered for up to 60 children Inspection report link [to be verified]
+Giffnock Registered for up to 64 children Inspection report link [to be verified]
+Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
+
+### Work with us
+We’re hiring . Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.
+Ask about working with us
+
+### Part of the Grow family
+Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.
+
+### Grow Childcare
+The parent brand that connects our family of childcare services.
+Visit Grow Childcare
+
+### Wedding Crèche Scotland
+Childcare at weddings and events.
+Visit Wedding Crèche Scotland
+
+### Enquire about a place
+Pick your service from the list and send us a message. The team will get back to you in person.
+Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
+A general question Send a general enquiry
+A place at one service Choose your service and use its Enquire button, or pick it in the form.
+Working with us Ask about working at CASS
+Email the team hello@clarkstonafterschool.com [unconfirmed]
+Use our enquiry form on Famly Open the Famly form [unconfirmed]
+Call your service Each service’s phone number is in Our services .
+This form is a simulation. Nothing you type is sent or saved.
+Your name
+Email address
+Which service is this about?
+Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+Message (optional)
+Please don't include medical or support needs here. We'll talk about those with you directly.
+Leave this empty
+Send enquiry (simulation)
 
 ---
 
-## Simulated enquiry (no JavaScript) (/enquiry-simulated)
+## Our services, plain version (/plain/our-services)
 
-- Title (42 characters): Simulated enquiry | Clarkston After School
-- Description (70 characters): The enquiry form is a simulation at prototype stage. Nothing was sent.
+- Title (63 characters): After School Club in Clarkston | Clarkston After School [Plain]
+- Description (140 characters): Find the Clarkston After School service that covers your child’s school, with addresses, opening times and contact details for each. [Plain]
 
 
-### Nothing has been sent
-This prototype only simulates enquiries. Your details weren't received, stored or passed on.
-To test the routing, turn JavaScript on and try again. Back to the enquiry form
+### Our services
+Choose a service to see the schools it covers, then open it for everything you need to get in touch.
+
+### Services we cover
+ten schools are covered. Choose a service to see its schools, childcare, opening times, manager and how to enquire.
+
+### Riverside
+Serves Carolside Primary School and Busby Primary School
+Phone 07710 618891 [unconfirmed] Email riverside@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club, after school care and holiday club base [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Riverside base. This is also the holiday club location.
+Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Registered capacity
+33 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Riverside Or use our Famly enquiry form [unconfirmed]
+
+### Carlibar
+Serves Carlibar Primary School and St John’s Primary School
+Phone 07307 456625 [unconfirmed] Email carlibar@clarkstonafterschool.com [unconfirmed]
+Childcare options
+After school care [unconfirmed]
+Opening times
+Breakfast club: not available at this service
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Carlibar Primary School
+[to be supplied]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Carlibar Or use our Famly enquiry form [unconfirmed]
+
+### Netherlee
+Serves Netherlee Primary School
+Phone 07561 411728 [unconfirmed] Email netherlee@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Netherlee Church
+Ormond Drive, G44 3SL [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Netherlee Or use our Famly enquiry form [unconfirmed]
+
+### St Clare’s and Calderwood Lodge
+Serves St Clare’s Primary School and Calderwood Lodge Primary School
+Phone 07738 245943 [unconfirmed] Email stclares@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Within the shared school building
+Waterfoot Road, Newton Mearns, G77 5GU [unconfirmed]
+Registered capacity
+100 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about St Clare’s and Calderwood Lodge Or use our Famly enquiry form [unconfirmed]
+
+### Eaglesham
+Serves Eaglesham Primary School
+Phone 07949 328053 [unconfirmed] Email eaglesham@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and After school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Jackton Primary pupils can attend after school care, but parents must arrange transport. [unconfirmed]
+Base and facilities
+Eaglesham Primary School
+35 Strathaven Road, G76 0LF [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Eaglesham Or use our Famly enquiry form [unconfirmed]
+
+### Giffnock
+Serves Giffnock Primary School and Braidbar Primary School
+Phone 07949 328295 [unconfirmed] Email giffnock@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Maccabi Youth and Sports Centre
+May Terrace, Giffnock, G46 6LD [unconfirmed]
+Registered capacity
+64 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Giffnock Or use our Famly enquiry form [unconfirmed]
+
+### Holiday club
+For primary school aged children across East Renfrewshire
+Email hello@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Holiday club has activities and outings . It is based at Riverside.
+Opening times
+Full day: 7:45am until 6pm [unconfirmed]
+Shorter session: 10am until 3pm [unconfirmed]
+Children bring a packed lunch.
+Dates and closures: [to be decided]
+Service manager
+Name [to be supplied]
+Where to find us
+Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Enquire about holiday club Or use our Famly enquiry form [unconfirmed]
+
+### Opening times
+Days
+Monday to Friday [unconfirmed]
+Breakfast club
+7:30am until 9am [unconfirmed] , at the services that run breakfast club
+After school care
+from school closure until 6pm [unconfirmed]
+Holiday club
+Full day 7:45am until 6pm [unconfirmed] . Shorter session 10am until 3pm [unconfirmed] .
+Weekends
+Closed on Saturdays and Sundays. [unconfirmed]
+
+### A typical afternoon
+After school care means outdoor play, games, arts and crafts, and support for children who want to do their homework . Breakfast club starts the day with healthy breakfast options .
+Enquire about a place
+
+---
+
+## Holiday club, plain version (/plain/holiday-club)
+
+- Title (66 characters): Holiday Club in East Renfrewshire | Clarkston After School [Plain]
+- Description (146 characters): Full day holiday club for primary school children in East Renfrewshire, with themed weeks, games and outings. Ask about dates and booking. [Plain]
+
+
+### Holiday club in East Renfrewshire
+A full day of activities for primary school aged children in the school holidays. Families can book as many or as few sessions as they like.
+Ask about holiday club
+
+### Dates and closures
+Holiday club dates
+[to be supplied]
+Closures
+[to be decided]
+Where
+Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Full day
+7:45am until 6pm [unconfirmed]
+Lunch
+Children bring a packed lunch. [unconfirmed]
+Shorter session
+10am until 3pm [unconfirmed]
+
+### A day at holiday club
+Children get a planned programme with themed weeks, games and activities, and outings on public transport or the CASS minibus, Cassie .
+An example day, written with CASS [to be supplied]
+
+### Prices
+Holiday club prices are per session and per child. [to be decided]
+See the prices page
+
+### How to book
+Send an enquiry and the holiday club team will reply. [to be supplied]
+Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
+
+---
+
+## Prices, plain version (/plain/prices)
+
+- Title (61 characters): After School Service Pricing | Clarkston After School [Plain]
+- Description (124 characters): Fees for breakfast club, after school care and holiday club, with how to pay and which childcare vouchers we accept. [Plain]
+
+
+### Prices and payment
+All prices are per session and per child. The Family Handbook has the full fees structure.
+
+### What we charge
+Charges are being revised. The revised charges apply from January 2027 . The approved amounts will be added here once CASS confirms them.
+Price for each session, per child Session Current charges date to be supplied [to be supplied] Revised charges from January 2027
+Breakfast club [to be supplied] [to be supplied]
+After school session [to be supplied] [to be supplied]
+Holiday club, short session (10am until 3pm) [to be supplied] [to be supplied]
+Holiday club, full day, term time families [to be supplied] [to be supplied]
+Holiday club, full day, non term time families [to be supplied] [to be supplied]
+What “term time” and “non term time” families mean: [to be decided]
+
+### Paying for childcare
+
+### How do I pay?
+Fees are paid monthly in advance, by the 28th of the month.
+
+### Do you accept vouchers?
+Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too.
+
+### Are there any extra fees?
+There are no registration or amendment fees. A late payment charge applies to each invoice. A late collection fee applies after 6pm.
+
+### Where can I read the full details?
+The Family Handbook has the full fees structure and charging policy. It's given out on request. Ask your service, or use the enquiry form .
+
+---
+
+## Contact us, plain version (/plain/contact-us)
+
+- Title (66 characters): Contact Clarkston After School Service | East Renfrewshire [Plain]
+- Description (108 characters): Contact details, opening times and an enquiry form. Choose your service and tell us how we can help. [Plain]
+
+
+### Get in touch
+Ask about a place, or arrange to speak to your service. Choose the one that looks after your child’s school.
+
+### Enquire about a place
+Pick your service from the list and send us a message. The team will get back to you in person.
+Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
+A general question Send a general enquiry
+A place at one service Choose your service and use its Enquire button, or pick it in the form.
+Working with us Ask about working at CASS
+Email the team hello@clarkstonafterschool.com [unconfirmed]
+Use our enquiry form on Famly Open the Famly form [unconfirmed]
+Call your service Each service’s phone number is in Our services .
+This form is a simulation. Nothing you type is sent or saved.
+Your name
+Email address
+Which service is this about?
+Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+Message (optional)
+Please don't include medical or support needs here. We'll talk about those with you directly.
+Leave this empty
+Send enquiry (simulation)
+
+### Contact your service directly
+Riverside riverside@clarkstonafterschool.com
+07710 618891 [unconfirmed]
+Carlibar carlibar@clarkstonafterschool.com
+07307 456625 [unconfirmed]
+Netherlee netherlee@clarkstonafterschool.com
+07561 411728 [unconfirmed]
+St Clare’s and Calderwood Lodge stclares@clarkstonafterschool.com
+07738 245943 [unconfirmed]
+Eaglesham eaglesham@clarkstonafterschool.com
+07949 328053 [unconfirmed]
+Giffnock giffnock@clarkstonafterschool.com
+07949 328295 [unconfirmed]
+
+### Opening times
+Days
+Monday to Friday [unconfirmed]
+Breakfast club
+7:30am until 9am [unconfirmed] , at the services that run breakfast club
+After school care
+from school closure until 6pm [unconfirmed]
+Holiday club
+Full day 7:45am until 6pm [unconfirmed] . Shorter session 10am until 3pm [unconfirmed] .
+Weekends
+Closed on Saturdays and Sundays. [unconfirmed]
+
+---
+
+## Home, mix version (/mix)
+
+- Title (66 characters): After School Care East Renfrewshire | Clarkston After School [Mix]
+- Description (139 characters): Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch. [Mix]
+
+
+### Clarkston After School Service
+We help families manage the school day: breakfast club before school, collection from school, and care after school until 6pm. We cover primary schools across East Renfrewshire .
+Send an enquiry Phone and email
+On this page:
+Phone and email
+Opening times
+How to enquire
+Our services
+The school day
+What we offer
+Managers
+Our story
+Parent information
+Enquiry form
+
+### Phone and email for each service
+Phone and email for each service Service Phone Email
+Riverside 07710 618891 [unconfirmed] riverside@clarkstonafterschool.com [unconfirmed]
+Carlibar 07307 456625 [unconfirmed] carlibar@clarkstonafterschool.com [unconfirmed]
+Netherlee 07561 411728 [unconfirmed] netherlee@clarkstonafterschool.com [unconfirmed]
+St Clare’s and Calderwood Lodge 07738 245943 [unconfirmed] stclares@clarkstonafterschool.com [unconfirmed]
+Eaglesham 07949 328053 [unconfirmed] eaglesham@clarkstonafterschool.com [unconfirmed]
+Giffnock 07949 328295 [unconfirmed] giffnock@clarkstonafterschool.com [unconfirmed]
+
+### Opening times
+Breakfast club
+7:30am until 9am [unconfirmed] , at the services that run it
+After school care
+from school closure until 6pm [unconfirmed]
+Holiday club
+7:45am until 6pm [unconfirmed] , or 10am until 3pm [unconfirmed]
+Days
+Monday to Friday [unconfirmed]
+
+### How to enquire
+Send an enquiry
+Or use our Famly enquiry form [unconfirmed] .
+Or email the team: hello@clarkstonafterschool.com [unconfirmed]
+
+### Our services
+Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours, its manager and how to enquire. Not every service runs every kind of childcare.
+
+### Riverside
+Serves Carolside Primary School and Busby Primary School
+Phone 07710 618891 [unconfirmed] Email riverside@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club, after school care and holiday club base [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Riverside base. This is also the holiday club location.
+Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Registered capacity
+33 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Riverside Or use our Famly enquiry form [unconfirmed]
+
+### Carlibar
+Serves Carlibar Primary School and St John’s Primary School
+Phone 07307 456625 [unconfirmed] Email carlibar@clarkstonafterschool.com [unconfirmed]
+Childcare options
+After school care [unconfirmed]
+Opening times
+Breakfast club: not available at this service
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Carlibar Primary School
+[to be supplied]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Carlibar Or use our Famly enquiry form [unconfirmed]
+
+### Netherlee
+Serves Netherlee Primary School
+Phone 07561 411728 [unconfirmed] Email netherlee@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Netherlee Church
+Ormond Drive, G44 3SL [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Netherlee Or use our Famly enquiry form [unconfirmed]
+
+### St Clare’s and Calderwood Lodge
+Serves St Clare’s Primary School and Calderwood Lodge Primary School
+Phone 07738 245943 [unconfirmed] Email stclares@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Within the shared school building
+Waterfoot Road, Newton Mearns, G77 5GU [unconfirmed]
+Registered capacity
+100 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about St Clare’s and Calderwood Lodge Or use our Famly enquiry form [unconfirmed]
+
+### Eaglesham
+Serves Eaglesham Primary School
+Phone 07949 328053 [unconfirmed] Email eaglesham@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and After school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Jackton Primary pupils can attend after school care, but parents must arrange transport. [unconfirmed]
+Base and facilities
+Eaglesham Primary School
+35 Strathaven Road, G76 0LF [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Eaglesham Or use our Famly enquiry form [unconfirmed]
+
+### Giffnock
+Serves Giffnock Primary School and Braidbar Primary School
+Phone 07949 328295 [unconfirmed] Email giffnock@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Maccabi Youth and Sports Centre
+May Terrace, Giffnock, G46 6LD [unconfirmed]
+Registered capacity
+64 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Giffnock Or use our Famly enquiry form [unconfirmed]
+
+### Holiday club
+For primary school aged children across East Renfrewshire
+Email hello@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Holiday club has activities and outings . It is based at Riverside.
+Opening times
+Full day: 7:45am until 6pm [unconfirmed]
+Shorter session: 10am until 3pm [unconfirmed]
+Children bring a packed lunch.
+Dates and closures: [to be decided]
+Service manager
+Name [to be supplied]
+Where to find us
+Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Enquire about holiday club Or use our Famly enquiry form [unconfirmed]
+
+### From breakfast to home time
+The school day is the hardest part of the day to cover. We take care of the journey as well as the childcare: breakfast before school, the school run, and care after school until 6pm.
+
+### Parent drop off
+You bring your child to their service.
+
+### Breakfast club
+Breakfast, games and activities from 7:30am until 9am , at the services that run it.
+
+### To school
+At the services with a walking bus, children are walked to school from the service. Walking buses operate from Riverside, Giffnock and Netherlee [unconfirmed] .
+
+### Collected from school
+At the end of the school day, children are collected from school and taken to their service. How this works depends on the service.
+
+### After school activities
+Time for drinks, snacks, indoor and outdoor activities, independent play and organised activities .
+
+### Parent collection
+You collect your child from the service, any time up to 6pm .
+These steps describe the usual day. School run arrangements differ between services and schools. Each service lists its own under Services we cover.
+
+### School collection
+The school run is a big part of what we do. We collect children from school and bring them to the service, and at some services a walking bus does the journey with them. What happens at your child's school depends on the service.
+Riverside
+A walking bus operates from this service. [unconfirmed]
+Carlibar
+Collection arrangements to be supplied [to be supplied]
+Netherlee
+A walking bus operates from this service. [unconfirmed]
+St Clare’s and Calderwood Lodge
+Collection arrangements to be supplied [to be supplied]
+Eaglesham
+Jackton Primary pupils can attend after school care, but parents must arrange transport. [unconfirmed]
+Giffnock
+A walking bus operates from this service. [unconfirmed]
+
+### What we offer
+
+### Breakfast club
+Starts the school day with breakfast, games and activities before school . It runs at selected services only. Opening times: 7:30am until 9am . Walking buses operate from Riverside, Giffnock and Netherlee.
+
+### After school care
+Time after school for drinks, snacks, indoor and outdoor activities, independent play and organised activities . Opening times: from school closure until 6pm . A late collection fee applies after 6pm.
+
+### Holiday club
+Holiday club has activities and outings , for primary school aged children in the school holidays. Full day: 7:45am until 6pm . Shorter session: 10am until 3pm . Children bring a packed lunch. More about holiday club .
+
+### Our managers
+Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.
+Riverside Name [to be supplied] Service manager Enquire Email Call
+Carlibar Name [to be supplied] Service manager Enquire Email Call
+Netherlee Name [to be supplied] Service manager Enquire Email Call
+St Clare’s and Calderwood Lodge Name [to be supplied] Service manager Enquire Email Call
+Eaglesham Name [to be supplied] Service manager Enquire Email Call
+Giffnock Name [to be supplied] Service manager Enquire Email Call
+
+### Our story and how we work
+Clarkston After School Service has provided childcare since August 2014.
+
+### Settling in
+New children can come to settling in sessions before they start, so they get to know the service and the people there.
+
+### Children take part
+Children take part in choosing and shaping what they do, so the days are theirs as much as ours.
+
+### Outdoor play
+Outdoor play is part of the day, in the open air as well as indoors.
+
+### Working with families
+We work in partnership with families, and keep talking with you about how your child is getting on.
+
+### Life at CASS
+A look at our settings and the things children make, eat and play with. Our photographs show rooms, equipment, food and finished work. They don't show children.
+[placeholder] Photograph to take A finished collage or painting drying on a table, with brushes, paper and pots around it. No hands. To be approved. It will show no children.
+Arts and crafts
+[placeholder] Photograph to take A finished construction or experiment set out on a table: blocks, ramps or a simple kit, taken from above. No hands. To be approved. It will show no children.
+STEAM
+[placeholder] Photograph to take A messy play tray set up before the session: water, foam or sand with scoops and bowls. No hands. To be approved. It will show no children.
+Messy play
+[placeholder] Photograph to take A tidy arrangement of loose parts on a low shelf: shells, fabric, wooden rings and tubes. To be approved. It will show no children.
+Loose parts
+[placeholder] Photograph to take Finished baking cooling on a rack beside a mixing bowl and a wooden spoon. To be approved. It will show no children.
+Baking
+[placeholder] Photograph to take The outdoor play space: planters, logs and equipment, taken from a low angle. Empty. To be approved. It will show no children.
+Outdoor play
+[placeholder] Photograph to take Breakfast laid out on a table: bowls, cereal, fruit and toast, close up. To be approved. It will show no children.
+Breakfast
+[placeholder] Photograph to take A snack table with fruit and plates ready for the afternoon, close up. To be approved. It will show no children.
+Snacks
+[placeholder] Photograph to take A wide, bright shot of an empty room, showing its layout and tidy shelves. To be approved. It will show no children.
+Our settings
+
+### Parent information
+
+### What childcare do you offer?
+breakfast club, after school care and holiday club for primary school aged children across East Renfrewshire . Not every service runs every option: each lists what it offers under Our services .
+
+### How do children get to and from school?
+At the end of the school day, children are collected from school and taken to their service. How this works depends on the service. At the services with a walking bus, children are walked to school from the service. Walking buses operate from Riverside, Giffnock and Netherlee. How children get to and from school depends on the service and the school. Each service confirms its own arrangements, so ask your service manager. Each service's arrangements are under School collection .
+
+### What are your opening times?
+Breakfast club: 7:30am until 9am , at the services that run it. After school care: from school closure until 6pm . Holiday club: 7:45am until 6pm , with a shorter session from 10am until 3pm . Monday to Friday . Closed on Saturdays and Sundays.
+
+### What about snacks and breakfast?
+After school care includes drinks and snacks [unconfirmed] . Breakfast club includes breakfast [unconfirmed] . Menus and allergy arrangements are to be supplied by CASS. [to be supplied]
+
+### Is there holiday care?
+Yes. Holiday club has activities and outings . Children bring a packed lunch. Families can book as many or as few sessions as they like. See the holiday club page .
+
+### How do I register?
+There are no registration or amendment fees. How to register is to be supplied by CASS. [to be supplied] To ask about a place, use the form below, call or email your service, or use our Famly enquiry form .
+
+### Can children from other schools come?
+Each service covers particular schools, listed under Our services . Jackton Primary pupils can attend after school care, but parents must arrange transport. If your child's school is not listed, ask your nearest service before assuming either way.
+
+### Fees and childcare vouchers
+Fees are paid monthly in advance, by the 28th of the month. Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too. The fees are on the prices page .
+
+### Care Inspectorate
+Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.
+Riverside Registered for up to 33 children Inspection report link [to be verified]
+Carlibar Registered for up to 60 children Inspection report link [to be verified]
+Netherlee Registered for up to 60 children Inspection report link [to be verified]
+St Clare’s and Calderwood Lodge Registered for up to 100 children Inspection report link [to be verified]
+Eaglesham Registered for up to 60 children Inspection report link [to be verified]
+Giffnock Registered for up to 64 children Inspection report link [to be verified]
+Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.
+
+### Work with us
+We’re hiring . Send us a short message about you and the kind of role you’d like. There’s no need to attach a CV.
+Ask about working with us
+
+### Part of the Grow family
+Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.
+
+### Grow Childcare
+The parent brand that connects our family of childcare services.
+Visit Grow Childcare
+
+### Wedding Crèche Scotland
+Childcare at weddings and events.
+Visit Wedding Crèche Scotland
+
+### Enquire about a place
+Pick your service from the list and send us a message. The team will get back to you in person.
+Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
+A general question Send a general enquiry
+A place at one service Choose your service and use its Enquire button, or pick it in the form.
+Working with us Ask about working at CASS
+Email the team hello@clarkstonafterschool.com [unconfirmed]
+Use our enquiry form on Famly Open the Famly form [unconfirmed]
+Call your service Each service’s phone number is in Our services .
+This form is a simulation. Nothing you type is sent or saved.
+Your name
+Email address
+Which service is this about?
+Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+Message (optional)
+Please don't include medical or support needs here. We'll talk about those with you directly.
+Leave this empty
+Send enquiry (simulation)
+
+---
+
+## Our services, mix version (/mix/our-services)
+
+- Title (61 characters): After School Club in Clarkston | Clarkston After School [Mix]
+- Description (138 characters): Find the Clarkston After School service that covers your child’s school, with addresses, opening times and contact details for each. [Mix]
+
+
+### Our services
+Choose a service to see the schools it covers, then open it for everything you need to get in touch.
+
+### Services we cover
+ten schools are covered. Choose a service to see its schools, childcare, opening times, manager and how to enquire.
+
+### Riverside
+Serves Carolside Primary School and Busby Primary School
+Phone 07710 618891 [unconfirmed] Email riverside@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club, after school care and holiday club base [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Riverside base. This is also the holiday club location.
+Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Registered capacity
+33 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Riverside Or use our Famly enquiry form [unconfirmed]
+
+### Carlibar
+Serves Carlibar Primary School and St John’s Primary School
+Phone 07307 456625 [unconfirmed] Email carlibar@clarkstonafterschool.com [unconfirmed]
+Childcare options
+After school care [unconfirmed]
+Opening times
+Breakfast club: not available at this service
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Carlibar Primary School
+[to be supplied]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Carlibar Or use our Famly enquiry form [unconfirmed]
+
+### Netherlee
+Serves Netherlee Primary School
+Phone 07561 411728 [unconfirmed] Email netherlee@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Netherlee Church
+Ormond Drive, G44 3SL [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Netherlee Or use our Famly enquiry form [unconfirmed]
+
+### St Clare’s and Calderwood Lodge
+Serves St Clare’s Primary School and Calderwood Lodge Primary School
+Phone 07738 245943 [unconfirmed] Email stclares@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Collection arrangements to be supplied [to be supplied]
+Base and facilities
+Within the shared school building
+Waterfoot Road, Newton Mearns, G77 5GU [unconfirmed]
+Registered capacity
+100 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about St Clare’s and Calderwood Lodge Or use our Famly enquiry form [unconfirmed]
+
+### Eaglesham
+Serves Eaglesham Primary School
+Phone 07949 328053 [unconfirmed] Email eaglesham@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and After school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+Jackton Primary pupils can attend after school care, but parents must arrange transport. [unconfirmed]
+Base and facilities
+Eaglesham Primary School
+35 Strathaven Road, G76 0LF [unconfirmed]
+Registered capacity
+60 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Eaglesham Or use our Famly enquiry form [unconfirmed]
+
+### Giffnock
+Serves Giffnock Primary School and Braidbar Primary School
+Phone 07949 328295 [unconfirmed] Email giffnock@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Breakfast club and after school care [unconfirmed]
+Opening times
+Breakfast club: 7:30am until 9am [unconfirmed]
+After school care: from school closure until 6pm [unconfirmed]
+Monday to Friday. Closed on Saturdays and Sundays.
+School run
+A walking bus operates from this service. [unconfirmed]
+Base and facilities
+Maccabi Youth and Sports Centre
+May Terrace, Giffnock, G46 6LD [unconfirmed]
+Registered capacity
+64 [unconfirmed]
+Service manager
+Name [to be supplied]
+Enquire about Giffnock Or use our Famly enquiry form [unconfirmed]
+
+### Holiday club
+For primary school aged children across East Renfrewshire
+Email hello@clarkstonafterschool.com [unconfirmed]
+Childcare options
+Holiday club has activities and outings . It is based at Riverside.
+Opening times
+Full day: 7:45am until 6pm [unconfirmed]
+Shorter session: 10am until 3pm [unconfirmed]
+Children bring a packed lunch.
+Dates and closures: [to be decided]
+Service manager
+Name [to be supplied]
+Where to find us
+Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Enquire about holiday club Or use our Famly enquiry form [unconfirmed]
+
+### Opening times
+Days
+Monday to Friday [unconfirmed]
+Breakfast club
+7:30am until 9am [unconfirmed] , at the services that run breakfast club
+After school care
+from school closure until 6pm [unconfirmed]
+Holiday club
+Full day 7:45am until 6pm [unconfirmed] . Shorter session 10am until 3pm [unconfirmed] .
+Weekends
+Closed on Saturdays and Sundays. [unconfirmed]
+
+### A typical afternoon
+After school care means outdoor play, games, arts and crafts, and support for children who want to do their homework . Breakfast club starts the day with healthy breakfast options .
+Enquire about a place
+
+---
+
+## Holiday club, mix version (/mix/holiday-club)
+
+- Title (64 characters): Holiday Club in East Renfrewshire | Clarkston After School [Mix]
+- Description (144 characters): Full day holiday club for primary school children in East Renfrewshire, with themed weeks, games and outings. Ask about dates and booking. [Mix]
+
+
+### Holiday club in East Renfrewshire
+A full day of activities for primary school aged children in the school holidays. Families can book as many or as few sessions as they like.
+Ask about holiday club
+
+### Dates and closures
+Holiday club dates
+[to be supplied]
+Closures
+[to be decided]
+Where
+Riverside base, Newford Grove, Clarkston, G76 8QZ [unconfirmed]
+Full day
+7:45am until 6pm [unconfirmed]
+Lunch
+Children bring a packed lunch. [unconfirmed]
+Shorter session
+10am until 3pm [unconfirmed]
+
+### A day at holiday club
+Children get a planned programme with themed weeks, games and activities, and outings on public transport or the CASS minibus, Cassie .
+An example day, written with CASS [to be supplied]
+
+### Prices
+Holiday club prices are per session and per child. [to be decided]
+See the prices page
+
+### How to book
+Send an enquiry and the holiday club team will reply. [to be supplied]
+Send an enquiry hello@clarkstonafterschool.com [unconfirmed]
+
+---
+
+## Prices, mix version (/mix/prices)
+
+- Title (59 characters): After School Service Pricing | Clarkston After School [Mix]
+- Description (122 characters): Fees for breakfast club, after school care and holiday club, with how to pay and which childcare vouchers we accept. [Mix]
+
+
+### Prices and payment
+All prices are per session and per child. The Family Handbook has the full fees structure.
+
+### What we charge
+Charges are being revised. The revised charges apply from January 2027 . The approved amounts will be added here once CASS confirms them.
+Price for each session, per child Session Current charges date to be supplied [to be supplied] Revised charges from January 2027
+Breakfast club [to be supplied] [to be supplied]
+After school session [to be supplied] [to be supplied]
+Holiday club, short session (10am until 3pm) [to be supplied] [to be supplied]
+Holiday club, full day, term time families [to be supplied] [to be supplied]
+Holiday club, full day, non term time families [to be supplied] [to be supplied]
+What “term time” and “non term time” families mean: [to be decided]
+
+### Paying for childcare
+
+### How do I pay?
+Fees are paid monthly in advance, by the 28th of the month.
+
+### Do you accept vouchers?
+Most childcare vouchers are accepted. Tax-Free Childcare payments are accepted too.
+
+### Are there any extra fees?
+There are no registration or amendment fees. A late payment charge applies to each invoice. A late collection fee applies after 6pm.
+
+### Where can I read the full details?
+The Family Handbook has the full fees structure and charging policy. It's given out on request. Ask your service, or use the enquiry form .
+
+---
+
+## Contact us, mix version (/mix/contact-us)
+
+- Title (64 characters): Contact Clarkston After School Service | East Renfrewshire [Mix]
+- Description (106 characters): Contact details, opening times and an enquiry form. Choose your service and tell us how we can help. [Mix]
+
+
+### Get in touch
+Ask about a place, or arrange to speak to your service. Choose the one that looks after your child’s school.
+
+### Enquire about a place
+Pick your service from the list and send us a message. The team will get back to you in person.
+Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.
+A general question Send a general enquiry
+A place at one service Choose your service and use its Enquire button, or pick it in the form.
+Working with us Ask about working at CASS
+Email the team hello@clarkstonafterschool.com [unconfirmed]
+Use our enquiry form on Famly Open the Famly form [unconfirmed]
+Call your service Each service’s phone number is in Our services .
+This form is a simulation. Nothing you type is sent or saved.
+Your name
+Email address
+Which service is this about?
+Not sure yet Riverside Carlibar Netherlee St Clare’s and Calderwood Lodge Eaglesham Giffnock Holiday club Working with us
+Message (optional)
+Please don't include medical or support needs here. We'll talk about those with you directly.
+Leave this empty
+Send enquiry (simulation)
+
+### Contact your service directly
+Riverside riverside@clarkstonafterschool.com
+07710 618891 [unconfirmed]
+Carlibar carlibar@clarkstonafterschool.com
+07307 456625 [unconfirmed]
+Netherlee netherlee@clarkstonafterschool.com
+07561 411728 [unconfirmed]
+St Clare’s and Calderwood Lodge stclares@clarkstonafterschool.com
+07738 245943 [unconfirmed]
+Eaglesham eaglesham@clarkstonafterschool.com
+07949 328053 [unconfirmed]
+Giffnock giffnock@clarkstonafterschool.com
+07949 328295 [unconfirmed]
+
+### Opening times
+Days
+Monday to Friday [unconfirmed]
+Breakfast club
+7:30am until 9am [unconfirmed] , at the services that run breakfast club
+After school care
+from school closure until 6pm [unconfirmed]
+Holiday club
+Full day 7:45am until 6pm [unconfirmed] . Shorter session 10am until 3pm [unconfirmed] .
+Weekends
+Closed on Saturdays and Sundays. [unconfirmed]
 

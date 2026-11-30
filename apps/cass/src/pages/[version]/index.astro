@@ -1,0 +1,9 @@
+---
+// The home page in each version: the designed home, or the shared simple home for plain and mix.
+import { VERSIONS } from '../../lib/versions';
+import DesignedHome from '../../views/DesignedHome.astro';
+import SimpleHome from '../../views/SimpleHome.astro';
+export function getStaticPaths() { return VERSIONS.map((version) => ({ params: { version } })); }
+const { version } = Astro.params;
+---
+{version === 'designed' ? <DesignedHome /> : <SimpleHome />}

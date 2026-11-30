@@ -53,6 +53,29 @@ Fonts and palette are **proposals, not client approved.** The owner supplied the
 - **Prices** is a table with a column for current charges and a column for the revised charges from January 2027. Every cell is a marked gap until the owner supplies approved amounts.
 - **Enquiries** have three signposted routes above the form (general, a place at one service, working with us), all feeding the same simulated form. Famly stays a plain link.
 
+## Three versions on one link (plain, designed, mix)
+
+Lesley prefers plain, straight-to-the-point websites, so the client can now compare three versions on one preview link (see `OPTIONS.md` for how it is built and how the switcher comes out at launch).
+
+- **Plain.** Black on white, Georgia, 20px text, link blue, square buttons and square boxes. The heading, one big Send an enquiry button and a jump list come first, then a phone and email table for all six services, then opening times and how to enquire, then every service laid out in full (schools, options, hours, school run, base, capacity, manager, Enquire and Famly). Nothing is collapsed, nothing moves, no web fonts are loaded and there are no staff lanyards (a plain list of managers). On a phone the table becomes stacked rows.
+- **Designed.** Exactly the design on `cass/creative-revision`. Only the address changed (`/designed`), and the version bar sits above it.
+- **Mix.** The plain page and order, in the designed palette (linen, fern, olive, terracotta, forest), Fraunces and Source Serif 4, rounded chips, a numbered school day with a thin line, and the staff lanyards with their contact list. Everything else is as plain as Plain.
+- **Facts are shared, not copied.** Every version reads the same register, the same `src/data` files and the same fact paths, so marks, hours and per-service options cannot drift. A test compares each service's phone, email and hours across the three versions.
+- **The version bar** is its own small look (dark bar, system sans, 44px targets), so it does not belong to any version.
+
+### Design check findings on the three versions (investigated, none hidden)
+
+| Finding | Verdict | What was done |
+|---|---|---|
+| Version bar links flagged for cramped padding | Genuine | The bar's links had no vertical padding. Padding added |
+| Phone and email table header flagged as text covered by the cells below it (390 wide) | Genuine | The mobile table was hiding its header by clipping it, which a layout checker reads as covered text. The header is now `display: none` where the rows become stacked blocks with their own "Phone:" and "Email:" labels |
+| The sent enquiry box has a 4px accent border on its left side (designed version) | Genuine, found only by sending the form | Replaced by an ordinary thin border all round. This also fixes the same box in the designed version, which no earlier check had sent |
+| `unbalanced-heading`, `straggler`, `line-length`, `flat-type-hierarchy` advisories on plain and mix (up to 10 on one page) | Genuine | Headings wrap evenly (`text-wrap: balance`), paragraphs avoid one-word last lines (`text-wrap: pretty`), text blocks are capped at 38rem, and the heading scale is wider |
+| `cream-palette` on mix | Intentional | Mix uses the owner's linen, as the designed version does. It is the owner's call |
+| Plain loads no web fonts | Intentional | Plain uses the visitor's own Georgia or Times, so it makes no font request |
+
+The audit (`evidence/design-audit.mjs`) now runs on every page of all three versions at 1440 and 390, as loaded, with accordions open, with a badge turned over (designed and mix) and with the enquiry form sent: **0 occluded, 0 cramped, 0 side-tab and 0 hairline-with-shadow in all 76 checks**.
+
 ## Template tells removed
 
 The brief asks that the site not read as AI generated. These were the tells in the first revision, and what replaced them:
