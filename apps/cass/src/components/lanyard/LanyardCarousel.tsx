@@ -25,8 +25,8 @@
  */
 import * as React from "react";
 import {
-  BadgeFaces, ClipAssembly, LinkIcon, StrapAssembly, EM, REST_Y, REST_Z, SWING_DAMP, TONES, clamp,
-  type Geo, type LanyardMember,
+  BadgeFaces, ClipAssembly, ContactControls, DEFAULT_LABELS, StrapAssembly, EM, REST_Y, REST_Z, SWING_DAMP, TONES, clamp,
+  type Geo, type LanyardMember, type TeamLanyardRailLabels,
 } from "./lanyard-shared";
 
 /** Badge pitch as a multiple of the badge width. The value used by the original carousel, so neighbours are partly visible. */
@@ -60,6 +60,7 @@ export interface LanyardCarouselProps {
   onToggle: (index: number) => void;
   /** Escape was pressed while a badge is turned over. */
   onEscape: () => void;
+  labels?: TeamLanyardRailLabels;
 }
 
 type SlotProps = {
@@ -78,6 +79,8 @@ type SlotProps = {
   registerButton: (i: number, node: HTMLButtonElement | null) => void;
   onBadgeClick: (event: React.MouseEvent, i: number) => void;
   onBadgeFocus: (i: number) => void;
+  onTurnBack: (i: number) => void;
+  labels: TeamLanyardRailLabels;
 };
 
 const CarouselSlot = React.memo(function CarouselSlot(p: SlotProps) {
@@ -132,22 +135,15 @@ const CarouselSlot = React.memo(function CarouselSlot(p: SlotProps) {
             <span data-flip className="lr-flip">
               <span className="lr-bob">
                 <span className="lr-turn" style={{ ["--drawn" as string]: linksOn ? 0 : 1, transform: `rotateY(${flipped ? 180 : 0}deg) scale(${flipped ? 1.06 : 1})` }}>
-                  <BadgeFaces item={item} tone={tone} flipped={flipped} />
+                  <BadgeFaces item={item} tone={tone} flipped={flipped} labels={p.labels} />
                 </span>
               </span>
             </span>
           </button>
           <ClipAssembly g={g} W={W} cardOffset={cardOffset} base={base} />
-          {flipped && links.length > 0 && (
+          {flipped && (
             <div data-links data-on={linksOn ? "true" : undefined} className="lr-links-layer" style={{ top: cardOffset, width: W, height: g.H, fontSize: base }}>
-              <div className="lr-links-stack">
-                {links.map((link) => (
-                  <a key={link.label} href={link.href} data-contact={link.kind === "enquire" ? undefined : link.kind} data-service-link={link.kind === "enquire" ? "" : undefined} data-route={link.route} className="lr-link">
-                    <LinkIcon kind={link.kind} />
-                    {link.label}
-                  </a>
-                ))}
-              </div>
+              <ContactControls links={links} labels={p.labels} onTurnBack={() => p.onTurnBack(i)} />
             </div>
           )}
         </span>
@@ -173,7 +169,7 @@ function swayKeyframes(from: number, stiffness: number): Keyframe[] {
 }
 
 export function LanyardCarousel(props: LanyardCarouselProps) {
-  const { items, geo: g, width, centre, flipped, reduced, captionId, apiRef, buttons, onCentre, onToggle, onEscape } = props;
+  const { items, geo: g, width, centre, flipped, reduced, captionId, apiRef, buttons, onCentre, onToggle, onEscape, labels = DEFAULT_LABELS } = props;
   const n = items.length;
   const W = g.W;
   const pitch = W * CAROUSEL_PITCH;
@@ -390,6 +386,8 @@ export function LanyardCarousel(props: LanyardCarouselProps) {
     const S = st.current;
     // A click right after a scroll or a mouse drag is the end of that gesture, not a tap.
     if (event.detail !== 0 && ((S.touch.didMove && performance.now() - S.touch.lastEnd < 350) || performance.now() - S.dragged < 300)) return;
+    // turned over: only Turn back, Esc or the keyboard turn it round, so a slip near a link never flips it
+    if (L.flipped === i && event.detail !== 0) return;
     if (i !== L.centre && event.detail !== 0) { scrollToIndex(i); return; }
     if (i !== L.centre) scrollToIndex(i);
     L.onToggle(i);
@@ -449,6 +447,8 @@ export function LanyardCarousel(props: LanyardCarouselProps) {
               registerButton={registerButton}
               onBadgeClick={onBadgeClick}
               onBadgeFocus={onBadgeFocus}
+              onTurnBack={onToggle}
+              labels={labels}
             />
           );
         })}

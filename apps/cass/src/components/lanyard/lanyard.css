@@ -29,10 +29,10 @@
   color: var(--color-foreground);
 }
 .lr *, .lr *::before, .lr *::after { box-sizing: border-box; }
-.lr-tone-1 { color: var(--lr-tone-1); --lr-deep: var(--lr-deep-1); }
-.lr-tone-2 { color: var(--lr-tone-2); --lr-deep: var(--lr-deep-2); }
-.lr-tone-3 { color: var(--lr-tone-3); --lr-deep: var(--lr-deep-3); }
-.lr-tone-4 { color: var(--lr-tone-4); --lr-deep: var(--lr-deep-4); }
+.lr-tone-1 { color: var(--lr-tone-1); --lr-deep: var(--lr-deep-1); --lr-exact: var(--lr-tone-1); }
+.lr-tone-2 { color: var(--lr-tone-2); --lr-deep: var(--lr-deep-2); --lr-exact: var(--lr-tone-2); }
+.lr-tone-3 { color: var(--lr-tone-3); --lr-deep: var(--lr-deep-3); --lr-exact: var(--lr-tone-3); }
+.lr-tone-4 { color: var(--lr-tone-4); --lr-deep: var(--lr-deep-4); --lr-exact: var(--lr-tone-4); }
 
 .lr-vignette { pointer-events: none; position: absolute; inset: 0; z-index: -10; background: radial-gradient(closest-side at 50% 46%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent); }
 
@@ -85,33 +85,48 @@
 .lr-sheen { pointer-events: none; position: absolute; inset-block: 0; left: -50%; display: block; width: 200%; opacity: 0.7; }
 .lr-shade { pointer-events: none; position: absolute; inset: 0; display: block; background: #000; }
 
-.lr-photo-ring { position: relative; margin-top: 4.3em; display: block; width: 3.5em; height: 3.9em; flex-shrink: 0; border-radius: 0.2em; background: var(--color-card); padding: 0.16em; box-shadow: 0 0 0 1px var(--color-border), 0 0.12em 0.4em color-mix(in oklab, var(--color-foreground) 18%, transparent); }
+.lr-photo-ring { position: relative; margin-top: 4.25em; display: block; width: 5.3em; height: 6em; flex-shrink: 0; border-radius: 0.2em; background: var(--color-card); padding: 0.16em; box-shadow: 0 0 0 1px var(--color-border), 0 0.12em 0.4em color-mix(in oklab, var(--color-foreground) 18%, transparent); }
 .lr-photo { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 0.1em; background: var(--color-muted); }
 .lr-photo .lr-sil { height: 74%; }
 .lr-sample { position: absolute; inset-inline: 0; bottom: 0; display: block; padding: 0.1em 0; text-align: center; font-size: 0.9em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--color-foreground); background: var(--color-card); border-top: 1px solid var(--color-border); }
 .lr-sil { display: block; width: 100%; height: 100%; color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent); }
 .lr-img { pointer-events: none; position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
 
-.lr-name, .lr-role, .lr-team, .lr-back-name, .lr-bio { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; width: 100%; }
-.lr-name { margin-top: 0.5em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font: 500 1.2em/1.12 var(--display, Georgia, serif); letter-spacing: -0.003em; }
-.lr-role { margin-top: 0.12em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font-size: 1em; line-height: 1.3; color: var(--color-muted-foreground); }
-.lr-team { margin-top: 0.35em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font-size: 0.95em; font-weight: 600; line-height: 1.25; color: #4c5f3c; }
-.lr-foot { margin-top: auto; width: 100%; border-top: 1px dashed var(--color-border); padding-top: 0.4em; text-align: center; font-size: 0.95em; line-height: 1.25; color: var(--color-muted-foreground); }
+.lr-name, .lr-back-name, .lr-back-team, .lr-bio { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; width: 100%; }
+.lr-name { margin-top: 0.55em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font: 500 1.25em/1.1 var(--display, Georgia, serif); letter-spacing: -0.003em; }
 
-.lr-back-body { position: absolute; inset: 2.5em 0.85em 6.6em; display: flex; flex-direction: column; }
+/* The instruction printed on the front. A pointer sees "Click for details", a finger sees "Tap for details". */
+.lr-hint { margin-top: 0.55em; display: inline-flex; align-items: center; border: 1.5px solid var(--lr-deep); border-radius: 999px; padding: 0.28em 0.95em; font-size: 0.95em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--lr-deep); }
+.lr-hint-click { display: none; }
+@media (hover: hover) and (pointer: fine) { .lr-hint-click { display: inline; } .lr-hint-tap { display: none; } }
+.lr-foot { margin-top: auto; width: 100%; border-top: 1px dashed var(--color-border); padding-top: 0.35em; text-align: center; font-size: 0.9em; line-height: 1.2; white-space: nowrap; color: var(--color-muted-foreground); }
+
+/* The back reads like a printed staff pass: a "Staff" and "Sample" band, a role bar across the card, the name, the service, a short
+   introduction, then contact controls and a way to turn it back. */
+.lr-bandtext { position: absolute; top: 0.6em; display: block; font-size: 0.9em; font-weight: 600; line-height: 1.1; letter-spacing: 0.04em; color: #f5f1e7; }
+.lr-bandtext--l { left: 0.8em; }
+.lr-bandtext--r { right: 0.8em; }
+.lr-idstrip { position: absolute; inset-inline: 0; top: 2.15em; height: 1.75em; display: flex; align-items: center; justify-content: center; padding-inline: 0.5em; overflow: hidden; font-size: 0.9em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--color-foreground); background: color-mix(in oklab, var(--lr-exact, #6c805b) 18%, #fffefb); border-bottom: 1px solid color-mix(in oklab, var(--lr-exact, #6c805b) 45%, white); }
+.lr-back-body { position: absolute; left: 0.85em; right: 0.85em; top: 4.2em; display: flex; flex-direction: column; }
 .lr-back-body > * { flex-shrink: 0; }
-.lr-back-name { -webkit-line-clamp: 2; line-clamp: 2; font: 600 1.1em/1.12 var(--display, Georgia, serif); }
-.lr-bio { margin-top: 0.35em; -webkit-line-clamp: 2; line-clamp: 2; font-size: 1em; line-height: 1.35; }
-.lr-tags { margin-top: 0.4em; display: flex; flex-wrap: wrap; gap: 0.3em; }
-.lr-tag { display: block; border: 1px solid var(--color-border); border-radius: 999px; background: color-mix(in oklab, var(--color-muted) 60%, transparent); padding: 0.15em 0.6em; font-size: 0.95em; line-height: 1.2; color: var(--color-muted-foreground); }
+.lr-back-name { -webkit-line-clamp: 2; line-clamp: 2; font: 500 1.15em/1.1 var(--display, Georgia, serif); }
+.lr-back-team { margin-top: 0.3em; -webkit-line-clamp: 2; line-clamp: 2; font-size: 0.95em; font-weight: 600; line-height: 1.25; color: #4c5f3c; }
+.lr-bio { margin-top: 0.35em; -webkit-line-clamp: 2; line-clamp: 2; font-size: 0.95em; line-height: 1.28; color: var(--color-muted-foreground); }
 
-/* Contact links on the back. The drawn copy is part of the face. The real links sit in a layer above the 3D transform. */
-.lr-links-drawn, .lr-links-stack { position: absolute; bottom: 0.75em; left: 0.6em; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15em; }
+/* Contact controls on the back. The drawn copy is part of the face. The real links and the Turn back button sit in a layer above the
+   3D turn, so a tap on one of them is never a tap on the badge. Both use the same layout so they line up. */
+.lr-links-drawn { position: absolute; inset: 0; pointer-events: none; }
 .lr-links-layer { pointer-events: none; position: absolute; left: 0; }
-.lr-link { display: inline-flex; align-items: center; gap: 0.3em; min-height: 1.8em; border-radius: 0.4em; padding: 0.14em 0.45em; font-size: 0.95em; font-weight: 600; line-height: 1.2; color: var(--color-foreground); text-decoration: underline; text-underline-offset: 0.18em; }
-a.lr-link { pointer-events: auto; outline: none; }
-a.lr-link:hover { background: var(--color-muted); }
-a.lr-link:focus-visible { outline: 2px solid var(--color-ring); }
+.lr-contact { position: absolute; left: 0.7em; right: 0.7em; bottom: 0.55em; display: grid; gap: 0.2em; }
+.lr-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2em; }
+.lr-link { display: flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 1.9em; margin: 0; border: 1.5px solid var(--lr-deep, #263f35); border-radius: 0.45em; background: transparent; padding: 0.1em 0.4em; font: inherit; font-size: 0.95em; font-weight: 600; line-height: 1.15; text-decoration: none; color: var(--lr-deep, #263f35); }
+.lr-link--primary { background: var(--lr-deep, #263f35); color: #f5f1e7; }
+.lr-link--field .lr-icon { display: none; }
+.lr-link--back { border-color: color-mix(in oklab, var(--color-foreground) 40%, transparent); color: var(--color-foreground); }
+a.lr-link, button.lr-link { pointer-events: auto; outline: none; cursor: pointer; }
+a.lr-link:hover, button.lr-link:hover { background: color-mix(in oklab, var(--lr-deep, #263f35) 14%, #fffefb); }
+a.lr-link--primary:hover { background: color-mix(in oklab, var(--lr-deep, #263f35) 82%, black); }
+a.lr-link:focus-visible, button.lr-link:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 1px; }
 .lr-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
 
 /* Phone and tablet: the carousel (LanyardCarousel.tsx). A native scroll-snap scroller: the browser owns horizontal against
@@ -139,7 +154,7 @@ a.lr-link:focus-visible { outline: 2px solid var(--color-ring); }
 .lr-cslot[data-turn="on"] .lr-cord, .lr-cslot[data-turn="off"] .lr-cord { animation: lr-cord-tug 700ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
 .lr-cslot .lr-links-layer { opacity: 0; }
 .lr-cslot .lr-links-layer[data-on] { opacity: 1; transition: opacity 150ms; }
-.lr-cslot .lr-links-layer:not([data-on]) a.lr-link { pointer-events: none; }
+.lr-cslot .lr-links-layer:not([data-on]) .lr-link { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .lr-turn, .lr-cslot .lr-flip, .lr-cslot .lr-hang { transition: none; }
   .lr-cslot .lr-bob, .lr-cslot .lr-cord { animation: none !important; }

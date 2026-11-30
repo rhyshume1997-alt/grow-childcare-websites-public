@@ -51,7 +51,7 @@
 import * as React from "react";
 import "./lanyard.css";
 import {
-  BadgeFaces, ClipAssembly, StrapAssembly, LinkIcon, DESIGN_W, DROPS, EM, MAX_W, METAL, MIN_RAIL_W, PERSPECTIVE, PLASTIC, RATIO, REST_Y, REST_Z, SWING_DAMP, SWING_K, LAG, TONES, clamp, geometry,
+  BadgeFaces, ClipAssembly, ContactControls, DEFAULT_LABELS, StrapAssembly, DESIGN_W, DROPS, EM, MAX_W, METAL, MIN_RAIL_W, PERSPECTIVE, PLASTIC, RATIO, REST_Y, REST_Z, SWING_DAMP, SWING_K, LAG, TONES, clamp, geometry,
   type Geo, type LanyardLink, type LanyardMember, type TeamLanyardRailLabels,
 } from "./lanyard-shared";
 import { LanyardCarousel, type CarouselApi } from "./LanyardCarousel";
@@ -80,11 +80,6 @@ const CAROUSEL_PITCH = 1.2; // tried 1.08: neighbours overlapped at rest and the
 const GAP = 0.07;
 const REEL_K = 220;
 const REEL_ZETA = 0.5;
-const DEFAULT_LABELS: TeamLanyardRailLabels = {
-  flip: "Tap or press Enter to turn the badge over",
-  back: "Tap again or press Esc to turn it back",
-  show: "Show",
-};
 
 
 function soft(distance: number, max: number) {
@@ -784,6 +779,7 @@ export function TeamLanyardRail({
             onCentre={handleCentre}
             onToggle={toggle}
             onEscape={() => setFlipped(null)}
+            labels={labels}
           />
         ) : (
         <>
@@ -823,23 +819,16 @@ export function TeamLanyardRail({
                     className="lr-badge"
                     style={{ top: cardOffset, width: W, height: g.H, fontSize: base }}
                     onFocus={() => { setFocusIndex(i); if (pointer.current.id < 0) { setActive(i); } }}
-                    onClick={(event) => { const pending = pendingOpen.current; pendingOpen.current = -1; if (event.detail === 0 || pending === i) toggle(i); }}
+                    onClick={(event) => { const pending = pendingOpen.current; pendingOpen.current = -1; if (isFlipped && event.detail !== 0) return; /* turned over: only Turn back, Esc or the keyboard turn it round, so a slip near a link never flips it */ if (event.detail === 0 || pending === i) toggle(i); }}
                   >
                     <span ref={(node) => { flips.current[i] = node; }} data-flip className="lr-flip" style={{ transform: `perspective(${PERSPECTIVE}px) rotateY(${REST_Y[i % REST_Y.length] ?? 0}deg)` }}>
-                      <BadgeFaces item={item} tone={tone} flipped={isFlipped} />
+                      <BadgeFaces item={item} tone={tone} flipped={isFlipped} labels={labels} />
                     </span>
                   </button>
                   <ClipAssembly g={g} W={W} cardOffset={cardOffset} base={base} />
-                  {isFlipped && links.length > 0 && (
+                  {isFlipped && (
                     <div ref={(node) => { linkLayers.current[i] = node; }} data-links className="lr-links-layer" style={{ top: cardOffset, width: W, height: g.H, fontSize: base, opacity: 0, visibility: "hidden" }}>
-                      <div className="lr-links-stack">
-                        {links.map((link) => (
-                          <a key={link.label} href={link.href} data-contact={link.kind === "enquire" ? undefined : link.kind} data-service-link={link.kind === "enquire" ? "" : undefined} data-route={link.route} onPointerDown={(event) => { event.stopPropagation(); }} className="lr-link">
-                            <LinkIcon kind={link.kind} />
-                            {link.label}
-                          </a>
-                        ))}
-                      </div>
+                      <ContactControls links={links} labels={labels} stopPointer onTurnBack={() => toggle(i)} />
                     </div>
                   )}
                 </span>

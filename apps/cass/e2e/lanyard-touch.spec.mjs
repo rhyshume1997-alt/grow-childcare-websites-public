@@ -104,14 +104,20 @@ for (const w of WIDTHS) {
       let s = await state();
       expect(s.index).toBe(1);
       expect(s.flipped, 'no flip after a swipe').toBe('');
-      // a tap straight after the swipe has settled turns the middle badge over, and again turns it back
+      // a tap straight after the swipe has settled turns the middle badge over
       const b1 = await badge(1);
       await page.touchscreen.tap(b1.x + b1.width / 2, b1.y + b1.height * 0.6);
       await page.waitForTimeout(700);
       s = await state();
       expect(s.flipped).toBe('1');
       await expect(page.locator('[data-badge="1"]')).toHaveAttribute('aria-pressed', 'true');
-      await page.touchscreen.tap(b1.x + b1.width / 2, b1.y + b1.height * 0.6);
+      // tapping the back does not turn it back (a slip near a link must not flip it). The Turn back control does.
+      await page.touchscreen.tap(b1.x + b1.width / 2, b1.y + b1.height * 0.35);
+      await page.waitForTimeout(500);
+      expect((await state()).flipped, 'a tap on the back leaves it turned over').toBe('1');
+      // tap where the control is now (the badge may still be settling after the swipe, which is a moving target for a locator's stability check, not for a finger)
+      const back = await page.locator('[data-lanyard="1"] [data-turn-back]').boundingBox();
+      await page.touchscreen.tap(back.x + back.width / 2, back.y + back.height / 2);
       await page.waitForTimeout(700);
       expect((await state()).flipped).toBe('');
       // tapping a neighbour brings it to the middle and does not turn it

@@ -89,7 +89,28 @@ export interface TeamLanyardRailLabels {
   back: string;
   /** Prefix of the carousel dots on narrow screens. */
   show: string;
+  /** Printed on the front where a pointer can click. */
+  detailsClick: string;
+  /** Printed on the front where a finger taps. */
+  detailsTap: string;
+  /** The control on the back that turns the badge round again. */
+  turnBack: string;
+  /** Small word printed in the band of the back, like the "Staff" mark on a pass. */
+  staff: string;
+  /** Printed in the empty photo window and the band of the back, while no approved photograph or details exist. */
+  sample: string;
 }
+
+export const DEFAULT_LABELS: TeamLanyardRailLabels = {
+  flip: "Click, tap or press Enter for details",
+  back: "Press Esc or use Turn back to return",
+  show: "Show",
+  detailsClick: "Click for details",
+  detailsTap: "Tap for details",
+  turnBack: "Turn back",
+  staff: "Staff",
+  sample: "Sample",
+};
 
 // DESIGN_W is the width the original geometry was drawn for. Everything scales from it.
 // The original was 96 / 62. A little taller, so the back fits three real size contact links at a readable size.
@@ -198,9 +219,44 @@ export function Silhouette() {
   );
 }
 
-export const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped }: { item: LanyardMember; tone: string; flipped: boolean }) {
+function TurnIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="lr-icon" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M13 8a5 5 0 1 1-1.8-3.8" />
+      <path d="M13.2 2.2v3h-3" />
+    </svg>
+  );
+}
+
+/**
+ * The contact controls on the back of a badge: the first link on its own row, the others side by side, then Turn back.
+ * `drawn` is the copy painted on the face (so it turns with the card). The real ones sit in a layer above the 3D turn, so a
+ * tap on a link is a tap on a link and never reaches the badge button. Both use the same layout so they line up.
+ */
+export function ContactControls({ links, labels, drawn, onTurnBack, stopPointer }: { links: LanyardLink[]; labels: TeamLanyardRailLabels; drawn?: boolean; onTurnBack?: () => void; stopPointer?: boolean }) {
+  const [first, ...rest] = links;
+  const item = (link: LanyardLink, extra: string) => {
+    const inner = (<><LinkIcon kind={link.kind} />{link.label}</>);
+    if (drawn) return <span key={link.label} className={`lr-link ${extra}`}>{inner}</span>;
+    return (
+      <a key={link.label} href={link.href} data-contact={link.kind === "enquire" ? undefined : link.kind} data-service-link={link.kind === "enquire" ? "" : undefined} data-route={link.route} onPointerDown={stopPointer ? (event) => { event.stopPropagation(); } : undefined} className={`lr-link ${extra}`}>
+        {inner}
+      </a>
+    );
+  };
+  return (
+    <div className="lr-contact">
+      {first && item(first, "lr-link--primary")}
+      {rest.length > 0 && <div className="lr-contact-row">{rest.map((link) => item(link, "lr-link--field"))}</div>}
+      {drawn
+        ? <span className="lr-link lr-link--back"><TurnIcon />{labels.turnBack}</span>
+        : <button type="button" data-turn-back onPointerDown={stopPointer ? (event) => { event.stopPropagation(); } : undefined} onClick={() => onTurnBack?.()} className="lr-link lr-link--back"><TurnIcon />{labels.turnBack}</button>}
+    </div>
+  );
+}
+
+export const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped, labels = DEFAULT_LABELS }: { item: LanyardMember; tone: string; flipped: boolean; labels?: TeamLanyardRailLabels }) {
   const [failed, setFailed] = React.useState(false);
-  const tags = (item.tags ?? []).slice(0, 2);
   const links = (item.links ?? []).slice(0, 3);
   return (
     <>
@@ -211,35 +267,31 @@ export const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped }
         <span className="lr-photo-ring">
           <span className="lr-photo">
             <Silhouette />
-            {(!item.image || failed) && <span aria-hidden="true" className="lr-sample">Sample</span>}
+            {(!item.image || failed) && <span aria-hidden="true" className="lr-sample">{labels.sample}</span>}
             {item.image && !failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="lr-img" />}
           </span>
         </span>
         <span className="lr-name">{item.name}</span>
-        <span className="lr-role">{item.role}</span>
-        {item.team && <span className="lr-team">{item.team}</span>}
+        {/* Not drawn on the front, but part of the badge's name, so six badges that all say "Name to be supplied" can still be told apart. */}
+        <span className="lr-sr">{[item.role, item.team].filter(Boolean).join(", ")}</span>
+        <span className="lr-hint"><span className="lr-hint-click">{labels.detailsClick}</span><span className="lr-hint-tap">{labels.detailsTap}</span></span>
         {item.footnote && <span className="lr-foot">{item.footnote}</span>}
         <Finish />
       </span>
       <span data-face="back" aria-hidden={!flipped || undefined} className="lr-face" style={{ transform: "rotateY(180deg) translateZ(1px)" }}>
         <Band tone={tone} />
         <Hole />
+        <span aria-hidden="true" className="lr-bandtext lr-bandtext--l">{labels.staff}</span>
+        <span aria-hidden="true" className="lr-bandtext lr-bandtext--r">{labels.sample}</span>
+        <span className="lr-idstrip">{item.role}</span>
         <span className="lr-back-body">
           <span className="lr-back-name">{item.name}</span>
-          <span className="lr-role" style={{ marginTop: "0.1em", textAlign: "left" }}>{item.role}</span>
-          {item.team && <span className="lr-team" style={{ marginTop: "0.1em", textAlign: "left" }}>{item.team}</span>}
+          {item.team && <span className="lr-back-team">{item.team}</span>}
           {item.bio && <span data-bio className="lr-bio">{item.bio}</span>}
-          {tags.length > 0 && (
-            <span className="lr-tags">
-              {tags.map((tag) => <span key={tag} className="lr-tag">{tag}</span>)}
-            </span>
-          )}
         </span>
-        {links.length > 0 && (
-          <span aria-hidden="true" className="lr-links-drawn" style={{ opacity: "var(--drawn, 1)" }}>
-            {links.map((link) => <span key={link.label} className="lr-link"><LinkIcon kind={link.kind} />{link.label}</span>)}
-          </span>
-        )}
+        <span aria-hidden="true" className="lr-links-drawn" style={{ opacity: "var(--drawn, 1)" }}>
+          <ContactControls links={links} labels={labels} drawn />
+        </span>
         <Finish />
       </span>
       {[0, 1].map((side) => (

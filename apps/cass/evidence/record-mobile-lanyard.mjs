@@ -76,11 +76,15 @@ try {
   // 1. Horizontal swipes, several each way, one badge at a time.
   for (let k = 0; k < 3; k++) { await left(); await page.waitForTimeout(900); }
   for (let k = 0; k < 2; k++) { await right(); await page.waitForTimeout(900); }
-  // 2. Tap the middle badge to turn it over, then tap again to turn it back.
+  // 2. Tap the middle badge to turn it over, then use Turn back.
   let c = await badge(1);
   await tap(c.x + c.width / 2, c.y + c.height * 0.62);
-  await page.waitForTimeout(2000);
-  await tap(c.x + c.width / 2, c.y + c.height * 0.62);
+  await page.waitForTimeout(1800);
+  // a tap on the back does not turn it back, and the Turn back control does
+  await tap(c.x + c.width / 2, c.y + c.height * 0.35);
+  await page.waitForTimeout(1200);
+  const back = await page.locator('[data-lanyard="1"] [data-turn-back]').boundingBox();
+  await tap(back.x + back.width / 2, back.y + back.height / 2);
   await page.waitForTimeout(1500);
   // 3. A swipe that starts on the middle badge does not flip it.
   await swipe({ x: c.x + c.width * 0.8, y: midY }, { x: c.x + c.width * 0.8 - 150, y: midY }, 360);

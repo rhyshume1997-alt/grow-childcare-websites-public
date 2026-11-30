@@ -284,5 +284,24 @@
   },
   "frameBudgetMs": 16.7,
   "note": "at a 4x CPU slowdown"
+ },
+ "afterBadgeRefinement": {
+  "note": "Same probe after the badge front and back were redesigned (Click or Tap for details pill, role bar, contact grid, Turn back). 390 px only, 3 runs, medians. About 20 percent more main-thread frame time than the build measured above (within the run to run noise of about 1 s but consistent across the three runs), and still about 59 percent below the old carousel.",
+  "width390": {
+   "median": {
+    "mainThreadBusyMs": 5722,
+    "scriptMs": 397,
+    "styleRecalcMs": 982,
+    "layoutMs": 50,
+    "mainFrames": 610,
+    "mainFrameMsTotal": 4842,
+    "mainFrameMsMax": 45
+   },
+   "mainFrameMsTotalRuns": [
+    4499,
+    4842,
+    4880
+   ]
+  }
  }
 }

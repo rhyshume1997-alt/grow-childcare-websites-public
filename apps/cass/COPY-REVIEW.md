@@ -49,11 +49,11 @@ Every string a visitor can read on the badges. All of it is placeholder or a dir
 | Where | Text |
 |---|---|
 | Section intro | "Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them." |
-| Caption under the rail (wide screens) | "Choose a badge to see more. Contact links are in the list below." |
-| Caption under the rail (touch sized screens) | "Swipe to see each manager. Tap a badge to turn it over." |
-| Caption when a badge is selected | "Name to be supplied, Service manager" then "Tap or press Enter to turn the badge over" (back: "Tap again or press Esc to turn it back") |
-| Front of each badge | "Name to be supplied", "Service manager", the service name, "Photo to be approved" |
-| Back of each badge | The same name, role and service, "Introduction to be supplied by CASS.", an "Unconfirmed" mark, and the links "Enquire", "Email", "Call" |
+| Caption under the rail (wide screens) | "Click a badge for details. Contact links are in the list below." |
+| Caption under the rail (touch sized screens) | "Swipe to see each manager. Tap a badge for details." |
+| Caption when a badge is selected | "Name to be supplied, Service manager" then "Click, tap or press Enter for details" (turned over: "Press Esc or use Turn back to return") |
+| Front of each badge | The business name in the header, a photograph window (marked "Sample" until a photograph is approved), "Name to be supplied", a pill that says "Click for details" where a pointer is used and "Tap for details" on a touch screen, and "Photo to be approved". The role and service are **not drawn** on the front. They are part of the badge's accessible name, so six badges that all say "Name to be supplied" can still be told apart |
+| Back of each badge | A band with "Staff" and "Sample", a role bar ("Service manager"), the name ("Name to be supplied"), the service, "Introduction to be supplied by CASS.", then the contact route: "Enquire", "Email" and "Call", and "Turn back". Nothing on it is an ID number, date or credential |
 | Heading of the list below | "Contact a manager directly". Each row: the service, "Name" with a "to be supplied" mark, "Service manager", and the same three links |
 | Carousel dots (screen reader) | "Show Name to be supplied, Riverside" and so on |
 

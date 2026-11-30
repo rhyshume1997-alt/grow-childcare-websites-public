@@ -40,7 +40,8 @@ test.describe('lanyard: what it is', () => {
     // No aria-label: the name is the text printed on the face that is showing (WCAG 2.5.3, label in name).
     await expect(badges.first()).not.toHaveAttribute('aria-label', /.+/);
     const wanted = ['Riverside', 'Carlibar', 'Netherlee', 'St Clare’s and Calderwood Lodge', 'Eaglesham', 'Giffnock'];
-    for (let i = 0; i < 6; i++) await expect(badges.nth(i)).toHaveAccessibleName(new RegExp(`^Name to be supplied\\s+Service manager\\s+${wanted[i]}\\s+Photo to be approved$`));
+    // The front draws only the name; the role and service are part of the badge's name so the six can be told apart. Then the hint, then the placeholder note.
+    for (let i = 0; i < 6; i++) await expect(badges.nth(i)).toHaveAccessibleName(new RegExp(`^Name to be supplied\\s+Service manager,\\s+${wanted[i]}\\s+(Click|Tap) for details\\s+Photo to be approved$`));
     await expect(page.locator('.lr-foot')).toHaveCount(6);
     await expect(page.locator('.lr-foot').first()).toHaveText('Photo to be approved');
   });
@@ -57,15 +58,63 @@ test.describe('lanyard: what it is', () => {
     expect(html).not.toContain('21st.dev/assets');
   });
 
-  test('the caption has no em dash and says "tap", not "click"', async ({ page }) => {
+  test('the front is simple: the photograph (or a marked Sample), the name and the CASS branding, with a visible hint. Role and service are not drawn on it', async ({ page }) => {
+    await mount(page);
+    const front = page.locator('[data-face="front"]').first();
+    await expect(front.locator('.lr-org')).toHaveText('Clarkston After School Service');
+    await expect(front.locator('.lr-name')).toHaveText('Name to be supplied');
+    await expect(front.locator('.lr-sample')).toHaveText('Sample');
+    expect(await front.locator('.lr-role, .lr-team, .lr-link').count(), 'no role, service or contact link is drawn on the front').toBe(0);
+    // the hint is real, visible text: a pointer is told to click, a finger to tap (CSS decides which, so the other is not shown)
+    const shown = await front.locator('.lr-hint > span').evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== 'none').map((el) => el.textContent));
+    expect(shown).toEqual(['Click for details']);
+    const box = await front.locator('.lr-hint').boundingBox();
+    expect(box.height, 'the hint is a visible pill').toBeGreaterThan(20);
+  });
+
+  test('turned over, the back reads like a staff pass: role bar, name, service, introduction, contact route and a way back, all marked as a sample', async ({ page }) => {
     await mount(page);
     await page.locator('[data-badge="0"]').focus();
     await page.keyboard.press('Enter');
+    await page.waitForTimeout(1200);
+    const back = page.locator('[data-face="back"]').first();
+    await expect(back.locator('.lr-idstrip')).toHaveText('Service manager');
+    await expect(back.locator('.lr-back-name')).toHaveText('Name to be supplied');
+    await expect(back.locator('.lr-back-team')).toHaveText('Riverside');
+    await expect(back.locator('.lr-bio')).toHaveText('Introduction to be supplied by CASS.');
+    await expect(back.locator('.lr-bandtext--l')).toHaveText('Staff');
+    await expect(back.locator('.lr-bandtext--r')).toHaveText('Sample');
+    await expect(page.locator('[data-links] a')).toHaveCount(3);
+    await expect(page.locator('[data-links] [data-turn-back]')).toBeVisible();
+    await expect(page.locator('[data-links] [data-turn-back]')).toHaveText('Turn back');
+    // nothing on it is a fake credential
+    const text = await back.innerText();
+    expect(text).not.toMatch(/\b\d{5,}\b|barcode|expires|issued|licen[cs]e|DBS|PVG|registered/i);
+    // everything fits inside the card
+    const fit = await page.evaluate(() => {
+      const faceEl = document.querySelector('[data-face="back"]');
+      const face = faceEl.getBoundingClientRect();
+      const out = [];
+      for (const el of faceEl.querySelectorAll('.lr-idstrip, .lr-back-name, .lr-back-team, .lr-bio, .lr-contact, .lr-link')) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > face.bottom + 0.5 || r.right > face.right + 0.5 || r.left < face.left - 0.5) out.push(el.className);
+        if (el.scrollWidth > el.clientWidth + 1 && !el.classList.contains('lr-idstrip')) out.push('clipped ' + el.className);
+      }
+      return out;
+    });
+    expect(fit, 'nothing on the back runs off the card or is cut off').toEqual([]);
+  });
+
+  test('the captions have no em dash and say how to get the details', async ({ page }) => {
+    await mount(page);
+    const before = await page.locator('.lr-caption').innerText();
+    expect(before).toMatch(/Click a badge for details|Tap a badge for details/);
+    await page.locator('[data-badge="0"]').focus();
+    await page.keyboard.press('Enter');
     const caption = await page.locator('.lr-caption').innerText();
-    expect(caption).not.toContain('—');
+    expect(caption).not.toContain('\u2014');
     expect(caption).toContain('Name to be supplied, Service manager');
-    expect(caption).toMatch(/Tap again or press Esc/);
-    expect(caption).not.toMatch(/click/i);
+    expect(caption).toMatch(/Press Esc or use Turn back to return/);
   });
 
   test('the contact list is outside the rail and has every route, so nobody has to use the rail', async ({ page }) => {
@@ -126,6 +175,15 @@ test.describe('lanyard: keyboard', () => {
     expect(linkRing).toBeGreaterThanOrEqual(2);
     await page.keyboard.press('Tab');
     await expect(page.locator('[data-links] a').nth(1)).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-links] a').nth(2)).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-links] [data-turn-back]')).toBeFocused();
+    await page.keyboard.press('Enter'); // Turn back by keyboard: focus goes back to the badge
+    await expect(badges.nth(0)).toHaveAttribute('aria-pressed', 'false');
+    await expect(badges.nth(0)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(badges.nth(0)).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('Escape');
     await expect(badges.nth(0)).toHaveAttribute('aria-pressed', 'false');
     await expect(badges.nth(0)).toBeFocused();
@@ -163,7 +221,7 @@ test.describe('lanyard: text and targets', () => {
     await page.waitForTimeout(800);
     const sizes = await page.locator(RAIL).evaluate((root) => {
       const out = [];
-      for (const el of root.querySelectorAll('.lr-name,.lr-role,.lr-team,.lr-foot,.lr-bio,.lr-tag,.lr-link,.lr-back-name,.lr-cap1,.lr-cap2')) {
+      for (const el of root.querySelectorAll('.lr-name,.lr-hint > span,.lr-foot,.lr-bio,.lr-link,.lr-back-name,.lr-back-team,.lr-idstrip,.lr-bandtext,.lr-sample,.lr-org,.lr-cap1,.lr-cap2')) {
         const fs = parseFloat(getComputedStyle(el).fontSize);
         if (fs < 12) out.push(`${el.className} ${fs.toFixed(1)}px`);
       }
@@ -215,15 +273,27 @@ test.describe('lanyard: mouse', () => {
     expect(Math.abs(rest)).toBeLessThan(0.5);
   });
 
-  test('clicking a badge flips it, and clicking again turns it back', async ({ page }) => {
+  test('clicking a badge flips it. A slip on the back or a click on a contact link never flips it. Turn back does', async ({ page }) => {
     await mount(page);
     // In the carousel only the centred badge is in reach. On the rail any badge is.
     const index = modeFor((await page.viewportSize()).width) === 'rail' ? 3 : Number((await page.locator(RAIL).getAttribute('data-active')) || 0);
     const badge = page.locator(`[data-badge="${index}"]`);
+    // contact links navigate away in a real page. Stop that, so the test can see what the click did to the badge.
+    await page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[data-contact], a[data-service-link]')) e.preventDefault(); }, true));
     await badge.click({ delay: 40 });
     await expect(badge).toHaveAttribute('aria-pressed', 'true');
-    await page.waitForTimeout(1000);
-    await badge.click({ delay: 40 });
+    await page.waitForTimeout(1300);
+    const box = await badge.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.35, { delay: 40 }); // the name and introduction area of the back
+    await page.waitForTimeout(300);
+    await expect(badge).toHaveAttribute('aria-pressed', 'true');
+    const email = page.locator('[data-links] a[data-contact="email"]');
+    await email.click({ delay: 40 });
+    await page.locator('[data-links] a[data-contact="phone"]').click({ delay: 40 });
+    await page.locator('[data-links] a[data-service-link]').click({ delay: 40 });
+    await page.waitForTimeout(300);
+    await expect(badge, 'clicking contact links did not flip the badge').toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-links] [data-turn-back]').click({ delay: 40 });
     await expect(badge).toHaveAttribute('aria-pressed', 'false');
   });
 });
@@ -280,16 +350,28 @@ test.describe('lanyard: touch', () => {
     await ctx.close();
   });
 
-  test('tapping the badge in the middle turns it over at once, and tapping again turns it back', async ({ browser }, info) => {
+  test('tapping the badge in the middle turns it over at once. Tapping the back or a link does not turn it back. Turn back does', async ({ browser }, info) => {
     test.skip(modeFor(info.project.use.viewport.width) !== 'carousel', 'touch behaviour');
     const { ctx, page } = await touchContext(browser, info);
     await mount(page);
     const badge = page.locator('[data-badge]').nth(0);
     const box = await badge.boundingBox();
+    // the front says "Tap for details" on a touch screen
+    const shown = await page.locator('[data-face="front"]').first().locator('.lr-hint > span').evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== 'none').map((el) => el.textContent));
+    expect(shown).toEqual(['Tap for details']);
+    await page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[data-contact], a[data-service-link]')) e.preventDefault(); }, true));
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     await expect(badge).toHaveAttribute('aria-pressed', 'true');
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(1100);
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * 0.3);
+    await page.waitForTimeout(300);
+    await expect(badge, 'a tap on the back does not turn it back').toHaveAttribute('aria-pressed', 'true');
+    const em = await page.locator('[data-links] a[data-contact="email"]').boundingBox();
+    await page.touchscreen.tap(em.x + em.width / 2, em.y + em.height / 2);
+    await page.waitForTimeout(300);
+    await expect(badge, 'a tap on a contact link does not flip it').toHaveAttribute('aria-pressed', 'true');
+    const tb = await page.locator('[data-links] [data-turn-back]').boundingBox();
+    await page.touchscreen.tap(tb.x + tb.width / 2, tb.y + tb.height / 2);
     await expect(badge).toHaveAttribute('aria-pressed', 'false');
     await ctx.close();
   });
@@ -317,7 +399,7 @@ test.describe('lanyard: touch', () => {
     checkCentred(view, 0);
     expect(visible(view[1]), 'the next badge is partly visible').toBeGreaterThan(0.25);
     expect(visible(view[1]), 'but the middle badge stays the focus').toBeLessThan(0.75);
-    await expect(page.locator('.lr-cap1')).toHaveText('Swipe to see each manager. Tap a badge to turn it over.');
+    await expect(page.locator('.lr-cap1')).toHaveText('Swipe to see each manager. Tap a badge for details.');
     // Partway along, a neighbour shows on each side.
     await page.locator('.lr-dot').nth(2).tap();
     await page.waitForFunction(() => document.querySelector('[data-slot="team-lanyard-rail"]')?.getAttribute('data-active') === '2');
