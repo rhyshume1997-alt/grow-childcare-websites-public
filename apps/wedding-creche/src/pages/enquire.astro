@@ -3,9 +3,10 @@
 import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import { loadRouting } from '@grow/enquiry/routing';
+import { withWeddingRoutes } from '../data/recipients';
 import { resolveForRender, displayValue } from '@grow/facts';
 import { SITE_KEY } from '../site.mjs';
-const table = loadRouting(SITE_KEY);
+const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
 // Booking terms render inside the React island, so resolve them here: the production guard still applies.
 const booking = resolveForRender('wedding_creche.booking_terms');
 const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged };

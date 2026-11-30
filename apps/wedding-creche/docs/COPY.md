@@ -32,6 +32,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Label:** Other
 - **Group label:** The day
 - **Label:** Date of the wedding or event
+- **Button:** Check availability on the calendar
 - **Label:** The date isn't fixed yet
 - **Label:** Venue
 - **Hint:** Just the name and town is fine.
@@ -76,10 +77,11 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **H2:** Bring the children. Leave the planning to us.
 - **Paragraph:** A wedding is better with the children there. The grown-ups also want to hear the vows, enjoy the meal and dance without checking the door.
 - **Paragraph:** That's where we come in. We set up a crèche at the venue and look after the little guests through the parts of the day that suit the celebration. They're close by, they're having fun, and they're with people who look after children for a living.
+- **Paragraph:** No two celebrations are the same, so the childcare isn't either. We plan it around yours: a crèche for several families, a babysitter for one, or something in between.
 - **Paragraph:** How our wedding childcare works
 - **H3:** On the day
 - **List item:** A space of their own: A crèche room at the venue, set up before the guests arrive.
-- **List item:** A team who know children: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
+- **List item:** A team who know children: How many of us depends on the children's ages and what each of them needs.
 - **List item:** Plans that fit the timings: We work to the order of the day, not the other way round.
 - **List item:** Parents who can relax: The children are close by, and parents know where to find them.
 - **H2:** Whoever you are at the wedding
@@ -271,36 +273,36 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 
 ## Our childcare
 
-- **Page title:** Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland
-- **Meta description:** Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover, whoever you are at the wedding.
+- **Page title:** Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland
+- **Meta description:** A wedding crèche or a babysitter, tailored to each celebration: how each works, the options you can add, and what changes the price.
 - **List item:** Home
 - **List item:** Our childcare
 - **H1:** Childcare that fits around the celebration
 - **Paragraph:** A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.
 - **Paragraph:** The menu
-- **H2:** The Little Guest Experience(Proposed, awaiting approval)
-- **Paragraph:** For the little guests, from the first hello to the last dance
-- **Term:** To begin **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Detail:** A warm welcomeA familiar face at the door, and a room set up before the guests arrive. **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Term:** Through the day **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Detail:** Play, games and storiesThe activities on offer are to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Term:** At dinner **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Detail:** A meal at their own paceHow meals are arranged is to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Term:** On the side **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Detail:** A table of their ownWhether it's offered is to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Term:** To finish **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Detail:** A quieter room to wind downEvening care is to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
-- **Paragraph:** Each celebration's menu is agreed with whoever is organising it. Nothing here is confirmed until it's agreed in writing.
+- **H2:** Childcare, tailored to the day
+- **Paragraph:** Start with the essentials, then add what your celebration needs
+- **Term:** To start **[TO CONFIRM: The services, options and their descriptions (Lesley to approve). Prices are agreed for each event and aren't published]**
+- **Detail:** The Little Guest Experience(Proposed, awaiting approval)A crèche at the venue, set up before the guests arrive. Our team looks after the children through the parts of the day you choose.Priced for your event **[TO CONFIRM: The services, options and their descriptions (Lesley to approve). Prices are agreed for each event and aren't published]**
+- **Term:** Add to your menu **[TO CONFIRM: The services, options and their descriptions (Lesley to approve). Prices are agreed for each event and aren't published]**
+- **Detail:** Additional childcare practitionersMore of the team, when there are more children or younger ones.Extended childcare hoursFrom an early start to the last dance.Teepee hireA cosy corner for quiet play and sleepy heads.Party bagsA little something for each child to take home.Toys, games and play equipmentChosen for the ages coming and the space at the venue.Something for your eventAnything particular to the day. Ask, and we'll see what we can do. **[TO CONFIRM: The services, options and their descriptions (Lesley to approve). Prices are agreed for each event and aren't published]**
+- **Paragraph:** Every celebration is different, so every menu is too. Prices are set out in your plan. Nothing is confirmed until it's agreed in writing.
 - **H2:** What we bring to the venue
 - **Paragraph:** We bring the people, the plan and the play. The venue provides the room.
 - **Paragraph:** Start your enquiry
 - **H3:** The plan
-- **List item:** A childcare team: How many of us depends on the children coming: method to be confirmed(Missing, to be supplied)
+- **List item:** A childcare team: How many of us depends on the children's ages and what each of them needs.
 - **List item:** A welcoming space: A crèche room at the venue, set up before the guests arrive.
 - **List item:** The moments that suit the day: The ceremony, the meal, the speeches, the evening. One part of the day or all of it.
 - **List item:** A table of their own: Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
 - **List item:** A plan with the venue: The room, the timings and the practical details, agreed with the venue coordinator.
 - **List item:** Each family, directly: Needs, allergies and routines are discussed with each family directly, never through this website.
+- **H2:** Ways to put it together
+- **Paragraph:** Three starting points, shaped by how much of the day you'd like covered. Every one can be changed, added to or trimmed.
+- **List item:** The CeremonyFor the vows and the photographsThe Little Guest ExperienceToys, games and play equipmentPriced for your event **[TO CONFIRM: Collection names and contents (Lesley to approve)]**
+- **List item:** The CelebrationFrom the ceremony through the speechesThe Little Guest ExperienceToys, games and play equipmentParty bagsPriced for your event **[TO CONFIRM: Collection names and contents (Lesley to approve)]**
+- **List item:** The Last DanceFrom the first hello to the eveningThe Little Guest ExperienceExtended childcare hoursTeepee hireParty bagsPriced for your event **[TO CONFIRM: Collection names and contents (Lesley to approve)]**
+- **Paragraph:** Nothing here is a fixed package. Tell us about the celebration and we'll suggest what suits it.
 - **Paragraph:** Order of Service
 - **Paragraph:** Childcare for the little guests
 - **Paragraph:** Wedding Crèche Scotland
@@ -311,21 +313,33 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** You'll get a planA clear written plan with the moments, the team and the price.
 - **List item:** We plan with the venue and familiesOnce it's agreed, we'll speak to the venue and to each family.
 - **List item:** We look after the little guestsWe arrive early, set up, welcome the children and hand them back to their grown-ups at the end.
-- **H2:** Wedding nanny or wedding crèche: which do you need?
-- **Paragraph:** It depends on how many children are coming and how you'd like them looked after. A nanny usually cares for one family. A crèche is a team and a space at the venue for several families. Both can be excellent.
-- **H3:** A wedding nanny
-- **Paragraph:** Often a good fit when:
-- **List item:** You're looking after one family's children, often your own.
-- **List item:** You'd like one person with the children throughout the day.
-- **List item:** The children are staying close to their parents, like in a hotel room nearby.
-- **List item:** There are only a few children to look after.
+- **H2:** A wedding crèche or a babysitter: which do you need?
+- **Paragraph:** We offer two separate services, and we'll help you choose. It depends on how many children are coming, their ages and how you'd like them looked after.
 - **H3:** A wedding crèche
+- **Paragraph:** A space at the venue with our team, for several families' children at once.
+- **Term:** How many
+- **Detail:** up to 32 children(Unverified)
+- **Term:** Ages
+- **Detail:** 3 months to 12 years(Unverified)
+- **Term:** Care Inspectorate
+- **Detail:** Registration number CS2026000473(Unverified) **[TO CONFIRM: Check the registration number, and what it covers, against the official Care Inspectorate register before publication]**
+- **Term:** Staffing
+- **Detail:** How many of us depends on the children's ages and what each of them needs. It's set out in your plan.
 - **Paragraph:** Often a good fit when:
 - **List item:** Several families are bringing children of different ages.
 - **List item:** You'd like a space at the venue set up for play and rest.
-- **List item:** You'd like a team, with numbers planned around the children coming.
 - **List item:** You'd like the children to share the day together.
-- **Paragraph:** We're a wedding crèche. If a nanny would suit the day better, we'll tell you so. Not sure? Tell us about the celebration and we'll help you work it out.
+- **H3:** Individual babysitting
+- **Paragraph:** One of our team looking after one family's children, sometimes called a wedding nanny. For example, settling little ones in a hotel room while their parents enjoy the evening.
+- **Term:** A separate service
+- **Detail:** Babysitting isn't part of the crèche, and isn't covered by the crèche's Care Inspectorate registration.
+- **Term:** Regulation
+- **Detail:** How babysitting is regulated is to be confirmed(Missing, to be supplied)
+- **Paragraph:** Often a good fit when:
+- **List item:** You're looking after one family's children, often your own.
+- **List item:** You'd like one person with the children throughout.
+- **List item:** The children are staying close to their parents, like in a room nearby.
+- **Paragraph:** Not sure which suits the day? Tell us about the celebration and we'll help you work it out.
 - **H2:** Where we work
 - **Paragraph:** Our service area is being confirmed: area to be supplied(Missing, to be supplied)
 - **Paragraph:** Planning another kind of celebration? Tell us about it and we'll let you know if we can help.
@@ -335,7 +349,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** The number of children: Their ages set how many of our team you need.
 - **List item:** The hours: Which parts of the day you'd like covered.
 - **List item:** The venue: Where it is and how far our team travels.
-- **List item:** Any extras: Agreed with you in the plan.
+- **List item:** Any extras: Chosen from the menu and agreed in your plan.
 - **H2:** Questions people ask us
 - **FAQ question:** Does an enquiry reserve a date or a place?
 - **FAQ answer:** No. An enquiry starts the conversation. Your date is only booked once you've agreed a plan with us and we've confirmed it in writing.(Proposed, awaiting approval)
@@ -346,9 +360,11 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **FAQ question:** I'm a planner or a venue. Can we talk?
 - **FAQ answer:** We'd be glad to hear from you. Tell us about the events you plan or host, and we'll talk about how childcare could fit in.
 - **FAQ question:** What ages do you look after?
-- **FAQ answer:** Tell us the ages of the little guests and we'll let you know. Age range: to be supplied(Missing, to be supplied)
+- **FAQ answer:** The crèche looks after children aged 3 months to 12 years(Unverified), up to 32 children(Unverified) at a time. Tell us the ages coming and we'll plan around them.
 - **FAQ question:** How many staff will there be?
-- **FAQ answer:** It's set out in the plan. How the number is worked out: method to be confirmed(Missing, to be supplied)
+- **FAQ answer:** It depends on the children's ages and what each of them needs, so it's worked out for each event and set out in your plan.
+- **FAQ question:** Is the crèche registered?
+- **FAQ answer:** The crèche's Care Inspectorate registration number is CS2026000473(Unverified). Babysitting is a separate service and isn't covered by it. **[TO CONFIRM: Check against the official Care Inspectorate register before publication]**
 - **FAQ question:** What about food and allergies?
 - **FAQ answer:** Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: to be confirmed(Missing, to be supplied)
 - **FAQ question:** Can parents pop in during the day?
@@ -356,7 +372,9 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **FAQ question:** How far ahead should I get in touch?
 - **FAQ answer:** Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.
 - **FAQ question:** Do you provide wedding nannies?
-- **FAQ answer:** We run a wedding crèche, with a team and a space at the venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.
+- **FAQ answer:** Yes, as a separate babysitting service: one of our team looking after one family's children. It isn't covered by the crèche's registration. Here's how the two compare.
+- **FAQ question:** Can I pay online?
+- **FAQ answer:** No. Once your plan is agreed, we'll send you an invoice. **[TO CONFIRM: How and when invoices are sent (Lesley to confirm)]**
 - **Paragraph:** Start your enquiry
 
 ## Enquire
@@ -378,6 +396,7 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Label:** Other
 - **Group label:** The day
 - **Label:** Date of the wedding or event
+- **Button:** Check availability on the calendar
 - **Label:** The date isn't fixed yet
 - **Label:** Venue
 - **Hint:** Just the name and town is fine.
@@ -492,6 +511,8 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - That date has already passed. Please check the year.
 - Simulation only. Nothing has been sent.
 - How enquiries from guests, family, planners and venues are handled, and whose agreement is needed (Lesley to confirm)
+- Hide the calendar
+- Check availability on the calendar
 - Send your enquiry
 - Saved as a picture to your device.
 - Please check the details below

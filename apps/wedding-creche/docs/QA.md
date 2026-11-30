@@ -633,6 +633,65 @@ Result: no findings other than `cream-palette` on any page or any of the 12 stat
 
 New screenshots: `family-<390|1440>.jpg` and `invitation-open-propped-<390|1440>.jpg`, plus the refreshed full set.
 
+## Update: client feedback revision (30 November 2026)
+
+The client broadly agrees with the creative direction. The envelope, the table plan, the stationery and the readable type are unchanged. All wording is proposed, awaiting Lesley's approval. Enquiries remain simulated.
+
+### Positioning and services
+- **Tailored childcare** for each wedding and event is now said plainly on the home page and Our childcare. Nothing suggests one arrangement suits every event.
+- **"A wedding crèche or a babysitter: which do you need?"** replaces the nanny comparison, keeping "wedding nanny" in the copy for search.
+  - **The crèche:** the client's figures are shown, but flagged unverified: up to 32 children, aged 3 months to 12 years, Care Inspectorate registration CS2026000473. A `data-verify` marker says to check them against the official register before publication.
+  - **Babysitting:** a separate service, stated not to be covered by the crèche's registration. How it's regulated is marked missing.
+  - **Staffing:** depends on the children's ages and individual needs. There's no ratio table, and no insurance or qualification claims.
+  - **How the facts are flagged:** they aren't in the shared register yet, so `src/lib/pendingFacts.ts` renders them exactly like `<Fact>`, with the same flag, and a production build refuses them. They're requested in `FACTS-NEEDED.md`.
+
+### Menu, options and collections
+- **The menu (Our childcare hero):** "To start" is The Little Guest Experience. "Add to your menu" has six options:
+  - additional childcare practitioners;
+  - extended hours;
+  - teepee hire;
+  - party bags;
+  - toys, games and play equipment;
+  - something for your event.
+- **"Ways to put it together":** three collections named for how much of the day is covered (The Ceremony, The Celebration, The Last Dance), not Bronze, Silver and Gold. Each says it can be changed.
+- **Prices:** editable fields are ready in `src/data/menu.ts`, all `null` with `PRICES_PUBLISHED = false`. Every item shows "Priced for your event". The client's indicative charges are **not** in the repo, which is public.
+
+### Availability calendar
+- **In the form:** "Check availability on the calendar" opens a printed month card.
+  - States: available for enquiry, availability unconfirmed (a dotted ring) and unavailable (a soft strike, and it can't be chosen).
+  - Past days are disabled, and the keyboard works (arrows, Page Up and Page Down, Home and End, Enter).
+- **Choosing a date** fills the form's date field. A line underneath says "This doesn't reserve the date". It also works the other way: a typed date is described the same way.
+- **Data:** clearly fictional sample data ("Sample dates for the prototype, not real availability"). `src/data/availability.json` holds only a date and a state.
+- **`docs/availability.md`** covers:
+  - how dates are updated with no new services;
+  - how Lesley's existing Google or Outlook calendar could later supply busy dates as free/busy only, without exposing event details;
+  - what needs approval before anything is connected.
+
+  Nothing is connected or installed.
+
+### Enquiry routing
+- **Booking enquiries go to the director.** That's any enquiry about a particular wedding or event: couples, guests, family, planners, and venues with a date.
+- **General questions go to the general office.**
+- **Configurable:** `src/data/recipients.ts` decides the route, and the form sends it, even without JavaScript.
+- **Recipient addresses** belong in the shared routing table, once supplied and the email service is verified. None are in the repo. Until the lead adds the director's route, the app adds it with no inbox (shared request filed).
+- **Payment:** no online payment. The FAQ says an invoice follows once the plan is agreed (`data-verify`).
+
+### Order of the Day, envelope, acknowledgement and the Grow family
+All kept as built: the Order of the Day ticks carry into the form, the envelope opens into it, the "A date to remember" card acknowledges the enquiry, and "Part of the Grow family" links to Grow and CASS.
+
+### Evidence
+| Check | Result |
+|---|---|
+| Unit tests | 31/31 |
+| `pnpm check` | Copy 0 errors, 0 warnings. SEO 0 failures. Safety 17/17 |
+| App tests | 46 pass, 26 skipped by design. New: calendar (browse, choose, unavailable can't be chosen, fills the date, doesn't reserve), calendar keyboard, routing (director and office), services (flags, babysitting separate, no prices) |
+| Impeccable gate | 25/25, with only `cream-palette`. The detector without config on the interacted states, including the calendar: `cream-palette` only |
+| Shared end-to-end | 30/40 against `main` (the known enquiry tests), 40/40 with the lead's fix |
+| Form widths, pathways | Pass; 12/12 |
+| Ownership | Wedding files only |
+
+New screenshots: `revision-<calendar-chosen|creche-or-babysitting|service-menu|collections>-<390|1440>.jpg`, plus the refreshed full set.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.

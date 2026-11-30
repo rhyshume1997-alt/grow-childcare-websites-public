@@ -18,6 +18,7 @@
 - group "The day":
   - text: The day Date of the wedding or event
   - textbox "Date of the wedding or event"
+  - button "Check availability on the calendar"
   - checkbox "The date isn't fixed yet"
   - text: The date isn't fixed yet Venue Just the name and town is fine.
   - textbox "Venue"

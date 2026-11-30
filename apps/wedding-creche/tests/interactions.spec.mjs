@@ -424,7 +424,7 @@ test('enquiry form: says it confirms nothing, and asks nothing that identifies a
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     await expect(form.locator('.form-foot')).toContainText("doesn't confirm that childcare is available or reserve a date");
     const names = await form.locator('input, select, textarea').evaluateAll((els) => [...new Set(els.map((e) => e.name))]);
-    const allowed = ['enquirer', 'date', 'date_unknown', 'date_rough', 'venue', 'venue_unknown', 'moments', 'guest_count', 'bands', 'name', 'email', 'phone', 'organisation', 'message', 'company_website'];
+    const allowed = ['route', 'enquirer', 'date', 'date_unknown', 'date_rough', 'venue', 'venue_unknown', 'moments', 'guest_count', 'bands', 'name', 'email', 'phone', 'organisation', 'message', 'company_website'];
     for (const n of names) expect(allowed, `${path} field ${n}`).toContain(n);
     await expect(form).toContainText("We don't need names or any other details about the children");
   }
@@ -464,4 +464,82 @@ test('Grow family: sister links go to the approved preview addresses, and the re
   await expect(family.locator('.family-note')).toContainText('Proposed relationship, still to be confirmed');
   await expect(family.locator('[data-fact="grow.role_as_parent_brand"]')).toHaveAttribute('data-fact-status', 'proposed');
   await expect(family.locator('a[data-cross-site]')).toHaveCount(2);
+});
+
+// Client feedback revision (30 Nov): calendar, routing, services and the menu.
+test('calendar: browse to a date, choose it, and it fills the date field without reserving anything', async ({ page }, info) => {
+  await page.goto('/enquire');
+  const form = page.locator('form[data-simulated-enquiry]');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  const toggle = form.getByRole('button', { name: 'Check availability on the calendar' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(form.locator('.cal')).toBeVisible();
+  await expect(form.locator('.cal')).toContainText('Sample dates for the prototype, not real availability');
+  await expect(form.locator('.cal-key')).toContainText('Available for enquiry');
+  await expect(form.locator('.cal-key')).toContainText('Availability unconfirmed');
+  await expect(form.locator('.cal-key')).toContainText('Unavailable');
+  await expect(form.getByRole('button', { name: 'Previous month' })).toBeDisabled(); // nothing in the past
+  for (let i = 0; i < 7; i++) await form.getByRole('button', { name: 'Next month' }).click();
+  await expect(form.locator('.cal-title')).toHaveText('June 2027');
+  await expect(form.locator('[data-day="2027-06-19"]')).toHaveAttribute('aria-label', /Unavailable/);
+  await expect(form.locator('[data-day="2027-06-26"]')).toHaveAttribute('aria-label', /Availability unconfirmed/);
+  await form.locator('[data-day="2027-06-19"]').click({ force: true });
+  await expect(form.locator('input[name="date"]')).toHaveValue('');
+  await form.locator('[data-day="2027-06-12"]').click();
+  await expect(form.locator('input[name="date"]')).toHaveValue('2027-06-12');
+  await expect(form.locator('.date-status')).toHaveText("Saturday 12 June 2027: available for enquiry. This doesn't reserve the date.");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('calendar: keyboard moves by day, week and month, and Enter chooses', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/enquire');
+  const form = page.locator('form[data-simulated-enquiry]');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await form.getByRole('button', { name: 'Check availability on the calendar' }).click();
+  await form.locator('.cal-day[tabindex="0"]').focus();
+  const start = await page.evaluate(() => document.activeElement.dataset.day);
+  await page.keyboard.press('ArrowDown');
+  const week = await page.evaluate(() => document.activeElement.dataset.day);
+  expect(new Date(week) - new Date(start)).toBe(7 * 864e5);
+  await page.keyboard.press('PageDown');
+  await expect(form.locator('.cal-title')).not.toHaveText(new Date(start).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
+  const chosen = await page.evaluate(() => document.activeElement.dataset.day);
+  await page.keyboard.press('Enter');
+  const state = await page.evaluate(() => document.activeElement.className);
+  if (!/is-unavailable/.test(state)) await expect(form.locator('input[name="date"]')).toHaveValue(chosen);
+  expect(await form.locator('.cal-day[tabindex="0"]').count()).toBe(1);
+});
+
+test('routing: booking enquiries go to the director, general ones to the office (simulated)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  for (const [label, expected] of [["We're getting married", 'the director'], ["I'm attending as a guest", 'the director'], ['Other', 'Wedding Crèche Scotland enquiries']]) {
+    await page.goto('/enquire');
+    const form = page.locator('form[data-simulated-enquiry]');
+    await expect(form).toHaveAttribute('data-hydrated', 'true');
+    await form.getByLabel(label, { exact: true }).check();
+    await form.getByLabel('Your name').fill('Sam Example');
+    await form.getByLabel('Email address').fill('sam@example.com');
+    await form.getByRole('button', { name: /send your enquiry/i }).click();
+    await expect(page.locator('[data-enquiry-result] .ack')).toContainText(`would go to ${expected}`);
+    await expect(page.locator('[data-enquiry-result] .ack')).toContainText('Nothing has been sent');
+  }
+});
+
+test('our childcare: crèche and babysitting are separate, client facts are flagged, and no prices are published', async ({ page }) => {
+  await page.goto('/our-childcare');
+  const compare = page.locator('#nanny-or-creche');
+  await expect(compare).toContainText('Individual babysitting');
+  await expect(compare).toContainText("isn't covered by the crèche's Care Inspectorate registration");
+  for (const path of ['wedding_creche.creche_capacity', 'wedding_creche.creche_age_range', 'wedding_creche.care_inspectorate_number']) {
+    const f = compare.locator(`[data-fact="${path}"]`);
+    await expect(f).toHaveAttribute('data-fact-status', 'unverified');
+    await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
+  }
+  await expect(compare).toContainText('CS2026000473');
+  const menu = page.locator('.menu-card');
+  for (const o of ['Additional childcare practitioners', 'Extended childcare hours', 'Teepee hire', 'Party bags', 'Toys, games and play equipment']) await expect(menu).toContainText(o);
+  await expect(page.locator('#collections')).not.toContainText(/bronze|silver|gold/i);
+  await expect(page.locator('body')).not.toContainText('£');
 });

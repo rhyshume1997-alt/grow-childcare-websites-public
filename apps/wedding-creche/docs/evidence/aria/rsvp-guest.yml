@@ -18,6 +18,7 @@
 - group "The day":
   - text: The day Date of the wedding
   - textbox "Date of the wedding"
+  - button "Check availability on the calendar"
   - checkbox "I don't know the date yet"
   - text: I don't know the date yet Where is the wedding? Just the name and town is fine.
   - textbox "Where is the wedding?"

@@ -139,5 +139,25 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   await p.locator('[data-enquiry-result]').screenshot({ path: path.join(OUT, `stationery-a-date-to-remember-${w}.jpg`), type: 'jpeg', quality: 82 });
   await ctx.close();
 }
+// client feedback revision: the calendar, the services comparison, the menu and collections
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-GB' });
+  const p = await ctx.newPage();
+  const shot = async (sel, name) => {
+    await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('.site-header').style.position = 'static'; });
+    await p.locator(sel).first().screenshot({ path: path.join(OUT, `revision-${name}-${w}.jpg`), type: 'jpeg', quality: 82 });
+  };
+  await p.goto(BASE + '/enquire?view=clean', { waitUntil: 'networkidle' }); await p.locator('form[data-hydrated="true"]').waitFor();
+  await p.getByLabel("We're getting married", { exact: true }).check();
+  await p.getByRole('button', { name: 'Check availability on the calendar' }).click();
+  for (let i = 0; i < 7; i++) await p.getByRole('button', { name: 'Next month' }).click();
+  await p.locator('[data-day="2027-06-12"]').click();
+  await shot('.rsvp-form fieldset:nth-of-type(2)', 'calendar-chosen');
+  await p.goto(BASE + '/our-childcare', { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+  await shot('#nanny-or-creche', 'creche-or-babysitting');
+  await shot('.menu-card', 'service-menu');
+  await shot('#collections', 'collections');
+  await ctx.close();
+}
 await b.close();
 console.log('screenshots in', OUT);

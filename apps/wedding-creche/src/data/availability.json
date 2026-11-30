@@ -1,0 +1,22 @@
+{
+  "sample": true,
+  "note": "Fictional sample availability for the prototype. Not real dates.",
+  "updated": "2026-11-30",
+  "horizon": "2027-12-31",
+  "default": "available",
+  "dates": {
+    "2026-12-19": "unconfirmed",
+    "2027-05-29": "unavailable",
+    "2027-06-05": "unavailable",
+    "2027-06-19": "unavailable",
+    "2027-06-26": "unconfirmed",
+    "2027-07-03": "unavailable",
+    "2027-07-10": "unconfirmed",
+    "2027-07-17": "unavailable",
+    "2027-08-07": "unavailable",
+    "2027-08-14": "unconfirmed",
+    "2027-08-21": "unavailable",
+    "2027-09-04": "unavailable",
+    "2027-09-11": "unconfirmed"
+  }
+}

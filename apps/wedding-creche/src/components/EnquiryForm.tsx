@@ -9,6 +9,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
 import { track } from '@grow/analytics';
 import { downloadDateCard, type DateCardText } from '../lib/dateCard';
+import AvailabilityCalendar from './AvailabilityCalendar';
+import { stateFor, STATE_LABELS } from '../lib/availability';
+import { routeFor } from '../data/recipients';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type BookingTerms = { text: string; status: string; flagged: boolean };
@@ -48,6 +51,16 @@ const COUNTS: [string, string][] = [
   ['', 'Choose a rough number'], ['1-5', '1 to 5'], ['6-10', '6 to 10'],
   ['11-20', '11 to 20'], ['21-30', '21 to 30'], ['30+', 'More than 30'], ['unsure', 'Not sure yet'],
 ];
+
+// What the calendar says about a date, for the line under the date field. Never a reservation.
+function dateStatus(day: string): string {
+  const d = new Date(`${day}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return '';
+  const label = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
+  const state = stateFor(day);
+  const extra = state === 'unavailable' ? " You can still send an enquiry, and we'll let you know if anything changes." : " This doesn't reserve the date.";
+  return `${label}: ${STATE_LABELS[state].toLowerCase()}.${extra}`;
+}
 
 // The date for the card: the date given, a rough date, or "to be decided". Never treated as reserved.
 function dateLabel(data: Record<string, string>): string {
@@ -100,6 +113,8 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
   const [errors, setErrors] = useState<Errors>({});
   const [summary, setSummary] = useState(false);
   const [dateUnknown, setDateUnknown] = useState(false);
+  const [date, setDate] = useState('');
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const [venueUnknown, setVenueUnknown] = useState(false);
   const [who, setWho] = useState<Who>('');
   const copy = COPY[who];
@@ -239,8 +254,18 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           <legend>The day</legend>
           <div className="field">
             <label htmlFor={fid('date')}>{copy.date}</label>
-            <input className="input" type="date" id={fid('date')} name="date" disabled={dateUnknown}
-              aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date')} onChange={() => recheck('date')} />
+            <input className="input" type="date" id={fid('date')} name="date" disabled={dateUnknown} value={date}
+              aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date', fid('date-status'))}
+              onChange={(e) => { setDate(e.currentTarget.value); recheck('date'); }} />
+            <p className="date-status hint" id={fid('date-status')} aria-live="polite">{date && !dateUnknown ? dateStatus(date) : ''}</p>
+            <button type="button" className="cal-toggle" aria-expanded={calendarOpen} aria-controls={fid('cal')} disabled={dateUnknown}
+              onClick={() => setCalendarOpen((o) => !o)}>{calendarOpen ? 'Hide the calendar' : 'Check availability on the calendar'}</button>
+            <div id={fid('cal')} hidden={!calendarOpen || dateUnknown}>
+              {calendarOpen && !dateUnknown && <AvailabilityCalendar value={date} idPrefix={fid('cal')} onSelect={(d) => {
+                setDate(d);
+                setErrors((p) => { const n = { ...p }; delete n.date; return n; });
+              }} />}
+            </div>
             <label className="check check-inline"><input type="checkbox" name="date_unknown" checked={dateUnknown}
               onChange={(e) => { setDateUnknown(e.currentTarget.checked); setErrors((p) => { const n = { ...p }; delete n.date; return n; }); }} /> {copy.dateUnknown}</label>
             {err('date')}
@@ -328,6 +353,8 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           )}
         </fieldset>
 
+
+        <input type="hidden" name="route" value={routeFor(who, Boolean(date) && !dateUnknown)} />
 
         <div className="honey" aria-hidden="true">
           <label htmlFor={fid('hp')}>Leave this empty</label>

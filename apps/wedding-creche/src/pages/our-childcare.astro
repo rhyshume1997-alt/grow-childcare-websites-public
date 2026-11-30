@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
 import Thistle from '../components/Thistle.astro';
 import { familyLinks } from '../lib/family';
+import PendingFact from '../components/PendingFact.astro';
+import { STARTER, OPTIONS, COLLECTIONS, priceLabel, PRICES_PUBLISHED } from '../data/menu';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
@@ -11,8 +13,8 @@ const site = getSite(SITE_KEY);
 const [grow, cass] = familyLinks();
 const provider = { '@type': 'Organization', name: site.name };
 ---
-<Base path="/our-childcare" title="Wedding Nanny or Crèche and Costs | Wedding Crèche Scotland"
-  description="Not sure whether you need a wedding nanny or a crèche? How each works, what changes the price and where we cover, whoever you are at the wedding."
+<Base path="/our-childcare" title="Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland"
+  description="A wedding crèche or a babysitter, tailored to each celebration: how each works, the options you can add, and what changes the price."
   jsonLd={[
     jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: "A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.", provider }), // must match the visible lede below
     jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/' }, { name: 'Our childcare', path: '/our-childcare' }]),
@@ -28,16 +30,17 @@ const provider = { '@type': 'Organization', name: site.name };
       </div>
       <div class="menu-card" id="little-guest-experience" aria-labelledby="lge-title">
         <p class="menu-kicker">The menu</p>
-        <h2 class="menu-title" id="lge-title"><Fact path="wedding_creche.signature_offer_name" /></h2>
-        <p class="menu-sub">For the little guests, from the first hello to the last dance</p>
-        <dl class="menu-courses" data-verify="What the Little Guest Experience includes, and the activities offered (Lesley to approve)">
-          <div><dt>To begin</dt><dd><span class="menu-dish">A warm welcome</span><span class="menu-desc">A familiar face at the door, and a room set up before the guests arrive.</span></dd></div>
-          <div><dt>Through the day</dt><dd><span class="menu-dish">Play, games and stories</span><span class="menu-desc">The activities on offer are <span class="menu-pending">to be confirmed<span class="fact-flag"> (Missing, to be supplied)</span></span></span></dd></div>
-          <div><dt>At dinner</dt><dd><span class="menu-dish">A meal at their own pace</span><span class="menu-desc"><Fact path="wedding_creche.meals_and_dietary" placeholder="How meals are arranged is to be confirmed" /></span></dd></div>
-          <div><dt>On the side</dt><dd><span class="menu-dish">A table of their own</span><span class="menu-desc"><Fact path="wedding_creche.little_guests_table" placeholder="Whether it's offered is to be confirmed" /></span></dd></div>
-          <div><dt>To finish</dt><dd><span class="menu-dish">A quieter room to wind down</span><span class="menu-desc"><Fact path="wedding_creche.evening_care" placeholder="Evening care is to be confirmed" /></span></dd></div>
+        <h2 class="menu-title" id="lge-title">Childcare, tailored to the day</h2>
+        <p class="menu-sub">Start with the essentials, then add what your celebration needs</p>
+        <dl class="menu-courses" data-verify="The services, options and their descriptions (Lesley to approve). Prices are agreed for each event and aren't published">
+          <div><dt>To start</dt><dd><span class="menu-dish"><Fact path="wedding_creche.signature_offer_name" /></span><span class="menu-desc">{STARTER.description}</span><span class="menu-price">{priceLabel(STARTER)}</span></dd></div>
+          <div><dt>Add to your menu</dt><dd>
+            <ul class="menu-options">
+              {OPTIONS.map((o) => <li><span class="menu-dish">{o.name}</span><span class="menu-desc">{o.description}</span>{PRICES_PUBLISHED && o.price && <span class="menu-price">{o.price}</span>}</li>)}
+            </ul>
+          </dd></div>
         </dl>
-        <p class="menu-foot">Each celebration's menu is agreed with whoever is organising it. Nothing here is confirmed until it's agreed in writing.</p>
+        <p class="menu-foot">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : "Prices are set out in your plan."} Nothing is confirmed until it's agreed in writing.</p>
       </div>
     </div>
   </section>
@@ -52,7 +55,7 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="service-card provide-sheet">
         <h3>The plan</h3>
         <ul>
-          <li><strong>A childcare team</strong>How many of us depends on the children coming: <Fact path="wedding_creche.staffing_approach" placeholder="method to be confirmed" /></li>
+          <li><strong>A childcare team</strong>How many of us depends on the children's ages and what each of them needs.</li>
           <li><strong>A welcoming space</strong>A crèche room at the venue, set up before the guests arrive.</li>
           <li><strong>The moments that suit the day</strong>The ceremony, the meal, the speeches, the evening. One part of the day or all of it.</li>
           <li><strong>A table of their own</strong>Whether it's offered and what it includes: <Fact path="wedding_creche.little_guests_table" placeholder="to be confirmed" /></li>
@@ -60,6 +63,26 @@ const provider = { '@type': 'Organization', name: site.name };
           <li><strong>Each family, directly</strong>Needs, allergies and routines are discussed with each family directly, never through this website.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section collections" id="collections" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div class="section-head centre">
+        <h2 class="section-title" id="collections-title">Ways to put it together</h2>
+        <p class="lede">Three starting points, shaped by how much of the day you'd like covered. Every one can be changed, added to or trimmed.</p>
+      </div>
+      <ul class="collection-list" data-verify="Collection names and contents (Lesley to approve)">
+        {COLLECTIONS.map((c) => (
+          <li class="collection">
+            <h3 class="collection-name">{c.name}</h3>
+            <p class="collection-when">{c.when}</p>
+            <ul class="collection-includes">{c.includes.map((i) => <li>{i}</li>)}</ul>
+            <p class="collection-price">{priceLabel({ price: null })}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="collections-note">Nothing here is a fixed package. Tell us about the celebration and we'll suggest what suits it.</p>
     </div>
   </section>
 
@@ -97,32 +120,42 @@ const provider = { '@type': 'Organization', name: site.name };
   <section class="section band" id="nanny-or-creche" aria-labelledby="compare-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="section-title" id="compare-title">Wedding nanny or wedding crèche: which do you need?</h2>
-        <p class="lede">It depends on how many children are coming and how you'd like them looked after. A nanny usually cares for one family. A crèche is a team and a space at the venue for several families. Both can be excellent.</p>
+        <h2 class="section-title" id="compare-title">A wedding crèche or a babysitter: which do you need?</h2>
+        <p class="lede">We offer two separate services, and we'll help you choose. It depends on how many children are coming, their ages and how you'd like them looked after.</p>
       </div>
       <div class="compare">
         <div class="compare-col">
-          <h3>A wedding nanny</h3>
-          <p class="compare-lead">Often a good fit when:</p>
-          <ul>
-            <li>You're looking after one family's children, often your own.</li>
-            <li>You'd like one person with the children throughout the day.</li>
-            <li>The children are staying close to their parents, like in a hotel room nearby.</li>
-            <li>There are only a few children to look after.</li>
-          </ul>
-        </div>
-        <div class="compare-col">
           <h3>A wedding crèche</h3>
+          <p>A space at the venue with our team, for several families' children at once.</p>
+          <dl class="service-facts">
+            <div><dt>How many</dt><dd><PendingFact path="wedding_creche.creche_capacity" /></dd></div>
+            <div><dt>Ages</dt><dd><PendingFact path="wedding_creche.creche_age_range" /></dd></div>
+            <div><dt>Care Inspectorate</dt><dd data-verify="Check the registration number, and what it covers, against the official Care Inspectorate register before publication">Registration number <PendingFact path="wedding_creche.care_inspectorate_number" /></dd></div>
+            <div><dt>Staffing</dt><dd>How many of us depends on the children's ages and what each of them needs. It's set out in your plan.</dd></div>
+          </dl>
           <p class="compare-lead">Often a good fit when:</p>
           <ul>
             <li>Several families are bringing children of different ages.</li>
             <li>You'd like a space at the venue set up for play and rest.</li>
-            <li>You'd like a team, with numbers planned around the children coming.</li>
             <li>You'd like the children to share the day together.</li>
           </ul>
         </div>
+        <div class="compare-col">
+          <h3>Individual babysitting</h3>
+          <p>One of our team looking after one family's children, sometimes called a wedding nanny. For example, settling little ones in a hotel room while their parents enjoy the evening.</p>
+          <dl class="service-facts">
+            <div><dt>A separate service</dt><dd>Babysitting isn't part of the crèche, and isn't covered by the crèche's Care Inspectorate registration.</dd></div>
+            <div><dt>Regulation</dt><dd><PendingFact path="wedding_creche.babysitting_regulation" placeholder="How babysitting is regulated is to be confirmed" /></dd></div>
+          </dl>
+          <p class="compare-lead">Often a good fit when:</p>
+          <ul>
+            <li>You're looking after one family's children, often your own.</li>
+            <li>You'd like one person with the children throughout.</li>
+            <li>The children are staying close to their parents, like in a room nearby.</li>
+          </ul>
+        </div>
       </div>
-      <p class="compare-note">We're a wedding crèche. If a nanny would suit the day better, we'll tell you so. Not sure? <a href="/enquire">Tell us about the celebration</a> and we'll help you work it out.</p>
+      <p class="compare-note">Not sure which suits the day? <a href="/enquire">Tell us about the celebration</a> and we'll help you work it out.</p>
     </div>
   </section>
 
@@ -141,7 +174,7 @@ const provider = { '@type': 'Organization', name: site.name };
           <li><strong>The number of children</strong><span>Their ages set how many of our team you need.</span></li>
           <li><strong>The hours</strong><span>Which parts of the day you'd like covered.</span></li>
           <li><strong>The venue</strong><span>Where it is and how far our team travels.</span></li>
-          <li><strong>Any extras</strong><span>Agreed with you in the plan.</span></li>
+          <li><strong>Any extras</strong><span>Chosen from <a href="#little-guest-experience">the menu</a> and agreed in your plan.</span></li>
         </ul>
       </div>
     </div>
@@ -160,9 +193,11 @@ const provider = { '@type': 'Organization', name: site.name };
         <details class="faq" data-faq="planners"><summary>I'm a planner or a venue. Can we talk?</summary>
           <div class="faq-body"><p>We'd be glad to hear from you. Tell us about the events you plan or host, and we'll talk about how childcare could fit in.</p></div></details>
         <details class="faq" data-faq="ages"><summary>What ages do you look after?</summary>
-          <div class="faq-body"><p>Tell us the ages of the little guests and we'll let you know. Age range: <Fact path="wedding_creche.age_range" placeholder="to be supplied" /></p></div></details>
+          <div class="faq-body"><p>The crèche looks after children aged <PendingFact path="wedding_creche.creche_age_range" />, <PendingFact path="wedding_creche.creche_capacity" /> at a time. Tell us the ages coming and we'll plan around them.</p></div></details>
         <details class="faq" data-faq="staff"><summary>How many staff will there be?</summary>
-          <div class="faq-body"><p>It's set out in the plan. How the number is worked out: <Fact path="wedding_creche.staffing_approach" placeholder="method to be confirmed" /></p></div></details>
+          <div class="faq-body"><p>It depends on the children's ages and what each of them needs, so it's worked out for each event and set out in your plan.</p></div></details>
+        <details class="faq" data-faq="registered"><summary>Is the crèche registered?</summary>
+          <div class="faq-body"><p data-verify="Check against the official Care Inspectorate register before publication">The crèche's Care Inspectorate registration number is <PendingFact path="wedding_creche.care_inspectorate_number" />. Babysitting is a separate service and isn't covered by it.</p></div></details>
         <details class="faq" data-faq="food"><summary>What about food and allergies?</summary>
           <div class="faq-body"><p>Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: <Fact path="wedding_creche.meals_and_dietary" placeholder="to be confirmed" /></p></div></details>
         <details class="faq" data-faq="parents"><summary>Can parents pop in during the day?</summary>
@@ -170,7 +205,9 @@ const provider = { '@type': 'Organization', name: site.name };
         <details class="faq" data-faq="ahead"><summary>How far ahead should I get in touch?</summary>
           <div class="faq-body"><p>Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.</p></div></details>
         <details class="faq" data-faq="nanny"><summary>Do you provide wedding nannies?</summary>
-          <div class="faq-body"><p>We run a wedding crèche, with a team and a space at the venue. If one family needs one-to-one care, a wedding nanny might suit you better. We're happy to talk it through.</p></div></details>
+          <div class="faq-body"><p>Yes, as a separate babysitting service: one of our team looking after one family's children. It isn't covered by the crèche's registration. <a href="#nanny-or-creche">Here's how the two compare</a>.</p></div></details>
+        <details class="faq" data-faq="pay"><summary>Can I pay online?</summary>
+          <div class="faq-body"><p data-verify="How and when invoices are sent (Lesley to confirm)">No. Once your plan is agreed, we'll send you an invoice.</p></div></details>
       </div>
       <p class="faq-more"><a class="btn" href="/enquire">Start your enquiry</a></p>
     </div>

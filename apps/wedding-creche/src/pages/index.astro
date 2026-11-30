@@ -10,11 +10,12 @@ import Invitation from '../components/Invitation.astro';
 import OrderOfTheDay from '../components/OrderOfTheDay.astro';
 import GrowFamily from '../components/GrowFamily.astro';
 import { loadRouting } from '@grow/enquiry/routing';
+import { withWeddingRoutes } from '../data/recipients';
 import { resolveForRender, displayValue } from '@grow/facts';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
-const table = loadRouting(SITE_KEY);
+const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
 const booking = resolveForRender('wedding_creche.booking_terms'); // production guard applies
 const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged };
 const site = getSite(SITE_KEY);
@@ -52,13 +53,14 @@ const site = getSite(SITE_KEY);
         <h2 class="section-title" id="intro-title"><span class="line">Bring the children.</span> <span class="line">Leave the planning to us.</span></h2>
         <p>A wedding is better with the children there. The grown-ups also want to hear the vows, enjoy the meal and dance without checking the door.</p>
         <p>That's where we come in. We set up a crèche at the venue and look after the little guests through the parts of the day that suit the celebration. They're close by, they're having fun, and they're with people who look after children for a living.</p>
+        <p>No two celebrations are the same, so the childcare isn't either. We plan it around yours: a crèche for several families, a babysitter for one, or something in between.</p>
         <p><a class="text-link" href="/our-childcare">How our wedding childcare works</a></p>
       </div>
       <div class="service-card">
         <h3>On the day</h3>
         <ul>
           <li><strong>A space of their own</strong>A crèche room at the venue, set up before the guests arrive.</li>
-          <li><strong>A team who know children</strong>How many of us depends on the children coming: <Fact path="wedding_creche.staffing_approach" placeholder="method to be confirmed" /></li>
+          <li><strong>A team who know children</strong>How many of us depends on the children's ages and what each of them needs.</li>
           <li><strong>Plans that fit the timings</strong>We work to the order of the day, not the other way round.</li>
           <li><strong>Parents who can relax</strong>The children are close by, and parents know where to find them.</li>
         </ul>

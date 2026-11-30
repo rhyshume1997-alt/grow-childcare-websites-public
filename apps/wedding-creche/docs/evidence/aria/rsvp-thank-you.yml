@@ -8,7 +8,7 @@
   - paragraph:
     - button "Download this card"
     - text: Made on your device. Nothing is uploaded.
-  - paragraph: Simulation only. Nothing has been sent. In the live site this enquiry would go to Wedding Crèche Scotland enquiries, and you would get one email saying we have it. That email is not a booking confirmation. A member of the team replies in person.
+  - paragraph: Simulation only. Nothing has been sent. In the live site this enquiry would go to the director (wedding and event bookings), and you would get one email saying we have it. That email is not a booking confirmation. A member of the team replies in person.
   - paragraph:
     - link "Read about our childcare":
       - /url: /our-childcare

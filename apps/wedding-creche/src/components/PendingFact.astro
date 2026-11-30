@@ -1,0 +1,9 @@
+---
+// Renders a client-supplied fact that is waiting for the register (see src/lib/pendingFacts.ts), styled and
+// flagged exactly like <Fact>. Missing facts show the placeholder, never a value.
+import { pendingFact, FLAG_LABELS } from '../lib/pendingFacts';
+interface Props { path: string; placeholder?: string }
+const { path, placeholder = 'to be confirmed' } = Astro.props;
+const f = pendingFact(path);
+---
+<span class="fact" data-fact={f.path} data-fact-status={f.status}>{f.value ?? placeholder}<span class="fact-flag" title={f.source}> ({FLAG_LABELS[f.status]})</span></span>
