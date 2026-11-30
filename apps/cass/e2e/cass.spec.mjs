@@ -20,13 +20,14 @@ async function js(browser, info, opts = {}) {
 }
 
 test.describe('service directory', () => {
-  test('without JavaScript: all seven items are closed by default and every detail is already in the HTML', async ({ browser }, info) => {
+  test('Our services: all seven items are open by default, with JavaScript off too, and every detail is showing', async ({ browser }, info) => {
     const { ctx, page } = await js(browser, info, { javaScriptEnabled: false });
     await page.goto('/our-services');
     await expect(page.locator('details.service')).toHaveCount(7);
     for (const id of ALL_DETAILS) {
       const d = page.locator(`details[data-service="${id}"]`);
-      expect(await d.evaluate((el) => el.open), `${id} starts closed`).toBe(false);
+      expect(await d.evaluate((el) => el.open), `${id} starts open`).toBe(true);
+      await expect(d.locator('.panel')).toBeVisible();
       const text = await d.evaluate((el) => el.textContent);
       const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Service manager', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Service manager', 'Base and facilities'];
       for (const label of labels) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
@@ -37,14 +38,28 @@ test.describe('service directory', () => {
     await ctx.close();
   });
 
-  test('mouse and touch: tapping a row opens it, tapping again closes it', async ({ page }) => {
+  test('the home page keeps the compact overview: its rows start closed, and Our services is one click away with everything open', async ({ browser }, info) => {
+    const { ctx, page } = await js(browser, info, { javaScriptEnabled: false });
+    await page.goto('/');
+    await expect(page.locator('#services details.service[open]')).toHaveCount(0);
+    await expect(page.locator('#services a[href="/designed/our-services#services"]')).toHaveCount(1);
+    await ctx.close();
+  });
+
+  test('mouse and touch: Hide details folds a row away and Show details opens it again', async ({ page }) => {
     await page.goto('/our-services');
     const d = page.locator('details[data-service="netherlee"]');
+    await expect(d).toHaveAttribute('open', '');
+    await expect(d.locator('.panel')).toBeVisible();
+    await expect(d.locator('.t-open')).toBeVisible();
+    await d.locator('summary').click();
+    await expect(d).not.toHaveAttribute('open', '');
+    await expect(d.locator('.panel')).toBeHidden();
+    await expect(d.locator('.t-closed')).toBeVisible();
+    await expect(page.locator('details.service[open]')).toHaveCount(6);
     await d.locator('summary').click();
     await expect(d).toHaveAttribute('open', '');
     await expect(d.locator('.panel')).toBeVisible();
-    await d.locator('summary').click();
-    await expect(d).not.toHaveAttribute('open', '');
   });
 
   test('keyboard: Enter and Space toggle, arrows do not hijack scrolling, Tab order follows the open state, focus is visible', async ({ page }) => {
@@ -53,24 +68,23 @@ test.describe('service directory', () => {
     const second = page.locator('details.service summary').nth(1);
     await first.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('details.service').first()).toHaveAttribute('open', '');
-    await page.keyboard.press('Space');
     await expect(page.locator('details.service').first()).not.toHaveAttribute('open', '');
     // Closed: Tab goes straight to the next row, because the hidden panel holds nothing focusable.
     await page.keyboard.press('Tab');
     await expect(second).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(first).toBeFocused();
-    // Arrow keys are left to the browser: focus stays put and nothing opens.
+    // Arrow keys are left to the browser: focus stays put and nothing changes.
     await page.keyboard.press('ArrowDown');
     await expect(first).toBeFocused();
-    await expect(page.locator('details.service[open]')).toHaveCount(0);
+    await expect(page.locator('details.service[open]')).toHaveCount(6);
     // Focus ring is drawn.
     const ring = await first.evaluate((el) => { const s = getComputedStyle(el); return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) }; });
     expect(ring.style).not.toBe('none');
     expect(ring.width).toBeGreaterThanOrEqual(2);
-    // Open: Tab moves into the panel, first to the enquiry button.
-    await page.keyboard.press('Enter');
+    // Space opens it again. Open: Tab moves into the panel, first to the enquiry button.
+    await page.keyboard.press('Space');
+    await expect(page.locator('details.service').first()).toHaveAttribute('open', '');
     await page.keyboard.press('Tab');
     await expect(page.locator('details.service').first().locator('a.btn')).toBeFocused();
   });
@@ -100,7 +114,8 @@ test.describe('service directory', () => {
   test('reduced motion: opening is instant and nothing animates', async ({ browser }, info) => {
     const { ctx, page } = await js(browser, info, { reducedMotion: 'reduce' });
     await page.goto('/our-services');
-    await page.locator('details[data-service="carlibar"] summary').click();
+    await page.locator('details[data-service="carlibar"] summary').click(); // fold it away
+    await page.locator('details[data-service="carlibar"] summary').click(); // and open it again
     const animations = await page.evaluate(() => document.getAnimations().length);
     expect(animations).toBe(0);
     await expect(page.locator('details[data-service="carlibar"] .panel')).toBeVisible();
@@ -109,7 +124,8 @@ test.describe('service directory', () => {
 
   test('normal motion: the panel finishes opening at its full height', async ({ page }) => {
     await page.goto('/our-services');
-    await page.locator('details[data-service="eaglesham"] summary').click();
+    await page.locator('details[data-service="eaglesham"] summary').click(); // fold it away
+    await page.locator('details[data-service="eaglesham"] summary').click(); // and open it again
     await page.waitForTimeout(700);
     const h = await page.locator('details[data-service="eaglesham"] .panel').evaluate((el) => el.getBoundingClientRect().height);
     expect(h).toBeGreaterThan(150);
@@ -119,7 +135,6 @@ test.describe('service directory', () => {
     await page.goto('/our-services');
     await expect(page.locator('details.service summary').first()).toHaveAccessibleName(/^Riverside.*Serves Carolside Primary School and Busby Primary School/);
     if (info.project.name.endsWith('@390')) {
-      await page.locator('details[data-service="riverside"] summary').click();
       fs.writeFileSync(path.join(results, 'directory-aria-snapshot-390.txt'), await page.locator('.directory').ariaSnapshot());
     }
   });

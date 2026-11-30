@@ -13,7 +13,7 @@ impeccable safety: 17/17 checks pass
 == pnpm test:e2e (all three apps)
   120 passed
 == CASS e2e (cass, versions, lesley, lanyard, lanyard-touch, mobile, widths specs), JSON in e2e-cass.json
-  expected 1168, unexpected 0, flaky 0, skipped 792 (by design: each spec runs only in the projects it applies to)
+  expected 1188, unexpected 0, flaky 0, skipped 792 (by design: each spec runs only in the projects it applies to)
 == GROW_APP=cass pnpm gate:impeccable (CASS part in impeccable-gate.json)
 impeccable gate: 90/90 page-viewport checks pass (only finding left: cream-palette, at most 1 per page)
 == node apps/cass/evidence/design-audit.mjs (hydrated pages of all three versions at 1440 and 390; as loaded, accordions open, badge turned over, enquiry sent)

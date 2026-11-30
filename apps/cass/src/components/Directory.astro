@@ -10,8 +10,9 @@ import FamlyLink from './FamlyLink.astro';
 import { fact, telHref } from '../lib/cass';
 import { serviceRows } from '../lib/services';
 
-interface Props { class?: string }
-const { class: extra = '' } = Astro.props;
+interface Props { class?: string; open?: boolean }
+// open: every service starts with its details showing (the Our services page). The rows still close with Hide details, and open again with Show details.
+const { class: extra = '', open = false } = Astro.props;
 
 const rows = serviceRows();
 const holidayEmail = fact('route.holiday-club.inbox');
@@ -20,7 +21,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
 ---
 <div class={`directory ${extra}`} data-directory>
   {rows.map((r) => (
-    <details class="service" data-service={r.id}>
+    <details class="service" data-service={r.id} open={open}>
       <summary>
         <span class="s-name"><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" /></span>
         <span class="s-schools">Serves <CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" /></span>
@@ -88,7 +89,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
       </div>
     </details>
   ))}
-  <details class="service service--holiday" data-service="holiday-club">
+  <details class="service service--holiday" data-service="holiday-club" open={open}>
     <summary>
       <span class="s-name">Holiday club</span>
       <span class="s-schools">For <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" /></span>

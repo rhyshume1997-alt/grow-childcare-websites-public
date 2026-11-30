@@ -6,6 +6,27 @@ const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwoo
 const SIMPLE = ['plain', 'mix'];
 const at = (v, p = '') => `/${v}${p}`;
 
+for (const v of VERSIONS) {
+  test(`${v}: the Our services link lands on the list of services, with every service's details showing, on desktop and phone`, async ({ page }) => {
+    await page.goto(at(v, '/prices'));
+    await page.locator('header.site nav a', { hasText: 'Our services' }).click();
+    await expect(page).toHaveURL(new RegExp(`/${v}/our-services#services$`));
+    await expect(page.locator('#services-h')).toBeInViewport();
+    const rows = v === 'designed' ? page.locator('#services details.service') : page.locator('#services article.svc');
+    await expect(rows).toHaveCount(7);
+    if (v === 'designed') await expect(page.locator('#services details.service[open]')).toHaveCount(7);
+    for (const id of ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock']) {
+      const s = page.locator(`#services [data-service="${id}"]`);
+      await expect(s.locator('dt', { hasText: 'Schools covered' }).or(s.locator('.svc-schools'))).toBeVisible();
+      for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity', 'Service manager']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
+      await expect(s.locator('a.btn')).toBeVisible();
+    }
+    await expect(page.locator('#services [data-service="holiday-club"] a.btn')).toBeVisible();
+    // the first service is on the screen the visitor lands on
+    await expect(page.locator('#services [data-service="riverside"]')).toBeInViewport();
+  });
+}
+
 test.describe('choose-a-version page and the switcher', () => {
   test('the site address is a simple choose-a-version page with the three versions and no version bar', async ({ page }, info) => {
     await page.goto(`${info.project.use.baseURL}/`); // a full address, so it is the site root and not the designed version

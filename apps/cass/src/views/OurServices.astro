@@ -17,15 +17,15 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
   <section class="page-head" aria-labelledby="page-h">
     <div class="wrap">
       <h1 id="page-h" class="page-title">Our services</h1>
-      <p class="lede">Choose a service to see the schools it covers, then open it for everything you need to get in touch.</p>
+      <p class="lede">Every service is open below with everything you need to get in touch.{Astro.locals.version === 'designed' ? ' Use Hide details to fold one away.' : ''}</p>
     </div>
   </section>
 
   <section class="band band--paper" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <h2 id="services-h">Services we cover</h2>
-      <p class="section-intro"><CassFact path="cass.directory.svc.schools_listed" variant="inline" /> schools are covered. Choose a service to see its schools, childcare, opening times, manager and how to enquire.</p>
-      {Astro.locals.version === 'designed' ? <Directory /> : <ServiceList />}
+      <p class="section-intro">We cover <CassFact path="cass.directory.svc.schools_listed" variant="inline" /> schools. Each service below shows its schools, childcare, opening times, school run, base, capacity, manager and how to enquire.</p>
+      {Astro.locals.version === 'designed' ? <Directory open /> : <ServiceList />}
     </div>
   </section>
 

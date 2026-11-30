@@ -18,13 +18,16 @@ async function noOverflow(page, where) {
 
 test.describe('service directory on phones', () => {
   for (const w of WIDTHS) {
-    test(`${w}px: every service opens, nothing overflows, text and targets are usable`, async ({ page }, info) => {
+    test(`${w}px: every service starts open, can be folded away and opened again, nothing overflows, text and targets are usable`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto('/our-services');
       const rows = page.locator('details.service');
       await expect(rows).toHaveCount(7);
-      for (let i = 0; i < 7; i++) await rows.nth(i).locator('summary').click();
+      await expect(page.locator('details.service[open]')).toHaveCount(7);
+      for (let i = 0; i < 7; i++) await rows.nth(i).locator('summary').tap(); // Hide details
+      await expect(page.locator('details.service[open]')).toHaveCount(0);
+      for (let i = 0; i < 7; i++) await rows.nth(i).locator('summary').tap(); // Show details
       await expect(page.locator('details.service[open]')).toHaveCount(7);
       await page.waitForTimeout(450);
       await noOverflow(page, `directory at ${w}`);

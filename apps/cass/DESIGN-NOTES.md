@@ -180,3 +180,7 @@ One form on `/` and `/contact-us`. The service picks the simulated route from `f
 ## Customers only (client email, 30 Nov 2026)
 
 The site is for customers. The "Work with us" section, the recruitment and training routes, the HR mailbox and the "We're hiring" line were removed from all three versions, and a test scans every built page for staff or recruitment wording. The service managers stay as the customer's first point of contact (contact list, role line, badges), and the team and how the service runs live in `src/data/team.json`.
+
+## Our services shows every service open (Designed)
+
+On the Our services page of the Designed version every service starts open, with its schools, childcare options, opening times, school run, base, capacity, manager and enquiry button already showing, with JavaScript off too. Each row keeps a Hide details control that folds it away and Show details that opens it again. The home page keeps the compact closed overview, with a link to the full list. In every version the Our services link in the header lands on the list itself (`/our-services#services`), so the first service is on the screen on desktop and phone. Mix and Plain already show every service in full.
