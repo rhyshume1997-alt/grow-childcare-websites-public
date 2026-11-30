@@ -262,6 +262,36 @@ wedding_creche:
     status: missing
     source: null
     note: "Approved privacy notice text. Requested by the Wedding builder (FACTS-NEEDED.md, 2026-11-29). Client to supply."
+  creche_capacity:
+    value: null
+    status: missing
+    source: null
+    note: "Maximum children per event (client says up to 32). Requested by the Wedding builder (client feedback revision, 2026-11-30). Client to supply or confirm."
+  creche_age_range:
+    value: null
+    status: missing
+    source: null
+    note: "Ages cared for (client says 3 months to 12 years). Requested by the Wedding builder (client feedback revision, 2026-11-30). Client to supply or confirm."
+  care_inspectorate_number:
+    value: null
+    status: missing
+    source: null
+    note: "Care Inspectorate registration number; verify against the official register before publishing. Requested by the Wedding builder (client feedback revision, 2026-11-30). Client to supply or confirm."
+  babysitting_regulation:
+    value: null
+    status: missing
+    source: null
+    note: "How individual babysitting is regulated, given it falls outside the crèche registration. Requested by the Wedding builder (client feedback revision, 2026-11-30). Client to supply or confirm."
+  menu_prices:
+    value: null
+    status: missing
+    source: null
+    note: "Prices for the service menu. Figures stay out of the public repo until approved for publication. Requested by the Wedding builder (client feedback revision, 2026-11-30). Client to supply or confirm."
+  invoicing:
+    value: null
+    status: missing
+    source: null
+    note: "How and when events are invoiced. Requested by the Wedding builder (client feedback revision, 2026-11-30). Client to supply or confirm."
   name_similarity_risk:
     value: Close to "Scottish Wedding Crèchers" and the "Wedding Crèchers Scotland" Facebook page
     status: unverified
@@ -309,6 +339,38 @@ cass:
     value: "6pm"
     status: unverified
     source: live site (holiday full day 7.45am to 6pm). Per-service times not stated.
+  handbook:
+    breakfast_hours:
+      value: "7:30am to 9am"
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review.
+      note: "Would resolve breakfast_club_start conflict C1 once confirmed."
+    after_school_hours:
+      value: "From school closing time until 6pm"
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review.
+    holiday_club_hours:
+      value: ["Full day 7:45am to 6pm", "Short session 10am to 3pm"]
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review.
+    registered_capacity:
+      value: { riverside: 33, carlibar: 60, netherlee: 60, st-clares-and-calderwood-lodge: 100, eaglesham: 60, giffnock: 64 }
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review. To check against the Care Inspectorate register.
+    carlibar_options:
+      value: "After school care only (no breakfast club)"
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review.
+      note: "The live site lists breakfast club at Carlibar. Client to confirm which is right."
+    walking_bus:
+      value: ["riverside", "giffnock", "netherlee"]
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review.
+    history_since:
+      value: "August 2014"
+      status: unverified
+      source: client handbook (supplied by the client), 2026-11-30. Unverified until CASS confirms on the review.
+      note: "Relates to established (conflict C7)."
   services_detail:
     value: see docs/discovery/cass/services.draft.json
     status: unverified

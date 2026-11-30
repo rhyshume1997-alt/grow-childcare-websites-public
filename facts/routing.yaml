@@ -15,6 +15,11 @@ sites:
         inbox: null
         status: missing
         note: Wedding inbox not supplied. The current Grow site uses hello@growchildcare.co.uk.
+      wedding-director:
+        label: Wedding Crèche Scotland director (event bookings)
+        inbox: null
+        status: missing
+        note: Booking enquiries go to the director, general enquiries to the office. Inbox not supplied.
 
   cass:
     default: cass-general
