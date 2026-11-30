@@ -2,6 +2,11 @@ import { test, expect } from '@playwright/test';
 import { SERVICES, SHARED_VALUES, LINKS_MODE, PREVIEW_ADDRESSES, destinationFor, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
 import { heroPlant, heroSvg } from '../lib/hero-plant.mjs';
 import { occlusion } from '../scripts/occlusion-audit.mjs';
+import { approvedVacancies, vacanciesHtml, vacancyHtml } from '../lib/vacancies.mjs';
+import { ENQUIRY_ROUTES, ROUTE_OPTIONS, ROUTING_TABLE, RECIPIENTS } from '../src/data/enquiry.mjs';
+import { simulateEnquiry } from '@grow/enquiry';
+import { TEAM } from '../src/data/team.mjs';
+import { VACANCIES } from '../src/data/careers.mjs';
 import { growth, sprig } from '../lib/botanical.mjs';
 import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
@@ -34,14 +39,16 @@ test.describe('service routes are always reachable', () => {
 });
 
 test.describe('hero composition', () => {
-  test('mobile: headline, both service links, both business names and the branches sit in the first screen', async ({ browser }) => {
+  test('mobile: headline, both business names and the branches sit in the first screen; the work and family links follow the plant', async ({ browser }) => {
     for (const [w, h] of [[360, 800], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303/');
-      for (const a of await page.locator('ul.routes a').all()) { const box = await a.boundingBox(); expect(box.y + box.height, `route link inside ${w}x${h}`).toBeLessThanOrEqual(h); }
+      expect((await page.locator('h1').boundingBox()).y + 10, `headline in first screen at ${w}`).toBeLessThan(h);
       for (const l of await page.locator('.hp--narrow .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height, `business name inside ${w}x${h}`).toBeLessThanOrEqual(h); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w); }
-      const nav = await page.locator('header.site nav ul').boundingBox(); expect(nav.x + nav.width, `navigation fits on one row at ${w}`).toBeLessThanOrEqual(w);
+      const branch = await page.locator('.hp--narrow .hp-branch .hp-stem').first().boundingBox(); expect(branch.y, 'a branch is in the first screen').toBeLessThan(h - 60);
+      for (const sel of ['ul.work-routes a', 'ul.routes a']) for (const a of await page.locator(sel).all()) await expect(a).toBeVisible();
+      const nav = await page.locator('header.site nav ul').boundingBox(); expect(nav.x + nav.width, `navigation fits at ${w}`).toBeLessThanOrEqual(w);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `no sideways scroll at ${w}`).toBeLessThanOrEqual(w);
       await ctx.close();
     }
@@ -179,6 +186,7 @@ test.describe('botanical spine', () => {
     expect(await sp.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
     expect(await sp.evaluate((e) => getComputedStyle(e).position)).toBe('absolute');
     // pointer lands on the content under the overlay, not on the drawing
+    await page.locator('ul.routes a').first().scrollIntoViewIfNeeded();
     const hit = await page.evaluate(() => { const a = document.querySelector('ul.routes a'); const r = a.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!el.closest('ul.routes a'); });
     expect(hit).toBe(true);
     expect(await page.evaluate(() => document.querySelectorAll('.spine a, .spine [tabindex]').length)).toBe(0);
@@ -434,7 +442,7 @@ test.describe('enquiry route chooser', () => {
     const form = page.locator('form[data-simulated-enquiry]');
     await form.scrollIntoViewIfNeeded();
     await expect(form).toHaveAttribute('data-hydrated', 'true');
-    await form.getByLabel(/which service/i).selectOption('wedding');
+    await form.getByLabel(/what is your enquiry about/i).selectOption('wedding');
     await expect(form.locator('[data-route-nudge="wedding"]')).toContainText(/Wedding Crèche Scotland/);
     await form.getByLabel(/your name/i).fill('Test Person');
     await form.getByLabel(/email address/i).fill('test@example.com');
@@ -449,7 +457,7 @@ test.describe('enquiry route chooser', () => {
     await page.goto('/contact?topic=cass');
     const form = page.locator('form[data-simulated-enquiry]');
     await form.scrollIntoViewIfNeeded();
-    await expect(form.getByLabel(/which service/i)).toHaveValue('cass');
+    await expect(form.getByLabel(/what is your enquiry about/i)).toHaveValue('cass');
     await expect(form.locator('[data-route-nudge="cass"] a')).toHaveAttribute('href', SERVICES[0].href);
   });
 
@@ -499,10 +507,11 @@ test.describe('structured data and crawl', () => {
       }
     }
   });
-  test('preview robots.txt disallows everything and the sitemap lists the five indexable pages', async ({ request }) => {
+  test('preview robots.txt disallows everything and the sitemap lists the ten indexable pages', async ({ request }) => {
     expect(await (await request.get('/robots.txt')).text()).toMatch(/Disallow: \//);
     const sm = await (await request.get('/sitemap.xml')).text();
-    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(5);
+    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(10);
+    for (const p of ['/careers', '/training', '/team', '/partnerships', '/staff']) expect(sm).toContain(p);
   });
 });
 
@@ -599,13 +608,13 @@ test.describe('design check fixes (measured)', () => {
 });
 
 test.describe('nothing is painted over text (finished state, as the owner\'s overlay sees it)', () => {
-  for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/our-services', '/contact']) {
+  for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/our-services', '/contact', '/careers', '/team']) {
     test(`${route} at ${w}: no text has another element over it, including leaf words under stems, branches and other leaves`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on', { timeout: 3000 }).catch(() => {});
       await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 15000 });
       await page.evaluate(() => window.__growSpine && window.__growSpine.apply(Infinity)); await page.waitForTimeout(300);
-      const found = (await occlusion(page)).filter((x) => x.text !== 'Childcare'); // "Childcare" is the brand's visually hidden word on narrow screens (clipped to 1px), which is intentional
+      const found = await occlusion(page); // the brand's second word is now visible at every width (the navigation has its own row on narrow screens)
       expect(found, JSON.stringify(found)).toEqual([]);
       await ctx.close();
     });
@@ -613,5 +622,107 @@ test.describe('nothing is painted over text (finished state, as the owner\'s ove
   test('no value leaf leans more than 76 degrees from horizontal, so the lettering stays readable', () => {
     const sv = [{ key: 'a', motif: 'leaf', values: ['fun', 'friendship', 'confidence', 'play', 'belonging', 'familiar faces'] }, { key: 'b', motif: 'blossom', values: ['inclusion', 'reassurance', 'flexibility', 'celebration', 'personal care', 'peace of mind'] }];
     for (const mode of ['wide', 'narrow']) { const d = heroPlant(sv, SHARED_VALUES, { mode }); expect(d.dropped).toEqual([]); for (const w of d.words) expect(Math.abs((((w.a + 90) % 180) + 180) % 180 - 90), `${w.text} (${mode})`).toBeLessThanOrEqual(76); }
+  });
+});
+
+test.describe('Grow as the organisation: recruitment and professional site', () => {
+  const PAGES = [['/', 'Growing with families.'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet the management team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
+  for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('h1')).toContainText(h1);
+    await expect(page.locator('header.site nav a')).toHaveText(['About', 'Careers', 'Training', 'Our services', 'Contact']);
+    const foot = await page.locator('footer.site a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    for (const h of ['/careers', '/training', '/team', '/staff', '/about', '/partnerships', '/contact', '/privacy', ...SERVICES.map((x) => x.href)]) expect(foot, `${h} in the footer of ${route}`).toContain(h);
+  });
+  test('the hero adds two clear routes (careers and professional enquiries) without crowding: two buttons, family links kept quiet and independent', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.hero .btn')).toHaveCount(2);
+    await expect(page.locator('.hero ul.work-routes a').nth(0)).toHaveAttribute('href', '/careers');
+    await expect(page.locator('.hero ul.work-routes a').nth(1)).toHaveAttribute('href', '/contact?topic=professional#enquire');
+    await expect(page.locator('.hero h1')).toHaveText(/Growing with families\./);
+    await expect(page.locator('.hero ul.routes a')).toHaveCount(SERVICES.length);
+  });
+  test('the home page explains the relationship, then the two businesses, then work with us, partnerships and staff', async ({ page }) => {
+    await page.goto('/');
+    const order = await page.locator('main h2').allTextContents();
+    expect(order.slice(0, 1)).toEqual(['One organisation, two services']);
+    for (const h of ['Work with us', 'Professional partnerships', 'For existing staff']) expect(order).toContain(h);
+    expect(order.indexOf('Work with us')).toBeGreaterThan(order.indexOf('One organisation, two services'));
+    await expect(page.locator('[data-fact="grow.established"]').first()).toHaveAttribute('data-fact-status', 'unverified');
+  });
+  test('About: history from the register (flagged), the relationship explained without claiming a legal structure, company details marked to be confirmed', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page.locator('[data-fact="grow.established"]').first()).toContainText('2014');
+    const text = (await page.locator('main').innerText());
+    expect(text).toMatch(/Clarkston After School Service/); expect(text).toMatch(/Wedding Crèche Scotland/);
+    expect(text).toMatch(/still to be confirmed/i);
+    expect(text).not.toMatch(/subsidiary|parent company|sister company|group of companies|trading as/i); // the Companies House snippet in the glance is a flagged, unverified fact, so "Limited" may appear there
+    await expect(page.locator('[data-fact="client.legal_entity"]')).toHaveAttribute('data-fact-status', 'missing');
+  });
+  test('Careers: with no approved vacancy it offers an expression of interest, shows no vacancy, and invents no pay, benefit or qualification', async ({ page }) => {
+    expect(approvedVacancies(VACANCIES)).toHaveLength(0);
+    await page.goto('/careers');
+    await expect(page.locator('[data-no-vacancies]')).toBeVisible();
+    await expect(page.locator('li.vacancy')).toHaveCount(0);
+    await expect(page.locator('a[href="/contact?topic=recruitment#enquire"]').first()).toBeVisible();
+    for (const t of ['Working within childcare', 'Career development', 'The working environment', 'Staff training', 'Available roles', 'Recruitment enquiries']) await expect(page.locator('main h2, main h3').filter({ hasText: t }).first()).toBeVisible();
+    const text = await page.locator('main').innerText();
+    expect(text).not.toMatch(/£|\bsalary\b|per hour|pension|\bbonus\b|holiday pay|sick pay|\bbenefits?\b|\bSVQ\b|\bNVQ\b|degree|full[- ]time|part[- ]time/i);
+  });
+  test('the vacancy layout: only approved vacancies with a named source show; optional fields appear only when supplied; text is escaped', () => {
+    const ok = { id: 'a', title: 'After school practitioner', service: 'cass', location: 'Clarkston', summary: 'Plain words & <b>care</b>.', approved: true, source: 'Approved by the client, 2027-01-05' };
+    expect(approvedVacancies([ok, { ...ok, approved: false }, { ...ok, source: '' }, { ...ok, source: undefined }, { approved: true, source: 'x' }])).toHaveLength(1);
+    const html = vacanciesHtml([ok, { ...ok, id: 'b', approved: false }], { services: { cass: 'Clarkston After School Service' } });
+    expect(html).toContain('After school practitioner'); expect(html).toContain('Clarkston After School Service'); expect(html).toContain('/contact?topic=recruitment#enquire');
+    expect(html).toContain('Plain words &amp; &lt;b&gt;care&lt;/b&gt;.'); expect(html).not.toContain('<b>'); expect(html).not.toMatch(/Pay|Hours|Closing/);
+    expect(vacancyHtml({ ...ok, salary: 'As approved', hours: 'Term time', closing: '2027-02-01' })).toMatch(/Hours[\s\S]*Term time[\s\S]*Pay[\s\S]*As approved[\s\S]*Closing/);
+    expect((html.match(/<li class="vacancy"/g) ?? []).length).toBe(1);
+  });
+  test('Training: an enquiry route to HR, and no courses, accreditations or qualifications are offered', async ({ page }) => {
+    await page.goto('/training');
+    await expect(page.locator('a[href="/contact?topic=training#enquire"]').first()).toBeVisible();
+    const text = await page.locator('main').innerText();
+    expect(text).not.toMatch(/accredited|certificate|diploma|\bSVQ\b|\bNVQ\b|book a course|enrol/i);
+    expect(text).toMatch(/not find course lists/i);
+  });
+  test('Team: editable profiles for the director, HR and training, office administration and finance, with nothing invented', async ({ page }) => {
+    expect(TEAM.map((m) => m.role)).toEqual(['Director', 'HR and training', 'Office administration', 'Finance']);
+    await page.goto('/team');
+    await expect(page.locator('li.profile')).toHaveCount(4);
+    for (const m of TEAM) { const li = page.locator(`#${m.key}`); await expect(li).toContainText(m.role); await expect(li).toContainText(m.name ?? 'Name to be confirmed'); await expect(li).toContainText(m.bio ?? 'approved biography'); await expect(li).toContainText(m.photo ? '' : 'Approved photograph to come'); }
+    await expect(page.locator('li.profile img')).toHaveCount(TEAM.filter((m) => m.photo).length);
+  });
+  test('Partnerships: the four audiences, factual wording, no partners named', async ({ page }) => {
+    await page.goto('/partnerships');
+    for (const t of ['Schools', 'Childcare professionals', 'Potential partners', 'Other organisations']) await expect(page.locator('main h3', { hasText: t })).toBeVisible();
+    await expect(page.locator('a[href="/contact?topic=professional#enquire"]').first()).toBeVisible();
+    expect(await page.locator('main').innerText()).not.toMatch(/we work with|our partners|in partnership with|trusted by/i);
+  });
+  test('Existing staff: signposting only, no portal, sign-in, upload or document system', async ({ page }) => {
+    await page.goto('/staff');
+    await expect(page.locator('[data-no-resources]')).toBeVisible();
+    await expect(page.locator('input, form, [type=password], [type=file]')).toHaveCount(0);
+    await expect(page.locator('main')).toContainText('not a staff portal');
+  });
+  test('enquiry routes: general, recruitment, training and professional are selectable, and route to office administration, HR, HR and office administration', async ({ page }) => {
+    expect(ENQUIRY_ROUTES.map((r) => r.key)).toEqual(['general', 'recruitment', 'training', 'professional']);
+    const dest = (k) => simulateEnquiry(ROUTING_TABLE, { name: 'Test Person', email: 'a@b.co', route: k });
+    expect(dest('general')).toMatchObject({ ok: true, sent: false, simulated: true, label: 'Office administration' });
+    expect(dest('recruitment').label).toBe('HR'); expect(dest('training').label).toBe('HR'); expect(dest('professional').label).toBe('Office administration');
+    expect(dest('cass').label).toBe(SERVICES[0].name);
+    expect(RECIPIENTS.hr.label).toBe('HR'); expect(Object.keys(RECIPIENTS)).toEqual(['office-administration', 'hr']);
+    expect(ROUTE_OPTIONS.map(([k]) => k)).toEqual(expect.arrayContaining(['general', 'recruitment', 'training', 'professional', ...SERVICES.map((x) => x.routeKey)]));
+    await page.goto('/contact');
+    const form = page.locator('form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+    for (const [k, to] of [['recruitment', 'HR'], ['training', 'HR'], ['general', 'Office administration'], ['professional', 'Office administration']]) {
+      await form.getByLabel(/what is your enquiry about/i).selectOption(k);
+      await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('test@example.com');
+      await form.getByRole('button', { name: /send/i }).click();
+      await expect(form.locator('[data-enquiry-result]')).toContainText(`would go to ${to}`);
+      await expect(form.locator('[data-enquiry-result]')).toContainText('Nothing has been sent');
+    }
+  });
+  test('?topic=recruitment, training and professional open the form on that route (the links from the pages)', async ({ page }) => {
+    for (const k of ['recruitment', 'training', 'professional']) { await page.goto(`/contact?topic=${k}`); const form = page.locator('form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form.getByLabel(/what is your enquiry about/i)).toHaveValue(k); }
   });
 });

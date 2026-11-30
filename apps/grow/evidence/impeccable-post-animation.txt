@@ -1,0 +1,50 @@
+
+/ @1440: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/about @1440: configured 0, raw 0
+
+/careers @1440: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/training @1440: configured 0, raw 0
+
+/team @1440: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/partnerships @1440: configured 0, raw 0
+
+/staff @1440: configured 0, raw 0
+
+/our-services @1440: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/contact @1440: configured 0, raw 0
+
+/privacy @1440: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/ @390: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/about @390: configured 0, raw 0
+
+/careers @390: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/training @390: configured 0, raw 0
+
+/team @390: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/partnerships @390: configured 0, raw 0
+
+/staff @390: configured 0, raw 0
+
+/our-services @390: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body
+
+/contact @390: configured 0, raw 0
+
+/privacy @390: configured 1, raw 1
+  warning cream-palette | A warm cream or beige page background has become the default "tasteful" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not t | body

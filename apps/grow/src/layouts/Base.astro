@@ -10,6 +10,7 @@ import { SITE_KEY } from '../site.mjs';
 import '../styles/site.css';
 // Preload the faces used above the fold so text doesn't reflow when they arrive (layout shift).
 import baskervville400 from '@fontsource/baskervville/files/baskervville-latin-400-normal.woff2?url';
+import baskervville400i from '@fontsource/baskervville/files/baskervville-latin-400-italic.woff2?url';
 import libre400 from '@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2?url';
 import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
 import spectral500 from '@fontsource/spectral/files/spectral-latin-500-normal.woff2?url';
@@ -19,7 +20,7 @@ const { path, title, description, noindex = false, jsonLd = [], spine = false } 
 // What the page-length plant needs to know about each business (the drawing only; names and links are plain HTML).
 const spineServices = JSON.stringify(SERVICES.map((s) => ({ key: s.key, motif: s.motif, ink: s.palette.ink, ink2: s.palette.ink2, wash: s.palette.wash })));
 const site = getSite(SITE_KEY);
-const nav: [string, string][] = [['/about', 'About'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
+const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
 const here = path.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
@@ -29,7 +30,7 @@ const here = path.replace(/\/$/, '') || '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f0e2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {[baskervville400, libre400, spectral400, spectral500, spectral400i].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    {[baskervville400, baskervville400i, libre400, spectral400, spectral500, spectral400i].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
@@ -50,17 +51,28 @@ const here = path.replace(/\/$/, '') || '/';
           <p class="small"><ContactLink path="grow.email" kind="mail" /></p>
           <p class="small"><ContactLink path="grow.phone" kind="tel" /></p>
         </section>
+        <section aria-labelledby="foot-work">
+          <h2 id="foot-work" class="foot-h">Work with us</h2>
+          <ul>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/training">Training and development</a></li>
+            <li><a href="/team">Meet the management team</a></li>
+            <li><a href="/staff">For existing staff</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="foot-org">
+          <h2 id="foot-org" class="foot-h">The organisation</h2>
+          <ul>
+            <li><a href="/about">About Grow Childcare</a></li>
+            <li><a href="/partnerships">Professional partnerships</a></li>
+            <li><a href="/contact">Contact us</a></li>
+            <li><a href="/privacy">Privacy notice (draft placeholder)</a></li>
+          </ul>
+        </section>
         <section aria-labelledby="foot-services">
           <h2 id="foot-services" class="foot-h">Our services</h2>
           <ul class="foot-biz">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
           <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
-        </section>
-        <section aria-labelledby="foot-info">
-          <h2 id="foot-info" class="foot-h">Information</h2>
-          <ul>
-            <li><a href="/privacy">Privacy notice (draft placeholder)</a></li>
-            <li><a href="/contact">Contact us</a></li>
-          </ul>
         </section>
       </div>
       <p class="small legal">Private prototype. Not for publication. Company details, registrations and policies are still to be confirmed.</p>

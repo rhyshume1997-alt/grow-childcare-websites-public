@@ -4,27 +4,45 @@ import Fact from '@grow/facts/Fact.astro';
 import HeroPlant from '../components/HeroPlant.astro';
 import CrossLink from '../components/CrossLink.astro';
 import ServiceList from '../components/ServiceList.astro';
-import AboutGlance from '../components/AboutGlance.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { SERVICES, SHARED_VALUES } from '../data/services.mjs';
+import { enquiryHref } from '../data/enquiry.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
 const site = getSite(SITE_KEY);
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
+const [first, second] = SERVICES;
+const work = [
+  ['Careers', 'What working in childcare with us is like, and how to ask about roles.', '/careers'],
+  ['Training and development', 'How we approach learning at work, and where to ask a question.', '/training'],
+  ['Meet the management team', 'The people who lead Grow Childcare.', '/team'],
+];
+const roman = ['i', 'ii', 'iii'];
 ---
-<Base spine path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+<Base spine path="/" title="Grow Childcare | Growing with families" description="Grow Childcare is the organisation behind Clarkston After School Service and Wedding Crèche Scotland. Careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
   <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
     <div class="wrap hero-stack">
       <div class="hero-copy">
         <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
-        <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
-        <ul class="routes" aria-label="Choose a service">
-          {SERVICES.map((s, i) => (
-            <li><CrossLink s={s} class={`btn${i === 0 ? '' : ' btn--ghost'}`} data-svc={s.key}><span>{s.label}</span>
-              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink></li>
-          ))}
+        <p class="lede">Grow Childcare is the organisation behind {first.name} and {second.name}. <span class="draft">Draft</span></p>
+      </div>
+      <div class="hero-routes">
+        <ul class="work-routes" aria-label="Working with Grow Childcare">
+          <li><a class="btn" href="/careers"><span>Careers at Grow</span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+          <li><a class="btn btn--ghost" href={enquiryHref('professional')}><span>Professional enquiries</span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
         </ul>
+        <div class="family-routes">
+          <p id="family-routes-h">Looking for childcare for your family?</p>
+          <ul class="routes" aria-labelledby="family-routes-h">
+            {SERVICES.map((s) => (
+              <li><CrossLink s={s} class="route-link" data-svc={s.key}><span>{s.label}</span>
+                <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink></li>
+            ))}
+          </ul>
+        </div>
       </div>
       <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
     </div>
@@ -33,22 +51,36 @@ const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
   <section class="services-head" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="services-h">Our services</h2>
-        <p>Each service has its own website, so you can go straight to the one you need.</p>
+        <h2 id="services-h">One organisation, two services</h2>
+        <p>We began providing childcare in <Fact path="grow.established" />, and we now run two services, each with its own website for families.</p>
       </div>
     </div>
   </section>
   <ServiceList />
 
-  <section class="tone-eucalyptus" aria-labelledby="about-h">
-    <div class="wrap split">
+  <section class="tone-eucalyptus" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="work-h">Work with us</h2><p>For people who work with us, or would like to. <span class="draft">Draft</span></p></div>
+      <ol class="plates plates--three">
+        {work.map(([t, x, href], i) => (
+          <li class="plate"><span class="plate-no" aria-hidden="true">{roman[i]}.</span><h3><a href={href}>{t}</a></h3><p>{x}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="pro-h">
+    <div class="wrap two-up">
       <div class="prose">
-        <h2 id="about-h">About Grow</h2>
-        <p>Grow Childcare is the name behind our childcare services. <span class="draft">Draft</span></p>
-        <p>We keep things simple. Tell us what you need and we'll point you to the right people.</p>
-        <p><a href="/about">Read more about Grow</a></p>
+        <h2 id="pro-h">Professional partnerships</h2>
+        <p>For schools, childcare professionals, potential partners and organisations who would like to contact us. <span class="draft">Draft</span></p>
+        <p><a href="/partnerships">Professional partnerships</a></p>
       </div>
-      <AboutGlance />
+      <div class="prose">
+        <h2>For existing staff</h2>
+        <p>Signposts to the resources you already use. This is not a staff portal. <span class="draft">Draft</span></p>
+        <p><a href="/staff">For existing staff</a></p>
+      </div>
     </div>
   </section>
 

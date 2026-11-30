@@ -78,3 +78,15 @@ I inspected the original Grow typography, then made a private comparison on the 
 - These are the owner's proposed words, not client approved. **Safety, professionalism and experience read as claims**: registration, qualifications, insurance and professional standing must be verified before publication. The page says so visibly ("Proposed wording") and names none of those credentials. A screen reader gets the same words in a plain-text description marked as proposed.
 
 Update: the words now sit inside the leaves themselves (one thing, not words on stems). The wording and the verification note are unchanged.
+
+---
+
+## Revision 7 copy (organisation, careers, training, team, partnerships, staff)
+
+All new wording is DRAFT and carries a visible Draft flag. It states nothing the client has not supplied:
+- **From the register (flagged unverified):** began providing childcare in 2014; the one-line history. Everything else about the history is to come.
+- **Not stated anywhere:** vacancies, pay, hours, qualifications, benefits, training courses, accreditations, registrations, partnerships, names or biographies of the team, or whether the services are separate companies or branches. Where a page would normally say these things it says they are to be supplied.
+- **Careers plates** say what the page will cover and invite questions. They make no claim about the work, support or progression. The client should read them aloud and replace them with her own account of working at Grow, in her own words.
+- **Training** says plainly that no courses, qualifications or accreditations are listed until they are confirmed.
+- **Professional enquiry recipient** (office administration) is proposed: the brief did not name one.
+- Private discovery notes and original client documents are not in this repository, so nothing here is quoted from them.

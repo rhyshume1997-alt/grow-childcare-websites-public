@@ -107,6 +107,3 @@ export const SERVICES = RAW.map((s, index) => {
     photo: null, // approved photography path goes here once supplied. null renders a clearly marked placeholder.
   };
 });
-
-export const ROUTE_OPTIONS = [['grow-general', 'A general question'], ...SERVICES.map((s) => [s.routeKey, s.label])];
-export const NUDGES = Object.fromEntries(SERVICES.map((s) => [s.routeKey, { text: s.enquiryNudge, href: s.href, linkLabel: s.linkLabel }]));

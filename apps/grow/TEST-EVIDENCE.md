@@ -153,3 +153,20 @@ Not done (people-only): Chrome overlay review, screen readers, a real phone, Fir
 Evidence: first-screen and full-page screenshots, hero growth frames, scroll recordings, `links-check.json` (nine links: hero name, branch label and button for each business, with the preview destinations; the external preview requests are stubbed offline, so nothing was opened).
 
 Not done (people-only): the preview websites were not opened from here (they need a sign-in), Chrome overlay review, screen readers, a real phone, Firefox and Safari, field INP. A production build is blocked by design until CASS is verified.
+
+---
+
+## Revision 7: Grow as the organisation
+
+| Check | Result |
+|---|---|
+| Unit tests, copy lint, SEO check, Impeccable safety | 31 of 31, 17 of 17 |
+| Shared e2e (five viewports, axe, one h1, no sideways scroll; now covers all ten pages from the sitemap) | 120 of 120 |
+| Grow app tests | 224 of 224. New: every page has one h1, the five-link header and the permanent footer navigation (sections and both businesses); hero adds exactly two buttons and keeps the family links; home order; About history flagged and no legal structure claimed; careers with no vacancy shows an expression of interest and invents nothing (no pay, benefit or qualification); the vacancy layout (approved with a named source only, optional fields only when supplied, escaped); training offers no course or accreditation; four team profiles with nothing invented; partnerships names no partner; staff page has no form, sign-in or upload; four enquiry routes simulate to office administration, HR, HR and office administration and send nothing; `?topic=` opens each route; the occlusion check also runs on Careers and Team |
+| Impeccable CLI gate | 60 of 60 page-viewport checks pass (ten pages, five viewports); only the documented `cream-palette` exception. Detector only; critique and audit skills not run |
+| Impeccable detector after the animation (CDP, hydrated, plant finished, stem fully grown, 1440 and 390, ten pages) | only `cream-palette` (`evidence/impeccable-post-animation.txt`) |
+| Occlusion audit (every letter hit-tested, finished state, 1440 and 390, ten pages) | 0 items (`evidence/occlusion-audit.txt`) |
+| Type audit | contrast 0, leading 0, measure 0 (`evidence/type-audit.txt`) |
+| Lighthouse 13.6.0 (lab) | see `evidence/lighthouse/summary.json` |
+
+Evidence: first-screen shots and full-page screenshots of every page at 1440 and 390 (`evidence/screenshots/page-<page>-desktop-1440.jpg` and `page-<page>-mobile-390.jpg`), the scroll recording and the link check (`evidence/recordings/`, `evidence/links-check.json`). Not done (people-only): screen readers, a real phone, Firefox and Safari, and the preview websites themselves (sign-in needed).

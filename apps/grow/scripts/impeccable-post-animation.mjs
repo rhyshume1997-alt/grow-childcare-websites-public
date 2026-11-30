@@ -14,7 +14,7 @@ await new Promise((r) => setTimeout(r, 700));
 const BIN = path.join(repo, 'node_modules/.bin/impeccable'), PORT = 9333;
 const detect = (extra) => { const r = spawnSync(BIN, ['detect', '--json', '--cdp', String(PORT), ...extra], { encoding: 'utf8', cwd: repo, timeout: 180000 }); let j = []; try { j = JSON.parse(r.stdout); } catch { return { error: (r.stderr || r.stdout).slice(0, 400) }; } const f = (Array.isArray(j) ? j : (j.findings ?? j.results ?? [])).flatMap((x) => (Array.isArray(x.findings) ? x.findings : [x])); return { findings: f }; };
 const rows = [];
-const pages = (process.argv[2] ? process.argv[2].split(',') : ['/', '/about', '/our-services', '/contact', '/privacy']);
+const pages = (process.argv[2] ? process.argv[2].split(',') : ['/', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy']);
 for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of pages) {
   const browser = await chromium.launch({ args: [`--remote-debugging-port=${PORT}`] });
   const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage();

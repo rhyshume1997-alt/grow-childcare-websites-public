@@ -56,7 +56,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const server = spawn('node', [path.join(repo, 'packages/testing/scripts/static-server.mjs'), path.join(repo, 'apps/grow/dist'), '4306'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 700));
   const browser = await chromium.launch(); let all = 0;
-  for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of (process.argv[2] ? process.argv[2].split(',') : ['/', '/about', '/our-services', '/contact', '/privacy'])) {
+  for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of (process.argv[2] ? process.argv[2].split(',') : ['/', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'])) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage();
     await page.goto('http://127.0.0.1:4306' + route); await page.waitForSelector('html.spine-on', { timeout: 3000 }).catch(() => {});
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 15000 });

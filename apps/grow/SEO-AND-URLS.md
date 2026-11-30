@@ -40,3 +40,6 @@ All titles and descriptions are unique (`pnpm check:seo`). The brand name stays 
 ## Not available yet
 
 Search Console data, keyword rankings for Grow's wedding terms, `www`/`http` behaviour, Core Web Vitals field data. Keyword Planner figures are bands in `facts/seo-research/keywords.csv` and I haven't turned them into numbers.
+
+## Revision 7 (organisation and recruitment): added URLs
+New URLs, none with an existing equivalent, so nothing needs redirecting: `/careers`, `/training`, `/team`, `/partnerships`, `/staff`. All ten pages are in the preview sitemap (which is `noindex` and disallowed in `robots.txt` in previews). Titles and descriptions are set per page. JSON-LD is unchanged and limited to verified properties: no job postings (there are no approved vacancies), no sub-organisations and no credentials. Add `JobPosting` markup only when a vacancy is approved. The home title and description now describe the organisation and its careers, training and professional routes.

@@ -187,6 +187,34 @@ The owner's Impeccable Chrome overlay sees the hydrated page after the animation
 - **Stem and branch ends over label text (fixed).** Branch ends stopped on the label's arrow (desktop) and first letter (mobile); they now stop short with a smaller tip leaf.
 - **Hero names over the drawing (intentional).** The two business names are real links set at the branch ends, over the plate by design. No word leaf overlaps a name (tested).
 - **Page-length stem over the page (intentional).** It sits above content by design but is pointer-transparent and never over text (tested for headings, paragraphs, buttons, labels and picture windows).
-- **"Childcare" in the header at 390 (false positive).** The brand's second word is visually hidden on narrow screens (1px, clipped) and stays in the link's accessible name. The hit-test sees its unclipped text box. Evidence: its rendered box is 1px; it is excluded in the test with that reason.
+- **"Childcare" in the header at 390 (false positive).** (Resolved) The brand second word was visually hidden on narrow screens and the hit-test saw its unclipped box. With the navigation now on its own row on narrow screens there is room to show the word at every width, so there is nothing left to excuse and the test has no exclusion.
 - **Cramped padding, hairline border with wide shadow, side-tab accent border.** Padding on flags and chips was raised to 0.3em earlier. Grow's stylesheet contains no `box-shadow` and no left or right accent borders (`grep` finds none), so the shadow and side-tab rules have nothing to match.
 - **cream-palette (documented exception)** in `EXCEPTIONS.md`, unchanged.
+
+---
+
+## Revision 7: Grow as the organisation (recruitment and professional site)
+
+The client has revised Grow's purpose. Grow now represents the wider organisation and serves prospective staff, existing staff and childcare professionals. Clarkston After School Service and Wedding Crèche Scotland remain the customer-focused websites. The dark botanical identity, type and the animated plant are unchanged.
+
+**Structure.** Home, About (the organisation), Careers, Training and development, Meet the management team, Professional partnerships, For existing staff, Our services (the two customer websites), Contact, Privacy. The header carries five links (About, Careers, Training, Our services, Contact; on narrow screens they take their own row under the name). The footer is the permanent navigation to every section and to both businesses.
+
+**Hero.** "Growing with families." stays, with the plant: central stem, two branches, value words inside the leaves, the two business names as links. Two clear routes are added without crowding: two buttons ("Careers at Grow", "Professional enquiries") directly under the headline, and the family links ("Looking for childcare for your family?") reduced to a quiet line of text links. On desktop the whole plant, roots included, is still in the first screen at 1440 by 900. On phones the plant follows the headline and both business names and the branches are in the first screen; the buttons and family links follow the plant.
+
+**Home order.** Hero, then one editorial introduction ("One organisation, two services") which explains the relationship and leads straight into the two business bands where the page-length stem runs, then Work with us (careers, training, the management team), professional partnerships and existing staff, then the enquiry form. The page-length stem still starts under the hero plant's roots and still ends at the two businesses.
+
+**Organisation (About).** Where we started (2014 and the history sentence, both from the register and flagged unverified), how the pieces fit together (Grow Childcare is the organisation behind both services, each with its own website, links to both) and who the site is for. Whether the services are separate companies or branches is not known, so the page says it is still to be confirmed and does not claim a structure. Company details show the register's flagged values, with the legal entity marked missing.
+
+**Careers.** Four editorial plates (working within childcare, career development, the working environment, staff training), then Available roles, then Recruitment enquiries. Vacancies are an editable layout: `VACANCIES` in `src/data/careers.mjs`, rendered by `lib/vacancies.mjs`. An entry shows only if `approved` is true and `source` names who approved it and when; salary, hours and closing date show only if supplied. With none approved (today) the page offers a general expression of interest and says no vacancies are listed. Nothing states a salary, qualification, benefit or vacancy.
+
+**Training.** An approach section with no courses, qualifications or accreditations, a visible list of what the team still needs to supply, and a route to HR.
+
+**Management team.** Editable profiles for director, HR and training, office administration and finance (`src/data/team.mjs`): name, biography, approved photograph and alt text, each with its own placeholder until supplied.
+
+**Partnerships.** Schools, childcare professionals, potential partners, other organisations; factual, no partners named, one professional-enquiry route.
+
+**Existing staff.** `src/data/staff.mjs` lists approved existing resources only. None are supplied, so the page says so. No portal, sign-in, documents, training platform or HR system, and the page says it is not a staff portal.
+
+**Enquiries.** Four selectable routes plus the two businesses: general (office administration), recruitment and training (HR), professional (office administration, proposed because the brief named no recipient). Recipients are configured in one place (`src/data/enquiry.mjs`, with `GROW_INBOX_OFFICE` and `GROW_INBOX_HR` for the addresses, `null` until supplied). Sending is simulated: the form only says which team it would go to. The form takes no CV, file or sensitive detail. Pages link to a route with `/contact?topic=<route>#enquire`.
+
+Revision 7 note: the Baskervville italic face is now preloaded with the other fonts. Without it the large italic numerals on the careers page swapped late on phones and caused a layout shift of 0.001; with the preload every page measures 0.

@@ -31,7 +31,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/abou
       if (ratio < (large ? 3 : 4.5)) res.contrast.push(`${ratio.toFixed(2)}:1 ${size}px ${label(e)}`);
       else if (ratio < 7 && size < 14) res.contrast.push(`(AA only) ${ratio.toFixed(2)}:1 ${size}px ${label(e)}`);
       const lh = parseFloat(cs.lineHeight) / size, lines = Math.round(e.getBoundingClientRect().height / (parseFloat(cs.lineHeight) || size * 1.2));
-      if (isFinite(lh) && lines >= 2 && lh < (/^h[1-3]$/i.test(e.tagName) ? (size >= 28 ? 1.12 : 1.3) : 1.4)) res.leading.push(`${lh.toFixed(2)} (${lines} lines, ${size}px) ${label(e)}`);
+      if (isFinite(lh) && lines >= 2 && lh < (/^h[1-3]$/i.test(e.closest('h1,h2,h3')?.tagName ?? '') ? (size >= 28 ? 1.12 : 1.3) : 1.4)) res.leading.push(`${lh.toFixed(2)} (${lines} lines, ${size}px) ${label(e)}`);
       if (lines >= 2 && /^(p|li|div|span|a)$/i.test(e.tagName)) { const cpl = own.length / lines; if (cpl > 66) res.measure.push(`${Math.round(cpl)} chars/line ${label(e)}`); }
       const hasBox = (parse(cs.backgroundColor)?.a > 0 || parseFloat(cs.borderTopWidth) > 0) && cs.display !== 'inline';
       if (hasBox) { const pv = Math.min(parseFloat(cs.paddingTop), parseFloat(cs.paddingBottom)), ph = Math.min(parseFloat(cs.paddingLeft), parseFloat(cs.paddingRight)); if (pv < size * 0.3 || ph < size * 0.5) res.padding.push(`pad ${pv.toFixed(1)}/${ph.toFixed(1)}px at ${size}px ${label(e)}`); }

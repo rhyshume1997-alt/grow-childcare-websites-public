@@ -16,11 +16,13 @@ const browser = await chromium.launch();
 const jpeg = (src, dst) => spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-q:v', '5', dst]);
 try {
   // 1. full-page screenshots of the finished composition
-  for (const [name, w, h, route] of [['home-desktop-1440', 1440, 900, '/'], ['home-mobile-390', 390, 844, '/'], ['home-mobile-360', 360, 800, '/'], ['home-tablet-768', 768, 1024, '/'], ['our-services-desktop-1440', 1440, 900, '/our-services'], ['our-services-mobile-390', 390, 844, '/our-services']]) {
+  const PAGES = [['home', '/'], ['about', '/about'], ['careers', '/careers'], ['training', '/training'], ['team', '/team'], ['partnerships', '/partnerships'], ['staff', '/staff'], ['our-services', '/our-services'], ['contact', '/contact'], ['privacy', '/privacy']];
+  const SHOTS = [...PAGES.flatMap(([n, r]) => [[`${n}-desktop-1440`, 1440, 900, r], [`${n}-mobile-390`, 390, 844, r]]), ['home-mobile-360', 360, 800, '/'], ['home-tablet-768', 768, 1024, '/']];
+  for (const [name, w, h, route] of SHOTS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
-    const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on'); await page.waitForTimeout(300);
+    const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on', { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(300);
     const png = path.join(tmp, name + '.png'); await page.screenshot({ path: png, fullPage: true });
-    jpeg(png, path.join(shots, 'spine-' + name + '.jpg')); await ctx.close();
+    jpeg(png, path.join(shots, 'page-' + name + '.jpg')); await ctx.close();
   }
   // 1b. the opening screen only (what a visitor sees without scrolling), finished and under reduced motion
   for (const [name, w, h] of [['hero-first-screen-desktop-1440x900', 1440, 900], ['hero-first-screen-mobile-390x844', 390, 844], ['hero-first-screen-mobile-360x800', 360, 800], ['hero-first-screen-laptop-1100x800', 1100, 800]]) {
@@ -67,7 +69,7 @@ try {
       const el = page.locator(sel).first(); const href = await el.getAttribute('href');
       await el.focus(); const focused = await el.evaluate((e) => e === document.activeElement);
       let tabbable = false; await page.evaluate(() => document.body.focus());
-      for (let i = 0; i < 40 && !tabbable; i++) { await page.keyboard.press('Tab'); tabbable = await el.evaluate((e) => e === document.activeElement); }
+      for (let i = 0; i < 150 && !tabbable; i++) { await page.keyboard.press('Tab'); tabbable = await el.evaluate((e) => e === document.activeElement); }
       const role = await el.evaluate((e) => e.tagName.toLowerCase()); await el.scrollIntoViewIfNeeded(); await el.click(); await page.waitForTimeout(500);
       rows.push({ service: key, link: kind, href, role, focusable: focused, reachedByTab: tabbable, afterClickUrl: page.url(), unconfirmedMarked: kind !== 'button' && key === 'wedding' ? await page.goBack().then(() => page.locator(kind === 'hero-name' ? '.hero-label[data-svc="wedding"]:visible .draft' : '.branch-link[data-svc="wedding"] .draft').count()).catch(() => -1) : null });
     }
