@@ -1,17 +1,19 @@
 {
- "_how": "The sister sites. href is the protected preview address until a verified domain exists. Change it here when a domain is confirmed. Null means the address has not been supplied, and the page shows no link.",
+ "_how": "The sister sites. href is the protected preview address (behind Vercel Authentication, so it opens only for signed in team members). Replace each with the verified domain before launch, and delete preview. Null means no address has been supplied, and the page shows no link.",
  "sites": [
   {
    "key": "grow",
    "name": "Grow Childcare",
-   "href": null,
-   "factPath": "local.family.grow"
+   "href": "https://gcw-grow-preview.vercel.app",
+   "factPath": "local.family.grow",
+   "preview": true
   },
   {
    "key": "wedding-creche",
    "name": "Wedding Crèche Scotland",
-   "href": null,
-   "factPath": "local.family.wedding"
+   "href": "https://gcw-wedding-preview.vercel.app",
+   "factPath": "local.family.wedding",
+   "preview": true
   }
  ]
 }

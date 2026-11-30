@@ -26,7 +26,7 @@ Last run 2026-11-30 on `cass/creative-revision`. This is the client feedback rev
 - **Pricing:** the table has current and revised (from January 2027) columns and 10 amount cells, all marked as missing, with no pound sign anywhere. Unit tests check that none of the amounts is committed.
 - **Managers:** six profiles, role shown, nothing shown without an approver (unit test and build check).
 - **Enquiries:** three signposted routes (general, a service, working with us) and the Famly link are present.
-- **Design audit (own script, five pages, 1440 and 390 wide, every expander open):** 0 occluded text hits, 0 cramped padding, 0 side-tab accent borders, 0 hairline borders with a wide shadow.
+- **Design audit (`evidence/design-audit.mjs`, hydrated pages, five pages at 1440 and 390, in three states: as loaded with accordions closed, accordions open, and a badge turned over):** 0 occluded text hits, 0 cramped padding, 0 side-tab accent borders, 0 hairline borders with a wide shadow, in all 22 checks. This is not the Impeccable extension itself, which cannot be run here. The first run of this audit in the closed state found 715 hits, all closed accordion content, which led to the fix described in DESIGN-NOTES.md. Results: `evidence/results/design-audit.json`.
 
 ## What the CASS end to end tests prove
 

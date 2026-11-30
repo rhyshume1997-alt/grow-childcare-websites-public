@@ -14,6 +14,7 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `screenshots/state-no-javascript-managers-*.png` | The managers section with JavaScript off: the rail is hidden and the contact list carries everything |
 | `screenshots/section-<name>-<width>.png` | The home page sections at 390 and 1440: Services we cover, the school day journey, What we offer, Life at CASS (placeholders), Parent information, Part of the Grow family, the footer |
 | `results/gates-summary.txt` | Output of every gate in the final run |
+| `results/design-audit.json` | The four overlay findings (occluded text, cramped padding, side-tab border, hairline with wide shadow) measured on the hydrated pages at 1440 and 390 in three states: as loaded, accordions open, badge turned over. Made by `design-audit.mjs` |
 | `results/e2e-cass.json` | Playwright results for the CASS tests (copied by hand from `reports/cass-e2e/results.json`) |
 | `results/impeccable-gate.json` | Impeccable detector results per page and viewport |
 | `results/performance-<width>.json` | Lab layout shift, paint time and transfer size |

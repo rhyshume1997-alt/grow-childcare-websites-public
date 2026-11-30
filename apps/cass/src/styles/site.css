@@ -197,6 +197,10 @@ h3 { font-weight: 500; letter-spacing: -0.003em; font-size: 1.4rem; line-height:
   .service > summary { grid-template-columns: minmax(0, 1fr); row-gap: 0.1rem; }
   .s-toggle { grid-column: 1; grid-row: auto; margin-top: 0.35rem; min-height: 2.75rem; }
 }
+/* A closed accordion renders nothing. The browser already hides closed content, but it still reports a real size and position for it
+   (it is laid out under the rows that follow), so a layout checker sees every closed answer as text covered by the next row. Taking the
+   content out of rendering makes the page what the visitor sees. It stays in the HTML, and a deep link or the open button reveals it. */
+details:not([open]) > :not(summary) { display: none; }
 /* Open and close animation: a progressive enhancement. Without interpolate-size support it simply opens at once. */
 .service::details-content { overflow: clip; contain: layout; }
 .service:not([open])::details-content { block-size: 0; }

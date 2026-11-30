@@ -127,18 +127,19 @@ Reported: the staff lanyards lag and will not swipe reliably on a phone. Measure
 
 Each frame is a `Photo.astro` figure driven by `src/data/photos.json`. A frame is a marked placeholder (with a `brief` for the photograph to take) until it has a file, alt text, caption and approver, and the build throws if a photograph is marked as showing children. No stock photographs, and none are supplied yet. See `CONTENT-GUIDE.md`.
 
-## Design check findings (final refinement)
+## Design check findings
 
-The owner's four findings were reproduced with an audit script run on the built pages (1440, 390 and 320 wide, every expander open), then fixed at the cause rather than hidden:
+The owner's Impeccable overlay reported, on the preview: "text occluded by an overlapping element" about 60 times, "cramped padding" 6 times, one "hairline border with wide shadow", one "side-tab accent border", and `cream-palette`. The overlay is a Chrome extension and cannot be run here, so `evidence/design-audit.mjs` reproduces the four layout findings on the real pages in Chromium. It runs on the hydrated page at 1440 and 390 in three states (as loaded, every accordion open, a staff badge turned over) and writes `evidence/results/design-audit.json`. Each finding was investigated separately:
 
-| Finding | Cause | Fix |
+| Finding | Verdict | Cause and fix |
 |---|---|---|
-| About 50 "text occluded" hits | The turned over staff badge kept its inactive face in the page, and the drawn copy of Email, Call and Turn back stayed under the real links | The inactive face is hidden after the flip finishes (a delayed `visibility`), and the drawn copy is hidden once the real links layer is showing. Mid turn frames still overlap by design: that is the flip |
-| Cramped padding on 6 elements | Badge footer, toggle labels, mobile nav, tiny chips | Padding raised on each |
-| Side tab accent border | A 3px terracotta rule on the left of the open directory panel | Removed |
-| Hairline border with a wide shadow | The finder card | Removed with the finder |
+| Text occluded, about 60 | **Genuine, fixed** (two causes) | 1) Closed accordions. A closed `<details>` hides its content, but the browser still laid it out and reported a real size and position, under the rows that follow, so every closed answer looked like text covered by the next row (7 rows with about 8 text items each is about the 60 the owner saw). Fix: `details:not([open]) > :not(summary) { display: none }`. The content is still in the HTML, deep links and the open button reveal it. 2) The staff badge. The face turned away stayed in the page, and the drawn copy of Email, Call and Turn back stayed under the real links. Fix: the inactive face is hidden when the flip ends (a delayed `visibility`), and the drawn copy is hidden once the real links show. Frames in the middle of a turn still overlap, because that is the flip. They last 0.7 seconds and are intentional |
+| Cramped padding, 6 | **Genuine, fixed** | Badge footer, toggle labels, mobile nav, small chips and the step numbers had less padding than their text size warrants. Padding raised on each |
+| Side-tab accent border | **Genuine, fixed** | A 3px terracotta rule on the left of the open directory panel. Removed |
+| Hairline border with a wide shadow | **Genuine, fixed** | The old finder card. Removed with the finder |
+| `cream-palette` | **Intentional, not changed** | The page ground is the owner's own linen colour `#F5F1E7`. Changing it is the owner's call |
 
-Left as they are, and why: see TEST-EVIDENCE.md under outstanding design findings.
+Result: 0 occluded, 0 cramped, 0 side-tab and 0 hairline-with-shadow in all 22 checks (five pages at two widths, three states on the home page).
 
 ## Motion budget
 

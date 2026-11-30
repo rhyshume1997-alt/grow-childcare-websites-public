@@ -18,7 +18,7 @@ impeccable safety: 17/17 checks pass
   expected 518, unexpected 0, flaky 0, skipped 512 (by design: each spec runs only in the projects it applies to)
 == pnpm gate:impeccable (CASS part in impeccable-gate.json)
 impeccable gate: 65/65 page-viewport checks pass (35 CASS, 30 Grow)
-== design audit (own script, five pages at 1440 and 390, every expander open)
-occluded text hits: 0 | cramped padding: 0 | side-tab accent border: 0 | hairline border with wide shadow: 0
+== node apps/cass/evidence/design-audit.mjs (hydrated pages, five pages at 1440 and 390; as loaded, accordions open, badge turned over)
+totals {"occluded":0,"cramped":0,"sideTab":0,"hairlineShadow":0} checks 22
 == pnpm check:ownership origin/main
 only apps/cass/** changed
