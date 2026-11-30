@@ -195,7 +195,8 @@ test.describe('text size, orientation and the home form', () => {
       await page.setViewportSize({ width: w, height: 800 });
       for (const p of ['/', '/our-services', '/contact-us', '/prices', '/holiday-club']) {
         await page.goto(p);
-        await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        // Set through the CSSOM, because a Content Security Policy refuses an injected style tag.
+        await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
         await page.waitForTimeout(150);
         await noOverflow(page, `${p} at ${w}px, 200% text`);
       }
