@@ -65,7 +65,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
 export async function drawDateCard(t: DateCardText): Promise<HTMLCanvasElement> {
   if (document.fonts) {
     await Promise.all([
-      document.fonts.load('120px "Pinyon Script"'),
+      document.fonts.load('120px "Petit Formal Script"'),
       document.fonts.load('40px "EB Garamond"'),
       document.fonts.load('italic 40px "EB Garamond"'),
     ]).catch(() => undefined);
@@ -91,7 +91,7 @@ export async function drawDateCard(t: DateCardText): Promise<HTMLCanvasElement> 
   centred(ctx, t.kicker, 420);
 
   ctx.fillStyle = INK;
-  ctx.font = '150px "Pinyon Script", "EB Garamond", serif';
+  ctx.font = '150px "Petit Formal Script", "EB Garamond", serif';
   centred(ctx, 'A date', 600);
   centred(ctx, 'to remember', 760);
 
@@ -119,8 +119,8 @@ export async function drawDateCard(t: DateCardText): Promise<HTMLCanvasElement> 
     for (const line of wrap(ctx, para, 860)) { centred(ctx, line, y); y += 46; }
   }
 
-  ctx.fillStyle = ROSE;
-  ctx.font = '64px "Pinyon Script", serif';
+  ctx.fillStyle = ROSE_INK; // the readable rose (6:1 on the paper), not the decorative one
+  ctx.font = '64px "Petit Formal Script", serif';
   centred(ctx, 'Wedding Crèche Scotland', H - 170);
   // prototype only: the picture can travel without the page, so it says so itself
   ctx.fillStyle = SOFT;

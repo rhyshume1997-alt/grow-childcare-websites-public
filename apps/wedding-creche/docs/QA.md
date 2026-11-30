@@ -552,6 +552,19 @@ New register requests: `welcome_from_lesley` and `activities` (`FACTS-NEEDED.md`
 
 New screenshots: `stationery-<menu|order-of-service|guestbook|order-of-the-day|a-date-to-remember>-<390|1440>.jpg`.
 
+## Update: a more readable script (30 November 2026)
+
+At Rhys's request, Pinyon Script is replaced with **Petit Formal Script**: free (SIL OFL), nearly upright, with a much larger x-height and more open letters. The comparison of seven free scripts is in `docs/typography/`.
+
+- **Where the script is used:** only for short display words (names, short headings, signatures). The home headline, the enquiry page headline and the Polaroid captions are now in EB Garamond.
+- **Sizes:** no script text is under 22px (the phone logo); everything else is 24px or more.
+- **Contrast:** every script element is at least 4.5:1 on its background at 1440 and 390. The downloadable card's sign-off now uses the readable rose.
+- **Checks:** all tests and gates are unchanged:
+  - unit 31/31; `pnpm check` clean; app tests 39 pass;
+  - Impeccable 25/25, with only `cream-palette`;
+  - shared e2e (including axe contrast) 30/40 against `main`, and 40/40 with the lead's fix;
+  - form widths pass; Wedding files only.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.

@@ -3,8 +3,11 @@
    Colours, type and shadows come from the tokens below; components never invent their own. */
 
 @font-face {
-  font-family: "Pinyon Script";
-  src: url("/fonts/pinyon-script-400.woff2") format("woff2");
+  /* Petit Formal Script (owner request, 30 Nov): nearly upright, a large x-height and open letters, so it reads
+     easily. It sets wide, so it's scaled to 82% here and the layouts built for the old script still fit. */
+  font-family: "Petit Formal Script";
+  src: url("/fonts/petit-formal-script-400.woff2") format("woff2");
+  size-adjust: 82%;
   font-weight: 400;
   font-style: normal;
   font-display: swap; /* the fallback is Georgia, not cursive, so a brief serif flash is acceptable and keeps LCP fast */
@@ -53,7 +56,7 @@
   --focus: #493b35;
 
   /* Type: calligraphy for signature lines, an editorial serif pair for everything else */
-  --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
+  --script: "Petit Formal Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
   --display: "EB Garamond", Garamond, Georgia, serif;
   --text: "EB Garamond", Garamond, Georgia, serif;
 
@@ -1395,7 +1398,7 @@ select.input {
 .seat-feature[aria-selected="true"] { box-shadow: var(--lift-2), 0 0 0 1px var(--rose-ink); }
 .seat-feature[aria-selected="true"] .seat-hint::after { border-color: var(--rose-ink); color: var(--rose-ink); }
 
-/* Pinyon descenders need room above the next line of text (review H2) */
+/* Script descenders need room above the next line of text (review H2) */
 .board-title .script { margin-bottom: 0.35em; }
 .prose .section-title, .section-head .section-title { margin-bottom: 0.45em; }
 .section-head .section-title + .lede { margin-top: 0.4rem; }
@@ -1509,7 +1512,7 @@ select.input {
 
 /* ==========================================================================
    Visual revision (owner, 29 Nov 2026). Fonts and palette are proposals, not client approved.
-   Calligraphy (Pinyon Script) stays for signature lines and stationery details. Everything else
+   Calligraphy (now Petit Formal Script) stays for signature lines and stationery details. Everything else
    is EB Garamond: see docs/typography/README.md for the comparison that chose it.
    ========================================================================== */
 
@@ -1710,7 +1713,7 @@ textarea.input { display: block; }
 
 /* ==========================================================================
    Creative revision (owner brief, 29 Nov 2026). Proposals, not client approved.
-   Type: Pinyon Script for signature lines and stationery details, EB Garamond for everything else.
+   Type: the script (now Petit Formal Script) for signature lines and stationery details, EB Garamond for everything else.
    No tracked capitals and no heavy bold: labels are set in italic, like handwritten stationery notes.
    ========================================================================== */
 
@@ -2512,3 +2515,12 @@ html:not(.js) .tp-moment { cursor: default; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='32'%3E%3Crect y='31' width='8' height='1' fill='%23c99f8a' fill-opacity='.22'/%3E%3C/svg%3E"), var(--paper-grain);
   background-size: 8px 2rem, auto;
 }
+
+/* Readability (owner request, 30 Nov): the script is for short display words only (names, short headings,
+   signatures). Anything longer than a few words is set in the serif. */
+.welcome-text h1 {
+  font-family: var(--display); font-weight: 500; letter-spacing: -0.01em;
+  font-size: clamp(2.6rem, 1.9rem + 3vw, 4.4rem); line-height: 1.08; max-width: 12em;
+}
+.rsvp-page .form-head h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.2rem, 1.7rem + 2vw, 3.2rem); line-height: 1.1; }
+.print figcaption { font-family: var(--display); font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem); line-height: 1.35; padding-block: 0.6rem 0.7rem; }
