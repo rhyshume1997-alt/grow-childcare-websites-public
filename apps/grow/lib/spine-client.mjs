@@ -30,7 +30,8 @@ export function initSpine({ host, mount, services }) {
     svc.forEach((s) => { avoid.push(grow(s.body, 8), grow(s.frame, 16), grow(s.label, 6)); });
     const hostRect = host.getBoundingClientRect();
     const firstBodyX = svc[0] ? svc[0].body.x : 40;
-    return { mode: wide ? 'wide' : 'narrow', width: Math.round(hostRect.width), height: Math.round(hostRect.height), start, startWrap, sectionHead, services: svc, avoid, gutterX: Math.max(10, Math.round(firstBodyX - 34)) };
+    const art = startEl.querySelector('.hero-art'), artR = art ? rel(art) : null;
+    return { rootX: artR ? Math.round(artR.x + artR.w / 2) : undefined, mode: wide ? 'wide' : 'narrow', width: Math.round(hostRect.width), height: Math.round(hostRect.height), start, startWrap, sectionHead, services: svc, avoid, gutterX: Math.max(10, Math.round(firstBodyX - 34)) };
   }
 
   function build() {
@@ -115,7 +116,9 @@ export function initSpine({ host, mount, services }) {
   let timer = 0;
   const rebuild = () => {
     const keep = state.head;
+    const active = [...document.querySelectorAll('.is-active[data-svc]')].map((e) => e.getAttribute('data-svc'));
     build();
+    active.forEach((k) => mark(k, true)); // the new drawing keeps a highlight that was on when it was replaced
     if (reduced) apply(Infinity); else { state.drawn = state.data.stems.map(() => -1); apply(keep); kick(); }
   };
   const schedule = () => { clearTimeout(timer); timer = setTimeout(rebuild, 160); };
@@ -130,7 +133,7 @@ export function initSpine({ host, mount, services }) {
 
   // a link and its branch highlight each other (pointer and keyboard)
   const mark = (key, on) => { document.querySelectorAll(`[data-svc="${key}"]`).forEach((el) => el.classList.toggle('is-active', on)); };
-  document.querySelectorAll('.routes a[data-svc], .branch-link[data-svc]').forEach((el) => {
+  document.querySelectorAll('.routes a[data-svc], .branch-link[data-svc], .hero-label[data-svc]').forEach((el) => {
     const key = el.getAttribute('data-svc') ?? '';
     el.addEventListener('mouseenter', () => mark(key, true)); el.addEventListener('mouseleave', () => mark(key, false));
     el.addEventListener('focus', () => mark(key, true)); el.addEventListener('blur', () => mark(key, false));

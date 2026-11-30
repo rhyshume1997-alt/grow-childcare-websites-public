@@ -1,26 +1,26 @@
 [
  {
   "scrollPx": 0,
-  "grown": 0.49
+  "grown": 0.01
  },
  {
-  "scrollPx": 602,
-  "grown": 0.67
+  "scrollPx": 637,
+  "grown": 0.57
  },
  {
-  "scrollPx": 1203,
+  "scrollPx": 1273,
+  "grown": 0.99
+ },
+ {
+  "scrollPx": 1910,
   "grown": 1
  },
  {
-  "scrollPx": 1805,
+  "scrollPx": 2546,
   "grown": 1
  },
  {
-  "scrollPx": 2406,
-  "grown": 1
- },
- {
-  "scrollPx": 3008,
+  "scrollPx": 3183,
   "grown": 1
  }
 ]

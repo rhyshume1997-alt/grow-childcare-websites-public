@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
-import Plant from '../components/Plant.astro';
+import HeroPlant from '../components/HeroPlant.astro';
 import ServiceList from '../components/ServiceList.astro';
 import AboutGlance from '../components/AboutGlance.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { growth } from '../../lib/botanical.mjs';
-import { SERVICES } from '../data/services.mjs';
+import { SERVICES, SHARED_VALUES } from '../data/services.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
@@ -15,7 +14,7 @@ const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
 ---
 <Base spine path="/" title="Grow Childcare | Growing with families" description="Grow Childcare brings our childcare services together. Find after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
   <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
-    <div class="wrap hero-grid">
+    <div class="wrap hero-stack">
       <div class="hero-copy">
         <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
         <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
@@ -26,7 +25,7 @@ const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
           ))}
         </ul>
       </div>
-      <div class="hero-art"><Plant data={growth(SERVICES)} class="hero-plant" /></div>
+      <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
     </div>
   </section>
 

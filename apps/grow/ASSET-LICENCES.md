@@ -18,3 +18,6 @@ Record every font, image, icon, component (including 21st.dev and the lanyard) a
 
 ## Creative revision 3b
 No new assets, fonts or packages. The spine is drawn in code. The CASS and Wedding Crèche Scotland colours are proposals taken from the sister builders' notes, not licensed assets. Nothing paid.
+
+## Revision 5 (hero plant)
+No new assets, fonts or packages. The plant, roots and lettering are drawn in code; the annotations use the existing Spectral italic and Baskervville italic (OFL). Nothing paid.

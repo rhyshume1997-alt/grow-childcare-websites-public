@@ -94,19 +94,70 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .routes { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 25rem; }
 .routes .btn { width: 100%; }
 
-/* Hero: copy left, the growing plant right. On narrow screens the plant sits directly beneath the links. */
-.hero { padding-block: clamp(1.1rem, 3.5vw, 3rem) clamp(1.25rem, 4vw, 3.5rem); }
-.hero-grid { display: grid; gap: 0.6rem; align-items: center; }
-.hero-art { display: flex; justify-content: center; margin-top: 0.9rem; }
-.hero-plant { height: 16.5rem; width: auto; max-width: 100%; }
-/* With JavaScript the page-length plant (below) replaces this one. It keeps its space, so nothing shifts when the script runs. */
-.js .hero-art { visibility: hidden; } .spine-failed .hero-art { visibility: visible; }
-@media (max-width: 55.99rem) { .hero-art { display: none; } }
-@media (min-width: 56rem) {
-  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 3rem; min-height: 31rem; }
-  .hero-plant { height: auto; width: min(100%, 31rem); }
-  .hero-art { justify-content: flex-end; margin-top: 0; }
+/* Hero: the headline and the two service links, then ONE plant whose roots and stem are the shared values and whose two
+   branches end at the two businesses. Wide screens get a landscape plate, narrow screens a portrait one (both are drawn;
+   CSS shows one). The plant grows once, by CSS alone, and shows finished under reduced motion. */
+.hero { padding-block: clamp(1.1rem, 3vw, 2.2rem) clamp(0.75rem, 2vw, 1.25rem); }
+.hero-stack { display: grid; justify-items: center; gap: 0.35rem; text-align: center; }
+.hero-copy { max-width: 48rem; }
+.hero-copy .lede { margin-inline: auto; }
+.hero h1 .fact-flag { margin-inline: auto; }
+.hero .routes { display: grid; margin: 1.1rem auto 0; max-width: 25rem; }
+.hero-art { margin: 0.9rem 0 0; width: min(100%, 72.5rem); container-type: inline-size; }
+.hp { position: relative; }
+.hp--narrow { max-width: 32rem; margin-inline: auto; }
+.hp--wide { display: none; }
+.hp-svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #2c473a; }
+.hero-note { margin: 0.35rem auto 0; max-width: 40rem; font-size: 0.8125rem; line-height: 1.5; color: var(--sage); }
+.hero-note .draft { margin-right: 0.4rem; }
+@media (min-width: 64rem) {
+  .hero .routes { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; gap: 0.8rem; }
+  .hero .routes .btn { width: auto; }
+  .hp--wide { display: block; } .hp--narrow { display: none; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* line work */
+.hp-svg .hp-stem, .hp-svg .hp-hatch, .hp-svg .hp-leader { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hp-svg .hp-stem { stroke: var(--ink); stroke-width: 1.15; } .hp-svg .hp-twig { stroke-width: 0.85; }
+.hp-svg .hp-root .hp-stem { stroke-width: 0.8; }
+.hp-svg .hp-hatch { stroke: var(--ink-2); stroke-width: 0.55; }
+.hp-svg .lo { fill: var(--wash); stroke: var(--ink); stroke-width: 0.9; stroke-linejoin: round; }
+.hp-svg .lv { fill: none; stroke: var(--ink-2); stroke-width: 0.55; stroke-linecap: round; }
+.hp-svg .lh { fill: none; stroke: var(--ink-2); stroke-width: 0.45; stroke-linecap: round; }
+.hp-svg .hp-item { transform-box: fill-box; }
+.hp-svg .hp-leaf { transform-origin: 0% 50%; } .hp-svg .hp-bloom { transform-origin: 50% 50%; }
+.hp-svg .hp-leader { stroke: var(--sage); stroke-width: 0.6; opacity: 0.8; }
+.hp-svg .hp-note text { font-family: var(--text); font-style: italic; font-size: 17px; letter-spacing: 0.02em; fill: #e4e6d5; }
+.hp--narrow .hp-svg .hp-note text { font-size: 14.5px; }
+.hp-svg .hp-note[data-group="cass"] text { fill: #cfdcb4; }
+.hp-svg .hp-note[data-group="wedding"] text { fill: #ecd0c4; }
+.hp-svg .hp-g.is-active .hp-stem { stroke-width: 1.9; } .hp-svg .hp-g.is-active .hp-twig { stroke-width: 1.3; }
+
+/* the printed names: real links, at the end of each branch */
+.hero-label { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 0.25rem; left: var(--x); top: var(--y); color: var(--chalk); text-decoration: none; font-family: var(--head); font-style: italic; font-size: clamp(1.05rem, 2.15cqw, 1.55rem); line-height: 1.15; }
+.hero-label .hl-row { display: block; padding: 0.2rem 0.1rem 0.25rem; border-bottom: 1px solid var(--sage); }
+.hero-label .arrow { display: inline-block; width: 1em; height: 1em; margin-left: 0.4em; vertical-align: -0.12em; }
+.hero-label .draft { align-self: inherit; }
+.hero-label:focus-visible { outline: 2px solid var(--chalk); outline-offset: 4px; border-radius: 2px; }
+.hero-label.is-active .hl-row { border-bottom-color: var(--chalk); }
+@media (hover: hover) and (pointer: fine) { .hero-label:hover .hl-row { border-bottom-color: var(--chalk); } }
+.hp--wide .hero-label[data-side="left"] { transform: translate(calc(-100% - 1rem), -50%); align-items: flex-end; text-align: right; }
+.hp--wide .hero-label[data-side="right"] { transform: translate(1rem, -50%); align-items: flex-start; }
+.hp--wide .hero-label[data-side="centre"], .hp--narrow .hero-label { transform: translate(-50%, calc(-100% - 0.45rem)); align-items: center; text-align: center; width: max-content; max-width: 46%; }
+.hp--narrow .hero-label { font-size: clamp(1rem, 4.6cqw, 1.3rem); }
+
+@keyframes hp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hp-leaf { from { opacity: 0; transform: rotate(var(--fold)) scale(0.2, 0.04); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes hp-bloom { from { opacity: 0; transform: scale(0.2); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes hp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hp-name { from { opacity: 0; translate: 0 0.4rem; } to { opacity: 1; translate: 0 0; } }
+.hp-svg .hp-stem, .hp-svg .hp-hatch { stroke-dasharray: 1; animation: hp-draw var(--d) cubic-bezier(0.45, 0.05, 0.35, 1) var(--t) both; }
+.hp-svg .hp-leaf { animation: hp-leaf var(--d) cubic-bezier(0.2, 0.85, 0.25, 1.04) var(--t) both; }
+.hp-svg .hp-bloom { animation: hp-bloom var(--d) cubic-bezier(0.2, 0.85, 0.25, 1.04) var(--t) both; }
+.hp-svg .hp-note { animation: hp-fade var(--d) ease-out var(--t) both; }
+.hero-label { animation: hp-name 0.7s ease-out var(--t) both; }
+@media (prefers-reduced-motion: reduce) { .hp-svg *, .hero-label { animation: none !important; } }
 
 /* The plant. Fine lines, engraving style. Colours come from custom properties so each context can set its own. */
 .plant-box { position: relative; display: block; --ink: var(--evergreen); --ink-2: var(--green); --wash: #ecede0; }
@@ -216,7 +267,7 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .spine-svg .branch.is-active .stem { stroke-width: 1.9; }
 @media (max-width: 55.99rem) {
   /* narrow screens: the stem runs down the left margin, and each branch reaches in to its business */
-  [data-spine-host] .hero .wrap, [data-spine-host] .page-head .wrap, [data-spine-host] .services-head .wrap, [data-spine-host] .service .wrap { padding-left: calc(var(--pad) + 1.9rem); }
+  [data-spine-host] .page-head .wrap, [data-spine-host] .services-head .wrap, [data-spine-host] .service .wrap { padding-left: calc(var(--pad) + 1.9rem); }
   .branch-link { top: -1.9rem; left: 0; right: auto; }
   .service { padding-block: 3rem 2.25rem; }
 }

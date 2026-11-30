@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { SERVICES, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
+import { SERVICES, SHARED_VALUES, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
+import { heroPlant, heroSvg } from '../lib/hero-plant.mjs';
 import { growth, sprig } from '../lib/botanical.mjs';
 import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
@@ -32,26 +33,136 @@ test.describe('service routes are always reachable', () => {
 });
 
 test.describe('hero composition', () => {
-  test('mobile: both service links, headline and the start of the stem sit in the first screen', async ({ browser }) => {
+  test('mobile: headline, both service links, both business names and the branches sit in the first screen', async ({ browser }) => {
     for (const [w, h] of [[360, 800], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303/');
       for (const a of await page.locator('ul.routes a').all()) { const box = await a.boundingBox(); expect(box.y + box.height, `route link inside ${w}x${h}`).toBeLessThanOrEqual(h); }
+      for (const l of await page.locator('.hp--narrow .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height, `business name inside ${w}x${h}`).toBeLessThanOrEqual(h); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w); }
       const nav = await page.locator('header.site nav ul').boundingBox(); expect(nav.x + nav.width, `navigation fits on one row at ${w}`).toBeLessThanOrEqual(w);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `no sideways scroll at ${w}`).toBeLessThanOrEqual(w);
       await ctx.close();
     }
   });
-  test('desktop: the stem starts in the right half of the hero, beside the copy, and the links stay left', async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  test('desktop: headline, links, the shared stem forking into two branches and both names are in the first screen', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto('http://127.0.0.1:4303/');
-    await page.waitForSelector('html.spine-on');
-    const copy = await page.locator('.hero-copy').boundingBox();
-    const first = await page.locator('.spine-ink path.stem').first().boundingBox();
-    expect(first.x + first.width / 2, 'the stem sits in the right half, beside the copy').toBeGreaterThan(copy.x + copy.width - 40);
+    for (const l of await page.locator('.hp--wide .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(900); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
+    const svg = await page.locator('.hp--wide .hp-svg').boundingBox();
+    expect(svg.y + svg.height, 'the whole plant including its roots is in the first screen').toBeLessThanOrEqual(900);
+    const left = await page.locator('.hp--wide .hero-label[data-svc="cass"]').boundingBox(), right = await page.locator('.hp--wide .hero-label[data-svc="wedding"]').boundingBox();
+    expect(left.x + left.width, 'first business on the left').toBeLessThan(right.x);
     await ctx.close();
+  });
+});
+
+test.describe('hero plant', () => {
+  test('the two names are real links at the branch ends, to the registry destinations, and the Wedding one is marked unconfirmed', async ({ page }) => {
+    await page.goto('/');
+    for (const s of SERVICES) {
+      const l = page.locator(`.hero-label[data-svc="${s.key}"]:visible`);
+      await expect(l).toBeVisible(); await expect(l).toContainText(s.name);
+      await expect(l).toHaveAttribute('href', s.branchLink.href);
+      expect(await l.evaluate((e) => e.tagName)).toBe('A');
+      if (s.branchLink.unconfirmed) await expect(l.locator('.draft')).toContainText('unconfirmed');
+      else await expect(l.locator('.draft')).toHaveCount(0);
+    }
+    for (const a of await page.locator('ul.routes a').all()) await expect(a).toBeVisible(); // the conventional links stay
+  });
+  test('every proposed value is on the plant, in both compositions, and the wording is flagged as proposed', async ({ page }) => {
+    await page.goto('/');
+    for (const mode of ['wide', 'narrow']) {
+      const words = await page.locator(`.hp--${mode} .hp-note text`).allTextContents();
+      for (const w of [...SHARED_VALUES, ...SERVICES.flatMap((s) => s.values)]) expect(words, `${w} in ${mode}`).toContain(w);
+    }
+    await expect(page.locator('.hero-note .draft')).toContainText('Proposed');
+    await expect(page.locator('figcaption.sr-only')).toContainText('proposed wording');
+  });
+  test('the lettering is readable and never sits over a business name', async ({ browser }) => {
+    for (const [w, h, mode] of [[1440, 900, 'wide'], [1100, 800, 'wide'], [390, 844, 'narrow'], [768, 1024, 'narrow']]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
+      const r = await page.evaluate((m) => {
+        const svg = document.querySelector(`.hp--${m} .hp-svg`), sc = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        const px = parseFloat(getComputedStyle(document.querySelector(`.hp--${m} .hp-note text`)).fontSize) * sc;
+        const names = [...document.querySelectorAll(`.hp--${m} .hero-label`)].map((e) => e.getBoundingClientRect());
+        const over = [...document.querySelectorAll(`.hp--${m} .hp-note text`)].filter((t) => { const b = t.getBoundingClientRect(); return names.some((n) => b.left < n.right && b.right > n.left && b.top < n.bottom && b.bottom > n.top); }).length;
+        return { px, over };
+      }, mode);
+      expect(r.px, `lettering size at ${w}`).toBeGreaterThanOrEqual(12);
+      expect(r.over, `words over a name at ${w}`).toBe(0);
+      await ctx.close();
+    }
+  });
+  test('grows once: roots and stem first, branches next, words and names last, then it stays', async ({ page }) => {
+    await page.goto('/');
+    const op = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).opacity));
+    await page.waitForTimeout(250);
+    expect(await op('.hp-svg:visible .hp-note'), 'no words yet').toBeLessThan(0.2);
+    expect(await op('.hero-label:visible'), 'no name yet').toBeLessThan(0.2);
+    expect(await page.evaluate(() => document.getAnimations().some((a) => a.playState === 'running'))).toBe(true);
+    await page.waitForTimeout(6500);
+    expect(await page.evaluate(() => document.getAnimations().every((a) => a.playState === 'finished')), 'everything has finished').toBe(true);
+    expect(await op('.hero-label:visible')).toBe(1);
+    expect(await page.locator('.hp-svg:visible .hp-note').evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
+    await page.evaluate(() => { scrollTo(0, 900); scrollTo(0, 0); });
+    expect(await page.evaluate(() => document.getAnimations().every((a) => a.playState === 'finished')), 'does not replay').toBe(true);
+  });
+  test('leaves unfold (scale and rotate) rather than fade', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__s = [];
+      document.addEventListener('DOMContentLoaded', () => { const l = [...document.querySelectorAll('.hp-leaf')].filter((e) => e.ownerSVGElement.getBoundingClientRect().width > 0); const mid = l[Math.floor(l.length / 3)]; const t0 = performance.now();
+        const id = setInterval(() => { const m = new DOMMatrixReadOnly(getComputedStyle(mid).transform); window.__s.push({ sy: Math.hypot(m.c, m.d), op: parseFloat(getComputedStyle(mid).opacity) }); if (performance.now() - t0 > 6500) clearInterval(id); }, 30); });
+    });
+    await page.goto('/'); await page.waitForTimeout(6800);
+    const s = await page.evaluate(() => window.__s);
+    expect(Math.min(...s.map((v) => v.sy)), 'starts folded').toBeLessThan(0.2);
+    expect(s.some((v) => v.sy > 0.3 && v.sy < 0.95), 'passes through partly open').toBe(true);
+    expect(s.at(-1).sy).toBeGreaterThan(0.99);
+  });
+  test('reduced motion: the finished plant at once, no animation', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL }); const page = await ctx.newPage();
+    await page.goto('/');
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    expect(await page.locator('.hp-svg:visible .hp-stem').first().evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+    expect(await page.locator('.hero-label:visible').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    expect(await page.locator('.hp-svg:visible .hp-note').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    await ctx.close();
+  });
+  test('hovering a hero route link highlights its branch and name', async ({ page }) => {
+    await page.goto('/'); await page.waitForSelector('html.spine-on');
+    const key = SERVICES[0].key;
+    await page.locator(`ul.routes a[data-svc="${key}"]`).hover();
+    await expect(page.locator(`.hero-label[data-svc="${key}"]:visible`)).toHaveClass(/is-active/);
+    expect(await page.locator(`.hp-g[data-svc="${key}"]`).first().evaluate((g) => g.classList.contains('is-active'))).toBe(true);
+  });
+  test('the names are keyboard reachable with a visible focus ring', async ({ page }) => {
+    await page.goto('/');
+    const l = page.locator('.hero-label:visible').first(); await l.focus(); await expect(l).toBeFocused();
+    expect(await l.evaluate((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; })).toBe(true);
+  });
+});
+
+test.describe('hero plant generator (pure)', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, motif: i % 2 ? 'blossom' : 'leaf', values: ['one', 'two word', 'three', 'four', 'five', 'six'].slice(0, n <= 2 ? 6 : 3).map((w) => w + i) }));
+  for (const mode of ['wide', 'narrow']) for (const n of [1, 2, 3, 4]) {
+    test(`${mode}, ${n} service(s): one branch and one label each, every word placed inside the plate and clear of the others`, () => {
+      const d = heroPlant(mk(n), SHARED_VALUES, { mode });
+      expect(d.stems.filter((s) => s.kind === 'branch')).toHaveLength(n); expect(d.labels).toHaveLength(n);
+      expect(d.dropped).toEqual([]);
+      expect(d.notes).toHaveLength(SHARED_VALUES.length + n * (n <= 2 ? 6 : 3));
+      for (const x of d.notes) { expect(x.box.x1).toBeGreaterThanOrEqual(0); expect(x.box.x2).toBeLessThanOrEqual(d.width); expect(x.box.y1).toBeGreaterThanOrEqual(0); expect(x.box.y2).toBeLessThanOrEqual(d.height); }
+      for (let i = 0; i < d.notes.length; i++) for (let j = i + 1; j < d.notes.length; j++) { const a = d.notes[i].box, b = d.notes[j].box; expect(a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1, `words ${i} and ${j} overlap`).toBe(false); }
+      expect(JSON.stringify(d)).not.toMatch(/NaN|undefined|Infinity/);
+    });
+  }
+  test('deterministic, and the markup carries every stem', () => {
+    expect(heroSvg(heroPlant(mk(2), SHARED_VALUES))).toBe(heroSvg(heroPlant(mk(2), SHARED_VALUES)));
+    expect(heroSvg(heroPlant(mk(2), SHARED_VALUES))).toContain('aria-hidden="true"');
+  });
+  test('two businesses: the first branch ends left of the second', () => {
+    const d = heroPlant(mk(2), SHARED_VALUES); expect(d.labels[0].x).toBeLessThan(d.labels[1].x); expect(d.labels[0].side).toBe('left'); expect(d.labels[1].side).toBe('right');
   });
 });
 

@@ -67,3 +67,12 @@ I inspected the original Grow typography, then made a private comparison on the 
 - Wedding Crèche Scotland summary (draft): "Childcare for weddings and events, so the grown ups can relax and enjoy the day. Wedding Crèche Scotland looks after the little guests."
 - Branch label for Wedding Crèche Scotland: "Ask about weddings and events", used until its domain is confirmed.
 - Tone: short, plain and warm, matching Lesley's public wording. The private discovery notes are not in this repository, so nothing here is quoted from them; the owner should read these lines aloud against them. Both summaries carry a visible Draft flag. No prices, credentials or opening details are claimed.
+
+---
+
+## Revision 5: hero values (proposed wording)
+
+- Shared (roots and stem): care, trust, safety, professionalism, experience.
+- Clarkston After School Service branch: fun, friendship, confidence, play, belonging, familiar faces.
+- Wedding Crèche Scotland branch: inclusion, reassurance, flexibility, celebration, personal care, peace of mind.
+- These are the owner's proposed words, not client approved. **Safety, professionalism and experience read as claims**: registration, qualifications, insurance and professional standing must be verified before publication. The page says so visibly ("Proposed wording") and names none of those credentials. A screen reader gets the same words in a plain-text description marked as proposed.

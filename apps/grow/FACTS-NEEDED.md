@@ -15,3 +15,7 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 | `grow.history_approved` (wording, year, evidence) | History is shown flagged as unverified | About | 2026-11-29 |
 | `grow.credentials_evidence` (insurer, disclosure process, SSSC) | Held back. Nothing shown | About | 2026-11-29 |
 | `grow.general_enquiry_owner` (who replies, and how quickly) | Contact copy makes no reply-time promise | Contact | 2026-11-29 |
+
+## Added with the hero plant
+- Confirm each value word on the hero plant (especially safety, professionalism, experience) and whether Grow may claim them for both businesses, with evidence for any registration, qualification or insurance claim.
+- Wedding Crèche Scotland's domain (still missing): the hero name and the branch label point at the enquiry until it exists.

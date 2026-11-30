@@ -120,3 +120,19 @@ Local build, headless Chromium, default mobile (simulated slow 4G, 4x CPU) and d
 ## Revision 4: one continuous stem
 
 Grow app tests 108 of 108 (the sprig test now asserts there are none; spine selectors follow the single ink layer). Shared e2e, Impeccable detector and Lighthouse results are recorded in the commit's gate run (`evidence/gate-run-2026-11-29-revision-4.txt`). Link evidence: `evidence/links-check.json`. Same people-only checks remain open as above.
+
+---
+
+## Revision 5: the hero plant
+
+| Check | Result |
+|---|---|
+| Unit tests, copy lint, SEO check, Impeccable safety | 31 of 31, 17 of 17 |
+| Shared e2e (five viewports, axe) | 120 of 120 |
+| Grow app tests | 144 of 144. New: names are real links to the registry destinations with the Wedding one marked unconfirmed; every proposed value on the plant in both compositions; lettering at least 12px and never over a name; grows once (nothing at 250 ms, all finished by 7 s, no replay); leaves unfold; reduced motion finished at once with no animation; route-button hover highlights branch and name; names keyboard reachable with a focus ring; pure generator for 1 to 4 services in wide and narrow modes (all words placed in the plate and clear of each other, deterministic) |
+| Impeccable detector | 35 of 35 page-viewport checks pass, 0 errors (detector only; critique and audit skills were not run) |
+| Lighthouse 13.6.0 (lab) | All six pages, mobile and desktop: performance 100, accessibility 100, best practices 100. SEO 66 only because previews are `noindex`. Home mobile LCP equals FCP at 1.35 s. Layout shift 0 |
+
+Evidence (`evidence/`): `screenshots/hero-first-screen-*.jpg` (the opening screen at 1440, 1100, 390 and 360), `screenshots/hero-growth-frames-*.jpg` (timed frames of the growth on load), full-page `screenshots/spine-*.jpg`, `recordings/spine-scroll-*.mp4` (the hero growing on load, hovering and focusing both names, then scrolling the page-length stem), `links-check.json` (all six links, three per business: hero name, lower branch label, visible button, with their destinations, keyboard reach and what a click does; the external CASS request is stubbed offline), `lighthouse/summary.json`. Regenerate with `scripts/record-spine.mjs`.
+
+Not done (people-only): Chrome overlay review, screen readers, a real phone, Firefox and Safari, field INP.

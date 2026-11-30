@@ -1,0 +1,29 @@
+---
+// The opening illustration: one plant, two branches, one printed link at the end of each. Decorative drawing (aria-hidden)
+// plus real links and a plain-text description. See lib/hero-plant.mjs. Values are PROPOSED wording and are flagged on the page.
+import { heroPlant, heroSvg } from '../../lib/hero-plant.mjs';
+interface Props { services: any[]; shared: string[] }
+const { services, shared } = Astro.props;
+const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
+const plates = (['wide', 'narrow'] as const).map((mode) => { const data = heroPlant(services, shared, { mode }); return { mode, data, svg: heroSvg(data) }; });
+const list = (a: string[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
+---
+<figure class="hero-art" data-hero-art>
+  {plates.map(({ mode, data, svg }) => (
+    <div class={`hp hp--${mode}`} data-mode={mode}>
+      <Fragment set:html={svg} />
+      {data.labels.map((l: any) => {
+        const s = services.find((x) => x.key === l.key);
+        return (
+          <a class="hero-label" href={s.branchLink.href} data-cross-site={s.siteKey} data-svc={s.key} data-side={l.side} style={`--x:${l.x}%;--y:${l.y}%;--t:${l.t}s`}>
+            <span class="hl-row"><span class="hl-name">{s.name}</span>
+              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></span>
+            {s.branchLink.unconfirmed && <span class="draft">Address unconfirmed</span>}
+          </a>
+        );
+      })}
+    </div>
+  ))}
+  <figcaption class="sr-only">A line drawing of one plant. Its roots and shared stem carry the words {list(shared)}. {services.map((s) => `The branch to ${s.name} carries ${list(s.values ?? [])}.`).join(' ')} These words are proposed wording.</figcaption>
+  <p class="hero-note"><span class="draft">Proposed wording</span> The values on the plant are a proposal. Registration, qualifications, insurance and professional claims need checking before anything is published.</p>
+</figure>

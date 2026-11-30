@@ -34,12 +34,19 @@ export const DEFAULT_LOOKS = [
 // A service with no `look` alternates the two defaults, so a third service is light again, a fourth dark, and so on.
 export const lookFor = (index, look = {}) => ({ ...DEFAULT_LOOKS[index % DEFAULT_LOOKS.length], ...look });
 
+// Values shown in the hero plant. PROPOSED WORDING from the owner's design notes, not client approved. Words such as
+// "professionalism" and "experience" are claims: registration, qualifications, insurance and professional standing need
+// verifying before anything is published (see FACTS-NEEDED.md). Shared values sit on the roots and the shared stem; each
+// business's own values sit on its own branch (`values` below).
+export const SHARED_VALUES = ['care', 'trust', 'safety', 'professionalism', 'experience'];
+
 const RAW = [
   {
     key: 'cass',
     siteKey: 'cass',
     routeKey: 'cass', // key in facts/routing.yaml
     motif: 'leaf', // botanical motif drawn for this service: broad leaves
+    values: ['fun', 'friendship', 'confidence', 'play', 'belonging', 'familiar faces'], // proposed wording
     look: { palette: 'earth', band: 'light', frame: 'ledger', side: 'left', heading: 'roman' }, // A proposal. The CASS builder owns CASS's real identity
     label: 'After school care in Clarkston', // wording to be confirmed (builder brief)
     summary: 'After school care and a holiday club for primary school children. Their own website has the details, and the team can tell you about a place for your little one.',
@@ -51,6 +58,7 @@ const RAW = [
     siteKey: 'wedding-creche',
     routeKey: 'wedding',
     motif: 'blossom', // slender leaves and blossoms
+    values: ['inclusion', 'reassurance', 'flexibility', 'celebration', 'personal care', 'peace of mind'], // proposed wording
     look: { palette: 'stationery', band: 'light', frame: 'arch', side: 'right', heading: 'italic' }, // A proposal. The Wedding Crèche builder owns its real identity
     pendingLinkText: 'Ask about weddings and events', // shown as the branch link until this business's own address is confirmed
     label: 'Childcare for weddings and events',

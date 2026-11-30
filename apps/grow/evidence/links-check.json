@@ -5,6 +5,16 @@
  "rows": [
   {
    "service": "cass",
+   "link": "hero-name",
+   "href": "https://clarkstonafterschool.com/",
+   "role": "a",
+   "focusable": true,
+   "reachedByTab": true,
+   "afterClickUrl": "https://clarkstonafterschool.com/",
+   "unconfirmedMarked": null
+  },
+  {
+   "service": "cass",
    "link": "branch-link",
    "href": "https://clarkstonafterschool.com/",
    "role": "a",
@@ -22,6 +32,16 @@
    "reachedByTab": true,
    "afterClickUrl": "https://clarkstonafterschool.com/",
    "unconfirmedMarked": null
+  },
+  {
+   "service": "wedding",
+   "link": "hero-name",
+   "href": "/contact?topic=wedding#enquire",
+   "role": "a",
+   "focusable": true,
+   "reachedByTab": true,
+   "afterClickUrl": "http://127.0.0.1:4303/contact?topic=wedding#enquire",
+   "unconfirmedMarked": 1
   },
   {
    "service": "wedding",

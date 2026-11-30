@@ -38,13 +38,13 @@ export function spline(points, step = 7) {
   return { pts: out, len, ymax, L: len[len.length - 1] };
 }
 
-const tangentAt = (c, i) => { const a = c.pts[Math.max(0, i - 1)], b = c.pts[Math.min(c.pts.length - 1, i + 1)]; return Math.atan2(b.y - a.y, b.x - a.x); };
-const indexAtLen = (c, s) => { let lo = 0, hi = c.len.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c.len[m] < s) lo = m + 1; else hi = m; } return lo; };
+export const tangentAt = (c, i) => { const a = c.pts[Math.max(0, i - 1)], b = c.pts[Math.min(c.pts.length - 1, i + 1)]; return Math.atan2(b.y - a.y, b.x - a.x); };
+export const indexAtLen = (c, s) => { let lo = 0, hi = c.len.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c.len[m] < s) lo = m + 1; else hi = m; } return lo; };
 // How much of a stem has been drawn once the growth front has reached page position y (first sample whose running max y passes it).
 export function reachLen(c, y) { let lo = 0, hi = c.ymax.length - 1; if (y >= c.ymax[hi]) return c.L; if (y < c.ymax[0]) return 0; while (lo < hi) { const m = (lo + hi) >> 1; if (c.ymax[m] <= y) lo = m + 1; else hi = m; } return c.len[lo]; }
 
 // Two fine lines that close together, tapering from w0 to w1, with a few cross hatches between them.
-function taper(c, w0, w1, hatchEvery = 34) {
+export function taper(c, w0, w1, hatchEvery = 34) {
   const left = [], right = [], ticks = [];
   let nextHatch = hatchEvery * 0.5;
   for (let i = 0; i < c.pts.length; i++) {
@@ -57,13 +57,13 @@ function taper(c, w0, w1, hatchEvery = 34) {
   return { edges: [line(left), line(right)], hatch: ticks.join('') };
 }
 
-const hits = (rects, b) => rects.some((r) => b.x1 < r.x + r.w && b.x2 > r.x && b.y1 < r.y + r.h && b.y2 > r.y);
-const bboxOfLeaf = (x, y, aDeg, L) => { const a = rad(aDeg), tx = x + Math.cos(a) * L, ty = y + Math.sin(a) * L, pad = L * 0.34; return { x1: Math.min(x, tx) - pad * 0.6, x2: Math.max(x, tx) + pad * 0.6, y1: Math.min(y, ty) - pad * 0.6, y2: Math.max(y, ty) + pad * 0.6 }; };
+export const hits = (rects, b) => rects.some((r) => b.x1 < r.x + r.w && b.x2 > r.x && b.y1 < r.y + r.h && b.y2 > r.y);
+export const bboxOfLeaf = (x, y, aDeg, L) => { const a = rad(aDeg), tx = x + Math.cos(a) * L, ty = y + Math.sin(a) * L, pad = L * 0.34; return { x1: Math.min(x, tx) - pad * 0.6, x2: Math.max(x, tx) + pad * 0.6, y1: Math.min(y, ty) - pad * 0.6, y2: Math.max(y, ty) + pad * 0.6 }; };
 
 // ---- leaves along a stem ------------------------------------------------------------------------------------------
 // Places leaves (and optional buds and blossoms) along a stem by arc length. A leaf that would land on content tries the
 // other side, then a smaller size, then is dropped, so the plant never covers text or a picture window.
-function scatter(c, stemIdx, { from = 18, to = c.L - 8, gap = [44, 62], sizes = [60, 38], kind = 'broad', spread = [50, 66], avoid = [], bounds, rand, bloomEvery = 0, budEvery = 0, hang = true, split = null, skip = 0 }) {
+export function scatter(c, stemIdx, { from = 18, to = c.L - 8, gap = [44, 62], sizes = [60, 38], kind = 'broad', spread = [50, 66], avoid = [], bounds, rand, bloomEvery = 0, budEvery = 0, hang = true, split = null, skip = 0 }) {
   const items = [];
   let s = from, k = 0, side = rand() < 0.5 ? 1 : -1;
   while (s < to) {
@@ -107,8 +107,10 @@ export function layoutFromRects(m) {
     const W = startWrap, H = start.h;
     const cx = sv.map((s) => (s.side === 'left' ? (s.frame.x + s.frame.w + s.body.x) / 2 : (s.body.x + s.body.w + s.frame.x) / 2));
     const headX = sectionHead ? Math.max(cx[0], sectionHead.x + sectionHead.w + 44) : cx[0];
-    seed = { x: W.x + W.w * 0.8, y: start.y + Math.min(40, H * 0.08) };
-    main.push(seed, { x: W.x + W.w * 0.865, y: start.y + H * 0.22 }, { x: W.x + W.w * 0.76, y: start.y + H * 0.46 }, { x: lerp(W.x + W.w * 0.62, headX, 0.4), y: start.y + H * 0.72 }, { x: headX, y: bottom(start) + 10 });
+    // the page-length stem starts as a small shoot at the foot of the hero, under the hero plant's roots, and grows down from there
+    const rootX = m.rootX ?? W.x + W.w / 2;
+    seed = { x: rootX, y: bottom(start) - 4 };
+    main.push(seed, { x: lerp(rootX, headX, 0.5) + 6, y: bottom(start) + 22 }, { x: headX, y: bottom(start) + 48 });
     if (sectionHead) main.push({ x: headX, y: bottom(sectionHead) + 12 });
     sv.forEach((s, i) => {
       const lm = s.side === 'left' ? labelMid(s) : labelMidL(s), x = cx[i];
@@ -127,8 +129,8 @@ export function layoutFromRects(m) {
     });
   } else {
     const gx = m.gutterX ?? 16;
-    seed = { x: gx, y: start.y + 18 };
-    main.push(seed, { x: gx + 4, y: start.y + start.h * 0.5 });
+    seed = { x: gx, y: bottom(start) - 4 };
+    main.push(seed, { x: gx + 3, y: bottom(start) + 30 });
     if (sectionHead) main.push({ x: gx - 2, y: bottom(sectionHead) });
     sv.forEach((s, i) => {
       const lm = labelMidL(s), prev = main[main.length - 1];
