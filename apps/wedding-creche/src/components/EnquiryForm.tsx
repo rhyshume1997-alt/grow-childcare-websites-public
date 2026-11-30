@@ -247,7 +247,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
               </label>
             ))}
           </div>
-          <p className="who-note" aria-live="polite" data-verify={copy.note ? 'How enquiries from guests, family, planners and venues are handled, and whose agreement is needed (Lesley to confirm)' : undefined}>{copy.note ?? ''}</p>
+          <p className="who-note" aria-live="polite" data-verify={copy.note ? 'Please confirm how enquiries from guests, family, planners and venues are handled, and whose agreement you need.' : undefined}>{copy.note ?? ''}</p>
         </fieldset>
 
         <fieldset>
@@ -295,7 +295,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
                 {(who === 'guest' ? GUEST_COUNTS : COUNTS).map(([v, l]) => <option key={v || 'none'} value={v}>{l}</option>)}
               </select>
             </div>
-            <fieldset className="field" data-verify="Age bands, and the youngest and oldest ages accepted">
+            <fieldset className="field" data-verify="Please confirm these age bands, and the youngest and oldest ages you look after.">
               <legend className="field-label sub-legend">Roughly what ages?</legend>
               <span className="hint">Tick any that apply. We don't need names or any other details about the children at this stage.</span>
               <div className="check-grid three">

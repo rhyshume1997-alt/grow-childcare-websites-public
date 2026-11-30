@@ -543,3 +543,44 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   await expect(page.locator('#collections')).not.toContainText(/bronze|silver|gold/i);
   await expect(page.locator('body')).not.toContainText('£');
 });
+
+// Client review (lead request, 30 Nov): nothing client-visible may carry internal provenance. Scans every built page's
+// visible text, comments and the attributes people can see or hear (title, aria-label, alt, placeholder, content,
+// data-verify, which the Notes view shows). Tooltips from the shared <Fact> component are checked strictly once the
+// lead's client-label fix (clientSourceLabel) is in packages/facts; until then they're reported, not failed.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const SHARED_FACT_FIXED = fs.readFileSync(path.join(REPO, 'packages/facts/Fact.astro'), 'utf8').includes('clientSourceLabel');
+const INTERNAL = /\b(owner|brief|builder|source pack|lead|rhys)\b|\.(md|ya?ml|json)\b|FACTS-NEEDED|SHARED-REQUESTS|\bconflict [A-Z]?\d+\b|\b[CX]\d{1,2}\b/i;
+
+test('client-visible text carries no internal provenance (owner, brief, builder, lead, file names, conflict IDs)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  const found = []; const sharedTooltips = [];
+  for (const url of ['/', '/our-childcare', '/enquire', '/privacy', '/enquiry-simulated', '/404', '/?view=notes', '/enquire?view=notes']) {
+    await page.goto(url);
+    if (url.startsWith('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I'm attending as a guest", { exact: true }).check(); }
+    const items = await page.evaluate(() => {
+      const out = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) continue;
+        const t = n.textContent.trim(); if (t) out.push({ where: n.nodeType === 8 ? 'comment' : 'text', t, shared: false });
+      }
+      for (const el of document.querySelectorAll('[title], [aria-label], [alt], [placeholder], [data-verify], meta[content]')) {
+        for (const a of ['title', 'aria-label', 'alt', 'placeholder', 'data-verify', 'content']) {
+          const v = el.getAttribute(a);
+          if (v) out.push({ where: a, t: v, shared: a === 'title' && el.classList.contains('fact-flag') && !el.closest('[data-pending-fact]') });
+        }
+      }
+      return out;
+    });
+    for (const i of items) {
+      if (!INTERNAL.test(i.t)) continue;
+      (i.shared && !SHARED_FACT_FIXED ? sharedTooltips : found).push(`${url} ${i.where}: ${i.t.slice(0, 90)}`);
+    }
+  }
+  if (sharedTooltips.length) info.annotations.push({ type: 'pending shared fix (lead/fact-client-labels)', description: sharedTooltips.join(' | ') });
+  expect(found, found.join('\n')).toEqual([]);
+});

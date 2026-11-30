@@ -19,7 +19,7 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
       <div class="form-card">
         <div class="form-card-inner">
           <div class="form-head">
-            <h1 data-verify="Proposed heading, replacing the register's supporting_lines[1] if Lesley approves (FACTS-NEEDED.md)">Tell us about the celebration.</h1>
+            <h1 data-verify="Please approve this heading, or suggest your own.">Tell us about the celebration.</h1>
             <p>Whether it's your wedding, you're going as a guest, or you're planning or hosting the celebration, tell us what you know so far. If something isn't decided yet, tick the box or leave it blank.</p>
           </div>
           <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} />
@@ -32,8 +32,8 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
           <ol class="next-steps">
             <li><div><strong>We'll be in touch</strong><span>By phone or email, whichever suits you.</span></div></li>
             <li><div><strong>We'll talk it through</strong><span>The celebration, the venue and the little guests.</span></div></li>
-            <li><div><strong>We'll check the arrangements</strong><span data-verify="How guest enquiries are handled (Lesley to confirm)">If you're a guest, or asking for someone else, we'll check with whoever is organising the day.</span></div></li>
-            <li><div><strong>You'll get a plan</strong><span data-verify="Whether the personalised childcare plan is complimentary (client decision)">The moments, the team and the price, in writing.</span></div></li>
+            <li><div><strong>We'll check the arrangements</strong><span data-verify="Please confirm how you'd like guests' childcare enquiries handled.">If you're a guest, or asking for someone else, we'll check with whoever is organising the day.</span></div></li>
+            <li><div><strong>You'll get a plan</strong><span data-verify="Please confirm whether the personalised childcare plan is complimentary.">The moments, the team and the price, in writing.</span></div></li>
           </ol>
         </div>
       </aside>

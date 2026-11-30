@@ -7,10 +7,10 @@ type Status = 'unverified' | 'proposed' | 'missing';
 type Pending = { value: string | null; status: Status; source: string };
 
 export const PENDING: Record<string, Pending> = {
-  'wedding_creche.creche_capacity': { value: 'up to 32 children', status: 'unverified', source: 'Client feedback, 30 Nov 2026. To be checked against the Care Inspectorate register before publication' },
-  'wedding_creche.creche_age_range': { value: '3 months to 12 years', status: 'unverified', source: 'Client feedback, 30 Nov 2026. To be checked against the Care Inspectorate register before publication' },
-  'wedding_creche.care_inspectorate_number': { value: 'CS2026000473', status: 'unverified', source: 'Supplied by the client, 30 Nov 2026. Not yet checked against the official Care Inspectorate register' },
-  'wedding_creche.babysitting_regulation': { value: null, status: 'missing', source: "How the separate babysitting service is regulated, if at all. It isn't covered by the crèche registration" },
+  'wedding_creche.creche_capacity': { value: 'up to 32 children', status: 'unverified', source: "Please confirm. We'll check it against the Care Inspectorate register before publishing." },
+  'wedding_creche.creche_age_range': { value: '3 months to 12 years', status: 'unverified', source: "Please confirm. We'll check it against the Care Inspectorate register before publishing." },
+  'wedding_creche.care_inspectorate_number': { value: 'CS2026000473', status: 'unverified', source: "Please confirm. We'll check it against the official Care Inspectorate register before publishing." },
+  'wedding_creche.babysitting_regulation': { value: null, status: 'missing', source: 'Please tell us how the babysitting service is regulated, if at all.' },
 };
 
 export const FLAG_LABELS: Record<Status, string> = {

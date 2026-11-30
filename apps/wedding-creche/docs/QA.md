@@ -708,6 +708,7 @@ The lead's checklist, item by item:
 | 8 | Availability is demonstration data | `src/data/availability.json` is labelled DEMONSTRATION DATA, and the calendar says "Demonstration dates only: not real availability or bookings". No client calendar and no integration |
 | 9 | No children in photography | The site has no photographs at all (0 image files, 0 `<img>`). Polaroids and portraits are text placeholders |
 | 10 | No confidential information | No prices, budgets, VAT, contract or deposit details, personal emails, private notes or keys in `apps/wedding-creche` (scanned) |
+| 11 | No internal provenance visible to the client (lead request) | Every review note (`data-verify`, shown in the Notes view) and every pending-fact tooltip is rewritten as a request to Lesley ("Please confirm…"), and the Notes view shows the note as written. There are no file names, register keys or internal terms. New app test: every page, plus the Notes view and the guest note, is scanned for owner, brief, builder, source pack, lead, Rhys, file names and conflict IDs, in visible text, comments, title, aria-label, alt, placeholder, content and data-verify. **Passes.** Tooltips from the shared `<Fact>` still show register sources until the lead's lead/fact-client-labels (2e28d1a) is merged. With that fix applied temporarily (not committed), the strict check passes and every tooltip is client-safe |
 
 ## Not done, and why
 

@@ -1,5 +1,5 @@
 Impeccable detect --no-config on the final client-review build, 30 Nov 2026. Interacted states were captured as static snapshots (scripts removed so each state holds).
-Pages (live build) and states, at 390x844 and 1440x900. cream-palette (pinned by the brief) is listed once per run as 'cream-palette'.
+Pages (live build) and states, at 390x844 and 1440x900. cream-palette is pinned by the brief.
 state-open @ 390x844: cream-palette
 state-open @ 1440x900: cream-palette
 state-home-success @ 390x844: cream-palette

@@ -290,7 +290,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: relative;
 }
 .review [data-verify]::after {
-  content: "To confirm: " attr(data-verify);
+  content: attr(data-verify);
   position: absolute;
   left: 0; top: 100%;
   z-index: 20;
