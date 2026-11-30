@@ -2590,3 +2590,14 @@ html:not(.js) .tp-moment { cursor: default; }
 
 .invitation[data-state="open"] .inv-card,
 .invitation[data-state="closing"] .inv-card { margin-top: calc(var(--eh) * -0.06); }
+
+/* Review (Notes) view: each "To confirm" note now sits in the flow under the item it describes, rather than
+   floating over whatever follows it, and the dashed outline keeps 8px of space around its contents */
+.review [data-verify] { outline-offset: 8px; }
+.review [data-verify]::after {
+  position: static; display: block; width: fit-content;
+  margin-top: 0.5rem; padding: 0.4rem 0.6rem; opacity: 1;
+}
+.review [data-verify]:not(:hover):not(:focus-within)::after { opacity: 1; }
+/* marked blocks get real inner space in the review view, with the dashed outline at their edge */
+.review :is(div, dl, fieldset, p, section, li, ol, ul)[data-verify] { padding: 0.6rem 0.75rem; outline-offset: 0; }

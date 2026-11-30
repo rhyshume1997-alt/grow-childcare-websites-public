@@ -599,6 +599,27 @@ I measured each finding on the pages and in the interactive states the URL scan 
   - Shared request filed to move this into `@grow/config`.
   - Clicks are tracked as `sister_link_clicked`.
 
+### Interacted states, checked as the owner's overlay sees them (lead request, 30 Nov)
+The detector was run without project config at 1440 and 390 on static snapshots of 12 hydrated, interacted states:
+- the envelope opened;
+- the success card, on the home page and on the enquiry page;
+- the guest note, the validation errors and a failed send;
+- the whole home page scrolled through, with the evening moment chosen, the Order of the Day ticked and every FAQ open;
+- Our childcare with every FAQ open;
+- the Notes view of all three pages.
+
+| Finding | Verdict |
+|---|---|
+| Text occlusion, envelope address under the opened card | **Fixed** in the layout: the card rests below the address |
+| Notes view: a "To confirm" badge floating over the next item (reported as grey on colour) | **Fixed**: badges sit in the flow under their item |
+| Notes view: content flush against the dashed review outline (cramped padding) | **Fixed**: marked blocks get 10 to 12px of inner space |
+| Side-tab accent border | Not present: the only side bar (the guest note) is on a square box |
+| `cream-palette` | **Intentional**: the brief pins the ivory |
+
+Result: no findings other than `cream-palette` on any page or any of the 12 states, at either width.
+- **The sealed card** truly doesn't render while closed (`visibility: hidden`, `inert`).
+- **The Polaroids** overlap their neighbours only by their tilt, never over text (checked in the scrolled-through state).
+
 ### Evidence
 | Check | Result |
 |---|---|
