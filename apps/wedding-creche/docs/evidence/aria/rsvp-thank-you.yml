@@ -1,6 +1,13 @@
 - status:
-  - heading "Thank you, Jamie" [level=2]
-  - paragraph: We'll be in touch. Before anything is agreed, we'll check the arrangements with whoever is organising the wedding, or with the venue.
+  - paragraph: For your little guests
+  - heading "A date to remember" [level=2]
+  - paragraph: Date to be decided
+  - paragraph: Enquiry received
+  - paragraph: Thank you, Jamie, for telling us about the celebration. We'll be in touch. Before anything is agreed, we'll check the arrangements with whoever is organising the wedding, or with the venue.
+  - paragraph: Childcare arrangements are yet to be confirmed. This card isn't a booking and doesn't reserve the date.
+  - paragraph:
+    - button "Download this card"
+    - text: Made on your device. Nothing is uploaded.
   - paragraph: Simulation only. Nothing has been sent. In the live site this enquiry would go to Wedding Crèche Scotland enquiries, and you would get one email saying we have it. That email is not a booking confirmation. A member of the team replies in person.
   - paragraph:
     - link "Read about our childcare":

@@ -515,6 +515,43 @@ New in `docs/screenshots/`:
 
 The envelope recordings are refreshed, and the accessibility-tree snapshots now cover the table plan and the guest pathway.
 
+## Update: stationery enhancements (30 November 2026)
+
+Owner design notes. The envelope, the framed table plan, the typography and the palette are unchanged. Each new piece of stationery is used once, where it suits the content. All wording is proposed, awaiting Lesley's approval.
+
+- **"A date to remember" (the enquiry success card):**
+  - What it shows: after a successful simulated enquiry, a stationery card with the event date from the form (for example "Saturday 12 June 2027"), "Date to be decided" or the rough date given. It says "For your little guests" to couples, guests and family, and "For the little guests" to planners, venues and others.
+  - What it says: "Enquiry received", a thank-you, and "Childcare arrangements are yet to be confirmed. This card isn't a booking and doesn't reserve the date." It's never called a save the date.
+  - Download: "Download this card" draws it on the visitor's own device (canvas, the page's own fonts, no libraries or services) and saves a 1200×1600 PNG. The PNG also says it's a prototype and that nothing was sent.
+- **Order of the Day (home, replacing the closing note):** a printed card with a satin ribbon.
+  - Visitors tick the parts of the celebration they might want childcare for.
+  - "Add to my enquiry" opens the invitation at the top of the page with those parts already ticked.
+  - Without JavaScript it's a plain form to `/enquire?moments=…`, and the enquiry page also reads that link.
+  - It says it's a guide to interest, not a package, and that nothing is booked.
+- **Order of service booklet (Our childcare, "How it works"):** a cover and a page either side of a saddle-stitched fold; on phones the cover sits above the page. Home keeps its three steps as plain printed lines, so the booklet isn't repeated.
+- **The Little Guest Experience as a menu (Our childcare hero):** an arched menu card with courses running from "To begin" to "To finish". No options or activities are approved yet, so:
+  - each course is proposed wording or a flagged register item;
+  - "the activities on offer" is marked missing;
+  - the whole list is marked `data-verify`.
+- **A welcome from Lesley (home team section):** one guestbook page with ruled lines and photo corners, replacing the separate portrait placeholder. Lesley's own words aren't in the register, so none were written for her: the entry is a flagged placeholder until she supplies them.
+
+New register requests: `welcome_from_lesley` and `activities` (`FACTS-NEEDED.md`).
+
+### Evidence after the stationery enhancements
+
+| Check | Result |
+|---|---|
+| Unit tests | 31/31 |
+| `pnpm check` | Copy 0 errors, 0 warnings. SEO 0 failures. Safety 17/17 |
+| App tests | 39 pass, 23 skipped by design. New: the Order of the Day (carries into the invitation; link and no-JS form for the enquiry page) and the success card (the date, "enquiry received", "yet to be confirmed", never reserved; downloads with no network requests; "to be decided" without a date) |
+| Every enquiry pathway | 12/12 (`docs/evidence/enquiry-pathways.md`) |
+| Mobile form widths | Unchanged, all pass at 320 to 768 |
+| Impeccable gate | 25/25, with one finding per page and viewport (`cream-palette`, pinned by the brief) |
+| Shared end-to-end | 30/40 against `main`, and 40/40 with the lead's fix (dd7f64a) |
+| Ownership against `main` | Wedding files only |
+
+New screenshots: `stationery-<menu|order-of-service|guestbook|order-of-the-day|a-date-to-remember>-<390|1440>.jpg`.
+
 ## Not done, and why
 
 - **Overlay review in the Impeccable Chrome extension:** the standards make this a person's job in a real browser at 390 and 1440. It needs a protected preview, which doesn't exist yet.

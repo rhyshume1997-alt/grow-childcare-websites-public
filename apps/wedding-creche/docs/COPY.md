@@ -226,9 +226,10 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **Detail:** Details to be supplied and confirmed before anything is shown(Missing, to be supplied)
 - **Term:** Experience
 - **Detail:** To be supplied(Missing, to be supplied)
-- **Script line:** The team
-- **Caption:** Names and roles will appear once they're approved.
-- **Paragraph:** Order of the day
+- **Paragraph:** A welcome from Lesley
+- **Paragraph:** Lesley's own words of welcome will go here (Missing, to be supplied) **[TO CONFIRM: Lesley's welcome, in her own words from the discovery notes, once she has approved it]**
+- **Paragraph:** Lesley
+- **Caption:** A guestbook page with a welcome from Lesley. Her photograph and wording are still to come.
 - **H2:** From first hello to the last dance
 - **Paragraph:** Three steps, whoever is getting in touch.
 - **List item:** Tell us about the celebrationThe date, the venue and roughly how many children are coming. If you don't know everything yet, that's fine.
@@ -251,9 +252,16 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **FAQ question:** Is a wedding crèche the same as a wedding nanny?
 - **FAQ answer:** Not quite. A nanny usually looks after one family's children. A crèche is a team and a space at the venue for several families. Both can be excellent. Here's an honest comparison.
 - **Paragraph:** More questions about our childcare
-- **H2:** Kindly reply
-- **Paragraph:** Your invitation is waiting at the top of the page. Open it to start a childcare enquiry.
-- **Paragraph:** Open your invitationOr use the standard form
+- **H2:** Order of the Day
+- **Paragraph:** Which parts of the celebration might need childcare? Tick any that apply and we'll add them to your enquiry.
+- **Group label:** Parts of the celebration
+- **Label:** The ceremonyThe vows, then confetti
+- **Label:** Drinks receptionPhotos and catching up
+- **Label:** Wedding breakfastDinner is served
+- **Label:** The speechesStories and toasts
+- **Label:** The eveningThe first dance and the ceilidh
+- **Paragraph:** A guide to what you're interested in, not a package. Nothing is booked, and availability is talked through with you.
+- **Paragraph:** Add to my enquiryOr use the standard form
 
 ## Our childcare
 
@@ -263,7 +271,20 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** Our childcare
 - **H1:** Childcare that fits around the celebration
 - **Paragraph:** A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.
+- **Paragraph:** The menu
 - **H2:** The Little Guest Experience(Proposed, awaiting approval)
+- **Paragraph:** For the little guests, from the first hello to the last dance
+- **Term:** To begin **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Detail:** A warm welcomeA familiar face at the door, and a room set up before the guests arrive. **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Term:** Through the day **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Detail:** Play, games and storiesThe activities on offer are to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Term:** At dinner **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Detail:** A meal at their own paceHow meals are arranged is to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Term:** On the side **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Detail:** A table of their ownWhether it's offered is to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Term:** To finish **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Detail:** A quieter room to wind downEvening care is to be confirmed(Missing, to be supplied) **[TO CONFIRM: What the Little Guest Experience includes, and the activities offered (Lesley to approve)]**
+- **Paragraph:** Each celebration's menu is agreed with whoever is organising it. Nothing here is confirmed until it's agreed in writing.
 - **H2:** What we bring to the venue
 - **Paragraph:** We bring the people, the plan and the play. The venue provides the room.
 - **Paragraph:** Start your enquiry
@@ -274,7 +295,9 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - **List item:** A table of their own: Whether it's offered and what it includes: to be confirmed(Missing, to be supplied)
 - **List item:** A plan with the venue: The room, the timings and the practical details, agreed with the venue coordinator.
 - **List item:** Each family, directly: Needs, allergies and routines are discussed with each family directly, never through this website.
-- **Paragraph:** Order of the day
+- **Paragraph:** Order of Service
+- **Paragraph:** Childcare for the little guests
+- **Paragraph:** Wedding Crèche Scotland
 - **H2:** How it works
 - **Paragraph:** Five steps, from the first hello to the day itself.
 - **List item:** Tell us about the celebrationOur short RSVP asks who you are, the date, the venue and a rough idea of the children coming. Not sure about some of it? Say so.
@@ -453,12 +476,17 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Choose a rough number
 - More than 30
 - Not sure yet
+- Date to be decided
+- For your little guests
+- For the little guests
+- Childcare arrangements are yet to be confirmed.
 - Thank you | Wedding Crèche Scotland
 - Please enter the date as day, month and year.
 - That date has already passed. Please check the year.
 - Simulation only. Nothing has been sent.
 - How enquiries from guests, family, planners and venues are handled, and whose agreement is needed (Lesley to confirm)
 - Send your enquiry
+- Saved as a picture to your device.
 - Please check the details below
 - This form is a simulation. Nothing you type is sent or saved.
 - Only your name and email are needed. Everything else is optional, so answer what you can.
@@ -485,6 +513,10 @@ Nothing here is approved until the client signs it off. Text followed by a statu
 - Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.
 - Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you.
 - Privacy notice
+- A date to remember
+- Enquiry received
+- Childcare arrangements are yet to be confirmed. This card isn't a booking and doesn't reserve the date.
+- Download this card
 - Read about our childcare
 - Back to the home page
 - Shared validation and acknowledgement text comes from `@grow/enquiry` (owned by the lead).

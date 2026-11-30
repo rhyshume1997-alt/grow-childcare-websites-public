@@ -24,12 +24,18 @@ const provider = { '@type': 'Organization', name: site.name };
         <h1 id="page-title">Childcare that fits around the celebration</h1>
         <p class="lede">A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.</p>
       </div>
-      <div class="placecard lge-card" id="little-guest-experience">
-        <span class="placecard-face">
-          <span class="placecard-for">Reserved for little guests</span>
-          <h2 class="placecard-name" id="lge-title"><Fact path="wedding_creche.signature_offer_name" /></h2>
-          <span class="placecard-text" data-verify="What the Little Guest Experience includes, and whether a complimentary personalised childcare plan comes with it (client decisions)">Our name for the way we look after the little guests, from the first hello to the last dance.</span>
-        </span>
+      <div class="menu-card" id="little-guest-experience" aria-labelledby="lge-title">
+        <p class="menu-kicker">The menu</p>
+        <h2 class="menu-title" id="lge-title"><Fact path="wedding_creche.signature_offer_name" /></h2>
+        <p class="menu-sub">For the little guests, from the first hello to the last dance</p>
+        <dl class="menu-courses" data-verify="What the Little Guest Experience includes, and the activities offered (Lesley to approve)">
+          <div><dt>To begin</dt><dd><span class="menu-dish">A warm welcome</span><span class="menu-desc">A familiar face at the door, and a room set up before the guests arrive.</span></dd></div>
+          <div><dt>Through the day</dt><dd><span class="menu-dish">Play, games and stories</span><span class="menu-desc">The activities on offer are <span class="menu-pending">to be confirmed<span class="fact-flag"> (Missing, to be supplied)</span></span></span></dd></div>
+          <div><dt>At dinner</dt><dd><span class="menu-dish">A meal at their own pace</span><span class="menu-desc"><Fact path="wedding_creche.meals_and_dietary" placeholder="How meals are arranged is to be confirmed" /></span></dd></div>
+          <div><dt>On the side</dt><dd><span class="menu-dish">A table of their own</span><span class="menu-desc"><Fact path="wedding_creche.little_guests_table" placeholder="Whether it's offered is to be confirmed" /></span></dd></div>
+          <div><dt>To finish</dt><dd><span class="menu-dish">A quieter room to wind down</span><span class="menu-desc"><Fact path="wedding_creche.evening_care" placeholder="Evening care is to be confirmed" /></span></dd></div>
+        </dl>
+        <p class="menu-foot">Each celebration's menu is agreed with whoever is organising it. Nothing here is confirmed until it's agreed in writing.</p>
       </div>
     </div>
   </section>
@@ -57,10 +63,23 @@ const provider = { '@type': 'Organization', name: site.name };
 
   <section class="section" id="how-it-works" aria-labelledby="process-title">
     <div class="wrap">
-      <div class="order-card">
-      <p class="order-card-title"><span class="script" aria-hidden="true">Order of the day</span></p>
+      <div class="booklet">
+      <div class="booklet-cover">
+        <svg class="booklet-sprig" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+          <path d="M4 52 C30 46 58 34 82 20 C94 13 105 8 116 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          <g fill="currentColor" fill-opacity=".55">
+            <ellipse cx="22" cy="44" rx="7" ry="3.2" transform="rotate(-38 22 44)" /><ellipse cx="44" cy="36" rx="7.5" ry="3.4" transform="rotate(-44 44 36)" />
+            <ellipse cx="50" cy="45" rx="7.5" ry="3.4" transform="rotate(8 50 45)" /><ellipse cx="73" cy="35" rx="7" ry="3.2" />
+            <ellipse cx="88" cy="15" rx="6" ry="2.8" transform="rotate(-56 88 15)" /><ellipse cx="96" cy="22" rx="6" ry="2.8" transform="rotate(-6 96 22)" />
+          </g>
+        </svg>
+        <p class="booklet-cover-title"><span class="script">Order of Service</span></p>
+        <p class="booklet-cover-sub">Childcare for the little guests</p>
+        <p class="booklet-cover-foot">Wedding Crèche Scotland</p>
+      </div>
+      <div class="booklet-page">
       <h2 class="section-title" id="process-title">How it works</h2>
-      <p class="order-card-lede">Five steps, from the first hello to the day itself.</p>
+      <p class="booklet-lede">Five steps, from the first hello to the day itself.</p>
       <ol class="order order-printed">
         <li><h3>Tell us about the celebration</h3><p>Our short RSVP asks who you are, the date, the venue and a rough idea of the children coming. Not sure about some of it? Say so.</p></li>
         <li><h3>We'll be in touch</h3><p data-verify="How guest enquiries are handled (Lesley to confirm)">By phone or email, whichever suits you, to talk about the day and the parts you'd like covered. If you're a guest, we'll check with whoever is organising the wedding first.</p></li>
@@ -68,6 +87,7 @@ const provider = { '@type': 'Organization', name: site.name };
         <li><h3>We plan with the venue and families</h3><p>Once it's agreed, we'll speak to the venue and to each family.</p></li>
         <li><h3>We look after the little guests</h3><p>We arrive early, set up, welcome the children and hand them back to their grown-ups at the end.</p></li>
       </ol>
+      </div>
       </div>
     </div>
   </section>

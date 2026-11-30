@@ -7,6 +7,7 @@ import TablePlan from '../components/TablePlan.astro';
 import Keepsakes from '../components/Keepsakes.astro';
 import Thistle from '../components/Thistle.astro';
 import Invitation from '../components/Invitation.astro';
+import OrderOfTheDay from '../components/OrderOfTheDay.astro';
 import { loadRouting } from '@grow/enquiry/routing';
 import { resolveForRender, displayValue } from '@grow/facts';
 import { jsonld } from '@grow/seo';
@@ -112,12 +113,16 @@ const site = getSite(SITE_KEY);
             <div><dt>Experience</dt><dd><Fact path="wedding_creche.evidence_of_experience" placeholder="To be supplied" /></dd></div>
           </dl>
         </div>
-        <figure class="portrait-mount">
-          <div class="portrait-frame">
-            <span class="script" aria-hidden="true">The team</span>
+        <figure class="guestbook" aria-labelledby="guestbook-title">
+          <div class="guestbook-photo">
+            <span class="guestbook-corner tl" aria-hidden="true"></span><span class="guestbook-corner tr" aria-hidden="true"></span>
+            <span class="guestbook-corner bl" aria-hidden="true"></span><span class="guestbook-corner br" aria-hidden="true"></span>
             <small><Fact path="wedding_creche.team_photo" placeholder="Photograph to come, once it's approved" /></small>
           </div>
-          <figcaption>Names and roles will appear once they're approved.</figcaption>
+          <p class="guestbook-title" id="guestbook-title">A welcome from Lesley</p>
+          <p class="guestbook-entry" data-verify="Lesley's welcome, in her own words from the discovery notes, once she has approved it">Lesley's own words of welcome will go here <span class="fact-flag">(Missing, to be supplied)</span></p>
+          <p class="guestbook-sign" aria-hidden="true">Lesley</p>
+          <figcaption class="visually-hidden">A guestbook page with a welcome from Lesley. Her photograph and wording are still to come.</figcaption>
         </figure>
       </div>
     </div>
@@ -125,10 +130,9 @@ const site = getSite(SITE_KEY);
 
   <section class="section" aria-labelledby="how-title">
     <div class="wrap">
-      <div class="order-card">
-      <p class="order-card-title"><span class="script" aria-hidden="true">Order of the day</span></p>
+      <div class="steps-plain">
       <h2 class="section-title" id="how-title">From first hello to the last dance</h2>
-      <p class="order-card-lede">Three steps, whoever is getting in touch.</p>
+      <p class="lede">Three steps, whoever is getting in touch.</p>
       <ol class="order order-printed">
         <li><h3>Tell us about the celebration</h3><p>The date, the venue and roughly how many children are coming. If you don't know everything yet, that's fine.</p></li>
         <li><h3>We'll be in touch</h3><p data-verify="How guest enquiries are handled (Lesley to confirm)">By phone or email, whichever suits you, to hear about the day and the little guests. If you're a guest, we'll check with whoever is organising the wedding first.</p></li>
@@ -178,16 +182,9 @@ const site = getSite(SITE_KEY);
     </div>
   </section>
 
-  <section class="section rsvp-invite" id="rsvp" aria-labelledby="rsvp-title">
+  <section class="section rsvp-invite" id="rsvp" aria-labelledby="otd-title">
     <div class="wrap">
-      <div class="rsvp-note">
-        <h2 id="rsvp-title">Kindly reply</h2>
-        <p>Your invitation is waiting at the top of the page. Open it to start a childcare enquiry.</p>
-        <p class="rsvp-note-actions">
-          <a class="btn" href="#invitation" data-open-invitation>Open your invitation</a>
-          <a class="text-link" href="/enquire">Or use the standard form</a>
-        </p>
-      </div>
+      <OrderOfTheDay />
     </div>
   </section>
 

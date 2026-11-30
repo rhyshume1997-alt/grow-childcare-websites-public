@@ -133,11 +133,13 @@ const { table, bookingTerms } = Astro.props;
     closer.addEventListener('click', close);
     root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root!.dataset.state !== 'closed') { e.preventDefault(); close(); } });
     // Other parts of the page (the closing "Kindly reply" card) can open it.
-    document.querySelectorAll<HTMLElement>('[data-open-invitation]').forEach((el) => el.addEventListener('click', (e) => {
-      e.preventDefault();
+    const openFromElsewhere = () => {
       root!.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
       open();
-    }));
+    };
+    document.querySelectorAll<HTMLElement>('[data-open-invitation]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openFromElsewhere(); }));
+    // The Order of the Day asks for it after storing the parts of the day it should pre-tick.
+    window.addEventListener('wcs:open-invitation', openFromElsewhere);
     root.classList.add('is-ready');
   }
 </script>

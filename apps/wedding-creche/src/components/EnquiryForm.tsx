@@ -8,6 +8,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
 import { track } from '@grow/analytics';
+import { downloadDateCard, type DateCardText } from '../lib/dateCard';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type BookingTerms = { text: string; status: string; flagged: boolean };
@@ -48,6 +49,37 @@ const COUNTS: [string, string][] = [
   ['11-20', '11 to 20'], ['21-30', '21 to 30'], ['30+', 'More than 30'], ['unsure', 'Not sure yet'],
 ];
 
+// The date for the card: the date given, a rough date, or "to be decided". Never treated as reserved.
+function dateLabel(data: Record<string, string>): string {
+  if (data.date && !data.date_unknown) {
+    const d = new Date(`${data.date}T00:00:00`);
+    if (!Number.isNaN(d.getTime())) return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
+  }
+  const rough = String(data.date_rough ?? '').trim();
+  return rough ? rough.slice(0, 60) : 'Date to be decided';
+}
+const cardFor = (who: Who) => (['couple', 'guest', 'family'].includes(who) ? 'For your little guests' : 'For the little guests');
+function cardText(t: { first: string; who: Who; date: string }): DateCardText {
+  return {
+    kicker: cardFor(t.who),
+    date: t.date,
+    body: [`Thank you${t.first ? `, ${t.first},` : ''} for telling us about the celebration.`, "We'll be in touch to talk through the childcare you need."],
+    note: ['Childcare arrangements are yet to be confirmed.', "This card isn't a booking and doesn't reserve the date."],
+  };
+}
+
+// A small botanical sprig (the table plan's drawing), inline so the card works on any page.
+const LEAVES: [number, number, number, number, number][] = [[22, 44, 7, 3.2, -38], [26, 53, 7, 3.2, 14], [44, 36, 7.5, 3.4, -44], [50, 45, 7.5, 3.4, 8], [66, 26, 7, 3.2, -50], [73, 35, 7, 3.2, 0], [88, 15, 6, 2.8, -56], [96, 22, 6, 2.8, -6]];
+function Sprig() {
+  return (
+    <svg className="date-card-sprig" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+      <path d="M4 52 C30 46 58 34 82 20 C94 13 105 8 116 6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <g fill="currentColor" fillOpacity=".55">{LEAVES.map(([cx, cy, rx, ry, r]) => <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${r} ${cx} ${cy})`} />)}</g>
+      <circle cx="112" cy="7" r="2.6" fill="currentColor" fillOpacity=".7" />
+    </svg>
+  );
+}
+
 function shouldFail() {
   // Prototype only: ?simulate=failure, or the prototype checkbox, makes the next send fail so the failure state can be reviewed.
   if (typeof window === 'undefined') return false;
@@ -73,7 +105,21 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
   const copy = COPY[who];
   const [busy, setBusy] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
-  const [thanks, setThanks] = useState<{ first: string; ack: string; who: Who } | null>(null);
+  const [thanks, setThanks] = useState<{ first: string; ack: string; who: Who; date: string } | null>(null);
+  const [saved, setSaved] = useState<'' | 'saving' | 'saved' | 'failed'>('');
+  // Parts of the day: controlled, so the Order of the Day section (or ?moments= on the enquiry page) can pre-tick them.
+  const [moments, setMoments] = useState<string[]>([]);
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).getAll('moments').flatMap((v) => v.split(','));
+    let fromStore: string[] = [];
+    try { fromStore = JSON.parse(sessionStorage.getItem('wcs-moments') ?? '[]'); } catch { /* ignore */ }
+    const valid = (list: string[]) => list.filter((v) => MOMENTS.some(([m]) => m === v));
+    const first = valid(fromUrl.length ? fromUrl : fromStore);
+    if (first.length) setMoments(first);
+    const onPick = (e: Event) => setMoments(valid((e as CustomEvent<string[]>).detail ?? []));
+    window.addEventListener('wcs:moments', onPick);
+    return () => window.removeEventListener('wcs:moments', onPick);
+  }, []);
 
   useEffect(() => { formRef.current?.setAttribute('data-hydrated', 'true'); }, []);
   // Bring a message into view below the sticky header, then focus it so screen readers announce it.
@@ -127,7 +173,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
     setErrors({});
     setSummary(false);
     if (!res.routed) { // honeypot: bots see the same thanks, nothing is counted
-      setThanks({ first: '', ack: 'Simulation only. Nothing has been sent.', who });
+      setThanks({ first: '', ack: 'Simulation only. Nothing has been sent.', who, date: dateLabel(data) });
       return;
     }
     setBusy(true);
@@ -138,7 +184,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
         track('enquiry_failed', { site: table.site, reason: 'send' });
         return;
       }
-      setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: res.acknowledgement ?? '', who });
+      setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: res.acknowledgement ?? '', who, date: dateLabel(data) });
       track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true', enquirer: who || 'unanswered' }); // only after (simulated) success; a category, never what was typed
     }, 700);
   }
@@ -239,7 +285,8 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
           <fieldset className="field">
             <legend className="field-label sub-legend">Which parts of the day?</legend>
             <div className="check-grid three">
-              {MOMENTS.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="moments" value={v} /> {l}</label>)}
+              {MOMENTS.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="moments" value={v} checked={moments.includes(v)}
+                onChange={(e) => { const on = e.currentTarget.checked; setMoments((m) => on ? [...m, v] : m.filter((x) => x !== v)); }} /> {l}</label>)}
             </div>
           </fieldset>
           <div className="field">
@@ -300,8 +347,23 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
         <div className="thanks" role="status" aria-live="polite" tabIndex={-1} ref={thanksRef} data-enquiry-result="">
         {thanks && (
           <>
-            <h2>Thank you{thanks.first ? `, ${thanks.first}` : ''}</h2>
-            <p>{COPY[thanks.who].thanks}</p>
+            <div className="date-card">
+              <Sprig />
+              <p className="date-card-for">{cardFor(thanks.who)}</p>
+              <h2 className="date-card-title">A date to remember</h2>
+              <p className="date-card-date">{thanks.date}</p>
+              <p className="date-card-status">Enquiry received</p>
+              <p className="date-card-body">Thank you{thanks.first ? `, ${thanks.first},` : ''} for telling us about the celebration. {COPY[thanks.who].thanks}</p>
+              <p className="date-card-note">Childcare arrangements are yet to be confirmed. This card isn't a booking and doesn't reserve the date.</p>
+            </div>
+            <p className="date-card-save">
+              <button type="button" className="btn btn-quiet" onClick={async () => {
+                setSaved('saving');
+                const ok = await downloadDateCard(cardText(thanks)).catch(() => false);
+                setSaved(ok ? 'saved' : 'failed');
+              }}>Download this card</button>
+              <span className="hint" aria-live="polite">{saved === 'saved' ? 'Saved as a picture to your device.' : saved === 'failed' ? "Sorry, that didn't save. You can take a screenshot instead." : 'Made on your device. Nothing is uploaded.'}</span>
+            </p>
             <p className="ack">{thanks.ack}</p>
             {COPY[thanks.who].terms && <p className="thanks-small"><span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>}
             <p className="thanks-actions"><a className="btn btn-quiet" href="/our-childcare">Read about our childcare</a> <a className="text-link" href="/">Back to the home page</a></p>

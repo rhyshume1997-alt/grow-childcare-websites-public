@@ -118,6 +118,7 @@ test('full RSVP: not-decided boxes, past date, success with focus and title, no 
   await expect(form.getByRole('button', { name: /sending/i })).toBeDisabled();
   const thanks = page.locator('[data-enquiry-result]');
   await expect(thanks).toContainText('Thank you, Alex');
+  await expect(thanks.locator('.date-card')).toContainText('Date to be decided');
   await expect(thanks).toContainText('not a booking confirmation');
   await expect(thanks).toBeFocused();
   await expect(page).toHaveTitle(/Thank you/);
@@ -288,14 +289,76 @@ test('invitation: without JavaScript the card is already open and the form is in
   await ctx.close();
 });
 
-test('invitation: the closing "Kindly reply" button opens it, and the plain form stays one click away', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop');
+test('order of the day: the ticked parts open the invitation already ticked, and the standard form stays one click away', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.inv-plain a[href="/enquire"]')).toBeVisible();
-  await expect(page.locator('.site-nav a[href="/enquire"]')).toBeVisible();
-  await page.locator('[data-open-invitation]').click();
-  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', /opening|open/);
-  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+  const otd = page.locator('[data-order-of-day]');
+  await otd.scrollIntoViewIfNeeded();
+  await expect(otd).toContainText('not a package');
+  await expect(otd).toContainText('Nothing is booked');
+  await otd.getByText('The ceremony').click();
+  await otd.getByText('The evening').click();
+  await otd.getByRole('button', { name: 'Add to my enquiry' }).click();
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 4000 });
+  const form = page.locator('[data-invitation] form');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value))).toEqual(['ceremony', 'evening']);
+  await expect(otd.locator('a[href="/enquire"]')).toBeVisible();
+});
+
+test('order of the day: the enquiry page picks up the parts from the link, and without JavaScript the card is a plain form', async ({ page, browser }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/enquire?moments=speeches,breakfast');
+  const form = page.locator('form[data-simulated-enquiry]');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value).sort())).toEqual(['breakfast', 'speeches']);
+  const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
+  const p = await ctx.newPage();
+  await p.goto('/');
+  await expect(p.locator('[data-order-of-day]')).toHaveAttribute('action', '/enquire');
+  await expect(p.locator('[data-order-of-day]')).toHaveAttribute('method', 'get');
+  await ctx.close();
+});
+
+test('success card: "A date to remember" uses the event date, says enquiry received and confirms nothing, and downloads locally', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await page.goto('/enquire');
+  const form = page.locator('form[data-simulated-enquiry]');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await form.getByLabel("I'm a wedding planner or event organiser", { exact: true }).check();
+  await form.getByLabel('Date of the event', { exact: true }).fill('2027-06-12');
+  await form.getByLabel('Your name').fill('Sam Example');
+  await form.getByLabel('Email address').fill('sam@example.com');
+  await form.getByRole('button', { name: /send your enquiry/i }).click();
+  const card = page.locator('[data-enquiry-result] .date-card');
+  await expect(card).toBeVisible();
+  await expect(card.locator('h2')).toHaveText('A date to remember');
+  await expect(card).toContainText('For the little guests');
+  await expect(card).toContainText('Saturday 12 June 2027');
+  await expect(card).toContainText('Enquiry received');
+  await expect(card).toContainText('Childcare arrangements are yet to be confirmed');
+  await expect(card).toContainText("doesn't reserve the date");
+  await expect(card).not.toContainText(/save the date|confirmed booking|reserved/i);
+  const requests = [];
+  page.on('request', (r) => requests.push(r.url()));
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download this card' }).click()]);
+  expect(download.suggestedFilename()).toBe('wedding-creche-enquiry-card.png');
+  expect(requests.filter((u) => !u.startsWith('blob:') && !u.startsWith('data:'))).toEqual([]); // made on the device, nothing uploaded
+});
+
+test('success card: with no date it says the date is to be decided, and a guest gets "For your little guests"', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone');
+  await page.goto('/enquire');
+  const form = page.locator('form[data-simulated-enquiry]');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await form.getByLabel("I'm attending as a guest", { exact: true }).check();
+  await form.getByLabel('Your name').fill('Sam Example');
+  await form.getByLabel('Email address').fill('sam@example.com');
+  await form.getByRole('button', { name: /send your enquiry/i }).click();
+  const card = page.locator('[data-enquiry-result] .date-card');
+  await expect(card).toContainText('For your little guests');
+  await expect(card).toContainText('Date to be decided');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test('the clean-view notice only shows in clean view', async ({ page }, info) => {
