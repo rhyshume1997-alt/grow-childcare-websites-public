@@ -16,18 +16,20 @@ const deg = (r) => (r * 180) / Math.PI;
 
 // fs is the lettering size in plate units. It is drawn at the same size in the markup, so the leaf is sized to hold it.
 export const HERO_MODES = {
-  wide: { width: 1200, height: 520, fs: 15.5, trunk: 190, base: 462, nameBox: { w: 400, h: 56 } },
-  narrow: { width: 390, height: 650, fs: 13.5, trunk: 215, base: 600, nameBox: { w: 170, h: 66 } },
+  wide: { width: 1280, height: 520, fs: 16, trunk: 172, base: 462, nameBox: { w: 340, h: 56 } },
+  narrow: { width: 390, height: 700, fs: 13.5, trunk: 240, base: 650, nameBox: { w: 170, h: 66 } },
 };
 
+const MAX_TILT = 76; // degrees: steeper lettering is hard to read, so no value leaf leans further than this
 const textWidth = (text, fs) => text.length * fs * 0.46;
 // three circles along a leaf's axis stand in for its outline when checking for collisions
 const circlesOf = (x, y, aDeg, L) => {
   const a = (aDeg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
-  return [[0.24, 0.15], [0.5, 0.19], [0.76, 0.15]].map(([u, r]) => ({ x: x + c * L * u, y: y + s * L * u, r: L * r }));
+  // five circles that follow the leaf's real width (widest about 40% along), plus a pixel of margin
+  return [0.12, 0.3, 0.48, 0.66, 0.84].map((u) => ({ x: x + c * L * u, y: y + s * L * u, r: L * 0.165 * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.82)), 0.85) + 2.5 }));
 };
 const circleHitsRect = (c, r, pad = 0) => { const nx = Math.max(r.x1, Math.min(c.x, r.x2)), ny = Math.max(r.y1, Math.min(c.y, r.y2)); return Math.hypot(c.x - nx, c.y - ny) < c.r + pad; };
-const circlesHit = (A, B, slack = -2) => A.some((a) => B.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r - slack));
+const circlesHit = (A, B, slack = -3) => A.some((a) => B.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r - slack));
 const circleNearPoints = (c, pts, pad) => pts.some((p) => Math.hypot(c.x - p.x, c.y - p.y) < c.r + pad);
 
 // where each branch ends. Two businesses: one left, one right, level. Other counts fan out and stagger.
@@ -35,8 +37,8 @@ function branchEnds(n, mode) {
   const { width: W } = HERO_MODES[mode], cx = W / 2;
   if (mode === 'wide') {
     if (n === 1) return [{ x: cx, y: 120, side: 'centre' }];
-    if (n === 2) return [{ x: cx - 200, y: 88, side: 'left' }, { x: cx + 200, y: 84, side: 'right' }];
-    const gap = Math.min(300, 760 / (n - 1));
+    if (n === 2) return [{ x: cx - 250, y: 112, side: 'left' }, { x: cx + 250, y: 106, side: 'right' }];
+    const gap = Math.min(320, 820 / (n - 1));
     return Array.from({ length: n }, (_, i) => { const x = cx + (i - (n - 1) / 2) * gap; return { x, y: i % 2 ? 168 : 88, side: x < cx - 40 ? 'left' : x > cx + 40 ? 'right' : 'centre' }; });
   }
   if (n === 1) return [{ x: cx, y: 170, side: 'centre' }];
@@ -108,32 +110,38 @@ export function heroPlant(services, shared, { mode = 'wide', seed = 20261201 } =
   const reachTime = (si, s) => { const st = stems[si]; return st.t + st.d * Math.pow(Math.min(1, s / (st.c.L || 1)), 0.9); };
 
   // -- the value leaves: each word sits along the centre vein of its own leaf, which grows from the stem that carries it.
-  const placedCircles = [];
+  const placedCircles = [], placedText = [];
+  const textBox = (x, y, aDeg, L, tw) => { const a = (aDeg * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a), cx0 = x + c * L * 0.5, cy0 = y + sn * L * 0.5, h = fs * 1.4, W2 = tw * 1.06, hw = Math.abs(c) * W2 / 2 + Math.abs(sn) * h / 2, hh = Math.abs(sn) * W2 / 2 + Math.abs(c) * h / 2; return { x1: cx0 - hw, x2: cx0 + hw, y1: cy0 - hh, y2: cy0 + hh }; };
+  const boxHit = (a, b, pad = 2) => a.x1 < b.x2 + pad && a.x2 > b.x1 - pad && a.y1 < b.y2 + pad && a.y2 > b.y1 - pad;
   const dropped = [];
   const wordLeaf = (text, group, si, f, sideHint) => {
-    const c = stems[si].c, tw = textWidth(text, fs), L = r1(Math.max(wide ? 72 : 64, tw / 0.7));
-    for (const df of [0, -0.04, 0.04, -0.08, 0.08, -0.13, 0.13, -0.2, 0.2, -0.28, 0.28]) for (const sg of [sideHint, -sideHint]) for (const spread of [56, 46, 66, 38, 76, 30, 86]) {
+    const c = stems[si].c, tw = textWidth(text, fs), L = r1(Math.max(wide ? 72 : 64, tw / 0.74));
+    for (const df of [0, -0.04, 0.04, -0.08, 0.08, -0.13, 0.13, -0.2, 0.2, -0.28, 0.28, -0.36, 0.36]) for (const sg of [sideHint, -sideHint]) for (const spread of [56, 46, 66, 38, 76, 30, 86, 22, 94]) {
       const s = c.L * Math.min(0.94, Math.max(0.05, f + df)), i = indexAtLen(c, s), p = c.pts[i], a = deg(tangentAt(c, i)) + sg * spread;
+      const tilt = Math.abs(((a + 90) % 180 + 180) % 180 - 90); // how far the lettering leans from horizontal, whichever way it is flipped
+      if (tilt > MAX_TILT) continue;
       const circ = circlesOf(p.x, p.y, a, L);
       const inside = circ.every((q) => q.x - q.r > bounds.x1 && q.x + q.r < bounds.x2 && q.y - q.r > bounds.y1 && q.y + q.r < bounds.y2);
       if (!inside) continue;
       if (circ.some((q) => reserved.some((r) => circleHitsRect(q, r, 4)))) continue;
       if (placedCircles.some((o) => circlesHit(circ, o))) continue;
+      const tb = textBox(p.x, p.y, a, L, tw); if (placedText.some((o) => boxHit(tb, o))) continue; if (reserved.some((r) => boxHit(tb, r))) continue;
       const others = stemPts.filter((q) => !stems[si].c.pts.includes(q));
-      if (circ.some((q) => circleNearPoints(q, others, 3))) continue;
-      placedCircles.push(circ);
+      if (circ.some((q) => circleNearPoints(q, others, 4))) continue;
+      placedCircles.push(circ); placedText.push(tb);
       const shape = leaf(L, 'broad', rand);
       const w = { text, group, stem: si, s: r1(s), x: r1(p.x), y: r1(p.y), a: r1(a), L, fold: r1(-sg * (38 + rand() * 12)), shape, circles: circ, flip: Math.cos((a * Math.PI) / 180) < 0, tw: r1(tw), t: r1(reachTime(si, s) + 0.05) };
       words.push(w); return true;
     }
     return false;
   };
-  const spread = (list, group, si, f0, f1, hint) => list.forEach((text, i) => {
-    const f = lerp(f0, f1, (i + 0.5) / list.length);
-    if (wordLeaf(text, group, si, f, i % 2 ? -hint : hint)) return;
-    if ([0.5, 0.35, 0.65, 0.22, 0.8, 0.9, 0.12].some((g) => wordLeaf(text, group, si, g, hint) || wordLeaf(text, group, si, g, -hint))) return;
-    dropped.push(text);
-  });
+  // the longest words go first, while there is room for their long leaves; each keeps its own place along the stem
+  const spread = (list, group, si, f0, f1, hint) => list.map((text, i) => ({ text, f: lerp(f0, f1, (i + 0.5) / list.length), side: i % 2 ? -hint : hint }))
+    .sort((a, b) => b.text.length - a.text.length).forEach(({ text, f, side }) => {
+      if (wordLeaf(text, group, si, f, side)) return;
+      if ([0.5, 0.35, 0.65, 0.22, 0.8, 0.9, 0.12, 0.42, 0.58, 0.72, 0.28].some((g) => wordLeaf(text, group, si, g, side) || wordLeaf(text, group, si, g, -side))) return;
+      dropped.push(text);
+    });
   // shared values up the trunk (the first two low down, over the roots); each business's own along its branch
   spread(shared, 'shared', trunkIdx, 0.06, 0.88, 1);
   services.forEach((svc, i) => spread(svc.values ?? [], svc.key, branchIdx[i], 0.1, 0.93, ends[i].x < cx ? -1 : 1));

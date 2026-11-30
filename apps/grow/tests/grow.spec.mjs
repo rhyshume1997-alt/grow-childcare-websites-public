@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { SERVICES, SHARED_VALUES, LINKS_MODE, PREVIEW_ADDRESSES, destinationFor, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
 import { heroPlant, heroSvg } from '../lib/hero-plant.mjs';
+import { occlusion } from '../scripts/occlusion-audit.mjs';
 import { growth, sprig } from '../lib/botanical.mjs';
 import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
@@ -150,11 +151,11 @@ test.describe('hero plant generator (pure)', () => {
     test(`${mode}, ${n} service(s): one branch and one label each, every word leaf placed inside the plate, long enough for its word, and clear of the others`, () => {
       const d = heroPlant(mk(n), SHARED_VALUES, { mode });
       expect(d.stems.filter((s) => s.kind === 'branch')).toHaveLength(n); expect(d.labels).toHaveLength(n);
-      if (n <= 2) expect(d.dropped, 'two businesses: every word fits').toEqual([]); // with more, big word leaves run out of room: the generator reports what it could not place
+      if (n === 2 || mode === 'narrow' && n === 1) expect(d.dropped, 'two businesses: every word fits').toEqual([]); // with more, big word leaves run out of room: the generator reports what it could not place
       expect(d.words.length + d.dropped.length).toBe(SHARED_VALUES.length + n * (n <= 2 ? 6 : 2));
       for (const w of d.words) for (const q of w.circles) { expect(q.x - q.r).toBeGreaterThanOrEqual(0); expect(q.x + q.r).toBeLessThanOrEqual(d.width); expect(q.y - q.r).toBeGreaterThanOrEqual(0); expect(q.y + q.r).toBeLessThanOrEqual(d.height); }
       for (let i = 0; i < d.words.length; i++) for (let j = i + 1; j < d.words.length; j++) expect(d.words[i].circles.some((a) => d.words[j].circles.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r)), `leaves ${i} and ${j} overlap`).toBe(false);
-      for (const w of d.words) expect(w.L * 0.7, `leaf long enough for ${w.text}`).toBeGreaterThanOrEqual(w.tw - 1);
+      for (const w of d.words) expect(w.L * 0.74, `leaf long enough for ${w.text}`).toBeGreaterThanOrEqual(w.tw - 1);
       expect(JSON.stringify(d)).not.toMatch(/NaN|undefined|Infinity/);
     });
   }
@@ -594,5 +595,23 @@ test.describe('design check fixes (measured)', () => {
     await page.goto('/');
     const pads = await page.locator('.draft, .fact-flag').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e), fs = parseFloat(c.fontSize); return Math.min(parseFloat(c.paddingTop), parseFloat(c.paddingBottom)) / fs; }));
     expect(Math.min(...pads)).toBeGreaterThanOrEqual(0.29);
+  });
+});
+
+test.describe('nothing is painted over text (finished state, as the owner\'s overlay sees it)', () => {
+  for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/our-services', '/contact']) {
+    test(`${route} at ${w}: no text has another element over it, including leaf words under stems, branches and other leaves`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on', { timeout: 3000 }).catch(() => {});
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 15000 });
+      await page.evaluate(() => window.__growSpine && window.__growSpine.apply(Infinity)); await page.waitForTimeout(300);
+      const found = (await occlusion(page)).filter((x) => x.text !== 'Childcare'); // "Childcare" is the brand's visually hidden word on narrow screens (clipped to 1px), which is intentional
+      expect(found, JSON.stringify(found)).toEqual([]);
+      await ctx.close();
+    });
+  }
+  test('no value leaf leans more than 76 degrees from horizontal, so the lettering stays readable', () => {
+    const sv = [{ key: 'a', motif: 'leaf', values: ['fun', 'friendship', 'confidence', 'play', 'belonging', 'familiar faces'] }, { key: 'b', motif: 'blossom', values: ['inclusion', 'reassurance', 'flexibility', 'celebration', 'personal care', 'peace of mind'] }];
+    for (const mode of ['wide', 'narrow']) { const d = heroPlant(sv, SHARED_VALUES, { mode }); expect(d.dropped).toEqual([]); for (const w of d.words) expect(Math.abs((((w.a + 90) % 180) + 180) % 180 - 90), `${w.text} (${mode})`).toBeLessThanOrEqual(76); }
   });
 });

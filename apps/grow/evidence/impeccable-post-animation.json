@@ -1,0 +1,62 @@
+[
+ {
+  "page": "/",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ }
+]

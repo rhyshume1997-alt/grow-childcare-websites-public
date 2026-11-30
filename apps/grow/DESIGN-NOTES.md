@@ -176,3 +176,17 @@ Measured with `scripts/type-audit.mjs` (contrast against the real background, li
 - **For launch**, build with `GROW_LINKS=production`. Links then go to the business's own domain from `@grow/config`, and the build stops unless that domain is `verified`. A business with no confirmed domain falls back to the on-site enquiry. Today CASS is `unverified`, so a production build is correctly blocked until the owner confirms it.
 - **Wedding Crèche Scotland stays marked "Address unconfirmed"** next to its link in the hero, on its branch label, in the footer and on About, and its section says its production address is still to be confirmed (with a route to ask).
 - **Grow's own look.** The footer lists the businesses in Grow's own serif and spacing with a one-line description each, not a shared navigation bar. The sister sites' links back to Grow are theirs to build.
+
+---
+
+## Revision 6b: overlay findings, investigated one by one
+
+The owner's Impeccable Chrome overlay sees the hydrated page after the animation; the CLI gate sees the first paint. Both were run: the CLI detector against the finished state at 1440 and 390 (`scripts/impeccable-post-animation.mjs`, attached over CDP after the plant finishes and the page-length stem is fully grown) reports only `cream-palette`, the documented exception. The overlay's extra checks were reproduced by measurement (`scripts/occlusion-audit.mjs`: every letter of every text is hit-tested for anything painted over it, plus bounding-box overlaps between words and names), which found real problems:
+- **Leaf words under other leaves, stems and words (fixed).** Value leaves were checked with three coarse circles, so neighbouring leaf outlines, the branch line and other words could land over a word. Leaves now use five circles following their real width, keep clear of every other stem, and reserve the bounding box of their lettering so no two words overlap even by bounding box. Longest words are placed first. Verified per letter at 1440 and 390 on every page: nothing painted over any text.
+- **Near-vertical lettering (fixed).** Some words ran almost straight up a leaf. No value leaf now leans more than 76 degrees from horizontal (tested).
+- **Stem and branch ends over label text (fixed).** Branch ends stopped on the label's arrow (desktop) and first letter (mobile); they now stop short with a smaller tip leaf.
+- **Hero names over the drawing (intentional).** The two business names are real links set at the branch ends, over the plate by design. No word leaf overlaps a name (tested).
+- **Page-length stem over the page (intentional).** It sits above content by design but is pointer-transparent and never over text (tested for headings, paragraphs, buttons, labels and picture windows).
+- **"Childcare" in the header at 390 (false positive).** The brand's second word is visually hidden on narrow screens (1px, clipped) and stays in the link's accessible name. The hit-test sees its unclipped text box. Evidence: its rendered box is 1px; it is excluded in the test with that reason.
+- **Cramped padding, hairline border with wide shadow, side-tab accent border.** Padding on flags and chips was raised to 0.3em earlier. Grow's stylesheet contains no `box-shadow` and no left or right accent borders (`grep` finds none), so the shadow and side-tab rules have nothing to match.
+- **cream-palette (documented exception)** in `EXCEPTIONS.md`, unchanged.
