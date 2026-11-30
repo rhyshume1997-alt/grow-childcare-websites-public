@@ -1,0 +1,18 @@
+---
+// Privacy placeholder for the Plain and Mix versions. Not indexable.
+import Fact from '../components/Fact.astro';
+import { at, type Version } from '../lib/versions';
+interface Props { version: Extract<Version, 'plain' | 'mix'> }
+const { version } = Astro.props;
+---
+<section class="s-page-head s-page-head-tight" aria-labelledby="page-title">
+  <div class="s-wrap">
+    <nav class="s-breadcrumb" aria-label="Breadcrumb"><ol><li><a href={at(version, '/')}>Home</a></li><li aria-current="page">Privacy notice</li></ol></nav>
+    <h1 id="page-title">Privacy notice</h1>
+  </div>
+</section>
+<div class="s-wrap s-prose s-section-tight">
+  <p class="s-placeholder"><strong>Placeholder.</strong> The approved privacy notice will go here. It needs the company's details (<Fact path="client.legal_entity" placeholder="to be supplied" />) and a data protection review before launch.</p>
+  <h2 class="s-h2">What this prototype does with your details</h2>
+  <p>Nothing. The enquiry form is a simulation. What you type isn't sent, stored or passed on, and no analytics service is loaded.</p>
+</div>

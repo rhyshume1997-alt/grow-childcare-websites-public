@@ -1,29 +1,29 @@
 ---
 // Our childcare. Owned by the Wedding Crèche builder. Proposed copy, awaiting client approval.
-import Base from '../layouts/Base.astro';
-import Fact from '../components/Fact.astro';
-import Thistle from '../components/Thistle.astro';
-import { familyLinks } from '../lib/family';
-import PendingFact from '../components/PendingFact.astro';
-import { STARTER, OPTIONS, COLLECTIONS, priceLabel, PRICES_PUBLISHED } from '../data/menu';
+import Base from '../../layouts/Base.astro';
+import Fact from '../../components/Fact.astro';
+import Thistle from '../../components/Thistle.astro';
+import { familyLinks } from '../../lib/family';
+import PendingFact from '../../components/PendingFact.astro';
+import { STARTER, OPTIONS, COLLECTIONS, priceLabel, PRICES_PUBLISHED } from '../../data/menu';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
-import { SITE_KEY } from '../site.mjs';
+import { SITE_KEY } from '../../site.mjs';
 const site = getSite(SITE_KEY);
 const [grow, cass] = familyLinks();
 const provider = { '@type': 'Organization', name: site.name };
 ---
-<Base path="/our-childcare" title="Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland"
+<Base path="/designed/our-childcare" title="Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland"
   description="A wedding crèche or a babysitter, tailored to each celebration: how each works, the options you can add, and what changes the price."
   jsonLd={[
     jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: "A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.", provider }), // must match the visible lede below
-    jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/' }, { name: 'Our childcare', path: '/our-childcare' }]),
+    jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/designed' }, { name: 'Our childcare', path: '/designed/our-childcare' }]),
   ]}>
 
   <section class="page-hero" aria-labelledby="page-title">
     <div class="wrap page-hero-grid">
       <div class="page-hero-text">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/designed">Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
         <Thistle class="sprig" />
         <h1 id="page-title">Childcare that fits around the celebration</h1>
         <p class="lede">A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.</p>
@@ -50,7 +50,7 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="prose">
         <h2 class="section-title" id="provide-title">What we bring to the venue</h2>
         <p>We bring the people, the plan and the play. The venue provides the room.</p>
-        <p class="inline-cta"><a class="btn btn-quiet" href="/enquire">Start your enquiry</a></p>
+        <p class="inline-cta"><a class="btn btn-quiet" href="/designed/enquire">Start your enquiry</a></p>
       </div>
       <div class="service-card provide-sheet">
         <h3>The plan</h3>
@@ -155,7 +155,7 @@ const provider = { '@type': 'Organization', name: site.name };
           </ul>
         </div>
       </div>
-      <p class="compare-note">Not sure which suits the day? <a href="/enquire">Tell us about the celebration</a> and we'll help you work it out.</p>
+      <p class="compare-note">Not sure which suits the day? <a href="/designed/enquire">Tell us about the celebration</a> and we'll help you work it out.</p>
     </div>
   </section>
 
@@ -164,7 +164,7 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="prose">
         <h2 class="section-title" id="coverage-title">Where we work</h2>
         <p>Our service area is being confirmed: <Fact path="wedding_creche.service_area" placeholder="area to be supplied" /></p>
-        <p>Planning another kind of celebration? <a href="/enquire">Tell us about it</a> and we'll let you know if we can help.</p>
+        <p>Planning another kind of celebration? <a href="/designed/enquire">Tell us about it</a> and we'll let you know if we can help.</p>
         <p data-verify="Please confirm how Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related.">Looking for childcare beyond a wedding? We're part of the Grow family, alongside <a href={grow.href} data-cross-site="grow">{grow.name}</a> and <a href={cass.href} data-cross-site="cass">{cass.name}</a> (a proposed relationship, still to be confirmed).</p>
       </div>
       <div id="costs">
@@ -209,7 +209,7 @@ const provider = { '@type': 'Organization', name: site.name };
         <details class="faq" data-faq="pay"><summary>Can I pay online?</summary>
           <div class="faq-body"><p data-verify="Please confirm how and when you send invoices.">No. Once your plan is agreed, we'll send you an invoice.</p></div></details>
       </div>
-      <p class="faq-more"><a class="btn" href="/enquire">Start your enquiry</a></p>
+      <p class="faq-more"><a class="btn" href="/designed/enquire">Start your enquiry</a></p>
     </div>
   </section>
 

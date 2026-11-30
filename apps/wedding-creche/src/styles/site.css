@@ -2678,3 +2678,7 @@ html:not(.js) .tp-moment { cursor: default; }
 .compare-col > p, .collections-note { max-width: 29em; }
 .collections-note { margin-inline: auto; }
 .collections-note, .otd-note, .family-note, .cal-note { max-width: 27em; }
+
+/* A fact's placeholder or flag can be one long token (in a build where a fact is missing). Let it wrap rather than
+   push the page sideways on a phone. Only breaks where a line would otherwise overflow. */
+.fact, .fact-flag { overflow-wrap: anywhere; }

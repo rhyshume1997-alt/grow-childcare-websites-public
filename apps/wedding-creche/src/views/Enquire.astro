@@ -1,0 +1,30 @@
+---
+// The enquiry page for the Plain and Mix versions: the same form, routing and calendar as the Designed version.
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import Rich from '../components/Rich.astro';
+import { at, type Version } from '../lib/versions';
+import { enquiryProps } from '../lib/enquiry';
+import { NEXT_STEPS } from '../content/site';
+interface Props { version: Extract<Version, 'plain' | 'mix'> }
+const { version } = Astro.props;
+const { table, bookingTerms } = enquiryProps();
+---
+<section class="s-page-head s-page-head-tight" aria-labelledby="page-title">
+  <div class="s-wrap">
+    <nav class="s-breadcrumb" aria-label="Breadcrumb"><ol><li><a href={at(version, '/')}>Home</a></li><li aria-current="page">Make an enquiry</li></ol></nav>
+    <h1 id="page-title" data-verify="Please approve this heading, or suggest your own.">Tell us about the celebration.</h1>
+    <p class="s-lede">Whether it's your wedding, you're going as a guest, or you're planning or hosting the celebration, tell us what you know so far. If something isn't decided yet, tick the box or leave it blank.</p>
+  </div>
+</section>
+<div class="s-wrap"><div class="s-enquire">
+  <div class="s-form">
+    <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} base={at(version, '/')} />
+    <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
+  </div>
+  <aside class="s-aside" aria-labelledby="next-title" data-hide-on-sent>
+    <h2 class="s-h3" id="next-title">What happens next</h2>
+    <ol class="s-steps s-steps-small">
+      {NEXT_STEPS.map((i) => <li><h3>{i.title}</h3><p data-verify={i.verify}><Rich parts={i.text} version={version} /></p></li>)}
+    </ol>
+  </aside>
+</div></div>

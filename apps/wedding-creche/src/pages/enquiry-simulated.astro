@@ -1,13 +1,15 @@
 ---
-// Where the form goes without JavaScript. Simulation only: nothing is received or sent.
-import Base from '../layouts/Base.astro';
+// Where the form goes without JavaScript, from any version. Simulation only: nothing is received or sent.
+import Simple from '../layouts/Simple.astro';
+import { VERSIONS, at } from '../lib/versions';
 ---
-<Base path="/enquiry-simulated" title="Simulated Enquiry | Wedding Crèche Scotland" description="The enquiry form is a simulation at prototype stage. Nothing was sent, stored or passed on." noindex>
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="wrap">
+<Simple path="/enquiry-simulated" title="Simulated Enquiry | Wedding Crèche Scotland" description="The enquiry form is a simulation at prototype stage. Nothing was sent, stored or passed on." noindex>
+  <section class="s-page-head" aria-labelledby="page-title">
+    <div class="s-wrap s-prose">
       <h1 id="page-title">Nothing has been sent</h1>
-      <p class="lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
-      <p>To try the full form, turn JavaScript on and go back to the <a href="/enquire">RSVP</a>.</p>
+      <p class="s-lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
+      <p>To try the full form, turn JavaScript on and go back to the enquiry page:</p>
+      <ul class="s-list">{VERSIONS.map((v) => <li><a href={at(v.key, '/enquire')}>{v.label} version</a></li>)}</ul>
     </div>
   </section>
-</Base>
+</Simple>

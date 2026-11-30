@@ -1,0 +1,16 @@
+---
+// The prototype notice and the review-view switch (Annotated, Clean, Notes), shared by every version's layout.
+// PREVIEW ONLY. The view switch is driven by ReviewViewScript.astro.
+---
+<aside class="proto-bar" aria-label="Prototype notice">
+  <div class="wrap">
+    <p><strong>Private prototype.</strong> Draft copy for client approval.<span class="proto-more"> Enquiries are simulated and nothing is sent.</span></p>
+    <fieldset class="view-switch">
+      <legend>Review view:</legend>
+      <label class="view-option"><input type="radio" name="review-view" value="annotated" data-view-option checked /> Annotated</label>
+      <label class="view-option"><input type="radio" name="review-view" value="clean" data-view-option /> Clean</label>
+      <label class="view-option"><input type="radio" name="review-view" value="notes" data-view-option /> Notes</label>
+    </fieldset>
+    <p class="clean-note" role="status">Flags are hidden in this view. Some details aren't confirmed yet.</p>
+  </div>
+</aside>

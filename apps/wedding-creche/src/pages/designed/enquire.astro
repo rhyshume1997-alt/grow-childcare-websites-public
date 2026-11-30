@@ -1,18 +1,18 @@
 ---
 // Enquire: the full RSVP card. Owned by the Wedding Crèche builder. Simulated routing only.
-import Base from '../layouts/Base.astro';
-import EnquiryForm from '../components/EnquiryForm.tsx';
+import Base from '../../layouts/Base.astro';
+import EnquiryForm from '../../components/EnquiryForm.tsx';
 import { loadRouting } from '@grow/enquiry/routing';
-import { withWeddingRoutes } from '../data/recipients';
+import { withWeddingRoutes } from '../../data/recipients';
 import { resolveForRender, displayValue } from '@grow/facts';
-import { clientSourceLabel } from '../lib/client-labels.mjs';
-import { SITE_KEY } from '../site.mjs';
+import { clientSourceLabel } from '../../lib/client-labels.mjs';
+import { SITE_KEY } from '../../site.mjs';
 const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
 // Booking terms render inside the React island, so resolve them here: the production guard still applies.
 const booking = resolveForRender('wedding_creche.booking_terms');
 const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
 ---
-<Base path="/enquire" title="Make a Childcare Enquiry | Wedding Crèche Scotland"
+<Base path="/designed/enquire" title="Make a Childcare Enquiry | Wedding Crèche Scotland"
   description="Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn't book anything."
   jsonLd={[]}>
   <div class="rsvp-page">

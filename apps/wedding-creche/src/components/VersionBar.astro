@@ -1,0 +1,37 @@
+---
+// PREVIEW ONLY: the "Version: Plain | Designed | Mix" switcher at the top of every page, so the client can compare the
+// three versions on one link. Each link opens the same page in the other version. It renders nothing in a production
+// build, and it's self-contained (markup and styles here), so removing it at launch is: delete this file and its one
+// line in each layout. See docs/VERSIONS.md.
+import { VERSIONS, at, showVersionSwitcher, type Version } from '../lib/versions';
+interface Props { current?: Version; path?: string }
+const { current, path = '/' } = Astro.props;
+const show = showVersionSwitcher();
+---
+{show && (
+  <nav class="vb" aria-label="Review versions" data-version-switcher>
+    <div class="vb-inner">
+      <span class="vb-label" id="vb-label">Version:</span>
+      <ul class="vb-list" aria-labelledby="vb-label">
+        {VERSIONS.map((v) => (
+          <li><a class="vb-link" href={at(v.key, path)} aria-current={v.key === current ? 'page' : undefined} data-version-link={v.key}>{v.label}</a></li>
+        ))}
+      </ul>
+      <a class="vb-about" href="/">About the three versions</a>
+    </div>
+  </nav>
+)}
+
+<style>
+  .vb { background: #1f2421; color: #fff; font: 500 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .vb-inner { max-width: 72rem; margin: 0 auto; padding: 0.35rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+  .vb-label { font-weight: 700; }
+  .vb-list { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+  .vb .vb-link, .vb .vb-about { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; display: inline-block; padding: 0.3rem 0.65rem; border-radius: 0.25rem; min-height: 2.25rem; line-height: 1.6; }
+  .vb .vb-link[aria-current='page'] { background: #fff; color: #1f2421; text-decoration: none; font-weight: 700; }
+  .vb .vb-link:hover:not([aria-current='page']), .vb .vb-about:hover { background: rgba(255, 255, 255, 0.14); }
+  .vb .vb-link:focus-visible, .vb .vb-about:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+  .vb-about { margin-left: auto; font-weight: 400; }
+  /* On a phone the switcher stays on one line; the choose-a-version page is still the site address. */
+  @media (max-width: 30rem) { .vb-about { display: none; } }
+</style>

@@ -6,11 +6,17 @@ import SeoHead from '@grow/seo/SeoHead.astro';
 import Fact from '../components/Fact.astro';
 import { familyLinks } from '../lib/family';
 import { SITE_KEY } from '../site.mjs';
+import PrototypeBar from '../components/PrototypeBar.astro';
+import ReviewViewScript from '../components/ReviewViewScript.astro';
+import VersionBar from '../components/VersionBar.astro';
+import { at } from '../lib/versions';
 import '../styles/site.css';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const links = familyLinks();
 const current = (href: string) => (path === href ? 'page' : undefined);
+const pagePath = path.replace(/^\/designed/, '') || '/'; // the same page in the other versions
+const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), enquire = at('designed', '/enquire');
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -26,30 +32,20 @@ const current = (href: string) => (path === href ? 'page' : undefined);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <VersionBar current="designed" path={pagePath} />
 
-    <aside class="proto-bar" aria-label="Prototype notice">
-      <div class="wrap">
-        <p><strong>Private prototype.</strong> Draft copy for client approval.<span class="proto-more"> Enquiries are simulated and nothing is sent.</span></p>
-        <fieldset class="view-switch">
-          <legend>Review view:</legend>
-          <label class="view-option"><input type="radio" name="review-view" value="annotated" data-view-option checked /> Annotated</label>
-          <label class="view-option"><input type="radio" name="review-view" value="clean" data-view-option /> Clean</label>
-          <label class="view-option"><input type="radio" name="review-view" value="notes" data-view-option /> Notes</label>
-        </fieldset>
-        <p class="clean-note" role="status">Flags are hidden in this view. Some details aren't confirmed yet.</p>
-      </div>
-    </aside>
+    <PrototypeBar />
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">
+        <a class="brand" href={home}>
           <span class="brand-script">Wedding Crèche</span>
           <span class="brand-caps">Scotland</span>
         </a>
         <nav class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="/our-childcare" aria-current={current('/our-childcare')}><span class="nav-long">Our childcare</span><span class="nav-short">Childcare</span></a></li>
-            <li><a class="btn" href="/enquire" aria-current={current('/enquire')}>Enquire</a></li>
+            <li><a href={childcare} aria-current={current(childcare)}><span class="nav-long">Our childcare</span><span class="nav-short">Childcare</span></a></li>
+            <li><a class="btn" href={enquire} aria-current={current(enquire)}>Enquire</a></li>
           </ul>
         </nav>
       </div>
@@ -63,7 +59,7 @@ const current = (href: string) => (path === href ? 'page' : undefined);
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="/">
+            <a class="brand" href={home}>
               <span class="brand-script">Wedding Crèche</span>
               <span class="brand-caps">Scotland</span>
             </a>
@@ -75,9 +71,9 @@ const current = (href: string) => (path === href ? 'page' : undefined);
           <nav aria-label="Footer">
             <h2>Explore</h2>
             <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/our-childcare">Our childcare</a></li>
-              <li><a href="/enquire">Enquire</a></li>
+              <li><a href={home}>Home</a></li>
+              <li><a href={childcare}>Our childcare</a></li>
+              <li><a href={enquire}>Enquire</a></li>
             </ul>
           </nav>
           <div class="footer-family">
@@ -86,7 +82,7 @@ const current = (href: string) => (path === href ? 'page' : undefined);
               {links.map((l) => <li><a href={l.href} data-cross-site={l.key}>{l.name}</a></li>)}
             </ul>
             <p class="footer-family-note">A proposed relationship, still to be confirmed.</p>
-            <p><a href="/privacy">Privacy notice</a></p>
+            <p><a href={at('designed', '/privacy')}>Privacy notice</a></p>
           </div>
         </div>
         <div class="footer-small">
@@ -103,27 +99,6 @@ const current = (href: string) => (path === href ? 'page' : undefined);
       const stuck = () => header?.classList.toggle('is-stuck', window.scrollY > 8);
       stuck(); window.addEventListener('scroll', stuck, { passive: true });
     </script>
-    <script is:inline>
-      // Prototype only. Three review views:
-      //   annotated (default) shows every fact's status flag, as the standards require for previews;
-      //   clean hides the flags so the composition can be judged (the register stays in the page);
-      //   notes adds the outlined data-verify notes. ?view=clean or ?view=notes opens a view from a link.
-      (function () {
-        var KEY = 'wcs-view', root = document.documentElement, VIEWS = ['annotated', 'clean', 'notes'];
-        function set(v) {
-          if (VIEWS.indexOf(v) < 0) v = 'annotated';
-          root.setAttribute('data-view', v);
-          root.classList.toggle('review', v === 'notes');
-          try { sessionStorage.setItem(KEY, v); } catch (e) {}
-          document.querySelectorAll('[data-view-option]').forEach(function (r) { r.checked = r.value === v; });
-        }
-        var m = /[?&]view=(annotated|clean|notes)\b/.exec(location.search);
-        var start = m ? m[1] : null;
-        if (!start && /[?&]review=1\b/.test(location.search)) start = 'notes';
-        try { start = start || sessionStorage.getItem(KEY); } catch (e) {}
-        set(start || 'annotated');
-        document.querySelectorAll('[data-view-option]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) set(r.value); }); });
-      })();
-    </script>
+    <ReviewViewScript />
   </body>
 </html>

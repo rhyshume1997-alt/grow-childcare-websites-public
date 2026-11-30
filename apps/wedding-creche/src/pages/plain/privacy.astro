@@ -1,0 +1,9 @@
+---
+import Simple from '../../layouts/Simple.astro';
+import Privacy from '../../views/Privacy.astro';
+import { versionMeta } from '../../lib/versions';
+const meta = versionMeta('plain', 'Privacy Notice (placeholder) | Wedding Crèche Scotland', 'Placeholder for the Wedding Crèche Scotland privacy notice. The approved notice will replace this page.');
+---
+<Simple version="plain" path="/plain/privacy" {...meta} noindex>
+  <Privacy version="plain" />
+</Simple>

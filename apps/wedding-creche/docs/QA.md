@@ -719,3 +719,22 @@ The lead's checklist, item by item:
 - **Creative master (05):** couldn't be exported, according to the owner. The visual direction follows the brief.
 - **Conflicts X1, X2 and X6:** owner decisions, all documented in `docs/SEO.md`.
 - **Grow wedding-overlap keyword split:** not agreed. It's the lead's decision through `docs/discovery/grow/wedding-overlap.md`.
+
+## Three versions for review (branch wedding/options, 30 Nov 2026)
+See `docs/VERSIONS.md`. Plain, Designed and Mix are served on one site under `/plain`, `/designed` and `/mix`, with a preview-only switcher.
+- **Designed is unchanged.** Its built pages were compared with the `wedding/pr` build. The only differences are the `/designed` addresses and the version bar.
+- **Build:** 15 pages.
+- **Unit tests:** 31/31.
+- **Checks:** copy lint 0 errors and 0 warnings; SEO 0 failures; safety 17/17.
+- **App tests:** 94 passed. That includes `versions.spec.mjs` (the choice page, the switcher, Plain and Mix, and the same facts in every version) and the strict scan for internal wording over every version.
+- **Shared e2e:** 40/40 with the Lead's spec (dd7f64a), including axe, one h1 and no overflow on every page of all three versions. Main's older spec has 10 known failures, because it can't open a form behind a button.
+- **Impeccable gate:** 60/60. The only remaining finding is `cream-palette` on the Designed and Mix pages: the brand palette both are asked to keep. Plain has no findings.
+- **Interacted states** (calendar open, errors shown, success card) on Plain and Mix at 390 and 1440: no findings on Plain, and `cream-palette` only on Mix.
+- **Findings fixed while building:**
+  - single-word last lines (balanced wrapping);
+  - long lines (a measure in `ch`, narrower for EB Garamond);
+  - the enquiry page's two columns of very different lengths (now one column);
+  - a small label above the Mix menu heading (removed);
+  - choice buttons whose spoken name didn't match their text (fixed);
+  - a line that wouldn't wrap on phones (fixed).
+- **Screenshots:** first screen of each page at 1440 and 390 in `docs/evidence/versions/`.

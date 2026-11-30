@@ -1,0 +1,19 @@
+---
+// Renders a run of shared words (src/content/site.ts): plain text, facts through <Fact> or <PendingFact>, links kept in
+// the version being viewed, and the sister-site links. Nothing here invents a value.
+import Fact from './Fact.astro';
+import PendingFact from './PendingFact.astro';
+import { familyLinks } from '../lib/family';
+import { at, type Version } from '../lib/versions';
+import type { Rich } from '../content/site';
+interface Props { parts: Rich; version: Version }
+const { parts, version } = Astro.props;
+const [grow, cass] = familyLinks();
+const family = { grow, cass };
+const href = (p: string) => (p.startsWith('#') ? p : at(version, p));
+---
+{parts.map((p) => typeof p === 'string' ? p
+  : 'fact' in p ? <Fact path={p.fact} placeholder={p.placeholder} />
+  : 'pending' in p ? <PendingFact path={p.pending} placeholder={p.placeholder} />
+  : 'link' in p ? <a href={href(p.link)}>{p.text}</a>
+  : <a href={family[p.family].href} data-cross-site={p.family}>{family[p.family].name}</a>)}

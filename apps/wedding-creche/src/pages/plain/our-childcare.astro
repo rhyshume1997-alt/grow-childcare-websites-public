@@ -1,0 +1,17 @@
+---
+import Simple from '../../layouts/Simple.astro';
+import Childcare from '../../views/Childcare.astro';
+import { versionMeta } from '../../lib/versions';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../../site.mjs';
+const lede = 'A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.';
+const meta = versionMeta('plain', 'Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland', 'A wedding crèche or a babysitter, tailored to each celebration: how each works, the options you can add, and what changes the price.');
+const provider = { '@type': 'Organization', name: getSite(SITE_KEY).name };
+---
+<Simple version="plain" path="/plain/our-childcare" {...meta} jsonLd={[
+  jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: lede, provider }), // matches the visible lede
+  jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/plain' }, { name: 'Our childcare', path: '/plain/our-childcare' }]),
+]}>
+  <Childcare version="plain" lede={lede} />
+</Simple>

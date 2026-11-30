@@ -1,0 +1,9 @@
+---
+import Simple from '../../layouts/Simple.astro';
+import Enquire from '../../views/Enquire.astro';
+import { versionMeta } from '../../lib/versions';
+const meta = versionMeta('mix', 'Make a Childcare Enquiry | Wedding Crèche Scotland', "Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn't book anything.");
+---
+<Simple version="mix" path="/mix/enquire" {...meta}>
+  <Enquire version="mix" />
+</Simple>

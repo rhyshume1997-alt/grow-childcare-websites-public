@@ -1,0 +1,203 @@
+---
+// Home. Owned by the Wedding Crèche builder. One h1. Every registered fact goes through <Fact>.
+// All copy is proposed and awaiting client approval. Business claims go through <Fact>; data-verify marks decisions still open.
+import Base from '../../layouts/Base.astro';
+import Fact from '../../components/Fact.astro';
+import TablePlan from '../../components/TablePlan.astro';
+import Keepsakes from '../../components/Keepsakes.astro';
+import Thistle from '../../components/Thistle.astro';
+import Invitation from '../../components/Invitation.astro';
+import OrderOfTheDay from '../../components/OrderOfTheDay.astro';
+import GrowFamily from '../../components/GrowFamily.astro';
+import { loadRouting } from '@grow/enquiry/routing';
+import { withWeddingRoutes } from '../../data/recipients';
+import { resolveForRender, displayValue } from '@grow/facts';
+import { clientSourceLabel } from '../../lib/client-labels.mjs';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../../site.mjs';
+const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
+const booking = resolveForRender('wedding_creche.booking_terms'); // production guard applies
+const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
+const site = getSite(SITE_KEY);
+---
+<Base path="/designed" title="Wedding Crèche Scotland | Childcare at Weddings and Events"
+  description="Childcare at weddings and events across Scotland, for couples, guests, families, planners and venues. Tell us about the celebration and we'll talk it through."
+  jsonLd={[jsonld.webSite(SITE_KEY), jsonld.organization({ siteKey: SITE_KEY, name: site.name })]}>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="wrap welcome-grid">
+      <div class="welcome-copy">
+      <div class="welcome-text">
+        <Thistle class="sprig" />
+        <h1 id="welcome-title"><Fact path="wedding_creche.core_message" /></h1>
+        <p class="lede" data-verify="Please approve this line, or suggest your own.">Whether you're planning a wedding or joining the celebrations, we'll help make sure the little guests are part of the day too.</p>
+      </div>
+      <div class="welcome-extra">
+        <a class="placecard placecard-link" href="/designed/our-childcare#little-guest-experience">
+          <span class="placecard-face">
+            <span class="placecard-for">Reserved for little guests</span>
+            <span class="placecard-name"><Fact path="wedding_creche.signature_offer_name" /></span>
+            <span class="placecard-text">Our way of making room for every child at the celebration. See how it might work.</span>
+          </span>
+        </a>
+        <p class="welcome-more"><a class="text-link" href="#the-day">See how the day works</a></p>
+      </div>
+      </div>
+      <Invitation table={table} bookingTerms={bookingTerms} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="intro-title">
+    <div class="wrap intro-grid">
+      <div class="prose">
+        <h2 class="section-title" id="intro-title"><span class="line">Bring the children.</span> <span class="line">Leave the planning to us.</span></h2>
+        <p>A wedding is better with the children there. The grown-ups also want to hear the vows, enjoy the meal and dance without checking the door.</p>
+        <p>That's where we come in. We set up a crèche at the venue and look after the little guests through the parts of the day that suit the celebration. They're close by, they're having fun, and they're with people who look after children for a living.</p>
+        <p>No two celebrations are the same, so the childcare isn't either. We plan it around yours: a crèche for several families, a babysitter for one, or something in between.</p>
+        <p><a class="text-link" href="/designed/our-childcare">How our wedding childcare works</a></p>
+      </div>
+      <div class="service-card">
+        <h3>On the day</h3>
+        <ul>
+          <li><strong>A space of their own</strong>A crèche room at the venue, set up before the guests arrive.</li>
+          <li><strong>A team who know children</strong>How many of us depends on the children's ages and what each of them needs.</li>
+          <li><strong>Plans that fit the timings</strong>We work to the order of the day, not the other way round.</li>
+          <li><strong>Parents who can relax</strong>The children are close by, and parents know where to find them.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section who-section" aria-labelledby="who-title">
+    <div class="wrap who-grid">
+      <div class="who-head">
+        <h2 class="section-title" id="who-title">Whoever you are at the wedding</h2>
+        <p>Couples aren't the only ones who get in touch. If there will be children at the celebration, we'd like to hear from you.</p>
+      </div>
+      <dl class="who-list">
+        <div><dt>Getting married</dt><dd>Tell us about the day and the children you're inviting. We'll plan the childcare around it.</dd></div>
+        <div><dt>Going as a guest</dt><dd data-verify="Please confirm how guests' enquiries are handled, and whose agreement you need.">Bringing little ones to a wedding? Ask us. Childcare has to be agreed with whoever is organising the wedding, or with the venue, so we'll check with them before anything is arranged.</dd></div>
+        <div><dt>Family helping out</dt><dd>Organising things for a son, daughter, sister or friend? We're happy to talk it through with you, and with the couple too.</dd></div>
+        <div><dt>Planners and organisers</dt><dd>We work to the order of the day and alongside the other suppliers, and keep you in the loop.</dd></div>
+        <div><dt>Venues</dt><dd data-verify="Please confirm whether you work with venues on an ongoing basis.">Asked about childcare by the couples you host? Let's talk about how it could work at your venue.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section seating" id="the-day" aria-labelledby="seating-title">
+    <div class="wrap">
+      <div class="section-head centre">
+        <h2 class="section-title" id="seating-title">Find their place</h2>
+        <p class="lede">Every table plan has a seat for each grown-up. Ours has one for the children too.</p>
+      </div>
+      <TablePlan />
+    </div>
+  </section>
+
+  <section class="section keepsakes" aria-labelledby="keepsakes-title">
+    <div class="wrap">
+      <div class="section-head centre">
+        <h2 class="section-title" id="keepsakes-title">Little moments, kept</h2>
+        <p class="lede">Weddings are full of small moments. We make sure the children get theirs.</p>
+      </div>
+      <Keepsakes />
+    </div>
+  </section>
+
+  <section class="section team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="team-grid">
+        <div class="prose">
+          <h2 class="section-title" id="team-title">The people looking after them</h2>
+          <p>Weddings are new to some children and busy for all of them. That's why the little guests are looked after by people who work in childcare every day.</p>
+          <p>We'll introduce the team properly once their details and photos are approved.</p>
+          <dl class="trust-notes">
+            <div><dt>Registration, staff checks, training and insurance</dt><dd><Fact path="wedding_creche.registration_and_staff_checks" placeholder="Details to be supplied and confirmed before anything is shown" /></dd></div>
+            <div><dt>Experience</dt><dd><Fact path="wedding_creche.evidence_of_experience" placeholder="To be supplied" /></dd></div>
+          </dl>
+        </div>
+        <figure class="guestbook" aria-labelledby="guestbook-title">
+          <div class="guestbook-photo">
+            <span class="guestbook-corner tl" aria-hidden="true"></span><span class="guestbook-corner tr" aria-hidden="true"></span>
+            <span class="guestbook-corner bl" aria-hidden="true"></span><span class="guestbook-corner br" aria-hidden="true"></span>
+            <small><Fact path="wedding_creche.team_photo" placeholder="Photograph to come, once it's approved" /></small>
+          </div>
+          <p class="guestbook-title" id="guestbook-title">A welcome from Lesley</p>
+          <p class="guestbook-entry" data-verify="Please send a short welcome in your own words for this page.">Lesley's own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
+          <p class="guestbook-sign" aria-hidden="true">Lesley</p>
+          <figcaption class="visually-hidden">A guestbook page with a welcome from Lesley. Her photograph and wording are still to come.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <GrowFamily />
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="steps-plain">
+      <h2 class="section-title" id="how-title">From first hello to the last dance</h2>
+      <p class="lede">Three steps, whoever is getting in touch.</p>
+      <ol class="order order-printed">
+        <li><h3>Tell us about the celebration</h3><p>The date, the venue and roughly how many children are coming. If you don't know everything yet, that's fine.</p></li>
+        <li><h3>We'll be in touch</h3><p data-verify="Please confirm how you'd like guests' childcare enquiries handled.">By phone or email, whichever suits you, to hear about the day and the little guests. If you're a guest, we'll check with whoever is organising the wedding first.</p></li>
+        <li><h3>You'll get a plan</h3><p>A clear plan for the day, with the moments, the team and the price.</p></li>
+      </ol>
+      <p class="order-card-more"><a class="text-link" href="/designed/our-childcare#how-it-works">The full five steps</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head centre">
+        <h2 class="section-title" id="faq-title">Questions people ask</h2>
+      </div>
+      <div class="faqs">
+        <details class="faq" data-faq="reserve">
+          <summary>Does an enquiry reserve a date or a place?</summary>
+          <div class="faq-body"><p>No. An enquiry starts the conversation. <Fact path="wedding_creche.booking_terms" /></p></div>
+        </details>
+        <details class="faq" data-faq="numbers">
+          <summary>Do I need final numbers to get in touch?</summary>
+          <div class="faq-body"><p>No. Rough is fine. Tell us what you know and we'll work out the rest together.</p></div>
+        </details>
+        <details class="faq" data-faq="guest">
+          <summary>I'm a guest. Can I ask about childcare for my own children?</summary>
+          <div class="faq-body"><p data-verify="Please confirm how guests' enquiries are handled, and whose agreement you need.">Yes, please ask. Childcare at a wedding has to be agreed with whoever is organising it, or with the venue. We'll check with them, and talk through how it would work, before anything is arranged. We can't promise a place until it's confirmed.</p></div>
+        </details>
+        <details class="faq" data-faq="planners">
+          <summary>I'm a planner or a venue. Can we talk?</summary>
+          <div class="faq-body"><p>We'd be glad to hear from you. Tell us about the events you plan or host, and we'll talk about how childcare could fit in.</p></div>
+        </details>
+        <details class="faq" data-faq="cost">
+          <summary>How much does wedding childcare cost?</summary>
+          <div class="faq-body"><p>It depends on how many children are coming, their ages, the hours and the venue. Prices aren't published yet. <a href="/designed/our-childcare#costs">Here's what changes the price</a>.</p></div>
+        </details>
+        <details class="faq" data-faq="where">
+          <summary>Where do you work?</summary>
+          <div class="faq-body"><p>Our service area is being confirmed: <Fact path="wedding_creche.service_area" placeholder="area to be supplied" /></p></div>
+        </details>
+        <details class="faq" data-faq="nanny">
+          <summary>Is a wedding crèche the same as a wedding nanny?</summary>
+          <div class="faq-body"><p>Not quite. A nanny usually looks after one family's children. A crèche is a team and a space at the venue for several families. Both can be excellent. <a href="/designed/our-childcare#nanny-or-creche">Here's an honest comparison</a>.</p></div>
+        </details>
+      </div>
+      <p class="faq-more"><a class="text-link" href="/designed/our-childcare#questions">More questions about our childcare</a></p>
+    </div>
+  </section>
+
+  <section class="section rsvp-invite" id="rsvp" aria-labelledby="otd-title">
+    <div class="wrap">
+      <OrderOfTheDay />
+    </div>
+  </section>
+
+  <script>
+    import { track } from '@grow/analytics';
+    document.querySelectorAll<HTMLDetailsElement>('details[data-faq]').forEach((d) => d.addEventListener('toggle', () => {
+      if (d.open) track('disclosure_opened', { item: d.dataset.faq ?? '', where: 'faq' });
+    }));
+  </script>
+</Base>

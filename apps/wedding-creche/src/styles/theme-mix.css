@@ -1,0 +1,57 @@
+/* Mix: the plain layout and clarity, with the established identity: the ivory and cocoa palette, EB Garamond,
+   Petit Formal Script for short headings only, and a few signature touches (the thistle and the place card).
+   Still no animation. Fonts are the same free, self-hosted files as the Designed version (see ASSET-LICENCES.md). */
+@font-face {
+  font-family: "Petit Formal Script";
+  src: url("/fonts/petit-formal-script-400.woff2") format("woff2");
+  size-adjust: 82%; font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-wght.woff2") format("woff2-variations"), url("/fonts/eb-garamond-wght.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-wght-italic.woff2") format("woff2-variations"), url("/fonts/eb-garamond-wght-italic.woff2") format("woff2");
+  font-weight: 400 800; font-style: italic; font-display: swap;
+}
+
+html[data-theme="mix"] {
+  --s-bg: #f9f4ec; --s-ink: #493b35; --s-muted: #6e5d55; --s-link: #8a5745; --s-accent: #493b35; --s-accent-ink: #f9f4ec;
+  --s-band: #f3ebe0; --s-panel: #fffcf8; --s-rule: #e4d5c8; --s-rule-strong: #b39a8b; --s-field: #8c7a71; --s-focus: #493b35;
+  --s-flag-bg: #fbf0ea; --s-flag-ink: #7a4a3a; --s-flag-rule: #8a5745;
+  --s-body: "EB Garamond", Garamond, Georgia, serif; --s-head: "EB Garamond", Garamond, Georgia, serif;
+  --s-script: "Petit Formal Script", Georgia, serif;
+  --s-size: 1.3rem; /* EB Garamond has a small x-height */
+  --s-measure: 58ch; /* and narrow letters, so fewer "0" widths make a comfortable line */
+  --s-radius: 2px;
+}
+html[data-theme="mix"] h1, html[data-theme="mix"] h2, html[data-theme="mix"] h3 { font-weight: 600; }
+html[data-theme="mix"] .s-script { font-family: var(--s-script); font-weight: 400; font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); line-height: 1.3; }
+html[data-theme="mix"] .s-header { border-bottom: 1px solid var(--s-rule); box-shadow: inset 0 -3px 0 var(--s-bg), inset 0 -4px 0 var(--s-rule); }
+html[data-theme="mix"] .s-brand { display: inline-flex; flex-direction: column; line-height: 1; }
+html[data-theme="mix"] .s-brand-script { font: 400 2rem/1.15 var(--s-script); }
+html[data-theme="mix"] .s-brand-caps { font: 600 0.85rem/1.2 var(--s-body); letter-spacing: 0.32em; text-transform: uppercase; color: var(--s-link); margin-left: 0.15rem; }
+html[data-theme="mix"] .s-thistle { display: block; width: 3.5rem; height: 3.5rem; color: var(--s-ink); margin-bottom: 0.5rem; }
+html[data-theme="mix"] .s-glance { border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); }
+html[data-theme="mix"] .s-glance-title { font: 400 1.9rem/1.3 var(--s-script); }
+html[data-theme="mix"] .s-btn { border-radius: 999px; }
+html[data-theme="mix"] .rsvp-form .btn, html[data-theme="mix"] .thanks .btn { border-radius: 999px; }
+html[data-theme="mix"] .s-footer { background: var(--s-band); }
+html[data-theme="mix"] .proto-bar { background: #493b35; }
+html[data-theme="mix"] .date-card { border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); text-align: center; margin-inline: auto; }
+html[data-theme="mix"] .date-card-title { font: 400 2.2rem/1.3 var(--s-script); }
+html[data-theme="mix"] .cal-title { font: 400 1.6rem/1.3 var(--s-script); }
+
+/* Signature touch: the place card from the Designed home page, still and plain */
+.s-placecard { display: block; max-width: 30rem; margin-inline: auto; padding: 1.5rem 1.75rem; text-align: center; text-decoration: none; color: var(--s-ink); background: var(--s-panel); border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); }
+.s-placecard:hover .s-placecard-text { text-decoration: underline; }
+.s-placecard-for { display: block; font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--s-link); }
+.s-placecard-name { display: block; margin: 0.35rem 0; font: 400 2rem/1.35 var(--s-script); }
+.s-placecard-text { display: block; color: var(--s-muted); }
+
+/* Signature touch: the services menu as a printed card */
+.s-menu-card { margin-inline: auto; padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); text-align: center; background: var(--s-panel); border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 6px var(--s-panel), inset 0 0 0 7px var(--s-rule); }
+.s-menu-card .s-list { list-style: none; padding: 0; }
+.s-menu-card .s-intro { margin-inline: auto; }

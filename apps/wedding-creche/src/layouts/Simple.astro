@@ -1,0 +1,108 @@
+---
+// Layout for the Plain and Mix versions, and for the shared pages at the top of the site (choose a version, the
+// simulated-enquiry page and the 404). Same scaffold contract as Base.astro: lang en-GB, skip link first,
+// <main id="main" tabindex="-1">, SeoHead, one [data-contact-fallback] per page, sister links tracked.
+// data-theme picks the look: plain (also used by the shared pages) or mix. Styles: simple.css plus the theme file.
+import SeoHead from '@grow/seo/SeoHead.astro';
+import Fact from '../components/Fact.astro';
+import PrototypeBar from '../components/PrototypeBar.astro';
+import ReviewViewScript from '../components/ReviewViewScript.astro';
+import VersionBar from '../components/VersionBar.astro';
+import { familyLinks } from '../lib/family';
+import { at, VERSIONS, type Version } from '../lib/versions';
+import { SITE_KEY } from '../site.mjs';
+import '../styles/simple.css';
+import '../styles/theme-plain.css';
+import '../styles/theme-mix.css';
+interface Props { version?: Extract<Version, 'plain' | 'mix'>; path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
+const { version, path, title, description, noindex = false, jsonLd = [] } = Astro.props;
+const theme = version ?? 'plain';
+const links = familyLinks();
+const pagePath = version ? path.replace(new RegExp(`^/${version}`), '') || '/' : '/';
+const home = version ? at(version, '/') : '/';
+const childcare = version ? at(version, '/our-childcare') : null;
+const enquire = version ? at(version, '/enquire') : null;
+const current = (href: string | null) => (href && path === href ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en-GB" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
+    <meta name="theme-color" content={theme === 'mix' ? '#f9f4ec' : '#ffffff'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {theme === 'mix' && <link rel="preload" href="/fonts/eb-garamond-wght.woff2" as="font" type="font/woff2" crossorigin />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <VersionBar current={version} path={pagePath} />
+    <PrototypeBar />
+
+    <header class="s-header">
+      <div class="s-wrap s-header-inner">
+        <a class="s-brand" href={home}>
+          {theme === 'mix'
+            ? <><span class="s-brand-script">Wedding Crèche</span> <span class="s-brand-caps">Scotland</span></>
+            : <>Wedding Crèche Scotland</>}
+        </a>
+        <nav class="s-nav" aria-label="Main">
+          <ul>
+            {version ? (
+              <>
+                <li><a href={home} aria-current={current(home)}>Home</a></li>
+                <li><a href={childcare!} aria-current={current(childcare)}>Our childcare</a></li>
+                <li><a class="s-btn s-btn-small" href={enquire!} aria-current={current(enquire)}>Make an enquiry</a></li>
+              </>
+            ) : VERSIONS.map((v) => <li><a href={at(v.key, '/')}>{v.label} version</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}>
+      <slot />
+    </main>
+
+    <footer class="s-footer">
+      <div class="s-wrap s-footer-grid">
+        <div>
+          <p class="s-footer-name">Wedding Crèche Scotland</p>
+          <p>Wedding and event childcare across Scotland.</p>
+          <p class="contact-fallback" data-contact-fallback>
+            Until a wedding inbox is set up, enquiries go to Grow Childcare: <Fact path="grow.email" /> or <Fact path="grow.phone" />.
+          </p>
+        </div>
+        {version && (
+          <nav aria-label="Footer">
+            <h2 class="s-footer-title">Pages</h2>
+            <ul>
+              <li><a href={home}>Home</a></li>
+              <li><a href={childcare!}>Our childcare</a></li>
+              <li><a href={enquire!}>Make an enquiry</a></li>
+              <li><a href={at(version, '/privacy')}>Privacy notice</a></li>
+            </ul>
+          </nav>
+        )}
+        <div>
+          <h2 class="s-footer-title">The Grow family</h2>
+          <ul>
+            {links.map((l) => <li><a href={l.href} data-cross-site={l.key}>{l.name}</a></li>)}
+          </ul>
+          <p class="s-small">A proposed relationship, still to be confirmed.</p>
+        </div>
+      </div>
+      <div class="s-wrap s-footer-small">
+        <span>Company details: <Fact path="client.legal_entity" placeholder="to be supplied" /></span>
+        <span>Private prototype. Not for publication.</span>
+      </div>
+    </footer>
+
+    <script>
+      import { track } from '@grow/analytics';
+      document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
+    </script>
+    <ReviewViewScript />
+  </body>
+</html>

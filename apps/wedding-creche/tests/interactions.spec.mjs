@@ -8,7 +8,7 @@ async function listen(page) {
 }
 
 test('the welcome message and the invitation are on screen straight away, with no animation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/designed');
   const vh = page.viewportSize().height;
   const h1 = await page.locator('h1').boundingBox();
   const lede = await page.locator('.welcome-text .lede').boundingBox();
@@ -19,7 +19,7 @@ test('the welcome message and the invitation are on screen straight away, with n
 });
 
 test('table plan: one framed board with eight tables, and The Little Guests reads without any interaction', async ({ page }, info) => {
-  await page.goto('/');
+  await page.goto('/designed');
   const plan = page.locator('[data-table-plan]');
   await plan.scrollIntoViewIfNeeded();
   await expect(plan.locator('.tp-frame .tp-mat .tp-plan')).toHaveCount(1);
@@ -35,7 +35,7 @@ test('table plan: one framed board with eight tables, and The Little Guests read
 test('table plan: arrows, Home and End move between moments; Tab goes into the open detail', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'keyboard test runs on desktop');
   await listen(page);
-  await page.goto('/');
+  await page.goto('/designed');
   await page.focus('#moment-ceremony');
   await page.keyboard.press('ArrowDown');
   await expect(page.locator('#moment-reception')).toHaveAttribute('aria-selected', 'true');
@@ -59,7 +59,7 @@ test('table plan: arrows, Home and End move between moments; Tab goes into the o
 
 test('table plan: a tap on a moment shows its detail on screen, with comfortable targets', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'touch test runs on the phone project');
-  await page.goto('/');
+  await page.goto('/designed');
   await page.locator('#moment-speeches').scrollIntoViewIfNeeded();
   await page.locator('#moment-speeches').tap();
   await expect(page.locator('#moment-speeches')).toHaveAttribute('aria-selected', 'true');
@@ -75,14 +75,14 @@ test('table plan: a tap on a moment shows its detail on screen, with comfortable
 test('without JavaScript all five moments and all six keepsakes are readable', async ({ browser }, info) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
   const page = await ctx.newPage();
-  await page.goto('/');
+  await page.goto('/designed');
   expect(await page.locator('.tp-note').evaluateAll((ps) => ps.filter((p) => p.getBoundingClientRect().height > 0).length)).toBe(5);
   expect(await page.locator('.print').evaluateAll((ps) => ps.filter((p) => getComputedStyle(p).opacity === '1').length)).toBe(6);
   await ctx.close();
 });
 
 test('every unconfirmed fact shows its status flag, and missing facts never show a value', async ({ page }) => {
-  for (const path of ['/', '/our-childcare', '/enquire']) {
+  for (const path of ['/designed', '/designed/our-childcare', '/designed/enquire']) {
     await page.goto(path);
     const facts = await page.locator('[data-fact]').evaluateAll((els) => els.map((e) => ({ s: e.dataset.factStatus, flag: !!e.querySelector('.fact-flag'), text: e.textContent })));
     expect(facts.length).toBeGreaterThan(0);
@@ -92,10 +92,17 @@ test('every unconfirmed fact shows its status flag, and missing facts never show
   }
 });
 
+test('a missing fact in the heading wraps instead of overflowing the page (worst case: one long token)', async ({ page }) => {
+  await page.goto('/designed');
+  await page.locator('h1 .fact').evaluate((el) => { el.firstChild.textContent = '[wedding_creche.core_message]'; el.insertAdjacentText('beforeend', 'x'.repeat(60)); });
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(over).toBeLessThanOrEqual(0);
+});
+
 test('full RSVP: not-decided boxes, past date, success with focus and title, no personal data in events', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   await listen(page);
-  await page.goto('/enquire');
+  await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await form.getByLabel('Date of the wedding or event').fill('2020-06-12');
@@ -133,7 +140,7 @@ test('full RSVP: not-decided boxes, past date, success with focus and title, no 
 test('a failed send keeps every answer, focuses the explanation and re-enables the button', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   await listen(page);
-  await page.goto('/enquire?simulate=failure');
+  await page.goto('/designed/enquire?simulate=failure');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await form.getByLabel('Your name').fill('Sam Example');
@@ -150,14 +157,14 @@ test('a failed send keeps every answer, focuses the explanation and re-enables t
 });
 
 test('the form never asks for medical, support or safeguarding details, or children\'s names', async ({ page }) => {
-  await page.goto('/enquire');
+  await page.goto('/designed/enquire');
   const fields = await page.locator('form[data-simulated-enquiry] [name]').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
   for (const n of fields) expect(n).not.toMatch(/medical|medication|allerg|diagnosis|support|asn|safeguard|child_name|dob/i);
 });
 
 test('clean review view hides the status flags but keeps them, and the register markers, in the page', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/?view=clean');
+  await page.goto('/designed?view=clean');
   await expect(page.locator('html')).toHaveAttribute('data-view', 'clean');
   // a shared ?view=clean link must still say that details are unconfirmed
   await expect(page.locator('.proto-bar .clean-note')).toBeVisible();
@@ -176,13 +183,13 @@ for (const width of [320, 360, 390, 430, 768]) {
     test.skip(info.project.name !== 'desktop', 'sizes are set explicitly');
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
-    for (const path of ['/enquire', '/']) {
+    for (const path of ['/designed/enquire', '/designed']) {
       await page.goto(path);
-      if (path === '/') { await page.click('[data-invitation-open]'); await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open'); }
+      if (path === '/designed') { await page.click('[data-invitation-open]'); await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open'); }
       const form = page.locator('form[data-simulated-enquiry]');
       await form.scrollIntoViewIfNeeded();
       await expect(form).toHaveAttribute('data-hydrated', 'true');
-      if (path === '/enquire') await form.getByLabel("The date isn't fixed yet").check();
+      if (path === '/designed/enquire') await form.getByLabel("The date isn't fixed yet").check();
       const r = await page.evaluate(() => {
         const f = document.querySelector('form[data-simulated-enquiry]');
         const body = f.querySelector('.form-body').getBoundingClientRect();
@@ -206,7 +213,7 @@ for (const [w, h] of [[1280, 720], [1366, 768], [1440, 900]]) {
     test.skip(info.project.name !== 'desktop');
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
-    await page.goto('/');
+    await page.goto('/designed');
     for (const sel of ['.welcome-text .lede', '.env-seal']) {
       const b = await page.locator(sel).first().boundingBox();
       expect(b.y + b.height, sel).toBeLessThanOrEqual(h);
@@ -222,7 +229,7 @@ async function openState(page) { return page.locator('[data-invitation]').getAtt
 test('invitation: keyboard opens it, focus goes to the card at once, Escape folds it away and returns focus', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   await listen(page);
-  await page.goto('/');
+  await page.goto('/designed');
   const opener = page.locator('[data-invitation-open]');
   await expect(page.locator('[data-invitation-card]')).toHaveAttribute('inert', '');
   await opener.focus();
@@ -243,7 +250,7 @@ test('invitation: keyboard opens it, focus goes to the card at once, Escape fold
 
 test('invitation: any key during the animation skips straight to the open card', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/');
+  await page.goto('/designed');
   await page.click('[data-invitation-open]');
   expect(await openState(page)).toBe('opening');
   await page.keyboard.press('Shift');
@@ -255,7 +262,7 @@ test('invitation: with reduced motion it opens instantly', async ({ browser }, i
   test.skip(info.project.name !== 'desktop');
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
   const page = await ctx.newPage();
-  await page.goto('/');
+  await page.goto('/designed');
   await page.click('[data-invitation-open]');
   expect(await openState(page)).toBe('open');
   await expect(page.getByLabel('Your name')).toBeVisible();
@@ -265,7 +272,7 @@ test('invitation: with reduced motion it opens instantly', async ({ browser }, i
 test('invitation: a tap opens it on a phone, and the reply can be sent from inside the card', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
   await listen(page);
-  await page.goto('/');
+  await page.goto('/designed');
   await page.locator('[data-invitation-open]').tap();
   await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
   const form = page.locator('form[data-simulated-enquiry]');
@@ -283,15 +290,15 @@ test('invitation: a tap opens it on a phone, and the reply can be sent from insi
 test('invitation: without JavaScript the card is already open and the form is in the page', async ({ browser }, info) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
   const page = await ctx.newPage();
-  await page.goto('/');
+  await page.goto('/designed');
   await expect(page.locator('[data-invitation-open]')).toBeHidden();
   await expect(page.getByLabel('Your name')).toBeVisible();
   await ctx.close();
 });
 
 test('order of the day: the ticked parts open the invitation already ticked, and the standard form stays one click away', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.inv-plain a[href="/enquire"]')).toBeVisible();
+  await page.goto('/designed');
+  await expect(page.locator('.inv-plain a[href="/designed/enquire"]')).toBeVisible();
   const otd = page.locator('[data-order-of-day]');
   await otd.scrollIntoViewIfNeeded();
   await expect(otd).toContainText('not a package');
@@ -303,26 +310,26 @@ test('order of the day: the ticked parts open the invitation already ticked, and
   const form = page.locator('[data-invitation] form');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value))).toEqual(['ceremony', 'evening']);
-  await expect(otd.locator('a[href="/enquire"]')).toBeVisible();
+  await expect(otd.locator('a[href="/designed/enquire"]')).toBeVisible();
 });
 
 test('order of the day: the enquiry page picks up the parts from the link, and without JavaScript the card is a plain form', async ({ page, browser }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/enquire?moments=speeches,breakfast');
+  await page.goto('/designed/enquire?moments=speeches,breakfast');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value).sort())).toEqual(['breakfast', 'speeches']);
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
   const p = await ctx.newPage();
-  await p.goto('/');
-  await expect(p.locator('[data-order-of-day]')).toHaveAttribute('action', '/enquire');
+  await p.goto('/designed');
+  await expect(p.locator('[data-order-of-day]')).toHaveAttribute('action', '/designed/enquire');
   await expect(p.locator('[data-order-of-day]')).toHaveAttribute('method', 'get');
   await ctx.close();
 });
 
 test('success card: "A date to remember" uses the event date, says enquiry received and confirms nothing, and downloads locally', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/enquire');
+  await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await form.getByLabel("I'm a wedding planner or event organiser", { exact: true }).check();
@@ -348,7 +355,7 @@ test('success card: "A date to remember" uses the event date, says enquiry recei
 
 test('success card: with no date it says the date is to be decided, and a guest gets "For your little guests"', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
-  await page.goto('/enquire');
+  await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await form.getByLabel("I'm attending as a guest", { exact: true }).check();
@@ -363,7 +370,7 @@ test('success card: with no date it says the date is to be decided, and a guest 
 
 test('the clean-view notice only shows in clean view', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/');
+  await page.goto('/designed');
   await expect(page.locator('html')).toHaveAttribute('data-view', 'annotated');
   await expect(page.locator('.proto-bar .clean-note')).toBeHidden();
   await page.getByLabel('Clean').check();
@@ -387,7 +394,7 @@ test('enquiry pathways: "Who\'s making the enquiry?" adapts the form for each ki
   test.skip(info.project.name !== 'desktop');
   await listen(page); // once: each page load gets a fresh event list
   for (const pth of PATHS) {
-    await page.goto('/enquire');
+    await page.goto('/designed/enquire');
     const form = page.locator('form[data-simulated-enquiry]');
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     // the question comes first, before the date
@@ -417,9 +424,9 @@ test('enquiry pathways: "Who\'s making the enquiry?" adapts the form for each ki
 });
 
 test('enquiry form: says it confirms nothing, and asks nothing that identifies a child', async ({ page }) => {
-  for (const path of ['/enquire', '/']) {
+  for (const path of ['/designed/enquire', '/designed']) {
     await page.goto(path);
-    if (path === '/') await page.locator('[data-invitation-open]').click();
+    if (path === '/designed') await page.locator('[data-invitation-open]').click();
     const form = page.locator('form[data-simulated-enquiry]').first();
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     await expect(form.locator('.form-foot')).toContainText("doesn't confirm that childcare is available or reserve a date");
@@ -432,7 +439,7 @@ test('enquiry form: says it confirms nothing, and asks nothing that identifies a
 
 test('invitation: a wedding guest can reply on a phone, and is told the couple or venue is checked first', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
-  await page.goto('/');
+  await page.goto('/designed');
   await expect(page.locator('.env-address')).toContainText('For the little guests');
   await expect(page.locator('.env-address')).toContainText('An invitation to talk about childcare');
   await expect(page.locator('.inv-hint')).toContainText('to start a childcare enquiry');
@@ -451,14 +458,14 @@ test('invitation: a wedding guest can reply on a phone, and is told the couple o
 
 test('Grow family: sister links go to the approved preview addresses, and the relationship is marked proposed', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  for (const path of ['/', '/our-childcare', '/enquire']) {
+  for (const path of ['/designed', '/designed/our-childcare', '/designed/enquire']) {
     await page.goto(path + '?view=clean'); // proposed wording must survive the clean view too
     const footer = page.locator('.footer-family');
     await expect(footer.locator('a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app/');
     await expect(footer.locator('a[data-cross-site="cass"]')).toHaveAttribute('href', 'https://gcw-cass-preview.vercel.app/');
     await expect(footer).toContainText('proposed relationship, still to be confirmed');
   }
-  await page.goto('/');
+  await page.goto('/designed');
   const family = page.locator('.family');
   await expect(family.locator('h2')).toHaveText('Part of the Grow family');
   await expect(family.locator('.family-note')).toContainText('Proposed relationship, still to be confirmed');
@@ -468,7 +475,7 @@ test('Grow family: sister links go to the approved preview addresses, and the re
 
 // Client feedback revision (30 Nov): calendar, routing, services and the menu.
 test('calendar: browse to a date, choose it, and it fills the date field without reserving anything', async ({ page }, info) => {
-  await page.goto('/enquire');
+  await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   const toggle = form.getByRole('button', { name: 'Check availability on the calendar' });
@@ -494,7 +501,7 @@ test('calendar: browse to a date, choose it, and it fills the date field without
 
 test('calendar: keyboard moves by day, week and month, and Enter chooses', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  await page.goto('/enquire');
+  await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await form.getByRole('button', { name: 'Check availability on the calendar' }).click();
@@ -515,7 +522,7 @@ test('calendar: keyboard moves by day, week and month, and Enter chooses', async
 test('routing: booking enquiries go to the director, general ones to the office (simulated)', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   for (const [label, expected] of [["We're getting married", 'the director'], ["I'm attending as a guest", 'the director'], ['Other', 'Wedding Crèche Scotland enquiries']]) {
-    await page.goto('/enquire');
+    await page.goto('/designed/enquire');
     const form = page.locator('form[data-simulated-enquiry]');
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     await form.getByLabel(label, { exact: true }).check();
@@ -528,7 +535,7 @@ test('routing: booking enquiries go to the director, general ones to the office 
 });
 
 test('our childcare: crèche and babysitting are separate, client facts are flagged, and no prices are published', async ({ page }) => {
-  await page.goto('/our-childcare');
+  await page.goto('/designed/our-childcare');
   const compare = page.locator('#nanny-or-creche');
   await expect(compare).toContainText('Individual babysitting');
   await expect(compare).toContainText("isn't covered by the crèche's Care Inspectorate registration");
@@ -570,7 +577,7 @@ test.describe('nothing internal reaches the client', () => {
 
   test('built output: pages, sitemap, robots, svg, css, js and json carry no provenance, fact paths or conflict IDs', () => {
     const files = walk(DIST).filter((f) => /\.(html|xml|txt|svg|json|webmanifest|css|js|mjs)$/.test(f));
-    expect(files.filter((f) => f.endsWith('.html')).length).toBeGreaterThanOrEqual(6);
+    expect(files.filter((f) => f.endsWith('.html')).length).toBeGreaterThanOrEqual(15);
     const hits = [];
     for (const f of files) {
       const text = fs.readFileSync(f, 'utf8');
@@ -588,9 +595,9 @@ test.describe('nothing internal reaches the client', () => {
 
   test('rendered pages: visible text, comments and every attribute, including data-*, after hydration', async ({ page }) => {
     const found = [];
-    for (const url of ['/', '/our-childcare', '/enquire', '/privacy', '/enquiry-simulated', '/404', '/?view=notes', '/enquire?view=notes']) {
+    for (const url of ['/', '/enquiry-simulated', '/404', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`, `/${v}?view=notes`, `/${v}/enquire?view=notes`])]) {
       await page.goto(url);
-      if (url.startsWith('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I'm attending as a guest", { exact: true }).check(); }
+      if (url.includes('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I'm attending as a guest", { exact: true }).check(); }
       const items = await page.evaluate(() => {
         const out = [];
         const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);
@@ -620,7 +627,7 @@ test.describe('nothing internal reaches the client', () => {
   test('every hover note on a flagged fact is client wording', async ({ page }) => {
     const pending = ["Please confirm. We'll check it against the Care Inspectorate register before publishing.", "Please confirm. We'll check it against the official Care Inspectorate register before publishing.", 'Please tell us how the babysitting service is regulated, if at all.'];
     const seen = new Set();
-    for (const url of ['/', '/our-childcare', '/enquire', '/privacy']) {
+    for (const url of ['/', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`])]) {
       await page.goto(url);
       const notes = await page.locator('.fact-flag').evaluateAll((els) => els.map((e) => e.getAttribute('title')));
       for (const t of notes) { expect(t, `${url}: every flag explains itself`).toBeTruthy(); expect([...CLIENT_LABELS, ...pending], `${url}: "${t}"`).toContain(t); seen.add(t); }

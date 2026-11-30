@@ -1,0 +1,12 @@
+---
+import Simple from '../../layouts/Simple.astro';
+import Home from '../../views/Home.astro';
+import { versionMeta } from '../../lib/versions';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../../site.mjs';
+const meta = versionMeta('mix', 'Wedding Crèche Scotland | Childcare at Weddings and Events', "Childcare at weddings and events across Scotland, for couples, guests, families, planners and venues. Tell us about the celebration and we'll talk it through.");
+---
+<Simple version="mix" path="/mix" {...meta} jsonLd={[jsonld.webSite(SITE_KEY), jsonld.organization({ siteKey: SITE_KEY, name: getSite(SITE_KEY).name })]}>
+  <Home version="mix" />
+</Simple>

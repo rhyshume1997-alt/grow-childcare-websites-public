@@ -1,0 +1,25 @@
+---
+// PREVIEW ONLY: the script behind the review-view switch in PrototypeBar.astro. Place it at the end of <body>.
+---
+<script is:inline>
+  // Prototype only. Three review views:
+  //   annotated (default) shows every fact's status flag, as the standards require for previews;
+  //   clean hides the flags so the composition can be judged (the register stays in the page);
+  //   notes adds the outlined data-verify notes. ?view=clean or ?view=notes opens a view from a link.
+  (function () {
+    var KEY = 'wcs-view', root = document.documentElement, VIEWS = ['annotated', 'clean', 'notes'];
+    function set(v) {
+      if (VIEWS.indexOf(v) < 0) v = 'annotated';
+      root.setAttribute('data-view', v);
+      root.classList.toggle('review', v === 'notes');
+      try { sessionStorage.setItem(KEY, v); } catch (e) {}
+      document.querySelectorAll('[data-view-option]').forEach(function (r) { r.checked = r.value === v; });
+    }
+    var m = /[?&]view=(annotated|clean|notes)\b/.exec(location.search);
+    var start = m ? m[1] : null;
+    if (!start && /[?&]review=1\b/.test(location.search)) start = 'notes';
+    try { start = start || sessionStorage.getItem(KEY); } catch (e) {}
+    set(start || 'annotated');
+    document.querySelectorAll('[data-view-option]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) set(r.value); }); });
+  })();
+</script>

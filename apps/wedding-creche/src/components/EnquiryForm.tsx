@@ -15,7 +15,8 @@ import { routeFor } from '../data/recipients';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type BookingTerms = { text: string; status: string; flagged: boolean; note: string };
-type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms };
+// base: the address of the review version (/plain, /designed or /mix), so the privacy, childcare and home links stay in it.
+type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
@@ -100,7 +101,7 @@ function shouldFail() {
   return /[?&]simulate=failure\b/.test(window.location.search) || Boolean(box?.checked);
 }
 
-export default function EnquiryForm({ table, variant = 'full', bookingTerms }: Props) {
+export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed' }: Props) {
   const id = useId();
   const full = variant === 'full';
   // The invitation card asks for the essentials: the day, rough numbers and ages, and how to reply.
@@ -367,7 +368,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             <p>Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.</p>
           </div>
           <button className="btn" type="submit" aria-busy={busy ? 'true' : 'false'} disabled={busy}>{busy ? 'Sending…' : 'Send your enquiry'}</button>
-          <p>Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you. <a href="/privacy">Privacy notice</a>.</p>
+          <p>Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you. <a href={`${base}/privacy`}>Privacy notice</a>.</p>
         </div>
         </div>
 
@@ -393,7 +394,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
             </p>
             <p className="ack">{thanks.ack}</p>
             {COPY[thanks.who].terms && <p className="thanks-small"><span className="fact" data-fact="" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag" title={bookingTerms.note}> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>}
-            <p className="thanks-actions"><a className="btn btn-quiet" href="/our-childcare">Read about our childcare</a> <a className="text-link" href="/">Back to the home page</a></p>
+            <p className="thanks-actions"><a className="btn btn-quiet" href={`${base}/our-childcare`}>Read about our childcare</a> <a className="text-link" href={base}>Back to the home page</a></p>
           </>
         )}
         </div>
