@@ -1,0 +1,77 @@
+{
+ "journey": {
+  "lead": {
+   "value": "Getting children to school and home again is part of how we help families through the day.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "dropoff": {
+   "value": "You bring your child to their service.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "to_school": {
+   "value": "Children are taken to school from the service.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "from_school": {
+   "value": "Children are collected from school at the end of the day.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "note": {
+   "value": "These steps describe the usual day. Drop off and collection arrangements differ between services and schools, so each service confirms its own before we publish them.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "life": {
+  "intro": {
+   "value": "A look at our settings and the things children make, eat and play with. Our photographs show rooms, equipment, food and finished work. They don't show children.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "family": {
+  "intro": {
+   "value": "Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "grow": {
+   "value": "The parent brand that connects our family of childcare services.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "wedding": {
+   "value": "Childcare at weddings and events.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "faq": {
+  "school_collections": {
+   "value": "How children get to and from school depends on the service and the school. Each service confirms its own arrangements, so ask your service manager.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "snacks": {
+   "value": null,
+   "status": "missing",
+   "source": null
+  },
+  "registration_how": {
+   "value": null,
+   "status": "missing",
+   "source": null
+  }
+ },
+ "enquiry": {
+  "mailbox": {
+   "value": "Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  }
+ }
+}

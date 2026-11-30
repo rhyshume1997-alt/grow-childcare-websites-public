@@ -24,7 +24,7 @@ Fonts and palette are **proposals, not client approved.** The owner supplied the
   | Terracotta text | `#8a4a37` | Draft marks, errors, the current page underline | 6.0 on linen, 5.2 on fern |
 
   The owner's olive and terracotta fail the 4.5 ratio for small text on every background, so each has a darker text-safe shade of the same hue, and the owner's exact colours go where contrast is not about reading: fills, rules, badge tops and large type. Linen on forest is 10.1. Olive and terracotta are never used for text on forest (2.6 and 3.1).
-- **Section rhythm:** home is linen (hero), fern (offer), paper (services), fern (managers), linen (parents), forest (recruitment, terracotta top border), paper (contact), forest-deep footer. The inner pages alternate in the same way.
+- **Section rhythm:** home is linen (hero), paper (Services we cover), fern (the school day), linen (What we offer), fern (managers), paper (Life at CASS), linen (Parent information), forest (recruitment, terracotta top border), fern (Part of the Grow family), paper (contact), forest-deep footer. The inner pages alternate in the same way.
 - **Type: Fraunces for headings, Source Serif 4 for body, navigation and service information.** Both are SIL OFL 1.1 and self-hosted (58 KB and 51 KB, latin subset; Fraunces has its weight axis limited to 400 to 600, see ASSET-LICENCES.md), and are recorded in `ASSET-LICENCES.md` and `THIRD-PARTY-NOTICES.md`. The choice came from a private comparison on real headings, paragraphs, service information and buttons, at 760 and 320 wide (`evidence/font-comparison/`), of Fraunces, Newsreader, Crimson Pro and Source Serif 4:
   - **Fraunces** (optical size build, SOFT 0, WONK 0, weight 450 to 500) has the most personal letterforms: a slightly soft, old-style hand that reads as a person, not a template. Restrained settings, so it is not playful or rounded. Chosen for headings.
   - **Newsreader** (the first revision's choice) is good but the most generic editorial serif of the four, and looked like a newspaper at large sizes in its optical size build.
@@ -32,12 +32,16 @@ Fonts and palette are **proposals, not client approved.** The owner supplied the
   - **Source Serif 4** is sturdy and open at 17px to 18px, so it carries the supporting copy. Kept.
   - Fraunces is wider than the others, so the h1 is a little smaller at phone widths and nothing overflows at 320 (tested). Headings are never bold.
 
-## Hero and school finder (creative revision)
+## Hero and Services we cover (final refinement)
 
-- **No empty space above the heading.** The headline starts the page. The lede and the two actions sit beside it, and the finder sits under both.
-- **The finder is a pinned notice, not a widget.** A paper card with one terracotta pin, hairline dividers and one soft shadow. The title and search are on the left. The ten schools are on the right in two columns of five, each with its service name underneath, so the whole list is useful on the first screen but takes about 350px of a 900px screen (the first revision's single column took about 480px). Below 44rem it is one column. All ten schools stay plain links with JavaScript off, and search only filters them.
-- **Restrained physical detail only.** The pin is the whole of it. Printed photographs, mounting details and captions are built (`Noticeboard.astro`) but render nothing until a photograph is approved, with a file, alt text, caption and approver (FACTS-NEEDED row 11). No stock photographs and no invented settings.
-- **What we offer is a printed timetable**, not three equal cards: the title hangs in the left margin and the three services run down the right with dotted leaders and their times.
+- **No empty space above the heading.** The headline starts the page, with the lede and two actions beside it.
+- **Services we cover replaces the typed school finder.** There is no search anywhere. One accessible accordion lists all seven locations (six services and holiday club). Each row opens to the schools covered, the childcare options, opening times, the service manager, where to find us, and the enquiry route. The ten schools are named on each row, so a parent can see their school without typing.
+- **What we offer** is three editorial compositions (breakfast club, after school care, holiday club), each with a photograph slot and four folds (opening times, arrangements, food or activities, enquire). The section opens each fold independently and works with JavaScript off.
+- **From breakfast to home time** is a six step journey joined by one thin line: parent drop off, breakfast club, to school, collected from school, after school activities, parent collection. The two school run steps are larger and carry a darker line, because the school run is what sets CASS apart. No icons or illustrations. Every claim about the school run is an app level draft marked unconfirmed.
+- **Life at CASS** is nine photograph frames, each a marked placeholder that describes the genuine photograph to take. Frames are 4:3 with a thin olive border and a cream surround, no rounding, no shadow, no animation. No children in any frame.
+- **Parent information** is eight questions in the same fold accordion, with an aside. Nothing is invented: what is not confirmed shows a gap.
+- **Part of the Grow family** sits above the contact section, and the same two links are in every footer. Addresses stay "to be confirmed" until the protected preview addresses are supplied.
+- **Famly** is a plain link beside each Enquire button (it opens in a new tab). No integration.
 
 ## Template tells removed
 
@@ -45,7 +49,7 @@ The brief asks that the site not read as AI generated. These were the tells in t
 
 | Tell | Now |
 |---|---|
-| A short terracotta rule under every h2 | Removed. Terracotta is now used in four deliberate places: the finder's pin, the open service's left rule, the hover underline on school and service names, and the band that opens the "Work with us" section. Plus one badge strap and header edge |
+| A short terracotta rule under every h2 | Removed. Terracotta is now used in a few deliberate places: the hover underline on school and service names, the unconfirmed marks, and the band that opens the "Work with us" section. Plus one badge strap and header edge |
 | Three equal feature cards | A timetable (above) |
 | A ring and chevron icon on every directory row | Words: "Show details" and "Hide details", each with a plus that becomes a minus |
 | Repeating-gradient stripes for texture (flagged by the detector as a generated-UI signature) | The strap's twill and the rail's brushed grain are now real SVG texture tiles, and the badge header is a plain printed colour |
@@ -56,10 +60,10 @@ The brief asks that the site not read as AI generated. These were the tells in t
 
 - Native `<details>` and `<summary>`. Everything is in the first HTML response, so it is crawlable and works with JavaScript off. Items open independently (exclusive accordions hide content from people comparing and cause shifts for magnifier users).
 - No headings inside `<summary>`, and no arrow-key handling or roving tabindex, because screen readers drop those headings and arrows are how keyboard users scroll. This follows the accordion guidance from the web guidance skill.
-- The expansion control is words on the right of each row, "Show details" and "Hide details", with a plus that becomes a minus (decoration, hidden from assistive technology). On a phone it sits under the row text. The whole row is the target. Hairline dividers, no cards, no icon set. The open service has a 3px terracotta rule on the left of its panel.
+- The expansion control is words on the right of each row, "Show details" and "Hide details", with a plus that becomes a minus (decoration, hidden from assistive technology). On a phone it sits under the row text. The whole row is the target. Hairline dividers, no cards, no icon set. The open row's toggle changes from a plus to a minus.
 - Opening animates the height over 280 ms with `::details-content` and `interpolate-size`, only when the visitor hasn't asked for reduced motion. **Closing is instant**, because animating both left the panel unfocusable for 280 ms (found in testing). Browsers without `interpolate-size` open instantly.
 - **Deep links:** each panel's inner element carries the service id, so the browser itself opens the row for `#riverside`, even with scripting off. A short script then scrolls the row into view and focuses it.
-- **School finder:** all ten schools are plain links. With JavaScript on, a search box filters them. It never removes anything from the HTML.
+- **No search:** the typed finder is gone. The schools are listed on each row.
 - Holiday club is the seventh row, with its own venue, hours, dates, activities, manager gap and enquiry route.
 - **Contact action in each row:** a button to the enquiry form with the service preselected, plus the service's email and phone.
 
@@ -109,9 +113,22 @@ Reported: the staff lanyards lag and will not swipe reliably on a phone. Measure
 
 **After** (same probe, same conditions): main-thread frame time down 64 to 66 percent, main-thread busy time down 65 to 68 percent, script down 76 to 78 percent, style recalculation down 63 to 68 percent, layout down 87 to 90 percent, main-thread frames down 27 to 32 percent, average main-thread frame about 5.6 to 6.9 ms (was 12.1 to 13.5). The longest single main-thread frame fell from 50 to 62 ms to 38 to 51 ms. **This is not a 60 fps claim.** It is main-thread cost in a lab. The scrolling itself now runs on the compositor, and no GPU or real device was measured.
 
-## Life at CASS noticeboard
+## Photographs
 
-Printed-photograph frames with a tape strip and a slight tilt, driven by `src/data/noticeboard.json`. It is **empty, so the section does not render**. An entry needs a file, alt text, a caption and who approved it. `CASS_NOTICEBOARD_DEMO=1` at build time shows four blank labelled frames for review only (`evidence/screenshots/preview-noticeboard-demo-*.png`). No stock photographs and no invented activities.
+Each frame is a `Photo.astro` figure driven by `src/data/photos.json`. A frame is a marked placeholder (with a `brief` for the photograph to take) until it has a file, alt text, caption and approver, and the build throws if a photograph is marked as showing children. No stock photographs, and none are supplied yet. See `CONTENT-GUIDE.md`.
+
+## Design check findings (final refinement)
+
+The owner's four findings were reproduced with an audit script run on the built pages (1440, 390 and 320 wide, every expander open), then fixed at the cause rather than hidden:
+
+| Finding | Cause | Fix |
+|---|---|---|
+| About 50 "text occluded" hits | The turned over staff badge kept its inactive face in the page, and the drawn copy of Email, Call and Turn back stayed under the real links | The inactive face is hidden after the flip finishes (a delayed `visibility`), and the drawn copy is hidden once the real links layer is showing. Mid turn frames still overlap by design: that is the flip |
+| Cramped padding on 6 elements | Badge footer, toggle labels, mobile nav, tiny chips | Padding raised on each |
+| Side tab accent border | A 3px terracotta rule on the left of the open directory panel | Removed |
+| Hairline border with a wide shadow | The finder card | Removed with the finder |
+
+Left as they are, and why: see TEST-EVIDENCE.md under outstanding design findings.
 
 ## Motion budget
 

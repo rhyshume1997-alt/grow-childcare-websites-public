@@ -1,10 +1,12 @@
 ---
-// Signature component 01: the service directory.
+// Services we cover: the service directory, an accessible expandable accordion. Pick a service to see the schools it covers, the childcare
+// it offers, its opening times, its manager and how to enquire. There is no search field: the schools are listed on each row.
 // Native <details>/<summary>, so every detail is in the first HTML response and works without JavaScript.
 // Rules from the accordion guidance: no headings inside <summary>, no arrow key handling, items open independently.
 // Deep links: each panel carries the service id, so /our-services#riverside opens that service even with scripting off
 // (the browser reveals closed <details> that contain a fragment target). enhance.ts then scrolls the row into view.
 import CassFact from './CassFact.astro';
+import FamlyLink from './FamlyLink.astro';
 import { SERVICE_IDS, fact, telHref } from '../lib/cass';
 
 interface Props { class?: string }
@@ -28,12 +30,12 @@ const holidayEmail = fact('route.holiday-club.inbox');
       <div class="panel" id={r.id}>
         <dl class="meta">
           <div>
-            <dt>Venue and address</dt>
-            <dd>
-              <CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" />
-              <br />
-              <CassFact path={`cass.directory.services.${r.id}.address`} />
-            </dd>
+            <dt>Schools covered</dt>
+            <dd><CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" /></dd>
+          </div>
+          <div>
+            <dt>Childcare options</dt>
+            <dd><CassFact path={`cass.directory.services.${r.id}.offers`} /></dd>
           </div>
           <div>
             <dt>Opening times</dt>
@@ -45,16 +47,20 @@ const holidayEmail = fact('route.holiday-club.inbox');
             </dd>
           </div>
           <div>
-            <dt>Childcare available</dt>
-            <dd><CassFact path={`cass.directory.services.${r.id}.offers`} /></dd>
-          </div>
-          <div>
             <dt>Service manager</dt>
             <dd><CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" /></dd>
           </div>
+          <div>
+            <dt>Where to find us</dt>
+            <dd>
+              <CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" />
+              <br />
+              <CassFact path={`cass.directory.services.${r.id}.address`} />
+            </dd>
+          </div>
         </dl>
         <div class="actions">
-          <a class="btn btn--primary" href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire about {r.name}</a>
+          <span class="enquire-pair"><a class="btn btn--primary" href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink /></span>
           <ul class="plain contact-list">
             <li>
               {r.email.showValue
@@ -82,8 +88,12 @@ const holidayEmail = fact('route.holiday-club.inbox');
     <div class="panel" id="holiday-club">
       <dl class="meta">
         <div>
-          <dt>Venue and address</dt>
-          <dd><CassFact path="cass.directory.hc.venue" /></dd>
+          <dt>Schools covered</dt>
+          <dd>Children from schools across <CassFact path="cass.directory.svc.coverage" variant="inline" />. <CassFact path="cass.directory.svc.age_group" variant="inline" /> can come.</dd>
+        </div>
+        <div>
+          <dt>Childcare options</dt>
+          <dd>Full day holiday club. Children get <CassFact path="cass.directory.hc.activities" variant="inline" />.</dd>
         </div>
         <div>
           <dt>Opening times</dt>
@@ -96,16 +106,16 @@ const holidayEmail = fact('route.holiday-club.inbox');
           </dd>
         </div>
         <div>
-          <dt>Childcare available</dt>
-          <dd>Full day holiday club. Children get <CassFact path="cass.directory.hc.activities" variant="inline" />.</dd>
-        </div>
-        <div>
           <dt>Service manager</dt>
           <dd><CassFact path="cass.directory.hc.manager" placeholder="Name" /></dd>
         </div>
+        <div>
+          <dt>Where to find us</dt>
+          <dd><CassFact path="cass.directory.hc.venue" /></dd>
+        </div>
       </dl>
       <div class="actions">
-        <a class="btn btn--primary" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Enquire about holiday club</a>
+        <span class="enquire-pair"><a class="btn btn--primary" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /></span>
         <ul class="plain contact-list">
           <li>
             {holidayEmail.showValue

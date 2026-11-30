@@ -12,7 +12,7 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 | `screenshots/lanyard-<width>.png`, `lanyard-flipped-<width>.png` | The staff lanyard as a rail (1440) and as a swipeable carousel with partly visible neighbours (768 and 390), then a badge turned over by keyboard |
 | `screenshots/lanyard-reduced-motion-flipped-1440.png` | The same flip under reduced motion (instant) |
 | `screenshots/state-no-javascript-managers-*.png` | The managers section with JavaScript off: the rail is hidden and the contact list carries everything |
-| `screenshots/preview-noticeboard-demo-*.png` | The noticeboard treatment with blank, labelled frames (preview build only) |
+| `screenshots/section-<name>-<width>.png` | The home page sections at 390 and 1440: Services we cover, the school day journey, What we offer, Life at CASS (placeholders), Parent information, Part of the Grow family, the footer |
 | `results/gates-summary.txt` | Output of every gate in the final run |
 | `results/e2e-cass.json` | Playwright results for the CASS tests (copied by hand from `reports/cass-e2e/results.json`) |
 | `results/impeccable-gate.json` | Impeccable detector results per page and viewport |

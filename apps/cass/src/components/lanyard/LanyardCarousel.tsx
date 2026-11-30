@@ -134,7 +134,7 @@ const CarouselSlot = React.memo(function CarouselSlot(p: SlotProps) {
           >
             <span data-flip className="lr-flip">
               <span className="lr-bob">
-                <span className="lr-turn" style={{ ["--drawn" as string]: linksOn ? 0 : 1, transform: `rotateY(${flipped ? 180 : 0}deg) scale(${flipped ? 1.06 : 1})` }}>
+                <span className="lr-turn" data-links-on={linksOn ? "true" : undefined} style={{ ["--drawn" as string]: linksOn ? 0 : 1, transform: `rotateY(${flipped ? 180 : 0}deg) scale(${flipped ? 1.06 : 1})` }}>
                   <BadgeFaces item={item} tone={tone} flipped={flipped} labels={p.labels} />
                 </span>
               </span>

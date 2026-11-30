@@ -302,6 +302,7 @@ export function TeamLanyardRail({
       layer.style.visibility = on ? "visible" : "hidden";
     }
     flip?.style.setProperty("--drawn", on ? "0" : "1");
+    flip?.toggleAttribute("data-links-on", on);
   }, []);
 
   const step = React.useCallback((now: number) => {

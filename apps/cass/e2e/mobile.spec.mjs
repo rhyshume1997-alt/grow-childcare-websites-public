@@ -1,4 +1,4 @@
-// Mobile checks for the service directory, the school finder and the enquiry form: many phone widths, a tablet and
+// Mobile checks for the service directory, the home page sections and the enquiry form: many phone widths, a tablet and
 // landscape phones, 200% text, and the native controls (the service select, the email field, the keyboard).
 // These tests set their own viewports, so they run once (in the 390 project) instead of once per project.
 import { test, expect } from '@playwright/test';
@@ -55,24 +55,35 @@ test.describe('service directory on phones', () => {
   });
 });
 
-test.describe('school finder on phones', () => {
+test.describe('services we cover on phones', () => {
   for (const w of [320, 390, 430]) {
-    test(`${w}px: single column, typing filters, a tap opens the service`, async ({ page }, info) => {
+    test(`${w}px: no overflow, a tap opens a service, the panel fits and the schools are readable`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto('/');
       await noOverflow(page, `home at ${w}`);
-      const dir = await page.locator('.school-list a').first().evaluate((a) => getComputedStyle(a).flexDirection);
-      expect(dir, 'service sits under the school on a phone').toBe('column');
-      const cols = await page.locator('.school-list').evaluate((u) => getComputedStyle(u).gridTemplateColumns.split(' ').length);
-      expect(cols, 'one column of schools on a phone').toBe(1);
-      const input = page.locator('[data-finder] input[type="search"]').first();
-      expect(parseFloat(await input.evaluate((e) => getComputedStyle(e).fontSize)), 'at least 16px, so the page does not zoom on focus').toBeGreaterThanOrEqual(16);
-      await input.tap();
-      await input.fill('carol');
-      await expect(page.locator('.school-list li:not([hidden])')).toHaveCount(1);
-      await page.locator('.school-list li:not([hidden]) a').tap();
-      await expect(page.locator('details[data-service="riverside"]')).toHaveAttribute('open', '');
+      await expect(page.locator('input[type="search"]')).toHaveCount(0);
+      const d = page.locator('#services details[data-service="riverside"]');
+      await d.locator('summary').tap();
+      await expect(d).toHaveAttribute('open', '');
+      await expect(d.locator('.panel')).toBeVisible();
+      const box = await d.locator('.panel').boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(w + 0.5);
+      await noOverflow(page, `home with a row open at ${w}`);
+    });
+
+    test(`${w}px: the journey, the offer folds, the placeholders and the parent questions stack in one column`, async ({ page }, info) => {
+      only390(info);
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto('/');
+      const cols = await page.locator('.journey-steps').evaluate((o) => getComputedStyle(o).gridTemplateColumns.split(' ').length);
+      expect(cols, 'one column of journey steps on a phone').toBe(1);
+      const life = await page.locator('.life-grid').evaluate((o) => getComputedStyle(o).gridTemplateColumns.split(' ').length);
+      expect(life, 'one or two photographs across on a phone').toBeLessThanOrEqual(2);
+      await page.locator('#offer .offer--after details.fold summary').first().tap();
+      await page.locator('#parents details.fold summary').first().tap();
+      await noOverflow(page, `home with folds open at ${w}`);
     });
   }
 });
@@ -192,14 +203,14 @@ test.describe('text size, orientation and the home form', () => {
   }
 
   for (const [w, h] of [[844, 390], [667, 375], [932, 430]]) {
-    test(`${w}x${h} landscape phone: no overflow on any page, the menu and the finder work`, async ({ page }, info) => {
+    test(`${w}x${h} landscape phone: no overflow on any page, the menu and the directory work`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: h });
       for (const p of ['/', '/our-services', '/contact-us']) { await page.goto(p); await noOverflow(page, `${p} at ${w}x${h}`); }
       await page.goto('/');
       await expect(page.locator('header.site nav a').first()).toBeVisible();
-      await page.locator('.school-list a').first().scrollIntoViewIfNeeded();
-      await expect(page.locator('.school-list a').first()).toBeVisible();
+      await page.locator('#services details.service summary').first().scrollIntoViewIfNeeded();
+      await expect(page.locator('#services details.service summary').first()).toBeVisible();
     });
   }
 

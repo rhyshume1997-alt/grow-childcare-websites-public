@@ -1,13 +1,13 @@
 ---
 // CASS base layout. Owned by the CASS builder. Keeps: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
 import SeoHead from '@grow/seo/SeoHead.astro';
-import { crossSiteLinks, getSite } from '@grow/config';
+import { getSite } from '@grow/config';
+import family from '../data/family.json';
 import { SITE_KEY } from '../site.mjs';
 import '../styles/site.css';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const site = getSite(SITE_KEY);
-const links = crossSiteLinks(SITE_KEY);
 // The five existing URLs, kept exactly. The brand links home.
 const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
 ---
@@ -44,8 +44,8 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
           </ul>
         </nav>
         <div>
-          <p class="foot-head">Related sites</p>
-          <ul>{links.map((l) => <li>{l.placeholder ? <span>{l.name} (domain to be confirmed)</span> : <a href={l.href} data-cross-site={l.key}>{l.name}</a>}</li>)}</ul>
+          <p class="foot-head">Part of the Grow family</p>
+          <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name} (address to be confirmed)</span>}</li>)}</ul>
         </div>
         <div class="legend">
           <p class="foot-head">Reading the marks</p>

@@ -112,3 +112,59 @@ test('copy rules: no em dashes in source or built text', () => {
 });
 
 void execFileSync;
+
+// Local facts and photographs (new data files that the content owner edits)
+const local = JSON.parse(read(path.join(app, 'src/data/local-facts.json')));
+const photos = JSON.parse(read(path.join(app, 'src/data/photos.json')));
+const family = JSON.parse(read(path.join(app, 'src/data/family.json')));
+
+test('local facts: every claim has a valid status and a source, and nothing is marked verified', () => {
+  const claims = walk(local, '', []);
+  assert.ok(claims.length >= 8, `expected the local claims, got ${claims.length}`);
+  for (const c of claims) {
+    assert.ok(STATUSES.includes(c.status), `${c.path}: bad status ${c.status}`);
+    if (c.status !== 'missing') assert.ok(c.source, `${c.path}: needs a source`);
+    assert.notEqual(c.status, 'verified', `${c.path}: nothing is verified until CASS confirms it`);
+    if (['conflict', 'missing', 'held_back'].includes(c.status)) assert.equal(c.value, null, `${c.path}: ${c.status} claims carry no value`);
+  }
+});
+
+test('local facts: no price, no email address, no phone number and no scheme reference', () => {
+  const text = JSON.stringify(local);
+  for (const banned of [/£/, /\bVAT\b/i, /[\w.+-]+@[\w-]+\.[\w.]+/, /\b0\d{3,4} ?\d{3} ?\d{3,4}\b/, /CS20\d{8}/, /deposit/i]) assert.ok(!banned.test(text), `local facts contain ${banned}`);
+});
+
+test('photographs: at least six distinct Life at CASS placeholders, each with a brief, no children, and nothing approved without an approver', () => {
+  const life = photos.slots.filter((s) => s.section === 'life');
+  assert.ok(life.length >= 6, `need six or more Life at CASS frames, got ${life.length}`);
+  assert.equal(new Set(photos.slots.map((s) => s.id)).size, photos.slots.length, 'slot ids are unique');
+  assert.equal(new Set(life.map((s) => s.brief)).size, life.length, 'each Life at CASS brief is different');
+  for (const s of photos.slots) {
+    assert.ok(s.brief && s.brief.length > 30, `${s.id}: needs a brief that describes the photograph to take`);
+    assert.doesNotMatch(s.brief, /\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i, `${s.id}: a brief never asks for a child in the picture`);
+    assert.equal(s.showsChildren, false, `${s.id}: no photograph may show children`);
+    if (s.src) { assert.ok(s.alt, `${s.id}: an approved photograph needs alt text`); assert.ok(s.approvedBy, `${s.id}: an approved photograph needs an approver`); }
+    else { assert.equal(s.alt, null, `${s.id}: a placeholder has no alt text yet`); assert.equal(s.approvedBy, null); }
+  }
+});
+
+test('photographs: the repository contains no image files in the app source or built pages while none is approved', { skip: !fs.existsSync(dist) }, () => {
+  const approved = photos.slots.filter((s) => s.src).length;
+  if (approved) return;
+  const imgs = files(dist, ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']).filter((f) => !/favicon|og-/.test(f));
+  assert.deepEqual(imgs, []);
+  for (const f of files(dist, ['.html'])) assert.doesNotMatch(read(f), /<img\b/, `${path.relative(dist, f)} has an image tag`);
+});
+
+test('Grow family: both sites are listed, no address is invented, and each address that is set resolves to the protected preview or an https origin', () => {
+  assert.deepEqual(family.sites.map((s) => s.key), ['grow', 'wedding-creche']);
+  for (const s of family.sites) {
+    assert.ok(s.name);
+    if (s.href !== null) assert.match(s.href, /^https:\/\/[a-z0-9.-]+\//, `${s.key}: href must be an https address`);
+  }
+});
+
+test('production guard: local facts are part of the dataset the guard checks, so unconfirmed ones block a production build', () => {
+  assert.match(read(path.join(app, 'src/lib/cass.ts')), /local: localFacts/, 'local facts are merged into the guarded dataset');
+  assert.ok(walk(local, '', []).every((c) => c.status !== 'verified'), 'every local claim is unconfirmed, so a production build stops until CASS confirms them (see the production guard test above)');
+});

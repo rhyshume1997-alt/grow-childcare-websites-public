@@ -75,6 +75,8 @@
 .lr-flip { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 .lr-face { position: absolute; inset: 0; overflow: hidden; border-radius: 0.75em; border: 1px solid var(--color-border); background: linear-gradient(180deg, #fffefb, var(--color-card) 55%, #f3efe3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7); color: var(--color-foreground); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .lr-front { display: flex; flex-direction: column; align-items: center; padding: 0 0.8em 0.6em; }
+.lr-badge[data-flipped="false"] [data-face="back"], .lr-badge[data-flipped="true"] [data-face="front"] { visibility: hidden; transition: visibility 0s linear 720ms; }
+@media (prefers-reduced-motion: reduce) { .lr-badge[data-flipped="false"] [data-face="back"], .lr-badge[data-flipped="true"] [data-face="front"] { transition: none; } }
 .lr-edge { position: absolute; inset-block: 0.85em; display: block; width: 2px; }
 
 .lr-band { position: absolute; inset-inline: 0; top: 0; display: block; height: 2.15em; background: linear-gradient(180deg, color-mix(in oklab, var(--lr-deep) 88%, white), var(--lr-deep)); border-bottom: 0.3em solid currentColor; }
@@ -88,7 +90,7 @@
 .lr-photo-ring { position: relative; margin-top: 4.25em; display: block; width: 5.3em; height: 6em; flex-shrink: 0; border-radius: 0.2em; background: var(--color-card); padding: 0.16em; box-shadow: 0 0 0 1px var(--color-border), 0 0.12em 0.4em color-mix(in oklab, var(--color-foreground) 18%, transparent); }
 .lr-photo { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 0.1em; background: var(--color-muted); }
 .lr-photo .lr-sil { height: 74%; }
-.lr-sample { position: absolute; inset-inline: 0; bottom: 0; display: block; padding: 0.1em 0; text-align: center; font-size: 0.9em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--color-foreground); background: var(--color-card); border-top: 1px solid var(--color-border); }
+.lr-sample { position: absolute; inset-inline: 0; bottom: 0; display: block; padding: 0.3em 0.6em; text-align: center; font-size: 0.9em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--color-foreground); background: var(--color-card); border-top: 1px solid var(--color-border); }
 .lr-sil { display: block; width: 100%; height: 100%; color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent); }
 .lr-img { pointer-events: none; position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
 
@@ -99,14 +101,14 @@
 .lr-hint { margin-top: 0.55em; display: inline-flex; align-items: center; border: 1.5px solid var(--lr-deep); border-radius: 999px; padding: 0.28em 0.95em; font-size: 0.95em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--lr-deep); }
 .lr-hint-click { display: none; }
 @media (hover: hover) and (pointer: fine) { .lr-hint-click { display: inline; } .lr-hint-tap { display: none; } }
-.lr-foot { margin-top: auto; width: 100%; border-top: 1px dashed var(--color-border); padding-top: 0.35em; text-align: center; font-size: 0.9em; line-height: 1.2; white-space: nowrap; color: var(--color-muted-foreground); }
+.lr-foot { margin-top: auto; width: 100%; border-top: 1px dashed var(--color-border); padding: 0.4em 0.5em 0.3em; text-align: center; font-size: 0.9em; line-height: 1.2; white-space: nowrap; color: var(--color-muted-foreground); }
 
 /* The back reads like a printed staff pass: a "Staff" and "Sample" band, a role bar across the card, the name, the service, a short
    introduction, then contact controls and a way to turn it back. */
 .lr-bandtext { position: absolute; top: 0.6em; display: block; font-size: 0.9em; font-weight: 600; line-height: 1.1; letter-spacing: 0.04em; color: #f5f1e7; }
 .lr-bandtext--l { left: 0.8em; }
 .lr-bandtext--r { right: 0.8em; }
-.lr-idstrip { position: absolute; inset-inline: 0; top: 2.15em; height: 1.75em; display: flex; align-items: center; justify-content: center; padding-inline: 0.5em; overflow: hidden; font-size: 0.9em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--color-foreground); background: color-mix(in oklab, var(--lr-exact, #6c805b) 18%, #fffefb); border-bottom: 1px solid color-mix(in oklab, var(--lr-exact, #6c805b) 45%, white); }
+.lr-idstrip { position: absolute; inset-inline: 0; top: 2.15em; height: 1.75em; display: flex; align-items: center; justify-content: center; padding: 0.3em 0.6em; overflow: hidden; font-size: 0.9em; font-weight: 700; line-height: 1.1; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--color-foreground); background: color-mix(in oklab, var(--lr-exact, #6c805b) 18%, #fffefb); border-bottom: 1px solid color-mix(in oklab, var(--lr-exact, #6c805b) 45%, white); }
 .lr-back-body { position: absolute; left: 0.85em; right: 0.85em; top: 4.2em; display: flex; flex-direction: column; }
 .lr-back-body > * { flex-shrink: 0; }
 .lr-back-name { -webkit-line-clamp: 2; line-clamp: 2; font: 500 1.15em/1.1 var(--display, Georgia, serif); }
@@ -116,10 +118,12 @@
 /* Contact controls on the back. The drawn copy is part of the face. The real links and the Turn back button sit in a layer above the
    3D turn, so a tap on one of them is never a tap on the badge. Both use the same layout so they line up. */
 .lr-links-drawn { position: absolute; inset: 0; pointer-events: none; }
+/* The drawn copy of the controls exists so they turn with the card. Once the real controls are showing, in a layer above the turn, the copy is taken out of the page, so no text is left under another element. */
+[data-links-on] .lr-links-drawn { visibility: hidden; }
 .lr-links-layer { pointer-events: none; position: absolute; left: 0; }
 .lr-contact { position: absolute; left: 0.7em; right: 0.7em; bottom: 0.55em; display: grid; gap: 0.2em; }
 .lr-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2em; }
-.lr-link { display: flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 1.9em; margin: 0; border: 1.5px solid var(--lr-deep, #263f35); border-radius: 0.45em; background: transparent; padding: 0.1em 0.4em; font: inherit; font-size: 0.95em; font-weight: 600; line-height: 1.15; text-decoration: none; color: var(--lr-deep, #263f35); }
+.lr-link { display: flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 1.9em; margin: 0; border: 1.5px solid var(--lr-deep, #263f35); border-radius: 0.45em; background: transparent; padding: 0.3em 0.6em; font: inherit; font-size: 0.95em; font-weight: 600; line-height: 1.15; text-decoration: none; color: var(--lr-deep, #263f35); }
 .lr-link--primary { background: var(--lr-deep, #263f35); color: #f5f1e7; }
 .lr-link--field .lr-icon { display: none; }
 .lr-link--back { border-color: color-mix(in oklab, var(--color-foreground) 40%, transparent); color: var(--color-foreground); }

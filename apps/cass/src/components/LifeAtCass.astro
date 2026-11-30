@@ -1,0 +1,17 @@
+---
+// Life at CASS: a permanent editorial section of general experiences (not a weekly programme). No children appear in any photograph:
+// rooms, equipment, finished work and food only. Slots are in src/data/photos.json. Until a photograph is approved a clearly marked
+// placeholder shows.
+import CassFact from './CassFact.astro';
+import Photo from './Photo.astro';
+const slots = ['life-arts', 'life-steam', 'life-messy', 'life-loose', 'life-baking', 'life-outdoor', 'life-breakfast', 'life-snacks', 'life-settings'];
+---
+<section class="band band--paper life" id="life-at-cass" aria-labelledby="life-h">
+  <div class="wrap">
+    <h2 id="life-h">Life at CASS</h2>
+    <p class="section-intro"><CassFact path="local.life.intro" variant="inline" /></p>
+    <ul class="life-grid" role="list">
+      {slots.map((s) => <li><Photo slot={s} /></li>)}
+    </ul>
+  </div>
+</section>

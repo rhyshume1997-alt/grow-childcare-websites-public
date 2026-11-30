@@ -1,0 +1,96 @@
+---
+// What we offer: breakfast club, after school care and holiday club, each with its own composition, a photograph slot, and expandable
+// sections for opening times, childcare arrangements, activities and how to enquire. Every fact comes from the register or from
+// src/data/local-facts.json. Gaps show their tag. Nothing is invented.
+import CassFact from './CassFact.astro';
+import FamlyLink from './FamlyLink.astro';
+import Photo from './Photo.astro';
+import { servicesOffering } from '../lib/cass';
+const breakfastAt = servicesOffering(/breakfast/i);
+const afterAt = servicesOffering(/after school/i);
+const names = (rows: { name: string }[]) => rows.map((r) => r.name);
+---
+<section class="band offers" id="offer" aria-labelledby="offer-h">
+  <div class="wrap">
+    <h2 id="offer-h">What we offer</h2>
+    <p class="section-intro"><CassFact path="cass.directory.svc.offerings" variant="inline" />, for <CassFact path="cass.directory.svc.age_group" variant="inline" />. Open a section to see the times, the arrangements and how to enquire.</p>
+
+    <article class="offer offer--breakfast" aria-labelledby="o-breakfast-h">
+      <div class="offer-photo"><Photo slot="breakfast-1" /></div>
+      <div class="offer-body">
+        <h3 id="o-breakfast-h">Breakfast club</h3>
+        <p class="offer-lead">Starts the school day with <CassFact path="cass.directory.svc.breakfast_description" variant="inline" />.</p>
+        <div class="folds">
+          <details class="fold">
+            <summary><span class="s-name">Opening times</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body"><p>From <CassFact path="cass.breakfast_club_start" placeholder="a start time" /> until school starts. <CassFact path="cass.directory.svc.days" variant="inline" />.</p></div>
+          </details>
+          <details class="fold">
+            <summary><span class="s-name">Childcare arrangements</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body"><p>Breakfast club runs at {names(breakfastAt).join(', ')}.</p><p><CassFact path="local.journey.to_school" variant="inline" /></p></div>
+          </details>
+          <details class="fold">
+            <summary><span class="s-name">Food and activities</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body"><p>Breakfast: <CassFact path="cass.directory.svc.breakfast_description" variant="inline" />.</p><p>Snacks: <CassFact path="local.faq.snacks" placeholder="To be supplied by CASS" /></p></div>
+          </details>
+          <details class="fold">
+            <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body enquire-pair"><a class="btn btn--primary" href="/contact-us#enquire">Enquire about breakfast club</a><FamlyLink /></div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="offer offer--after" aria-labelledby="o-after-h">
+      <div class="offer-body">
+        <h3 id="o-after-h">After school care</h3>
+        <p class="offer-lead">Time after school for <CassFact path="cass.directory.svc.after_school_description" variant="inline" />.</p>
+        <div class="folds">
+          <details class="fold">
+            <summary><span class="s-name">Opening times</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body"><p>From the end of the school day until <CassFact path="cass.after_school_finish" />. <CassFact path="cass.directory.svc.days" variant="inline" />. <CassFact path="cass.directory.svc.late_collection" variant="inline" /></p></div>
+          </details>
+          <details class="fold">
+            <summary><span class="s-name">Childcare arrangements</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body"><p>After school care runs at {names(afterAt).join(', ')}.</p><p><CassFact path="local.journey.from_school" variant="inline" /></p></div>
+          </details>
+          <details class="fold">
+            <summary><span class="s-name">Activities</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body"><p><CassFact path="cass.directory.svc.after_school_description" variant="inline" />.</p></div>
+          </details>
+          <details class="fold">
+            <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+            <div class="fold-body enquire-pair"><a class="btn btn--primary" href="/contact-us#enquire">Enquire about after school care</a><FamlyLink /></div>
+          </details>
+        </div>
+      </div>
+      <div class="offer-photo"><Photo slot="afterschool-1" /></div>
+    </article>
+
+    <article class="offer offer--holiday" aria-labelledby="o-holiday-h">
+      <div class="offer-head">
+        <h3 id="o-holiday-h">Holiday club</h3>
+        <p class="offer-lead">A full day for <CassFact path="cass.directory.svc.age_group" variant="inline" /> in the school holidays. <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></p>
+      </div>
+      <div class="offer-photos offer-photos--pair"><Photo slot="holiday-1" /><Photo slot="holiday-2" /></div>
+      <div class="folds folds--row">
+        <details class="fold">
+          <summary><span class="s-name">Opening times</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+          <div class="fold-body"><p>Full day: <CassFact path="cass.directory.hc.full_day" />.</p><p>Shorter session: <CassFact path="cass.directory.hc.short_session" />.</p><p>Dates and closures: <CassFact path="cass.directory.hc.closures" /></p></div>
+        </details>
+        <details class="fold">
+          <summary><span class="s-name">Childcare arrangements</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+          <div class="fold-body"><p>Where: <CassFact path="cass.directory.hc.venue" />.</p><p><CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></p></div>
+        </details>
+        <details class="fold">
+          <summary><span class="s-name">Activities</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+          <div class="fold-body"><p>Children get <CassFact path="cass.directory.hc.activities" variant="inline" />.</p></div>
+        </details>
+        <details class="fold">
+          <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
+          <div class="fold-body enquire-pair"><a class="btn btn--primary" href="/contact-us?service=holiday-club#enquire" data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /><a class="in-text" href="/holiday-club">Holiday club page</a></div>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>

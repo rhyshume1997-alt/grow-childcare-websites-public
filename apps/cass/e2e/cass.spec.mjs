@@ -26,7 +26,7 @@ test.describe('service directory', () => {
       const d = page.locator(`details[data-service="${id}"]`);
       expect(await d.evaluate((el) => el.open), `${id} starts closed`).toBe(false);
       const text = await d.evaluate((el) => el.textContent);
-      for (const label of ['Venue and address', 'Opening times', 'Childcare available', 'Service manager']) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
+      for (const label of ['Schools covered', 'Childcare options', 'Opening times', 'Service manager', 'Where to find us']) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
       await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(1);
       await expect(d.locator('a.btn')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
     }
@@ -122,42 +122,114 @@ test.describe('service directory', () => {
   });
 });
 
-test.describe('school finder', () => {
-  test('without JavaScript: the search box is hidden and all ten schools are plain links', async ({ browser }, info) => {
-    const { ctx, page } = await js(browser, info, { javaScriptEnabled: false });
-    await page.goto('/');
-    await expect(page.locator('[data-finder] input[type="search"]')).toBeHidden();
-    await expect(page.locator('[data-finder] .school-list a')).toHaveCount(10);
+test.describe('services we cover (accordion, no search)', () => {
+  test('there is no search box anywhere, with or without JavaScript, and the seven locations are all kept', async ({ browser, page }, info) => {
+    const { ctx, page: plain } = await js(browser, info, { javaScriptEnabled: false });
+    for (const pg of [plain, page]) {
+      await pg.goto('/');
+      await expect(pg.locator('input[type="search"], [data-finder]')).toHaveCount(0);
+      await expect(pg.locator('#services details.service')).toHaveCount(7);
+      await expect(pg.locator('#services details.service[open]')).toHaveCount(0);
+    }
     await ctx.close();
   });
 
-  test('with JavaScript: filters as you type, reports the count, handles no match, and a link opens that service', async ({ page }) => {
+  test('every school maps to the service the live site names (all ten, none missing, none twice)', async ({ page }) => {
     await page.goto('/');
-    const box = page.locator('[data-finder] input[type="search"]');
-    await expect(box).toBeVisible();
-    await box.fill('giff');
-    await expect(page.locator('[data-finder] .school-list li:not([hidden])')).toHaveCount(1);
-    await expect(page.locator('[data-finder] [data-finder-count]')).toHaveText('1 of 10 schools shown');
-    await page.locator('[data-finder] .school-list li:not([hidden]) a').click();
-    await expect(page).toHaveURL(/#giffnock$/);
-    await expect(page.locator('details[data-service="giffnock"]')).toHaveAttribute('open', '');
-    // The script moves focus to the opened row one frame after the click. Wait for that, so typing starts after it.
-    await expect(page.locator('details[data-service="giffnock"] summary')).toBeFocused();
-    await box.fill('zzz');
-    await expect(page.locator('[data-finder-empty]')).toBeVisible();
-    await box.fill('');
-    await expect(page.locator('[data-finder] .school-list li:not([hidden])')).toHaveCount(10);
+    const rows = await page.locator('#services details.service:not(.service--holiday)').evaluateAll((els) => els.map((el) => [el.dataset.service, el.querySelector('.panel dl.meta > div dd').textContent.replace(/\(unconfirmed\)/g, '').replace(/\s+/g, ' ').trim()]));
+    const expected = {
+      riverside: ['Carolside Primary School', 'Busby Primary School'], carlibar: ['Carlibar Primary School', 'St John’s Primary School'],
+      netherlee: ['Netherlee Primary School'], 'st-clares-and-calderwood-lodge': ['St Clare’s Primary School', 'Calderwood Lodge Primary School'],
+      eaglesham: ['Eaglesham Primary School'], giffnock: ['Giffnock Primary School', 'Braidbar Primary School'],
+    };
+    let total = 0;
+    for (const [id, text] of rows) { for (const school of expected[id]) { expect(text, `${id} lists ${school}`).toContain(school); total++; } }
+    expect(total).toBe(10);
   });
 
-  test('every school maps to the service the live site names (all ten, none missing)', async ({ page }) => {
+  test('each row reveals schools, childcare options, opening times, manager and the enquiry route, and opens and closes by keyboard', async ({ page }) => {
     await page.goto('/');
-    const map = await page.locator('[data-finder] .school-list a').evaluateAll((as) => as.map((a) => [a.querySelector('.school').textContent, a.getAttribute('href')]));
-    const expected = {
-      'Braidbar Primary School': '#giffnock', 'Busby Primary School': '#riverside', 'Calderwood Lodge Primary School': '#st-clares-and-calderwood-lodge',
-      'Carlibar Primary School': '#carlibar', 'Carolside Primary School': '#riverside', 'Eaglesham Primary School': '#eaglesham',
-      'Giffnock Primary School': '#giffnock', 'Netherlee Primary School': '#netherlee', 'St Clare’s Primary School': '#st-clares-and-calderwood-lodge', 'St John’s Primary School': '#carlibar',
-    };
-    expect(Object.fromEntries(map)).toEqual(expected);
+    const d = page.locator('#services details[data-service="netherlee"]');
+    const summary = d.locator('summary');
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(d).toHaveAttribute('open', '');
+    for (const label of ['Schools covered', 'Childcare options', 'Opening times', 'Service manager']) await expect(d.locator('dt', { hasText: label })).toBeVisible();
+    await expect(d.locator('a.btn')).toHaveAttribute('href', /service=netherlee#enquire/);
+    await page.keyboard.press('Space');
+    await expect(d).not.toHaveAttribute('open', '');
+  });
+
+  test('the enquire button works and Famly stays a plain link with no integration', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#services details[data-service="giffnock"] summary').click();
+    const famly = page.locator('#services details[data-service="giffnock"] [data-famly]');
+    await expect(famly).toHaveCount(1);
+    await expect(famly).toHaveAttribute('href', /^https:\/\/.*famly/i);
+    await expect(famly).toHaveAttribute('target', '_blank');
+    await expect(famly).toHaveAttribute('rel', /noopener/);
+    await expect(page.locator('iframe, script[src*="famly"]')).toHaveCount(0);
+  });
+});
+
+test.describe('the school day, what we offer, parent information and the Grow family', () => {
+  test('From breakfast to home time shows the six steps in order with the school run as the key steps', async ({ page }) => {
+    await page.goto('/');
+    const steps = page.locator('#school-day .step h3');
+    await expect(steps).toHaveText(['Parent drop off', 'Breakfast club', 'To school', 'Collected from school', 'After school activities', 'Parent collection']);
+    await expect(page.locator('#school-day .step--key')).toHaveCount(2);
+    await expect(page.locator('#school-day img, #school-day svg, #school-day canvas')).toHaveCount(0);
+  });
+
+  test('What we offer has breakfast club, after school care and holiday club, each with four folds that open independently', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#offer article.offer h3')).toHaveText(['Breakfast club', 'After school care', 'Holiday club']);
+    const a = page.locator('#offer .offer--breakfast details.fold');
+    await expect(a).toHaveCount(4);
+    await a.nth(0).locator('summary').click();
+    await a.nth(1).locator('summary').click();
+    await expect(page.locator('#offer .offer--breakfast details.fold[open]')).toHaveCount(2);
+    await expect(a.nth(0).locator('.s-toggle')).toBeVisible();
+    await a.nth(0).locator('summary').click();
+    await expect(page.locator('#offer .offer--breakfast details.fold[open]')).toHaveCount(1);
+  });
+
+  test('Life at CASS has at least six distinct marked placeholders, each describing the photograph to take, no images and no children', async ({ page }) => {
+    await page.goto('/');
+    const frames = page.locator('#life-at-cass figure.photo');
+    expect(await frames.count()).toBeGreaterThanOrEqual(6);
+    await expect(page.locator('#life-at-cass img')).toHaveCount(0);
+    const briefs = await page.locator('#life-at-cass .ph-brief').allInnerTexts();
+    expect(briefs.length).toBe(await frames.count());
+    expect(new Set(briefs).size, 'every brief is different').toBe(briefs.length);
+    for (const b of briefs) { expect(b).toMatch(/Photograph to take/); expect(b, 'a brief never asks for a child in the picture').not.toMatch(/\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i); }
+    await expect(page.locator('#life-at-cass .photo-ph .fact-flag')).toHaveCount(await frames.count());
+    const ratios = await page.locator('#life-at-cass .photo-ph, #life-at-cass .photo-frame img').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.width / r.height; }));
+    for (const r of ratios) expect(Math.abs(r - 4 / 3), 'all frames are 4:3').toBeLessThan(0.02);
+    const styles = await page.locator('#life-at-cass .photo-frame').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.borderRadius, c.boxShadow, c.borderTopWidth]; }));
+    for (const [radius, shadow] of styles) { expect(radius).toBe('0px'); expect(shadow).toBe('none'); }
+  });
+
+  test('Parent information is an accordion with the eight questions and invents nothing: unconfirmed answers are marked', async ({ page }) => {
+    await page.goto('/');
+    const folds = page.locator('#parents details.fold');
+    await expect(folds).toHaveCount(8);
+    await folds.nth(3).locator('summary').click();
+    await expect(folds.nth(3)).toHaveAttribute('open', '');
+    const text = await page.locator('#parents').innerText();
+    expect(text).not.toMatch(/£|\bVAT\b/);
+    expect(text).toMatch(/to be supplied|to be decided|unconfirmed/i);
+  });
+
+  test('Part of the Grow family is on the page and in every footer, with no address invented', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#grow-family h2')).toHaveText(/Part of the Grow family/);
+    await expect(page.locator('#grow-family')).toContainText('Wedding Crèche Scotland');
+    for (const p of PAGES) {
+      await page.goto(p);
+      await expect(page.locator('footer.site')).toContainText(/Part of the Grow family/);
+      await expect(page.locator('footer.site')).toContainText('Wedding Crèche Scotland');
+    }
   });
 });
 
@@ -270,14 +342,14 @@ test.describe('draft facts are always marked', () => {
 
   test('the home page shows the breakfast time, prices and manager names as gaps, never as values', async ({ page }) => {
     await page.goto('/');
-    const text = await page.locator('main').innerText();
+    const text = await page.locator('main').evaluate((m) => m.textContent);
     expect(text).not.toMatch(/7\.30|£/);
     expect(text).toMatch(/to be decided/);
     expect(text).toMatch(/to be supplied/i);
   });
 });
 
-test.describe('managers and noticeboard', () => {
+test.describe('managers and photographs', () => {
   test('the contact list has six rows of placeholders, no photographs, no fake identifiers, and a contact route outside the rail', async ({ page }) => {
     await page.goto('/');
     const items = page.locator('[data-managers] li');
@@ -291,10 +363,10 @@ test.describe('managers and noticeboard', () => {
     }
   });
 
-  test('the noticeboard renders nothing while no photograph is approved', async ({ page }) => {
+  test('no photograph is on the page until one is approved: placeholders only', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#life-at-cass')).toHaveCount(0);
     await expect(page.locator('main img')).toHaveCount(0);
+    await expect(page.locator('[data-photo][data-approved="true"]')).toHaveCount(0);
   });
 });
 

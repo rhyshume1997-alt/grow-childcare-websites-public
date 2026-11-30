@@ -63,6 +63,23 @@ try {
       await form.scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(out, `state-enquiry-simulated-success-${v.width}.png`) });
     }
+    if (states && [390, 1440].includes(v.width)) {
+      // Home page sections, one picture each: Services we cover (two rows open), the school day, What we offer (folds open),
+      // Life at CASS (placeholders), Parent information (one answer open), Part of the Grow family and the footer.
+      await page.goto(base + '/', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => { for (const sel of ['#services details[data-service="riverside"]', '#services details[data-service="giffnock"]', '#offer .offer--breakfast details.fold', '#offer .offer--after details.fold', '#parents details.fold']) { const d = document.querySelector(sel); if (d) d.open = true; } });
+      await page.waitForTimeout(500);
+      for (const [id, file] of [['services', 'services-we-cover'], ['school-day', 'school-day-journey'], ['offer', 'what-we-offer'], ['life-at-cass', 'life-at-cass'], ['parents', 'parent-information'], ['grow-family', 'grow-family']]) {
+        const el = page.locator('#' + id);
+        await el.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(200);
+        await el.screenshot({ path: path.join(out, `section-${file}-${v.width}.png`) });
+      }
+      const foot = page.locator('footer.site');
+      await foot.scrollIntoViewIfNeeded();
+      await foot.screenshot({ path: path.join(out, `section-footer-${v.width}.png`) });
+    }
     if (states && [390, 768, 1440].includes(v.width)) {
       // Staff lanyard: the rail (or carousel) as it starts, then a badge turned over by keyboard.
       await page.goto(base + '/', { waitUntil: 'networkidle' });
@@ -87,7 +104,7 @@ try {
       await rm.close();
     }
     if (states && [390, 1440].includes(v.width)) {
-      // JavaScript off: the same page, everything still in the HTML, rows closed, search box hidden.
+      // JavaScript off: the same page, everything still in the HTML and every row closed.
       const noJs = await browser.newContext({ viewport: { width: v.width, height: v.height }, javaScriptEnabled: false });
       const p2 = await noJs.newPage();
       await p2.goto(base + '/our-services', { waitUntil: 'load' });

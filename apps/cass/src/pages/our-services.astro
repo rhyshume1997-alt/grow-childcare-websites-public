@@ -2,7 +2,6 @@
 // /our-services: existing URL kept. The full service directory plus the school list and opening times.
 import Base from '../layouts/Base.astro';
 import CassFact from '../components/CassFact.astro';
-import Finder from '../components/Finder.astro';
 import Directory from '../components/Directory.astro';
 ---
 <Base
@@ -13,22 +12,14 @@ import Directory from '../components/Directory.astro';
   <section class="page-head" aria-labelledby="page-h">
     <div class="wrap">
       <h1 id="page-h" class="page-title">Our services</h1>
-      <p class="lede">Choose your child’s school to see which service looks after them, then open that service for everything you need to get in touch.</p>
-    </div>
-  </section>
-
-  <section class="band band--fern" aria-labelledby="schools-h">
-    <div class="wrap">
-      <h2 id="schools-h">Schools we cover</h2>
-      <p class="section-intro"><CassFact path="cass.directory.svc.schools_listed" variant="inline" /> schools are covered. Pick yours.</p>
-      <Finder idSuffix="-services" />
+      <p class="lede">Choose a service to see the schools it covers, then open it for everything you need to get in touch.</p>
     </div>
   </section>
 
   <section class="band band--paper" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <h2 id="services-h">Addresses, times and contacts</h2>
-      <p class="section-intro">Each service has its own manager. Open a service to see where it is, when it opens and how to contact it.</p>
+      <h2 id="services-h">Services we cover</h2>
+      <p class="section-intro"><CassFact path="cass.directory.svc.schools_listed" variant="inline" /> schools are covered. Choose a service to see its schools, childcare, opening times, manager and how to enquire.</p>
       <Directory />
     </div>
   </section>

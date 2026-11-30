@@ -1,0 +1,22 @@
+---
+// One photograph in the editorial frame: thin border, cream surround, an understated caption, one aspect ratio (4:3).
+// The slots live in src/data/photos.json. A slot shows a real photograph only when every field is filled in (file, alt text, caption, who
+// approved it) and showsChildren is false. Until then it shows a clearly marked placeholder, never a stock photograph. The client does not
+// want children in website photographs, so the build refuses a photograph that does not say showsChildren: false.
+import data from '../data/photos.json';
+interface Slot { id: string; section: string; subject: string; brief: string; caption: string; alt: string | null; src: string | null; approvedBy: string | null; showsChildren: boolean }
+interface Props { slot: string }
+const { slot } = Astro.props;
+const p = (data as { slots: Slot[] }).slots.find((s) => s.id === slot);
+if (!p) throw new Error(`No photo slot "${slot}" in src/data/photos.json`);
+if (p.src && p.showsChildren !== false) throw new Error(`Photo slot "${slot}" must have showsChildren set to false. The client does not want children in website photographs.`);
+const approved = Boolean(p.src && p.alt && p.caption && p.approvedBy && p.showsChildren === false);
+---
+<figure class="photo" data-photo={slot} data-approved={approved ? 'true' : 'false'}>
+  <div class="photo-frame">
+    {approved
+      ? <img src={p.src!} alt={p.alt!} loading="lazy" width="1200" height="900" />
+      : <div class="photo-ph"><span class="fact-flag">placeholder</span><span class="ph-brief"><span class="ph-label">Photograph to take</span>{p.brief}</span><span class="ph-note">To be approved. It will show no children.</span></div>}
+  </div>
+  <figcaption>{p.caption}</figcaption>
+</figure>

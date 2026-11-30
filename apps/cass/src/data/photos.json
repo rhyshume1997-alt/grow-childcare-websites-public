@@ -1,0 +1,148 @@
+{
+ "_how": "One entry per photograph slot. To add an approved photograph: put the file in apps/cass/public/photos/, then set src (for example /photos/baking.jpg), alt (what it shows, for someone who cannot see it), caption, and approvedBy (who at CASS approved it). Until all of those are set the page shows a clearly marked placeholder that describes the photograph to take (the brief field). Keep the brief or delete it once the real photograph is in. showsChildren must stay false: the client does not want children in website photographs, so use empty rooms, equipment, finished work and food only. Keep photographs 4:3. The build checks every one of these rules.",
+ "slots": [
+  {
+   "id": "breakfast-1",
+   "section": "offer",
+   "subject": "Breakfast table, laid and ready",
+   "caption": "Breakfast table, laid and ready",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "The breakfast table laid and ready: bowls, cereal, fruit and toast. Empty chairs, no one at the table."
+  },
+  {
+   "id": "afterschool-1",
+   "section": "offer",
+   "subject": "A quiet corner of the after school room",
+   "caption": "A quiet corner of the after school room",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A quiet corner of the after school room, tidy, with seating, books and soft light. Empty."
+  },
+  {
+   "id": "holiday-1",
+   "section": "offer",
+   "subject": "The holiday club room",
+   "caption": "The holiday club room",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "The holiday club room set up for the day: tables, equipment and shelves. Empty."
+  },
+  {
+   "id": "holiday-2",
+   "section": "offer",
+   "subject": "Outdoor space at the holiday club",
+   "caption": "Outdoor space at the holiday club",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "The outdoor space at holiday club: planters, play equipment and open ground, from a low angle. Empty."
+  },
+  {
+   "id": "life-arts",
+   "section": "life",
+   "subject": "Arts and crafts",
+   "caption": "Arts and crafts",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A finished collage or painting drying on a table, with brushes, paper and pots around it. No hands."
+  },
+  {
+   "id": "life-steam",
+   "section": "life",
+   "subject": "STEAM",
+   "caption": "STEAM",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A finished construction or experiment set out on a table: blocks, ramps or a simple kit, taken from above. No hands."
+  },
+  {
+   "id": "life-messy",
+   "section": "life",
+   "subject": "Messy play",
+   "caption": "Messy play",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A messy play tray set up before the session: water, foam or sand with scoops and bowls. No hands."
+  },
+  {
+   "id": "life-loose",
+   "section": "life",
+   "subject": "Loose parts",
+   "caption": "Loose parts",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A tidy arrangement of loose parts on a low shelf: shells, fabric, wooden rings and tubes."
+  },
+  {
+   "id": "life-baking",
+   "section": "life",
+   "subject": "Baking",
+   "caption": "Baking",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "Finished baking cooling on a rack beside a mixing bowl and a wooden spoon."
+  },
+  {
+   "id": "life-outdoor",
+   "section": "life",
+   "subject": "Outdoor play",
+   "caption": "Outdoor play",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "The outdoor play space: planters, logs and equipment, taken from a low angle. Empty."
+  },
+  {
+   "id": "life-breakfast",
+   "section": "life",
+   "subject": "Breakfast",
+   "caption": "Breakfast",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "Breakfast laid out on a table: bowls, cereal, fruit and toast, close up."
+  },
+  {
+   "id": "life-snacks",
+   "section": "life",
+   "subject": "Snacks",
+   "caption": "Snacks",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A snack table with fruit and plates ready for the afternoon, close up."
+  },
+  {
+   "id": "life-settings",
+   "section": "life",
+   "subject": "Our settings",
+   "caption": "Our settings",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "A wide, bright shot of an empty room, showing its layout and tidy shelves."
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import { loadFacts, resolveForRender } from '@grow/facts';
 import { loadRouting } from '@grow/enquiry/routing';
 import type { LanyardMember } from '../components/lanyard/TeamLanyardRail';
 import { SITE_KEY } from '../site.mjs';
+import localFacts from '../data/local-facts.json';
 
 export const SERVICE_IDS = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
@@ -15,7 +16,9 @@ export const routing = loadRouting(SITE_KEY);
 const routeFacts = Object.fromEntries(
   Object.entries(routing.routes).map(([key, r]) => [key, { inbox: { value: (r as { inbox: string | null }).inbox, status: (r as { status: string }).status, source: 'facts/routing.yaml (simulated)' } }]),
 );
-export const dataset = { ...loadFacts(), route: routeFacts };
+// `local` holds the claims written for this site that are not in the lead's register yet (src/data/local-facts.json). They have the same shape
+// and go through the same guard, so a production build stops on any of them that is not verified.
+export const dataset = { ...loadFacts(), route: routeFacts, local: localFacts };
 
 export function fact(path: string) {
   return resolveForRender(path, { data: dataset });
@@ -72,4 +75,9 @@ export function staffBadges(): LanyardMember[] {
       tone: ((i % 4) + 1) as 1 | 2 | 3 | 4,
     };
   });
+}
+
+// The services whose "offers" fact mentions a kind of childcare, for example /breakfast/i. Names and the match both come from the register.
+export function servicesOffering(pattern: RegExp) {
+  return SERVICE_IDS.filter((id) => (fact(`cass.directory.services.${id}.offers`).value as string[]).some((o) => pattern.test(o))).map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value) }));
 }

@@ -1,0 +1,17 @@
+{
+ "_how": "The sister sites. href is the protected preview address until a verified domain exists. Change it here when a domain is confirmed. Null means the address has not been supplied, and the page shows no link.",
+ "sites": [
+  {
+   "key": "grow",
+   "name": "Grow Childcare",
+   "href": null,
+   "factPath": "local.family.grow"
+  },
+  {
+   "key": "wedding-creche",
+   "name": "Wedding Crèche Scotland",
+   "href": null,
+   "factPath": "local.family.wedding"
+  }
+ ]
+}
