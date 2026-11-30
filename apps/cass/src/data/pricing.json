@@ -1,0 +1,93 @@
+{
+ "_how": "Editable pricing. Each cell below is a fact: value is the amount as it should read (for example \"12.50\" is shown as written, so include the pound sign), status starts as missing. When the owner supplies approved values, set value, set status to unverified until CASS signs them off, then verified, and fill source. Effective dates are in the periods block. This repository is public, so enter amounts only once the owner has approved publication.",
+ "periods": {
+  "current": {
+   "label": "Current charges",
+   "effective": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "revised": {
+   "label": "Revised charges",
+   "effective": {
+    "value": "January 2027",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   }
+  }
+ },
+ "rows": {
+  "breakfast": {
+   "label": "Breakfast club",
+   "per": "per session",
+   "current": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "revised": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "after_school": {
+   "label": "After school session",
+   "per": "per session",
+   "current": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "revised": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "holiday_short": {
+   "label": "Holiday club, short session (10am until 3pm)",
+   "per": "per session",
+   "current": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "revised": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "holiday_full_term": {
+   "label": "Holiday club, full day, term time families",
+   "per": "per session",
+   "current": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "revised": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "holiday_full_non_term": {
+   "label": "Holiday club, full day, non term time families",
+   "per": "per session",
+   "current": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "revised": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  }
+ }
+}

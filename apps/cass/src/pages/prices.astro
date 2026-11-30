@@ -3,13 +3,9 @@
 // (the live page says prices apply from 1 January 2027) and C6 (term time and non term time are never defined).
 import Base from '../layouts/Base.astro';
 import CassFact from '../components/CassFact.astro';
-const rows: [string, string][] = [
-  ['Breakfast club', 'per session'],
-  ['After school session', 'per session'],
-  ['Holiday club, 5 hour session', 'per session'],
-  ['Holiday club, full day, term time families', 'per session'],
-  ['Holiday club, full day, non term time families', 'per session'],
-];
+import pricing from '../data/pricing.json';
+const rows = Object.entries(pricing.rows).map(([id, r]) => ({ id, label: r.label, per: r.per }));
+const periods = Object.entries(pricing.periods).map(([id, p]) => ({ id, label: p.label }));
 ---
 <Base
   path="/prices"
@@ -26,12 +22,17 @@ const rows: [string, string][] = [
   <section class="band band--paper" aria-labelledby="fees-h">
     <div class="wrap">
       <h2 id="fees-h">What we charge</h2>
-      <p class="section-intro">Prices apply from: <CassFact path="cass.directory.svc.price_effective" placeholder="a date" /></p>
+      <p class="section-intro">Charges are being revised. The revised charges apply from <CassFact path="pricing.periods.revised.effective" variant="inline" />. The approved amounts will be added here once CASS confirms them.</p>
       <table class="price-table">
         <caption>Price for each session, per child</caption>
-        <thead><tr><th scope="col">Session</th><th scope="col">Price</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">Session</th>
+            {periods.map((p) => <th scope="col">{p.label}<span class="th-sub">{p.id === 'revised' ? <>from <CassFact path="pricing.periods.revised.effective" variant="inline" /></> : <CassFact path="pricing.periods.current.effective" placeholder="date to be supplied" />}</span></th>)}
+          </tr>
+        </thead>
         <tbody>
-          {rows.map(([name]) => <tr><th scope="row">{name}</th><td><CassFact path="cass.prices" /></td></tr>)}
+          {rows.map((r) => <tr><th scope="row">{r.label}</th>{periods.map((p) => <td><CassFact path={`pricing.rows.${r.id}.${p.id}`} /></td>)}</tr>)}
         </tbody>
       </table>
       <p class="hint spaced">What “term time” and “non term time” families mean: <CassFact path="cass.directory.svc.term_time_definition" /></p>

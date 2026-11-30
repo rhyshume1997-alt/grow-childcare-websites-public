@@ -3,6 +3,8 @@
 // not confirmed something the answer says so and carries the tag. No operational detail is invented.
 import CassFact from './CassFact.astro';
 import FamlyLink from './FamlyLink.astro';
+import { walkingBusServices, andList } from '../lib/cass';
+const walking = walkingBusServices();
 const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span>';
 ---
 <section class="band" id="parents" aria-labelledby="parents-h">
@@ -12,31 +14,36 @@ const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show
       <div class="folds folds--faq">
         <details class="fold">
           <summary><span class="s-name">What childcare do you offer?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />. Each service lists what it runs under <a class="in-text" href="/#services">Services we cover</a>.</p></div>
+          <div class="fold-body"><p><CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />. Not every service runs every option: each lists what it offers under <a class="in-text" href="/#services">Services we cover</a>.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">How do children get to and from school?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="local.faq.school_collections" variant="inline" /></p></div>
+          <div class="fold-body"><p><CassFact path="local.journey.from_school" variant="inline" /> <CassFact path="local.journey.to_school" variant="inline" /></p><p>Walking buses operate from {andList(walking.map((w) => w.name))} <CassFact path="local.school_run.walking_bus" flagOnly />. <CassFact path="local.faq.school_collections" variant="inline" /> Each service's arrangements are under <a class="in-text" href="/#school-collection">School collection</a>.</p></div>
         </details>
         <details class="fold">
-          <summary><span class="s-name">What time does breakfast club start?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p>Breakfast club starts at <CassFact path="cass.breakfast_club_start" placeholder="a time" />. It serves <CassFact path="cass.directory.svc.breakfast_description" variant="inline" />.</p></div>
+          <summary><span class="s-name">What are your opening times?</span><Fragment set:html={t} /></summary>
+          <div class="fold-body">
+            <p>Breakfast club: <CassFact path="local.hours.breakfast" variant="inline" />, at the services that run it.</p>
+            <p>After school care: <CassFact path="local.hours.after_school" variant="inline" />.</p>
+            <p>Holiday club: <CassFact path="local.hours.holiday_full" variant="inline" />, with a shorter session from <CassFact path="local.hours.holiday_short" variant="inline" />.</p>
+            <p><CassFact path="cass.directory.svc.days" variant="inline" />. <CassFact path="cass.directory.svc.weekend" variant="inline" /></p>
+          </div>
         </details>
         <details class="fold">
-          <summary><span class="s-name">What about snacks?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="local.faq.snacks" placeholder="Snack arrangements to be supplied by CASS." /></p></div>
-        </details>
-        <details class="fold">
-          <summary><span class="s-name">When are you open?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="cass.directory.svc.days" variant="inline" />. After school care runs until <CassFact path="cass.after_school_finish" variant="inline" />. Breakfast club starts at <CassFact path="cass.breakfast_club_start" placeholder="a time" />. <CassFact path="cass.directory.svc.weekend" variant="inline" /></p></div>
+          <summary><span class="s-name">What about snacks and breakfast?</span><Fragment set:html={t} /></summary>
+          <div class="fold-body"><p>After school care includes drinks and snacks <CassFact path="local.offer.after_school" flagOnly />. Breakfast club includes breakfast <CassFact path="local.offer.breakfast" flagOnly />.</p><p><CassFact path="local.faq.snacks" placeholder="Menus and allergy arrangements are to be supplied by CASS." /></p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">Is there holiday care?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p>Yes. Holiday club runs full days from <CassFact path="cass.directory.hc.full_day" variant="inline" />. <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> See the <a class="in-text" href="/holiday-club">holiday club page</a>.</p></div>
+          <div class="fold-body"><p>Yes. Holiday club has <CassFact path="local.offer.holiday" variant="inline" />. It runs from <CassFact path="local.hours.holiday_full" variant="inline" />, with a shorter session from <CassFact path="local.hours.holiday_short" variant="inline" />. <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> See the <a class="in-text" href="/holiday-club">holiday club page</a>.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">How do I register?</span><Fragment set:html={t} /></summary>
           <div class="fold-body"><p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /></p><p>To ask about a place, use the form below, call or email your service, or <FamlyLink label="use our Famly enquiry form" flag={false} />.</p></div>
+        </details>
+        <details class="fold">
+          <summary><span class="s-name">Can children from other schools come?</span><Fragment set:html={t} /></summary>
+          <div class="fold-body"><p>Each service covers particular schools, listed under <a class="in-text" href="/#services">Services we cover</a>. <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /> If your child's school is not listed, ask your nearest service before assuming either way.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">Fees and childcare vouchers</span><Fragment set:html={t} /></summary>

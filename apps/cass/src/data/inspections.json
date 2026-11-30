@@ -1,0 +1,41 @@
+{
+ "_how": "One row per Care Inspectorate inspection report. To add a verified link: set reportUrl to the report page on the Care Inspectorate website (careinspectorate.com or careinspectorate.gov.scot), then set checkedBy (who at CASS confirmed it is the right service) and checkedOn (a date). Until all three are set the page shows a clearly marked gap and no link. Never copy a rating or a quotation: link to the report only.",
+ "services": [
+  {
+   "id": "riverside",
+   "reportUrl": null,
+   "checkedBy": null,
+   "checkedOn": null
+  },
+  {
+   "id": "carlibar",
+   "reportUrl": null,
+   "checkedBy": null,
+   "checkedOn": null
+  },
+  {
+   "id": "netherlee",
+   "reportUrl": null,
+   "checkedBy": null,
+   "checkedOn": null
+  },
+  {
+   "id": "st-clares-and-calderwood-lodge",
+   "reportUrl": null,
+   "checkedBy": null,
+   "checkedOn": null
+  },
+  {
+   "id": "eaglesham",
+   "reportUrl": null,
+   "checkedBy": null,
+   "checkedOn": null
+  },
+  {
+   "id": "giffnock",
+   "reportUrl": null,
+   "checkedBy": null,
+   "checkedOn": null
+  }
+ ]
+}

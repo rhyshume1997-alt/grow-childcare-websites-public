@@ -70,7 +70,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => { for (const sel of ['#services details[data-service="riverside"]', '#services details[data-service="giffnock"]', '#offer .offer--breakfast details.fold', '#offer .offer--after details.fold', '#parents details.fold']) { const d = document.querySelector(sel); if (d) d.open = true; } });
       await page.waitForTimeout(500);
-      for (const [id, file] of [['services', 'services-we-cover'], ['school-day', 'school-day-journey'], ['offer', 'what-we-offer'], ['life-at-cass', 'life-at-cass'], ['parents', 'parent-information'], ['grow-family', 'grow-family']]) {
+      for (const [id, file] of [['services', 'services-we-cover'], ['school-day', 'school-day-journey'], ['school-collection', 'school-collection'], ['our-story', 'our-story'], ['care-inspectorate', 'care-inspectorate'], ['offer', 'what-we-offer'], ['life-at-cass', 'life-at-cass'], ['parents', 'parent-information'], ['grow-family', 'grow-family']]) {
         const el = page.locator('#' + id);
         await el.scrollIntoViewIfNeeded();
         await page.waitForTimeout(200);

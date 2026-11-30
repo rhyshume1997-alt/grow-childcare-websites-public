@@ -1,0 +1,39 @@
+---
+// Care Inspectorate: one row per service, linking to the inspection report on the Care Inspectorate website.
+// A link appears only when src/data/inspections.json has a report address on a Care Inspectorate domain, who checked it and when.
+// Otherwise the row shows a marked gap. The build stops on a link to any other site. No ratings, grades or quotations are copied.
+import CassFact from './CassFact.astro';
+import inspections from '../data/inspections.json';
+import { SERVICE_IDS, fact } from '../lib/cass';
+
+const OFFICIAL = /^https:\/\/(www\.)?careinspectorate\.(com|gov\.scot)\//;
+const rows = SERVICE_IDS.map((id) => {
+  const e = inspections.services.find((s) => s.id === id);
+  if (!e) throw new Error(`inspections.json has no row for "${id}"`);
+  if (e.reportUrl) {
+    if (!OFFICIAL.test(e.reportUrl)) throw new Error(`inspections.json: ${id} must link to the Care Inspectorate website (careinspectorate.com or careinspectorate.gov.scot).`);
+    if (!e.checkedBy || !e.checkedOn) throw new Error(`inspections.json: ${id} has a link but no checkedBy and checkedOn. Someone at CASS must confirm it is the right report.`);
+  }
+  return { id, name: String(fact(`cass.directory.services.${id}.name`).value), url: e.reportUrl, checkedOn: e.checkedOn };
+});
+---
+<section class="band band--paper inspect" id="care-inspectorate" aria-labelledby="ci-h">
+  <div class="wrap">
+    <h2 id="ci-h">Care Inspectorate</h2>
+    <p class="section-intro"><CassFact path="local.trust.ci_intro" variant="inline" /></p>
+    <ul class="ci-list" role="list">
+      {rows.map((r) => (
+        <li>
+          <span class="ci-name">{r.name}</span>
+          <span class="ci-cap">Registered for up to <CassFact path={`local.svc.${r.id}.capacity`} variant="inline" /> children</span>
+          <span class="ci-link">
+            {r.url
+              ? <a class="in-text" href={r.url} target="_blank" rel="noopener noreferrer">Read the inspection report<span class="visually-hidden"> for {r.name} (opens the Care Inspectorate website in a new tab)</span></a>
+              : <span>Inspection report link <span class="fact-flag">to be verified</span></span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="hint spaced">Registered capacities are as supplied by CASS and will be checked against the Care Inspectorate register before this site is published.</p>
+  </div>
+</section>

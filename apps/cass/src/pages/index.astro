@@ -11,6 +11,8 @@ import Managers from '../components/Managers.astro';
 import StaffLanyard from '../components/lanyard/StaffLanyard.tsx';
 import LifeAtCass from '../components/LifeAtCass.astro';
 import ParentFaq from '../components/ParentFaq.astro';
+import Trust from '../components/Trust.astro';
+import CareInspectorate from '../components/CareInspectorate.astro';
 import GrowFamily from '../components/GrowFamily.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { jsonld } from '@grow/seo';
@@ -29,10 +31,10 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
     <div class="wrap hero-grid">
       <h1 id="hero-h" class="hero-title">Familiar faces, happy afternoons.</h1>
       <div class="hero-copy">
-        <p class="lede">Childcare that fits around family life. We offer <CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" />.</p>
+        <p class="lede"><CassFact path="local.home.lede" variant="inline" /> We cover primary schools across <CassFact path="cass.directory.svc.coverage" variant="inline" />.</p>
         <div class="hero-actions">
           <a class="btn btn--primary btn--lg" href="#services">Find your local service</a>
-          <a class="text-link" href="#enquire">Enquire about a place</a>
+          <a class="text-link" href="#school-day">See the school day</a>
         </div>
       </div>
     </div>
@@ -65,9 +67,13 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
     </div>
   </section>
 
+  <Trust />
+
   <LifeAtCass />
 
   <ParentFaq />
+
+  <CareInspectorate />
 
   <section class="band band--forest" id="recruitment" aria-labelledby="recruit-h">
     <div class="wrap">

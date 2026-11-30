@@ -1,27 +1,24 @@
-Badge refinement on cass/creative-revision. Date: 2026-11-30T11:59Z
+Client feedback revision on cass/creative-revision. Date: 2026-11-30
 == pnpm test:unit
 # tests 31
 # pass 31
 # fail 0
-# skipped 0
 == node --test apps/cass/test
-# tests 11
-# pass 11
+# tests 22
+# pass 22
 # fail 0
-# skipped 0
 == pnpm check
-facts: 140 total {
 production readiness: 0/140 verified. A production build will fail while any rendered fact is not verified.
-copy lint: 0 errors, 2 warnings
+copy lint: 0 errors, 6 warnings
 seo check: 0 failures
 impeccable safety: 17/17 checks pass
 == pnpm test:e2e (all three apps)
-  120 passed (46.3s)
-== CASS e2e (cass, lanyard, lanyard-touch, mobile, widths specs)
-  500 skipped
-  440 passed (8.1m)
-== GROW_APP=cass pnpm gate:impeccable
-> grow-childcare-websites@ gate:impeccable 
-impeccable gate: 35/35 page-viewport checks pass
+  120 passed
+== CASS e2e (cass, lanyard, lanyard-touch, mobile, widths specs), JSON in e2e-cass.json
+  expected 518, unexpected 0, flaky 0, skipped 512 (by design: each spec runs only in the projects it applies to)
+== pnpm gate:impeccable (CASS part in impeccable-gate.json)
+impeccable gate: 65/65 page-viewport checks pass (35 CASS, 30 Grow)
+== design audit (own script, five pages at 1440 and 390, every expander open)
+occluded text hits: 0 | cramped padding: 0 | side-tab accent border: 0 | hairline border with wide shadow: 0
 == pnpm check:ownership origin/main
-branch cass/creative-revision: owner CASS builder, 118 files changed
+only apps/cass/** changed

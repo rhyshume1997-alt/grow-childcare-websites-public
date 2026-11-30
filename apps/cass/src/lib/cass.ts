@@ -6,6 +6,8 @@ import { loadRouting } from '@grow/enquiry/routing';
 import type { LanyardMember } from '../components/lanyard/TeamLanyardRail';
 import { SITE_KEY } from '../site.mjs';
 import localFacts from '../data/local-facts.json';
+import pricingData from '../data/pricing.json';
+import managersData from '../data/managers.json';
 
 export const SERVICE_IDS = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
@@ -18,7 +20,7 @@ const routeFacts = Object.fromEntries(
 );
 // `local` holds the claims written for this site that are not in the lead's register yet (src/data/local-facts.json). They have the same shape
 // and go through the same guard, so a production build stops on any of them that is not verified.
-export const dataset = { ...loadFacts(), route: routeFacts, local: localFacts };
+export const dataset = { ...loadFacts(), route: routeFacts, local: localFacts, pricing: pricingData };
 
 export function fact(path: string) {
   return resolveForRender(path, { data: dataset });
@@ -52,12 +54,42 @@ export function telHref(display: string) {
   return 'tel:' + display.replace(/\s+/g, '');
 }
 
-// Badges for the lanyard rail. Placeholders only: no real names, no photographs. Every contact link comes from a fact, so a
-// production build stops while any of them is unverified. The manager name is a fact that is missing, so it shows a gap.
+// What a service offers. The client supplied list (local.svc.<id>.offers) wins where it exists. Where it is missing the register's list is used
+// (copied from the live site, unconfirmed). Either way the answer is a fact, so it carries its mark. Never assume every option is at every service.
+export function offersPath(id: string) {
+  return fact(`local.svc.${id}.offers`).status === 'missing' ? `cass.directory.services.${id}.offers` : `local.svc.${id}.offers`;
+}
+export function offersOf(id: string): string[] {
+  return (fact(offersPath(id)).value as string[] | null) ?? [];
+}
+
+// The services that run a kind of childcare, for example /breakfast/i.
+export function servicesOffering(pattern: RegExp) {
+  return SERVICE_IDS.filter((id) => offersOf(id).some((o) => pattern.test(o))).map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value) }));
+}
+
+// Names of the services with a walking bus (client supplied, unconfirmed).
+export function walkingBusServices() {
+  const ids = (fact('local.school_run.walking_bus').value as string[] | null) ?? [];
+  return ids.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value) }));
+}
+
+// Badges for the lanyard rail. Profiles come from src/data/managers.json (editable). Until CASS approves a name, photograph and introduction the badge
+// shows a silhouette and marked gaps. Every contact link comes from a fact, so a production build stops while any of them is unverified.
+export interface ManagerProfile { id: string; name: string | null; role: string; intro: string | null; photo: string | null; approvedBy: string | null }
+export const managerProfiles = managersData.managers as ManagerProfile[];
+export function profileOf(id: string): ManagerProfile {
+  const p = managerProfiles.find((m) => m.id === id);
+  if (!p) throw new Error(`managers.json has no profile for "${id}"`);
+  const approved = Boolean(p.approvedBy);
+  if (!approved && (p.name || p.photo || p.intro)) throw new Error(`managers.json: ${id} has content but no approvedBy. Nothing is shown until someone at CASS approves it.`);
+  return p;
+}
+
 export function staffBadges(): LanyardMember[] {
   return SERVICE_IDS.map((id, i) => {
     const service = String(fact(`cass.directory.services.${id}.name`).value);
-    const manager = fact(`cass.directory.services.${id}.manager`);
+    const profile = profileOf(id);
     const email = fact(`route.${id}.inbox`);
     const phone = fact(`cass.directory.services.${id}.phone`);
     const links: NonNullable<LanyardMember['links']> = [{ label: 'Enquire', href: `/contact-us?service=${id}#enquire`, kind: 'enquire', route: id }];
@@ -65,19 +97,15 @@ export function staffBadges(): LanyardMember[] {
     if (phone.showValue) links.push({ label: 'Call', href: telHref(String(phone.value)), kind: 'phone', route: id });
     return {
       id,
-      name: manager.showValue ? String(manager.value) : 'Name to be supplied',
-      role: 'Service manager',
+      name: profile.name ?? 'Name to be supplied',
+      role: profile.role,
       team: service,
-      bio: 'Introduction to be supplied by CASS.',
-      footnote: 'Photo to be approved',
+      image: profile.photo ?? undefined,
+      bio: profile.intro ?? 'Introduction to be supplied by CASS.',
+      footnote: profile.photo ? undefined : 'Photo to be approved',
       org: String(fact('cass.name').value),
       links,
       tone: ((i % 4) + 1) as 1 | 2 | 3 | 4,
     };
   });
-}
-
-// The services whose "offers" fact mentions a kind of childcare, for example /breakfast/i. Names and the match both come from the register.
-export function servicesOffering(pattern: RegExp) {
-  return SERVICE_IDS.filter((id) => (fact(`cass.directory.services.${id}.offers`).value as string[]).some((o) => pattern.test(o))).map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value) }));
 }

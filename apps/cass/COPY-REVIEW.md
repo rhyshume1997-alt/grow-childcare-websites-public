@@ -67,8 +67,11 @@ Each of these is rendered through the facts guard, so a production build stops u
 |---|---|---|---|
 | East Renfrewshire; primary school aged children; breakfast club, after school care and holiday club | Home lede, holiday club | `cass.directory.svc.coverage`, `cass.directory.svc.age_group`, `cass.directory.svc.offerings` | unconfirmed |
 | Each service's name, schools, venue, address, phone, email | Directory, finder, contact | `cass.directory.services.<id>.*`, `route.<id>.inbox` (from `facts/routing.yaml`) | unconfirmed |
-| Breakfast club start | Home, directory, our services, contact, FAQ | `cass.breakfast_club_start` | **to be decided (C1)** |
-| After school care until 6pm | Same pages | `cass.after_school_finish` | unconfirmed |
+| Breakfast club 7:30am until 9am; after school care from school closure until 6pm; holiday club 7:45am until 6pm with a shorter 10am until 3pm session; packed lunch | Home, directory, our services, contact, holiday club, FAQ, prices | `local.hours.*`, `local.school_run.holiday_lunch` (client supplied, 30 Nov 2026) | unconfirmed. The register's conflict C1 (7:30 or 7:45) is answered by the client but not yet promoted |
+| Registered capacities, per service options, bases, walking buses, the Jackton transport note | Directory, school collection, Care Inspectorate | `local.svc.<id>.*`, `local.school_run.walking_bus` | unconfirmed. **Verify against official records before publication** |
+| History since August 2014, settling in, children taking part, outdoor play, partnership with families | Our story | `local.trust.*` | unconfirmed. The four themes are the client's list. The sentences are builder drafts for CASS to approve |
+| Care Inspectorate introduction | Care Inspectorate section | `local.trust.ci_intro` | unconfirmed. No report links are shown yet |
+| Charges and the January 2027 effective date | Prices | `pricing.*` | amounts missing, date unconfirmed |
 | Holiday club: 7.45am to 6pm, 10am to 3pm, Riverside base, themed weeks, outings, minibus "Cassie", flexible booking | Home, holiday club, directory | `cass.directory.hc.*` | unconfirmed |
 | Holiday dates, closures, a sample day, booking steps | Holiday club | `cass.directory.hc.dates`, `cass.directory.hc.closures`, `cass.directory.hc.sample_day`, `cass.directory.hc.booking_note` | missing or **to be decided (C3)** |
 | Every price, the price date, term time meaning | Prices, holiday club, FAQ | `cass.prices`, `cass.directory.svc.price_effective`, `cass.directory.svc.term_time_definition` | **to be decided (C5, C6)** |
@@ -76,7 +79,7 @@ Each of these is rendered through the facts guard, so a production build stops u
 | "We're hiring" | Home | `cass.directory.svc.hiring` | unconfirmed |
 | Service managers | Directory, managers list | `cass.directory.services.<id>.manager` | missing |
 
-**Left out on purpose:** "since 2014", the number of services, Care Inspectorate registration, PVG and SSSC statements, "secular and inclusive", the Google rating, payment scheme reference numbers. All are on the live site or in the research but are conflicting, regulatory or unverified (FACTS-NEEDED rows 9, 12 and 14).
+**Left out on purpose:** the number of services, Care Inspectorate registration numbers and ratings, testimonials, stars and Google reviews (the client prefers inspection reports), PVG and SSSC statements, "secular and inclusive", the Google rating, payment scheme reference numbers. All are on the live site or in the research but are conflicting, regulatory or unverified (FACTS-NEEDED rows 9, 12 and 14).
 
 ## Titles and descriptions
 

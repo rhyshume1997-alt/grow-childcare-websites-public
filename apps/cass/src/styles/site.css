@@ -341,3 +341,25 @@ a + .fact-flag { margin-left: 0.4rem; }
 a:not(.btn) { overflow-wrap: anywhere; }
 /* A link inside a sentence keeps the sentence's flow. */
 .routes a.in-text { display: inline; min-height: 0; }
+
+/* Client feedback revision: lead paragraph, school collection, our story, Care Inspectorate, price columns */
+.section-intro--lead { max-width: 46rem; font: 500 1.5rem/1.4 var(--display); color: var(--forest); }
+.run-grid { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 56rem) { .run-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; } }
+.run-list { margin: 0; border-top: 1px solid var(--fern-deep); }
+.run-list > div { display: grid; gap: 0.25rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--fern-deep); }
+@media (min-width: 40rem) { .run-list > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+.run-list dt { font: 500 1.25rem/1.25 var(--display); color: var(--forest); }
+.run-list dd { margin: 0; }
+.story-lead { max-width: 46rem; margin: 0 0 2.5rem; font: 500 1.75rem/1.35 var(--display); color: var(--forest); }
+.trust-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 3rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 44rem) { .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.trust-grid li { padding-top: 1rem; border-top: 1px solid var(--olive); }
+.trust-grid h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.trust-grid p { margin: 0; max-width: 30rem; }
+.ci-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fern-deep); }
+.ci-list li { display: grid; gap: 0.2rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--fern-deep); align-items: center; }
+@media (min-width: 52rem) { .ci-list li { grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1fr); } }
+.ci-name { font: 500 1.25rem/1.25 var(--display); color: var(--forest); }
+.ci-link a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.th-sub { display: block; font-weight: 400; font-size: 0.9375rem; color: var(--muted); }

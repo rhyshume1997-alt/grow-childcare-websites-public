@@ -2,19 +2,20 @@
 // Contact a manager directly. This list is outside the lanyard rail, so nobody has to use the rail to reach a manager.
 // It is also the whole of the staff content when scripting is off. Placeholders only: no real names or photographs.
 import CassFact from './CassFact.astro';
-import { SERVICE_IDS, fact, telHref } from '../lib/cass';
+import { SERVICE_IDS, fact, telHref, profileOf } from '../lib/cass';
 const rows = SERVICE_IDS.map((id) => ({
   id,
   service: String(fact(`cass.directory.services.${id}.name`).value),
   email: fact(`route.${id}.inbox`),
   phone: fact(`cass.directory.services.${id}.phone`),
+  profile: profileOf(id),
 }));
 ---
 <ul class="plain manager-list" data-managers>
   {rows.map((r) => (
     <li>
       <span class="who">{r.service}</span>
-      <span class="mgr"><CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" /> <span class="role">Service manager</span></span>
+      <span class="mgr">{r.profile.name ?? <CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" />} <span class="role">{r.profile.role}</span></span>
       <span class="acts">
         <a href={`/contact-us?service=${r.id}#enquire`} data-service-link data-route={r.id}>Enquire<span class="visually-hidden"> about {r.service}</span></a>
         {r.email.showValue && <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>Email<span class="visually-hidden"> {r.service}</span></a>}

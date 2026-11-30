@@ -1,26 +1,37 @@
 # CASS test evidence
 
-Last run 2026-11-29 on `cass/creative-revision`. This is Revision 4, the mobile lanyard fix (a native scroll-snap carousel in place of the custom touch physics), on top of the creative revision (Fraunces type, a compact pinned finder, the offer timetable, ID card badges) and the earlier revision (palette, mobile tests). Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
+Last run 2026-11-30 on `cass/creative-revision`. This is the client feedback revision (handbook information, school collection, Care Inspectorate section, editable pricing and manager profiles), on top of the final refinement (Services we cover accordion, journey, offers, Life at CASS placeholders, parent FAQ, Grow family, design check fixes), the badge refinement, Revision 4, the mobile lanyard fix (a native scroll-snap carousel in place of the custom touch physics), on top of the creative revision (Fraunces type, a compact pinned finder, the offer timetable, ID card badges) and the earlier revision (palette, mobile tests). Raw output is in `evidence/results/`. Re-run everything with the commands below. Screenshots are real renders from Chromium (see `evidence/README.md`).
 
 ## Results
 
 | Gate | Command | Result |
 |---|---|---|
 | Lead unit tests | `pnpm test:unit` | 31 of 31 pass |
-| CASS unit tests | `node --test apps/cass/test/*.test.mjs` | 11 of 11 pass. They cover the facts data, held back items, no hard coded emails, no demonstration staff, no lanyard code, the five URLs, and **a production build that stops** while rendered facts are unverified |
+| CASS unit tests | `node --test apps/cass/test/*.test.mjs` | 22 of 22 pass. They cover the facts data, the client supplied hours, capacities and per service options, the Care Inspectorate, manager, pricing and photograph data files, held back items, no hard coded emails, no demonstration staff, no lanyard code, the five URLs, and **a production build that stops** while rendered facts are unverified |
 | Facts register | `pnpm check:facts` | Valid. The register now holds 140 facts for all three sites, 0 verified, so a production build fails by design |
-| Copy lint | `pnpm check:copy` | 0 errors, 2 warnings (the price table's cell text counts as one long "sentence", and a template string in the lanyard's source counts as a sentence) |
+| Copy lint | `pnpm check:copy` | 0 errors, 6 warnings (long sentences in cells, template strings and the data files' guidance text) |
 | SEO | `pnpm check:seo cass` | 0 failures: 5 indexable pages, unique titles and descriptions, one h1, canonicals, sitemap equals indexable pages, noindex everywhere |
 | Shared end to end | `pnpm test:e2e` | **120 of 120 pass** across all three apps, of which 40 are CASS (8 tests at each of 360, 390, 768, 1440 and 1920): axe with 0 serious or critical violations on every page, one h1, no horizontal overflow, skip link, reduced motion, JavaScript off, noindex, simulated enquiry with no network request, before-hydration fallback |
-| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **440 pass, 0 fail, 0 flaky** (500 skipped by design: each spec runs only in the projects it applies to). cass.spec 210, lanyard.spec 109, lanyard-touch.spec 40, mobile.spec 32, widths.spec 49. Detail below |
-| Impeccable detector | `GROW_APP=cass pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **35 of 35 page and viewport checks pass, 1 finding per page.** The only finding is `cream-palette` (warning): the page background is the owner's linen `#F5F1E7` (selector `body`). The first revision's second finding, `repeating-stripes-gradient` (advisory), is **gone**: the strap twill and rail grain are now SVG texture tiles and the badge header is a plain printed colour. Limit 7, so 1 of 7 used. 0 errors. Configured and raw counts are identical, and no ignore or suppression was added. The detector classes both rules as generic-AI "slop", so the brief's target of zero is **not met**: the one remaining finding is the owner's own colour. Dropping it means choosing a different page ground, which is the owner's call |
+| CASS end to end | `pnpm exec playwright test -c apps/cass/e2e/playwright.config.mjs` | **518 pass, 0 fail, 0 flaky** (512 skipped by design: each spec runs only in the projects it applies to). JSON: `evidence/results/e2e-cass.json` |
+| Impeccable detector | `pnpm gate:impeccable` (through `tools/impeccable-guard/run.sh`) | **65 of 65 page and viewport checks pass** (35 CASS), 0 errors, no ignore or suppression. The one finding on most pages is `cream-palette` (warning): the page background is the owner's linen `#F5F1E7`. The brief's target of zero is not met only because of that colour, which is the owner's call. Results: `evidence/results/impeccable-gate.json` |
 | Impeccable safety | `pnpm check:impeccable-safety` and the live-apply control | 17 of 17, and the control behaves as the lead documented. Live mode was never run |
 | Ownership | `pnpm check:ownership origin/main` | Passes: only `apps/cass/**` changed. `pnpm-lock.yaml` untouched (the fonts were copied into `public/fonts/`, not added as dependencies) |
+
+## Client feedback revision: what the new tests prove
+
+- **Handbook information is exact and marked:** the four opening times, the six registered capacities, Carlibar after school care only, Eaglesham with both options and the Jackton transport note, walking buses at Riverside, Giffnock and Netherlee only. All are `unverified`, never `verified`, and a built page for Carlibar says breakfast club is not available there and shows no breakfast time.
+- **School collection:** the section lists all six services, and exactly Riverside, Netherlee and Giffnock mention a walking bus.
+- **Our story:** the history sentence and four headings are present. The page has no star, testimonial, Google review, Trustpilot or "out of 5" text and no iframe or rating element (also checked in every built page by a unit test).
+- **Care Inspectorate:** six rows, each with a "to be verified" mark and **no link**, because no verified report address exists. A unit test checks that any link must be on a Care Inspectorate domain with a checker and a date, and the component throws at build time otherwise.
+- **Pricing:** the table has current and revised (from January 2027) columns and 10 amount cells, all marked as missing, with no pound sign anywhere. Unit tests check that none of the amounts is committed.
+- **Managers:** six profiles, role shown, nothing shown without an approver (unit test and build check).
+- **Enquiries:** three signposted routes (general, a service, working with us) and the Famly link are present.
+- **Design audit (own script, five pages, 1440 and 390 wide, every expander open):** 0 occluded text hits, 0 cramped padding, 0 side-tab accent borders, 0 hairline borders with a wide shadow.
 
 ## What the CASS end to end tests prove
 
 - **Directory:** all seven items start closed and every detail is in the HTML with JavaScript off. Tap toggles. Enter and Space toggle. Arrow keys are not hijacked. Tab order follows the open state, and focus is drawn with a 3px outline. Deep links (`#giffnock`, `#holiday-club`, a later hash change) open the right row, scroll it into view and focus it. **Deep links also open the row with JavaScript off** (the browser reveals the closed panel). Reduced motion: opening is instant and nothing animates. Normal motion: the panel reaches full height. The accessible names are recorded in `evidence/results/directory-aria-snapshot-390.txt`.
-- **Finder:** with JavaScript off the search box is hidden and all ten schools are plain links. With it on, typing filters, a count is announced, no match is handled, and a link opens that service. All ten school to service mappings match the live site.
+- **Services we cover (replaced the typed finder):** there is no search box anywhere, with or without JavaScript. All seven rows start closed, open by tap or keyboard, and the ten schools map to the services the live site names.
 - **Enquiry:** `?service=` preselects, unknown values fall back. Five routes (Riverside, St Clare's and Calderwood Lodge, holiday club, working with us, general) show the right simulated destination, make no external request and no non-GET request, and put no name or email in analytics. A hidden-field bot sees a calm message and is not counted. Errors are shown, linked and focused. The form has exactly five fields (no medical, support, safeguarding, child or CV field). The Famly address is exact and opens safely.
 - **Drafts marked:** on every page, every unconfirmed, conflicting or missing fact is visibly marked, and no conflicting value (no time, no price) appears.
 - **Managers and noticeboard:** six placeholder badges with no image, no ID number and a contact route outside any animation. The noticeboard renders nothing.
@@ -168,7 +179,9 @@ Local static server, unthrottled, no compression, Chromium. These are lab number
 | **Read aloud copy review** | Needs a person |
 | **Lighthouse and throttled CPU** | Not run. The page has almost no JavaScript apart from the contact form. The lead asked for compressed transfer size and mobile LCP at the next Lighthouse run. `font-display: swap` is set on both fonts, and both are preloaded: keep that only if Lighthouse says it helps |
 | **Lanyard in Safari and Firefox** | It uses 3D transforms, `backface-visibility`, `color-mix`, container query units and `line-clamp`. All are supported by current browsers, but only Chromium was run |
-| **Cross-site links** | Related-site links go to the Grow domain, which is unverified |
+| **Cross-site links** | The Part of the Grow family links have no address yet ("address to be confirmed"), because the protected preview addresses have not been supplied |
+| **Care Inspectorate links** | None added. No report address was verified, and the builder will not guess one |
+| **Registered capacities, hours, per service options** | Client supplied. Not checked against the Care Inspectorate register or any official record |
 | **Typefaces and palette** | The fonts (Fraunces, Source Serif 4) and colours are proposals. Nobody at CASS has approved them. Contrast was computed with the WCAG formula, not seen by anyone with low vision |
 | **Deployment protection** | No Vercel project exists. Nothing was deployed |
 

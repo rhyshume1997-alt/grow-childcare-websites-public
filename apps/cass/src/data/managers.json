@@ -1,0 +1,53 @@
+{
+ "_how": "One profile per service manager, shown on the staff badges and in the contact list. name, photo and intro stay null until CASS has approved them: the badge then shows a silhouette and a marked gap. To add one: put the portrait in apps/cass/public/staff/ (square, no other people in it), set photo (for example /staff/name.jpg), name, intro (one or two sentences for the back of the badge), and approvedBy. role is the approved management role.",
+ "managers": [
+  {
+   "id": "riverside",
+   "name": null,
+   "role": "Service manager",
+   "intro": null,
+   "photo": null,
+   "approvedBy": null
+  },
+  {
+   "id": "carlibar",
+   "name": null,
+   "role": "Service manager",
+   "intro": null,
+   "photo": null,
+   "approvedBy": null
+  },
+  {
+   "id": "netherlee",
+   "name": null,
+   "role": "Service manager",
+   "intro": null,
+   "photo": null,
+   "approvedBy": null
+  },
+  {
+   "id": "st-clares-and-calderwood-lodge",
+   "name": null,
+   "role": "Service manager",
+   "intro": null,
+   "photo": null,
+   "approvedBy": null
+  },
+  {
+   "id": "eaglesham",
+   "name": null,
+   "role": "Service manager",
+   "intro": null,
+   "photo": null,
+   "approvedBy": null
+  },
+  {
+   "id": "giffnock",
+   "name": null,
+   "role": "Service manager",
+   "intro": null,
+   "photo": null,
+   "approvedBy": null
+  }
+ ]
+}

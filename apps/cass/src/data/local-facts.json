@@ -1,9 +1,9 @@
 {
  "journey": {
   "lead": {
-   "value": "Getting children to school and home again is part of how we help families through the day.",
+   "value": "The school day is the hardest part of the day to cover. We take care of the journey as well as the childcare: breakfast before school, the school run, and care after school until 6pm.",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
   },
   "dropoff": {
    "value": "You bring your child to their service.",
@@ -11,19 +11,19 @@
    "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
   },
   "to_school": {
-   "value": "Children are taken to school from the service.",
+   "value": "At the services with a walking bus, children are walked to school from the service.",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
   },
   "from_school": {
-   "value": "Children are collected from school at the end of the day.",
+   "value": "At the end of the school day, children are collected from school and taken to their service. How this works depends on the service.",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
   },
   "note": {
-   "value": "These steps describe the usual day. Drop off and collection arrangements differ between services and schools, so each service confirms its own before we publish them.",
+   "value": "These steps describe the usual day. School run arrangements differ between services and schools. Each service lists its own under Services we cover.",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
   }
  },
  "life": {
@@ -72,6 +72,244 @@
    "value": "Enquiries are simulated for now. Nothing is sent until the mailbox provider, sender authentication, recipients and delivery have been checked.",
    "status": "unverified",
    "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "hours": {
+  "breakfast": {
+   "value": "7:30am until 9am",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "after_school": {
+   "value": "from school closure until 6pm",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "holiday_full": {
+   "value": "7:45am until 6pm",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "holiday_short": {
+   "value": "10am until 3pm",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  }
+ },
+ "school_run": {
+  "walking_bus": {
+   "value": [
+    "riverside",
+    "giffnock",
+    "netherlee"
+   ],
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "holiday_lunch": {
+   "value": "Children bring a packed lunch.",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "intro": {
+   "value": "The school run is a big part of what we do. We collect children from school and bring them to the service, and at some services a walking bus does the journey with them. What happens at your child's school depends on the service.",
+   "status": "unverified",
+   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "offer": {
+  "breakfast": {
+   "value": "breakfast, games and activities before school",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "after_school": {
+   "value": "drinks, snacks, indoor and outdoor activities, independent play and organised activities",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "holiday": {
+   "value": "activities and outings",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  }
+ },
+ "svc": {
+  "riverside": {
+   "capacity": {
+    "value": "33",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "offers": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "base": {
+    "value": "Riverside base. This is also the holiday club location.",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "schoolrun": {
+    "value": "A walking bus operates from this service.",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   }
+  },
+  "carlibar": {
+   "capacity": {
+    "value": "60",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "offers": {
+    "value": [
+     "After school care"
+    ],
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "base": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "schoolrun": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "netherlee": {
+   "capacity": {
+    "value": "60",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "offers": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "base": {
+    "value": "Netherlee Church",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "schoolrun": {
+    "value": "A walking bus operates from this service.",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   }
+  },
+  "st-clares-and-calderwood-lodge": {
+   "capacity": {
+    "value": "100",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "offers": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "base": {
+    "value": "Within the shared school building",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "schoolrun": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   }
+  },
+  "eaglesham": {
+   "capacity": {
+    "value": "60",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "offers": {
+    "value": [
+     "Breakfast club",
+     "After school care"
+    ],
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "base": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "schoolrun": {
+    "value": "Jackton Primary pupils can attend after school care, but parents must arrange transport.",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   }
+  },
+  "giffnock": {
+   "capacity": {
+    "value": "64",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "offers": {
+    "value": null,
+    "status": "missing",
+    "source": null
+   },
+   "base": {
+    "value": "Maccabi Youth and Sports Centre",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   },
+   "schoolrun": {
+    "value": "A walking bus operates from this service.",
+    "status": "unverified",
+    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+   }
+  }
+ },
+ "trust": {
+  "history": {
+   "value": "Clarkston After School Service has provided childcare since August 2014.",
+   "status": "unverified",
+   "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
+  },
+  "settling": {
+   "value": "New children can come to settling in sessions before they start, so they get to know the service and the people there.",
+   "status": "unverified",
+   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
+  },
+  "participation": {
+   "value": "Children take part in choosing and shaping what they do, so the days are theirs as much as ours.",
+   "status": "unverified",
+   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
+  },
+  "outdoor": {
+   "value": "Outdoor play is part of the day, in the open air as well as indoors.",
+   "status": "unverified",
+   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
+  },
+  "partnership": {
+   "value": "We work in partnership with families, and keep talking with you about how your child is getting on.",
+   "status": "unverified",
+   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
+  },
+  "ci_intro": {
+   "value": "Our services are registered with the Care Inspectorate, which inspects them. You can read the inspection reports on the Care Inspectorate website.",
+   "status": "unverified",
+   "source": "Client request for a Care Inspectorate section. Registration must be checked against the official register before publication."
+  }
+ },
+ "home": {
+  "lede": {
+   "value": "We help families manage the school day: breakfast club before school, collection from school, and care after school until 6pm.",
+   "status": "unverified",
+   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
   }
  }
 }

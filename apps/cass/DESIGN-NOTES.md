@@ -43,6 +43,16 @@ Fonts and palette are **proposals, not client approved.** The owner supplied the
 - **Part of the Grow family** sits above the contact section, and the same two links are in every footer. Addresses stay "to be confirmed" until the protected preview addresses are supplied.
 - **Famly** is a plain link beside each Enquire button (it opens in a new tab). No integration.
 
+## Client feedback revision (handbook information)
+
+- **School collection is part of the offer.** The journey's lead sentence is larger and states the promise (breakfast, the school run, care until 6pm). The two school run steps stay the heaviest. A new band, School collection, lists the arrangement for each of the six services (walking bus at Riverside, Giffnock and Netherlee, the Jackton transport note at Eaglesham, a marked gap elsewhere), and each service's panel has its own School run row.
+- **Never every option everywhere.** What a service offers comes from `local.svc.<id>.offers` (client) or, failing that, the register's unconfirmed list. The opening times row only shows breakfast club where the service runs it, and says it is not available at Carlibar. Holiday club hours and the shorter session sit on the holiday club row only.
+- **Registered capacity** is its own row in each panel, marked unconfirmed, with a note that it will be checked against the Care Inspectorate register.
+- **Our story and how we work** is one lead sentence (history since August 2014) and four short statements in a two by two grid with hairline tops. No testimonials, stars or review widgets anywhere.
+- **Care Inspectorate** is a plain list, one row per service: name, registered capacity, then either the inspection report link or a marked gap. A link renders only for a Care Inspectorate address that someone at CASS has checked (the build refuses anything else).
+- **Prices** is a table with a column for current charges and a column for the revised charges from January 2027. Every cell is a marked gap until the owner supplies approved amounts.
+- **Enquiries** have three signposted routes above the form (general, a place at one service, working with us), all feeding the same simulated form. Famly stays a plain link.
+
 ## Template tells removed
 
 The brief asks that the site not read as AI generated. These were the tells in the first revision, and what replaced them:

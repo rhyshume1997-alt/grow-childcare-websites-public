@@ -92,10 +92,10 @@ test('built pages: the five existing URLs exist, with no trailing-slash variants
   assert.deepEqual(locs, ['/', '/contact-us', '/holiday-club', '/our-services', '/prices']);
 });
 
-test('built pages: nothing from the held back list, no prices and no breakfast time is rendered', { skip: !fs.existsSync(dist) }, () => {
+test('built pages: nothing from the held back list, no prices, no registration numbers, no ratings, stars, testimonials or review widgets', { skip: !fs.existsSync(dist) }, () => {
   for (const f of files(dist, ['.html'])) {
     const t = read(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
-    for (const banned of [/CS20\d{8}/, /£/, /7\.30\s*am/i, /Edenred|Sodexo/i, /Care Inspectorate/i]) assert.ok(!banned.test(t), `${path.basename(f)} renders ${banned}`);
+    for (const banned of [/CS20\d{8}/, /£/, /Edenred|Sodexo/i, /★|⭐|\bout of 5\b|\b\d(\.\d)? stars?\b/i, /google reviews?|testimonial|trustpilot/i]) assert.ok(!banned.test(t), `${path.basename(f)} renders ${banned}`);
   }
 });
 
@@ -167,4 +167,61 @@ test('Grow family: both sites are listed, no address is invented, and each addre
 test('production guard: local facts are part of the dataset the guard checks, so unconfirmed ones block a production build', () => {
   assert.match(read(path.join(app, 'src/lib/cass.ts')), /local: localFacts/, 'local facts are merged into the guarded dataset');
   assert.ok(walk(local, '', []).every((c) => c.status !== 'verified'), 'every local claim is unconfirmed, so a production build stops until CASS confirms them (see the production guard test above)');
+});
+
+// Client feedback revision (handbook information)
+const inspections = JSON.parse(read(path.join(app, 'src/data/inspections.json')));
+const managers = JSON.parse(read(path.join(app, 'src/data/managers.json')));
+const pricing = JSON.parse(read(path.join(app, 'src/data/pricing.json')));
+const SIX = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
+
+test('client information: opening times, capacities and per service options are recorded exactly and all unconfirmed', () => {
+  assert.equal(local.hours.breakfast.value, '7:30am until 9am');
+  assert.equal(local.hours.after_school.value, 'from school closure until 6pm');
+  assert.equal(local.hours.holiday_full.value, '7:45am until 6pm');
+  assert.equal(local.hours.holiday_short.value, '10am until 3pm');
+  const caps = Object.fromEntries(SIX.map((id) => [id, local.svc[id].capacity.value]));
+  assert.deepEqual(caps, { riverside: '33', carlibar: '60', netherlee: '60', 'st-clares-and-calderwood-lodge': '100', eaglesham: '60', giffnock: '64' });
+  assert.deepEqual(local.svc.carlibar.offers.value, ['After school care'], 'Carlibar is after school care only');
+  assert.deepEqual(local.svc.eaglesham.offers.value, ['Breakfast club', 'After school care']);
+  assert.deepEqual(local.school_run.walking_bus.value.sort(), ['giffnock', 'netherlee', 'riverside']);
+  assert.match(local.svc.eaglesham.schoolrun.value, /Jackton/);
+  for (const id of SIX) for (const k of ['capacity', 'offers', 'base', 'schoolrun']) assert.notEqual(local.svc[id][k].status, 'verified');
+  for (const k of Object.keys(local.hours)) assert.equal(local.hours[k].status, 'unverified');
+});
+
+test('inspections: six rows, no link until it is on a Care Inspectorate domain with a checker and date, never a number or a rating', () => {
+  assert.deepEqual(inspections.services.map((x) => x.id), SIX);
+  for (const x of inspections.services) {
+    if (x.reportUrl) { assert.match(x.reportUrl, /^https:\/\/(www\.)?careinspectorate\.(com|gov\.scot)\//); assert.ok(x.checkedBy && x.checkedOn); }
+    else { assert.equal(x.checkedBy, null); assert.equal(x.checkedOn, null); }
+  }
+  assert.doesNotMatch(JSON.stringify(inspections.services), /CS20\d{8}|grade|rating|stars?\b/i);
+});
+
+test('managers: six profiles, role set, and nothing shown without an approver', () => {
+  assert.deepEqual(managers.managers.map((m) => m.id), SIX);
+  for (const m of managers.managers) {
+    assert.ok(m.role);
+    if (!m.approvedBy) { assert.equal(m.name, null); assert.equal(m.photo, null); assert.equal(m.intro, null); }
+    else { assert.ok(m.name && m.intro); }
+  }
+});
+
+test('pricing: editable fields with effective dates, no amounts committed, rows match the prices page', () => {
+  assert.equal(pricing.periods.revised.effective.value, 'January 2027');
+  assert.deepEqual(Object.keys(pricing.rows), ['breakfast', 'after_school', 'holiday_short', 'holiday_full_term', 'holiday_full_non_term']);
+  const cells = walk(pricing.rows, '', []);
+  assert.equal(cells.length, 10);
+  for (const c of cells) { assert.equal(c.value, null, `${c.path}: amounts are supplied separately and are not committed`); assert.equal(c.status, 'missing'); }
+  assert.doesNotMatch(JSON.stringify({ r: pricing.rows, p: pricing.periods }), /£|\d+\.\d{2}/);
+});
+
+test('built home page: no option is implied at every location, and the new sections are present', { skip: !fs.existsSync(dist) }, () => {
+  const html = read(path.join(dist, 'index.html'));
+  const carlibar = html.match(/<details class="service" data-service="carlibar"[\s\S]*?<\/details>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(carlibar, /Breakfast club: not available at this service/);
+  assert.doesNotMatch(carlibar, /7:30am/);
+  for (const id of ['school-day', 'school-collection', 'offer', 'our-story', 'life-at-cass', 'parents', 'care-inspectorate', 'grow-family', 'enquire']) assert.match(html, new RegExp(`id="${id}"`), `home has #${id}`);
+  assert.match(html, /to be verified/);
 });

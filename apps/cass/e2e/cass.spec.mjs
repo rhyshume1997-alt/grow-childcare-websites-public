@@ -26,7 +26,8 @@ test.describe('service directory', () => {
       const d = page.locator(`details[data-service="${id}"]`);
       expect(await d.evaluate((el) => el.open), `${id} starts closed`).toBe(false);
       const text = await d.evaluate((el) => el.textContent);
-      for (const label of ['Schools covered', 'Childcare options', 'Opening times', 'Service manager', 'Where to find us']) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
+      const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Service manager', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Service manager', 'Base and facilities'];
+      for (const label of labels) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
       await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(1);
       await expect(d.locator('a.btn')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
     }
@@ -230,6 +231,94 @@ test.describe('the school day, what we offer, parent information and the Grow fa
       await expect(page.locator('footer.site')).toContainText(/Part of the Grow family/);
       await expect(page.locator('footer.site')).toContainText('Wedding Crèche Scotland');
     }
+  });
+});
+
+test.describe('client feedback: handbook information', () => {
+  test('each service shows only the options it runs: Carlibar is after school care only, Eaglesham has both', async ({ page }) => {
+    await page.goto('/');
+    const carlibar = page.locator('#services details[data-service="carlibar"]');
+    await carlibar.locator('summary').click();
+    await expect(carlibar.locator('.panel')).toContainText('After school care');
+    await expect(carlibar.locator('.panel')).toContainText('Breakfast club: not available at this service');
+    await expect(carlibar.locator('.panel')).not.toContainText('7:30am');
+    const eaglesham = page.locator('#services details[data-service="eaglesham"]');
+    await eaglesham.locator('summary').click();
+    await expect(eaglesham.locator('.panel')).toContainText('Breakfast club: 7:30am until 9am');
+    await expect(eaglesham.locator('.panel')).toContainText('After school care: from school closure until 6pm');
+    await expect(eaglesham.locator('.panel')).toContainText(/Jackton Primary pupils can attend after school care, but parents must arrange transport/);
+  });
+
+  test('registered capacities are shown per service and marked unconfirmed', async ({ page }) => {
+    await page.goto('/');
+    const expected = { riverside: '33', carlibar: '60', netherlee: '60', 'st-clares-and-calderwood-lodge': '100', eaglesham: '60', giffnock: '64' };
+    for (const [id, n] of Object.entries(expected)) {
+      const d = page.locator(`#services details[data-service="${id}"]`);
+      await d.locator('summary').click();
+      const dd = d.locator('dl.meta > div', { hasText: 'Registered capacity' }).locator('dd');
+      await expect(dd).toContainText(n);
+      await expect(dd.locator('[data-fact-status="unverified"]')).toHaveCount(1);
+    }
+  });
+
+  test('walking buses are named for Riverside, Giffnock and Netherlee only, and School collection lists all six services', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#school-day .step--key').first()).toContainText('Walking buses operate from Riverside, Giffnock and Netherlee');
+    await expect(page.locator('#school-collection .run-list dt')).toHaveText(['Riverside', 'Carlibar', 'Netherlee', 'St Clare’s and Calderwood Lodge', 'Eaglesham', 'Giffnock']);
+    const withBus = await page.locator('#school-collection .run-list > div').evaluateAll((els) => els.filter((e) => /walking bus/i.test(e.textContent)).map((e) => e.querySelector('dt').textContent));
+    expect(withBus).toEqual(['Riverside', 'Netherlee', 'Giffnock']);
+  });
+
+  test('the three opening times are shown on the offer, and the holiday club has a shorter session and a packed lunch', async ({ page }) => {
+    await page.goto('/');
+    const offer = await page.locator('#offer').evaluate((el) => el.textContent);
+    expect(offer).toContain('7:30am until 9am');
+    expect(offer).toContain('from school closure until 6pm');
+    expect(offer).toContain('7:45am until 6pm');
+    expect(offer).toContain('10am until 3pm');
+    expect(offer).toContain('Children bring a packed lunch');
+    expect(offer).toMatch(/drinks, snacks, indoor and outdoor activities, independent play and organised activities/);
+  });
+
+  test('Our story: history since August 2014 and four themes, no testimonials, no stars, no review widget', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#our-story .story-lead')).toContainText('since August 2014');
+    await expect(page.locator('#our-story h3')).toHaveText(['Settling in', 'Children take part', 'Outdoor play', 'Working with families']);
+    const body = await page.locator('body').evaluate((b) => b.textContent);
+    expect(body).not.toMatch(/★|⭐|testimonial|google review|trustpilot|\bout of 5\b/i);
+    await expect(page.locator('iframe, [class*="testimonial"], [class*="stars"], [class*="google"], [class*="rating"]')).toHaveCount(0);
+  });
+
+  test('Care Inspectorate: a row per service with a clearly marked gap and no link until the report is verified', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#care-inspectorate .ci-list li')).toHaveCount(6);
+    await expect(page.locator('#care-inspectorate .ci-link .fact-flag')).toHaveCount(6);
+    await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(0);
+    await expect(page.locator('#care-inspectorate')).toContainText('checked against the Care Inspectorate register');
+  });
+
+  test('enquiries: general, service specific and recruitment routes are signposted, and Famly stays a link', async ({ page }) => {
+    await page.goto('/contact-us');
+    const kinds = page.locator('[data-enquiry-kinds] a');
+    await expect(kinds).toHaveCount(3);
+    await expect(kinds.nth(0)).toHaveAttribute('href', /service=cass-general#enquire/);
+    await expect(kinds.nth(2)).toHaveAttribute('href', /service=recruitment#enquire/);
+    await expect(page.locator('#enquire a[data-famly]')).toHaveCount(1);
+  });
+
+  test('prices: editable columns for current and revised charges from January 2027, every amount a marked gap', async ({ page }) => {
+    await page.goto('/prices');
+    await expect(page.locator('.price-table thead th')).toHaveCount(3);
+    await expect(page.locator('.price-table thead')).toContainText('from January 2027');
+    await expect(page.locator('.price-table tbody tr')).toHaveCount(5);
+    await expect(page.locator('.price-table tbody td [data-fact-status="missing"]')).toHaveCount(10);
+    expect(await page.locator('main').evaluate((m) => m.textContent)).not.toMatch(/£/);
+  });
+
+  test('the six manager profiles are editable placeholders: six rows, gaps marked, nothing invented', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-managers] li')).toHaveCount(6);
+    await expect(page.locator('[data-managers] .role')).toHaveText(Array(6).fill('Service manager'));
   });
 });
 

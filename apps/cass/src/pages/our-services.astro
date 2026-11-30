@@ -29,9 +29,9 @@ import Directory from '../components/Directory.astro';
       <h2 id="hours-h">Opening times</h2>
       <dl class="kv">
         <div><dt>Days</dt><dd><CassFact path="cass.directory.svc.days" /></dd></div>
-        <div><dt>Breakfast club</dt><dd>From <CassFact path="cass.breakfast_club_start" placeholder="a start time" /> until school starts</dd></div>
-        <div><dt>After school care</dt><dd>From the end of the school day until <CassFact path="cass.after_school_finish" /></dd></div>
-        <div><dt>Holiday club</dt><dd>Full day <CassFact path="cass.directory.hc.full_day" /></dd></div>
+        <div><dt>Breakfast club</dt><dd><CassFact path="local.hours.breakfast" />, at the services that run breakfast club</dd></div>
+        <div><dt>After school care</dt><dd><CassFact path="local.hours.after_school" /></dd></div>
+        <div><dt>Holiday club</dt><dd>Full day <CassFact path="local.hours.holiday_full" />. Shorter session <CassFact path="local.hours.holiday_short" />.</dd></div>
         <div><dt>Weekends</dt><dd><CassFact path="cass.directory.svc.weekend" /></dd></div>
       </dl>
     </div>

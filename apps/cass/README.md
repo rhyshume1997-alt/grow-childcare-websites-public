@@ -21,7 +21,8 @@ pnpm build:cass                          # builds apps/cass/dist
 | `src/components/lanyard/` | The staff lanyard rail: `TeamLanyardRail.tsx` (MIT, DHxWhy, ported), `lanyard.css`, and `StaffLanyard.tsx` (the island) |
 | `src/components/Managers.astro` | "Contact a manager directly": the plain list outside the rail. All the staff content when scripting is off |
 | `src/components/CassFact.astro`, `src/lib/cass.ts` | Facts through the shared production guard. Per-service facts are in the register: `facts/business.yaml` under `cass.directory` |
-| `src/data/photos.json`, `local-facts.json`, `family.json` | Photograph slots (with the brief for each), app level claims, and the sister site links. See `CONTENT-GUIDE.md` |
+| `src/components/Trust.astro`, `CareInspectorate.astro` | Our story and how we work, and the Care Inspectorate report list |
+| `src/data/photos.json`, `local-facts.json`, `family.json`, `pricing.json`, `managers.json`, `inspections.json` | Photograph slots (with the brief for each), app level claims (opening times, capacities, options), the sister site links, editable pricing, the six manager profiles and the Care Inspectorate links. See `CONTENT-GUIDE.md` |
 | `src/scripts/enhance.ts` | Deep links and analytics events |
 | `e2e/`, `test/` | CASS browser and unit tests |
 | `evidence/` | Screenshots, results, font comparison, copy as built |
