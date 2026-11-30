@@ -37,7 +37,7 @@ Status: draft for review. Not approved by CASS. The exact words on every page, a
 | Directory expansion control, each service | "Show details", then "Hide details" when open (decorative, hidden from assistive technology: the row's own name and the native open state carry the meaning) |
 | Badge header, front (decoration) | "Clarkston After School Service" (the business name already on every page) |
 | Badge photo window, when no photograph is set | "Sample" (decoration, hidden from assistive technology, so the badge's accessible name is unchanged) |
-| Badge footnote | "Photo to be approved" (the name already says "Name to be supplied") |
+| Badge footnote | Removed. The "Sample" mark in the photo window says the photograph is a placeholder, and the service name is now printed under the name on the front |
 | "What we offer" | Same words as before, laid out as a timetable. No new claims |
 
 No wording was added about CASS, its staff or its history, and no sample of Lesley's own voice beyond the live site's words was found in the repository or the source pack, so the copy keeps the live wording. The lead was asked whether another source exists.

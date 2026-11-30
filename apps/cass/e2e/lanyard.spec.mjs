@@ -40,10 +40,10 @@ test.describe('lanyard: what it is', () => {
     // No aria-label: the name is the text printed on the face that is showing (WCAG 2.5.3, label in name).
     await expect(badges.first()).not.toHaveAttribute('aria-label', /.+/);
     const wanted = ['Riverside', 'Carlibar', 'Netherlee', 'St Clare’s and Calderwood Lodge', 'Eaglesham', 'Giffnock'];
-    // The front draws only the name; the role and service are part of the badge's name so the six can be told apart. Then the hint, then the placeholder note.
-    for (let i = 0; i < 6; i++) await expect(badges.nth(i)).toHaveAccessibleName(new RegExp(`^Name to be supplied\\s+Service manager,\\s+${wanted[i]}\\s+(Click|Tap) for details\\s+Photo to be approved$`));
-    await expect(page.locator('.lr-foot')).toHaveCount(6);
-    await expect(page.locator('.lr-foot').first()).toHaveText('Photo to be approved');
+    // The front prints the name and the service (the role is only in the badge's name). The drawn service is hidden from assistive technology, so it is read once. Then the hint.
+    for (let i = 0; i < 6; i++) await expect(badges.nth(i)).toHaveAccessibleName(new RegExp(`^Name to be supplied\\s+Service manager,\\s+${wanted[i]}\\s+(Click|Tap) for details$`));
+    // The marked Sample in the photo window says it is a placeholder, so there is no separate footnote
+    await expect(page.locator('.lr-foot')).toHaveCount(0);
   });
 
   test('no QR code, no barcode, no ID number, no photograph, no canvas, no demonstration staff', async ({ page }) => {
@@ -58,13 +58,15 @@ test.describe('lanyard: what it is', () => {
     expect(html).not.toContain('21st.dev/assets');
   });
 
-  test('the front is simple: the photograph (or a marked Sample), the name and the CASS branding, with a visible hint. Role and service are not drawn on it', async ({ page }) => {
+  test('the front is simple: the photograph (or a marked Sample), the name, the service it belongs to and the CASS branding, with a visible hint. The role and contact links are not drawn on it', async ({ page }) => {
     await mount(page);
     const front = page.locator('[data-face="front"]').first();
     await expect(front.locator('.lr-org')).toHaveText('Clarkston After School Service');
     await expect(front.locator('.lr-name')).toHaveText('Name to be supplied');
+    await expect(front.locator('.lr-service')).toHaveText('Riverside');
+    await expect(front.locator('.lr-service')).toHaveAttribute('aria-hidden', 'true');
     await expect(front.locator('.lr-sample')).toHaveText('Sample');
-    expect(await front.locator('.lr-role, .lr-team, .lr-link').count(), 'no role, service or contact link is drawn on the front').toBe(0);
+    expect(await front.locator('.lr-role, .lr-link').count(), 'no role or contact link is drawn on the front').toBe(0);
     // the hint is real, visible text: a pointer is told to click, a finger to tap (CSS decides which, so the other is not shown)
     const shown = await front.locator('.lr-hint > span').evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== 'none').map((el) => el.textContent));
     expect(shown).toEqual(['Click for details']);
@@ -221,7 +223,7 @@ test.describe('lanyard: text and targets', () => {
     await page.waitForTimeout(800);
     const sizes = await page.locator(RAIL).evaluate((root) => {
       const out = [];
-      for (const el of root.querySelectorAll('.lr-name,.lr-hint > span,.lr-foot,.lr-bio,.lr-link,.lr-back-name,.lr-back-team,.lr-idstrip,.lr-bandtext,.lr-sample,.lr-org,.lr-cap1,.lr-cap2')) {
+      for (const el of root.querySelectorAll('.lr-name,.lr-service,.lr-hint > span,.lr-foot,.lr-bio,.lr-link,.lr-back-name,.lr-back-team,.lr-idstrip,.lr-bandtext,.lr-sample,.lr-org,.lr-cap1,.lr-cap2')) {
         const fs = parseFloat(getComputedStyle(el).fontSize);
         if (fs < 12) out.push(`${el.className} ${fs.toFixed(1)}px`);
       }

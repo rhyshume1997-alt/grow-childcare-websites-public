@@ -272,6 +272,8 @@ export const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped, 
           </span>
         </span>
         <span className="lr-name">{item.name}</span>
+        {/* The service is printed under the name. It is already part of the badge's name (next line), so it is hidden from assistive technology here. */}
+        {item.team && <span aria-hidden="true" className="lr-service">{item.team}</span>}
         {/* Not drawn on the front, but part of the badge's name, so six badges that all say "Name to be supplied" can still be told apart. */}
         <span className="lr-sr">{[item.role, item.team].filter(Boolean).join(", ")}</span>
         <span className="lr-hint"><span className="lr-hint-click">{labels.detailsClick}</span><span className="lr-hint-tap">{labels.detailsTap}</span></span>

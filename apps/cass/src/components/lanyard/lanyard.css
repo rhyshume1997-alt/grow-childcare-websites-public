@@ -98,7 +98,8 @@
 .lr-name { margin-top: 0.55em; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font: 500 1.25em/1.1 var(--display, Georgia, serif); letter-spacing: -0.003em; }
 
 /* The instruction printed on the front. A pointer sees "Click for details", a finger sees "Tap for details". */
-.lr-hint { margin-top: 0.55em; display: inline-flex; align-items: center; border: 1.5px solid var(--lr-deep); border-radius: 999px; padding: 0.28em 0.95em; font-size: 0.95em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--lr-deep); }
+.lr-service { margin-top: 0.2em; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; width: 100%; -webkit-line-clamp: 2; line-clamp: 2; text-align: center; font-size: 0.9em; font-weight: 600; line-height: 1.2; color: var(--lr-deep); }
+.lr-hint { margin-top: 0.5em; display: inline-flex; align-items: center; border: 1.5px solid var(--lr-deep); border-radius: 999px; padding: 0.28em 0.95em; font-size: 0.95em; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--lr-deep); }
 .lr-hint-click { display: none; }
 @media (hover: hover) and (pointer: fine) { .lr-hint-click { display: inline; } .lr-hint-tap { display: none; } }
 .lr-foot { margin-top: auto; width: 100%; border-top: 1px dashed var(--color-border); padding: 0.4em 0.5em 0.3em; text-align: center; font-size: 0.9em; line-height: 1.2; white-space: nowrap; color: var(--color-muted-foreground); }

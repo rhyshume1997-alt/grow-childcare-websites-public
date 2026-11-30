@@ -98,7 +98,7 @@ In `e2e/lanyard.spec.mjs` (desktop mouse and phone touch) and `e2e/lanyard-touch
 - **Links do not flip it.** With the badge turned over, a click or tap on the card body, and clicks and taps on the Email, Call and Enquire links, leave it turned over (the link navigation was cancelled in the test so the badge could be inspected). Only **Turn back** (mouse, touch or keyboard), Escape, Enter or Space on the badge, or moving the rail on turn it back.
 - **Keyboard.** After Enter the Tab order is Enquire, Email, Call, then Turn back. Enter on Turn back turns the badge back and returns focus to the badge.
 - **Swiping and scrolling are unchanged.** All 40 touch tests above still pass with the new faces: swipes both ways, vertical scrolling that starts on a badge, interrupted gestures, rapid swipes, reduced motion.
-- **Text size.** Every piece of text on both faces (name, hint, footnote, role bar, band text, introduction, links, Sample, header) is at least 12px.
+- **Text size.** Every piece of text on both faces (name, service, hint, role bar, band text, introduction, links, Sample, header) is at least 12px.
 
 Swipe cost after the redesign (same probe, 390 px, 3 runs): median main-thread frame time 4.8 s, against 4.0 s before the redesign and 11.9 s for the old custom-physics carousel. About 20 percent more than before the redesign (consistent across the three runs, the run to run noise is about 1 s), still about 59 percent below the old carousel. Emulated, lab, not a 60 fps claim.
 

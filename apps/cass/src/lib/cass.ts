@@ -113,7 +113,6 @@ export function staffBadges(): LanyardMember[] {
       team: service,
       image: profile.photo ?? undefined,
       bio: profile.intro ?? 'Introduction to be supplied by CASS.',
-      footnote: profile.photo ? undefined : 'Photo to be approved',
       org: String(fact('cass.name').value),
       links,
       tone: ((i % 4) + 1) as 1 | 2 | 3 | 4,
