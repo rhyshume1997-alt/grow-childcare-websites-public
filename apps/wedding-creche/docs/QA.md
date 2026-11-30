@@ -661,7 +661,7 @@ The client broadly agrees with the creative direction. The envelope, the table p
   - States: available for enquiry, availability unconfirmed (a dotted ring) and unavailable (a soft strike, and it can't be chosen).
   - Past days are disabled, and the keyboard works (arrows, Page Up and Page Down, Home and End, Enter).
 - **Choosing a date** fills the form's date field. A line underneath says "This doesn't reserve the date". It also works the other way: a typed date is described the same way.
-- **Data:** clearly fictional sample data ("Sample dates for the prototype, not real availability"). `src/data/availability.json` holds only a date and a state.
+- **Data:** clearly fictional sample data ("Demonstration dates only: not real availability or bookings"). `src/data/availability.json` holds only a date and a state.
 - **`docs/availability.md`** covers:
   - how dates are updated with no new services;
   - how Lesley's existing Google or Outlook calendar could later supply busy dates as free/busy only, without exposing event details;
@@ -691,6 +691,23 @@ All kept as built: the Order of the Day ticks carry into the form, the envelope 
 | Ownership | Wedding files only |
 
 New screenshots: `revision-<calendar-chosen|creche-or-babysitting|service-menu|collections>-<390|1440>.jpg`, plus the refreshed full set.
+
+## Client-review readiness (30 November 2026)
+
+The lead's checklist, item by item:
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Latest client brief in full | Done: positioning, crèche and babysitting, menu with options and collections, availability calendar, Order of the Day, envelope and acknowledgement, routing, Grow family. **Blocked on the client** (see `docs/CLIENT-QUESTIONS.md`): verification of the registration, capacity and ages; approved prices; recipient addresses; a real calendar source |
+| 2 | Grow and CASS links | Footer on every page, the home section and Our childcare all go to https://gcw-grow-preview.vercel.app and https://gcw-cass-preview.vercel.app. A production build needs verified domains |
+| 3 | Desktop and mobile layouts reviewed | Every page at 1440 and 390: `evidence/*-desktop-1440.jpg`, `evidence/*-mobile-390.jpg` |
+| 4 | Impeccable, including hydrated and interacted states | Gate 25/25. The detector without config on 13 interacted states at both widths, and every finding investigated (sections above). Only `cream-palette` remains, intentional: the brief pins the ivory |
+| 5 | Bespoke interactions with reduced motion | `tests/readiness.mjs`, results in `evidence/readiness-checks.txt`: no animations running; table plan; Order of the Day into the envelope; envelope open and Escape; keepsake card and download; booklet and menu; Grow links; calendar; simulated sending. All pass |
+| 6 | Unconfirmed information visibly marked | Status flags via `<Fact>` and `PendingFact`, `data-verify` markers in the Notes view, and visible "proposed" or "to be confirmed" wording that stays in the clean view |
+| 7 | Email simulated only | `simulateEnquiry`, with no network requests (checked). No recipient addresses in the repo |
+| 8 | Availability is demonstration data | `src/data/availability.json` is labelled DEMONSTRATION DATA, and the calendar says "Demonstration dates only: not real availability or bookings". No client calendar and no integration |
+| 9 | No children in photography | The site has no photographs at all (0 image files, 0 `<img>`). Polaroids and portraits are text placeholders |
+| 10 | No confidential information | No prices, budgets, VAT, contract or deposit details, personal emails, private notes or keys in `apps/wedding-creche` (scanned) |
 
 ## Not done, and why
 

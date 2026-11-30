@@ -1,0 +1,9 @@
+pass  no animations running on load
+pass  table plan: choosing a moment shows its note
+pass  Order of the Day: ticks carry into the opened envelope
+pass  envelope: opens instantly with reduced motion, Escape folds it away
+pass  keepsake card: "A date to remember" with the event date, and a local download
+pass  booklet and menu render with their content
+pass  Grow family links go to the preview addresses
+pass  calendar: demonstration data labelled, choosing a date fills the form
+pass  enquiries are simulated: nothing leaves the page

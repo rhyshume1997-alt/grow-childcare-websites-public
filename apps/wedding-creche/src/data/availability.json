@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "note": "Fictional sample availability for the prototype. Not real dates.",
+  "note": "DEMONSTRATION DATA for the prototype. Not real dates, bookings or availability, and not from any client calendar.",
   "updated": "2026-11-30",
   "horizon": "2027-12-31",
   "default": "available",

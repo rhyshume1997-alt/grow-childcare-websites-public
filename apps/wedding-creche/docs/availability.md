@@ -21,7 +21,7 @@ Choosing a date only fills the form's date field. The form, the success card and
 - **Only a date and a state.** Never a couple's name, venue, times, numbers of children or any other event detail. The file is published with the site, so it must stay this bare.
 - **`default`:** the state of any date not listed, up to `horizon`.
 - **`horizon`:** dates after it show as "availability unconfirmed".
-- **`sample: true`:** shows the "Sample dates for the prototype, not real availability" notice. Set it to `false` only when the file holds real, approved availability.
+- **`sample: true`:** shows the "Demonstration dates only: not real availability or bookings" notice. Set it to `false` only when the file holds real, approved availability.
 
 ## Updating it (simplest option, no services)
 1. Lesley keeps her diary as she does now. Private details stay there.

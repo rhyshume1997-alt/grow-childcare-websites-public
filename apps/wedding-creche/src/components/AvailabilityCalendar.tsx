@@ -121,7 +121,7 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix }: Prop
         <li><span className="cal-swatch is-unconfirmed" aria-hidden="true"></span>{STATE_LABELS.unconfirmed}</li>
         <li><span className="cal-swatch is-unavailable" aria-hidden="true"></span>{STATE_LABELS.unavailable}</li>
       </ul>
-      <p className="cal-note">Choosing a date doesn't reserve it.{AVAILABILITY_IS_SAMPLE && <> <strong>Sample dates for the prototype, not real availability.</strong></>}</p>
+      <p className="cal-note">Choosing a date doesn't reserve it.{AVAILABILITY_IS_SAMPLE && <> <strong>Demonstration dates only: not real availability or bookings.</strong></>}</p>
     </div>
   );
 }

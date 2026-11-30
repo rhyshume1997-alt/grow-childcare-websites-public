@@ -1,0 +1,40 @@
+Impeccable detect --no-config on the final client-review build, 30 Nov 2026. Interacted states were captured as static snapshots (scripts removed so each state holds).
+Pages (live build) and states, at 390x844 and 1440x900. cream-palette (pinned by the brief) is listed once per run as 'cream-palette'.
+state-open @ 390x844: cream-palette
+state-open @ 1440x900: cream-palette
+state-home-success @ 390x844: cream-palette
+state-home-success @ 1440x900: cream-palette
+state-enquire-guest @ 390x844: cream-palette
+state-enquire-guest @ 1440x900: cream-palette
+state-enquire-success @ 390x844: cream-palette
+state-enquire-success @ 1440x900: cream-palette
+state-enquire-errors @ 390x844: cream-palette
+state-enquire-errors @ 1440x900: cream-palette
+state-enquire-failed @ 390x844: cream-palette
+state-enquire-failed @ 1440x900: cream-palette
+state-home-interacted @ 390x844: cream-palette
+state-home-interacted @ 1440x900: cream-palette
+state-oc-interacted @ 390x844: cream-palette
+state-oc-interacted @ 1440x900: cream-palette
+state-home-notes @ 390x844: cream-palette
+state-home-notes @ 1440x900: cream-palette
+state-notes-home @ 390x844: cream-palette
+state-notes-home @ 1440x900: cream-palette
+state-notes-oc @ 390x844: cream-palette
+state-notes-oc @ 1440x900: cream-palette
+state-notes-enquire @ 390x844: cream-palette
+state-notes-enquire @ 1440x900: cream-palette
+state-calendar @ 390x844: cream-palette
+state-calendar @ 1440x900: cream-palette
+page / @ 390x844: cream-palette
+page / @ 1440x900: cream-palette
+page /our-childcare @ 390x844: cream-palette
+page /our-childcare @ 1440x900: cream-palette
+page /enquire @ 390x844: cream-palette
+page /enquire @ 1440x900: cream-palette
+page /privacy @ 390x844: cream-palette
+page /privacy @ 1440x900: cream-palette
+page /enquiry-simulated @ 390x844: cream-palette
+page /enquiry-simulated @ 1440x900: cream-palette
+page /404 @ 390x844: cream-palette
+page /404 @ 1440x900: cream-palette

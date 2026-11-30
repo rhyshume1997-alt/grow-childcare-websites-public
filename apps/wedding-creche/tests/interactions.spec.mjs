@@ -475,7 +475,7 @@ test('calendar: browse to a date, choose it, and it fills the date field without
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
   await expect(form.locator('.cal')).toBeVisible();
-  await expect(form.locator('.cal')).toContainText('Sample dates for the prototype, not real availability');
+  await expect(form.locator('.cal')).toContainText('Demonstration dates only: not real availability or bookings');
   await expect(form.locator('.cal-key')).toContainText('Available for enquiry');
   await expect(form.locator('.cal-key')).toContainText('Availability unconfirmed');
   await expect(form.locator('.cal-key')).toContainText('Unavailable');
