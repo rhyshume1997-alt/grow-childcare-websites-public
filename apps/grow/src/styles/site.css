@@ -118,7 +118,7 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* line work */
-.hp-svg .hp-stem, .hp-svg .hp-hatch, .hp-svg .hp-leader { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hp-svg .hp-stem, .hp-svg .hp-hatch { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .hp-svg .hp-stem { stroke: var(--ink); stroke-width: 1.15; } .hp-svg .hp-twig { stroke-width: 0.85; }
 .hp-svg .hp-root .hp-stem { stroke-width: 0.8; }
 .hp-svg .hp-hatch { stroke: var(--ink-2); stroke-width: 0.55; }
@@ -127,11 +127,11 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .hp-svg .lh { fill: none; stroke: var(--ink-2); stroke-width: 0.45; stroke-linecap: round; }
 .hp-svg .hp-item { transform-box: fill-box; }
 .hp-svg .hp-leaf { transform-origin: 0% 50%; } .hp-svg .hp-bloom { transform-origin: 50% 50%; }
-.hp-svg .hp-leader { stroke: var(--sage); stroke-width: 0.6; opacity: 0.8; }
-.hp-svg .hp-note text { font-family: var(--text); font-style: italic; font-size: 17px; letter-spacing: 0.02em; fill: #e4e6d5; }
-.hp--narrow .hp-svg .hp-note text { font-size: 14.5px; }
-.hp-svg .hp-note[data-group="cass"] text { fill: #cfdcb4; }
-.hp-svg .hp-note[data-group="wedding"] text { fill: #ecd0c4; }
+.hp-svg .hp-word { --ink: #e4e6d5; --ink-2: #e4e6d5; --wash: #31503f; }
+.hp-svg .hp-word[data-group="cass"] { --ink: #d3e0b8; --ink-2: #d3e0b8; --wash: #33523a; }
+.hp-svg .hp-word[data-group="wedding"] { --ink: #efd3c7; --ink-2: #efd3c7; --wash: #3d4b40; }
+.hp-svg .hp-word text { font-family: var(--text); font-style: italic; letter-spacing: 0.01em; fill: var(--ink); stroke: none; }
+.hp-svg .hp-word .lv { opacity: 0.75; }
 .hp-svg .hp-g.is-active .hp-stem { stroke-width: 1.9; } .hp-svg .hp-g.is-active .hp-twig { stroke-width: 1.3; }
 
 /* the printed names: real links, at the end of each branch */
@@ -155,7 +155,6 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .hp-svg .hp-stem, .hp-svg .hp-hatch { stroke-dasharray: 1; animation: hp-draw var(--d) cubic-bezier(0.45, 0.05, 0.35, 1) var(--t) both; }
 .hp-svg .hp-leaf { animation: hp-leaf var(--d) cubic-bezier(0.2, 0.85, 0.25, 1.04) var(--t) both; }
 .hp-svg .hp-bloom { animation: hp-bloom var(--d) cubic-bezier(0.2, 0.85, 0.25, 1.04) var(--t) both; }
-.hp-svg .hp-note { animation: hp-fade var(--d) ease-out var(--t) both; }
 .hero-label { animation: hp-name 0.7s ease-out var(--t) both; }
 @media (prefers-reduced-motion: reduce) { .hp-svg *, .hero-label { animation: none !important; } }
 

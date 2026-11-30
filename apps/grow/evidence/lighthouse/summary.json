@@ -4,8 +4,8 @@
   "a11y": 100,
   "bp": 100,
   "seo": 66,
-  "fcp": 302,
-  "lcp": 302,
+  "fcp": 240,
+  "lcp": 240,
   "cls": 0,
   "tbt": 0
  },
@@ -24,8 +24,8 @@
   "a11y": 100,
   "bp": 100,
   "seo": 66,
-  "fcp": 301,
-  "lcp": 301,
+  "fcp": 242,
+  "lcp": 242,
   "cls": 0,
   "tbt": 0
  },
@@ -34,12 +34,52 @@
   "a11y": 100,
   "bp": 100,
   "seo": 66,
-  "fcp": 902,
-  "lcp": 902,
+  "fcp": 900,
+  "lcp": 900,
   "cls": 0,
   "tbt": 0
  },
  "contact-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 325,
+  "lcp": 325,
+  "cls": 0,
+  "tbt": 0
+ },
+ "contact-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 960,
+  "lcp": 960,
+  "cls": 0,
+  "tbt": 1
+ },
+ "home-desktop": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 439,
+  "lcp": 439,
+  "cls": 0,
+  "tbt": 0
+ },
+ "home-mobile": {
+  "perf": 100,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 66,
+  "fcp": 1203,
+  "lcp": 1203,
+  "cls": 0,
+  "tbt": 6
+ },
+ "our-services-desktop": {
   "perf": 100,
   "a11y": 100,
   "bp": 100,
@@ -49,53 +89,13 @@
   "cls": 0,
   "tbt": 0
  },
- "contact-mobile": {
-  "perf": 100,
-  "a11y": 100,
-  "bp": 100,
-  "seo": 66,
-  "fcp": 901,
-  "lcp": 901,
-  "cls": 0,
-  "tbt": 0
- },
- "home-desktop": {
-  "perf": 100,
-  "a11y": 100,
-  "bp": 100,
-  "seo": 66,
-  "fcp": 433,
-  "lcp": 433,
-  "cls": 0,
-  "tbt": 0
- },
- "home-mobile": {
-  "perf": 100,
-  "a11y": 100,
-  "bp": 100,
-  "seo": 66,
-  "fcp": 1350,
-  "lcp": 1350,
-  "cls": 0,
-  "tbt": 30
- },
- "our-services-desktop": {
-  "perf": 100,
-  "a11y": 100,
-  "bp": 100,
-  "seo": 66,
-  "fcp": 304,
-  "lcp": 304,
-  "cls": 0,
-  "tbt": 0
- },
  "our-services-mobile": {
   "perf": 100,
   "a11y": 100,
   "bp": 100,
   "seo": 66,
-  "fcp": 903,
-  "lcp": 903,
+  "fcp": 1073,
+  "lcp": 1073,
   "cls": 0,
   "tbt": 1
  },
@@ -104,8 +104,8 @@
   "a11y": 100,
   "bp": 100,
   "seo": 66,
-  "fcp": 295,
-  "lcp": 295,
+  "fcp": 284,
+  "lcp": 284,
   "cls": 0,
   "tbt": 0
  },

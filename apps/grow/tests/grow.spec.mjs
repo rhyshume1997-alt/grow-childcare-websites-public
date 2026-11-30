@@ -74,7 +74,7 @@ test.describe('hero plant', () => {
   test('every proposed value is on the plant, in both compositions, and the wording is flagged as proposed', async ({ page }) => {
     await page.goto('/');
     for (const mode of ['wide', 'narrow']) {
-      const words = await page.locator(`.hp--${mode} .hp-note text`).allTextContents();
+      const words = await page.locator(`.hp--${mode} .hp-word text`).allTextContents();
       for (const w of [...SHARED_VALUES, ...SERVICES.flatMap((s) => s.values)]) expect(words, `${w} in ${mode}`).toContain(w);
     }
     await expect(page.locator('.hero-note .draft')).toContainText('Proposed');
@@ -85,9 +85,9 @@ test.describe('hero plant', () => {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
       const r = await page.evaluate((m) => {
         const svg = document.querySelector(`.hp--${m} .hp-svg`), sc = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-        const px = parseFloat(getComputedStyle(document.querySelector(`.hp--${m} .hp-note text`)).fontSize) * sc;
+        const px = parseFloat(getComputedStyle(document.querySelector(`.hp--${m} .hp-word text`)).fontSize) * sc;
         const names = [...document.querySelectorAll(`.hp--${m} .hero-label`)].map((e) => e.getBoundingClientRect());
-        const over = [...document.querySelectorAll(`.hp--${m} .hp-note text`)].filter((t) => { const b = t.getBoundingClientRect(); return names.some((n) => b.left < n.right && b.right > n.left && b.top < n.bottom && b.bottom > n.top); }).length;
+        const over = [...document.querySelectorAll(`.hp--${m} .hp-word text`)].filter((t) => { const b = t.getBoundingClientRect(); return names.some((n) => b.left < n.right && b.right > n.left && b.top < n.bottom && b.bottom > n.top); }).length;
         return { px, over };
       }, mode);
       expect(r.px, `lettering size at ${w}`).toBeGreaterThanOrEqual(12);
@@ -99,13 +99,13 @@ test.describe('hero plant', () => {
     await page.goto('/');
     const op = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).opacity));
     await page.waitForTimeout(250);
-    expect(await op('.hp-svg:visible .hp-note'), 'no words yet').toBeLessThan(0.2);
+    expect(await op('.hp-svg:visible .hp-word'), 'no words yet (each appears as its leaf unfolds)').toBeLessThan(0.2);
     expect(await op('.hero-label:visible'), 'no name yet').toBeLessThan(0.2);
     expect(await page.evaluate(() => document.getAnimations().some((a) => a.playState === 'running'))).toBe(true);
     await page.waitForTimeout(6500);
     expect(await page.evaluate(() => document.getAnimations().every((a) => a.playState === 'finished')), 'everything has finished').toBe(true);
     expect(await op('.hero-label:visible')).toBe(1);
-    expect(await page.locator('.hp-svg:visible .hp-note').evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
+    expect(await page.locator('.hp-svg:visible .hp-word').evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
     await page.evaluate(() => { scrollTo(0, 900); scrollTo(0, 0); });
     expect(await page.evaluate(() => document.getAnimations().every((a) => a.playState === 'finished')), 'does not replay').toBe(true);
   });
@@ -127,7 +127,7 @@ test.describe('hero plant', () => {
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     expect(await page.locator('.hp-svg:visible .hp-stem').first().evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
     expect(await page.locator('.hero-label:visible').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
-    expect(await page.locator('.hp-svg:visible .hp-note').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    expect(await page.locator('.hp-svg:visible .hp-word').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
     await ctx.close();
   });
   test('hovering a hero route link highlights its branch and name', async ({ page }) => {
@@ -145,15 +145,16 @@ test.describe('hero plant', () => {
 });
 
 test.describe('hero plant generator (pure)', () => {
-  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, motif: i % 2 ? 'blossom' : 'leaf', values: ['one', 'two word', 'three', 'four', 'five', 'six'].slice(0, n <= 2 ? 6 : 3).map((w) => w + i) }));
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, motif: i % 2 ? 'blossom' : 'leaf', values: ['one', 'two word', 'three', 'four', 'five', 'six'].slice(0, n <= 2 ? 6 : 2).map((w) => w + i) }));
   for (const mode of ['wide', 'narrow']) for (const n of [1, 2, 3, 4]) {
-    test(`${mode}, ${n} service(s): one branch and one label each, every word placed inside the plate and clear of the others`, () => {
+    test(`${mode}, ${n} service(s): one branch and one label each, every word leaf placed inside the plate, long enough for its word, and clear of the others`, () => {
       const d = heroPlant(mk(n), SHARED_VALUES, { mode });
       expect(d.stems.filter((s) => s.kind === 'branch')).toHaveLength(n); expect(d.labels).toHaveLength(n);
-      expect(d.dropped).toEqual([]);
-      expect(d.notes).toHaveLength(SHARED_VALUES.length + n * (n <= 2 ? 6 : 3));
-      for (const x of d.notes) { expect(x.box.x1).toBeGreaterThanOrEqual(0); expect(x.box.x2).toBeLessThanOrEqual(d.width); expect(x.box.y1).toBeGreaterThanOrEqual(0); expect(x.box.y2).toBeLessThanOrEqual(d.height); }
-      for (let i = 0; i < d.notes.length; i++) for (let j = i + 1; j < d.notes.length; j++) { const a = d.notes[i].box, b = d.notes[j].box; expect(a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1, `words ${i} and ${j} overlap`).toBe(false); }
+      if (n <= 2) expect(d.dropped, 'two businesses: every word fits').toEqual([]); // with more, big word leaves run out of room: the generator reports what it could not place
+      expect(d.words.length + d.dropped.length).toBe(SHARED_VALUES.length + n * (n <= 2 ? 6 : 2));
+      for (const w of d.words) for (const q of w.circles) { expect(q.x - q.r).toBeGreaterThanOrEqual(0); expect(q.x + q.r).toBeLessThanOrEqual(d.width); expect(q.y - q.r).toBeGreaterThanOrEqual(0); expect(q.y + q.r).toBeLessThanOrEqual(d.height); }
+      for (let i = 0; i < d.words.length; i++) for (let j = i + 1; j < d.words.length; j++) expect(d.words[i].circles.some((a) => d.words[j].circles.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r)), `leaves ${i} and ${j} overlap`).toBe(false);
+      for (const w of d.words) expect(w.L * 0.7, `leaf long enough for ${w.text}`).toBeGreaterThanOrEqual(w.tw - 1);
       expect(JSON.stringify(d)).not.toMatch(/NaN|undefined|Infinity/);
     });
   }

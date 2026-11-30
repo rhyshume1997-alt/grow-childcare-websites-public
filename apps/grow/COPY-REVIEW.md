@@ -76,3 +76,5 @@ I inspected the original Grow typography, then made a private comparison on the 
 - Clarkston After School Service branch: fun, friendship, confidence, play, belonging, familiar faces.
 - Wedding Crèche Scotland branch: inclusion, reassurance, flexibility, celebration, personal care, peace of mind.
 - These are the owner's proposed words, not client approved. **Safety, professionalism and experience read as claims**: registration, qualifications, insurance and professional standing must be verified before publication. The page says so visibly ("Proposed wording") and names none of those credentials. A screen reader gets the same words in a plain-text description marked as proposed.
+
+Update: the words now sit inside the leaves themselves (one thing, not words on stems). The wording and the verification note are unchanged.
