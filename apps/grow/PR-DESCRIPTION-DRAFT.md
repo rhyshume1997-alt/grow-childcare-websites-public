@@ -2,6 +2,8 @@
 
 **Private prototype. No deploys or live integrations.** Base `main`, head to be chosen when the PR is opened (from `grow/review-fixes`, rebased onto `main`). Not for merge by the author.
 
+> Superseded in `grow/options`: three versions on one link (Plain, Designed, Mix). See OPTIONS.md.
+
 > Updated for the botanical spine and the hero plant: see the "Creative revision 3b", "Revision 4" and "Revision 5" sections in DESIGN-NOTES.md and TEST-EVIDENCE.md. The hero-only plant described below was replaced by the branching hero plant.
 
 ## What's built (`apps/grow/**` only, plus `pnpm-lock.yaml` for the OFL font packages)

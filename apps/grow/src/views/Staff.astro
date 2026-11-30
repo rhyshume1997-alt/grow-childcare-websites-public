@@ -1,0 +1,33 @@
+---
+import { linker } from '../../lib/versions.mjs';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+import { STAFF_RESOURCES } from '../data/staff.mjs';
+import { enquiryHref } from '../data/enquiry.mjs';
+const resources = STAFF_RESOURCES.filter((r) => r.approved === true && r.source && r.href && r.label);
+const { Layout } = Astro.props;
+const L = linker(Astro);
+const E = (k: string) => L(enquiryHref(k));
+---
+<Layout path={L('/staff')} title="For existing staff | Grow Childcare" description="Signposts for people who already work with Grow Childcare." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <section class="page-head tone-dark"><div class="wrap">
+    <h1>For existing staff</h1>
+    <p class="lede">Signposts to the resources you already use. <span class="draft">Draft</span></p>
+  </div></section>
+  <section class="tone-eucalyptus" aria-labelledby="res-h"><div class="wrap split">
+    <div class="prose">
+      <h2 id="res-h">Staff resources</h2>
+      {resources.length > 0 ? (
+        <ul class="resource-list">{resources.map((r) => <li><a href={r.href}>{r.label}</a>{r.note && <span class="small"> {r.note}</span>}</li>)}</ul>
+      ) : (
+        <p data-no-resources>Links to approved staff resources will be listed here. None have been supplied yet. <span class="draft">To be supplied</span></p>
+      )}
+      <p>For anything else, ask office administration or HR.</p>
+      <p class="links-row"><a href={E('general')}>Ask office administration</a> <a href={E('recruitment')}>Ask HR</a></p>
+    </div>
+    <aside class="to-supply" aria-labelledby="note-h">
+      <h2 id="note-h" class="small-h">What this page is not</h2>
+      <p class="small">This is not a staff portal. It does not ask you to sign in, and it holds no documents, training records or personal information.</p>
+    </aside>
+  </div></section>
+</Layout>

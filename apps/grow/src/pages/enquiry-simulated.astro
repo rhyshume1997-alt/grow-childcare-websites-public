@@ -1,11 +1,6 @@
 ---
-// Where the form goes without JavaScript. Simulation only: nothing is received or sent.
-import Base from '../layouts/Base.astro';
+// The un-versioned fallback for a form submitted before the page has loaded (the choose-a-version page carries a contact form).
+import Layout from '../layouts/PlainLayout.astro';
+import View from '../views/EnquirySimulated.astro';
 ---
-<Base path="/enquiry-simulated" title="Grow | Simulated enquiry" description="The enquiry form is a simulation at prototype stage. Nothing was sent." noindex>
-  <section class="page-head tone-dark"><div class="wrap">
-  <h1>Nothing has been sent</h1>
-  <p class="lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
-  <p data-contact-fallback>To test the routing, turn JavaScript on and try again. <a href="/">Back to the home page</a></p>
-  </div></section>
-</Base>
+<View Layout={Layout} />

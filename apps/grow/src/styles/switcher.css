@@ -1,0 +1,11 @@
+/* The preview version bar. Deliberately plain and identical on every version (fixed px units, system font), so it never takes on a
+   version's look. Delete this file with the component at launch. */
+.version-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 16px; background: #1b1b1b; color: #fff; font: 400 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.version-bar ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.version-bar a { display: inline-block; min-height: 32px; padding: 5px 14px; color: #fff; background: transparent; border: 1px solid #fff; border-radius: 3px; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.version-bar a[aria-current="true"] { background: #fff; color: #1b1b1b; font-weight: 700; }
+.version-bar a:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+.version-bar a:hover { text-decoration: underline; }
+.version-bar-label { font-weight: 700; }
+.version-bar-note { margin-left: auto; font-size: 13px; color: #e0e0e0; }
+@media (max-width: 480px) { .version-bar-note { display: none; } } /* the bar's own label already says "Preview only" to assistive technology */

@@ -1,0 +1,67 @@
+/* Version 3, MIX. The Plain layout and clarity (same structure, big text, strong buttons, no animation) wearing some of Grow's
+   identity: the green and chalk palette, Baskervville headings, Spectral text, and a small leaf touch with the values words. */
+@import "./plain.css";
+@font-face { font-family: "Baskervville"; src: url("@fontsource/baskervville/files/baskervville-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+:root { --ink: #1c3328; --paper: #faf7f0; --link: #1f4d36; --rule: #233d32; --band: #e4e6d5; --muted: #2b4437; --green: #536f59; --evergreen: #233d32; --eucalyptus: #e4e6d5; --head: "Baskervville", Georgia, "Times New Roman", serif; --text: "Spectral", Georgia, "Times New Roman", serif; }
+body { font-family: var(--text); background: var(--paper); color: var(--ink); }
+h1, h2, h3, .brand { font-family: var(--head); font-weight: 400; letter-spacing: -0.005em; }
+h1 { font-size: 2.9rem; line-height: 1.18; }
+h2 { border-bottom: 1px solid var(--green); }
+h3 { font-size: 1.45rem; }
+.lede { font-style: italic; }
+a { color: var(--link); }
+a:hover { color: #14301f; }
+.preview-bar { background: #3d5a47; color: #faf7f0; border-bottom: 0; }
+.draft, .fact-flag { border-color: #8a6d00; }
+
+/* a dark green header and footer carry the identity */
+header.site { background: var(--evergreen); color: #faf7f0; border-bottom: 0; }
+.brand { color: #faf7f0; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.8rem; }
+.brand-mark { width: 1.7rem; height: 1.7rem; color: #cfdcb4; flex: none; }
+nav a { color: #faf7f0; font-family: var(--text); font-weight: 500; }
+nav a[aria-current="page"] { color: #fff; text-decoration-color: #cfdcb4; }
+nav a:hover { color: #fff; }
+nav a:focus-visible, .brand:focus-visible { outline-color: #ffd54a; }
+footer.site { background: var(--evergreen); color: #faf7f0; border-top: 0; margin-top: 2.5rem; }
+footer.site a { color: #faf7f0; }
+footer.site .foot-h { font-family: var(--text); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #e4e6d5; }
+footer.site .legal { border-top-color: rgba(250, 247, 240, 0.35); }
+footer.site :focus-visible { outline-color: #ffd54a; }
+.fact-flag, .draft { font-family: system-ui, Arial, sans-serif; }
+
+/* boxes and buttons in the Grow green */
+.quick, .business, .vacancy, .empty-state, .to-supply { border-width: 1px; border-color: var(--green); background: #fff; }
+.quick { background: var(--band); }
+.button--quiet { background: transparent; color: var(--evergreen); }
+.plate { border-top: 1px solid var(--green); }
+.plate-no { font-family: var(--head); font-style: italic; font-size: 2rem; color: var(--green); line-height: 1.2; }
+.button, .btn, form.enquiry button { background: var(--evergreen); border-color: var(--evergreen); color: #faf7f0; font-family: var(--text); font-weight: 500; letter-spacing: 0.02em; }
+.button:hover, .btn:hover, form.enquiry button:hover { background: #14301f; border-color: #14301f; color: #fff; }
+.btn--ghost { background: transparent; color: var(--evergreen); }
+.band { background: var(--band); border-block: 0; }
+form.enquiry input, form.enquiry select, form.enquiry textarea { font-family: var(--text); border-color: var(--evergreen); background: #fff; }
+.nudge, [data-enquiry-result]:not(:empty) { border-color: var(--green); background: #fff; }
+.portrait { background: var(--band); border-color: var(--green); border-radius: 999px 999px 0 0; }
+
+/* the small leaf touch: a sprig beside the opening words, and the values words as leaf-shaped labels (all static) */
+.sprig-touch { margin: 0.4rem 0 0; max-width: 18rem; }
+.sprig-touch .sprig { display: block; width: 100%; height: auto; --ink: var(--green); --ink-2: var(--green); --wash: #e4e6d5; }
+.plant .stem { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.plant .stem.twig { stroke-width: 1.1; }
+.plant .hatch { fill: none; stroke: var(--ink-2); stroke-width: 0.55; }
+.plant .lo { fill: var(--wash); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.plant .lv, .plant .lh { fill: none; stroke: var(--ink-2); stroke-width: 0.6; stroke-linecap: round; }
+.values--leaves .leaf-words { gap: 0.55rem 0.7rem; }
+.values--leaves .leaf-words li { background: var(--band); color: var(--evergreen); border: 1px solid var(--green); border-radius: 0 1.4em 0 1.4em; padding: 0.4rem 1rem 0.4rem 0.9rem; font-style: italic; font-size: 1.125rem; line-height: 1.4; }
+.values--leaves .leaf-words li:nth-child(even) { border-radius: 1.4em 0 1.4em 0; padding: 0.4rem 0.9rem 0.4rem 1rem; }
+
+@media (max-width: 40rem) {
+  html { font-size: 100%; } /* Spectral reads larger than Georgia at the same size, so 18px body text here matches Plain's 20px */
+  h1 { font-size: 2.3rem; }
+  .brand { font-size: 1.5rem; }
+  .sprig-touch { max-width: 5.5rem; margin-top: 0; }
+  nav a { font-size: 1rem; }
+  .lede { margin-bottom: 0; }
+}

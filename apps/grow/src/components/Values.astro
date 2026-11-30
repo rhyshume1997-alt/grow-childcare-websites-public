@@ -1,0 +1,17 @@
+---
+// The values wording (PROPOSED, from the owner's design notes; not client approved). Plain lists, flagged as proposed.
+// Safety, professionalism and experience read as claims, so the note says they need checking before anything is published.
+import { SERVICES, SHARED_VALUES } from '../data/services.mjs';
+interface Props { level?: 'h2' | 'h3'; leaves?: boolean }
+const { level = 'h2', leaves = false } = Astro.props;
+const Heading = level;
+const Sub = level === 'h2' ? 'h3' : 'h4';
+---
+<div class={`values${leaves ? ' values--leaves' : ''}`} data-values>
+  <Heading>What we care about</Heading>
+  <p><span class="draft">Proposed wording</span> These words are a proposal. Registration, qualifications, insurance and professional claims need checking before anything is published.</p>
+  <dl class="value-list">
+    <div><dt>Across Grow Childcare</dt><dd>{leaves ? <ul class="leaf-words">{SHARED_VALUES.map((w) => <li>{w}</li>)}</ul> : SHARED_VALUES.join(', ')}</dd></div>
+    {SERVICES.map((s) => <div><dt>{s.name}</dt><dd>{leaves ? <ul class="leaf-words">{(s.values ?? []).map((w) => <li>{w}</li>)}</ul> : (s.values ?? []).join(', ')}</dd></div>)}
+  </dl>
+</div>

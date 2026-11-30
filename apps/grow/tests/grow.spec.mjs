@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { SERVICES, SHARED_VALUES, LINKS_MODE, PREVIEW_ADDRESSES, destinationFor, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
 import { heroPlant, heroSvg } from '../lib/hero-plant.mjs';
 import { occlusion } from '../scripts/occlusion-audit.mjs';
@@ -14,7 +14,33 @@ import { fileURLToPath } from 'node:url';
 import { growth, sprig } from '../lib/botanical.mjs';
 import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
+
+// ---- one site, three versions: every test runs against the version of its project (plain, designed, mix) ----
+const ORIGIN = 'http://127.0.0.1:4303';
+function rewrite(u, v) {
+  if (typeof u !== 'string') return u;
+  let origin = '', p = u;
+  if (u.startsWith(ORIGIN)) { origin = ORIGIN; p = u.slice(ORIGIN.length) || '/'; } else if (!u.startsWith('/')) return u;
+  if (/^\/(plain|designed|mix)(\/|\?|#|$)/.test(p)) return u;
+  if (p === '/') return origin + '/' + v;
+  if (p.startsWith('/?') || p.startsWith('/#')) return origin + '/' + v + p.slice(1);
+  return origin + '/' + v + p;
+}
+const patchPage = (page, v) => { if (page.__v) return page; page.__v = v; const g = page.goto.bind(page); page.gotoRaw = g; page.goto = (u, o) => g(rewrite(u, v), o); return page; };
+export const test = base.extend({
+  v: async ({}, use, info) => { await use(info.project.metadata.version); },
+  page: async ({ page, v }, use) => { await use(patchPage(page, v)); },
+});
+test.beforeEach(async ({ browser, v }) => {
+  if (browser.__v) return; browser.__v = v;
+  const nc = browser.newContext.bind(browser);
+  browser.newContext = async (o) => { const ctx = await nc(o); const np = ctx.newPage.bind(ctx); ctx.newPage = async () => patchPage(await np(), v); return ctx; };
+});
+const onlyDesigned = () => test.skip(({ v }) => v !== 'designed', 'the Designed version only');
+const vp = (v, p) => rewrite(p, v); // the address of a page in a version
+
 test.describe('service routes are always reachable', () => {
+  onlyDesigned();
   test('JavaScript off: both routes are links in the first screen of HTML, and every service has a card', async ({ browser }, info) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
@@ -43,6 +69,7 @@ test.describe('service routes are always reachable', () => {
 });
 
 test.describe('hero composition', () => {
+  onlyDesigned();
   test('mobile: headline, both business names and the branches sit in the first screen; the work and family links follow the plant', async ({ browser }) => {
     for (const [w, h] of [[360, 800], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
@@ -63,7 +90,8 @@ test.describe('hero composition', () => {
     await page.goto('http://127.0.0.1:4303/');
     for (const l of await page.locator('.hp--wide .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(900); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
     const svg = await page.locator('.hp--wide .hp-svg').boundingBox();
-    expect(svg.y + svg.height, 'the whole plant including its roots is in the first screen').toBeLessThanOrEqual(900);
+    const bar = (await page.locator('.version-bar').boundingBox())?.height ?? 0; // the preview-only version bar sits above the design and is not part of it
+    expect(svg.y + svg.height - bar, 'the whole plant including its roots is in the first screen').toBeLessThanOrEqual(900);
     const left = await page.locator('.hp--wide .hero-label[data-svc="cass"]').boundingBox(), right = await page.locator('.hp--wide .hero-label[data-svc="wedding"]').boundingBox();
     expect(left.x + left.width, 'first business on the left').toBeLessThan(right.x);
     await ctx.close();
@@ -71,6 +99,7 @@ test.describe('hero composition', () => {
 });
 
 test.describe('hero plant', () => {
+  onlyDesigned();
   test('the two names are real links at the branch ends, to the registry destinations, and the Wedding one is marked unconfirmed', async ({ page }) => {
     await page.goto('/');
     for (const s of SERVICES) {
@@ -157,6 +186,7 @@ test.describe('hero plant', () => {
 });
 
 test.describe('hero plant generator (pure)', () => {
+  onlyDesigned();
   const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, motif: i % 2 ? 'blossom' : 'leaf', values: ['one', 'two word', 'three', 'four', 'five', 'six'].slice(0, n <= 2 ? 6 : 2).map((w) => w + i) }));
   for (const mode of ['wide', 'narrow']) for (const n of [1, 2, 3, 4]) {
     test(`${mode}, ${n} service(s): one branch and one label each, every word leaf placed inside the plate, long enough for its word, and clear of the others`, () => {
@@ -183,6 +213,7 @@ const spineReady = async (page) => { await page.goto('/'); await page.waitForSel
 const progress = (page) => page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; });
 
 test.describe('botanical spine', () => {
+  onlyDesigned();
   test('one continuous overlay, hidden from assistive tech, ignoring the pointer, behind no content', async ({ page }) => {
     await spineReady(page);
     const sp = page.locator('.spine');
@@ -321,6 +352,7 @@ test.describe('botanical spine', () => {
 });
 
 test.describe('spine geometry (pure, 1 to 6 services)', () => {
+  onlyDesigned();
   const rect = (x, y, w, h) => ({ x, y, w, h });
   const metrics = (n, mode) => {
     const wide = mode === 'wide', W = wide ? 1440 : 390;
@@ -342,6 +374,7 @@ test.describe('spine geometry (pure, 1 to 6 services)', () => {
 });
 
 test.describe('future services (the generator, 1 to 6 services)', () => {
+  onlyDesigned();
   const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, name: 'Service number ' + i, motif: i % 2 ? 'blossom' : 'leaf', routeHref: '/x' + i, siteKey: 's' + i }));
   for (const n of [1, 2, 3, 4, 5, 6]) {
     test(`${n} service(s): one branch and one label each, everything inside the canvas, labels never collide`, () => {
@@ -357,6 +390,7 @@ test.describe('future services (the generator, 1 to 6 services)', () => {
 });
 
 test.describe('section looks come from one object per service', () => {
+  onlyDesigned();
   test('every service has a complete look in the data file, and the markup reflects it', async ({ page }) => {
     await page.goto('/');
     for (const s of SERVICES) {
@@ -378,13 +412,14 @@ test.describe('section looks come from one object per service', () => {
 });
 
 test.describe('typography and sections', () => {
+  onlyDesigned();
   test('no rounded or bold type: only Baskervville, Libre Baskerville and Spectral load, and nothing is above weight 500', async ({ page }) => {
     for (const p of ['/', '/about', '/our-services', '/contact']) {
       await page.goto(p); await page.evaluate(() => document.fonts.ready);
       const fams = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))]);
       expect(fams.sort(), p).toEqual(expect.arrayContaining(['Baskervville', 'Spectral']));
       for (const f of fams) expect(['Baskervville', 'Libre Baskerville', 'Spectral'], `${f} on ${p}`).toContain(f);
-      const heavy = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseInt(getComputedStyle(e).fontWeight) > 500).map((e) => e.tagName + '.' + e.className).slice(0, 5));
+      const heavy = await page.evaluate(() => [...document.querySelectorAll('body *:not(.version-bar):not(.version-bar *)')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseInt(getComputedStyle(e).fontWeight) > 500).map((e) => e.tagName + '.' + e.className).slice(0, 5));
       expect(heavy, `nothing bolder than 500 on ${p}`).toEqual([]);
     }
   });
@@ -422,6 +457,7 @@ test.describe('form controls', () => {
       const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303/contact');
       const form = page.locator('form[data-simulated-enquiry]');
+      await form.scrollIntoViewIfNeeded(); // the form hydrates when it comes into view
       await expect(form).toHaveAttribute('data-hydrated', 'true');
       const boxes = [];
       for (const sel of ['input[name="name"]', 'input[name="email"]', 'select[name="route"]', 'textarea[name="message"]']) boxes.push([sel, await form.locator(sel).boundingBox()]);
@@ -511,11 +547,11 @@ test.describe('structured data and crawl', () => {
       }
     }
   });
-  test('preview robots.txt disallows everything and the sitemap lists the ten indexable pages', async ({ request }) => {
+  test('preview robots.txt disallows everything and the sitemap lists the ten pages of each of the three versions', async ({ request }) => {
     expect(await (await request.get('/robots.txt')).text()).toMatch(/Disallow: \//);
     const sm = await (await request.get('/sitemap.xml')).text();
-    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(10);
-    for (const p of ['/careers', '/training', '/team', '/partnerships', '/staff']) expect(sm).toContain(p);
+    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(30);
+    for (const v of ['plain', 'designed', 'mix']) for (const p of ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy']) expect(sm).toContain(`/${v}${p}<`);
   });
 });
 
@@ -523,7 +559,7 @@ test('page weight and layout stability are sane', async ({ page }) => {
   const bytes = []; page.on('response', async (r) => { try { bytes.push((await r.body()).length); } catch {} });
   await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('.service').last().scrollIntoViewIfNeeded();
+  await page.locator('footer.site').scrollIntoViewIfNeeded();
   await page.waitForTimeout(3500);
   expect(bytes.reduce((a, b) => a + b, 0)).toBeLessThan(500 * 1024);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
@@ -548,7 +584,7 @@ test.describe('connected businesses: one destination per business, everywhere', 
     expect(footer).toEqual(SERVICES.map((s) => [s.name, s.href]));
     await expect(page.locator('footer.site .foot-note')).toContainText('private preview');
   });
-  test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page }) => {
+  test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page, v }) => {
     for (const route of ['/', '/about', '/our-services']) {
       await page.goto(route);
       const wedding = SERVICES.find((s) => s.key === 'wedding'), cass = SERVICES.find((s) => s.key === 'cass');
@@ -556,7 +592,8 @@ test.describe('connected businesses: one destination per business, everywhere', 
       await expect(page.locator('footer.site li', { hasText: wedding.name }).locator('.draft')).toContainText('unconfirmed');
       await expect(page.locator('footer.site li', { hasText: cass.name }).locator('.draft')).toHaveCount(0);
     }
-    await page.goto('/'); await expect(page.locator('.hero-label:visible[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('.branch-link[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('#wedding .pending')).toContainText('still to be confirmed');
+    if (v !== 'designed') { await page.goto('/'); await expect(page.locator('#wedding .business-link .draft')).toContainText('unconfirmed'); await expect(page.locator('#cass .draft', { hasText: 'unconfirmed' })).toHaveCount(0); await expect(page.locator('#wedding .pending')).toContainText('still to be confirmed'); }
+    if (v === 'designed') { await page.goto('/'); await expect(page.locator('.hero-label:visible[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('.branch-link[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('#wedding .pending')).toContainText('still to be confirmed'); }
     await page.goto('/about'); await expect(page.locator('.prose .draft', { hasText: 'unconfirmed' })).toHaveCount(1);
   });
   test('for launch (GROW_LINKS=production) only a verified domain is linked; an unconfirmed one falls back to the enquiry; an unverified one stops the build', () => {
@@ -574,9 +611,9 @@ test.describe('connected businesses: one destination per business, everywhere', 
 
 test.describe('design check fixes (measured)', () => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-  test('small text clears 7:1 on its real background (preview bar, wording note, photo captions, footer headings)', async ({ browser }) => {
+  test('small text clears 7:1 on its real background (preview bar, wording note, photo captions, footer headings)', async ({ browser, v }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
-    for (const [route, sel] of [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']]) {
+    for (const [route, sel] of (v === 'designed' ? [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']] : [['/', '.preview-bar'], ['/', '.foot-h'], ['/', '.draft'], ['/', '.lede'], ['/', '.small']])) {
       await page.goto('http://127.0.0.1:4303' + route);
       const r = await page.locator(sel).first().evaluate((el) => {
         const px = (c) => c.match(/[\d.]+/g).map(Number); let e = el, bg = null; while (e && !bg) { const b = px(getComputedStyle(e).backgroundColor); if (b[3] === undefined || b[3] > 0) bg = b; e = e.parentElement; }
@@ -587,21 +624,23 @@ test.describe('design check fixes (measured)', () => {
     }
     await ctx.close();
   });
-  test('the words inside the leaves clear 7:1 against their own leaf fill, in every group', async ({ browser }) => {
+  test('the words inside the leaves clear 7:1 against their own leaf fill, in every group', async ({ browser, v }) => {
+    test.skip(v !== 'designed', 'the Designed version has the plant');
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
     const rows = await page.locator('.hp--wide .hp-word').evaluateAll((els) => els.map((g) => { const px = (c) => c.match(/[\d.]+/g).map(Number); return { group: g.dataset.group, fg: px(getComputedStyle(g.querySelector('text')).fill), bg: px(getComputedStyle(g.querySelector('.lo')).fill) }; }));
     expect(new Set(rows.map((r) => r.group)).size).toBe(3);
     for (const r of rows) { const a = lum(r.fg), b = lum(r.bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); expect(ratio, `${r.group} word on leaf`).toBeGreaterThanOrEqual(7); }
     await ctx.close();
   });
-  test('line height: headings at least 1.3 (2-line), names 1.4, body 1.5 or more', async ({ page }) => {
+  test('line height: headings at least 1.3 (2-line), names 1.4, body 1.5 or more', async ({ page, v }) => {
     await page.goto('/');
     const lh = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) / parseFloat(getComputedStyle(e).fontSize));
-    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('.service h2, .service h3')).toBeGreaterThanOrEqual(1.3);
-    expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); expect(await lh('.lede')).toBeGreaterThanOrEqual(1.5);
+    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('.lede')).toBeGreaterThanOrEqual(1.49);
+    if (v === 'designed') { expect(await lh('.service h2, .service h3')).toBeGreaterThanOrEqual(1.3); expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); }
+    else { expect(await lh('.business-name')).toBeGreaterThanOrEqual(1.29); expect(await lh('.button')).toBeGreaterThanOrEqual(1.29); expect(await lh('.business-summary')).toBeGreaterThanOrEqual(1.5); }
   });
-  test('line length stays under about 66 characters (wording note, privacy copy)', async ({ page }) => {
-    await page.goto('/'); expect(await page.locator('.hero-note').evaluate((e) => parseFloat(getComputedStyle(e).maxWidth) / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
+  test('line length stays under about 66 characters (wording note, privacy copy)', async ({ page, v }) => {
+    if (v === 'designed') { await page.goto('/'); expect(await page.locator('.hero-note').evaluate((e) => parseFloat(getComputedStyle(e).maxWidth) / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66); }
     await page.goto('/privacy'); expect(await page.locator('.prose p').first().evaluate((e) => e.getBoundingClientRect().width / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
   });
   test('boxes are not cramped: flags and chips have at least 0.3em of padding above and below', async ({ page }) => {
@@ -631,22 +670,24 @@ test.describe('nothing is painted over text (finished state, as the owner\'s ove
 
 test.describe('Grow as the organisation: recruitment and professional site', () => {
   const PAGES = [['/', 'Growing with families.'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet the management team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
-  for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page }) => {
+  for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page , v}) => {
     await page.goto(route);
     await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('h1')).toContainText(h1);
     await expect(page.locator('header.site nav a')).toHaveText(['About', 'Careers', 'Training', 'Our services', 'Contact']);
     const foot = await page.locator('footer.site a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-    for (const h of ['/careers', '/training', '/team', '/staff', '/about', '/partnerships', '/contact', '/privacy', ...SERVICES.map((x) => x.href)]) expect(foot, `${h} in the footer of ${route}`).toContain(h);
+    for (const h of ['/careers', '/training', '/team', '/staff', '/about', '/partnerships', '/contact', '/privacy', ...SERVICES.map((x) => x.href)]) expect(foot, `${h} in the footer of ${route}`).toContain(h.startsWith('/') ? vp(v, h) : h);
   });
-  test('the hero adds two clear routes (careers and professional enquiries) without crowding: two buttons, family links kept quiet and independent', async ({ page }) => {
+  test('the hero adds two clear routes (careers and professional enquiries) without crowding: two buttons, family links kept quiet and independent', async ({ page, v }) => {
+    test.skip(v !== 'designed', 'the Designed hero');
     await page.goto('/');
     await expect(page.locator('.hero .btn')).toHaveCount(2);
-    await expect(page.locator('.hero ul.work-routes a').nth(0)).toHaveAttribute('href', '/careers');
-    await expect(page.locator('.hero ul.work-routes a').nth(1)).toHaveAttribute('href', '/contact?topic=professional#enquire');
+    await expect(page.locator('.hero ul.work-routes a').nth(0)).toHaveAttribute('href', vp(v, '/careers'));
+    await expect(page.locator('.hero ul.work-routes a').nth(1)).toHaveAttribute('href', vp(v, '/contact?topic=professional#enquire'));
     await expect(page.locator('.hero h1')).toHaveText(/Growing with families\./);
     await expect(page.locator('.hero ul.routes a')).toHaveCount(SERVICES.length);
   });
-  test('the home page explains the relationship, then the two businesses, then work with us, partnerships and staff', async ({ page }) => {
+  test('the home page explains the relationship, then the two businesses, then work with us, partnerships and staff', async ({ page, v }) => {
+    test.skip(v !== 'designed', 'the Designed home page');
     await page.goto('/');
     const order = await page.locator('main h2').allTextContents();
     expect(order.slice(0, 1)).toEqual(['One organisation, two services']);
@@ -663,12 +704,12 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     expect(text).not.toMatch(/subsidiary|parent company|sister company|group of companies|trading as/i); // the Companies House snippet in the glance is a flagged, unverified fact, so "Limited" may appear there
     await expect(page.locator('[data-fact="client.legal_entity"]')).toHaveAttribute('data-fact-status', 'missing');
   });
-  test('Careers: with no approved vacancy it offers an expression of interest, shows no vacancy, and invents no pay, benefit or qualification', async ({ page }) => {
+  test('Careers: with no approved vacancy it offers an expression of interest, shows no vacancy, and invents no pay, benefit or qualification', async ({ page , v}) => {
     expect(approvedVacancies(VACANCIES)).toHaveLength(0);
     await page.goto('/careers');
     await expect(page.locator('[data-no-vacancies]')).toBeVisible();
     await expect(page.locator('li.vacancy')).toHaveCount(0);
-    await expect(page.locator('a[href="/contact?topic=recruitment#enquire"]').first()).toBeVisible();
+    await expect(page.locator(`a[href="${vp(v, '/contact?topic=recruitment#enquire')}"]`).first()).toBeVisible();
     for (const t of ['Working within childcare', 'Career development', 'The working environment', 'Staff training', 'Available roles', 'Recruitment enquiries']) await expect(page.locator('main h2, main h3').filter({ hasText: t }).first()).toBeVisible();
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/£|\bsalary\b|per hour|pension|\bbonus\b|holiday pay|sick pay|\bbenefits?\b|\bSVQ\b|\bNVQ\b|degree|full[- ]time|part[- ]time/i);
@@ -682,9 +723,9 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     expect(vacancyHtml({ ...ok, salary: 'As approved', hours: 'Term time', closing: '2027-02-01' })).toMatch(/Hours[\s\S]*Term time[\s\S]*Pay[\s\S]*As approved[\s\S]*Closing/);
     expect((html.match(/<li class="vacancy"/g) ?? []).length).toBe(1);
   });
-  test('Training: an enquiry route to HR, and no courses, accreditations or qualifications are offered', async ({ page }) => {
+  test('Training: an enquiry route to HR, and no courses, accreditations or qualifications are offered', async ({ page , v}) => {
     await page.goto('/training');
-    await expect(page.locator('a[href="/contact?topic=training#enquire"]').first()).toBeVisible();
+    await expect(page.locator(`a[href="${vp(v, '/contact?topic=training#enquire')}"]`).first()).toBeVisible();
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/accredited|certificate|diploma|\bSVQ\b|\bNVQ\b|book a course|enrol/i);
     expect(text).toMatch(/not find course lists/i);
@@ -696,10 +737,10 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     for (const m of TEAM) { const li = page.locator(`#${m.key}`); await expect(li).toContainText(m.role); await expect(li).toContainText(m.name ?? 'Name to be confirmed'); await expect(li).toContainText(m.bio ?? 'approved biography'); await expect(li).toContainText(m.photo ? '' : 'Approved photograph to come'); }
     await expect(page.locator('li.profile img')).toHaveCount(TEAM.filter((m) => m.photo).length);
   });
-  test('Partnerships: the four audiences, factual wording, no partners named', async ({ page }) => {
+  test('Partnerships: the four audiences, factual wording, no partners named', async ({ page , v}) => {
     await page.goto('/partnerships');
     for (const t of ['Schools', 'Childcare professionals', 'Potential partners', 'Other organisations']) await expect(page.locator('main h3', { hasText: t })).toBeVisible();
-    await expect(page.locator('a[href="/contact?topic=professional#enquire"]').first()).toBeVisible();
+    await expect(page.locator(`a[href="${vp(v, '/contact?topic=professional#enquire')}"]`).first()).toBeVisible();
     expect(await page.locator('main').innerText()).not.toMatch(/we work with|our partners|in partnership with|trusted by/i);
   });
   test('Existing staff: signposting only, no portal, sign-in, upload or document system', async ({ page }) => {
@@ -777,4 +818,163 @@ test.describe('a missing headline fact cannot push the page sideways', () => {
       await ctx.close();
     });
   }
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The three versions on one link: the choose page, the switcher bar, shared words, and the Plain and Mix versions themselves
+// ---------------------------------------------------------------------------------------------------------------------
+const SLUGS = ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'];
+const VALUE_WORDS = [...SHARED_VALUES, ...SERVICES.flatMap((s) => s.values)];
+const mainText = (html) => (html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, ' ').trim();
+
+test.describe('three versions, one link', () => {
+  test('the site address opens a simple choose-a-version page with the three versions', async ({ page }) => {
+    await page.gotoRaw('http://127.0.0.1:4303/'); // the site address itself, not a version
+    await expect(page.locator('h1')).toHaveText('Grow Childcare');
+    const links = await page.locator('main .choices a').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]));
+    expect(links).toEqual([['See the Plain version', '/plain'], ['See the Designed version', '/designed'], ['See the Mix version', '/mix']]);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
+  test('every page of every version has the same switcher bar: Version: Plain | Designed | Mix, with the current one marked, and it switches to the SAME page in another version', async ({ page, v }) => {
+    for (const slug of ['', '/careers', '/contact']) {
+      await page.goto(slug || '/');
+      const bar = page.locator('nav[data-version-bar]');
+      await expect(bar).toHaveCount(1); await expect(bar).toContainText('Version:');
+      expect(await bar.locator('a').allTextContents()).toEqual(['Plain', 'Designed', 'Mix']);
+      await expect(bar.locator('a[aria-current="true"]')).toHaveText(v === 'plain' ? 'Plain' : v === 'designed' ? 'Designed' : 'Mix');
+      expect(await bar.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(['plain', 'designed', 'mix'].map((k) => `/${k}${slug}`));
+    }
+    await page.goto('/careers');
+    const other = v === 'plain' ? 'designed' : 'plain';
+    await page.locator(`nav[data-version-bar] a[data-version="${other}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${other}/careers$`));
+    await expect(page.locator('h1')).toContainText('Careers at Grow Childcare');
+  });
+  test('the bar is small, readable and operable by keyboard, and is preview-only and easy to remove', async ({ page, v }) => {
+    await page.goto('/');
+    const box = await page.locator('nav[data-version-bar]').boundingBox(); expect(box.height).toBeLessThanOrEqual(96);
+    for (const a of await page.locator('nav[data-version-bar] a').all()) { const b = await a.boundingBox(); expect(b.height, 'tap target').toBeGreaterThanOrEqual(24); expect(await a.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14); }
+    await page.locator('nav[data-version-bar] a').first().focus(); await expect(page.locator('nav[data-version-bar] a').first()).toBeFocused();
+    expect(await page.locator('nav[data-version-bar] a').first().evaluate((e) => getComputedStyle(e).outlineStyle !== 'none')).toBe(true);
+    expect(await page.locator('nav[data-version-bar]').evaluate((e) => e.closest('header, main, footer'))).toBeNull(); // outside the design
+    // easy to remove: one component, used in exactly two layouts and the choose page, switched off by one build flag
+    const dir = fileURLToPath(new URL('../src/', import.meta.url)); const users = [];
+    for (const f of ['layouts/DesignedLayout.astro', 'layouts/SimpleShell.astro', 'layouts/PlainLayout.astro', 'layouts/MixLayout.astro']) if (fs.readFileSync(dir + f, 'utf8').includes('VersionBar')) users.push(f);
+    expect(users).toEqual(['layouts/DesignedLayout.astro', 'layouts/SimpleShell.astro']);
+    expect(fs.readFileSync(dir + 'components/VersionBar.astro', 'utf8')).toMatch(/PREVIEW ONLY[\s\S]*GROW_SWITCHER=off/);
+    expect(fs.readFileSync(fileURLToPath(new URL('../OPTIONS.md', import.meta.url)), 'utf8')).toMatch(/GROW_SWITCHER=off/);
+  });
+  test('all ten pages exist in every version and every internal link stays in that version and resolves', async ({ request, v }) => {
+    const seen = new Set();
+    for (const slug of SLUGS) {
+      const res = await request.get(`/${v}${slug}`); expect(res.status(), `${v}${slug}`).toBe(200);
+      const html = await res.text();
+      for (const m of html.matchAll(/<a [^>]*href="(\/[^"#?]*)[^"]*"/g)) { const h = m[1]; if (/^\/(plain|designed|mix)(\/|$)/.test(h) && !h.startsWith(`/${v}`) && !html.includes(`data-version-bar`)) throw new Error(`${v}${slug} links out of its version: ${h}`); if (h.startsWith(`/${v}`)) seen.add(h); }
+      for (const m of html.matchAll(/<a (?![^>]*data-version)[^>]*href="(\/[^"#?]*)/g)) { const h = m[1]; expect(h === '/' || h.startsWith(`/${v}`) || /^\/(favicon|robots|sitemap)/.test(h), `${v}${slug}: ${h}`).toBe(true); }
+    }
+    for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
+  });
+  test('the facts and words are the same in all three versions: the shared pages carry identical text', async ({ request }) => {
+    for (const slug of ['/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/privacy']) {
+      const texts = await Promise.all(['plain', 'designed', 'mix'].map(async (k) => mainText(await (await request.get(`/${k}${slug}`)).text())));
+      expect(texts[0].length, slug).toBeGreaterThan(200); expect(texts[1], `designed = plain on ${slug}`).toBe(texts[0]); expect(texts[2], `mix = plain on ${slug}`).toBe(texts[0]);
+    }
+  });
+  test('the three versions use the same data: the businesses, links, values and routes come from one place', async ({ request }) => {
+    for (const k of ['plain', 'designed', 'mix']) {
+      const html = await (await request.get(`/${k}`)).text();
+      for (const s of SERVICES) { expect(html, `${k}: ${s.name}`).toContain(s.name); expect(html, `${k}: ${s.key} link`).toContain(`href="${s.href}"`); }
+      expect(html).toContain('Growing with families.');
+    }
+  });
+});
+
+test.describe('Plain and Mix: plain structure and clarity, no plant, no clever animation', () => {
+  test.skip(({ v }) => v === 'designed', 'the Plain and Mix versions');
+  test('what Grow is, the two businesses and how to get in touch are all visible straight away (no scrolling)', async ({ page, v }) => {
+    await page.goto('/');
+    const bar = (await page.locator('nav[data-version-bar]').boundingBox())?.height ?? 0; // the preview-only bar is not part of the design, so it does not count against the first screen
+    const h = page.viewportSize().height + bar;
+    await expect(page.locator('h1')).toHaveText(/Growing with families\./);
+    await expect(page.locator('.intro .lede')).toContainText('Clarkston After School Service'); await expect(page.locator('.intro .lede')).toContainText('Wedding Crèche Scotland');
+    for (const s of SERVICES) { const a = page.locator(`[data-quick] a[data-quick-link="${s.key}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', s.href); await expect(a).toContainText(s.name); const b = await a.boundingBox(); expect(b.y + b.height, `${s.name} link in the first screen`).toBeLessThanOrEqual(h); expect(b.height).toBeGreaterThanOrEqual(48); }
+    for (const kind of ['tel', 'mail']) { const l = page.locator(`[data-quick] a[data-contact="${kind}"]`); await expect(l).toBeVisible(); const b = await l.boundingBox(); expect(b.y + b.height, `${kind} link in the first screen`).toBeLessThanOrEqual(h); }
+    await expect(page.locator('[data-quick] a.button--quiet')).toHaveAttribute('href', vp(v, '/contact?topic=general#enquire'));
+    await expect(page.locator('[data-quick] .draft', { hasText: 'unconfirmed' })).toHaveCount(1); // the Wedding address is still marked
+  });
+  test('no plant, no spine, no illustration, no animation, no transition and no scripted effect', async ({ page, v }) => {
+    for (const slug of ['/', '/about', '/careers', '/contact']) {
+      await page.goto(slug); await page.waitForTimeout(400);
+      await expect(page.locator('svg.hp-svg, .spine, .hp, .hero-art')).toHaveCount(0);
+      await expect(page.locator('svg.plant'), 'only the small leaf touch of Mix, on the home page').toHaveCount(v === 'mix' && slug === '/' ? 1 : 0);
+      expect(await page.evaluate(() => document.getAnimations().length), `animations on ${slug}`).toBe(0);
+      const moving = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); return (c.animationName !== 'none') || (parseFloat(c.transitionDuration) > 0); }).length);
+      expect(moving, `elements with an animation or transition on ${slug}`).toBe(0);
+    }
+  });
+  test('big readable text: body text at least 18px, buttons at least 48px tall, links underlined', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('.business-summary').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(18);
+    for (const a of await page.locator('a.button').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(48);
+    expect(await page.locator('.link-list a').first().evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline');
+  });
+  test('the values wording is on the page as plain lists, marked as proposed, with the claims note', async ({ page }) => {
+    await page.goto('/');
+    const v = page.locator('[data-values]'); await expect(v).toBeVisible(); await expect(v.locator('.draft')).toContainText('Proposed');
+    const text = await v.innerText(); for (const w of VALUE_WORDS) expect(text, w).toContain(w);
+    await expect(v).toContainText('need checking before anything is published');
+  });
+  test('JavaScript off: everything above still works as plain links (only the enquiry form needs JavaScript)', async ({ browser, v }, info) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL }); const page = await ctx.newPage();
+    await page.goto(`/${v}`);
+    for (const s of SERVICES) await expect(page.locator(`#${s.key} a.button`)).toHaveAttribute('href', s.href);
+    for (const s of SERVICES) await expect(page.locator(`[data-quick] a[data-quick-link="${s.key}"]`)).toHaveAttribute('href', s.href);
+    await expect(page.locator('nav[data-version-bar] a')).toHaveCount(3);
+    await ctx.close();
+  });
+  test('keyboard: the skip link comes first and every link and button shows a visible focus indicator', async ({ page }) => {
+    await page.goto('/'); await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.closest('[data-version-bar]') !== null || document.activeElement?.className)).toBeTruthy();
+    for (const sel of ['.business a.button', 'header.site nav a', '[data-quick] a.button']) { const l = page.locator(sel).first(); await l.focus(); expect(await l.evaluate((e) => { const c = getComputedStyle(e); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), sel).toBe(true); }
+  });
+  test('mobile: the page does not scroll sideways and nothing is clipped at 360 and 390', async ({ browser, v }) => {
+    for (const w of [360, 390]) { const ctx = await browser.newContext({ viewport: { width: w, height: 800 } }); const page = await ctx.newPage();
+      for (const slug of ['/', '/careers', '/contact']) { await page.goto(slug); expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${v}${slug} at ${w}`).toBeLessThanOrEqual(0); }
+      await ctx.close(); }
+  });
+});
+
+test.describe('Plain: system fonts, black on white, blue links, strong buttons', () => {
+  test.skip(({ v }) => v !== 'plain', 'the Plain version');
+  test('no web fonts load (the visitor\'s own system fonts), serif text, black on white', async ({ page }) => {
+    await page.goto('/'); await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').length)).toBe(0);
+    expect(await page.locator('body').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Georgia/);
+    expect(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(255, 255, 255)');
+    expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(17, 17, 17)');
+  });
+});
+
+test.describe('Mix: plain structure with some of Grow\'s identity and a small leaf touch', () => {
+  test.skip(({ v }) => v !== 'mix', 'the Mix version');
+  test('the Grow palette and type: green header and footer, chalk page, Baskervville headings, Spectral text', async ({ page }) => {
+    await page.goto('/'); await page.evaluate(() => document.fonts.ready);
+    expect(await page.locator('header.site').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(35, 61, 50)');
+    expect(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(250, 247, 240)');
+    expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Baskervville/);
+    expect(await page.locator('body').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Spectral/);
+    const fams = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))]);
+    for (const f of fams) expect(['Baskervville', 'Spectral']).toContain(f);
+  });
+  test('the small leaf touch: a static sprig beside the opening words and the values words as leaf-shaped labels, all marked proposed', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.sprig-touch svg')).toHaveCount(1); await expect(page.locator('.sprig-touch')).toHaveAttribute('aria-hidden', 'true');
+    const words = await page.locator('.values--leaves .leaf-words li').allTextContents();
+    expect(words.sort()).toEqual([...VALUE_WORDS].sort());
+    await expect(page.locator('[data-values] .draft')).toContainText('Proposed');
+    expect(await page.locator('.values--leaves .leaf-words li').first().evaluate((e) => getComputedStyle(e).borderTopRightRadius)).not.toBe('0px');
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
 });

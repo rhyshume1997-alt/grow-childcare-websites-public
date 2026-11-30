@@ -1,0 +1,17 @@
+---
+// PREVIEW ONLY. A small bar at the top of every page so a reviewer can flip between the three versions of the same page on one link.
+// Remove it at launch: build with GROW_SWITCHER=off (the bar and the choose-a-version page disappear), or delete this component and
+// its one use in each layout. See OPTIONS.md.
+import { VERSIONS, SWITCHER_ON, versionOfPath, swapVersion } from '../../lib/versions.mjs';
+import '../styles/switcher.css';
+const current = versionOfPath(Astro.url.pathname);
+---
+{SWITCHER_ON && (
+  <nav class="version-bar" aria-label="Version (preview only)" data-version-bar>
+    <span class="version-bar-label">Version:</span>
+    <ul>
+      {VERSIONS.map((v) => <li><a href={swapVersion(Astro.url.pathname, v.key)} aria-current={current === v.key ? 'true' : undefined} data-version={v.key}>{v.label}</a></li>)}
+    </ul>
+    <span class="version-bar-note">Preview only</span>
+  </nav>
+)}

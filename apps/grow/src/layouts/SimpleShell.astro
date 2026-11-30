@@ -1,0 +1,85 @@
+---
+// The page frame shared by the Plain and Mix versions: skip link, version bar, header, footer, SEO and the analytics events.
+// It carries no stylesheet: PlainLayout and MixLayout import their own and wrap this. No plant, no animation, no spine.
+import SeoHead from '@grow/seo/SeoHead.astro';
+import { getSite } from '@grow/config';
+import Fact from '../components/Fact.astro';
+import ContactLink from '../components/ContactLink.astro';
+import CrossLink from '../components/CrossLink.astro';
+import VersionBar from '../components/VersionBar.astro';
+import { SERVICES, LINKS_MODE } from '../data/services.mjs';
+import { SITE_KEY } from '../site.mjs';
+import { linker, versionOfPath, VERSIONS } from '../../lib/versions.mjs';
+interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[]; preload?: string[] }
+const { path, title, description, noindex = false, jsonLd = [], preload = [] } = Astro.props;
+const site = getSite(SITE_KEY);
+const L = linker(Astro);
+// Each version's pages get their own title and description (the same page appears in three versions, and the SEO check wants unique ones).
+const vLabel = VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label;
+const seoTitle = vLabel ? `${title} · ${vLabel}` : title;
+const seoDescription = vLabel ? `${description} [${vLabel}]` : description;
+const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
+const hereRel = (path.replace(/\/$/, '') || '/').replace(/^\/(plain|designed|mix)/, '') || '/';
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {preload.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <SeoHead siteKey={SITE_KEY} path={path} title={seoTitle} description={seoDescription} noindex={noindex} jsonLd={jsonLd} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <VersionBar />
+    <a class="skip" href="#main">Skip to content</a>
+    <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>
+    <header class="site"><div class="wrap">
+      <a class="brand" href={L('/')}><slot name="brand-mark" /><span class="brand-word">Grow</span> <span class="brand-sub">Childcare</span></a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href)} aria-current={hereRel === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
+    </div></header>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
+    <footer class="site"><div class="wrap">
+      <div class="foot-grid">
+        <section aria-labelledby="foot-about">
+          <h2 id="foot-about" class="foot-h">{site.name}</h2>
+          <p>Growing with families.</p>
+          <p class="small"><Fact path="grow.address" /></p>
+          <p class="small"><ContactLink path="grow.email" kind="mail" /></p>
+          <p class="small"><ContactLink path="grow.phone" kind="tel" /></p>
+        </section>
+        <section aria-labelledby="foot-work">
+          <h2 id="foot-work" class="foot-h">Work with us</h2>
+          <ul>
+            <li><a href={L('/careers')}>Careers</a></li>
+            <li><a href={L('/training')}>Training and development</a></li>
+            <li><a href={L('/team')}>Meet the management team</a></li>
+            <li><a href={L('/staff')}>For existing staff</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="foot-org">
+          <h2 id="foot-org" class="foot-h">The organisation</h2>
+          <ul>
+            <li><a href={L('/about')}>About Grow Childcare</a></li>
+            <li><a href={L('/partnerships')}>Professional partnerships</a></li>
+            <li><a href={L('/contact')}>Contact us</a></li>
+            <li><a href={L('/privacy')}>Privacy notice (draft placeholder)</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="foot-services">
+          <h2 id="foot-services" class="foot-h">Our services</h2>
+          <ul class="foot-biz">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
+          <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
+        </section>
+      </div>
+      <p class="small legal">Private prototype. Not for publication. Company details, registrations and policies are still to be confirmed.</p>
+    </div></footer>
+    <script>
+      import { track } from '@grow/analytics';
+      document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
+      document.querySelectorAll('a[data-contact="mail"]').forEach((a) => a.addEventListener('click', () => track('email_clicked', { site: 'grow' })));
+      document.querySelectorAll('a[data-contact="tel"]').forEach((a) => a.addEventListener('click', () => track('phone_clicked', { site: 'grow' })));
+    </script>
+  </body>
+</html>

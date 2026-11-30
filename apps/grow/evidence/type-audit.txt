@@ -1,9 +1,29 @@
-
+== type audit plain
 ## contrast (0)
-
 ## leading (0)
-
 ## measure (0)
-
+## padding (4)
+  pad 0.0/0.0px at 18px p.small.quick-more "Working with us: careers · professio"
+  pad 0.0/0.0px at 18px p.pending "Their production website address is "
+  pad 0.0/0.0px at 18px p.small.legal "Private prototype. Not for publicati"
+  pad 0.0/0.0px at 18px p.pending "This is a placeholder. The approved "
+== type audit designed
+## contrast (0)
+## leading (0)
+## measure (1)
+  68 chars/line p "If you would like us to keep you in "
 ## padding (1)
   pad 0.0/0.0px at 15px p.small.legal "Private prototype. Not for publicati"
+== type audit mix
+## contrast (0)
+## leading (0)
+## measure (0)
+## padding (8)
+  pad 0.0/0.0px at 18px p.small.quick-more "Working with us: careers · professio"
+  pad 0.0/0.0px at 18px p.pending "Their production website address is "
+  pad 0.0/0.0px at 18px p.small.legal "Private prototype. Not for publicati"
+  pad 0.0/0.0px at 18px p.pending "This is a placeholder. The approved "
+  pad 0.0/0.0px at 16px p.small.quick-more "Working with us: careers · professio"
+  pad 0.0/0.0px at 16px p.pending "Their production website address is "
+  pad 0.0/0.0px at 16px p.small.legal "Private prototype. Not for publicati"
+  pad 0.0/0.0px at 16px p.pending "This is a placeholder. The approved "

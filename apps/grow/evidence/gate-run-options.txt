@@ -1,0 +1,11 @@
+grow/options: three versions on one site (/plain, /designed, /mix), results on the committed code
+unit tests: 31 of 31
+pnpm check (copy lint, SEO check with unique titles and descriptions per version, Impeccable safety): 0 failures, 17 of 17
+shared e2e (axe, one h1, no sideways scroll, reduced motion, no-JS fallback, simulated enquiry; all 30 version pages plus the choose page, 404 and the enquiry fallback, five viewports): 120 of 120
+Grow tests (apps/grow/playwright.config.mjs, six projects: plain, designed and mix at 1440 and 390; version-specific tests skip on the other versions): 542 passed, 286 skipped, 0 failed
+ownership check: pass
+Impeccable detector after the animation / hydrated (CDP, 1440 and 390, ten pages of each version): plain 0 findings; designed and mix only cream-palette (the documented exception)
+occlusion audit (every letter hit-tested, finished state, 1440 and 390, 60 page-viewports): 0 items
+type audit (contrast, line height, line length, padding): contrast 0, leading 0, measure 0 except one tool estimate (see DESIGN-NOTES Revision 9b), padding: only borders above text (rules, not boxes)
+Lighthouse 13.6.0 (lab), home, careers and contact of each version, mobile and desktop (18 runs): performance, accessibility and best practices 100 on all; LCP equals FCP and layout shift 0 on all
+Impeccable CLI gate (first paint, ten pages x three versions x five viewports): running at the time of this commit; the result is reported separately

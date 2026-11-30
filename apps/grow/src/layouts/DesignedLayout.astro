@@ -1,0 +1,122 @@
+---
+// Grow base layout. Keep: lang en-GB, skip link first, <main id="main" tabindex="-1">, SeoHead.
+import SeoHead from '@grow/seo/SeoHead.astro';
+import { getSite } from '@grow/config';
+import Fact from '../components/Fact.astro';
+import ContactLink from '../components/ContactLink.astro';
+import CrossLink from '../components/CrossLink.astro';
+import { SERVICES, LINKS_MODE } from '../data/services.mjs';
+import { SITE_KEY } from '../site.mjs';
+import '../styles/designed.css';
+import VersionBar from '../components/VersionBar.astro';
+import { linker, versionOfPath, VERSIONS } from '../../lib/versions.mjs';
+// Preload the faces used above the fold so text doesn't reflow when they arrive (layout shift).
+import baskervville400 from '@fontsource/baskervville/files/baskervville-latin-400-normal.woff2?url';
+import baskervville400i from '@fontsource/baskervville/files/baskervville-latin-400-italic.woff2?url';
+import libre400 from '@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2?url';
+import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
+import spectral500 from '@fontsource/spectral/files/spectral-latin-500-normal.woff2?url';
+import spectral400i from '@fontsource/spectral/files/spectral-latin-400-italic.woff2?url';
+interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[]; spine?: boolean }
+const { path, title, description, noindex = false, jsonLd = [], spine = false } = Astro.props;
+// What the page-length plant needs to know about each business (the drawing only; names and links are plain HTML).
+const spineServices = JSON.stringify(SERVICES.map((s) => ({ key: s.key, motif: s.motif, ink: s.palette.ink, ink2: s.palette.ink2, wash: s.palette.wash })));
+const site = getSite(SITE_KEY);
+const L = linker(Astro);
+// Each version's pages get their own title and description (the same page appears in three versions, and the SEO check wants unique ones).
+const vLabel = VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label;
+const seoTitle = vLabel ? `${title} · ${vLabel}` : title;
+const seoDescription = vLabel ? `${description} [${vLabel}]` : description;
+const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'Our services'], ['/contact', 'Contact']];
+const here = path.replace(/\/$/, '') || '/';
+const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f0e2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[baskervville400, baskervville400i, libre400, spectral400, spectral500, spectral400i].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <SeoHead siteKey={SITE_KEY} path={path} title={seoTitle} description={seoDescription} noindex={noindex} jsonLd={jsonLd} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <VersionBar />
+    <a class="skip" href="#main">Skip to content</a>
+    <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>
+    <header class="site tone-dark"><div class="wrap">
+      <a class="brand" href={L('/')}><svg class="brand-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 26V12"/><path d="M14 16C8.5 16 5.5 12.5 5.5 6.5 11.5 6.5 14 10.5 14 16Z"/><path d="M14 11.5c0-5 2.4-8 7.6-8 0 5.2-2.6 8-7.6 8Z"/><path d="M14 16c-3 0-5-2-6-5M14 12.5c1.8-1.3 3.2-3 4.4-5.5"/></svg><span class="brand-word">Grow</span>{" "}<span class="brand-sub">Childcare</span></a>
+      <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href)} aria-current={hereRel === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
+    </div></header>
+    <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'} data-spine-host={spine ? '' : undefined}>{spine && <div class="spine" data-spine aria-hidden="true" data-services={spineServices}></div>}<slot /></main>
+    <footer class="site tone-dark"><div class="wrap">
+      <div class="foot-grid">
+        <section aria-labelledby="foot-about">
+          <h2 id="foot-about" class="foot-h">{site.name}</h2>
+          <p>Growing with families.</p>
+          <p class="small"><Fact path="grow.address" /></p>
+          <p class="small"><ContactLink path="grow.email" kind="mail" /></p>
+          <p class="small"><ContactLink path="grow.phone" kind="tel" /></p>
+        </section>
+        <section aria-labelledby="foot-work">
+          <h2 id="foot-work" class="foot-h">Work with us</h2>
+          <ul>
+            <li><a href={L('/careers')}>Careers</a></li>
+            <li><a href={L('/training')}>Training and development</a></li>
+            <li><a href={L('/team')}>Meet the management team</a></li>
+            <li><a href={L('/staff')}>For existing staff</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="foot-org">
+          <h2 id="foot-org" class="foot-h">The organisation</h2>
+          <ul>
+            <li><a href={L('/about')}>About Grow Childcare</a></li>
+            <li><a href={L('/partnerships')}>Professional partnerships</a></li>
+            <li><a href={L('/contact')}>Contact us</a></li>
+            <li><a href={L('/privacy')}>Privacy notice (draft placeholder)</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="foot-services">
+          <h2 id="foot-services" class="foot-h">Our services</h2>
+          <ul class="foot-biz">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
+          <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
+        </section>
+      </div>
+      <p class="small legal">Private prototype. Not for publication. Company details, registrations and policies are still to be confirmed.</p>
+    </div></footer>
+    <script>
+      import { track } from '@grow/analytics';
+      import { initSpine } from '../../lib/spine-client.mjs';
+      // The page-length plant: measures the page, then grows down it as the visitor scrolls. If anything fails, the page is untouched.
+      const spineHost = document.querySelector('[data-spine-host]');
+      if (spineHost) {
+        try { initSpine({ host: spineHost, mount: spineHost.querySelector('[data-spine]'), services: JSON.parse(spineHost.querySelector('[data-spine]').getAttribute('data-services') ?? '[]') }); }
+        catch (err) { document.documentElement.classList.add('spine-failed'); }
+      }
+      document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
+      document.querySelectorAll('a[data-contact="mail"]').forEach((a) => a.addEventListener('click', () => track('email_clicked', { site: 'grow' })));
+      document.querySelectorAll('a[data-contact="tel"]').forEach((a) => a.addEventListener('click', () => track('phone_clicked', { site: 'grow' })));
+      // The hero service links and the printed labels on the plant highlight each other (pointer and keyboard).
+      const box = document.querySelector('.hero-art [data-plant]');
+      if (box && !document.querySelector('[data-spine-host]')) {
+        const mark = (key, on) => {
+          box.querySelectorAll(`[data-svc="${key}"]`).forEach((el) => el.classList.toggle('is-active', on));
+          document.querySelectorAll(`.routes a[data-svc="${key}"]`).forEach((el) => el.classList.toggle('is-active', on));
+        };
+        document.querySelectorAll('.routes a[data-svc], .hero-art .plant-label[data-svc]').forEach((el) => {
+          const key = el.getAttribute('data-svc') ?? '';
+          el.addEventListener('mouseenter', () => mark(key, true)); el.addEventListener('mouseleave', () => mark(key, false));
+          el.addEventListener('focus', () => mark(key, true)); el.addEventListener('blur', () => mark(key, false));
+        });
+      }
+      // Draw each botanical illustration once, when it first scrolls into view. Without JavaScript it simply shows complete.
+      const growth = document.querySelectorAll('[data-plant]');
+      if ('IntersectionObserver' in window && growth.length) {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } }), { threshold: 0.2 });
+        growth.forEach((g) => io.observe(g));
+      } else growth.forEach((g) => g.classList.add('is-drawn'));
+    </script>
+  </body>
+</html>

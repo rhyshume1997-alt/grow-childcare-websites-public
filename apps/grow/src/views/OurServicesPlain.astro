@@ -1,0 +1,19 @@
+---
+import BusinessList from '../components/BusinessList.astro';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+import { linker } from '../../lib/versions.mjs';
+const { Layout } = Astro.props;
+const L = linker(Astro);
+---
+<Layout path={L('/our-services')} title="Our services | Grow Childcare" description="Find the right Grow Childcare service: after school care in Clarkston, or childcare for weddings and events." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <section class="page-head"><div class="wrap">
+    <h1>Find the right service</h1>
+    <p class="lede">Each service has its own website. Choose the one that fits.</p>
+  </div></section>
+  <section aria-labelledby="biz-h"><div class="wrap"><h2 id="biz-h" class="sr-only">Our two businesses</h2><BusinessList level="h3" /></div></section>
+  <section><div class="wrap"><div class="prose">
+    <h2>Not sure which one you need?</h2>
+    <p>That's fine. <a href={L('/contact#enquire')}>Send us a message</a> and we'll point you the right way.</p>
+  </div></div></section>
+</Layout>

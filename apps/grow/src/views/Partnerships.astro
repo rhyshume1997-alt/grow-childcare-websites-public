@@ -1,0 +1,30 @@
+---
+import { linker } from '../../lib/versions.mjs';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+import { enquiryHref } from '../data/enquiry.mjs';
+const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
+const groups = [
+  ['Schools', 'If you work in a school and would like to talk to us about childcare, get in touch.'],
+  ['Childcare professionals', 'If you work in childcare and would like to talk to us, or share what you do, get in touch.'],
+  ['Potential partners', 'If you think we could work together, tell us a little about your idea.'],
+  ['Other organisations', 'If your organisation would like to contact Grow Childcare, this is the place to start.'],
+];
+const roman = ['i', 'ii', 'iii', 'iv'];
+const { Layout } = Astro.props;
+const L = linker(Astro);
+const E = (k: string) => L(enquiryHref(k));
+---
+<Layout path={L('/partnerships')} title="Professional partnerships | Grow Childcare" description="For schools, childcare professionals, potential partners and organisations who would like to contact Grow Childcare." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <section class="page-head tone-dark"><div class="wrap">
+    <h1>Professional partnerships</h1>
+    <p class="lede">For schools, childcare professionals and organisations who would like to talk to us. <span class="draft">Draft</span></p>
+  </div></section>
+  <section class="tone-eucalyptus" aria-labelledby="who-h"><div class="wrap">
+    <h2 id="who-h" class="sr-only">Who to contact us as</h2>
+    <ol class="plates plates--two">
+      {groups.map(([t, x], i) => <li class="plate"><span class="plate-no" aria-hidden="true">{roman[i]}.</span><h3>{t}</h3><p>{x}</p></li>)}
+    </ol>
+    <p class="after-plates"><a class="btn" href={E('professional')}><span>Make a professional enquiry</span><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></p>
+  </div></section>
+</Layout>

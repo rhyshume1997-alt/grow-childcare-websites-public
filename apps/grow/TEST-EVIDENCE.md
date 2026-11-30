@@ -173,3 +173,10 @@ Evidence: first-screen shots and full-page screenshots of every page at 1440 and
 
 ## Revision 8: client-safe provenance
 Grow app tests 232 of 232 (eight new: built-output scan for internal provenance, hover notes are client-safe, the label rule, comments and attributes on the home page). Unit 31 of 31, `pnpm check` 17 of 17, shared e2e 120 of 120. The Impeccable gate result for this commit is in `evidence/gate-run-2026-11-30-revision-8.txt`.
+
+
+---
+
+## Revision 9: three versions
+
+The Grow suite runs every test against each version (projects `plain-desktop`, `plain-mobile`, `designed-desktop`, `designed-mobile`, `mix-desktop`, `mix-mobile`); tests specific to one version skip on the others. Results, screenshots of every page of every version at 1440 and 390 (`evidence/screenshots/<version>/`), the audits (`evidence/type-audit.txt`, `occlusion-audit.txt`, `impeccable-post-animation.txt`) and the link check (`evidence/links-check.json`) are recorded in `evidence/gate-run-options.txt`.

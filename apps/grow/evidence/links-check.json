@@ -1,68 +1,74 @@
-{
- "externalRequestsStubbed": [
-  "https://gcw-cass-preview.vercel.app/",
-  "https://gcw-wedding-preview.vercel.app/"
- ],
- "rows": [
-  {
-   "service": "cass",
-   "link": "hero-name",
-   "href": "https://gcw-cass-preview.vercel.app/",
-   "role": "a",
-   "focusable": true,
-   "reachedByTab": true,
-   "afterClickUrl": "https://gcw-cass-preview.vercel.app/",
-   "unconfirmedMarked": null
-  },
-  {
-   "service": "cass",
-   "link": "branch-link",
-   "href": "https://gcw-cass-preview.vercel.app/",
-   "role": "a",
-   "focusable": true,
-   "reachedByTab": true,
-   "afterClickUrl": "https://gcw-cass-preview.vercel.app/",
-   "unconfirmedMarked": null
-  },
-  {
-   "service": "cass",
-   "link": "button",
-   "href": "https://gcw-cass-preview.vercel.app/",
-   "role": "a",
-   "focusable": true,
-   "reachedByTab": true,
-   "afterClickUrl": "https://gcw-cass-preview.vercel.app/",
-   "unconfirmedMarked": null
-  },
-  {
-   "service": "wedding",
-   "link": "hero-name",
-   "href": "https://gcw-wedding-preview.vercel.app/",
-   "role": "a",
-   "focusable": true,
-   "reachedByTab": true,
-   "afterClickUrl": "https://gcw-wedding-preview.vercel.app/",
-   "unconfirmedMarked": 1
-  },
-  {
-   "service": "wedding",
-   "link": "branch-link",
-   "href": "https://gcw-wedding-preview.vercel.app/",
-   "role": "a",
-   "focusable": true,
-   "reachedByTab": true,
-   "afterClickUrl": "https://gcw-wedding-preview.vercel.app/",
-   "unconfirmedMarked": 1
-  },
-  {
-   "service": "wedding",
-   "link": "button",
-   "href": "https://gcw-wedding-preview.vercel.app/",
-   "role": "a",
-   "focusable": true,
-   "reachedByTab": true,
-   "afterClickUrl": "https://gcw-wedding-preview.vercel.app/",
-   "unconfirmedMarked": null
-  }
- ]
-}
+[
+ {
+  "version": "plain",
+  "businessLinks": [
+   "https://gcw-cass-preview.vercel.app/",
+   "https://gcw-wedding-preview.vercel.app/"
+  ],
+  "switcher": [
+   [
+    "Plain",
+    "/plain",
+    "true"
+   ],
+   [
+    "Designed",
+    "/designed",
+    null
+   ],
+   [
+    "Mix",
+    "/mix",
+    null
+   ]
+  ]
+ },
+ {
+  "version": "designed",
+  "businessLinks": [
+   "https://gcw-cass-preview.vercel.app/",
+   "https://gcw-wedding-preview.vercel.app/"
+  ],
+  "switcher": [
+   [
+    "Plain",
+    "/plain",
+    null
+   ],
+   [
+    "Designed",
+    "/designed",
+    "true"
+   ],
+   [
+    "Mix",
+    "/mix",
+    null
+   ]
+  ]
+ },
+ {
+  "version": "mix",
+  "businessLinks": [
+   "https://gcw-cass-preview.vercel.app/",
+   "https://gcw-wedding-preview.vercel.app/"
+  ],
+  "switcher": [
+   [
+    "Plain",
+    "/plain",
+    null
+   ],
+   [
+    "Designed",
+    "/designed",
+    null
+   ],
+   [
+    "Mix",
+    "/mix",
+    "true"
+   ]
+  ]
+ }
+]

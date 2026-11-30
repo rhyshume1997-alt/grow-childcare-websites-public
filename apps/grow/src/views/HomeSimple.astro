@@ -1,0 +1,80 @@
+---
+// The home page of the Plain and Mix versions: what Grow is, the two businesses and how to get in touch come first, then the rest.
+// `mix` adds the small leaf touch (a sprig and the values words as leaf labels); the words and links are identical.
+import Fact from '../components/Fact.astro';
+import ContactLink from '../components/ContactLink.astro';
+import CrossLink from '../components/CrossLink.astro';
+import BusinessList from '../components/BusinessList.astro';
+import Values from '../components/Values.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Plant from '../components/Plant.astro';
+import { sprig } from '../../lib/botanical.mjs';
+import { SERVICES } from '../data/services.mjs';
+import { enquiryHref } from '../data/enquiry.mjs';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../site.mjs';
+import { linker } from '../../lib/versions.mjs';
+const { Layout, mix = false } = Astro.props;
+const L = linker(Astro);
+const E = (k: string) => L(enquiryHref(k));
+const site = getSite(SITE_KEY);
+const [first, second] = SERVICES;
+---
+<Layout path={L('/')} title="Grow Childcare | Growing with families" description="Grow Childcare is the organisation behind Clarkston After School Service and Wedding Crèche Scotland. Careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+  <section class="intro" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
+      <p class="lede">Grow Childcare is the organisation behind {first.name} and {second.name}. <span class="draft">Draft</span></p>
+      {mix && <div class="sprig-touch" aria-hidden="true"><Plant data={sprig('leaf', { width: 300, height: 120 })} class="sprig" labels={false} /></div>}
+      <div class="quick" data-quick>
+        <p class="quick-label" id="quick-biz-h">Our two businesses</p>
+        <ul class="quick-businesses" aria-labelledby="quick-biz-h">
+          {SERVICES.map((s) => <li><CrossLink s={s} class="button" data-quick-link={s.key}><span>{s.name}</span></CrossLink>{s.dest.unconfirmed && <span class="draft">Address unconfirmed</span>}</li>)}
+        </ul>
+        <p class="quick-label" id="quick-touch-h">Get in touch</p>
+        <div class="quick-touch" aria-labelledby="quick-touch-h" role="group">
+          <p class="touch-line">Phone: <ContactLink path="grow.phone" kind="tel" /></p>
+          <p class="touch-line">Email: <ContactLink path="grow.email" kind="mail" /></p>
+          <p class="quick-message"><a class="button button--quiet" href={E('general')}><span>Send us a message</span></a></p>
+        </div>
+        <p class="small quick-more">Working with us: <a href={L('/careers')}>careers</a> · <a href={E('professional')}>professional enquiries</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="two-h">
+    <div class="wrap">
+      <h2 id="two-h">About our two businesses</h2>
+      <BusinessList level="h3" />
+    </div>
+  </section>
+
+  <section aria-labelledby="org-h">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="org-h">One organisation, two services</h2>
+        <p>We began providing childcare in <Fact path="grow.established" />, and we now run two services, each with its own website for families. <span class="draft">Draft</span></p>
+        <p><a href={L('/about')}>About Grow Childcare</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Work with us</h2>
+      <p>For people who work with us, or would like to. <span class="draft">Draft</span></p>
+      <ul class="link-list">
+        <li><a href={L('/careers')}>Careers</a> <span>What working in childcare with us is like, and how to ask about roles.</span></li>
+        <li><a href={L('/training')}>Training and development</a> <span>How we approach learning at work, and where to ask a question.</span></li>
+        <li><a href={L('/team')}>Meet the management team</a> <span>The people who lead Grow Childcare.</span></li>
+        <li><a href={L('/partnerships')}>Professional partnerships</a> <span>For schools, childcare professionals, potential partners and organisations.</span></li>
+        <li><a href={L('/staff')}>For existing staff</a> <span>Signposts to the resources you already use. This is not a staff portal.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section><div class="wrap"><Values level="h2" leaves={mix} /></div></section>
+
+  <section><div class="wrap"><ContactSection /></div></section>
+</Layout>

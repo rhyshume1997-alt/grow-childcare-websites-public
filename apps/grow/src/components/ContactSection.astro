@@ -3,10 +3,13 @@
 import EnquiryForm from './EnquiryForm.tsx';
 import ContactLink from './ContactLink.astro';
 import { ROUTE_OPTIONS, NUDGES, ROUTING_TABLE } from '../data/enquiry.mjs';
+import { linker } from '../../lib/versions.mjs';
 interface Props { headingLevel?: 'h1' | 'h2' }
 const { headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
 const table = ROUTING_TABLE;
+const L = linker(Astro);
+const nudges = Object.fromEntries(Object.entries(NUDGES).map(([k, n]: [string, any]) => [k, { ...n, href: n.href ? L(n.href) : n.href }]));
 ---
 <div class="contact-grid" id="enquire">
   <div class="section-head">
@@ -18,5 +21,5 @@ const table = ROUTING_TABLE;
       <p class="small">Phone: <ContactLink path="grow.phone" kind="tel" /></p>
     </div>
   </div>
-  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={NUDGES} />
+  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={nudges} action={L('/enquiry-simulated')} />
 </div>

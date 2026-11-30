@@ -4,12 +4,13 @@ import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+const ALL_ROUTES = (process.env.GROW_VERSIONS ? process.env.GROW_VERSIONS.split(',') : ['plain', 'designed', 'mix']).flatMap((v) => ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'].map((p) => '/' + v + p).map((r) => r)).map((r) => r.replace(/\/$/, ''));
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(here, '../../..');
 const server = spawn('node', [path.join(repo, 'packages/testing/scripts/static-server.mjs'), path.join(repo, 'apps/grow/dist'), '4304'], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 700));
 const browser = await chromium.launch();
 const out = [];
-for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/about', '/our-services', '/contact', '/privacy']) {
+for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ALL_ROUTES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4304' + route); await page.waitForTimeout(500);
   const r = await page.evaluate(() => {

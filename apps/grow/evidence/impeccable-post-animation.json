@@ -1,6 +1,66 @@
 [
  {
-  "page": "/",
+  "page": "/plain",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/about",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/careers",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/training",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/team",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/partnerships",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/staff",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/our-services",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/contact",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/privacy",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/designed",
   "viewport": 1440,
   "configured": [
    {
@@ -9,7 +69,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/",
+    "file": "http://127.0.0.1:4305/designed",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -22,7 +82,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/",
+    "file": "http://127.0.0.1:4305/designed",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -30,13 +90,13 @@
   ]
  },
  {
-  "page": "/about",
+  "page": "/designed/about",
   "viewport": 1440,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/careers",
+  "page": "/designed/careers",
   "viewport": 1440,
   "configured": [
    {
@@ -45,7 +105,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/careers",
+    "file": "http://127.0.0.1:4305/designed/careers",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -58,7 +118,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/careers",
+    "file": "http://127.0.0.1:4305/designed/careers",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -66,55 +126,13 @@
   ]
  },
  {
-  "page": "/training",
+  "page": "/designed/training",
   "viewport": 1440,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/team",
-  "viewport": 1440,
-  "configured": [
-   {
-    "antipattern": "cream-palette",
-    "name": "Cream / beige palette",
-    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
-    "severity": "warning",
-    "category": "slop",
-    "file": "http://127.0.0.1:4305/team",
-    "line": 0,
-    "snippet": "cream/beige page background rgb(250, 247, 240)",
-    "selector": "body"
-   }
-  ],
-  "raw": [
-   {
-    "antipattern": "cream-palette",
-    "name": "Cream / beige palette",
-    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
-    "severity": "warning",
-    "category": "slop",
-    "file": "http://127.0.0.1:4305/team",
-    "line": 0,
-    "snippet": "cream/beige page background rgb(250, 247, 240)",
-    "selector": "body"
-   }
-  ]
- },
- {
-  "page": "/partnerships",
-  "viewport": 1440,
-  "configured": [],
-  "raw": []
- },
- {
-  "page": "/staff",
-  "viewport": 1440,
-  "configured": [],
-  "raw": []
- },
- {
-  "page": "/our-services",
+  "page": "/designed/team",
   "viewport": 1440,
   "configured": [
    {
@@ -123,7 +141,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/our-services",
+    "file": "http://127.0.0.1:4305/designed/team",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -136,7 +154,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/our-services",
+    "file": "http://127.0.0.1:4305/designed/team",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -144,13 +162,19 @@
   ]
  },
  {
-  "page": "/contact",
+  "page": "/designed/partnerships",
   "viewport": 1440,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/privacy",
+  "page": "/designed/staff",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/designed/our-services",
   "viewport": 1440,
   "configured": [
    {
@@ -159,7 +183,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/privacy",
+    "file": "http://127.0.0.1:4305/designed/our-services",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -172,7 +196,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/privacy",
+    "file": "http://127.0.0.1:4305/designed/our-services",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -180,7 +204,403 @@
   ]
  },
  {
-  "page": "/",
+  "page": "/designed/contact",
+  "viewport": 1440,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/designed/privacy",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/designed/privacy",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/designed/privacy",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/about",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/about",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/about",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/careers",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/careers",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/careers",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/training",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/training",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/training",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/team",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/team",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/team",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/partnerships",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/partnerships",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/partnerships",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/staff",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/staff",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/staff",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/our-services",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/our-services",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/our-services",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/contact",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/contact",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/contact",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/privacy",
+  "viewport": 1440,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/privacy",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/privacy",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/plain",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/about",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/careers",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/training",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/team",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/partnerships",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/staff",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/our-services",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/contact",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/plain/privacy",
+  "viewport": 390,
+  "configured": [],
+  "raw": []
+ },
+ {
+  "page": "/designed",
   "viewport": 390,
   "configured": [
    {
@@ -189,7 +609,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/",
+    "file": "http://127.0.0.1:4305/designed",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -202,7 +622,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/",
+    "file": "http://127.0.0.1:4305/designed",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -210,13 +630,13 @@
   ]
  },
  {
-  "page": "/about",
+  "page": "/designed/about",
   "viewport": 390,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/careers",
+  "page": "/designed/careers",
   "viewport": 390,
   "configured": [
    {
@@ -225,7 +645,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/careers",
+    "file": "http://127.0.0.1:4305/designed/careers",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -238,7 +658,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/careers",
+    "file": "http://127.0.0.1:4305/designed/careers",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -246,13 +666,13 @@
   ]
  },
  {
-  "page": "/training",
+  "page": "/designed/training",
   "viewport": 390,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/team",
+  "page": "/designed/team",
   "viewport": 390,
   "configured": [
    {
@@ -261,7 +681,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/team",
+    "file": "http://127.0.0.1:4305/designed/team",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -274,7 +694,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/team",
+    "file": "http://127.0.0.1:4305/designed/team",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -282,19 +702,19 @@
   ]
  },
  {
-  "page": "/partnerships",
+  "page": "/designed/partnerships",
   "viewport": 390,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/staff",
+  "page": "/designed/staff",
   "viewport": 390,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/our-services",
+  "page": "/designed/our-services",
   "viewport": 390,
   "configured": [
    {
@@ -303,7 +723,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/our-services",
+    "file": "http://127.0.0.1:4305/designed/our-services",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -316,7 +736,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/our-services",
+    "file": "http://127.0.0.1:4305/designed/our-services",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -324,13 +744,13 @@
   ]
  },
  {
-  "page": "/contact",
+  "page": "/designed/contact",
   "viewport": 390,
   "configured": [],
   "raw": []
  },
  {
-  "page": "/privacy",
+  "page": "/designed/privacy",
   "viewport": 390,
   "configured": [
    {
@@ -339,7 +759,7 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/privacy",
+    "file": "http://127.0.0.1:4305/designed/privacy",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"
@@ -352,7 +772,307 @@
     "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
     "severity": "warning",
     "category": "slop",
-    "file": "http://127.0.0.1:4305/privacy",
+    "file": "http://127.0.0.1:4305/designed/privacy",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/about",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/about",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/about",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/careers",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/careers",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/careers",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/training",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/training",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/training",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/team",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/team",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/team",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/partnerships",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/partnerships",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/partnerships",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/staff",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/staff",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/staff",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/our-services",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/our-services",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/our-services",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/contact",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/contact",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/contact",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ]
+ },
+ {
+  "page": "/mix/privacy",
+  "viewport": 390,
+  "configured": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/privacy",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(250, 247, 240)",
+    "selector": "body"
+   }
+  ],
+  "raw": [
+   {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:4305/mix/privacy",
     "line": 0,
     "snippet": "cream/beige page background rgb(250, 247, 240)",
     "selector": "body"

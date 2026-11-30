@@ -6,9 +6,9 @@ import { track } from '@grow/analytics';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type Nudge = { text: string; href: string | null; linkLabel: string };
-type Props = { table: Table; routeOptions: [string, string][] | null; nudges?: Record<string, Nudge> };
+type Props = { table: Table; routeOptions: [string, string][] | null; nudges?: Record<string, Nudge>; action?: string };
 
-export default function EnquiryForm({ table, routeOptions, nudges = {} }: Props) {
+export default function EnquiryForm({ table, routeOptions, nudges = {}, action = '/enquiry-simulated' }: Props) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -44,7 +44,7 @@ export default function EnquiryForm({ table, routeOptions, nudges = {} }: Props)
   const describedBy = (name: string, hint?: string) => [hint, errors[name] ? `${id}-${name}-error` : null].filter(Boolean).join(' ') || undefined;
 
   return (
-    <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry="">
+    <form ref={formRef} className="enquiry" method="post" action={action} noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry="">
       <p className="hint" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>
       <div>
         <label htmlFor={`${id}-name`}>Your name</label>

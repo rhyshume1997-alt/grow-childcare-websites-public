@@ -1,0 +1,13 @@
+---
+// Version 3, Mix: the plain layout with some of Grow's identity (palette, type, a small leaf touch).
+import Shell from './SimpleShell.astro';
+import '../styles/mix.css';
+import baskervville400 from '@fontsource/baskervville/files/baskervville-latin-400-normal.woff2?url';
+import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
+import spectral500 from '@fontsource/spectral/files/spectral-latin-500-normal.woff2?url';
+const props = Astro.props;
+---
+<Shell {...props} preload={[baskervville400, spectral400, spectral500]}>
+  <svg slot="brand-mark" class="brand-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 26V12"/><path d="M14 16C8.5 16 5.5 12 5.5 6.5 11 6.5 14 10 14 16Z"/><path d="M14 13C19 13 22.5 10 22.5 4.5 17.5 4.5 14 8 14 13Z"/></svg>
+  <slot />
+</Shell>

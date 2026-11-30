@@ -1,0 +1,16 @@
+---
+import { linker } from '../../lib/versions.mjs';
+const { Layout } = Astro.props;
+const L = linker(Astro);
+---
+<Layout path={L('/privacy')} title="Privacy notice (draft placeholder) | Grow Childcare" description="A placeholder for the Grow Childcare privacy notice. The approved text is still to be supplied.">
+  <section class="page-head tone-dark"><div class="wrap">
+    <h1>Privacy notice</h1>
+  </div></section>
+  <section><div class="wrap"><div class="prose">
+    <p class="pending">This is a placeholder. The approved privacy notice has not been supplied, so nothing on this page is a policy yet. <span class="draft">Placeholder</span></p>
+    <h2 style="margin-top:2rem">What this prototype does</h2>
+    <p>This private prototype doesn't send, store or share anything you type into the enquiry form. It doesn't use analytics or cookies.</p>
+    <p>The live notice will say who we are, what we collect, why, how long we keep it and how to contact us. It will be written once the business details are confirmed.</p>
+  </div></div></section>
+</Layout>

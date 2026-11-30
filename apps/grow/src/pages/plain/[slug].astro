@@ -1,0 +1,7 @@
+---
+import Layout from '../../layouts/PlainLayout.astro';
+import { VIEWS, PAGE_SLUGS } from '../../views/index.mjs';
+export function getStaticPaths() { return PAGE_SLUGS.map((slug) => ({ params: { slug } })); }
+const View = VIEWS.plain[Astro.params.slug as string];
+---
+<View Layout={Layout} />
