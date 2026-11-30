@@ -14,7 +14,7 @@ import { stateFor, STATE_LABELS } from '../lib/availability';
 import { routeFor } from '../data/recipients';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
-type BookingTerms = { text: string; status: string; flagged: boolean };
+type BookingTerms = { text: string; status: string; flagged: boolean; note: string };
 type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
@@ -392,7 +392,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms }: P
               <span className="hint" aria-live="polite">{saved === 'saved' ? 'Saved as a picture to your device.' : saved === 'failed' ? "Sorry, that didn't save. You can take a screenshot instead." : 'Made on your device. Nothing is uploaded.'}</span>
             </p>
             <p className="ack">{thanks.ack}</p>
-            {COPY[thanks.who].terms && <p className="thanks-small"><span className="fact" data-fact="wedding_creche.booking_terms" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag"> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>}
+            {COPY[thanks.who].terms && <p className="thanks-small"><span className="fact" data-fact="" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag" title={bookingTerms.note}> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>}
             <p className="thanks-actions"><a className="btn btn-quiet" href="/our-childcare">Read about our childcare</a> <a className="text-link" href="/">Back to the home page</a></p>
           </>
         )}

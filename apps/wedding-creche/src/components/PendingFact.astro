@@ -6,4 +6,4 @@ interface Props { path: string; placeholder?: string }
 const { path, placeholder = 'to be confirmed' } = Astro.props;
 const f = pendingFact(path);
 ---
-<span class="fact" data-fact={f.path} data-fact-status={f.status} data-pending-fact>{f.value ?? placeholder}<span class="fact-flag" title={f.source}> ({FLAG_LABELS[f.status]})</span></span>
+<span class="fact" data-fact data-fact-status={f.status} data-pending-fact>{f.value ?? placeholder}<span class="fact-flag" title={f.source}> ({FLAG_LABELS[f.status]})</span></span>

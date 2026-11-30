@@ -462,7 +462,7 @@ test('Grow family: sister links go to the approved preview addresses, and the re
   const family = page.locator('.family');
   await expect(family.locator('h2')).toHaveText('Part of the Grow family');
   await expect(family.locator('.family-note')).toContainText('Proposed relationship, still to be confirmed');
-  await expect(family.locator('[data-fact="grow.role_as_parent_brand"]')).toHaveAttribute('data-fact-status', 'proposed');
+  await expect(family.locator('.family-note [data-fact]')).toHaveAttribute('data-fact-status', 'proposed');
   await expect(family.locator('a[data-cross-site]')).toHaveCount(2);
 });
 
@@ -532,8 +532,8 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   const compare = page.locator('#nanny-or-creche');
   await expect(compare).toContainText('Individual babysitting');
   await expect(compare).toContainText("isn't covered by the crèche's Care Inspectorate registration");
-  for (const path of ['wedding_creche.creche_capacity', 'wedding_creche.creche_age_range', 'wedding_creche.care_inspectorate_number']) {
-    const f = compare.locator(`[data-fact="${path}"]`);
+  for (const value of ['up to 32 children', '3 months to 12 years', 'CS2026000473']) {
+    const f = compare.locator('[data-fact]', { hasText: value }).first();
     await expect(f).toHaveAttribute('data-fact-status', 'unverified');
     await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
   }
@@ -544,43 +544,94 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   await expect(page.locator('body')).not.toContainText('£');
 });
 
-// Client review (lead request, 30 Nov): nothing client-visible may carry internal provenance. Scans every built page's
-// visible text, comments and the attributes people can see or hear (title, aria-label, alt, placeholder, content,
-// data-verify, which the Notes view shows). Tooltips from the shared <Fact> component are checked strictly once the
-// lead's client-label fix (clientSourceLabel) is in packages/facts; until then they're reported, not failed.
+// Client review (lead request, 30 Nov): nothing client-visible may carry internal provenance. Strict: no exemptions.
+// 1) The built output (pages, sitemap, robots, svg, css, js, json) is scanned as files, so view-source, comments,
+//    island props and every attribute (title, aria, alt, data-*) are covered.
+// 2) The rendered pages are scanned too, after the enquiry form has hydrated, so text added by script is covered.
+// 3) Every hover note on a flagged fact must be one of the four client wordings, or a pending fact's own request.
 import fs from 'node:fs';
-import path from 'node:path';
+import nodePath from 'node:path';
 import { fileURLToPath } from 'node:url';
-const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const SHARED_FACT_FIXED = fs.readFileSync(path.join(REPO, 'packages/facts/Fact.astro'), 'utf8').includes('clientSourceLabel');
-const INTERNAL = /\b(owner|brief|builder|source pack|lead|rhys)\b|\.(md|ya?ml|json)\b|FACTS-NEEDED|SHARED-REQUESTS|\bconflict [A-Z]?\d+\b|\b[CX]\d{1,2}\b/i;
+import { clientSourceLabel, CLIENT_LABELS } from '../src/lib/client-labels.mjs';
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+// Working vocabulary: the owner, briefs, builders, the source pack, the lead, Rhys, discovery notes, session IDs and
+// working files. ("lead" alone is a normal word, so only its internal senses are listed.)
+const INTERNAL_WORDS = /\b(owner|brief|builder|source pack|project lead|the lead|lead session|technical lead|rhys|discovery|session_[0-9a-z]+|FACTS-NEEDED|SHARED-REQUESTS|business\.ya?ml|routing\.ya?ml)\b|\.(md|ya?ml)\b/i;
+// Register fact paths (grow.x, wedding_creche.x, client.x, cass.x) and conflict or decision IDs (C1, X2, D-01).
+const INTERNAL_IDS = /(?<![\w.])(grow|wedding_creche|client|cass|tolra)\.[a-z][a-z_]*\b|\bconflict [A-Z]?\d+\b|\b(C\d{1,2}|X\d{1,2}|D-\d{2,3})\b/;
+// Drawing geometry (SVG path data, in HTML or compiled into the scripts, and the date card's canvas Path2D, "C20 30") isn't text anyone reads; drop it before
+// looking for IDs. A dotted name inside another (react.client.reference) isn't a fact path, hence the lookbehind.
+const stripGeometry = (t) => t.replace(/\s(d|points|viewBox|transform)="[^"]*"/g, '').replace(/(Path2D\(|\bd:)`[^`]*`/g, '');
+const internal = (t) => t.match(INTERNAL_WORDS) ?? stripGeometry(t).match(INTERNAL_IDS);
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]));
 
-test('client-visible text carries no internal provenance (owner, brief, builder, lead, file names, conflict IDs)', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop');
-  const found = []; const sharedTooltips = [];
-  for (const url of ['/', '/our-childcare', '/enquire', '/privacy', '/enquiry-simulated', '/404', '/?view=notes', '/enquire?view=notes']) {
-    await page.goto(url);
-    if (url.startsWith('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I'm attending as a guest", { exact: true }).check(); }
-    const items = await page.evaluate(() => {
-      const out = [];
-      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);
-      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-        if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) continue;
-        const t = n.textContent.trim(); if (t) out.push({ where: n.nodeType === 8 ? 'comment' : 'text', t, shared: false });
-      }
-      for (const el of document.querySelectorAll('[title], [aria-label], [alt], [placeholder], [data-verify], meta[content]')) {
-        for (const a of ['title', 'aria-label', 'alt', 'placeholder', 'data-verify', 'content']) {
-          const v = el.getAttribute(a);
-          if (v) out.push({ where: a, t: v, shared: a === 'title' && el.classList.contains('fact-flag') && !el.closest('[data-pending-fact]') });
-        }
-      }
-      return out;
-    });
-    for (const i of items) {
-      if (!INTERNAL.test(i.t)) continue;
-      (i.shared && !SHARED_FACT_FIXED ? sharedTooltips : found).push(`${url} ${i.where}: ${i.t.slice(0, 90)}`);
+test.describe('nothing internal reaches the client', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'one viewport is enough'));
+
+  test('built output: pages, sitemap, robots, svg, css, js and json carry no provenance, fact paths or conflict IDs', () => {
+    const files = walk(DIST).filter((f) => /\.(html|xml|txt|svg|json|webmanifest|css|js|mjs)$/.test(f));
+    expect(files.filter((f) => f.endsWith('.html')).length).toBeGreaterThanOrEqual(6);
+    const hits = [];
+    for (const f of files) {
+      const text = fs.readFileSync(f, 'utf8');
+      const m = internal(text);
+      if (m) { const at = text.indexOf(m[0]); hits.push(`${nodePath.relative(DIST, f)}: "${m[0]}" near "${text.slice(Math.max(0, at - 50), at + 60).replace(/\s+/g, ' ')}"`); }
     }
-  }
-  if (sharedTooltips.length) info.annotations.push({ type: 'pending shared fix (lead/fact-client-labels)', description: sharedTooltips.join(' | ') });
-  expect(found, found.join('\n')).toEqual([]);
+    expect(hits, hits.join('\n')).toEqual([]);
+  });
+
+  test('HTML comments in the built pages are only the framework markers', () => {
+    for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) {
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/<!--([\s\S]*?)-->/g)) expect(m[1].trim(), nodePath.relative(DIST, f)).toMatch(/^(astro:[a-z-]+|\[if [^\]]+\][\s\S]*|)$/);
+    }
+  });
+
+  test('rendered pages: visible text, comments and every attribute, including data-*, after hydration', async ({ page }) => {
+    const found = [];
+    for (const url of ['/', '/our-childcare', '/enquire', '/privacy', '/enquiry-simulated', '/404', '/?view=notes', '/enquire?view=notes']) {
+      await page.goto(url);
+      if (url.startsWith('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I'm attending as a guest", { exact: true }).check(); }
+      const items = await page.evaluate(() => {
+        const out = [];
+        const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+          if (n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) && n.parentElement.type !== 'application/ld+json') continue;
+          const t = n.textContent.trim(); if (t) out.push({ where: n.nodeType === 8 ? 'comment' : 'text', t });
+        }
+        for (const el of document.querySelectorAll('*')) {
+          if (el.closest('svg') && !['title', 'desc'].includes(el.tagName.toLowerCase()) && el.tagName.toLowerCase() !== 'svg') continue; // geometry
+          for (const a of el.getAttributeNames()) {
+            if (a === 'style' || a === 'class' || a === 'd' || a === 'viewbox') continue;
+            if (a === 'title' || a === 'alt' || a === 'placeholder' || a === 'content' || a.startsWith('aria-') || a.startsWith('data-') || a === 'value' || a === 'name' || a === 'id' || a === 'href' || a === 'props') {
+              const v = el.getAttribute(a); if (v) out.push({ where: `${el.tagName.toLowerCase()}[${a}]`, t: v });
+            }
+          }
+        }
+        return out;
+      });
+      for (const i of items) {
+        const m = internal(i.t);
+        if (m) found.push(`${url} ${i.where}: "${m[0]}" in ${i.t.slice(0, 90)}`);
+      }
+    }
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  test('every hover note on a flagged fact is client wording', async ({ page }) => {
+    const pending = ["Please confirm. We'll check it against the Care Inspectorate register before publishing.", "Please confirm. We'll check it against the official Care Inspectorate register before publishing.", 'Please tell us how the babysitting service is regulated, if at all.'];
+    const seen = new Set();
+    for (const url of ['/', '/our-childcare', '/enquire', '/privacy']) {
+      await page.goto(url);
+      const notes = await page.locator('.fact-flag').evaluateAll((els) => els.map((e) => e.getAttribute('title')));
+      for (const t of notes) { expect(t, `${url}: every flag explains itself`).toBeTruthy(); expect([...CLIENT_LABELS, ...pending], `${url}: "${t}"`).toContain(t); seen.add(t); }
+    }
+    expect(seen.size).toBeGreaterThan(1);
+  });
+
+  test('the label rule: internal sources never come through', () => {
+    for (const src of ['owner brief, subject to approval', 'source pack Rev 1, Grow builder.md', 'live site says 7.30am. Conflict C1.', 'discovery call notes', 'facts/business.yaml']) expect(CLIENT_LABELS).toContain(clientSourceLabel({ status: 'proposed', source: src }));
+    expect(clientSourceLabel({ status: 'missing', source: null })).toBe('Not supplied yet. Please provide this.');
+    expect(clientSourceLabel({ status: 'conflict', source: 'C3 in brief' })).toBe('Your current website gives different answers. Please confirm which is right.');
+    expect(clientSourceLabel({ status: 'unverified', source: 'live site, 2026' })).toBe('Taken from your current website. Please confirm it is still correct.');
+  });
 });

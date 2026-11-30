@@ -10,7 +10,7 @@
   size-adjust: 82%;
   font-weight: 400;
   font-style: normal;
-  font-display: swap; /* the fallback is Georgia, not cursive, so a brief serif flash is acceptable and keeps LCP fast */
+  font-display: swap; /* the fallback is Georgia, not cursive, so a short serif flash is acceptable and keeps LCP fast */
 }
 @font-face {
   font-family: "EB Garamond";
@@ -1711,7 +1711,7 @@ textarea.input { display: block; }
 .proto-bar fieldset { gap: 0.25rem 0.75rem; }
 
 /* ==========================================================================
-   Creative revision (owner brief, 29 Nov 2026). Proposals, not client approved.
+   Creative revision (29 Nov 2026). Proposals, not yet approved by the client.
    Type: the script (now Petit Formal Script) for signature lines and stationery details, EB Garamond for everything else.
    No tracked capitals and no heavy bold: labels are set in italic, like handwritten stationery notes.
    ========================================================================== */
@@ -1986,7 +1986,7 @@ html:not(.js) .inv-card { position: relative; left: auto; top: auto; width: 100%
   background-image: var(--paper-grain);
 }
 .print-shot { font-size: 0.95rem; font-style: italic; color: var(--ink-soft); }
-.print-brief { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem); line-height: 1.35; color: var(--ink); max-width: 14rem; }
+.print-desc { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem); line-height: 1.35; color: var(--ink); max-width: 14rem; }
 .print.tone-blush .print-image { background-color: #f0d9cf; }
 .print.tone-cream .print-image { background-color: var(--champagne-paper); }
 .print.tone-sage .print-image { background-color: #e6e3d6; }
@@ -2133,7 +2133,7 @@ html[data-view="clean"] .proto-control { display: none; }
 .print-shot { white-space: nowrap; }
 @media (max-width: 47.99rem) {
   .print-to-come { padding: 0.75rem; }
-  .print-to-come .print-brief { display: none; }
+  .print-to-come .print-desc { display: none; }
   .print-shot { font-size: 0.9rem; }
 }
 

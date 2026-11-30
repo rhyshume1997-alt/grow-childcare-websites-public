@@ -2,7 +2,7 @@
 // Home. Owned by the Wedding Crèche builder. One h1. Every registered fact goes through <Fact>.
 // All copy is proposed and awaiting client approval. Business claims go through <Fact>; data-verify marks decisions still open.
 import Base from '../layouts/Base.astro';
-import Fact from '@grow/facts/Fact.astro';
+import Fact from '../components/Fact.astro';
 import TablePlan from '../components/TablePlan.astro';
 import Keepsakes from '../components/Keepsakes.astro';
 import Thistle from '../components/Thistle.astro';
@@ -12,12 +12,13 @@ import GrowFamily from '../components/GrowFamily.astro';
 import { loadRouting } from '@grow/enquiry/routing';
 import { withWeddingRoutes } from '../data/recipients';
 import { resolveForRender, displayValue } from '@grow/facts';
+import { clientSourceLabel } from '../lib/client-labels.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../site.mjs';
 const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
 const booking = resolveForRender('wedding_creche.booking_terms'); // production guard applies
-const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged };
+const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
 const site = getSite(SITE_KEY);
 ---
 <Base path="/" title="Wedding Crèche Scotland | Childcare at Weddings and Events"
@@ -123,7 +124,7 @@ const site = getSite(SITE_KEY);
             <small><Fact path="wedding_creche.team_photo" placeholder="Photograph to come, once it's approved" /></small>
           </div>
           <p class="guestbook-title" id="guestbook-title">A welcome from Lesley</p>
-          <p class="guestbook-entry" data-verify="Please send a short welcome in your own words for this page.">Lesley's own words of welcome will go here <span class="fact-flag">(Missing, to be supplied)</span></p>
+          <p class="guestbook-entry" data-verify="Please send a short welcome in your own words for this page.">Lesley's own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
           <p class="guestbook-sign" aria-hidden="true">Lesley</p>
           <figcaption class="visually-hidden">A guestbook page with a welcome from Lesley. Her photograph and wording are still to come.</figcaption>
         </figure>
