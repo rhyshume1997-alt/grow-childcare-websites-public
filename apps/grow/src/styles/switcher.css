@@ -9,3 +9,12 @@
 .version-bar-label { font-weight: 700; }
 .version-bar-note { margin-left: auto; font-size: 13px; color: #e0e0e0; }
 @media (max-width: 480px) { .version-bar-note { display: none; } } /* the bar's own label already says "Preview only" to assistive technology */
+
+.version-bar ul.view-switch { margin-left: 4px; }
+.version-bar button { display: inline-block; min-height: 32px; padding: 5px 14px; color: #fff; background: transparent; border: 1px solid #fff; border-radius: 3px; font: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; }
+.version-bar button[aria-pressed="true"] { background: #fff; color: #1b1b1b; font-weight: 700; }
+.version-bar button:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+.notes-panel { background: #fffbe0; color: #1b1b1b; border-bottom: 2px solid #8a6d00; padding: 10px 16px; font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-height: 40vh; overflow: auto; }
+.notes-panel[hidden] { display: none; }
+.notes-panel h2 { font: 700 16px/1.3 system-ui, sans-serif; margin: 0 0 6px; padding: 0; border: 0; color: inherit; }
+.notes-panel ol { margin: 0; padding-left: 22px; } .notes-panel li { margin: 0 0 4px; } .notes-panel p { margin: 0; }

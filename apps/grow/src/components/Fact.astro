@@ -13,4 +13,4 @@ const labels: Record<string, string> = {
 };
 const display = displayValue(f, index, placeholder ?? 'To be supplied');
 ---
-<Tag class="fact" data-fact={index === undefined ? f.path : `${f.path}[${index}]`} data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> ({labels[f.status]})</span>}</Tag>
+<Tag class="fact" data-fact={index === undefined ? f.path : `${f.path}[${index}]`} data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}>{labels[f.status]}</span>}</Tag>

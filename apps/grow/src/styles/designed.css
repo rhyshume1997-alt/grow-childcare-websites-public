@@ -13,6 +13,7 @@
   --chalk: #faf7f0; --eucalyptus: #e4e6d5; --sage: #a8b49b; --green: #536f59; --evergreen: #233d32;
   --paper: #fffefb; --line: #c9cfba;
   --flag-bg: #f3e3a7; --flag-ink: #4a3500;
+  --ui-primary-bg: var(--evergreen); --ui-primary-ink: var(--chalk); --ui-secondary-ink: var(--evergreen); --ui-line: var(--line); --ui-surface: var(--paper); --ui-btn-font: var(--text); --ui-focus: #8a5a00;
   --head: "Baskervville", "Baskerville Old Face", Baskerville, Georgia, serif;
   --mark: "Libre Baskerville", Baskerville, Georgia, serif;
   --text: "Spectral", Georgia, "Times New Roman", serif;
@@ -76,19 +77,11 @@ h3, .service h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.34; }
 .section-head p { margin: 0.8rem 0 0; }
 
 /* Unconfirmed facts and draft copy stay visible */
-.fact-flag { background: var(--flag-bg); color: var(--flag-ink); padding: 0.3em 0.65em; white-space: nowrap; border-radius: 2px; font-family: var(--text); font-size: 0.78rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; font-style: normal; }
-h1 .fact-flag { display: table; margin-top: 0.8rem; }
-.draft { display: inline-block; background: var(--flag-bg); color: var(--flag-ink); font-family: var(--text); font-style: normal; font-size: 0.75rem; font-weight: 500; line-height: 1.4; white-space: nowrap; padding: 0.3em 0.7em; border-radius: 2px; vertical-align: middle; margin-left: 0.4rem; }
 
 /* Buttons: square-cornered, a hairline set inside the border, a fine arrow. Colours follow the section they sit in. */
-.btn { line-height: 1.4; --b-bg: var(--evergreen); --b-ink: var(--chalk); --b-line: var(--evergreen); position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.1rem; min-height: 3.25rem; padding: 0.8rem 1.35rem; font: 500 1.0625rem/1.4 var(--text); letter-spacing: 0.02em; text-decoration: none; cursor: pointer; border: 1px solid var(--b-line); border-radius: 2px; background: var(--b-bg); color: var(--b-ink); transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out); }
-.btn::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.28; border-radius: 1px; pointer-events: none; }
-.btn:active { transform: scale(0.985); }
-.btn .arrow { width: 1.2rem; height: 1.2rem; flex: none; }
-.btn--ghost { --b-bg: transparent; --b-ink: var(--evergreen); }
+.btn { --b-bg: var(--evergreen); --b-ink: var(--chalk); --b-line: var(--evergreen); }
 .tone-dark .btn, .tone-green .btn { --b-bg: var(--chalk); --b-ink: var(--evergreen); --b-line: var(--chalk); }
 .tone-dark .btn--ghost, .tone-green .btn--ghost { --b-bg: transparent; --b-ink: var(--chalk); }
-@media (hover: hover) and (pointer: fine) { .btn:hover, .btn.is-active { --b-bg: var(--green); --b-ink: var(--chalk); --b-line: var(--green); } .tone-dark .btn:hover, .tone-dark .btn.is-active { --b-bg: var(--eucalyptus); --b-ink: var(--evergreen); --b-line: var(--eucalyptus); } .tone-dark .btn--ghost:hover, .tone-dark .btn--ghost.is-active { --b-bg: var(--chalk); --b-ink: var(--evergreen); --b-line: var(--chalk); } .btn--ghost:hover { --b-bg: var(--evergreen); --b-ink: var(--chalk); --b-line: var(--evergreen); } }
 .btn.is-active { outline: 1px solid var(--sage); outline-offset: 3px; }
 .routes { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 25rem; }
 .routes .btn { width: 100%; }
@@ -109,18 +102,12 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .hero .work-routes .btn { width: 100%; }
 .family-routes { margin-top: 0.8rem; }
 .family-routes p { margin: 0 0 0.35rem; font-size: 0.9375rem; font-style: italic; color: var(--eucalyptus); line-height: 1.5; }
-.hero .routes { margin: 0; max-width: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 1.4rem; }
-.route-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.3rem 0.1rem; color: var(--chalk); font-size: 1.0625rem; line-height: 1.4; text-decoration: none; border-bottom: 1px solid var(--sage); }
-.route-link .arrow { width: 1em; height: 1em; flex: none; }
-.route-link:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; border-radius: 2px; }
-.route-link:hover, .route-link.is-active { border-bottom-color: var(--chalk); }
 .hero-art { margin: 0.9rem 0 0; width: min(100%, 63rem); container-type: inline-size; }
 .hp { position: relative; }
 .hp--narrow { max-width: 32rem; margin-inline: auto; }
 .hp--wide { display: none; }
 .hp-svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; --ink: var(--eucalyptus); --ink-2: var(--sage); --wash: #2c473a; }
 .hero-note { margin: 0.35rem auto 0; max-width: 56ch; font-size: 0.875rem; line-height: 1.55; color: var(--eucalyptus); }
-.hero-note .draft { margin-right: 0.4rem; }
 @media (min-width: 64rem) {
   .hero .work-routes { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; gap: 0.8rem; }
   .hero .work-routes .btn { width: auto; }
@@ -147,7 +134,7 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 
 /* the printed names: real links, at the end of each branch */
 .hero-label { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 0.25rem; left: var(--x); top: var(--y); color: var(--chalk); text-decoration: none; font-family: var(--head); font-style: italic; font-size: clamp(1.05rem, 2.15cqw, 1.55rem); line-height: 1.4; }
-.hero-label .hl-row { display: block; padding: 0.2rem 0.1rem 0.25rem; border-bottom: 1px solid var(--sage); }
+.hero-label .hl-row { display: flex; align-items: center; min-height: 2.75rem; padding: 0.2rem 0.1rem 0.25rem; border-bottom: 1px solid var(--sage); }
 .hero-label .arrow { display: inline-block; width: 1em; height: 1em; margin-left: 0.4em; vertical-align: -0.12em; }
 .hero-label .draft { align-self: inherit; }
 .hero-label:focus-visible { outline: 2px solid var(--chalk); outline-offset: 4px; border-radius: 2px; }
@@ -225,12 +212,9 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .svc-line { font-style: italic; font-size: 1.0625rem; color: var(--pal-muted); margin: 0.2rem 0 0.9rem !important; }
 .svc-body .btn, .svc-body .pending { margin-top: 0.4rem; }
 .service .btn--ghost { --b-ink: var(--pal-strong); --b-line: var(--pal-strong); }
-.service .draft { background: var(--flag-bg); color: var(--flag-ink); }
-.pending { background: var(--pal-paper, var(--paper)); color: var(--pal-text, var(--evergreen)); border: 1px solid var(--pal-rule, var(--line)); padding: 0.75rem 1rem; border-radius: 2px; font-size: 0.9375rem; }
-@media (hover: hover) and (pointer: fine) { .service .btn--ghost:hover, .service .btn--ghost.is-active { --b-bg: var(--pal-strong); --b-ink: var(--pal-band); --b-line: var(--pal-strong); } }
 
 /* The printed branch link: the end of the business's branch on the plant, and a real link, above its window */
-.branch-link { position: absolute; z-index: 3; top: -2.15rem; left: 0; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 1.75rem; padding: 0.15rem 0.2rem; font: italic 400 1rem/1.45 var(--text); color: var(--pal-accent-text); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.branch-link { position: absolute; z-index: 3; top: -3.1rem; left: 0; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.15rem 0.2rem; font: italic 400 1rem/1.45 var(--text); color: var(--pal-accent-text); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .branch-link .arrow { width: 0.95rem; height: 0.95rem; flex: none; }
 .branch-link:focus-visible { outline: 2px solid var(--pal-strong); outline-offset: 3px; border-radius: 2px; }
 .branch-link.is-active { color: var(--pal-strong); text-decoration-color: currentColor; }
@@ -242,13 +226,11 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 .sprig .stem { stroke-width: 1.5; } .sprig .stem.twig { stroke-width: 1.2; } .sprig .lo { stroke-width: 1.2; } .sprig .lv { stroke-width: 0.8; } .sprig .lh, .sprig .hatch { stroke-width: 0.7; }
 
 /* frame "ledger": a square window with a rule and a second fine rule just outside */
-.service[data-frame="ledger"] .frame { background: var(--pal-window); border: 1px solid var(--pal-strong); outline: 1px solid var(--pal-rule); outline-offset: 6px; margin: 7px; }
+.service[data-frame="ledger"] .frame { background: var(--pal-window); border: 1px solid var(--pal-strong); border-radius: var(--ui-radius); }
 /* frame "arch": an arched window with a second arch inside */
 .service[data-frame="arch"] .frame { background: var(--pal-window); border: 1px solid var(--pal-rule); border-radius: 999px 999px 0 0; padding-top: 1.7rem; }
-.service[data-frame="arch"] .frame::before { content: ""; position: absolute; inset: 7px 7px 0; border: 1px solid var(--pal-rule); opacity: 0.6; border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
 /* palette "stationery": the text sits on one paper card with a fine inner border, like an invitation */
-.service[data-palette="stationery"] .svc-body { background: var(--pal-paper); border: 1px solid var(--pal-rule); padding: clamp(1.4rem, 3vw, 2.25rem); }
-.service[data-palette="stationery"] .svc-body::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--pal-rule); opacity: 0.45; pointer-events: none; }
+.service[data-palette="stationery"] .svc-body { background: var(--pal-paper); border: 1px solid var(--pal-rule); border-radius: var(--ui-radius); padding: clamp(1.4rem, 3vw, 2.25rem); }
 
 @media (min-width: 56rem) {
   .frame { height: 16.5rem; }
@@ -278,7 +260,7 @@ h1 .fact-flag { display: table; margin-top: 0.8rem; }
 @media (max-width: 55.99rem) {
   /* narrow screens: the stem runs down the left margin, and each branch reaches in to its business */
   [data-spine-host] .page-head .wrap, [data-spine-host] .services-head .wrap, [data-spine-host] .service .wrap { padding-left: calc(var(--pad) + 1.9rem); }
-  .branch-link { top: -1.9rem; left: 0; right: auto; }
+  .branch-link { top: -2.9rem; left: 0; right: auto; }
   .service { padding-block: 3rem 2.25rem; }
 }
 
@@ -301,11 +283,8 @@ form.enquiry input, form.enquiry select, form.enquiry textarea { display: block;
 form.enquiry select { padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23233d32' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.95rem center; background-size: 0.8rem; }
 form.enquiry textarea { min-height: 7.5rem; resize: vertical; }
 form.enquiry :focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
-form.enquiry button { display: flex; align-items: center; justify-content: center; font: 500 1.0625rem/1.25 var(--text); letter-spacing: 0.02em; padding: 0.8rem 1.5rem; min-height: 3.25rem; border: 1px solid var(--chalk); border-radius: 2px; background: var(--chalk); color: var(--evergreen); cursor: pointer; justify-self: start; position: relative; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
-form.enquiry button::before { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; opacity: 0.28; border-radius: 1px; pointer-events: none; }
-form.enquiry button:active { transform: scale(0.985); }
-@media (hover: hover) and (pointer: fine) { form.enquiry button:hover { background: var(--eucalyptus); } }
-@media (max-width: 40rem) { .btn { font-size: 1rem; padding-inline: 1.05rem; gap: 0.7rem; } form.enquiry button { width: 100%; justify-self: stretch; } .routes { max-width: none; } }
+form.enquiry button { --b-bg: var(--chalk); --b-ink: var(--evergreen); --b-line: var(--chalk); justify-self: start; }
+@media (max-width: 40rem) { form.enquiry button { width: 100%; justify-self: stretch; } .routes { max-width: none; } }
 .field-error { color: #8a1c1c; background: var(--chalk); border: 1px solid #8a1c1c; border-radius: 2px; font-weight: 500; margin: 0.35rem 0 0; padding: 0.25rem 0.6rem; font-size: 0.9375rem; }
 .hint { margin: 0.3rem 0 0; font-size: 0.9375rem; }
 .nudge { background: var(--chalk); color: var(--evergreen); border-radius: 2px; padding: 0.75rem 1rem; margin: 0.5rem 0 0; font-size: 0.9375rem; }
@@ -392,9 +371,9 @@ form.enquiry button { line-height: 1.4; }
   .hero-family { order: 1 !important; }
   .hero-art { order: 2 !important; margin-top: 0.2rem; }
   h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); }
-  .hero .lede { max-width: 42rem; margin-top: 0.7rem; }
-  .hero .work-routes { margin-top: 0.6rem; }
-  .family-routes { margin-top: 0.3rem; } .family-routes p { margin-bottom: 0.15rem; }
+  .hero .lede { max-width: 42rem; margin-top: 0.5rem; }
+  .hero .work-routes { margin-top: 0.4rem; }
+  .family-routes { margin-top: 0; } .family-routes p { margin-bottom: 0; line-height: 1.3; }
 }
 
 /* A fact that is missing or hidden shows a short placeholder; if it is ever long, let it wrap instead of pushing the page sideways */
@@ -405,7 +384,14 @@ h1 .fact-flag { max-width: 100%; white-space: normal; }
    On narrow screens they sit side by side and are compact, so the plant's names and branches stay in the first screen. */
 @media (max-width: 63.99rem) {
   .hero .work-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; max-width: none; width: 100%; margin-top: 0.7rem; }
-  .hero .work-routes .btn { min-height: 3rem; padding: 0.55rem 0.7rem; font-size: 0.95rem; gap: 0.4rem; line-height: 1.4; }
   .hero .work-routes .arrow { width: 0.9em; height: 0.9em; flex: none; }
   .hero .lede { font-size: 1.1rem; margin-top: 0.7rem; }
 }
+
+/* one system (ui.css): colours and type for it, in the Designed palette */
+.service { --ui-surface: var(--pal-paper, var(--paper)); --ui-line: var(--pal-rule, var(--line)); }
+.service .pending { color: var(--pal-text, var(--evergreen)); }
+.tone-dark, .tone-green { --ui-focus: var(--chalk); }
+.hero .family-links a { color: var(--chalk); }
+.hero .family-links { width: min(100%, 44rem); margin: 0; }
+.family-routes { text-align: left; }

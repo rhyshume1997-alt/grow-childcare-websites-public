@@ -1,0 +1,22 @@
+---
+// One shared rule for how every button and button-like link feels when pressed (all three versions). The visual part is plain CSS
+// (ui.css). This adds the two small things CSS cannot: iOS needs a touch listener before :active shows on a tap, and a very short
+// vibration (10ms) on press where the browser supports it. Feature-detected, silent where unsupported (iPhone Safari), nothing on
+// disabled buttons, nothing when the visitor prefers reduced motion. No sound. About 500 bytes, no library.
+---
+<script is:inline>
+(function () {
+  var sel = 'a.button,a.btn,button.btn,form.enquiry button';
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  document.addEventListener('pointerdown', function (e) {
+    try {
+      if (!navigator.vibrate || e.button > 0) return;
+      var t = e.target && e.target.closest && e.target.closest(sel);
+      if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; // the browser blocks it before the first tap
+      navigator.vibrate(10);
+    } catch (_) {}
+  }, { passive: true });
+})();
+</script>

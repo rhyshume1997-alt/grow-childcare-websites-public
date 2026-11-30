@@ -7,11 +7,40 @@ import '../styles/switcher.css';
 const current = versionOfPath(Astro.url.pathname);
 ---
 {SWITCHER_ON && (
+  <>
   <nav class="version-bar" aria-label="Version (preview only)" data-version-bar>
     <span class="version-bar-label">Version:</span>
     <ul>
       {VERSIONS.map((v) => <li><a href={swapVersion(Astro.url.pathname, v.key)} aria-current={current === v.key ? 'true' : undefined} data-version={v.key}>{v.label}</a></li>)}
     </ul>
+    <span class="version-bar-label">View:</span>
+    <ul class="view-switch" data-view-switch>
+      <li><button type="button" data-view="annotated" aria-pressed="true">Annotated</button></li>
+      <li><button type="button" data-view="clean" aria-pressed="false">Clean</button></li>
+      <li><button type="button" data-view="notes" aria-pressed="false">Notes</button></li>
+    </ul>
     <span class="version-bar-note">Preview only</span>
   </nav>
+  <aside class="notes-panel" data-notes-panel hidden aria-label="Notes on this page (preview only)"></aside>
+  <script is:inline>
+  (function () {
+    var d = document.documentElement, K = 'grow-view', bar = document.querySelector('[data-view-switch]');
+    function get() { try { return sessionStorage.getItem(K) || 'annotated'; } catch (_) { return 'annotated'; } }
+    function notes() {
+      var p = document.querySelector('[data-notes-panel]'); if (!p) return;
+      var items = [].slice.call(document.querySelectorAll('main .draft, main .fact-flag, footer .draft, .preview-bar')), h = '<h2>Notes on this page</h2>';
+      if (!items.length) h += '<p>No notes.</p>'; else { h += '<ol>'; items.forEach(function (m) { var b = m.closest('li,p,dd,h1,h2,h3,div') || m.parentNode, c = (b.textContent || '').replace(m.textContent, '').replace(/\s+/g, ' ').trim().slice(0, 90); h += '<li><strong></strong> <span></span></li>'; }); h += '</ol>'; }
+      p.innerHTML = h; var li = p.querySelectorAll('li'); items.forEach(function (m, i) { var b = m.closest('li,p,dd,h1,h2,h3,div') || m.parentNode; li[i].firstChild.textContent = m.textContent.trim(); li[i].lastChild.textContent = '\u2014 ' + (b.textContent || '').replace(m.textContent, '').replace(/\s+/g, ' ').trim().slice(0, 90); });
+    }
+    function set(v) {
+      d.setAttribute('data-view', v); try { sessionStorage.setItem(K, v); } catch (_) {}
+      [].forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });
+      var p = document.querySelector('[data-notes-panel]'); if (p) { if (v === 'notes') { notes(); p.hidden = false; } else p.hidden = true; }
+    }
+    d.setAttribute('data-view', get());
+    bar.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-view]'); if (b) set(b.getAttribute('data-view')); });
+    document.addEventListener('DOMContentLoaded', function () { set(get()); });
+  })();
+  </script>
+  </>
 )}

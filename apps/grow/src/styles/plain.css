@@ -1,6 +1,7 @@
 /* Version 1, PLAIN. Straight to the point, old school. System serif type, big readable text, black on white, blue underlined links,
    square boxes, strong rules. No web fonts, no images, no animation, no transitions. */
-:root { --ink: #111; --paper: #fff; --link: #0b3d91; --rule: #111; --band: #f2f2f2; --flag-bg: #fff3b0; --flag-ink: #3d2c00; --muted: #333; }
+:root { --ink: #111; --paper: #fff; --link: #0b3d91; --rule: #111; --band: #f2f2f2; --flag-bg: #fff3b0; --flag-ink: #3d2c00; --muted: #333;
+  --ui-primary-bg: var(--link); --ui-primary-ink: #fff; --ui-secondary-ink: var(--link); --ui-line: var(--rule); --ui-surface: var(--paper); --ui-btn-font: Georgia, "Times New Roman", Times, serif; --ui-btn-weight: 700; --ui-lift: 0px; --ui-shadow-c: transparent; --ui-focus: #b35c00; }
 * { box-sizing: border-box; }
 html { font-size: 112.5%; -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; } /* a page that grows past one screen when the form loads must not shift sideways for a scrollbar */
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.65 Georgia, "Times New Roman", Times, serif; }
@@ -23,15 +24,13 @@ section { padding-block: 1.75rem; }
 
 /* notices, flags */
 .preview-bar { margin: 0; padding: 0.5rem 1.25rem; max-width: none; background: var(--flag-bg); color: var(--flag-ink); font-size: 1rem; text-align: center; border-bottom: 1px solid #8a6d00; }
-.draft, .fact-flag { display: inline-block; background: var(--flag-bg); color: var(--flag-ink); border: 1px solid #8a6d00; font: 700 0.875rem/1.4 system-ui, Arial, sans-serif; padding: 0.3em 0.65em; margin-inline: 0.15em; vertical-align: baseline; white-space: nowrap; overflow-wrap: anywhere; }
 .fact { overflow-wrap: anywhere; }
-h1 .fact-flag { display: table; margin-top: 0.6rem; white-space: normal; max-width: 100%; }
 
 /* header and navigation */
 header.site { border-bottom: 3px solid var(--rule); padding: 0.9rem 0; }
 header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
 .brand { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.7rem; line-height: 1.2; }
-.brand-sub { font-weight: 400; }
+.brand-sub { font-weight: 400; margin-left: 0.28em; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; list-style: none; margin: 0; padding: 0; }
 nav a { display: inline-block; padding: 0.6rem 0; font-size: 1.125rem; font-weight: 700; }
 nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: 4px; }
@@ -47,13 +46,10 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: 4px; 
 .quick-businesses { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
 @media (min-width: 46rem) { .quick-businesses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .quick-businesses li { display: grid; gap: 0.3rem; align-content: start; }
-.quick-businesses .button { width: 100%; font-size: 1.25rem; }
-.quick-families { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.6rem; }
-.family-link { font-weight: 700; font-size: 1.1rem; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0; }
+.quick-businesses .button { width: 100%; }
 .quick-touch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.8rem; }
 .touch-line { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
 .quick-more { padding-top: 0.5rem; border-top: 1px solid var(--rule); }
-.button--quiet { background: var(--paper); color: var(--link); }
 .businesses { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 @media (min-width: 52rem) { .businesses { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .business { border: 3px solid var(--rule); padding: 1rem 1.25rem; }
@@ -63,12 +59,6 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: 4px; 
 .business-link { margin: 0 0 0.6rem; }
 .pending { margin: 0; font-size: 1rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
 
-/* buttons: one strong style */
-.button, .btn, form.enquiry button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.7rem 1.4rem; background: var(--link); color: #fff; border: 3px solid var(--link); font: 700 1.2rem/1.4 Georgia, "Times New Roman", serif; text-decoration: none; cursor: pointer; border-radius: 0; text-align: center; }
-.button:hover, .btn:hover, form.enquiry button:hover { background: #072b66; border-color: #072b66; color: #fff; }
-.btn--ghost { background: var(--paper); color: var(--link); }
-.btn--ghost:hover { background: var(--band); color: #072b66; }
-.btn .arrow { display: none; }
 
 /* page parts */
 .band { background: var(--band); border-block: 1px solid #bbb; }
@@ -154,7 +144,6 @@ footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.
   .quick { padding: 0.6rem 0.9rem 0.7rem; gap: 0.4rem; }
   .quick-label { font-size: 1.05rem; }
   .quick-businesses { gap: 0.4rem; }
-  .quick-businesses .button { min-height: 3rem; padding-block: 0.45rem; }
   .touch-line { font-size: 1.05rem; }
   .lede { margin-top: 0.5rem; }
   .intro { padding-block: 0.8rem 0.5rem; }

@@ -1,0 +1,104 @@
+/* ONE interface system for all three versions (Plain, Designed, Mix). Loaded after each version's own stylesheet.
+   The versions only change colour, type family and the lift token below; the shape, size, spacing and behaviour of buttons, boxes,
+   markers and link rows are defined once, here.
+   Rules: buttons are primary (solid) or secondary (outline), 48px tall, 4px corners, 2px border, bold, an arrow after the label.
+   Boxes have a 1px border, 4px corners, 1.25rem padding (1rem on phones), no shadow, no inner or double border.
+   Markers (Draft, To be verified, Proposed, Address unconfirmed, Unverified) are one small pill. Tap targets are at least 44px.
+   Press feedback: hover fill, a pressed state that moves down 2px with a shorter shadow and a darker fill (100ms ease),
+   a 3px keyboard focus ring. Reduced motion keeps the fill change and drops the movement. */
+:where(:root) {
+  --ui-radius: 4px; --ui-pad: 1.25rem; --ui-gap: 1.5rem; --ui-box-line-w: 1px; --ui-ctrl-line-w: 2px;
+  --ui-btn-h: 3rem; --ui-lift: 3px; --ui-shadow-c: rgb(0 0 0 / 0.28); --ui-press: 100ms;
+  --ui-pill-bg: #fff3b0; --ui-pill-ink: #3d2c00; --ui-pill-line: #cfae2a;
+  --ui-focus: #b35c00;
+}
+@media (max-width: 40rem) { :root { --ui-pad: 1rem; --ui-gap: 1.25rem; } }
+
+/* ---- buttons: primary (solid) and secondary (outline), nothing else ---- */
+.button, .btn, form.enquiry button {
+  --_bg: var(--b-bg, var(--ui-primary-bg)); --_ink: var(--b-ink, var(--ui-primary-ink)); --_line: var(--b-line, var(--ui-primary-bg));
+  --_hover: color-mix(in srgb, var(--_bg) 88%, #000); --_down: color-mix(in srgb, var(--_bg) 76%, #000);
+  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: var(--ui-btn-h); padding: 0.6em 1.2em; margin: 0; width: auto;
+  background: var(--_bg); color: var(--_ink); border: var(--ui-ctrl-line-w) solid var(--_line); border-radius: var(--ui-radius);
+  font: var(--ui-btn-weight, 500) 1.0625rem/1.4 var(--ui-btn-font, inherit); letter-spacing: 0; text-decoration: none; text-align: center;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 var(--ui-lift) 0 var(--ui-shadow-c); transform: translateY(0);
+}
+.button::before, .btn::before, form.enquiry button::before { content: none; }
+.button::after, .btn::after, form.enquiry button::after { content: "\2192"; flex: none; font-weight: 400; line-height: 1; transform: translateY(-0.04em); }
+.btn .arrow, .button .arrow { display: none; }
+.button span, .btn span { text-wrap: balance; }
+/* secondary: the same button, outlined */
+.btn--ghost, .button--quiet {
+  --b-bg: transparent; --b-ink: var(--ui-secondary-ink); --b-line: var(--ui-secondary-ink);
+  --_hover: color-mix(in srgb, var(--_line) 12%, transparent); --_down: color-mix(in srgb, var(--_line) 24%, transparent);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover, .btn:hover, form.enquiry button:hover { background: var(--_hover); color: var(--_ink); border-color: var(--_line); }
+  .btn--ghost:hover, .button--quiet:hover { color: var(--_ink); }
+}
+.button:active, .btn:active, form.enquiry button:active, .btn.is-pressed {
+  background: var(--_down); color: var(--_ink); border-color: var(--_line); transform: translateY(2px); box-shadow: 0 calc(var(--ui-lift) - 2px) 0 var(--ui-shadow-c);
+}
+.btn--ghost:active, .button--quiet:active { box-shadow: none; }
+.button:focus-visible, .btn:focus-visible, form.enquiry button:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 3px; border-radius: var(--ui-radius); }
+.button[disabled], .btn[disabled], form.enquiry button[disabled], [aria-disabled="true"].button, [aria-disabled="true"].btn { cursor: not-allowed; opacity: 0.55; transform: none; box-shadow: none; pointer-events: none; }
+/* movement only where the visitor allows it; reduced motion keeps the fill change (instant) and drops the movement */
+@media (prefers-reduced-motion: no-preference) {
+  .button, .btn, form.enquiry button { transition: transform var(--ui-press) ease, box-shadow var(--ui-press) ease, background-color var(--ui-press) ease, border-color var(--ui-press) ease, color var(--ui-press) ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:active, .btn:active, form.enquiry button:active, .btn.is-pressed { transform: none; }
+}
+/* two buttons side by side are always the same height */
+.work-routes, .quick-work { align-items: stretch; }
+.work-routes > li, .quick-work > li { display: flex; }
+.work-routes > li > .btn, .quick-work > li > .button { flex: 1 1 auto; width: 100%; }
+form.enquiry button { width: auto; }
+@media (max-width: 40rem) { form.enquiry button { width: 100%; } }
+
+/* ---- boxes and cards ---- */
+.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .profile, .box {
+  box-sizing: border-box; border: var(--ui-box-line-w) solid var(--ui-line); border-radius: var(--ui-radius); padding: var(--ui-pad); box-shadow: none; outline: 0;
+  background: var(--ui-surface);
+}
+.pending { margin: 0.9rem 0 0; font-size: 1rem; }
+.businesses, .vacancies, .profiles { gap: var(--ui-gap); }
+.nudge, [data-enquiry-result]:not(:empty) { margin-top: 0.75rem; }
+
+/* ---- markers: one small pill ---- */
+.draft, .fact-flag {
+  box-sizing: border-box; display: inline-flex; align-items: center; width: fit-content; max-width: 100%; min-height: 24px; margin: 0 0 0 0.45em; padding: 0.3em 0.8em;
+  background: var(--ui-pill-bg); color: var(--ui-pill-ink); border: 1px solid var(--ui-pill-line); border-radius: 999px;
+  font: 500 13px/1.25 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-style: normal; letter-spacing: 0.01em; text-decoration: none;
+  white-space: nowrap; vertical-align: middle; text-transform: none;
+}
+h1 .fact-flag { display: flex; margin: 0.6rem 0 0; white-space: normal; }
+.fact, .claim { text-decoration: none; }
+.fact[title], [data-fact] { border-bottom: 0; text-decoration: none; }
+abbr[title] { text-decoration: none; }
+
+/* ---- link rows (the two businesses): equal width, aligned, one underline and arrow, the marker always on its own line below ---- */
+.family-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: start; }
+@media (min-width: 40rem) { .family-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.foot-biz.family-links { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.family-links > li { display: grid; align-content: start; justify-items: start; gap: 0.1rem; margin: 0; min-width: 0; }
+.family-links a { display: inline-block; min-height: 2.75rem; padding: 0.55rem 0; font-weight: var(--ui-btn-weight, 500); line-height: 1.35; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-style: solid; }
+.family-links a::after { content: "\00a0\2192"; text-decoration: none; display: inline-block; font-weight: 400; }
+.family-links .draft { margin: 0 0 0.35rem; }
+.family-links .foot-biz-line { display: block; margin: 0; }
+.business-link { display: grid; justify-items: start; gap: 0.5rem; }
+.business-link .draft, .svc-body .draft { margin: 0.4rem 0 0; }
+
+h2 > a, h3 > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* ---- tap targets: navigation, footer and list links are at least 44px tall ---- */
+header.site nav a, footer.site a:not(.button):not(.btn), .brand, .link-list a, .links-row a, .resource-list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+footer.site ul { gap: 0; }
+.link-list { gap: 0.4rem; }
+.link-list li { display: grid; gap: 0.1rem; }
+.link-list a { align-self: start; }
+
+/* ---- Preview view switch (Annotated / Clean / Notes): Clean hides every marker and note ---- */
+html[data-view="clean"] :is(.draft, .fact-flag, .pending, .preview-bar, [data-note-only]) { display: none !important; }

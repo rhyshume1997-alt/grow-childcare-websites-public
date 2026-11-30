@@ -4,7 +4,7 @@
 @font-face { font-family: "Baskervville"; src: url("@fontsource/baskervville/files/baskervville-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("@fontsource/spectral/files/spectral-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-:root { --ink: #1c3328; --paper: #faf7f0; --link: #1f4d36; --rule: #233d32; --band: #e4e6d5; --muted: #2b4437; --green: #536f59; --evergreen: #233d32; --eucalyptus: #e4e6d5; --head: "Baskervville", Georgia, "Times New Roman", serif; --text: "Spectral", Georgia, "Times New Roman", serif; }
+:root { --ink: #1c3328; --paper: #faf7f0; --link: #1f4d36; --rule: #233d32; --band: #e4e6d5; --muted: #2b4437; --green: #536f59; --evergreen: #233d32; --eucalyptus: #e4e6d5; --ui-btn-weight: 500; --ui-primary-bg: var(--evergreen); --ui-primary-ink: #faf7f0; --ui-secondary-ink: var(--evergreen); --ui-line: var(--green); --ui-surface: #fff; --ui-btn-font: var(--text); --ui-focus: #8a5a00; --head: "Baskervville", Georgia, "Times New Roman", serif; --text: "Spectral", Georgia, "Times New Roman", serif; }
 body { font-family: var(--text); background: var(--paper); color: var(--ink); }
 h1, h2, h3, .brand { font-family: var(--head); font-weight: 400; letter-spacing: -0.005em; }
 h1 { font-size: 2.9rem; line-height: 1.18; }
@@ -14,7 +14,6 @@ h3 { font-size: 1.45rem; }
 a { color: var(--link); }
 a:hover { color: #14301f; }
 .preview-bar { background: #3d5a47; color: #faf7f0; border-bottom: 0; }
-.draft, .fact-flag { border-color: #8a6d00; }
 
 /* a dark green header and footer carry the identity */
 header.site { background: var(--evergreen); color: #faf7f0; border-bottom: 0; }
@@ -29,17 +28,12 @@ footer.site a { color: #faf7f0; }
 footer.site .foot-h { font-family: var(--text); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #e4e6d5; }
 footer.site .legal { border-top-color: rgba(250, 247, 240, 0.35); }
 footer.site :focus-visible { outline-color: #ffd54a; }
-.fact-flag, .draft { font-family: system-ui, Arial, sans-serif; }
 
 /* boxes and buttons in the Grow green */
 .quick, .business, .vacancy, .empty-state, .to-supply { border-width: 1px; border-color: var(--green); background: #fff; }
 .quick { background: var(--band); }
-.button--quiet { background: transparent; color: var(--evergreen); }
 .plate { border-top: 1px solid var(--green); }
 .plate-no { font-family: var(--head); font-style: italic; font-size: 2rem; color: var(--green); line-height: 1.2; }
-.button, .btn, form.enquiry button { background: var(--evergreen); border-color: var(--evergreen); color: #faf7f0; font-family: var(--text); font-weight: 500; letter-spacing: 0.02em; }
-.button:hover, .btn:hover, form.enquiry button:hover { background: #14301f; border-color: #14301f; color: #fff; }
-.btn--ghost { background: transparent; color: var(--evergreen); }
 .band { background: var(--band); border-block: 0; }
 form.enquiry input, form.enquiry select, form.enquiry textarea { font-family: var(--text); border-color: var(--evergreen); background: #fff; }
 .nudge, [data-enquiry-result]:not(:empty) { border-color: var(--green); background: #fff; }

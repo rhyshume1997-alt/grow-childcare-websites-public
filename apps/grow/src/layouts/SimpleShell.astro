@@ -7,6 +7,7 @@ import Fact from '../components/Fact.astro';
 import ContactLink from '../components/ContactLink.astro';
 import CrossLink from '../components/CrossLink.astro';
 import VersionBar from '../components/VersionBar.astro';
+import PressFeedback from '../components/PressFeedback.astro';
 import { SERVICES, LINKS_MODE } from '../data/services.mjs';
 import { SITE_KEY } from '../site.mjs';
 import { linker, versionOfPath, VERSIONS } from '../../lib/versions.mjs';
@@ -69,7 +70,7 @@ const hereRel = (path.replace(/\/$/, '') || '/').replace(/^\/(plain|designed|mix
         </section>
         <section aria-labelledby="foot-services">
           <h2 id="foot-services" class="foot-h">For families</h2>
-          <ul class="foot-biz">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
+          <ul class="foot-biz family-links">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
           <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
         </section>
       </div>
@@ -81,5 +82,6 @@ const hereRel = (path.replace(/\/$/, '') || '/').replace(/^\/(plain|designed|mix
       document.querySelectorAll('a[data-contact="mail"]').forEach((a) => a.addEventListener('click', () => track('email_clicked', { site: 'grow' })));
       document.querySelectorAll('a[data-contact="tel"]').forEach((a) => a.addEventListener('click', () => track('phone_clicked', { site: 'grow' })));
     </script>
+    <PressFeedback />
   </body>
 </html>

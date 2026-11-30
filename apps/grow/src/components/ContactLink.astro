@@ -10,5 +10,5 @@ const href = value ? (kind === 'mail' ? `mailto:${value}` : `tel:${value.replace
 ---
 <span class="fact" data-fact={f.path} data-fact-status={f.status}>
   {href ? <a href={href} data-contact={kind}>{value}</a> : <span>To be supplied</span>}
-  {f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> (Unverified)</span>}
+  {f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}>Unverified</span>}
 </span>

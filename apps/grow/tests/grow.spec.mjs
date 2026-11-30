@@ -435,7 +435,7 @@ test.describe('typography and sections', () => {
     const set = new Set(bg);
     for (const c of ['rgb(35, 61, 50)', 'rgb(245, 241, 231)', 'rgb(249, 244, 236)']) expect([...set], 'palette colour in use').toContain(c);
     const radii = await page.evaluate(() => [...document.querySelectorAll('.btn, button, input, select, textarea')].map((e) => parseFloat(getComputedStyle(e).borderTopLeftRadius)));
-    expect(Math.max(...radii), 'no pill buttons').toBeLessThanOrEqual(3);
+    expect(Math.max(...radii), 'no pill buttons').toBeLessThanOrEqual(4);
     const grads = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && !e.closest('nav')).length);
     expect(grads, 'no decorative gradients (only the one-pixel nav underline uses one)').toBe(0);
   });
@@ -911,7 +911,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
       await expect(page.locator('svg.hp-svg, .spine, .hp, .hero-art')).toHaveCount(0);
       await expect(page.locator('svg.plant'), 'only the small leaf touch of Mix, on the home page').toHaveCount(v === 'mix' && slug === '/' ? 1 : 0);
       expect(await page.evaluate(() => document.getAnimations().length), `animations on ${slug}`).toBe(0);
-      const moving = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); return (c.animationName !== 'none') || (parseFloat(c.transitionDuration) > 0); }).length);
+      const moving = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); const press = e.matches('a.button, a.btn, form.enquiry button') && parseFloat(c.transitionDuration) <= 0.1; return (c.animationName !== 'none') || (parseFloat(c.transitionDuration) > 0 && !press); }).length); // the only motion is the 100ms press feedback on buttons
       expect(moving, `elements with an animation or transition on ${slug}`).toBe(0);
     }
   });
@@ -1074,5 +1074,105 @@ test.describe("Lesley's email: purpose, company story, routing, no Google, inter
   });
   test('every page keeps one h1 and the three versions share the same pages', async ({ page, v }) => {
     for (const p of PAGES_ALL) { await page.goto(p || '/'); await expect(page.locator('h1')).toHaveCount(1); }
+  });
+});
+
+test.describe('one interface system: buttons, boxes, markers, link rows, tap targets, press feedback (all versions)', () => {
+  const ALL = ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'];
+  test('buttons: two types only, one height, radius, border, weight, arrow, no nested border; side-by-side buttons are the same height', async ({ page, v }) => {
+    for (const s of ALL) {
+      await page.goto(s || '/');
+      const r = await page.evaluate(() => [...document.querySelectorAll('a.button, a.btn, form.enquiry button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const c = getComputedStyle(e), b = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 24), h: b.height, r: c.borderRadius, bw: c.borderTopWidth, fw: c.fontWeight, before: getComputedStyle(e, '::before').content, after: getComputedStyle(e, '::after').content, svg: !!e.querySelector('svg.arrow') && getComputedStyle(e.querySelector('svg.arrow')).display !== 'none', ghost: e.matches('.btn--ghost, .button--quiet'), pad: parseFloat(c.paddingTop) / parseFloat(c.fontSize) }; }));
+      for (const b of r) { expect(b.h, `${s} ${b.t} height`).toBeGreaterThanOrEqual(47.5); expect(b.r).toBe('4px'); expect(b.bw).toBe('2px'); expect(b.fw).toBe(v === 'plain' ? '700' : '500'); expect(b.before, 'no inner border').toMatch(/none|normal/); expect(b.after, 'arrow').toContain('→'); expect(b.svg).toBe(false); expect(Math.round(b.pad * 100) / 100).toBe(0.6); }
+      const pairs = await page.evaluate(() => [...document.querySelectorAll('.work-routes, .quick-work')].map((g) => [...g.querySelectorAll('a')].filter((a) => a.getBoundingClientRect().width > 0).map((a) => Math.round(a.getBoundingClientRect().height * 10) / 10)));
+      for (const hs of pairs) expect(new Set(hs).size, `side-by-side buttons on ${s}: ${hs}`).toBe(1);
+    }
+  });
+  test('boxes: one border (1px), radius (4px), no shadow, no outline, no inner or double border; markers: one pill, no dashed or dotted lines anywhere', async ({ page }) => {
+    for (const s of ALL) {
+      await page.goto(s || '/');
+      const r = await page.evaluate(() => {
+        const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+        const boxes = [...document.querySelectorAll('.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .profile')].filter(vis).map((e) => { const c = getComputedStyle(e), p = getComputedStyle(e, '::before'); return [e.className, c.borderTopWidth, c.borderTopStyle, c.borderRadius, c.boxShadow, c.outlineStyle, p.content]; });
+        const pills = [...document.querySelectorAll('.draft, .fact-flag')].filter(vis).map((e) => { const c = getComputedStyle(e); return [c.fontSize, c.borderRadius, c.borderTopStyle, c.backgroundColor, c.color, c.fontWeight]; });
+        const lines = [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); return /dotted|dashed/.test(`${c.borderTopStyle} ${c.borderBottomStyle} ${c.borderLeftStyle} ${c.borderRightStyle} ${c.textDecorationLine !== 'none' ? c.textDecorationStyle : ''}`) && vis(e); }).map((e) => e.tagName + '.' + e.className);
+        return { boxes, pills, lines };
+      });
+      for (const b of r.boxes) { expect(b.slice(1, 4), `${s} ${b[0]}`).toEqual(['1px', 'solid', '4px']); expect(b[4]).toBe('none'); expect(b[5]).toBe('none'); expect(b[6]).toMatch(/none|normal/); }
+      expect(new Set(r.pills.map((p) => p.join('|'))).size, `markers on ${s} share one style`).toBe(1);
+      if (r.pills.length) expect(r.pills[0][1]).toBe('999px');
+      expect(r.lines, `no dashed or dotted lines on ${s}`).toEqual([]);
+    }
+  });
+  test('link rows: the two businesses have equal width, the same underline and arrow, and the marker on its own line below', async ({ page }) => {
+    await page.goto('/');
+    const lists = page.locator('ul.family-links');
+    expect(await lists.count()).toBeGreaterThanOrEqual(2);
+    for (const ul of await lists.all()) {
+      if (!(await ul.isVisible())) continue;
+      const items = await ul.locator('> li').evaluateAll((els) => els.map((li) => { const a = li.querySelector('a'), m = li.querySelector('.draft'), ab = a.getBoundingClientRect(), lb = li.getBoundingClientRect(); return { w: Math.round(lb.width), top: Math.round(ab.top), ul: getComputedStyle(a).textDecorationLine, uw: getComputedStyle(a).textDecorationThickness, arrow: getComputedStyle(a, '::after').content, markerBelow: m ? m.getBoundingClientRect().top >= ab.bottom - 1 : null }; }));
+      expect(items.length).toBe(SERVICES.length);
+      if (new Set(items.map((i) => i.top)).size === 1) expect(new Set(items.map((i) => i.w)).size, 'equal width').toBe(1);
+      for (const i of items) { expect(i.ul).toContain('underline'); expect(i.arrow).toContain('→'); if (i.markerBelow !== null) expect(i.markerBelow).toBe(true); }
+      expect(new Set(items.map((i) => i.uw)).size).toBe(1);
+    }
+  });
+  test('tap targets: every navigation, footer, list link, button and form control is at least 44px tall (inline links inside sentences excepted)', async ({ page }) => {
+    for (const s of ALL) {
+      await page.goto(s || '/');
+      const small = await page.evaluate(() => [...document.querySelectorAll('a, button, input:not([type=hidden]), select, textarea')].filter((e) => { if (e.closest('[data-version-bar], .notes-panel') || e.classList.contains('skip')) return false; const b = e.getBoundingClientRect(); if (b.width === 0 || b.height === 0 || getComputedStyle(e).position === 'absolute' && getComputedStyle(e).clip !== 'auto') return false; if (getComputedStyle(e).display === 'inline' && e.closest('p, dd, li > span')) return false; if (e.matches('input[name="company_website"]') || e.tabIndex < 0) return false; return b.height < 43.5; }).map((e) => `${(e.textContent || e.name).trim().slice(0, 28)}: ${Math.round(e.getBoundingClientRect().height)}`));
+      expect(small, `small targets on ${s}`).toEqual([]);
+    }
+  });
+  test('Clean view hides every marker and note; Annotated brings them back; Notes lists them; the choice is kept across pages', async ({ page }) => {
+    await page.goto('/');
+    const sw = page.locator('[data-view-switch]');
+    const shown = () => page.locator('.draft:visible, .fact-flag:visible, .pending:visible, .preview-bar:visible').count();
+    expect(await shown()).toBeGreaterThan(0);
+    await sw.getByRole('button', { name: 'Clean' }).click(); expect(await shown()).toBe(0); await expect(sw.getByRole('button', { name: 'Clean' })).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/about'); expect(await shown(), 'kept on the next page').toBe(0);
+    await sw.getByRole('button', { name: 'Notes' }).click(); await expect(page.locator('[data-notes-panel]')).toBeVisible(); expect(await page.locator('[data-notes-panel] li').count()).toBeGreaterThan(3); expect(await shown()).toBeGreaterThan(0);
+    await sw.getByRole('button', { name: 'Annotated' }).click(); await expect(page.locator('[data-notes-panel]')).toBeHidden(); expect(await shown()).toBeGreaterThan(0);
+  });
+  test('press feedback: a real pressed state (moves down 2px, shorter shadow, darker fill) in 100ms, a visible focus ring, the same on every button', async ({ page, v }) => {
+    for (const s of ['', '/contact']) {
+      await page.goto(s || '/');
+      const btn = page.locator('a.button:visible, a.btn:visible, form.enquiry button:visible').first(); await btn.scrollIntoViewIfNeeded();
+      const rest = await btn.evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, tr: c.transform, sh: c.boxShadow, dur: c.transitionDuration, prop: c.transitionProperty }; });
+      expect(parseFloat(rest.dur.split(',')[0])).toBeCloseTo(0.1, 2); expect(rest.prop).toContain('transform');
+      const box = await btn.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await page.waitForTimeout(220);
+      const down = await btn.evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, tr: c.transform, sh: c.boxShadow }; });
+      expect(down.tr, 'moves down').toBe('matrix(1, 0, 0, 1, 0, 2)'); expect(down.bg, 'darker fill').not.toBe(rest.bg);
+      if (v !== 'plain') expect(down.sh).not.toBe(rest.sh); // Plain has no decoration, so no shadow to shorten
+      await page.mouse.move(2, 2); await page.mouse.up(); // released away from the button, so the link is not followed
+    }
+    await page.goto('/');
+    const ring = await page.locator('a.button:visible, a.btn:visible').first().evaluate((e) => { e.focus({ focusVisible: true }); const c = getComputedStyle(e); return [c.outlineStyle, parseFloat(c.outlineWidth)]; });
+    expect(ring[0]).toBe('solid'); expect(ring[1]).toBeGreaterThanOrEqual(3);
+  });
+  test('press feedback: reduced motion keeps the fill change but no movement and no transition', async ({ browser, v }) => {
+    const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4303', reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }); const page = patchPage(await ctx.newPage(), v);
+    await page.goto('/contact'); const btn = page.locator('form.enquiry button').first(); await btn.scrollIntoViewIfNeeded();
+    expect(await btn.evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+    const box = await btn.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
+    expect(await btn.evaluate((e) => getComputedStyle(e).transform)).toBe('none'); await page.mouse.up(); await ctx.close();
+  });
+  test('haptics: one 10ms vibration on press where supported, nothing on disabled buttons, nothing and no error where unsupported', async ({ browser, v }) => {
+    const press = async (init) => {
+      const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4303', viewport: { width: 1440, height: 900 } }); const page = patchPage(await ctx.newPage(), v); const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+      await page.addInitScript(init); await page.goto('/contact'); await page.locator('form.enquiry').scrollIntoViewIfNeeded();
+      const btn = page.locator('form.enquiry button').first(); const box = await btn.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await page.mouse.up();
+      const calls = await page.evaluate(() => window.__vib ?? null); return { calls, errors, ctx, page };
+    };
+    let r = await press(() => { window.__vib = []; Object.defineProperty(navigator, 'vibrate', { value: (n) => { window.__vib.push(n); return true; }, configurable: true }); });
+    expect(r.calls).toEqual([10]); await r.ctx.close();
+    r = await press(() => { window.__vib = []; Object.defineProperty(navigator, 'vibrate', { value: undefined, configurable: true }); });
+    expect(r.calls).toEqual([]); expect(r.errors).toEqual([]); await r.ctx.close();
+    r = await press(() => { window.__vib = []; Object.defineProperty(navigator, 'vibrate', { value: (n) => { window.__vib.push(n); return true; }, configurable: true }); document.addEventListener('DOMContentLoaded', () => { document.querySelector('form.enquiry button').disabled = true; }); });
+    expect(r.calls).toEqual([]); await r.ctx.close();
+    const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4303', reducedMotion: 'reduce' }); const page = patchPage(await ctx.newPage(), v);
+    await page.addInitScript(() => { window.__vib = []; Object.defineProperty(navigator, 'vibrate', { value: (n) => { window.__vib.push(n); return true; }, configurable: true }); });
+    await page.goto('/contact'); const b = page.locator('form.enquiry button').first(); await b.scrollIntoViewIfNeeded(); const box = await b.boundingBox(); await page.mouse.move(box.x + 5, box.y + 5); await page.mouse.down(); await page.mouse.up();
+    expect(await page.evaluate(() => window.__vib), 'no vibration with reduced motion').toEqual([]); await ctx.close();
   });
 });
