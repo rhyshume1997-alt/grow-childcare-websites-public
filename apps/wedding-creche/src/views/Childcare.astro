@@ -41,9 +41,9 @@ const contents = [
       <p class="s-menu-item"><strong><Fact path="wedding_creche.signature_offer_name" /></strong><br />{STARTER.description} <span class="s-price">{priceLabel(STARTER)}</span></p>
       <h3>Add to your menu</h3>
       <ul class="s-list">
-        {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}{PRICES_PUBLISHED && o.price && <span class="s-price"> {o.price}</span>}</li>)}
+        {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}<span class="s-price"> {priceLabel(o)}</span></li>)}
       </ul>
-      <p class="s-muted">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : 'Prices are set out in your plan.'} Nothing is confirmed until it's agreed in writing.</p>
+      <p class="s-muted">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : 'Prices are set out in your plan, with an invoice once it is agreed. There is no online payment.'} Nothing is confirmed until it's agreed in writing.</p>
     </div>
   </div>
 </section>
@@ -62,13 +62,14 @@ const contents = [
   <div class="s-wrap">
     <h2 class="s-h2" id="collections-title">Ways to put it together</h2>
     <p class="s-intro">Three starting points, shaped by how much of the day you'd like covered. Every one can be changed, added to or trimmed.</p>
-    <ul class="s-cards" data-verify="Please approve the collection names and what each includes, or suggest your own.">
+    <ul class={mix ? 's-cards s-stationery' : 's-cards'} data-verify="Please approve the collection names and what each includes, or suggest your own.">
       {COLLECTIONS.map((c) => (
         <li class="s-card">
+          <p class="s-tier">{c.tier}</p>
           <h3>{c.name}</h3>
           <p class="s-muted">{c.when}</p>
           <ul class="s-list s-list-plain">{c.includes.map((i) => <li>{i}</li>)}</ul>
-          <p class="s-price">{priceLabel({ price: null })}</p>
+          <p class="s-price">{priceLabel(c)}</p>
         </li>
       ))}
     </ul>

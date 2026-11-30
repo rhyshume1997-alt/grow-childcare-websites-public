@@ -92,9 +92,9 @@ test('every unconfirmed fact shows its status flag, and missing facts never show
   }
 });
 
-test('a missing fact in the heading wraps instead of overflowing the page (worst case: one long token)', async ({ page }) => {
+test('a missing fact at the top of the home page wraps instead of overflowing the page (worst case: one long token)', async ({ page }) => {
   await page.goto('/designed');
-  await page.locator('h1 .fact').evaluate((el) => { el.firstChild.textContent = '[wedding_creche.core_message]'; el.insertAdjacentText('beforeend', 'x'.repeat(60)); });
+  await page.locator('.welcome-tagline .fact').evaluate((el) => { el.firstChild.textContent = '[wedding_creche.core_message]'; el.insertAdjacentText('beforeend', 'x'.repeat(60)); });
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
@@ -519,9 +519,9 @@ test('calendar: keyboard moves by day, week and month, and Enter chooses', async
   expect(await form.locator('.cal-day[tabindex="0"]').count()).toBe(1);
 });
 
-test('routing: booking enquiries go to the director, general ones to the office (simulated)', async ({ page }, info) => {
+test('routing: booking enquiries go to Lesley, general ones to the Grow Childcare office (simulated)', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  for (const [label, expected] of [["We're getting married", 'the director'], ["I'm attending as a guest", 'the director'], ['Other', 'Wedding Crèche Scotland enquiries']]) {
+  for (const [label, expected] of [["We're getting married", 'Lesley (wedding and event bookings)'], ["I'm attending as a guest", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
     await page.goto('/designed/enquire');
     const form = page.locator('form[data-simulated-enquiry]');
     await expect(form).toHaveAttribute('data-hydrated', 'true');
@@ -547,7 +547,7 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   await expect(compare).toContainText('CS2026000473');
   const menu = page.locator('.menu-card');
   for (const o of ['Additional childcare practitioners', 'Extended childcare hours', 'Teepee hire', 'Party bags', 'Toys, games and play equipment']) await expect(menu).toContainText(o);
-  await expect(page.locator('#collections')).not.toContainText(/bronze|silver|gold/i);
+  for (const t of ['Bronze', 'Silver', 'Gold']) await expect(page.locator('#collections')).toContainText(t); // Lesley, 30 Nov: a bronze, silver and gold style
   await expect(page.locator('body')).not.toContainText('£');
 });
 
@@ -560,6 +560,7 @@ import fs from 'node:fs';
 import nodePath from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clientSourceLabel, CLIENT_LABELS } from '../src/lib/client-labels.mjs';
+import { PENDING } from '../src/lib/pendingFacts.ts';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 // Working vocabulary: the owner, briefs, builders, the source pack, the lead, Rhys, discovery notes, session IDs and
 // working files. ("lead" alone is a normal word, so only its internal senses are listed.)
@@ -625,7 +626,7 @@ test.describe('nothing internal reaches the client', () => {
   });
 
   test('every hover note on a flagged fact is client wording', async ({ page }) => {
-    const pending = ["Please confirm. We'll check it against the Care Inspectorate register before publishing.", "Please confirm. We'll check it against the official Care Inspectorate register before publishing.", 'Please tell us how the babysitting service is regulated, if at all.'];
+    const pending = Object.values(PENDING).map((f) => f.source);
     const seen = new Set();
     for (const url of ['/', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`])]) {
       await page.goto(url);

@@ -82,8 +82,7 @@ for (const v of SIMPLE) {
         const glance = await page.locator('.s-glance').boundingBox();
         expect(glance.y, 'At a glance starts on the first screen').toBeLessThan(vh);
       }
-      await expect(page.locator('.s-glance')).toContainText('A wedding crèche');
-      await expect(page.locator('.s-glance')).toContainText('Individual babysitting');
+      for (const t of ['Tailored to your day', 'A registered crèche', 'Babysitting, separately', 'An enquiry is free']) await expect(page.locator('.s-glance')).toContainText(t);
     });
 
     test('big, readable text and no animation', async ({ page }) => {
@@ -107,7 +106,7 @@ for (const v of SIMPLE) {
       }
       await page.goto(at(v, '/our-childcare'));
       for (const value of ['up to 32 children', '3 months to 12 years', 'CS2026000473']) await expect(page.locator('#nanny-or-creche [data-fact]', { hasText: value }).first()).toHaveAttribute('data-fact-status', 'unverified');
-      await expect(page.locator('#collections')).not.toContainText(/bronze|silver|gold/i);
+      for (const t of ['Bronze', 'Silver', 'Gold']) await expect(page.locator('#collections')).toContainText(t); // Lesley, 30 Nov: a bronze, silver and gold style
     });
 
     test('our childcare: the jump links all lead somewhere, and the menu lists the options', async ({ page }) => {
@@ -132,7 +131,7 @@ for (const v of SIMPLE) {
 
     test('the same enquiry pathways: routing, the calendar, and a simulated send that keeps you in this version', async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop');
-      for (const [label, expected] of [["We're getting married", 'the director'], ['Other', 'Wedding Crèche Scotland enquiries']]) {
+      for (const [label, expected] of [["We're getting married", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
         await page.goto(at(v, '/enquire'));
         const form = page.locator('form[data-simulated-enquiry]');
         await expect(form).toHaveAttribute('data-hydrated', 'true');

@@ -6,7 +6,7 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 |---|---|---|---|
 | `wedding_creche.age_range` | FAQ "What ages do you look after?" and the enquiry age bands (currently 0 to 12) | /our-childcare, /enquire | 2026-11-29 |
 | `wedding_creche.staffing_approach` | How staff numbers are worked out (ratios or method). Referenced on the "On the day" card, the plan sheet and an FAQ | /, /our-childcare | 2026-11-29 |
-| `wedding_creche.insurance` | Public liability cover. Grouped under the registration placeholder for now | /, /our-childcare | 2026-11-29 |
+| `wedding_creche.insurance` | Lesley (30 Nov): neutral wording only, with no named insurer: "Specialist insurance is arranged for each booking." Shown unverified until she confirms it's in place | all versions: home, /our-childcare | 2026-11-29, updated 2026-11-30 |
 | `wedding_creche.meals_and_dietary` | How children's meals and dietary needs are arranged with venues | / (Wedding Breakfast card), /our-childcare FAQ | 2026-11-29 |
 | `wedding_creche.evening_care` | Latest finish time, sleep provision, nappy changing, late-evening pricing | / (The Evening card) | 2026-11-29 |
 | `wedding_creche.little_guests_table` | Whether a little guests' table is offered and what it includes | / (seating card), /our-childcare | 2026-11-29 |
@@ -28,6 +28,9 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 | `wedding_creche.creche_capacity` | Client says the crèche can accommodate up to 32 children. Shown as unverified (`src/lib/pendingFacts.ts`) until checked against the Care Inspectorate register | /our-childcare | 2026-11-30 |
 | `wedding_creche.creche_age_range` | Client says 3 months to 12 years. Also answers the earlier `age_range` request. Shown as unverified until checked | /our-childcare | 2026-11-30 |
 | `wedding_creche.care_inspectorate_number` | Client-supplied registration number CS2026000473. Must be verified against the official Care Inspectorate register, and what it covers confirmed, before publication. Babysitting is not covered by it | /our-childcare | 2026-11-30 |
-| `wedding_creche.babysitting_regulation` | How the separate babysitting service is regulated, if at all. The site says only that it isn't covered by the crèche registration | /our-childcare | 2026-11-30 |
-| `wedding_creche.menu_prices` | The client has given indicative charges, but no public pricing is approved. Price fields are ready in `src/data/menu.ts` (all null, `PRICES_PUBLISHED = false`). No figures are committed: the repo is public | /our-childcare | 2026-11-30 |
+| `wedding_creche.babysitting_regulation` | Lesley (30 Nov): babysitting is not a registered service. Shown as "not a registered service", unverified until she approves the wording | all versions: home, /our-childcare | 2026-11-30 |
+| `wedding_creche.menu_prices` | The client has given indicative charges, but no public pricing is approved. Every item shows the placeholder "Price to follow". Approved figures can only come in privately at build time (`WCS_PRICES_PUBLISHED`, `WCS_PRICE_LIST`; see `docs/MENU-AND-PRICES.md`). No figures are committed: the repo is public | /our-childcare | 2026-11-30 |
 | `wedding_creche.invoicing` | Client invoices after the plan is agreed; no online payment. The FAQ says so, marked `data-verify` | /our-childcare | 2026-11-30 |
+| `wedding_creche.babysitting_team` | Lesley (30 Nov): babysitting is staffed by the same team as the crèche. Shown unverified | all versions: /our-childcare | 2026-11-30 |
+| `wedding_creche.staffing_standards` | Lesley (30 Nov): staffing follows the National Health and Social Care Standards. No ratio detail is shown. Unverified | all versions: /our-childcare | 2026-11-30 |
+| `wedding_creche.invoicing_system` | Lesley (30 Nov): invoices are sent through Xero. There's no integration and no online payment | all versions: home, /our-childcare | 2026-11-30 |

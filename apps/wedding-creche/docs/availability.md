@@ -23,12 +23,28 @@ Choosing a date only fills the form's date field. The form, the success card and
 - **`horizon`:** dates after it show as "availability unconfirmed".
 - **`sample: true`:** shows the "Demonstration dates only: not real availability or bookings" notice. Set it to `false` only when the file holds real, approved availability.
 
-## Updating it (simplest option, no services)
-1. Lesley keeps her diary as she does now. Private details stay there.
-2. When a date is committed, or pencilled in, the date and its state go into `availability.json`. That can be a small edit in GitHub's web editor, or a line sent to whoever maintains the site.
-3. The site rebuilds and redeploys. Nothing else changes.
+## How to update the calendar (a guide for Lesley)
+The calendar reads one small file, `apps/wedding-creche/src/data/availability.json`. Nothing else needs to change, and it costs nothing.
 
-This costs nothing, needs no new account, and keeps every private detail out of the website.
+1. Keep your diary as you do now. Private details (names, venues, times) stay there and never go in this file.
+2. When a date is committed, or pencilled in, add one line to the `dates` list: the date as year-month-day, then its state.
+   ```json
+   "dates": {
+     "2027-06-19": "unavailable",
+     "2027-06-26": "unconfirmed"
+   }
+   ```
+   - `"unavailable"`: the crèche is already committed that day. Visitors can't pick it on the calendar.
+   - `"unconfirmed"`: something may be pencilled in. Visitors can still pick it and enquire.
+   - Any date not listed shows as available for enquiry, up to the `horizon` date.
+   - To free a date again, delete its line.
+3. The easiest way to edit is GitHub's web editor: open the file, click the pencil, make the change and press "Commit changes". If you'd rather not, send the date and state to whoever maintains the site and they'll add it.
+4. The site rebuilds and the new dates show on all three versions of the site in a minute or two.
+5. When the file holds real dates, change `"sample": true` to `"sample": false`. That removes the "Demonstration dates only" notice.
+
+The site's tests check the file every time: a date written the wrong way, or a state that isn't one of the three, stops the update before it goes live.
+
+Choosing a date on the calendar only fills in the enquiry form. Nothing is reserved, booked or paid for.
 
 ## Could Lesley's existing calendar be the source? (investigated, not connected)
 Yes, in principle, without exposing private details. The site would only ever take *whether* a day is busy, never *what* is happening.

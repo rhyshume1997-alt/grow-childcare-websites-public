@@ -7,7 +7,7 @@ import Rich from '../components/Rich.astro';
 import Thistle from '../components/Thistle.astro';
 import { at, type Version } from '../lib/versions';
 import { familyLinks } from '../lib/family';
-import { LEDE, LEDE_VERIFY, AT_A_GLANCE, INTRO, ON_THE_DAY, AUDIENCES_INTRO, AUDIENCES, STEPS_SHORT, MOMENTS, FAQ_HOME, TEAM, TRUST } from '../content/site';
+import { HEADLINE, HEADLINE_VERIFY, LEDE, LEDE_VERIFY, AT_A_GLANCE, INTRO, ON_THE_DAY, AUDIENCES_INTRO, AUDIENCES, STEPS_SHORT, MOMENTS, FAQ_HOME, TEAM, TRUST } from '../content/site';
 interface Props { version: Extract<Version, 'plain' | 'mix'> }
 const { version } = Astro.props;
 const mix = version === 'mix';
@@ -19,7 +19,8 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
   <div class="s-wrap s-hero-grid">
     <div class="s-hero-text">
       {mix && <Thistle class="s-thistle" />}
-      <h1 id="home-title"><Fact path="wedding_creche.core_message" /></h1>
+      <h1 id="home-title" data-verify={HEADLINE_VERIFY}>{HEADLINE}</h1>
+      <p class="s-tagline"><Fact path="wedding_creche.core_message" /></p>
       <p class="s-lede" data-verify={LEDE_VERIFY}>{LEDE}</p>
       <p class="s-actions">
         <a class="s-btn s-btn-big" href={link('/enquire')}>Make an enquiry</a>

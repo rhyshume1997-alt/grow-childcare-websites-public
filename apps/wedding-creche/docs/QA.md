@@ -738,3 +738,29 @@ See `docs/VERSIONS.md`. Plain, Designed and Mix are served on one site under `/p
   - choice buttons whose spoken name didn't match their text (fixed);
   - a line that wouldn't wrap on phones (fixed).
 - **Screenshots:** first screen of each page at 1440 and 390 in `docs/evidence/versions/`.
+
+## Lesley's email of 30 Nov 2026: checklist (all three versions)
+Tests: `tests/lesley.spec.mjs`, plus the existing app, versions and shared suites.
+
+| # | Point | Status |
+|---|---|---|
+| 1 | Availability calendar driven by a data file, with a guide | Done and tested. See `src/data/availability.json` and `docs/availability.md`. Picking a date fills the form and nothing is reserved |
+| 1 | No online payment anywhere; bookings invoiced through Xero | Done and tested. No payment fields or services. The menu, FAQ and At a glance say so |
+| 2 | CS2026000473; up to 32 children aged 3 months to 12 years, in a crèche setting | Done and tested. Shown unverified, with "To be verified against the Care Inspectorate register before publishing" |
+| 3 | Babysitting is a separate, non-registered service, by the same staff | Done and tested. It's labelled "Not registered" and "the same team as the crèche" (unverified) |
+| 4 | Tailored to each wedding, event and family; staffing follows national standards; no ratio detail | Done and tested. The h1 on every version says it. No ratios appear anywhere (tested) |
+| 5 | Bronze, silver and gold style menu with extras; editable placeholder prices | Done and tested. Bronze, Silver and Gold collections; "Price to follow" placeholders; real prices only via private build settings (`docs/MENU-AND-PRICES.md`) |
+| 6 | Patterns from the reference sites | Partly. The sites are blocked from this environment and search found little. The patterns already in place are tiers, extras, crèche vs babysitting, how it works and FAQs. Nothing was copied |
+| 7 | Insurance wording neutral, with no named insurer | Done and tested. "Specialist insurance is arranged for each booking" (unverified) is the only insurance wording |
+| 8 | Bookings to Lesley, general enquiries to hello@growchildcare.co.uk; simulated | Done and tested. Delivery is ready to switch on (`docs/ENQUIRY-DELIVERY.md`) and nothing is sent |
+| 9 | No Google reviews or business profile | Done and tested. No widgets, ratings, maps or profile links |
+| 10 | All of it on /plain, /designed and /mix | Done and tested |
+
+**Gates on the final build:**
+- unit tests: 31/31;
+- copy lint: 0 errors, 0 warnings;
+- SEO: 0 failures;
+- safety: 17/17;
+- app tests: 148 passed;
+- shared e2e with the Lead's spec: 40/40 (main's older spec: 30/40, the known opener failures);
+- Impeccable: 60/60 (cream-palette only, on Designed and Mix).

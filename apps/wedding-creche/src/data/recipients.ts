@@ -1,18 +1,29 @@
 // Who an enquiry goes to. Owned by the Wedding Crèche builder. SIMULATED: nothing is sent.
-// Client feedback (30 Nov 2026): wedding and event booking enquiries go to the director; general enquiries go to
-// the general office mailbox. The real addresses live in the shared routing table (facts/routing.yaml, lead
-// owned) once they're supplied and the email service is verified. None are written here: this repository is public.
-// Until the lead adds the director's route to routing.yaml, withWeddingRoutes() adds it, with no inbox.
+// Lesley, 30 Nov 2026: wedding and event booking enquiries go straight to Lesley; general enquiries go to the Grow
+// Childcare office at hello@growchildcare.co.uk (already published on the site). Lesley's own address is never
+// written here, because this repository is public: it's supplied privately when delivery is switched on (see
+// src/lib/delivery.ts and docs/ENQUIRY-DELIVERY.md). The shared table (facts/routing.yaml, lead owned) gets the same
+// routes when the lead updates it; until then withWeddingRoutes() applies them, with no inboxes in the page.
 
 export const DIRECTOR_ROUTE = 'wedding-director';
 export const OFFICE_ROUTE = 'wedding-general';
 
-type Route = { label: string; inbox?: string | null; status: string };
+// The words the visitor sees after a (simulated) send: "this enquiry would go to …".
+export const ROUTE_LABELS: Record<string, string> = {
+  [DIRECTOR_ROUTE]: 'Lesley (wedding and event bookings)',
+  [OFFICE_ROUTE]: 'the Grow Childcare office (general enquiries)',
+};
+
+type Route = { label: string; inbox?: string | null; status: string; note?: string };
 type Table = { mode: string; site: string; default: string; routes: Record<string, Route> };
 
 export function withWeddingRoutes<T extends Table>(table: T): T {
-  if (table.routes[DIRECTOR_ROUTE]) return table;
-  return { ...table, routes: { ...table.routes, [DIRECTOR_ROUTE]: { label: 'the director (wedding and event bookings)', inbox: null, status: 'missing' } } };
+  const routes: Record<string, Route> = { ...table.routes };
+  for (const [key, label] of Object.entries(ROUTE_LABELS)) {
+    // Labels only. Inboxes stay out of the page: the browser never needs them.
+    routes[key] = { label, inbox: null, status: routes[key]?.status ?? 'missing' };
+  }
+  return { ...table, routes };
 }
 
 // Anything about a particular wedding or event is a booking enquiry; general questions go to the office.

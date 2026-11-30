@@ -2682,3 +2682,12 @@ html:not(.js) .tp-moment { cursor: default; }
 /* A fact's placeholder or flag can be one long token (in a build where a fact is missing). Let it wrap rather than
    push the page sideways on a phone. Only breaks where a line would otherwise overflow. */
 .fact, .fact-flag { overflow-wrap: anywhere; }
+
+/* Lesley (30 Nov): the collections in a bronze, silver and gold style. The tier is printed small above each name,
+   like a menu course, in the stationery's own ink rather than metallic effects. */
+.collection-tier { margin: 0 0 0.2rem; font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rose-ink); }
+
+/* Lesley (30 Nov): the heading now says the childcare is tailored to each wedding or event. The earlier line,
+   "Every little guest deserves a place", stays just under it as a quieter italic tagline. */
+.welcome-tagline { margin: -0.25rem 0 0.9rem; font-size: var(--step-1); font-style: italic; color: var(--rose-ink); }
+.welcome-tagline .fact-flag { font-style: normal; }

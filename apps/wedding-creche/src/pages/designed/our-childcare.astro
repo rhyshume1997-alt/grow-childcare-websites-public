@@ -5,6 +5,8 @@ import Fact from '../../components/Fact.astro';
 import Thistle from '../../components/Thistle.astro';
 import { familyLinks } from '../../lib/family';
 import PendingFact from '../../components/PendingFact.astro';
+import Rich from '../../components/Rich.astro';
+import { CRECHE, BABYSITTING, FAQ_ALL } from '../../content/site';
 import { STARTER, OPTIONS, COLLECTIONS, priceLabel, PRICES_PUBLISHED } from '../../data/menu';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
@@ -36,11 +38,11 @@ const provider = { '@type': 'Organization', name: site.name };
           <div><dt>To start</dt><dd><span class="menu-dish"><Fact path="wedding_creche.signature_offer_name" /></span><span class="menu-desc">{STARTER.description}</span><span class="menu-price">{priceLabel(STARTER)}</span></dd></div>
           <div><dt>Add to your menu</dt><dd>
             <ul class="menu-options">
-              {OPTIONS.map((o) => <li><span class="menu-dish">{o.name}</span><span class="menu-desc">{o.description}</span>{PRICES_PUBLISHED && o.price && <span class="menu-price">{o.price}</span>}</li>)}
+              {OPTIONS.map((o) => <li><span class="menu-dish">{o.name}</span><span class="menu-desc">{o.description}</span><span class="menu-price">{priceLabel(o)}</span></li>)}
             </ul>
           </dd></div>
         </dl>
-        <p class="menu-foot">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : "Prices are set out in your plan."} Nothing is confirmed until it's agreed in writing.</p>
+        <p class="menu-foot">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : 'Prices are set out in your plan, with an invoice once it is agreed. There is no online payment.'} Nothing is confirmed until it's agreed in writing.</p>
       </div>
     </div>
   </section>
@@ -75,10 +77,11 @@ const provider = { '@type': 'Organization', name: site.name };
       <ul class="collection-list" data-verify="Please approve the collection names and what each includes, or suggest your own.">
         {COLLECTIONS.map((c) => (
           <li class="collection">
+            <p class="collection-tier">{c.tier}</p>
             <h3 class="collection-name">{c.name}</h3>
             <p class="collection-when">{c.when}</p>
             <ul class="collection-includes">{c.includes.map((i) => <li>{i}</li>)}</ul>
-            <p class="collection-price">{priceLabel({ price: null })}</p>
+            <p class="collection-price">{priceLabel(c)}</p>
           </li>
         ))}
       </ul>
@@ -124,36 +127,17 @@ const provider = { '@type': 'Organization', name: site.name };
         <p class="lede">We offer two separate services, and we'll help you choose. It depends on how many children are coming, their ages and how you'd like them looked after.</p>
       </div>
       <div class="compare">
-        <div class="compare-col">
-          <h3>A wedding crèche</h3>
-          <p>A space at the venue with our team, for several families' children at once.</p>
-          <dl class="service-facts">
-            <div><dt>How many</dt><dd><PendingFact path="wedding_creche.creche_capacity" /></dd></div>
-            <div><dt>Ages</dt><dd><PendingFact path="wedding_creche.creche_age_range" /></dd></div>
-            <div><dt>Care Inspectorate</dt><dd data-verify="Please confirm the registration number and what it covers. We'll check it against the Care Inspectorate register before publishing.">Registration number <PendingFact path="wedding_creche.care_inspectorate_number" /></dd></div>
-            <div><dt>Staffing</dt><dd>How many of us depends on the children's ages and what each of them needs. It's set out in your plan.</dd></div>
-          </dl>
-          <p class="compare-lead">Often a good fit when:</p>
-          <ul>
-            <li>Several families are bringing children of different ages.</li>
-            <li>You'd like a space at the venue set up for play and rest.</li>
-            <li>You'd like the children to share the day together.</li>
-          </ul>
-        </div>
-        <div class="compare-col">
-          <h3>Individual babysitting</h3>
-          <p>One of our team looking after one family's children, sometimes called a wedding nanny. For example, settling little ones in a hotel room while their parents enjoy the evening.</p>
-          <dl class="service-facts">
-            <div><dt>A separate service</dt><dd>Babysitting isn't part of the crèche, and isn't covered by the crèche's Care Inspectorate registration.</dd></div>
-            <div><dt>Regulation</dt><dd><PendingFact path="wedding_creche.babysitting_regulation" placeholder="How babysitting is regulated is to be confirmed" /></dd></div>
-          </dl>
-          <p class="compare-lead">Often a good fit when:</p>
-          <ul>
-            <li>You're looking after one family's children, often your own.</li>
-            <li>You'd like one person with the children throughout.</li>
-            <li>The children are staying close to their parents, like in a room nearby.</li>
-          </ul>
-        </div>
+        {[CRECHE, BABYSITTING].map((svc) => (
+          <div class="compare-col">
+            <h3>{svc.title}</h3>
+            <p>{svc.text}</p>
+            <dl class="service-facts">
+              {svc.facts.map((f) => <div><dt>{f.label}</dt><dd data-verify={'verify' in f ? f.verify : undefined}><Rich parts={f.value} version="designed" /></dd></div>)}
+            </dl>
+            <p class="compare-lead">Often a good fit when:</p>
+            <ul>{svc.fits.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
       </div>
       <p class="compare-note">Not sure which suits the day? <a href="/designed/enquire">Tell us about the celebration</a> and we'll help you work it out.</p>
     </div>
@@ -184,30 +168,10 @@ const provider = { '@type': 'Organization', name: site.name };
     <div class="wrap">
       <div class="section-head centre"><h2 class="section-title" id="faq-title">Questions people ask us</h2></div>
       <div class="faqs">
-        <details class="faq" data-faq="reserve"><summary>Does an enquiry reserve a date or a place?</summary>
-          <div class="faq-body"><p>No. An enquiry starts the conversation. <Fact path="wedding_creche.booking_terms" /></p></div></details>
-        <details class="faq" data-faq="numbers"><summary>Do I need final numbers to get in touch?</summary>
-          <div class="faq-body"><p>No. Rough is fine. Tell us what you know and we'll work out the rest together.</p></div></details>
-        <details class="faq" data-faq="guest"><summary>I'm a guest. Can I ask about childcare for my own children?</summary>
-          <div class="faq-body"><p data-verify="Please confirm how guests' enquiries are handled, and whose agreement you need.">Yes, please ask. Childcare at a wedding has to be agreed with whoever is organising it, or with the venue. We'll check with them, and talk through how it would work, before anything is arranged. We can't promise a place until it's confirmed.</p></div></details>
-        <details class="faq" data-faq="planners"><summary>I'm a planner or a venue. Can we talk?</summary>
-          <div class="faq-body"><p>We'd be glad to hear from you. Tell us about the events you plan or host, and we'll talk about how childcare could fit in.</p></div></details>
-        <details class="faq" data-faq="ages"><summary>What ages do you look after?</summary>
-          <div class="faq-body"><p>The crèche looks after children aged <PendingFact path="wedding_creche.creche_age_range" />, <PendingFact path="wedding_creche.creche_capacity" /> at a time. Tell us the ages coming and we'll plan around them.</p></div></details>
-        <details class="faq" data-faq="staff"><summary>How many staff will there be?</summary>
-          <div class="faq-body"><p>It depends on the children's ages and what each of them needs, so it's worked out for each event and set out in your plan.</p></div></details>
-        <details class="faq" data-faq="registered"><summary>Is the crèche registered?</summary>
-          <div class="faq-body"><p data-verify="Please confirm this is right. We'll check it against the Care Inspectorate register before publishing.">The crèche's Care Inspectorate registration number is <PendingFact path="wedding_creche.care_inspectorate_number" />. Babysitting is a separate service and isn't covered by it.</p></div></details>
-        <details class="faq" data-faq="food"><summary>What about food and allergies?</summary>
-          <div class="faq-body"><p>Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: <Fact path="wedding_creche.meals_and_dietary" placeholder="to be confirmed" /></p></div></details>
-        <details class="faq" data-faq="parents"><summary>Can parents pop in during the day?</summary>
-          <div class="faq-body"><p>That's being confirmed: <Fact path="wedding_creche.parent_visits" placeholder="to be supplied" /></p></div></details>
-        <details class="faq" data-faq="ahead"><summary>How far ahead should I get in touch?</summary>
-          <div class="faq-body"><p>Whenever you know you'd like childcare. You don't need a final date, venue or numbers to start the conversation.</p></div></details>
-        <details class="faq" data-faq="nanny"><summary>Do you provide wedding nannies?</summary>
-          <div class="faq-body"><p>Yes, as a separate babysitting service: one of our team looking after one family's children. It isn't covered by the crèche's registration. <a href="#nanny-or-creche">Here's how the two compare</a>.</p></div></details>
-        <details class="faq" data-faq="pay"><summary>Can I pay online?</summary>
-          <div class="faq-body"><p data-verify="Please confirm how and when you send invoices.">No. Once your plan is agreed, we'll send you an invoice.</p></div></details>
+        {FAQ_ALL.map((f) => (
+          <details class="faq" data-faq={f.id}><summary>{f.q}</summary>
+            <div class="faq-body"><p data-verify={f.verify}><Rich parts={f.a} version="designed" /></p></div></details>
+        ))}
       </div>
       <p class="faq-more"><a class="btn" href="/designed/enquire">Start your enquiry</a></p>
     </div>

@@ -111,12 +111,14 @@ html[data-view="clean"] .proto-control { display: none; }
 .s-faq { padding-block: 1rem 0.25rem; border-top: 1px solid var(--s-rule); }
 .s-faq h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
 .s-price { font-style: italic; color: var(--s-muted); }
+.s-tier { margin: 0 0 0.15rem; font-weight: 700; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--s-muted); }
 .s-placeholder { padding: 1rem 1.25rem; border: 2px dashed var(--s-rule-strong); }
 
 /* Home: what it is, what it covers and how to enquire, all on screen straight away */
 .s-hero { padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem); }
 .s-hero-grid { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); align-items: start; }
 .s-hero h1 { margin-bottom: 0.4em; }
+.s-tagline { margin: -0.2rem 0 0.75rem; font-size: 1.3rem; font-style: italic; color: var(--s-muted); }
 .s-lede { font-size: 1.4rem; line-height: 1.5; max-width: 40rem; }
 .s-contact-line { font-size: 1.1rem; }
 .s-glance { background: var(--s-panel); border: 2px solid var(--s-accent); border-radius: var(--s-radius); padding: 1.25rem 1.5rem 0.5rem; }
@@ -238,3 +240,10 @@ textarea.input { min-height: 8rem; resize: vertical; }
 .s-versions .s-muted { margin-bottom: 0.2rem; font-size: 1rem; }
 
 @media print { .vb, .proto-bar, .s-header nav, .s-footer { display: none; } }
+
+/* Phones: keep what it is, the tailored message and the enquiry button on the first screen. */
+@media (max-width: 30rem) {
+  .s-lede { font-size: 1.25rem; }
+  .s-hero { padding-top: 1.25rem; }
+  .s-tagline { font-size: 1.15rem; }
+}
