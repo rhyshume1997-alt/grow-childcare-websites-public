@@ -9,8 +9,10 @@ import { SITE_KEY } from '../site.mjs';
 import PrototypeBar from '../components/PrototypeBar.astro';
 import ReviewViewScript from '../components/ReviewViewScript.astro';
 import VersionBar from '../components/VersionBar.astro';
+import PressFeedback from '../components/PressFeedback.astro';
 import { at } from '../lib/versions';
 import '../styles/site.css';
+import '../styles/system.css';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const links = familyLinks();
@@ -19,7 +21,7 @@ const pagePath = path.replace(/^\/designed/, '') || '/'; // the same page in the
 const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), enquire = at('designed', '/enquire');
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="designed">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -100,5 +102,6 @@ const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), 
       stuck(); window.addEventListener('scroll', stuck, { passive: true });
     </script>
     <ReviewViewScript />
+    <PressFeedback />
   </body>
 </html>

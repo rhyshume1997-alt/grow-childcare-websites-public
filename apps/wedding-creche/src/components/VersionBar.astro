@@ -27,7 +27,7 @@ const show = showVersionSwitcher();
   .vb-inner { max-width: 72rem; margin: 0 auto; padding: 0.35rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
   .vb-label { font-weight: 700; }
   .vb-list { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
-  .vb .vb-link, .vb .vb-about { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; display: inline-block; padding: 0.3rem 0.65rem; border-radius: 0.25rem; min-height: 2.25rem; line-height: 1.6; }
+  .vb .vb-link, .vb .vb-about { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; display: inline-flex; align-items: center; justify-content: center; padding: 0.3rem 0.75rem; border-radius: 6px; min-height: 2.75rem; min-width: 2.75rem; line-height: 1.3; } /* 44px tap targets */
   .vb .vb-link[aria-current='page'] { background: #fff; color: #1f2421; text-decoration: none; font-weight: 700; }
   .vb .vb-link:hover:not([aria-current='page']), .vb .vb-about:hover { background: rgba(255, 255, 255, 0.14); }
   .vb .vb-link:focus-visible, .vb .vb-about:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }

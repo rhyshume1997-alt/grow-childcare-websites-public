@@ -1,0 +1,168 @@
+/* Wedding Crèche Scotland: ONE interface system for Plain, Designed and Mix (Rhys, 30 Nov 2026).
+   Each version's own stylesheet sits in a lower cascade layer (site.css in "designed", simple.css and the themes in
+   "simple"). This file is unlayered, so its rules win everywhere, whatever the older selectors were. It sets:
+     1. buttons: two types only, primary (solid) and secondary (outline), one height, radius, padding, weight, arrow;
+     2. boxes and cards: one border, radius, padding and shadow rule, never a frame inside a frame;
+     3. markers (Unverified, Proposed, Missing): one small pill, hidden in the Clean view;
+     4. link rows: one underline and one arrow;
+     5. tap targets: 44px or more for everything that isn't a link inside a sentence.
+   Colours come from each version through the --ui-* tokens below, so Plain stays plain and Designed and Mix keep
+   their palette. Illustrations (the envelope, the table plan, the keepsake prints and the booklet) are pictures,
+   not boxes, and keep their own drawing. */
+
+/* ---------- Tokens ---------- */
+:root {
+  --ui-radius: 6px;          /* buttons and cards */
+  --ui-border: 1px;          /* every card and every button */
+  --ui-btn-h: 3rem;          /* 48px: every button */
+  --ui-btn-pad: 0.7rem 1.4rem;
+  --ui-pad: clamp(1.25rem, 1rem + 1vw, 1.75rem); /* inside every card */
+  --ui-gap: 1.5rem;          /* between cards */
+  --ui-tap: 2.75rem;         /* 44px: the smallest tap target */
+  --ui-flag-bg: #f3e3a7;     /* markers: the same amber pill as the Grow and CASS sites */
+  --ui-flag-ink: #4a3500;
+  --ui-ui-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+html[data-theme="designed"] {
+  --ui-accent: #493b35; --ui-accent-ink: #f9f4ec; --ui-accent-hover: #382d28; --ui-tint: #f3ebe0;
+  --ui-line: #cdb5a6; --ui-surface: #fffcf8; --ui-text: #493b35; --ui-link: #493b35; --ui-link-line: #c99f8a; --ui-font: "EB Garamond", Garamond, Georgia, serif;
+}
+html[data-theme="mix"] {
+  --ui-accent: #493b35; --ui-accent-ink: #f9f4ec; --ui-accent-hover: #382d28; --ui-tint: #f3ebe0;
+  --ui-line: #d9c6b8; --ui-surface: #fffcf8; --ui-text: #493b35; --ui-link: #8a5745; --ui-link-line: currentColor; --ui-font: "EB Garamond", Garamond, Georgia, serif;
+}
+html[data-theme="plain"] {
+  --ui-accent: #12355b; --ui-accent-ink: #fff; --ui-accent-hover: #0c2640; --ui-tint: #eef2f6;
+  --ui-line: #c9c9c4; --ui-surface: #fff; --ui-text: #1b1b1b; --ui-link: #0a4a85; --ui-link-line: currentColor; --ui-font: Georgia, "Times New Roman", Times, serif;
+}
+
+/* ---------- 1. Buttons: primary (solid) and secondary (outline) ---------- */
+:is(.btn, .s-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  box-sizing: border-box; min-height: var(--ui-btn-h); padding: var(--ui-btn-pad);
+  border: var(--ui-border) solid var(--ui-accent); border-radius: var(--ui-radius);
+  background: var(--ui-accent); color: var(--ui-accent-ink);
+  font: 600 1.0625rem/1.25 var(--ui-font); letter-spacing: 0; text-align: center; text-decoration: none;
+  transform: none; /* the press, the ledge shadow and the timing are in section 6 */
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+:is(.btn, .s-btn):hover { background: var(--ui-accent-hover); border-color: var(--ui-accent-hover); color: var(--ui-accent-ink); text-decoration: none; }
+:is(.btn, .s-btn)::before { content: none; }
+/* Secondary: the same button, outlined */
+:is(.btn-quiet, .s-btn-quiet), :is(.btn-quiet, .s-btn-quiet):hover { background: transparent; color: var(--ui-accent); border-color: var(--ui-accent); }
+:is(.btn-quiet, .s-btn-quiet):hover { background: var(--ui-tint); }
+/* Sizes are one size: the old big and small variants now match */
+:is(.s-btn-big, .s-btn-small, .site-nav .btn, .site-nav .s-btn, .s-nav .s-btn) { min-height: var(--ui-btn-h); padding: var(--ui-btn-pad); font-size: 1.0625rem; }
+/* The arrow: every button that goes to another page ends with the same arrow. Buttons that act on this page don't. */
+a:is(.btn, .s-btn)::after { content: "→" / ""; font-weight: 400; line-height: 1; }
+:is(.btn, .s-btn)[aria-busy="true"], :is(.btn, .s-btn):disabled { opacity: 0.75; cursor: progress; }
+/* Side by side, buttons share a height */
+:is(.s-actions, .sign-actions, .thanks-actions, .otd-actions, .inline-cta, .date-card-save, .faq-more) { align-items: stretch; }
+
+/* ---------- 2. Boxes and cards ---------- */
+:is(
+  .s-panel, .s-card, .s-glance, .s-contents, .s-aside, .s-menu-card, .s-placecard, .s-placeholder,
+  .service-card, .provide-sheet, .compare-col, .menu-card, .aside-card, .placeholder-card, .collection, .otd,
+  .date-card, .cal, .error-summary, .send-error, .placecard-face, .order-card, .tp-note
+) {
+  border: var(--ui-border) solid var(--ui-line); border-radius: var(--ui-radius); box-shadow: none; background-image: none;
+}
+:is(.s-panel, .s-card, .s-glance, .s-contents, .s-aside, .s-placecard, .s-placeholder, .service-card, .provide-sheet, .compare-col,
+  .aside-card, .placeholder-card, .collection, .date-card, .order-card, .tp-note) { padding: var(--ui-pad); }
+:is(.s-menu-card, .menu-card, .otd) { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+:is(.s-panel, .s-card, .s-glance, .s-contents, .s-aside, .s-menu-card, .s-placecard, .service-card, .provide-sheet, .compare-col,
+  .menu-card, .aside-card, .placeholder-card, .collection, .otd, .date-card, .cal, .placecard-face, .order-card) { background-color: var(--ui-surface); }
+/* Never a frame inside a frame: inner rules drawn with ::before, inset shadows or double borders are removed */
+:is(.menu-card, .date-card, .otd, .collection, .cal, .s-menu-card, .s-placecard, .s-glance, .s-card, .placecard, .placecard-face, .order-card, .sign, .aside-card, .form-card, .service-card, .provide-sheet, .compare-col)::before,
+:is(.menu-card, .date-card, .otd, .collection, .cal, .s-menu-card, .s-placecard, .s-glance, .s-card, .placecard, .placecard-face, .order-card, .sign, .aside-card, .form-card, .service-card, .provide-sheet, .compare-col)::after { content: none; }
+:is(.s-panel, .s-card, .s-glance, .s-contents, .s-aside, .s-menu-card, .s-placecard, .service-card, .provide-sheet, .compare-col,
+  .menu-card, .aside-card, .placeholder-card, .collection, .otd, .date-card, .cal, .placecard-face, .order-card):not(:focus-visible) { outline: none; }
+.placecard { transform: none; }
+:is(.cal) { border-style: solid; }
+/* Cards in a row are the same width, and whatever sits at the foot of each (a button, a price) lines up */
+:is(.s-cards, .collection-list, .compare) { gap: var(--ui-gap); }
+:is(.s-cards > .s-card, .collection) { display: flex; flex-direction: column; }
+:is(.s-cards > .s-card, .collection) > :last-child { margin-top: auto; }
+/* The error and send-failure boxes keep the error colour, at the same weight */
+:is(.error-summary, .send-error) { border-color: #a2342a; padding: var(--ui-pad); }
+/* Photograph placeholders are boxes too: a quiet tinted panel, not a dashed outline */
+.s-photo-frame { border: var(--ui-border) solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-tint); }
+
+/* ---------- 3. Markers: one small pill ---------- */
+.fact-flag {
+  display: inline-block; margin: 0 0 0 0.35em; padding: 0.1em 0.6em; vertical-align: 0.12em;
+  border: 0; border-radius: 999px; background: var(--ui-flag-bg); color: var(--ui-flag-ink);
+  font: 600 0.78rem/1.5 var(--ui-ui-font); font-style: normal; letter-spacing: 0; text-transform: none; text-decoration: none;
+  white-space: normal; max-width: 100%; box-shadow: none;
+}
+/* Under a heading the pill sits on its own line, at the start */
+:is(h1, h2, .placecard-name, .s-placecard-name, .menu-dish) .fact-flag { display: table; margin: 0.4rem 0 0; }
+:is(.s-placecard-name, .placecard-name) .fact-flag { margin-inline: auto; }
+/* No dotted or dashed underlines through the text a marker belongs to */
+.fact { text-decoration: none; border-bottom: 0; }
+/* Clean view: every marker and prototype control is hidden. Notes view: the outlined notes are added. */
+html[data-view="clean"] :is(.fact-flag, .proto-control) { display: none !important; }
+
+/* ---------- 4. Link rows ---------- */
+.text-link {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: var(--ui-tap);
+  color: var(--ui-link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: var(--ui-link-line); text-underline-offset: 0.22em;
+}
+.text-link:hover { text-decoration-thickness: 2px; }
+a.text-link::after { content: "→" / ""; font-weight: 400; text-decoration: none; display: inline-block; }
+
+/* ---------- 5. Tap targets ---------- */
+:is(.s-nav, .site-nav, .s-footer, .site-footer, .family-names) a:not(.btn):not(.s-btn) { display: inline-flex; align-items: center; min-height: var(--ui-tap); min-width: var(--ui-tap); }
+:is(.s-brand, .brand) { display: inline-flex; flex-direction: column; justify-content: center; min-height: var(--ui-tap); }
+.proto-bar .view-option { min-height: var(--ui-tap); }
+:is(.rsvp-form .check, .s-check, .who-option, .otd-item) { min-height: var(--ui-tap); align-items: center; }
+.cal-toggle { min-height: var(--ui-tap); }
+.cal-day { min-height: var(--ui-tap); aspect-ratio: auto; } /* 44px tall; the width shares the row, so a 320px phone still fits seven days */
+.faq summary { min-height: var(--ui-tap); }
+:is(.s-breadcrumb, .breadcrumb) a { display: inline-flex; align-items: center; min-height: var(--ui-tap); min-width: var(--ui-tap); }
+
+/* ---------- 6. Press feedback (Rhys, 30 Nov): every button feels like a button ----------
+   One rule for every button and button-like control on all three versions: a clear hover, a press that moves
+   down 1.5px with a shorter shadow and a slightly darker fill (100ms ease), and a visible focus ring for keyboard
+   users. The resting shadow is a 2px ledge, not decoration, so Plain gets the same feel with nothing added.
+   Haptics (a 10ms vibration where the browser supports it) come from src/components/PressFeedback.astro. */
+:root { --ui-press-ms: 100ms; --ui-ledge: rgb(0 0 0 / 0.22); --ui-focus-ring: #1a73c7; }
+html[data-theme="designed"], html[data-theme="mix"] { --ui-accent-press: #2b221e; --ui-quiet-press: #eadfd3; }
+html[data-theme="plain"] { --ui-accent-press: #081b2e; --ui-quiet-press: #dfe6ee; }
+:is(.btn, .s-btn, .cal-nav) {
+  box-shadow: 0 2px 0 var(--ui-ledge);
+  transition: transform var(--ui-press-ms) ease, box-shadow var(--ui-press-ms) ease, background-color var(--ui-press-ms) ease, color var(--ui-press-ms) ease;
+}
+:is(.btn, .s-btn, .cal-nav):hover { box-shadow: 0 2px 0 var(--ui-ledge); }
+:is(.btn, .s-btn, .cal-nav, .vb-link):not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(1.5px); box-shadow: 0 0.5px 0 var(--ui-ledge);
+}
+:is(.btn, .s-btn):not(:disabled):not([aria-disabled="true"]):active { background: var(--ui-accent-press); border-color: var(--ui-accent-press); }
+:is(.btn-quiet, .s-btn-quiet):not(:disabled):active { background: var(--ui-quiet-press); border-color: var(--ui-accent); }
+:is(.btn, .s-btn, .cal-nav, .cal-day, .cal-toggle, .text-link, .vb-link, button, [role="button"], summary):focus-visible {
+  outline: 3px solid var(--ui-focus-ring); outline-offset: 3px;
+}
+:is(.btn, .s-btn):disabled, :is(.btn, .s-btn)[aria-disabled="true"] { box-shadow: none; transform: none; }
+/* Reduced motion: no movement and no animated change. The darker fill still shows the press. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .s-btn, .cal-nav, .vb-link) { transition: none; }
+  :is(.btn, .s-btn, .cal-nav, .vb-link):not(:disabled):not([aria-disabled="true"]):active { transform: none; }
+}
+
+/* ---------- 7. No cramped wraps ---------- */
+/* The audience labels on the Designed home page were script at 1.75rem in a 12rem column, so "Planners and
+   organisers" broke over two lines. They're short labels, not display words, so they use the display serif. */
+.who-list dt { font-family: var(--ui-font); font-style: italic; font-size: 1.3rem; line-height: 1.3; }
+@media (min-width: 40rem) { .who-list > div { grid-template-columns: 14rem minmax(0, 1fr); } }
+/* The Designed enquiry card: one card, not a card with a frame drawn inside it */
+.form-card { border: var(--ui-border) solid var(--ui-line); border-radius: var(--ui-radius); box-shadow: none; background-image: none; background-color: var(--ui-surface); }
+.form-card-inner { border: 0; outline: none; box-shadow: none; }
+.form-card-inner::before, .form-card-inner::after { content: none; }
+
+/* Narrow phones: the header's button keeps its 48px height but takes less side padding, so the header fits. */
+@media (max-width: 30rem) { :is(.site-nav, .s-nav) :is(.btn, .s-btn) { padding-inline: 0.9rem; gap: 0.35rem; } }
+@media (max-width: 22.5rem) { :is(.site-nav, .s-nav) a:is(.btn, .s-btn)::after { content: none; } :is(.site-nav, .s-nav) :is(.btn, .s-btn) { padding-inline: 0.75rem; } }
+/* A card never sits inside another card: inside the Designed enquiry card, the calendar and the "date to remember"
+   card become borderless tinted panels. */
+.form-card :is(.cal, .date-card) { border: 0; background-color: var(--ui-tint); }

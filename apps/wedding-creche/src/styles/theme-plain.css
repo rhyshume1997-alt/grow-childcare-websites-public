@@ -1,3 +1,5 @@
+/* Layered ("simple") so the shared interface system in system.css, which is unlayered, always wins. */
+@layer simple {
 /* Plain: straight to the point and old school. White page, black text, blue underlined links, one navy accent,
    Georgia throughout (a system font: nothing to download), square corners, no shadows and no animation. */
 html[data-theme="plain"] {
@@ -5,4 +7,5 @@ html[data-theme="plain"] {
   --s-band: #f4f4f1; --s-panel: #fff; --s-rule: #c9c9c4; --s-rule-strong: #8a8a84; --s-field: #6b6b66; --s-focus: #12355b;
   --s-body: Georgia, "Times New Roman", Times, serif; --s-head: Georgia, "Times New Roman", Times, serif;
   --s-radius: 0;
+}
 }

@@ -1,0 +1,19 @@
+---
+// Haptic press feedback, shared by every layout (Rhys, 30 Nov). One delegated listener for the whole page: a very
+// short vibration (10ms) when a button or button-like link is pressed by touch, where the browser supports it.
+// Feature-detected, so browsers without navigator.vibrate (iPhone Safari) do nothing and the visual press in
+// system.css carries the feedback. Never on disabled controls, never with reduced motion, and never any sound.
+---
+<script>
+  const PRESSABLE = '.btn, .s-btn, .cal-nav, .vb-link, button, [role="button"], .cal-day';
+  const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (canVibrate) {
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || calm?.matches) return;
+      const el = (e.target as Element | null)?.closest?.(PRESSABLE);
+      if (!el || el.matches(':disabled, [aria-disabled="true"]') || el.closest('[inert], [hidden]')) return;
+      try { navigator.vibrate(10); } catch { /* some browsers refuse without a user gesture: ignore */ }
+    }, { passive: true });
+  }
+</script>

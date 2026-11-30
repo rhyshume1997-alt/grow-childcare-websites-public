@@ -8,12 +8,14 @@ import Fact from '../components/Fact.astro';
 import PrototypeBar from '../components/PrototypeBar.astro';
 import ReviewViewScript from '../components/ReviewViewScript.astro';
 import VersionBar from '../components/VersionBar.astro';
+import PressFeedback from '../components/PressFeedback.astro';
 import { familyLinks } from '../lib/family';
 import { at, VERSIONS, type Version } from '../lib/versions';
 import { SITE_KEY } from '../site.mjs';
 import '../styles/simple.css';
 import '../styles/theme-plain.css';
 import '../styles/theme-mix.css';
+import '../styles/system.css';
 interface Props { version?: Extract<Version, 'plain' | 'mix'>; path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { version, path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const theme = version ?? 'plain';
@@ -104,5 +106,6 @@ const current = (href: string | null) => (href && path === href ? 'page' : undef
       document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
     </script>
     <ReviewViewScript />
+    <PressFeedback />
   </body>
 </html>

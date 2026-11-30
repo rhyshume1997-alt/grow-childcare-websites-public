@@ -1,3 +1,5 @@
+/* Layered ("designed") so the shared interface system in system.css, which is unlayered, always wins. */
+@layer designed {
 /* Wedding Crèche Scotland: app stylesheet (private prototype). Owned by the Wedding Crèche builder.
    One file, no framework. Sections are ordered as they appear on the pages.
    Colours, type and shadows come from the tokens below; components never invent their own. */
@@ -2691,3 +2693,8 @@ html:not(.js) .tp-moment { cursor: default; }
    "Every little guest deserves a place", stays just under it as a quieter italic tagline. */
 .welcome-tagline { margin: -0.25rem 0 0.9rem; font-size: var(--step-1); font-style: italic; color: var(--rose-ink); }
 .welcome-tagline .fact-flag { font-style: normal; }
+
+/* Rhys (30 Nov): the script font is only for short display words. The menu card's five-word title is set in the
+   display serif. */
+.menu-title { font-family: var(--display); font-weight: 600; font-size: var(--step-2); line-height: 1.25; }
+}

@@ -1,3 +1,5 @@
+/* Layered ("simple") so the shared interface system in system.css, which is unlayered, always wins. */
+@layer simple {
 /* Wedding Crèche Scotland: shared stylesheet for the Plain and Mix versions and the choose-a-version page.
    Structure only: colours and type come from the theme files (theme-plain.css, theme-mix.css) through the custom
    properties below. Big readable text, one clear column, few effects and no animation. */
@@ -246,4 +248,5 @@ textarea.input { min-height: 8rem; resize: vertical; }
   .s-lede { font-size: 1.25rem; }
   .s-hero { padding-top: 1.25rem; }
   .s-tagline { font-size: 1.15rem; }
+}
 }

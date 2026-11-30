@@ -1,0 +1,152 @@
+// One interface system on all three versions (Rhys, 30 Nov 2026): buttons, boxes, markers, link rows, tap targets,
+// the script font, and press feedback with haptics. Every page of Plain, Designed and Mix, at the phone and desktop
+// sizes of the two projects in playwright.config.mjs (390 and 1440).
+import { test, expect } from '@playwright/test';
+
+const PAGES = ['/', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`])];
+// Controls that aren't buttons in the visual sense: the envelope picture, the table plan's tabs, the calendar's
+// own day and month controls (checked separately) and the calendar link.
+const NOT_BUTTONS = '.cal-nav, .cal-toggle, .cal-day, [role="tab"], [data-invitation-open], [data-invitation-close]';
+
+async function measure(page) {
+  return page.evaluate((NOT_BUTTONS) => {
+    const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden]'); };
+    const buttons = [...document.querySelectorAll('.btn, .s-btn, main button')].filter(vis).filter((e) => !e.matches(NOT_BUTTONS) && !e.closest('.cal-grid'))
+      .map((e) => { const s = getComputedStyle(e); return { t: e.textContent.trim().slice(0, 30), h: e.getBoundingClientRect().height, radius: s.borderTopLeftRadius, weight: s.fontWeight, border: s.borderTopWidth, solid: s.backgroundColor !== 'rgba(0, 0, 0, 0)', before: getComputedStyle(e, '::before').content, arrow: getComputedStyle(e, '::after').content, link: e.tagName === 'A' }; });
+    const flags = [...new Set([...document.querySelectorAll('.fact-flag')].filter(vis).map((e) => { const s = getComputedStyle(e); return [s.borderTopStyle, s.borderTopLeftRadius, s.fontSize, s.fontWeight, s.backgroundColor, s.color].join('|'); }))];
+    const frameIn = (p) => p.content !== 'none' && p.position === 'absolute' && p.borderTopStyle !== 'none' && parseFloat(p.borderTopWidth) > 0;
+    const nested = [...document.querySelectorAll('main *')].filter(vis).filter((e) => { const s = getComputedStyle(e); return /inset/.test(s.boxShadow) || s.borderTopStyle === 'double' || (s.outlineStyle !== 'none' && parseFloat(s.outlineOffset) < 0 && !e.matches(':focus')) || frameIn(getComputedStyle(e, '::before')) || frameIn(getComputedStyle(e, '::after')); })
+      .filter((e) => !e.closest('.tp-frame, .invitation, .keepsakes, .booklet, .guestbook')) // illustrations
+      .map((e) => (e.className.baseVal ?? e.className).toString());
+    const small = [...document.querySelectorAll('a, button, select, input:not([type="checkbox"]):not([type="radio"]), summary, label.check, label.s-check, .view-option')].filter(vis)
+      .filter((e) => !(e.matches('a') && getComputedStyle(e).display === 'inline' && e.closest('p, li, dd, td, figcaption, span')))
+      .filter((e) => !e.matches('.skip-link') && !e.closest('.honey'))
+      .map((e) => { const b = e.getBoundingClientRect(); return { t: (e.textContent || e.tagName).trim().slice(0, 30), w: Math.round(b.width), h: Math.round(b.height) }; })
+      .filter((x) => x.h < 44 || x.w < 44);
+    const script = [...document.querySelectorAll('body *')].filter(vis).filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && /Petit Formal Script/.test(getComputedStyle(e).fontFamily))
+      .map((e) => e.textContent.replace(/\(.*?\)/g, '').trim()).filter((t) => t.split(/\s+/).length > 4 || t.length > 28);
+    return { buttons, flags, nested, small, script };
+  }, NOT_BUTTONS);
+}
+
+test('one system on every page of every version: buttons, boxes, markers, tap targets and the script font', async ({ page }) => {
+  const radii = new Set(); const weights = new Set(); const flagStyles = new Set();
+  for (const url of PAGES) {
+    await page.goto(url); await page.evaluate(() => document.fonts.ready);
+    const m = await measure(page);
+    for (const b of m.buttons) {
+      expect(b.h, `${url} "${b.t}" is at least 48px tall`).toBeGreaterThanOrEqual(47.5);
+      expect(b.border, `${url} "${b.t}" has the one border weight`).toBe('1px');
+      expect(b.before, `${url} "${b.t}" has no inner frame`).toMatch(/^(none|normal)$/);
+      if (b.link) expect(b.arrow, `${url} "${b.t}" goes to a page, so it ends with the arrow`).toContain('→');
+      radii.add(b.radius); weights.add(b.weight);
+    }
+    for (const f of m.flags) flagStyles.add(f);
+    expect(m.nested, `${url}: no frame inside a frame`).toEqual([]);
+    expect(m.small, `${url}: every tap target is at least 44px`).toEqual([]);
+    expect(m.script, `${url}: the script font is only for short display words`).toEqual([]);
+  }
+  expect([...radii], 'one button radius on all three versions').toEqual(['6px']);
+  expect([...weights], 'one button weight').toEqual(['600']);
+  expect([...flagStyles], 'one marker style on all three versions: a small pill, no dashed box').toHaveLength(1);
+  expect([...flagStyles][0]).toMatch(/^none\|999px\|/);
+});
+
+test('two button types only: primary is solid, secondary is outlined, and side by side they share a height', async ({ page }) => {
+  for (const v of ['plain', 'designed', 'mix']) {
+    await page.goto(v === 'designed' ? '/designed/our-childcare' : `/${v}`);
+    const kinds = await page.locator('.btn, .s-btn').evaluateAll((els) => [...new Set(els.filter((e) => e.offsetParent).map((e) => {
+      const s = getComputedStyle(e); return s.backgroundColor === 'rgba(0, 0, 0, 0)' ? `outline:${s.borderTopColor}` : `solid:${s.backgroundColor}`;
+    }))]);
+    expect(kinds.length, `${v}: ${kinds.join(', ')}`).toBeLessThanOrEqual(2);
+  }
+  await page.goto('/plain');
+  const [a, b] = await page.locator('.s-hero .s-actions .s-btn').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+  expect(a).toBe(b);
+});
+
+test('Clean view hides every marker', async ({ page }) => {
+  for (const v of ['plain', 'designed', 'mix']) {
+    await page.goto(`/${v}/our-childcare?view=clean`);
+    expect(await page.locator('.fact-flag').evaluateAll((els) => els.filter((e) => getComputedStyle(e).display !== 'none').length), v).toBe(0);
+  }
+});
+
+test.describe('press feedback', () => {
+  test('a press moves the button down with a shorter shadow and a darker fill, within 80 to 120ms; keyboard focus shows a ring', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'pointer press checked with a mouse');
+    for (const v of ['plain', 'designed', 'mix']) {
+      await page.goto(`/${v}/our-childcare`);
+      const btn = page.locator('main .btn, main .s-btn').first();
+      await btn.scrollIntoViewIfNeeded();
+      await btn.evaluate((e) => e.addEventListener('click', (ev) => ev.preventDefault())); // press without leaving the page
+      const rest = await btn.evaluate((e) => { const s = getComputedStyle(e); return { t: s.transitionDuration, shadow: s.boxShadow, bg: s.backgroundColor }; });
+      const durations = rest.t.split(',').map((d) => parseFloat(d) * (d.includes('ms') ? 1 : 1000));
+      for (const d of durations) { expect(d, v).toBeGreaterThanOrEqual(80); expect(d, v).toBeLessThanOrEqual(120); }
+      const box = await btn.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(160);
+      const pressed = await btn.evaluate((e) => { const s = getComputedStyle(e); return { transform: s.transform, shadow: s.boxShadow, bg: s.backgroundColor }; });
+      await page.mouse.up();
+      const ty = Number((pressed.transform.match(/matrix\(([^)]+)\)/)?.[1] ?? '0,0,0,0,0,0').split(',')[5]);
+      expect(ty, `${v}: moves down 1 to 2px`).toBeGreaterThanOrEqual(1);
+      expect(ty).toBeLessThanOrEqual(2);
+      expect(pressed.shadow, `${v}: shorter shadow`).not.toBe(rest.shadow);
+      expect(pressed.bg, `${v}: darker fill`).not.toBe(rest.bg);
+    }
+    await page.goto('/plain');
+    for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement?.matches('.s-btn'))) break; }
+    const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) }; });
+    expect(ring.style).toBe('solid');
+    expect(ring.width).toBeGreaterThanOrEqual(2);
+  });
+
+  test('reduced motion: no movement or animated change on press', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 }, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    await page.goto('/mix');
+    const btn = page.locator('.s-hero .s-btn').first();
+    const box = await btn.boundingBox();
+    await btn.evaluate((e) => e.addEventListener('click', (ev) => ev.preventDefault()));
+    await page.mouse.move(box.x + 10, box.y + 10); await page.mouse.down();
+    const s = await btn.evaluate((e) => ({ transform: getComputedStyle(e).transform, t: getComputedStyle(e).transitionDuration }));
+    await page.mouse.up();
+    expect(s.transform).toBe('none');
+    expect(s.t).toMatch(/^0s/);
+    await ctx.close();
+  });
+
+  test('haptics: a 10ms vibration on a touch press where supported, none on disabled buttons, no errors where unsupported', async ({ browser }, info) => {
+    test.skip(info.project.name !== 'phone', 'touch');
+    const make = async (withVibrate) => {
+      const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, baseURL: info.project.use.baseURL });
+      await ctx.addInitScript((withVibrate) => {
+        window.__buzz = [];
+        if (withVibrate) Object.defineProperty(navigator, 'vibrate', { configurable: true, value: (ms) => { window.__buzz.push(ms); return true; } });
+        else Object.defineProperty(navigator, 'vibrate', { configurable: true, value: undefined });
+      }, withVibrate);
+      const page = await ctx.newPage();
+      const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+      return { ctx, page, errors };
+    };
+    for (const v of ['plain', 'designed', 'mix']) {
+      const { ctx, page, errors } = await make(true);
+      await page.goto(`/${v}/enquire`);
+      await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
+      await page.locator('form[data-simulated-enquiry] button[type="submit"]').tap();
+      expect(await page.evaluate(() => window.__buzz), `${v}: one short buzz`).toEqual([10]);
+      // A disabled control: nothing
+      await page.evaluate(() => { const b = document.createElement('button'); b.className = 'btn'; b.disabled = true; b.textContent = 'Disabled'; b.id = 'off'; document.querySelector('main').prepend(b); window.__buzz = []; });
+      await page.locator('#off').tap({ force: true });
+      expect(await page.evaluate(() => window.__buzz), `${v}: nothing on a disabled button`).toEqual([]);
+      expect(errors).toEqual([]);
+      await ctx.close();
+    }
+    const { ctx, page, errors } = await make(false); // like iPhone Safari: no vibration API
+    await page.goto('/plain');
+    await page.locator('.s-hero .s-btn').first().tap({ noWaitAfter: true, trial: false }).catch(() => {});
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+});
