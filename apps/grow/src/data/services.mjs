@@ -40,6 +40,28 @@ export const lookFor = (index, look = {}) => ({ ...DEFAULT_LOOKS[index % DEFAULT
 // business's own values sit on its own branch (`values` below).
 export const SHARED_VALUES = ['care', 'trust', 'safety', 'professionalism', 'experience'];
 
+// Where a business's links go. ONE rule, used by every cross-site link on Grow (hero names, branch labels, buttons, the
+// footer and the About page), so they always agree.
+//   preview (default, while the site is in development): the protected preview websites the owner approved. They are behind
+//     Vercel Authentication, so only people who are signed in can open them.
+//   production (set GROW_LINKS=production for launch): the business's own domain from @grow/config, and only once that
+//     domain is VERIFIED. The build stops if it is not. A business with no confirmed domain falls back to the enquiry.
+// A business whose production domain is not confirmed (Wedding Crèche Scotland) keeps `unconfirmed: true`, which shows an
+// "Address unconfirmed" flag next to its link until it is.
+export const LINKS_MODE = globalThis.process?.env?.GROW_LINKS === 'production' ? 'production' : 'preview';
+export const PREVIEW_ADDRESSES = { cass: 'https://gcw-cass-preview.vercel.app', 'wedding-creche': 'https://gcw-wedding-preview.vercel.app' };
+export function destinationFor(siteKey, routeKey, mode = LINKS_MODE) {
+  const site = getSite(siteKey), unconfirmed = site.originStatus === 'missing';
+  if (mode === 'production') {
+    if (unconfirmed) return { href: `/contact?topic=${routeKey}#enquire`, kind: 'enquiry', unconfirmed: true };
+    if (site.originStatus !== 'verified') throw new Error(`GROW_LINKS=production needs a verified domain for ${site.name} (it is "${site.originStatus}").`);
+    return { href: site.origin + '/', kind: 'production', unconfirmed: false };
+  }
+  const base = PREVIEW_ADDRESSES[siteKey];
+  if (!base) return { href: `/contact?topic=${routeKey}#enquire`, kind: 'enquiry', unconfirmed: true };
+  return { href: base + '/', kind: 'preview', unconfirmed };
+}
+
 const RAW = [
   {
     key: 'cass',
@@ -60,7 +82,6 @@ const RAW = [
     motif: 'blossom', // slender leaves and blossoms
     values: ['inclusion', 'reassurance', 'flexibility', 'celebration', 'personal care', 'peace of mind'], // proposed wording
     look: { palette: 'stationery', band: 'light', frame: 'arch', side: 'right', heading: 'italic' }, // A proposal. The Wedding Crèche builder owns its real identity
-    pendingLinkText: 'Ask about weddings and events', // shown as the branch link until this business's own address is confirmed
     label: 'Childcare for weddings and events',
     summary: 'Childcare for weddings and events, so the grown ups can relax and enjoy the day. Wedding Crèche Scotland looks after the little guests.',
     linkLabel: 'Visit the weddings and events website',
@@ -70,20 +91,19 @@ const RAW = [
 
 export const SERVICES = RAW.map((s, index) => {
   const site = getSite(s.siteKey);
-  const pending = site.originStatus === 'missing'; // domain not confirmed: no outbound link yet
+  const dest = destinationFor(s.siteKey, s.routeKey);
   return {
     ...s,
     index,
     look: lookFor(index, s.look),
     palette: PALETTES[lookFor(index, s.look).palette] ?? PALETTES.earth,
     name: site.name,
-    href: pending ? null : site.origin + '/',
-    pending,
-    // Where the visible link goes today. A pending service points at its on-page explanation, never at a dead link.
-    routeHref: pending ? `/our-services#${s.key}` : site.origin + '/',
-    // The printed link on the branch. Its text and address come from the configured destination, never invented:
-    // a confirmed business shows its web address, a business with no address yet points at the on-page enquiry.
-    branchLink: pending ? { unconfirmed: true, text: s.pendingLinkText ?? 'Ask about this service', href: `/contact?topic=${s.routeKey}#enquire` } : { text: new URL(site.origin).host, href: site.origin + '/' },
+    dest,
+    href: dest.href,
+    pending: dest.unconfirmed, // production address not confirmed: flagged everywhere it is linked
+    routeHref: dest.href,
+    // The printed link on the branch, and every other link to this business, use `dest`.
+    branchLink: { href: dest.href, text: 'Visit their website', unconfirmed: dest.unconfirmed, kind: dest.kind },
     photo: null, // approved photography path goes here once supplied. null renders a clearly marked placeholder.
   };
 });

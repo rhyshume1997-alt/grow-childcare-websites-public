@@ -1,66 +1,67 @@
 {
  "externalRequestsStubbed": [
-  "https://clarkstonafterschool.com/"
+  "https://gcw-cass-preview.vercel.app/",
+  "https://gcw-wedding-preview.vercel.app/"
  ],
  "rows": [
   {
    "service": "cass",
    "link": "hero-name",
-   "href": "https://clarkstonafterschool.com/",
+   "href": "https://gcw-cass-preview.vercel.app/",
    "role": "a",
    "focusable": true,
    "reachedByTab": true,
-   "afterClickUrl": "https://clarkstonafterschool.com/",
+   "afterClickUrl": "https://gcw-cass-preview.vercel.app/",
    "unconfirmedMarked": null
   },
   {
    "service": "cass",
    "link": "branch-link",
-   "href": "https://clarkstonafterschool.com/",
+   "href": "https://gcw-cass-preview.vercel.app/",
    "role": "a",
    "focusable": true,
    "reachedByTab": true,
-   "afterClickUrl": "https://clarkstonafterschool.com/",
+   "afterClickUrl": "https://gcw-cass-preview.vercel.app/",
    "unconfirmedMarked": null
   },
   {
    "service": "cass",
    "link": "button",
-   "href": "https://clarkstonafterschool.com/",
+   "href": "https://gcw-cass-preview.vercel.app/",
    "role": "a",
    "focusable": true,
    "reachedByTab": true,
-   "afterClickUrl": "https://clarkstonafterschool.com/",
+   "afterClickUrl": "https://gcw-cass-preview.vercel.app/",
    "unconfirmedMarked": null
   },
   {
    "service": "wedding",
    "link": "hero-name",
-   "href": "/contact?topic=wedding#enquire",
+   "href": "https://gcw-wedding-preview.vercel.app/",
    "role": "a",
    "focusable": true,
    "reachedByTab": true,
-   "afterClickUrl": "http://127.0.0.1:4303/contact?topic=wedding#enquire",
+   "afterClickUrl": "https://gcw-wedding-preview.vercel.app/",
    "unconfirmedMarked": 1
   },
   {
    "service": "wedding",
    "link": "branch-link",
-   "href": "/contact?topic=wedding#enquire",
+   "href": "https://gcw-wedding-preview.vercel.app/",
    "role": "a",
    "focusable": true,
    "reachedByTab": true,
-   "afterClickUrl": "http://127.0.0.1:4303/contact?topic=wedding#enquire",
+   "afterClickUrl": "https://gcw-wedding-preview.vercel.app/",
    "unconfirmedMarked": 1
   },
   {
    "service": "wedding",
    "link": "button",
-   "href": "/contact?topic=wedding#enquire",
+   "href": "https://gcw-wedding-preview.vercel.app/",
    "role": "a",
    "focusable": true,
    "reachedByTab": true,
-   "afterClickUrl": "http://127.0.0.1:4303/contact?topic=wedding#enquire",
+   "afterClickUrl": "https://gcw-wedding-preview.vercel.app/",
    "unconfirmedMarked": null
   }
  ]

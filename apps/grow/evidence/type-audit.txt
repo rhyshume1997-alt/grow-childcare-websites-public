@@ -1,0 +1,11 @@
+
+## contrast (0)
+
+## leading (2)
+  1.18 (2 lines, 73.6px) span.fact "Growing with families. (Proposed, aw"
+  1.18 (3 lines, 40px) span.fact "Growing with families. (Proposed, aw"
+
+## measure (0)
+
+## padding (1)
+  pad 0.0/0.0px at 15px p.small.legal "Private prototype. Not for publicati"

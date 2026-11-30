@@ -120,7 +120,7 @@ export function layoutFromRects(m) {
       const dir = s.side === 'left' ? -1 : 1;
       const fork = { x, y: forkY };
       main.push(fork);
-      const E = { x: lm.x + (s.side === 'left' ? 9 : -9), y: lm.y }, d = lm.y - forkY;
+      const E = { x: lm.x + (s.side === 'left' ? 19 : -19), y: lm.y }, d = lm.y - forkY;
       // the branch peels away from the stem, sweeps out, and curls in to the end of its printed label
       forks.push({ key: s.key, at: fork, via: [{ x: x + dir * 30, y: forkY + d * 0.38 }, { x: lerp(x, E.x, 0.82), y: forkY + d * 0.84 }], end: E });
       main.push({ x: x - dir * 5, y: Math.max(bottom(s.body), bottom(s.frame)) - 8 });
@@ -136,7 +136,7 @@ export function layoutFromRects(m) {
       const lm = labelMidL(s), prev = main[main.length - 1];
       const forkY = Math.max(lm.y - 78, prev.y + 40);
       if (forkY - prev.y > 80) main.push({ x: gx + (i % 2 ? -3 : 4), y: lerp(prev.y, forkY, 0.5) });
-      const fork = { x: gx, y: forkY }, d = lm.y - forkY, E = { x: lm.x - 8, y: lm.y };
+      const fork = { x: gx, y: forkY }, d = lm.y - forkY, E = { x: lm.x - 17, y: lm.y };
       main.push(fork);
       forks.push({ key: s.key, at: fork, via: [{ x: gx + Math.min(14, (E.x - gx) * 0.4), y: forkY + d * 0.4 }, { x: gx + (E.x - gx) * 0.75, y: forkY + d * 0.86 }], end: E });
       main.push({ x: gx + (i % 2 ? 4 : -3), y: bottom(s.body) - 6 });
@@ -194,7 +194,7 @@ export function buildSpine(layout, services, { seed: sd = 20261129 } = {}) {
     // the tip: a terminal leaf (broad) or a blossom with buds (slender)
     const e = arm.pts[arm.pts.length - 1], ta = (tangentAt(arm, arm.pts.length - 1) * 180) / Math.PI;
     if (kind === 'slender') items.push({ stem: idx, s: r1(arm.L), type: 'bloom', x: r1(e.x), y: r1(e.y), a: r1(rand() * 40 - 20), fold: 0, shape: blossom(wide ? 12 : 7, rand) });
-    else items.push({ stem: idx, s: r1(arm.L), type: 'leaf', x: r1(e.x), y: r1(e.y), a: r1(ta), fold: r1(-35), shape: leaf(wide ? 32 : 15, 'broad', rand) });
+    else items.push({ stem: idx, s: r1(arm.L), type: 'leaf', x: r1(e.x), y: r1(e.y), a: r1(ta), fold: r1(-35), shape: leaf(wide ? 18 : 10, 'broad', rand) });
     labels.push({ key: f.key, index: bi, numeral: ROMAN[bi] ?? String(bi + 1), tip: { x: r1(e.x), y: r1(e.y) } });
   });
 

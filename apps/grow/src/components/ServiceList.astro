@@ -4,6 +4,7 @@
 // Above each picture window sits a printed branch link: the end of that business's branch on the page-length plant, and a
 // genuine link to its website (or, until a business has an address, to the enquiry form). The visible button below remains.
 import { SERVICES } from '../data/services.mjs';
+import CrossLink from './CrossLink.astro';
 interface Props { level?: 'h2' | 'h3' }
 const { level: Heading = 'h3' } = Astro.props;
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
@@ -15,8 +16,8 @@ const vars = (p: Record<string, string>) => Object.entries(p).map(([k, v]) => `-
     <li class={`service ${s.look.band === 'dark' ? 'tone-dark' : ''}`} id={s.key} data-service={s.key} data-palette={s.look.palette} data-band={s.look.band} data-frame={s.look.frame} data-side={s.look.side} data-heading={s.look.heading} style={vars(s.palette)}>
       <div class="wrap svc-grid">
         <div class="svc-window">
-          <a class="branch-link" href={s.branchLink.href} data-cross-site={s.siteKey} data-svc={s.key}><span>{s.branchLink.text}</span>{s.branchLink.unconfirmed && <span class="draft">Address unconfirmed</span>}
-            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a>
+          <CrossLink s={s} class="branch-link" data-svc={s.key}><span>{s.branchLink.text}</span>{s.branchLink.unconfirmed && <span class="draft">Address unconfirmed</span>}
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink>
           <figure class="frame">
             <figcaption>Approved photograph to come</figcaption>
           </figure>
@@ -25,13 +26,10 @@ const vars = (p: Record<string, string>) => Object.entries(p).map(([k, v]) => `-
           <Heading data-plate={numerals[s.index] ?? ''}>{s.name}</Heading>
           <p class="svc-line">{s.label}</p>
           <p>{s.summary} <span class="draft">Draft</span></p>
-          {s.href ? (
-            <a class="btn btn--ghost" href={s.href} data-cross-site={s.siteKey}><span>{s.linkLabel}</span>
-              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg>
-            </a>
-          ) : (
-            <p class="pending">Their website address is still to be confirmed. <a href={`/contact?topic=${s.routeKey}#enquire`}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>
-          )}
+          <CrossLink s={s} class="btn btn--ghost"><span>{s.linkLabel}</span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg>
+          </CrossLink>
+          {s.dest.unconfirmed && <p class="pending">Their production website address is still to be confirmed{s.dest.kind === 'preview' ? ', so this goes to the private preview website' : ''}. <a href={`/contact?topic=${s.routeKey}#enquire`}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>}
         </div>
       </div>
     </li>

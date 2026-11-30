@@ -136,3 +136,20 @@ Grow app tests 108 of 108 (the sprig test now asserts there are none; spine sele
 Evidence (`evidence/`): `screenshots/hero-first-screen-*.jpg` (the opening screen at 1440, 1100, 390 and 360), `screenshots/hero-growth-frames-*.jpg` (timed frames of the growth on load), full-page `screenshots/spine-*.jpg`, `recordings/spine-scroll-*.mp4` (the hero growing on load, hovering and focusing both names, then scrolling the page-length stem), `links-check.json` (all six links, three per business: hero name, lower branch label, visible button, with their destinations, keyboard reach and what a click does; the external CASS request is stubbed offline), `lighthouse/summary.json`. Regenerate with `scripts/record-spine.mjs`.
 
 Not done (people-only): Chrome overlay review, screen readers, a real phone, Firefox and Safari, field INP.
+
+---
+
+## Revision 6: design-check fixes and connected links
+
+| Check | Result |
+|---|---|
+| Unit tests, copy lint, SEO check, Impeccable safety | 31 of 31, 17 of 17 |
+| Shared e2e (five viewports, axe) | 120 of 120 |
+| Grow app tests | 164 of 164. New: every link to a business has one address on every page; links go to the approved preview websites in development; Wedding stays marked unconfirmed in the hero, branch label, section, footer and About (CASS is not); launch mode links only verified domains, falls back to the enquiry for an unconfirmed one and throws for an unverified one; footer is Grow's own list; small text 7:1; words in leaves 7:1 on their leaf; line heights; line length; chip padding; no stem over a business label |
+| Impeccable detector | 35 of 35 page-viewport checks pass (detector only; critique and audit skills not run) |
+| Lighthouse 13.6.0 (lab) | six pages, mobile and desktop: see `evidence/lighthouse/summary.json` (LCP equals FCP, layout shift 0) |
+| Type audit | `evidence/type-audit.txt`: contrast 0, measure 0; leading and padding list only the two deliberate items explained in DESIGN-NOTES |
+
+Evidence: first-screen and full-page screenshots, hero growth frames, scroll recordings, `links-check.json` (nine links: hero name, branch label and button for each business, with the preview destinations; the external preview requests are stubbed offline, so nothing was opened).
+
+Not done (people-only): the preview websites were not opened from here (they need a sign-in), Chrome overlay review, screen readers, a real phone, Firefox and Safari, field INP. A production build is blocked by design until CASS is verified.

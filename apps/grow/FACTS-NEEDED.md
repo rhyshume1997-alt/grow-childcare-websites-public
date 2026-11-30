@@ -19,3 +19,4 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 ## Added with the hero plant
 - Confirm each value word on the hero plant (especially safety, professionalism, experience) and whether Grow may claim them for both businesses, with evidence for any registration, qualification or insurance claim.
 - Wedding Crèche Scotland's domain (still missing): the hero name and the branch label point at the enquiry until it exists.
+- For launch: confirm and mark `verified` the production domains of Clarkston After School Service and Wedding Crèche Scotland, then build with `GROW_LINKS=production`. Until then Grow links to the approved protected preview websites.

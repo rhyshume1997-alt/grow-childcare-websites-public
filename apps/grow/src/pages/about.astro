@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AboutGlance from '../components/AboutGlance.astro';
+import CrossLink from '../components/CrossLink.astro';
 import { SERVICES } from '../data/services.mjs';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
@@ -16,7 +17,7 @@ const site = getSite(SITE_KEY);
     <div class="prose">
       <h2>Who are we?</h2>
       <p>We look after children, and we've built our services around how families actually live. <span class="draft">Draft</span></p>
-      <p>Today that means {SERVICES.map((s) => s.label.toLowerCase()).join(' and ')}. Each has its own website.</p>
+      <p>Today that means {SERVICES.map((s, i) => <>{i > 0 && ' and '}<CrossLink s={s}>{s.label.toLowerCase()}</CrossLink>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</>)}. Each has its own website.</p>
       <h2 style="margin-top:2.5rem">Why are there separate websites?</h2>
       <p>Because the services are different. A parent looking for after school care needs different answers from a couple planning a wedding. So we send you straight to the right one.</p>
       <p><a href="/our-services">See our services</a> or <a href="/contact">get in touch</a>.</p>

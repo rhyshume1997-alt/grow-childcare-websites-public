@@ -1,0 +1,7 @@
+---
+// Every link from Grow to one of its businesses goes through here, so they all carry the same address, the same
+// analytics hook and the same environment marker. The address comes from the service's `dest` (src/data/services.mjs).
+interface Props { s: any; class?: string; [attr: string]: any }
+const { s, class: cls, ...rest } = Astro.props;
+---
+<a class={cls} href={s.dest.href} data-cross-site={s.siteKey} data-link-env={s.dest.kind} rel={s.dest.kind === 'enquiry' ? undefined : 'noopener'} {...rest}><slot /></a>

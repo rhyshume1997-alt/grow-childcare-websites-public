@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Fact from '@grow/facts/Fact.astro';
 import HeroPlant from '../components/HeroPlant.astro';
+import CrossLink from '../components/CrossLink.astro';
 import ServiceList from '../components/ServiceList.astro';
 import AboutGlance from '../components/AboutGlance.astro';
 import ContactSection from '../components/ContactSection.astro';
@@ -20,8 +21,8 @@ const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
         <p class="lede">Childcare that fits around everyday life and life's special occasions. <span class="draft">Draft</span></p>
         <ul class="routes" aria-label="Choose a service">
           {SERVICES.map((s, i) => (
-            <li><a class={`btn${i === 0 ? '' : ' btn--ghost'}`} href={s.routeHref} data-cross-site={s.siteKey} data-svc={s.key}><span>{s.label}</span>
-              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+            <li><CrossLink s={s} class={`btn${i === 0 ? '' : ' btn--ghost'}`} data-svc={s.key}><span>{s.label}</span>
+              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink></li>
           ))}
         </ul>
       </div>

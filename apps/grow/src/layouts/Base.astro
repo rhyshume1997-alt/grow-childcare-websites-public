@@ -4,7 +4,8 @@ import SeoHead from '@grow/seo/SeoHead.astro';
 import { getSite } from '@grow/config';
 import Fact from '@grow/facts/Fact.astro';
 import ContactLink from '../components/ContactLink.astro';
-import { SERVICES } from '../data/services.mjs';
+import CrossLink from '../components/CrossLink.astro';
+import { SERVICES, LINKS_MODE } from '../data/services.mjs';
 import { SITE_KEY } from '../site.mjs';
 import '../styles/site.css';
 // Preload the faces used above the fold so text doesn't reflow when they arrive (layout shift).
@@ -51,7 +52,8 @@ const here = path.replace(/\/$/, '') || '/';
         </section>
         <section aria-labelledby="foot-services">
           <h2 id="foot-services" class="foot-h">Our services</h2>
-          <ul>{SERVICES.map((s) => <li><a href={s.routeHref} data-cross-site={s.siteKey}>{s.name}</a>{s.pending && <span class="small"> (website address to be confirmed)</span>}</li>)}</ul>
+          <ul class="foot-biz">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
+          <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
         </section>
         <section aria-labelledby="foot-info">
           <h2 id="foot-info" class="foot-h">Information</h2>

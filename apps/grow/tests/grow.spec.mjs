@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { SERVICES, SHARED_VALUES, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
+import { SERVICES, SHARED_VALUES, LINKS_MODE, PREVIEW_ADDRESSES, destinationFor, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
 import { heroPlant, heroSvg } from '../lib/hero-plant.mjs';
 import { growth, sprig } from '../lib/botanical.mjs';
 import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
@@ -270,7 +270,7 @@ test.describe('botanical spine', () => {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
       const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on');
       const hits = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .pending, .svc-body, ul.routes a')].map((e) => ({ n: e.tagName, r: e.getBoundingClientRect() })).filter((b) => b.r.width > 0);
+        const boxes = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .pending, .svc-body, ul.routes a, .branch-link span')].map((e) => ({ n: e.tagName, r: e.getBoundingClientRect() })).filter((b) => b.r.width > 0);
         const out = [];
         for (const p of document.querySelectorAll('.spine-ink path.stem[data-st], .spine-ink path.stem[data-st]')) {
           const len = p.getTotalLength(); const m = p.getScreenCTM();
@@ -449,7 +449,7 @@ test.describe('enquiry route chooser', () => {
     const form = page.locator('form[data-simulated-enquiry]');
     await form.scrollIntoViewIfNeeded();
     await expect(form.getByLabel(/which service/i)).toHaveValue('cass');
-    await expect(form.locator('[data-route-nudge="cass"] a')).toHaveAttribute('href', 'https://clarkstonafterschool.com/');
+    await expect(form.locator('[data-route-nudge="cass"] a')).toHaveAttribute('href', SERVICES[0].href);
   });
 
   test('the form never asks for medical, support or CV details', async ({ page }) => {
@@ -513,4 +513,86 @@ test('page weight and layout stability are sane', async ({ page }) => {
   await page.waitForTimeout(3500);
   expect(bytes.reduce((a, b) => a + b, 0)).toBeLessThan(500 * 1024);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
+});
+
+test.describe('connected businesses: one destination per business, everywhere', () => {
+  test('every link to a business, on every page, goes to the same address, with the same marker', async ({ page }) => {
+    for (const route of ['/', '/about', '/our-services', '/contact']) {
+      await page.goto(route);
+      for (const s of SERVICES) {
+        const hrefs = await page.locator(`a[data-cross-site="${s.siteKey}"]`).evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href')))]);
+        expect(hrefs, `${s.key} on ${route}`).toEqual([s.href]);
+        expect(await page.locator(`a[data-cross-site="${s.siteKey}"]`).evaluateAll((els) => els.every((e) => e.dataset.linkEnv === 'preview' || e.dataset.linkEnv === 'production' || e.dataset.linkEnv === 'enquiry'))).toBe(true);
+      }
+    }
+  });
+  test('while in development the links go to the approved protected preview websites', async ({ page }) => {
+    expect(LINKS_MODE).toBe('preview');
+    expect(SERVICES.map((s) => s.href)).toEqual([PREVIEW_ADDRESSES.cass + '/', PREVIEW_ADDRESSES['wedding-creche'] + '/']);
+    await page.goto('/');
+    const footer = await page.locator('footer.site a[data-cross-site]').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]));
+    expect(footer).toEqual(SERVICES.map((s) => [s.name, s.href]));
+    await expect(page.locator('footer.site .foot-note')).toContainText('private preview');
+  });
+  test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page }) => {
+    for (const route of ['/', '/about', '/our-services']) {
+      await page.goto(route);
+      const wedding = SERVICES.find((s) => s.key === 'wedding'), cass = SERVICES.find((s) => s.key === 'cass');
+      expect(wedding.dest.unconfirmed).toBe(true); expect(cass.dest.unconfirmed).toBe(false);
+      await expect(page.locator('footer.site li', { hasText: wedding.name }).locator('.draft')).toContainText('unconfirmed');
+      await expect(page.locator('footer.site li', { hasText: cass.name }).locator('.draft')).toHaveCount(0);
+    }
+    await page.goto('/'); await expect(page.locator('.hero-label:visible[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('.branch-link[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('#wedding .pending')).toContainText('still to be confirmed');
+    await page.goto('/about'); await expect(page.locator('.prose .draft', { hasText: 'unconfirmed' })).toHaveCount(1);
+  });
+  test('for launch (GROW_LINKS=production) only a verified domain is linked; an unconfirmed one falls back to the enquiry; an unverified one stops the build', () => {
+    expect(destinationFor('wedding-creche', 'wedding', 'production')).toMatchObject({ kind: 'enquiry', unconfirmed: true, href: '/contact?topic=wedding#enquire' });
+    expect(() => destinationFor('cass', 'cass', 'production')).toThrow(/verified/);
+    expect(destinationFor('cass', 'cass', 'preview').href).toBe(PREVIEW_ADDRESSES.cass + '/');
+  });
+  test('the footer speaks in Grow\'s own look: its own list and note, not a shared navigation bar', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('footer.site .foot-biz li')).toHaveCount(SERVICES.length);
+    expect(await page.locator('footer.site nav').count()).toBe(0);
+    for (const s of SERVICES) await expect(page.locator('footer.site .foot-biz li', { hasText: s.name })).toContainText(s.label);
+  });
+});
+
+test.describe('design check fixes (measured)', () => {
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  test('small text clears 7:1 on its real background (preview bar, wording note, photo captions, footer headings)', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+    for (const [route, sel] of [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']]) {
+      await page.goto('http://127.0.0.1:4303' + route);
+      const r = await page.locator(sel).first().evaluate((el) => {
+        const px = (c) => c.match(/[\d.]+/g).map(Number); let e = el, bg = null; while (e && !bg) { const b = px(getComputedStyle(e).backgroundColor); if (b[3] === undefined || b[3] > 0) bg = b; e = e.parentElement; }
+        return { fg: px(getComputedStyle(el).color), bg };
+      });
+      const a = lum(r.fg), b = lum(r.bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      expect(ratio, `${sel} contrast`).toBeGreaterThanOrEqual(7);
+    }
+    await ctx.close();
+  });
+  test('the words inside the leaves clear 7:1 against their own leaf fill, in every group', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
+    const rows = await page.locator('.hp--wide .hp-word').evaluateAll((els) => els.map((g) => { const px = (c) => c.match(/[\d.]+/g).map(Number); return { group: g.dataset.group, fg: px(getComputedStyle(g.querySelector('text')).fill), bg: px(getComputedStyle(g.querySelector('.lo')).fill) }; }));
+    expect(new Set(rows.map((r) => r.group)).size).toBe(3);
+    for (const r of rows) { const a = lum(r.fg), b = lum(r.bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); expect(ratio, `${r.group} word on leaf`).toBeGreaterThanOrEqual(7); }
+    await ctx.close();
+  });
+  test('line height: headings at least 1.3 (2-line), names 1.4, body 1.5 or more', async ({ page }) => {
+    await page.goto('/');
+    const lh = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) / parseFloat(getComputedStyle(e).fontSize));
+    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('.service h2, .service h3')).toBeGreaterThanOrEqual(1.3);
+    expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); expect(await lh('.lede')).toBeGreaterThanOrEqual(1.5);
+  });
+  test('line length stays under about 66 characters (wording note, privacy copy)', async ({ page }) => {
+    await page.goto('/'); expect(await page.locator('.hero-note').evaluate((e) => parseFloat(getComputedStyle(e).maxWidth) / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
+    await page.goto('/privacy'); expect(await page.locator('.prose p').first().evaluate((e) => e.getBoundingClientRect().width / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
+  });
+  test('boxes are not cramped: flags and chips have at least 0.3em of padding above and below', async ({ page }) => {
+    await page.goto('/');
+    const pads = await page.locator('.draft, .fact-flag').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e), fs = parseFloat(c.fontSize); return Math.min(parseFloat(c.paddingTop), parseFloat(c.paddingBottom)) / fs; }));
+    expect(Math.min(...pads)).toBeGreaterThanOrEqual(0.29);
+  });
 });
