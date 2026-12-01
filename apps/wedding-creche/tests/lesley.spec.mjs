@@ -197,6 +197,21 @@ test.describe('Service menu, rebuilt from the 2026 events price list (review, 1 
     await page.goto('/mix/our-childcare');
     await expect(page.locator('.s-menu-card')).toBeVisible();
   });
+
+  // Review, 1 Dec: beside the heading, the tall menu left empty space to its left. It now sits under the heading,
+  // centred in the page, at every width, in every version.
+  for (const v of VERSIONS) {
+    test(`${v}: the menu sits under the page heading and is centred, with nothing empty beside it`, async ({ page }) => {
+      for (const width of [390, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(at(v, '/our-childcare'));
+        const lede = await page.locator('h1').boundingBox();
+        const card = await page.locator(v === 'designed' ? '.menu-card' : '#little-guest-experience .s-menu').boundingBox();
+        expect(card.y, `${width}: the menu starts below the heading`).toBeGreaterThan(lede.y + lede.height);
+        if (v !== 'plain') expect(Math.abs(card.x + card.width / 2 - width / 2), `${width}: the menu is centred`).toBeLessThanOrEqual(2);
+      }
+    });
+  }
 });
 
 test.describe('9. Routing: wedding bookings to Lesley, general enquiries to the Grow Childcare office', () => {

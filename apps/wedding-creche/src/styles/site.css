@@ -2139,14 +2139,12 @@ html[data-view="clean"] .proto-control { display: none; }
   .print-shot { font-size: 0.9rem; }
 }
 
-/* Our childcare: the Little Guest Experience place card stands beside the page heading */
-.page-hero-grid { display: grid; gap: clamp(1.75rem, 1rem + 2vw, 3rem); align-items: center; }
-@media (min-width: 56rem) {
-  .page-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
-  .page-hero-grid .lge-card { justify-self: end; }
-}
-.page-hero-grid .placecard.lge-card { position: relative; right: auto; bottom: auto; width: min(29rem, 100%); margin: 0.5rem 0 0; transform: none; scroll-margin-top: 7rem; }
-.page-hero-grid .lge-card .placecard-face { text-align: center; }
+/* Our childcare: the menu sits in its own section under the page heading, centred, so nothing beside it is empty
+   (review, 1 Dec). The heading above is one column, like every other page heading. */
+.menu-section { padding-block: 0 clamp(4rem, 3rem + 5vw, 8rem); }
+.menu-section .menu-card { width: min(34rem, 100%); margin: 0 auto; }
+.menu-section .menu-sub { max-width: 26rem; }
+.menu-section .menu-foot { max-width: 28rem; }
 
 /* Once the invitation is open the form is on the page, so the plain-form link isn't needed */
 .invitation[data-state="open"] .inv-plain { display: none; }
@@ -2472,7 +2470,6 @@ html:not(.js) .tp-moment { cursor: default; }
   scroll-margin-top: 7rem;
 }
 .menu-card::before { content: ""; position: absolute; inset: 0.8rem; border: 1px solid var(--champagne); border-radius: 12.2rem 12.2rem 2px 2px; pointer-events: none; }
-@media (max-width: 55.99rem) { .menu-card { justify-self: center; } }
 .menu-kicker { margin: 0; font-style: italic; color: var(--rose-ink); }
 .menu-title { font-family: var(--script); font-weight: 400; font-size: clamp(2.2rem, 1.8rem + 1.4vw, 2.8rem); line-height: 1.12; margin: 0.15rem 0 0.4rem; letter-spacing: 0; }
 .menu-sub { margin: 0 auto 1.1rem; max-width: 18rem; font-size: 0.98rem; font-style: italic; color: var(--ink-soft); }
