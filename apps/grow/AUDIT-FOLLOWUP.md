@@ -55,3 +55,7 @@ Measured with a script that forces rest, hover, keyboard focus and pressed on ev
 | plain | secondary | 6.48:1 (active) | 6.48:1 | 10.04 | 4.72 |
 
 Evidence: `evidence/audit-followup/nav-*` (before and after, rest, hover, keyboard focus, brand hover, at 390 and 1440). Tests: "contrast: navigation and every button, in every state" (header text at rest and hover, no gradient on nav links, underline 3:1, brand hover, label 4.5:1 and edge 3:1 for every button at rest, hover and pressed).
+
+## "For people who work with us, or would like to." (home, Work with us)
+- **Cause:** only in Designed. The three plates below draw their top rules as borders, and the heading's lede line had no space before them (0.7px at 360, 390 and 1440; 2.4px with text at 200%), so the sentence and its Draft marker sat on the rule segments and across the gap between them. Plain and Mix have no rules there and were already clear (16.7px or more).
+- **Fix:** one rule in `designed.css`, `.section-head + .plates { margin-top: 2.25rem }` (the plates' own row gap), which touches only that heading followed by plates. Now 36.7px clear at 360, 390 and 1440, and 74.4px with text at 200%. Plain and Mix unchanged. Test: "Work with us (home)". Evidence: `evidence/audit-followup/work-with-us-designed-*`.

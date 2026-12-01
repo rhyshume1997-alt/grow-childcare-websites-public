@@ -1298,3 +1298,15 @@ test.describe('contrast: navigation and every button, in every state', () => {
     }
   });
 });
+
+test.describe('Work with us (home): the line under the heading keeps clear of the rules below it', () => {
+  test('no text or marker of "For people who work with us, or would like to." touches the rule or list that follows, at 360, 390, 1440 and with text at 200%', async ({ page }) => {
+    for (const [w, zoom] of [[360, false], [390, false], [390, true], [1440, false]]) {
+      await page.setViewportSize({ width: w, height: 900 }); await page.goto('/');
+      if (zoom) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      const p = page.locator('main p', { hasText: 'For people who work with us' }).first(); await p.scrollIntoViewIfNeeded();
+      const m = await p.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); const rects = [...r.getClientRects()]; const textBottom = Math.max(...rects.map((x) => x.bottom)); const pill = e.querySelector('.draft'); const bottom = Math.max(textBottom, pill ? pill.getBoundingClientRect().bottom : 0); const list = e.closest('section').querySelector('.plates, .link-list'); const first = list.firstElementChild; const top = Math.min(list.getBoundingClientRect().top, first.getBoundingClientRect().top); return { gap: top - bottom }; });
+      expect(m.gap, `clear space between the line and the rules below at ${w}px${zoom ? ' with 200% text' : ''}`).toBeGreaterThanOrEqual(16);
+    }
+  });
+});

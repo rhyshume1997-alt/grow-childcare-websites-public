@@ -78,6 +78,8 @@ h3, .service h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.34; }
 .prose p { margin: 1rem 0 0; max-width: 62ch; }
 .section-head { max-width: 36rem; }
 .section-head p { margin: 0.8rem 0 0; }
+/* the plates draw their top rules as borders: leave the heading's lede one plate gap clear of them, so no text or marker sits on a rule or across the gap between two (home, Work with us) */
+.section-head + .plates { margin-top: 2.25rem; }
 
 /* Unconfirmed facts and draft copy stay visible */
 
