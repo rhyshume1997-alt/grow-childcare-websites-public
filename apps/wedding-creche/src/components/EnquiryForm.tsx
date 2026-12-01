@@ -28,23 +28,23 @@ const MOMENTS: [string, string][] = [['ceremony', 'Ceremony'], ['reception', 'Dr
 const AGE_BANDS: [string, string][] = [['under-1', 'Under 1'], ['1-2', '1 to 2'], ['3-5', '3 to 5'], ['6-8', '6 to 8'], ['9-12', '9 to 12'], ['unsure', 'Not sure yet']];
 type Who = '' | 'couple' | 'guest' | 'family' | 'planner' | 'venue' | 'other';
 const WHO: [Exclude<Who, ''>, string][] = [
-  ['couple', "We're getting married"],
-  ['guest', "I'm attending as a guest"],
-  ['family', "I'm a parent or relative helping organise the wedding"],
-  ['planner', "I'm a wedding planner or event organiser"],
-  ['venue', "I'm enquiring on behalf of a venue"],
+  ['couple', "We’re getting married"],
+  ['guest', "I’m attending as a guest"],
+  ['family', "I’m a parent or relative helping organise the wedding"],
+  ['planner', "I’m a wedding planner or event organiser"],
+  ['venue', "I’m enquiring on behalf of a venue"],
   ['other', 'Other'],
 ];
 type Copy = { message: string; date: string; dateUnknown: string; venue: string; venueUnknown: string | null; count: string; note: string | null; org: boolean; thanks: string; terms: boolean };
-// Proposed wording, awaiting Lesley's approval. The notes describe a process still to be confirmed (data-verify).
+// Proposed wording, awaiting approval from Lesley. The notes describe a process still to be confirmed (data-verify).
 const COPY: Record<Who, Copy> = {
-  '': { message: "What childcare would help?", date: 'Date of the wedding or event', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't chosen yet", count: 'Roughly how many children?', note: null, org: false, thanks: "We'll be in touch to talk about the celebration and the little guests.", terms: true },
-  couple: { message: "What childcare would help on the day?", date: 'Date of your wedding', dateUnknown: "We haven't fixed a date yet", venue: 'Venue', venueUnknown: "We haven't chosen a venue yet", count: 'Roughly how many children are coming?', note: null, org: false, thanks: "We're looking forward to hearing more about your day.", terms: true },
-  guest: { message: "Whose wedding is it, and what childcare would help?", date: 'Date of the wedding', dateUnknown: "I don't know the date yet", venue: 'Where is the wedding?', venueUnknown: "I'm not sure of the venue yet", count: 'How many of your children would need looking after?', note: "Lovely that you're thinking ahead. Before anything can be arranged, we'll check with whoever is organising the wedding, or with the venue, that childcare can be provided. Then we'll agree how it would work on the day. Sending this doesn't mean a place is available.", org: false, thanks: "We'll be in touch. Before anything is agreed, we'll check the arrangements with whoever is organising the wedding, or with the venue.", terms: false },
-  family: { message: "What childcare would help, and who's organising the day?", date: 'Date of the wedding', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't chosen yet", count: 'Roughly how many children are coming?', note: "Thanks for helping. We'll agree the arrangements with whoever is organising the wedding, so let us know in your message if you'd like us to speak to the couple too.", org: false, thanks: "We'll be in touch to talk it through, and we're happy to speak to the couple too.", terms: true },
-  planner: { message: "What childcare would help at the event?", date: 'Date of the event', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't confirmed yet", count: 'Roughly how many children are expected?', note: "Planning more than one event? Tell us about the first, and we'll talk about the rest.", org: true, thanks: "We'll be in touch to talk through the event and how we'd work alongside you.", terms: true },
-  venue: { message: "What would you like to talk about?", date: 'Date of the event', dateUnknown: "This is a general enquiry, not for one date", venue: 'Venue name', venueUnknown: null, count: 'Roughly how many children, if you know?', note: "Let us know whether you're asking about one celebration or about working with us more generally.", org: false, thanks: "We'll be in touch to talk about your venue and the celebrations you host.", terms: false },
-  other: { message: "What childcare would help?", date: 'Date of the event', dateUnknown: "The date isn't fixed yet", venue: 'Venue', venueUnknown: "The venue isn't chosen yet", count: 'Roughly how many children?', note: "Tell us a little about the celebration and how you're involved, and we'll take it from there.", org: false, thanks: "We'll be in touch to talk about the celebration and the little guests.", terms: true },
+  '': { message: "What childcare would help?", date: 'Date of the wedding or event', dateUnknown: "The date isn’t fixed yet", venue: 'Venue', venueUnknown: "The venue isn’t chosen yet", count: 'Roughly how many children?', note: null, org: false, thanks: "We’ll be in touch to talk about the celebration and the little guests.", terms: true },
+  couple: { message: "What childcare would help on the day?", date: 'Date of your wedding', dateUnknown: "We haven’t fixed a date yet", venue: 'Venue', venueUnknown: "We haven’t chosen a venue yet", count: 'Roughly how many children are coming?', note: null, org: false, thanks: "We’re looking forward to hearing more about your day.", terms: true },
+  guest: { message: "Whose wedding is it, and what childcare would help?", date: 'Date of the wedding', dateUnknown: "I don’t know the date yet", venue: 'Where is the wedding?', venueUnknown: "I’m not sure of the venue yet", count: 'How many of your children would need looking after?', note: "Lovely that you’re thinking ahead. Before anything can be arranged, we’ll check with whoever is organising the wedding, or with the venue, that childcare can be provided. Then we’ll agree how it would work on the day. Sending this doesn’t mean a place is available.", org: false, thanks: "We’ll be in touch. Before anything is agreed, we’ll check the arrangements with whoever is organising the wedding, or with the venue.", terms: false },
+  family: { message: "What childcare would help, and who’s organising the day?", date: 'Date of the wedding', dateUnknown: "The date isn’t fixed yet", venue: 'Venue', venueUnknown: "The venue isn’t chosen yet", count: 'Roughly how many children are coming?', note: "Thanks for helping. We’ll agree the arrangements with whoever is organising the wedding, so let us know in your message if you’d like us to speak to the couple too.", org: false, thanks: "We’ll be in touch to talk it through, and we’re happy to speak to the couple too.", terms: true },
+  planner: { message: "What childcare would help at the event?", date: 'Date of the event', dateUnknown: "The date isn’t fixed yet", venue: 'Venue', venueUnknown: "The venue isn’t confirmed yet", count: 'Roughly how many children are expected?', note: "Planning more than one event? Tell us about the first, and we’ll talk about the rest.", org: true, thanks: "We’ll be in touch to talk through the event and how we’d work alongside you.", terms: true },
+  venue: { message: "What would you like to talk about?", date: 'Date of the event', dateUnknown: "This is a general enquiry, not for one date", venue: 'Venue name', venueUnknown: null, count: 'Roughly how many children, if you know?', note: "Let us know whether you’re asking about one celebration or about working with us more generally.", org: false, thanks: "We’ll be in touch to talk about your venue and the celebrations you host.", terms: false },
+  other: { message: "What childcare would help?", date: 'Date of the event', dateUnknown: "The date isn’t fixed yet", venue: 'Venue', venueUnknown: "The venue isn’t chosen yet", count: 'Roughly how many children?', note: "Tell us a little about the celebration and how you’re involved, and we’ll take it from there.", org: false, thanks: "We’ll be in touch to talk about the celebration and the little guests.", terms: true },
 };
 // Rough numbers only. A guest is asking about their own children, so their choices are smaller.
 const GUEST_COUNTS: [string, string][] = [['', 'Choose a number'], ['1', '1'], ['2', '2'], ['3', '3'], ['4+', '4 or more'], ['unsure', 'Not sure yet']];
@@ -59,7 +59,7 @@ function dateStatus(day: string): string {
   if (Number.isNaN(d.getTime())) return '';
   const label = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
   const state = stateFor(day);
-  const extra = state === 'unavailable' ? " You can still send an enquiry, and we'll let you know if anything changes." : " This doesn't reserve the date.";
+  const extra = state === 'unavailable' ? " You can still send an enquiry, and we’ll let you know if anything changes." : " This doesn’t reserve the date.";
   return `${label}: ${STATE_LABELS[state].toLowerCase()}.${extra}`;
 }
 
@@ -77,12 +77,12 @@ function cardText(t: { first: string; who: Who; date: string }): DateCardText {
   return {
     kicker: cardFor(t.who),
     date: t.date,
-    body: [`Thank you${t.first ? `, ${t.first},` : ''} for telling us about the celebration.`, "We'll be in touch to talk through the childcare you need."],
-    note: ['Childcare arrangements are yet to be confirmed.', "This card isn't a booking and doesn't reserve the date."],
+    body: [`Thank you${t.first ? `, ${t.first},` : ''} for telling us about the celebration.`, "We’ll be in touch to talk through the childcare you need."],
+    note: ['Childcare arrangements are yet to be confirmed.', "This card isn’t a booking and doesn’t reserve the date."],
   };
 }
 
-// A small botanical sprig (the table plan's drawing), inline so the card works on any page.
+// A small botanical sprig (the same drawing as the table plan), inline so the card works on any page.
 const LEAVES: [number, number, number, number, number][] = [[22, 44, 7, 3.2, -38], [26, 53, 7, 3.2, 14], [44, 36, 7.5, 3.4, -44], [50, 45, 7.5, 3.4, 8], [66, 26, 7, 3.2, -50], [73, 35, 7, 3.2, 0], [88, 15, 6, 2.8, -56], [96, 22, 6, 2.8, -6]];
 function Sprig() {
   return (
@@ -239,7 +239,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
         <p className="form-required-note">Only your name and email are needed. Everything else is optional, so answer what you can.</p>
 
         <fieldset className="who" aria-describedby={fid('who-hint')}>
-          <legend>Who's making the enquiry?</legend>
+          <legend>Who’s making the enquiry?</legend>
           <span className="hint" id={fid('who-hint')}>So we can ask the right questions.</span>
           <div className="who-options">
             {WHO.map(([v, l]) => (
@@ -298,7 +298,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
             </div>
             <fieldset className="field" data-verify="Please confirm these age bands, and the youngest and oldest ages you look after.">
               <legend className="field-label sub-legend">Roughly what ages?</legend>
-              <span className="hint">Tick any that apply. We don't need names or any other details about the children at this stage.</span>
+              <span className="hint">Tick any that apply. We don’t need names or any other details about the children at this stage.</span>
               <div className="check-grid three">
                 {AGE_BANDS.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="bands" value={v} /> {l}</label>)}
               </div>
@@ -317,7 +317,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           </fieldset>
           <div className="field">
             <label htmlFor={fid('message')}>{copy.message}</label>
-            <span className="hint" id={fid('msg-hint')}>For example, a quiet space for naps, or activities for older children. Please don't include children's names, or medical, support or safeguarding details. We'll talk about those with each family directly.</span>
+            <span className="hint" id={fid('msg-hint')}>For example, a quiet space for naps, or activities for older children. Please don’t include children’s names, or medical, support or safeguarding details. We’ll talk about those with each family directly.</span>
             <textarea className="input" id={fid('message')} name="message" rows={4} aria-invalid={errors.message ? true : undefined}
               aria-describedby={describedBy('message', fid('msg-hint'))} onChange={() => recheck('message')} />
             {err('message')}
@@ -348,7 +348,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           {full && (
             <div className="field">
               <label htmlFor={fid('tel')}>Phone number</label>
-              <span className="hint" id={fid('tel-hint')}>Only if you'd like a call.</span>
+              <span className="hint" id={fid('tel-hint')}>Only if you’d like a call.</span>
               <input className="input" id={fid('tel')} name="phone" type="tel" autoComplete="tel" aria-describedby={fid('tel-hint')} />
             </div>
           )}
@@ -364,11 +364,11 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
 
         <div className="form-foot">
           <div className="send-error" role="alert" tabIndex={-1} ref={sendErrorRef} hidden={!sendFailed}>
-            <h2>Sorry, that didn't send</h2>
-            <p>Nothing you've typed has been lost. Please try again in a moment. If it still won't send, use the contact details at the bottom of the page.</p>
+            <h2>Sorry, that didn’t send</h2>
+            <p>Nothing you’ve typed has been lost. Please try again in a moment. If it still won’t send, use the contact details at the bottom of the page.</p>
           </div>
           <button className="btn" type="submit" aria-busy={busy ? 'true' : 'false'} disabled={busy}>{busy ? 'Sending…' : 'Send your enquiry'}</button>
-          <p>Sending this doesn't confirm that childcare is available or reserve a date. We'll only use your details to reply and talk it through with you. <a href={`${base}/privacy`}>Privacy notice</a>.</p>
+          <p>Sending this doesn’t confirm that childcare is available or reserve a date. We’ll only use your details to reply and talk it through with you. <a href={`${base}/privacy`}>Privacy notice</a>.</p>
         </div>
         </div>
 
@@ -382,7 +382,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
               <p className="date-card-date">{thanks.date}</p>
               <p className="date-card-status">Enquiry received</p>
               <p className="date-card-body">Thank you{thanks.first ? `, ${thanks.first},` : ''} for telling us about the celebration. {COPY[thanks.who].thanks}</p>
-              <p className="date-card-note">Childcare arrangements are yet to be confirmed. This card isn't a booking and doesn't reserve the date.</p>
+              <p className="date-card-note">Childcare arrangements are yet to be confirmed. This card isn’t a booking and doesn’t reserve the date.</p>
             </div>
             <p className="date-card-save">
               <button type="button" className="btn btn-quiet" onClick={async () => {
@@ -390,7 +390,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
                 const ok = await downloadDateCard(cardText(thanks)).catch(() => false);
                 setSaved(ok ? 'saved' : 'failed');
               }}>Download this card</button>
-              <span className="hint" aria-live="polite">{saved === 'saved' ? 'Saved as a picture to your device.' : saved === 'failed' ? "Sorry, that didn't save. You can take a screenshot instead." : 'Made on your device. Nothing is uploaded.'}</span>
+              <span className="hint" aria-live="polite">{saved === 'saved' ? 'Saved as a picture to your device.' : saved === 'failed' ? "Sorry, that didn’t save. You can take a screenshot instead." : 'Made on your device. Nothing is uploaded.'}</span>
             </p>
             <p className="ack">{thanks.ack}</p>
             {COPY[thanks.who].terms && <p className="thanks-small"><span className="fact" data-fact="" data-fact-status={bookingTerms.status}>{bookingTerms.text}{bookingTerms.flagged && <span className="fact-flag" title={bookingTerms.note}> ({FLAG_LABELS[bookingTerms.status]})</span>}</span></p>}

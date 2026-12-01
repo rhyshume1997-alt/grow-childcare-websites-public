@@ -36,7 +36,7 @@ test.describe('1. Availability calendar, driven by a data file she maintains', (
       await page.goto(at(v, '/enquire'));
       const form = page.locator('form[data-simulated-enquiry]');
       await expect(form).toHaveAttribute('data-hydrated', 'true');
-      await form.getByLabel("We're getting married", { exact: true }).check();
+      await form.getByLabel("We’re getting married", { exact: true }).check();
       await form.locator('input[name="date"]').fill(busy);
       await expect(form.locator('.date-status')).not.toBeEmpty();
       await form.getByRole('button', { name: 'Check availability on the calendar' }).click();
@@ -47,13 +47,13 @@ test.describe('1. Availability calendar, driven by a data file she maintains', (
       const chosen = await free.getAttribute('data-day');
       await free.click();
       await expect(form.locator('input[name="date"]')).toHaveValue(chosen);
-      await expect(form.locator('.cal-note')).toContainText("Choosing a date doesn't reserve it.");
+      await expect(form.locator('.cal-note')).toContainText("Choosing a date doesn’t reserve it.");
       await form.getByLabel('Your name').fill('Sam Example');
       await form.getByLabel('Email address').fill('sam@example.com');
       await form.getByRole('button', { name: /send your enquiry/i }).click();
       const result = page.locator('[data-enquiry-result]');
       await expect(result).toContainText('Nothing has been sent');
-      await expect(result).toContainText("This card isn't a booking and doesn't reserve the date.");
+      await expect(result).toContainText("This card isn’t a booking and doesn’t reserve the date.");
     });
   }
 
@@ -65,7 +65,7 @@ test.describe('1. Availability calendar, driven by a data file she maintains', (
 
 test.describe('Forms validate on every version', () => {
   for (const v of VERSIONS) {
-    test(`${v}: sending an empty form lists what's needed and links each error to its field`, async ({ page }, info) => {
+    test(`${v}: sending an empty form lists what’s needed and links each error to its field`, async ({ page }, info) => {
       desktopOnly(info);
       await page.goto(at(v, '/enquire'));
       const form = page.locator('form[data-simulated-enquiry]');
@@ -87,7 +87,7 @@ test.describe('1. No online payment anywhere; bookings are invoiced through Xero
     for (const v of VERSIONS) {
       await page.goto(at(v, '/our-childcare'));
       await expect(page.locator('#little-guest-experience')).toContainText('There is no online payment.');
-      await expect(page.locator('#questions')).toContainText("No. Once your plan is agreed, we'll send you an invoice through Xero.");
+      await expect(page.locator('#questions')).toContainText("No. Once your plan is agreed, we’ll send you an invoice through Xero.");
     }
   });
 });
@@ -107,7 +107,7 @@ test.describe('3 and 4. Registration, the crèche, and babysitting as a separate
       await expect(compare).toContainText('A registered crèche');
       await expect(compare).toContainText('not a registered service');
       await expect(compare).toContainText('the same team as the crèche');
-      await expect(compare).toContainText("isn't covered by the crèche's Care Inspectorate registration");
+      await expect(compare).toContainText("isn’t covered by the crèche’s Care Inspectorate registration");
     });
   }
 });
@@ -198,7 +198,7 @@ test.describe('9. Routing: wedding bookings to Lesley, general enquiries to the 
 
   test('the email each route would get: the right inbox, only the form answers, never the anti-spam field', () => {
     expect(inboxFor(OFFICE_ROUTE, {})).toBe('hello@growchildcare.co.uk');
-    expect(inboxFor(DIRECTOR_ROUTE, {}), "Lesley's address is never in the repository").toBeNull();
+    expect(inboxFor(DIRECTOR_ROUTE, {}), "Lesley’s address is never in the repository").toBeNull();
     const mail = composeEnquiryEmail(DIRECTOR_ROUTE, { name: 'Sam Example', email: 'sam@example.com', date: '2027-06-12', moments: ['ceremony', 'speeches'], company_website: 'spam', medical: 'x' }, { WCS_BOOKINGS_INBOX: 'bookings@example.com' });
     expect(mail.to).toBe('bookings@example.com');
     expect(mail.replyTo).toBe('sam@example.com');
@@ -210,9 +210,9 @@ test.describe('9. Routing: wedding bookings to Lesley, general enquiries to the 
   });
 
   for (const v of VERSIONS) {
-    test(`${v}: a couple's enquiry would go to Lesley, a general one to the office (simulated, nothing sent)`, async ({ page }, info) => {
+    test(`${v}: a couple’s enquiry would go to Lesley, a general one to the office (simulated, nothing sent)`, async ({ page }, info) => {
       desktopOnly(info);
-      for (const [who, expected] of [["We're getting married", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
+      for (const [who, expected] of [["We’re getting married", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
         await page.goto(at(v, '/enquire'));
         const form = page.locator('form[data-simulated-enquiry]');
         await expect(form).toHaveAttribute('data-hydrated', 'true');

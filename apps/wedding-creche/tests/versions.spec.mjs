@@ -133,7 +133,7 @@ for (const v of SIMPLE) {
 
     test('the same enquiry pathways: routing, the calendar, and a simulated send that keeps you in this version', async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop');
-      for (const [label, expected] of [["We're getting married", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
+      for (const [label, expected] of [["We’re getting married", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
         await page.goto(at(v, '/enquire'));
         const form = page.locator('form[data-simulated-enquiry]');
         await expect(form).toHaveAttribute('data-hydrated', 'true');

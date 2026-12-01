@@ -4,11 +4,12 @@ import { loadRouting } from '@grow/enquiry/routing';
 import { resolveForRender, displayValue } from '@grow/facts';
 import { withWeddingRoutes } from '../data/recipients';
 import { clientSourceLabel } from './client-labels.mjs';
+import { typographic } from './typography';
 import { SITE_KEY } from '../site.mjs';
 
 export function enquiryProps() {
   const table = withWeddingRoutes(loadRouting(SITE_KEY));
   const booking = resolveForRender('wedding_creche.booking_terms');
-  const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
+  const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booking terms to be confirmed')), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
   return { table, bookingTerms };
 }

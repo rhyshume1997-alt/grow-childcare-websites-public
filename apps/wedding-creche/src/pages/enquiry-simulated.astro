@@ -7,7 +7,7 @@ import { VERSIONS, at } from '../lib/versions';
   <section class="s-page-head" aria-labelledby="page-title">
     <div class="s-wrap s-prose">
       <h1 id="page-title">Nothing has been sent</h1>
-      <p class="s-lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
+      <p class="s-lede">This prototype only simulates enquiries. Your details weren’t received, stored or passed on.</p>
       <p>To try the full form, turn JavaScript on and go back to the enquiry page:</p>
       <ul class="s-list">{VERSIONS.map((v) => <li><a href={at(v.key, '/enquire')}>{v.label} version</a></li>)}</ul>
     </div>

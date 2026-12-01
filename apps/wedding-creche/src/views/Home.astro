@@ -89,14 +89,14 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
   <div class="s-wrap">
     <form class="s-moments" action={link('/enquire')} method="get" data-moments-form aria-labelledby="moments-title">
       <h2 class="s-h2" id="moments-title">Which parts of the day?</h2>
-      <p>Tick the parts of the celebration that might need childcare. We'll add them to your enquiry.</p>
+      <p>Tick the parts of the celebration that might need childcare. We’ll add them to your enquiry.</p>
       <fieldset>
         <legend class="visually-hidden">Parts of the celebration</legend>
         <div class="s-checks">
           {MOMENTS.map((m) => <label class="s-check"><input type="checkbox" name="moments" value={m.id} /> <span><strong>{m.name}</strong> <span class="s-muted">{m.hint}</span></span></label>)}
         </div>
       </fieldset>
-      <p class="s-muted">A guide to what you're interested in, not a package. Nothing is booked, and availability is talked through with you.</p>
+      <p class="s-muted">A guide to what you’re interested in, not a package. Nothing is booked, and availability is talked through with you.</p>
       <p><button class="s-btn" type="submit">Add to my enquiry</button></p>
     </form>
   </div>
@@ -112,10 +112,10 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
       </dl>
     </div>
     <figure class="s-photo" aria-labelledby="welcome-title">
-      <div class="s-photo-frame"><span><Fact path="wedding_creche.team_photo" placeholder="Photograph to come, once it's approved" /></span></div>
+      <div class="s-photo-frame"><span><Fact path="wedding_creche.team_photo" placeholder="Photograph to come, once it’s approved" /></span></div>
       <figcaption>
         <p class="s-photo-title" id="welcome-title">A welcome from Lesley</p>
-        <p data-verify="Please send a short welcome in your own words for this page.">Lesley's own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
+        <p data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
       </figcaption>
     </figure>
   </div>
@@ -134,7 +134,7 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
 <section class="s-section" aria-labelledby="family-title">
   <div class="s-wrap s-prose">
     <h2 class="s-h2" id="family-title">Part of the Grow family</h2>
-    <p data-verify="Please confirm how Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related.">Wedding Crèche Scotland sits alongside <a href={grow.href} data-cross-site="grow">{grow.name}</a> and <a href={cass.href} data-cross-site="cass">{cass.name}</a>. If you're looking for childcare beyond the wedding day, our sister services are here too.</p>
+    <p data-verify="Please confirm how Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related.">Wedding Crèche Scotland sits alongside <a href={grow.href} data-cross-site="grow">{grow.name}</a> and <a href={cass.href} data-cross-site="cass">{cass.name}</a>. If you’re looking for childcare beyond the wedding day, our sister services are here too.</p>
     <p class="s-muted">Proposed relationship, still to be confirmed. Grow Childcare: <Fact path="grow.role_as_parent_brand" /></p>
   </div>
 </section>
@@ -142,7 +142,7 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
 <section class="s-section s-cta" aria-labelledby="cta-title">
   <div class="s-wrap">
     <h2 class={h2} id="cta-title">Ready to ask?</h2>
-    <p>Tell us what you know so far. An enquiry doesn't book anything.</p>
+    <p>Tell us what you know so far. An enquiry doesn’t book anything.</p>
     <p><a class="s-btn s-btn-big" href={link('/enquire')}>Make an enquiry</a></p>
   </div>
 </section>

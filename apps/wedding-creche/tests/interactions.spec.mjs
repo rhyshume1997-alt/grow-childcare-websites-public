@@ -110,10 +110,10 @@ test('full RSVP: not-decided boxes, past date, success with focus and title, no 
   await expect(page.locator('.error-summary')).toBeFocused();
   await expect(form.locator('[data-error-for="date"]')).toContainText('already passed');
   await expect(form.locator('[data-error-for="name"]')).toBeVisible();
-  await form.getByLabel("The date isn't fixed yet").check();
+  await form.getByLabel("The date isn’t fixed yet").check();
   await expect(form.getByLabel('Date of the wedding or event')).toBeDisabled();
   await expect(form.getByLabel(/roughly when/i)).toBeVisible();
-  await form.getByLabel("The venue isn't chosen yet").check();
+  await form.getByLabel("The venue isn’t chosen yet").check();
   await form.getByLabel(/roughly how many/i).selectOption('6-10');
   await form.getByLabel('3 to 5').check();
   await form.getByLabel('Evening').check();
@@ -156,7 +156,7 @@ test('a failed send keeps every answer, focuses the explanation and re-enables t
   expect(names).not.toContain('enquiry_submitted');
 });
 
-test('the form never asks for medical, support or safeguarding details, or children\'s names', async ({ page }) => {
+test('the form never asks for medical, support or safeguarding details, or children’s names', async ({ page }) => {
   await page.goto('/designed/enquire');
   const fields = await page.locator('form[data-simulated-enquiry] [name]').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
   for (const n of fields) expect(n).not.toMatch(/medical|medication|allerg|diagnosis|support|asn|safeguard|child_name|dob/i);
@@ -168,7 +168,7 @@ test('clean review view hides the status flags but keeps them, and the register 
   await expect(page.locator('html')).toHaveAttribute('data-view', 'clean');
   // a shared ?view=clean link must still say that details are unconfirmed
   await expect(page.locator('.proto-bar .clean-note')).toBeVisible();
-  await expect(page.locator('.proto-bar .clean-note')).toContainText("Some details aren't confirmed yet");
+  await expect(page.locator('.proto-bar .clean-note')).toContainText("Some details aren’t confirmed yet");
   const flags = page.locator('.fact-flag');
   expect(await flags.count()).toBeGreaterThan(0);
   await expect(flags.first()).toBeHidden();
@@ -189,7 +189,7 @@ for (const width of [320, 360, 390, 430, 768]) {
       const form = page.locator('form[data-simulated-enquiry]');
       await form.scrollIntoViewIfNeeded();
       await expect(form).toHaveAttribute('data-hydrated', 'true');
-      if (path === '/designed/enquire') await form.getByLabel("The date isn't fixed yet").check();
+      if (path === '/designed/enquire') await form.getByLabel("The date isn’t fixed yet").check();
       const r = await page.evaluate(() => {
         const f = document.querySelector('form[data-simulated-enquiry]');
         const body = f.querySelector('.form-body').getBoundingClientRect();
@@ -332,7 +332,7 @@ test('success card: "A date to remember" uses the event date, says enquiry recei
   await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
-  await form.getByLabel("I'm a wedding planner or event organiser", { exact: true }).check();
+  await form.getByLabel("I’m a wedding planner or event organiser", { exact: true }).check();
   await form.getByLabel('Date of the event', { exact: true }).fill('2027-06-12');
   await form.getByLabel('Your name').fill('Sam Example');
   await form.getByLabel('Email address').fill('sam@example.com');
@@ -344,7 +344,7 @@ test('success card: "A date to remember" uses the event date, says enquiry recei
   await expect(card).toContainText('Saturday 12 June 2027');
   await expect(card).toContainText('Enquiry received');
   await expect(card).toContainText('Childcare arrangements are yet to be confirmed');
-  await expect(card).toContainText("doesn't reserve the date");
+  await expect(card).toContainText("doesn’t reserve the date");
   await expect(card).not.toContainText(/save the date|confirmed booking|reserved/i);
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
@@ -358,7 +358,7 @@ test('success card: with no date it says the date is to be decided, and a guest 
   await page.goto('/designed/enquire');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
-  await form.getByLabel("I'm attending as a guest", { exact: true }).check();
+  await form.getByLabel("I’m attending as a guest", { exact: true }).check();
   await form.getByLabel('Your name').fill('Sam Example');
   await form.getByLabel('Email address').fill('sam@example.com');
   await form.getByRole('button', { name: /send your enquiry/i }).click();
@@ -382,15 +382,15 @@ test('the clean-view notice only shows in clean view', async ({ page }, info) =>
 // Every enquiry pathway: the wording adapts to who's asking, nothing promises a place, and analytics
 // gets only a category, never what was typed.
 const PATHS = [
-  { label: "We're getting married", key: 'couple', date: 'Date of your wedding', count: /roughly how many children are coming/i, note: null, org: false, thanks: 'hearing more about your day', terms: true },
-  { label: "I'm attending as a guest", key: 'guest', date: 'Date of the wedding', count: /how many of your children/i, note: /check with whoever is organising the wedding/i, org: false, thanks: 'check the arrangements with whoever is organising the wedding', terms: false },
-  { label: "I'm a parent or relative helping organise the wedding", key: 'family', date: 'Date of the wedding', count: /roughly how many children are coming/i, note: /whoever is organising the wedding/i, org: false, thanks: 'speak to the couple too', terms: true },
-  { label: "I'm a wedding planner or event organiser", key: 'planner', date: 'Date of the event', count: /expected/i, note: /more than one event/i, org: true, thanks: 'work alongside you', terms: true },
-  { label: "I'm enquiring on behalf of a venue", key: 'venue', date: 'Date of the event', count: /if you know/i, note: /working with us more generally/i, org: false, thanks: 'talk about your venue', terms: false },
-  { label: 'Other', key: 'other', date: 'Date of the event', count: /roughly how many children\?/i, note: /how you're involved/i, org: false, thanks: 'the celebration and the little guests', terms: true },
+  { label: "We’re getting married", key: 'couple', date: 'Date of your wedding', count: /roughly how many children are coming/i, note: null, org: false, thanks: 'hearing more about your day', terms: true },
+  { label: "I’m attending as a guest", key: 'guest', date: 'Date of the wedding', count: /how many of your children/i, note: /check with whoever is organising the wedding/i, org: false, thanks: 'check the arrangements with whoever is organising the wedding', terms: false },
+  { label: "I’m a parent or relative helping organise the wedding", key: 'family', date: 'Date of the wedding', count: /roughly how many children are coming/i, note: /whoever is organising the wedding/i, org: false, thanks: 'speak to the couple too', terms: true },
+  { label: "I’m a wedding planner or event organiser", key: 'planner', date: 'Date of the event', count: /expected/i, note: /more than one event/i, org: true, thanks: 'work alongside you', terms: true },
+  { label: "I’m enquiring on behalf of a venue", key: 'venue', date: 'Date of the event', count: /if you know/i, note: /working with us more generally/i, org: false, thanks: 'talk about your venue', terms: false },
+  { label: 'Other', key: 'other', date: 'Date of the event', count: /roughly how many children\?/i, note: /how you’re involved/i, org: false, thanks: 'the celebration and the little guests', terms: true },
 ];
 
-test('enquiry pathways: "Who\'s making the enquiry?" adapts the form for each kind of visitor', async ({ page }, info) => {
+test('enquiry pathways: "Who’s making the enquiry?" adapts the form for each kind of visitor', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   await listen(page); // once: each page load gets a fresh event list
   for (const pth of PATHS) {
@@ -429,11 +429,11 @@ test('enquiry form: says it confirms nothing, and asks nothing that identifies a
     if (path === '/designed') await page.locator('[data-invitation-open]').click();
     const form = page.locator('form[data-simulated-enquiry]').first();
     await expect(form).toHaveAttribute('data-hydrated', 'true');
-    await expect(form.locator('.form-foot')).toContainText("doesn't confirm that childcare is available or reserve a date");
+    await expect(form.locator('.form-foot')).toContainText("doesn’t confirm that childcare is available or reserve a date");
     const names = await form.locator('input, select, textarea').evaluateAll((els) => [...new Set(els.map((e) => e.name))]);
     const allowed = ['route', 'enquirer', 'date', 'date_unknown', 'date_rough', 'venue', 'venue_unknown', 'moments', 'guest_count', 'bands', 'name', 'email', 'phone', 'organisation', 'message', 'company_website'];
     for (const n of names) expect(allowed, `${path} field ${n}`).toContain(n);
-    await expect(form).toContainText("We don't need names or any other details about the children");
+    await expect(form).toContainText("We don’t need names or any other details about the children");
   }
 });
 
@@ -447,8 +447,8 @@ test('invitation: a wedding guest can reply on a phone, and is told the couple o
   await page.locator('[data-invitation-open]').tap();
   await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
   const form = page.locator('[data-invitation] form');
-  await form.getByLabel("I'm attending as a guest", { exact: true }).tap();
-  await expect(form.locator('.who-note')).toContainText("doesn't mean a place is available");
+  await form.getByLabel("I’m attending as a guest", { exact: true }).tap();
+  await expect(form.locator('.who-note')).toContainText("doesn’t mean a place is available");
   await form.getByLabel('Your name').fill('Sam Example');
   await form.getByLabel('Email address').fill('sam@example.com');
   await form.getByRole('button', { name: /send your enquiry/i }).tap();
@@ -487,7 +487,8 @@ test('calendar: browse to a date, choose it, and it fills the date field without
   await expect(form.locator('.cal-key')).toContainText('Availability unconfirmed');
   await expect(form.locator('.cal-key')).toContainText('Unavailable');
   await expect(form.getByRole('button', { name: 'Previous month' })).toBeDisabled(); // nothing in the past
-  for (let i = 0; i < 7; i++) await form.getByRole('button', { name: 'Next month' }).click();
+  // Browse forward to June 2027 from whatever month it is today (the test used to assume November 2026).
+  for (let i = 0; i < 24 && (await form.locator('.cal-title').textContent()) !== 'June 2027'; i++) await form.getByRole('button', { name: 'Next month' }).click();
   await expect(form.locator('.cal-title')).toHaveText('June 2027');
   await expect(form.locator('[data-day="2027-06-19"]')).toHaveAttribute('aria-label', /Unavailable/);
   await expect(form.locator('[data-day="2027-06-26"]')).toHaveAttribute('aria-label', /Availability unconfirmed/);
@@ -495,7 +496,7 @@ test('calendar: browse to a date, choose it, and it fills the date field without
   await expect(form.locator('input[name="date"]')).toHaveValue('');
   await form.locator('[data-day="2027-06-12"]').click();
   await expect(form.locator('input[name="date"]')).toHaveValue('2027-06-12');
-  await expect(form.locator('.date-status')).toHaveText("Saturday 12 June 2027: available for enquiry. This doesn't reserve the date.");
+  await expect(form.locator('.date-status')).toHaveText("Saturday 12 June 2027: available for enquiry. This doesn’t reserve the date.");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
@@ -521,7 +522,7 @@ test('calendar: keyboard moves by day, week and month, and Enter chooses', async
 
 test('routing: booking enquiries go to Lesley, general ones to the Grow Childcare office (simulated)', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  for (const [label, expected] of [["We're getting married", 'Lesley (wedding and event bookings)'], ["I'm attending as a guest", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
+  for (const [label, expected] of [["We’re getting married", 'Lesley (wedding and event bookings)'], ["I’m attending as a guest", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
     await page.goto('/designed/enquire');
     const form = page.locator('form[data-simulated-enquiry]');
     await expect(form).toHaveAttribute('data-hydrated', 'true');
@@ -538,7 +539,7 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   await page.goto('/designed/our-childcare');
   const compare = page.locator('#nanny-or-creche');
   await expect(compare).toContainText('Individual babysitting');
-  await expect(compare).toContainText("isn't covered by the crèche's Care Inspectorate registration");
+  await expect(compare).toContainText("isn’t covered by the crèche’s Care Inspectorate registration");
   for (const value of ['up to 32 children', '3 months to 12 years', 'CS2026000473']) {
     const f = compare.locator('[data-fact]', { hasText: value }).first();
     await expect(f).toHaveAttribute('data-fact-status', 'unverified');
@@ -598,7 +599,7 @@ test.describe('nothing internal reaches the client', () => {
     const found = [];
     for (const url of ['/', '/enquiry-simulated', '/404', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`, `/${v}?view=notes`, `/${v}/enquire?view=notes`])]) {
       await page.goto(url);
-      if (url.includes('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I'm attending as a guest", { exact: true }).check(); }
+      if (url.includes('/enquire')) { await page.locator('form[data-hydrated="true"]').waitFor(); await page.getByLabel("I’m attending as a guest", { exact: true }).check(); }
       const items = await page.evaluate(() => {
         const out = [];
         const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);

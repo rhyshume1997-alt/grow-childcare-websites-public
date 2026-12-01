@@ -15,7 +15,7 @@ const { table, bookingTerms } = enquiryProps();
     <div class="s-wrap s-prose">
       <h1 id="page-title">Wedding Crèche Scotland: choose a version</h1>
       <p class="s-lede">There are three versions of the website to compare. They have the same pages, the same details and the same enquiry form. Only the look and the layout change.</p>
-      <p>Use the <strong>Version</strong> bar at the top of every page to switch between them at any time. You'll stay on the same page.</p>
+      <p>Use the <strong>Version</strong> bar at the top of every page to switch between them at any time. You’ll stay on the same page.</p>
     </div>
   </section>
   <section class="s-section s-section-tight" aria-labelledby="versions-title">
@@ -37,7 +37,7 @@ const { table, bookingTerms } = enquiryProps();
   <section class="s-section s-band" aria-labelledby="try-title">
     <div class="s-wrap s-prose">
       <h2 class="s-h2" id="try-title">Or try the enquiry form here</h2>
-      <p>It's the same form in every version. It's a simulation, so nothing is sent.</p>
+      <p>It’s the same form in every version. It’s a simulation, so nothing is sent.</p>
       <p><button type="button" class="s-btn s-btn-quiet" data-enquiry-opener aria-expanded="false" aria-controls="chooser-form" hidden>Show the enquiry form</button></p>
       <div id="chooser-form" data-chooser-form>
         <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} base={at('plain', '/')} />

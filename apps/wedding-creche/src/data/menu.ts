@@ -31,7 +31,7 @@ export const OPTIONS: MenuItem[] = [
   { id: 'teepee', name: 'Teepee hire', description: 'A cosy corner for quiet play and sleepy heads.' },
   { id: 'party-bags', name: 'Party bags', description: 'A little something for each child to take home.' },
   { id: 'play', name: 'Toys, games and play equipment', description: 'Chosen for the ages coming and the space at the venue.' },
-  { id: 'other', name: 'Something for your event', description: "Anything particular to the day. Ask, and we'll see what we can do." },
+  { id: 'other', name: 'Something for your event', description: "Anything particular to the day. Ask, and we’ll see what we can do." },
 ];
 
 // Suggested ways to put it together: three levels in the bronze, silver and gold style Lesley asked for (30 Nov),

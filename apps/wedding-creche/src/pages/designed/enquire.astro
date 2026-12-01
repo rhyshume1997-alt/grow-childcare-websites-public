@@ -6,14 +6,15 @@ import { loadRouting } from '@grow/enquiry/routing';
 import { withWeddingRoutes } from '../../data/recipients';
 import { resolveForRender, displayValue } from '@grow/facts';
 import { clientSourceLabel } from '../../lib/client-labels.mjs';
+import { typographic } from '../../lib/typography';
 import { SITE_KEY } from '../../site.mjs';
 const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
 // Booking terms render inside the React island, so resolve them here: the production guard still applies.
 const booking = resolveForRender('wedding_creche.booking_terms');
-const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to be confirmed'), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
+const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booking terms to be confirmed')), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
 ---
 <Base path="/designed/enquire" title="Make a Childcare Enquiry | Wedding Crèche Scotland"
-  description="Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn't book anything."
+  description="Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn’t book anything."
   jsonLd={[]}>
   <div class="rsvp-page">
     <div class="wrap rsvp-layout">
@@ -21,7 +22,7 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
         <div class="form-card-inner">
           <div class="form-head">
             <h1 data-verify="Please approve this heading, or suggest your own.">Tell us about the celebration.</h1>
-            <p>Whether it's your wedding, you're going as a guest, or you're planning or hosting the celebration, tell us what you know so far. If something isn't decided yet, tick the box or leave it blank.</p>
+            <p>Whether it’s your wedding, you’re going as a guest, or you’re planning or hosting the celebration, tell us what you know so far. If something isn’t decided yet, tick the box or leave it blank.</p>
           </div>
           <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} />
         </div>
@@ -31,10 +32,10 @@ const bookingTerms = { text: displayValue(booking, undefined, 'Booking terms to 
         <div class="aside-card">
           <h2 id="aside-title">What happens next</h2>
           <ol class="next-steps">
-            <li><div><strong>We'll be in touch</strong><span>By phone or email, whichever suits you.</span></div></li>
-            <li><div><strong>We'll talk it through</strong><span>The celebration, the venue and the little guests.</span></div></li>
-            <li><div><strong>We'll check the arrangements</strong><span data-verify="Please confirm how you'd like guests' childcare enquiries handled.">If you're a guest, or asking for someone else, we'll check with whoever is organising the day.</span></div></li>
-            <li><div><strong>You'll get a plan</strong><span data-verify="Please confirm whether the personalised childcare plan is complimentary.">The moments, the team and the price, in writing.</span></div></li>
+            <li><div><strong>We’ll be in touch</strong><span>By phone or email, whichever suits you.</span></div></li>
+            <li><div><strong>We’ll talk it through</strong><span>The celebration, the venue and the little guests.</span></div></li>
+            <li><div><strong>We’ll check the arrangements</strong><span data-verify="Please confirm how you’d like guests’ childcare enquiries handled.">If you’re a guest, or asking for someone else, we’ll check with whoever is organising the day.</span></div></li>
+            <li><div><strong>You’ll get a plan</strong><span data-verify="Please confirm whether the personalised childcare plan is complimentary.">The moments, the team and the price, in writing.</span></div></li>
           </ol>
         </div>
       </aside>

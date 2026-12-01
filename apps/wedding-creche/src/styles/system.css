@@ -166,3 +166,9 @@ html[data-theme="plain"] { --ui-accent-press: #081b2e; --ui-quiet-press: #dfe6ee
 /* A card never sits inside another card: inside the Designed enquiry card, the calendar and the "date to remember"
    card become borderless tinted panels. */
 .form-card :is(.cal, .date-card) { border: 0; background-color: var(--ui-tint); }
+
+/* ---------- W-03 (audit, 1 Dec): form control hit areas ----------
+   Every checkbox and radio is wrapped in its label, so the whole label row activates it. The audit's 16px controls
+   are the review-view radios, whose label rows are already 44px tall. The one short row was the prototype-only
+   "make the next send fail" checkbox (26px). Its label row is now 44px; the control itself looks the same. */
+.proto-control { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--ui-tap); cursor: pointer; }

@@ -5,6 +5,7 @@
 // (not even in data-* attributes): data-fact just marks the element, and data-fact-status carries the state. Styling targets .fact, .fact-flag and [data-fact-status].
 import { resolveForRender, displayValue } from '@grow/facts';
 import { clientSourceLabel } from '../lib/client-labels.mjs';
+import { typographic } from '../lib/typography';
 interface Props { path: string; index?: number; placeholder?: string; as?: 'span' | 'div' }
 const { path, index, placeholder, as: Tag = 'span' } = Astro.props;
 const f = resolveForRender(path);
@@ -12,6 +13,6 @@ const labels: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
 };
-const display = displayValue(f, index, placeholder ?? 'to be supplied');
+const display = typographic(displayValue(f, index, placeholder ?? 'to be supplied'));
 ---
 <Tag class="fact" data-fact data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> ({labels[f.status]})</span>}</Tag>

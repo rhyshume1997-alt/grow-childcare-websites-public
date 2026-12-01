@@ -150,3 +150,34 @@ test.describe('press feedback', () => {
     await ctx.close();
   });
 });
+
+test.describe('W-03 (audit, 1 Dec): form controls work by pointer, by label and by keyboard, with 44px label rows', () => {
+  for (const v of ['plain', 'designed', 'mix']) {
+    test(`${v}: every checkbox and radio has a 44px label row, and the control, its label text and the keyboard all operate it`, async ({ page }) => {
+      await page.goto(`/${v}/enquire`);
+      const form = page.locator('form[data-simulated-enquiry]');
+      await expect(form).toHaveAttribute('data-hydrated', 'true');
+      await form.getByLabel('We’re getting married', { exact: true }).check();
+      const rows = await page.locator('label:has(input[type="checkbox"]), label:has(input[type="radio"])').evaluateAll((ls) => ls.filter((l) => l.offsetParent).map((l) => ({ t: l.textContent.trim().slice(0, 30), h: l.getBoundingClientRect().height })));
+      for (const r of rows) expect(r.h, `${v}: "${r.t}" label row`).toBeGreaterThanOrEqual(43.5);
+      // Pointer on the control itself
+      const box = form.locator('input[name="date_unknown"]');
+      await box.click(); await expect(box).toBeChecked(); await box.click(); await expect(box).not.toBeChecked();
+      // Pointer on the label text, away from the control
+      const label = form.locator('label', { has: page.locator('input[name="date_unknown"]') });
+      const lb = await label.boundingBox();
+      await page.mouse.click(lb.x + lb.width - 6, lb.y + lb.height / 2); await expect(box).toBeChecked();
+      // Keyboard: Space toggles a checkbox; arrow keys move between radios
+      await box.focus(); await page.keyboard.press('Space'); await expect(box).not.toBeChecked();
+      const guest = form.getByLabel('I’m attending as a guest', { exact: true });
+      await form.getByLabel('We’re getting married', { exact: true }).focus(); await page.keyboard.press('ArrowDown');
+      await expect(guest).toBeChecked();
+      // The prototype-only control and the review-view options work from their labels too (nothing is sent)
+      const proto = page.locator('[data-simulate-failure]');
+      await page.locator('label.proto-control').click({ position: { x: 120, y: 20 } }); await expect(proto).toBeChecked();
+      await page.locator('.proto-bar label', { hasText: 'Clean' }).click();
+      await expect(page.locator('html')).toHaveAttribute('data-view', 'clean');
+      await page.locator('.proto-bar label', { hasText: 'Annotated' }).click();
+    });
+  }
+});
