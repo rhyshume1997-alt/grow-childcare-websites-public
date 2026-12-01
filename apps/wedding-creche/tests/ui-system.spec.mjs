@@ -181,3 +181,25 @@ test.describe('W-03 (audit, 1 Dec): form controls work by pointer, by label and 
     });
   }
 });
+
+test('W-01 (approved 1 Dec): the Mix place card shows it is a link before any hover, and stays one link with visible focus', async ({ page }) => {
+  await page.goto('/mix');
+  await page.mouse.move(0, 0);
+  const card = page.locator('a.s-placecard');
+  await expect(card).toHaveAttribute('href', '/mix/our-childcare#little-guest-experience');
+  const cta = card.locator('.s-placecard-cta');
+  await expect(cta).toHaveText('See what it includes');
+  const rest = await cta.evaluate((e) => { const s = getComputedStyle(e); return { line: s.textDecorationLine, thickness: s.textDecorationThickness, weight: s.fontWeight, arrow: getComputedStyle(e, '::after').content }; });
+  expect(rest.line, 'underlined at rest').toBe('underline');
+  expect(rest.weight).toBe('600');
+  expect(rest.arrow).toContain('→');
+  expect(await card.locator('a').count(), 'one link: the whole card').toBe(0);
+  // Card treatment unchanged: the system card border, no fill change
+  const look = await card.evaluate((e) => { const s = getComputedStyle(e); return { border: s.borderTopWidth + ' ' + s.borderTopStyle, radius: s.borderTopLeftRadius }; });
+  expect(look).toEqual({ border: '1px solid', radius: '6px' });
+  // Keyboard focus is visible
+  await page.locator('h1').click();
+  for (let i = 0; i < 40 && !(await page.evaluate(() => document.activeElement?.classList.contains('s-placecard'))); i++) await page.keyboard.press('Tab');
+  const ring = await card.evaluate((e) => ({ fv: e.matches(':focus-visible'), style: getComputedStyle(e).outlineStyle, width: parseFloat(getComputedStyle(e).outlineWidth) }));
+  expect(ring.fv).toBe(true); expect(ring.style).toBe('solid'); expect(ring.width).toBeGreaterThanOrEqual(2);
+});

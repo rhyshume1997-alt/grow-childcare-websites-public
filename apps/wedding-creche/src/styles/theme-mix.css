@@ -48,7 +48,13 @@ html[data-theme="mix"] .cal-title { font: 400 1.6rem/1.3 var(--s-script); }
 
 /* Signature touch: the place card from the Designed home page, still and plain */
 .s-placecard { display: block; max-width: 30rem; margin-inline: auto; padding: 1.5rem 1.75rem; text-align: center; text-decoration: none; color: var(--s-ink); background: var(--s-panel); border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); }
-.s-placecard:hover .s-placecard-text { text-decoration: underline; }
+/* W-01 (approved 1 Dec): the card is a link, so its call to action is underlined at rest in the existing link-row
+   style (link colour, weight 600, 1px underline, the same arrow). Hover thickens the underline, a press darkens it.
+   The whole card stays the link; its colours, outline, type and size are unchanged. */
+.s-placecard-cta { color: var(--ui-link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ui-link-line); text-underline-offset: 0.22em; white-space: nowrap; }
+.s-placecard-cta::after { content: "→" / ""; margin-left: 0.35rem; font-weight: 400; display: inline-block; text-decoration: none; }
+.s-placecard:hover .s-placecard-cta { text-decoration-thickness: 2px; }
+.s-placecard:active .s-placecard-cta { color: var(--ui-accent); }
 .s-placecard-for { display: block; font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--s-link); }
 .s-placecard-name { display: block; margin: 0.35rem 0; font: 400 2rem/1.35 var(--s-script); }
 .s-placecard-text { display: block; color: var(--s-muted); }
