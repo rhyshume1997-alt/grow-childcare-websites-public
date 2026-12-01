@@ -1,0 +1,17 @@
+---
+// The office team: the central people shown on this site, with one plain line each about what they do. Names and titles come from the private
+// build setting CASS_STAFF_JSON (see src/lib/staff.ts), never from this public repository. Without the setting this renders nothing.
+// Only people whose audience includes "cass" are shown, so staff and recruitment contacts for the Grow site never appear here.
+import { centralTeam } from '../lib/cass';
+const people = centralTeam();
+---
+{people.length > 0 && (
+  <div class="office-team" data-office-team>
+    <h3 class="office-head">The office team</h3>
+    <dl class="roles">
+      {people.map((p) => (
+        <div><dt>{p.name}, {p.title}</dt>{p.does && <dd>{p.does}</dd>}</div>
+      ))}
+    </dl>
+  </div>
+)}

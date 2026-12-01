@@ -69,6 +69,9 @@ html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); fo
    moving the words, and the 1.25rem gap between the links is more than the 0.7rem the margins use, so the boxes never overlap. */
 .manager-list .acts a { padding-inline: 0.35rem; margin-inline: -0.35rem; }
 
+/* 4c. The office team under the managers (only with the private staff setting). */
+.office-head { margin-top: 2.5rem; }
+
 /* 5. Show details / Hide details: a small button, pressed like every other button */
 .s-toggle { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--accent); border-radius: var(--r); background: transparent; color: var(--accent); font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
 summary { -webkit-tap-highlight-color: transparent; }

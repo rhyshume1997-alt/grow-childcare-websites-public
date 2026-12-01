@@ -399,3 +399,30 @@ test('press and haptics: one shared script rule, feature-detected, skips disable
   assert.match(js, /aria-disabled="true"/, 'disabled controls are skipped');
   assert.equal((js.match(/navigator\.vibrate\(/g) || []).length, 1, 'one place vibrates, not one per button');
 });
+
+// The private staff setting, built into every page of all three versions (fictional names only). The default build above has none of this.
+test('staff setting: with CASS_STAFF_JSON the managers and the office team appear in all three versions, and the HR contact, photographs and bios never do', async () => {
+  const { FIXTURE } = await import(path.join(here, 'staff-fixture.mjs'));
+  const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-staff-'));
+  try {
+    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_STAFF_JSON: JSON.stringify(FIXTURE) }, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const text = (f) => read(path.join(outDir, f)).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    for (const v of ['plain', 'designed', 'mix']) {
+      const home = text(`${v}.html`);
+      for (const n of ['Alex Example', 'Blake Example', 'Casey Example', 'Dana Example', 'Eli Example', 'Fran Example']) assert.ok(home.includes(n), `${v} home shows ${n}`);
+      assert.ok(home.includes('The office team'), `${v} home shows the office team`);
+      assert.ok(home.includes('Pat Director, Owner and director') && home.includes('Operational management'), `${v}: the owner and what she does`);
+      assert.ok(home.includes('Quinn Office, Office manager'), `${v}: the office manager`);
+      assert.ok(text(`${v}/contact-us.html`).includes('First point of contact Quinn Office, Office manager'), `${v} contact page names the enquiries contact`);
+      assert.ok(text(`${v}/our-services.html`).includes('Alex Example'), `${v} our services shows the manager`);
+    }
+    assert.ok(read(path.join(outDir, 'designed.html')).includes('No photo'), 'a real name with no photograph says "No photo", not "Sample"');
+    for (const f of fs.readdirSync(outDir, { recursive: true }).filter((x) => /\.(html|js|css)$/.test(String(x)))) {
+      const t = read(path.join(outDir, String(f)));
+      assert.doesNotMatch(t, /Robin People|HR and Training|people@example\.org|CASS_STAFF_JSON/, `${f}: the HR contact for Grow and the setting name never reach this site`);
+    }
+    assert.deepEqual(files(outDir, ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']), [], 'no photograph comes with the names');
+    for (const f of files(outDir, ['.html'])) assert.doesNotMatch(read(f), /<img\b/, `${path.basename(f)} has an image tag`);
+  } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
+});

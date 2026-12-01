@@ -2,7 +2,8 @@
 // Enquiry section: the simulated form (one per page), the existing Famly route, and a plain contact fallback.
 import EnquiryForm from './EnquiryForm.tsx';
 import CassFact from './CassFact.astro';
-import { routing, ROUTE_OPTIONS, fact } from '../lib/cass';
+import { routing, ROUTE_OPTIONS, fact, enquiriesContact } from '../lib/cass';
+const contact = enquiriesContact(); // from the private staff setting, or null without it
 const famly = fact('cass.famly_enquiry_form');
 const general = fact('route.cass-general.inbox');
 import { vlink } from '../lib/versions';
@@ -19,6 +20,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
         <li><span class="route-label">A place at one service</span> <a class="in-text" href={L("/#services")}>Choose your service</a> and use its Enquire button, or pick it in the form.</li>
       </ul>
       <ul class="plain routes" data-contact-fallback>
+        {contact && <li data-enquiries-contact><span class="route-label">First point of contact</span> {contact.name}, {contact.title}</li>}
         <li>
           <span class="route-label">Email the team</span>
           {general.showValue ? <a href={`mailto:${general.value}`} data-contact="email" data-route="cass-general">{general.value}</a> : <CassFact path="route.cass-general.inbox" />}

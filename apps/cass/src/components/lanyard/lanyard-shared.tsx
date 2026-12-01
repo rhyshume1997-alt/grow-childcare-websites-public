@@ -66,6 +66,8 @@ export interface LanyardMember {
   team?: string;
   /** Optional portrait, cropped to a circle. Without one the badge shows a silhouette. */
   image?: string;
+  /** What the empty photo window says instead of the default "Sample", for example "No photo" once a real name is shown. */
+  sampleLabel?: string;
   /** One or two sentences printed on the back. */
   bio?: string;
   /** Short chips on the back. */
@@ -267,7 +269,7 @@ export const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped, 
         <span className="lr-photo-ring">
           <span className="lr-photo">
             <Silhouette />
-            {(!item.image || failed) && <span aria-hidden="true" className="lr-sample">{labels.sample}</span>}
+            {(!item.image || failed) && <span aria-hidden="true" className="lr-sample">{item.sampleLabel ?? labels.sample}</span>}
             {item.image && !failed && <img src={item.image} alt="" draggable={false} decoding="async" onError={() => setFailed(true)} className="lr-img" />}
           </span>
         </span>
@@ -284,7 +286,8 @@ export const BadgeFaces = React.memo(function BadgeFaces({ item, tone, flipped, 
         <Band tone={tone} />
         <Hole />
         <span aria-hidden="true" className="lr-bandtext lr-bandtext--l">{labels.staff}</span>
-        <span aria-hidden="true" className="lr-bandtext lr-bandtext--r">{labels.sample}</span>
+        {/* A badge with a real name says what is missing in the photo window on the front. Repeating it in the band would run into the clip, so only the unnamed placeholders print it here. */}
+        {!item.sampleLabel && <span aria-hidden="true" className="lr-bandtext lr-bandtext--r">{labels.sample}</span>}
         <span className="lr-idstrip">{item.role}</span>
         <span className="lr-back-body">
           <span className="lr-back-name">{item.name}</span>

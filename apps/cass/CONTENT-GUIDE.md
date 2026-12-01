@@ -64,6 +64,22 @@ Costs are from the suppliers' public pricing pages and can change: check before 
 
 `managers.json` has a profile for each service. Leave a profile empty until CASS approves it. To add one: put a square portrait with no one else in it in `apps/cass/public/staff/`, then set `photo` (for example `/staff/jo.jpg`), `name`, `intro` (one or two sentences for the back of the badge), `role` (the approved management role) and `approvedBy`. The badge front shows the photograph, the name and "Click or tap for details". The back shows the role, the service and the introduction. The build refuses a profile with content but no approver. The contact list under the badges reads the same file.
 
+## Staff names and roles (a private setting, nothing real in this repository)
+
+The repository is public, so real staff names are never written in it. They are supplied as the private build setting **`CASS_STAFF_JSON`**, in the same way as the prices (`CASS_PRICING_JSON`). The value is one line of JSON:
+
+```
+{"managers":{"riverside":{"name":"First Last"},"carlibar":{"name":"First Last"},"netherlee":{"name":"First Last"},"st-clares-and-calderwood-lodge":{"name":"First Last"},"eaglesham":{"name":"First Last"},"giffnock":{"name":"First Last"}},"central":[{"name":"First Last","title":"Owner and director","does":"One plain line about what they do.","audience":["cass"]},{"name":"First Last","title":"Office manager","does":"One plain line.","email":"office@example.org","audience":["cass"],"enquiries":true},{"name":"First Last","title":"HR and Training Manager","email":"people@example.org","audience":["grow"]}]}
+```
+
+- **managers:** keyed by service (`riverside`, `carlibar`, `netherlee`, `st-clares-and-calderwood-lodge`, `eaglesham`, `giffnock`). Each has a `name` and, optionally, a `role` (it defaults to "Service manager"). A service you leave out keeps its placeholder ("Name to be supplied").
+- **central:** the office and central team. Each has a `name`, a `title`, an optional one line `does`, an optional `email` and an `audience`: a list of `"cass"` and/or `"grow"`. **Only people whose audience includes `"cass"` are shown on this site.** Put the HR and recruitment contact as `["grow"]` so it never appears here (this site is for customers only). `"enquiries": true` marks the one person shown as the first point of contact on the contact page.
+- **Never loaded this way:** photographs, introductions and quotes. The build refuses `photo`, `image`, `intro`, `bio` and `quote`. Those are added later, with CASS's approval, in `src/data/managers.json` and `photos.json`. Until then each badge shows a silhouette marked "No photo" and "Introduction to be supplied by CASS."
+- **Who must not be in it:** anyone who is not for the public customer site, for example the finance officer.
+- **Where it shows:** the staff badges (Designed and Mix), the "Contact a manager" list, the Our services page, a short "The office team" list under the managers, and a "First point of contact" line on the contact page, in all three versions. The email in `central` is checked but not printed on this site.
+- **Setting it:** on the Vercel project, Settings, Environment Variables, add `CASS_STAFF_JSON` for the Preview environment with the one line as its value, then redeploy. With the setting absent, or empty, the site shows the placeholders and the build passes.
+- **A mistake stops the build** with a plain message that says what is wrong (an unknown service, a name with odd characters, a bad email address, two enquiries contacts, a refused field). The test `apps/cass/test/staff.test.mjs` shows each one.
+
 ## Care Inspectorate
 
 `inspections.json` has a row per service. To add a verified link: set `reportUrl` to the inspection report page on the Care Inspectorate website, `checkedBy` (who at CASS confirmed it is the right service) and `checkedOn`. The build refuses a link to any other website, or a link without a checker and a date. Do not copy ratings, grades or quotations: link to the report only. There are no review widgets, star ratings or testimonials on this site, by the client's choice.

@@ -11,6 +11,7 @@ import enquiryRouting from '../data/enquiry-routing.json';
 import { checkEnquiryRouting, type EnquiryRoutingConfig } from './enquiry-routing';
 import pricingData from '../data/pricing.json';
 import { loadPricing, type PricingData } from './pricing';
+import { parseStaff, applyStaff, centralFor } from './staff';
 import managersData from '../data/managers.json';
 import teamData from '../data/team.json';
 
@@ -104,7 +105,13 @@ export function walkingBusServices() {
 // Badges for the lanyard rail. Profiles come from src/data/managers.json (editable). Until CASS approves a name, photograph and introduction the badge
 // shows a silhouette and marked gaps. Every contact link comes from a fact, so a production build stops while any of them is unverified.
 export interface ManagerProfile { id: string; name: string | null; role: string; intro: string | null; photo: string | null; approvedBy: string | null }
-export const managerProfiles = managersData.managers as ManagerProfile[];
+// Names and roles come from the private build setting CASS_STAFF_JSON (see staff.ts and CONTENT-GUIDE.md), never from this public repository.
+// Without it every profile keeps its placeholder.
+const staffSetting = parseStaff(process.env.CASS_STAFF_JSON, SERVICE_IDS);
+export const managerProfiles = applyStaff(managersData.managers as ManagerProfile[], staffSetting);
+// The office team shown on this site (audience "cass"), and the person marked as the first point of contact for enquiries. Empty without the setting.
+export const centralTeam = () => centralFor(staffSetting, 'cass');
+export const enquiriesContact = () => centralTeam().find((p) => p.enquiries) ?? null;
 export function profileOf(id: string): ManagerProfile {
   const p = managerProfiles.find((m) => m.id === id);
   if (!p) throw new Error(`managers.json has no profile for "${id}"`);
@@ -128,6 +135,8 @@ export function staffBadges(version: VersionOrRoot = 'root'): LanyardMember[] {
       role: profile.role,
       team: service,
       image: profile.photo ?? undefined,
+      // A real name beside a label that says "Sample" would read as if the name were a sample, so say what is missing.
+      sampleLabel: profile.name && !profile.photo ? 'No photo' : undefined,
       bio: profile.intro ?? 'Introduction to be supplied by CASS.',
       org: String(fact('cass.name').value),
       links,

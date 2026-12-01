@@ -1,7 +1,8 @@
 ---
 // Contact a manager directly. This list is outside the lanyard rail, so nobody has to use the rail to reach a manager.
-// It is also the whole of the staff content when scripting is off. Placeholders only: no real names or photographs.
+// It is also the whole of the staff content when scripting is off. Names come from the private staff setting (src/lib/staff.ts), or show as placeholders. No photographs.
 import CassFact from './CassFact.astro';
+import OfficeTeam from './OfficeTeam.astro';
 import { SERVICE_IDS, fact, telHref, profileOf } from '../lib/cass';
 import teamData from '../data/team.json';
 const roleIds = Object.keys(teamData.roles);
@@ -34,3 +35,4 @@ const L = (p: string) => vlink(Astro.locals.version, p);
     </li>
   ))}
 </ul>
+<OfficeTeam />
