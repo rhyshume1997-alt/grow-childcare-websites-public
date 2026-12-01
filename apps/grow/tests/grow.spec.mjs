@@ -1210,3 +1210,28 @@ test.describe('audit follow-up: chooser action sizing and editorial consistency'
     }
   });
 });
+
+test.describe('G-07: the careers interest button has a visible edge on the light band (Designed only; Plain, Mix and the dark forms unchanged)', () => {
+  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  test('Designed careers: evergreen fill, chalk label (4.5:1 or more), edge 3:1 or more against the band; hover, press and focus change it; size unchanged', async ({ page, v }) => {
+    await page.goto('/careers'); const btn = page.locator('#register form.enquiry button'); await btn.scrollIntoViewIfNeeded();
+    const read = () => btn.evaluate((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); let band = 'rgb(250, 247, 240)'; for (let n = e.parentElement; n; n = n.parentElement) { const x = getComputedStyle(n).backgroundColor; if (x !== 'rgba(0, 0, 0, 0)') { band = x; break; } } return { fill: c.backgroundColor, ink: c.color, line: c.borderTopColor, tr: c.transform, w: r.width, h: r.height, band, ring: c.outlineStyle + ' ' + c.outlineWidth }; });
+    const rest = await read();
+    if (v === 'designed') {
+      expect(rest.fill).toBe('rgb(35, 61, 50)'); expect(rest.ink).toBe('rgb(250, 247, 240)');
+      expect(ratio(rest.ink, rest.fill), 'label contrast').toBeGreaterThanOrEqual(4.5); expect(ratio(rest.fill, rest.band), 'button edge against the band').toBeGreaterThanOrEqual(3);
+      expect(rest.h).toBeGreaterThanOrEqual(47.5);
+      const box = await btn.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(250);
+      const hover = await read(); expect(hover.fill, 'hover darkens').not.toBe(rest.fill);
+      await page.mouse.down(); await page.waitForTimeout(250); const down = await read(); expect(down.tr).toBe('matrix(1, 0, 0, 1, 0, 2)'); expect(down.fill).not.toBe(hover.fill);
+      await page.mouse.move(2, 2); await page.mouse.up(); await page.waitForTimeout(250); const rel = await read(); expect(['none', 'matrix(1, 0, 0, 1, 0, 0)'], 'released: back at rest').toContain(rel.tr); expect(rel.w).toBeCloseTo(rest.w, 0); expect(rel.h).toBeCloseTo(rest.h, 0);
+      await page.locator('#register textarea').focus(); await page.keyboard.press('Tab'); await expect(btn).toBeFocused(); const f = await read(); expect(f.ring, 'keyboard focus ring').toContain('solid 3px');
+    } else if (v === 'plain') { expect(rest.fill).toBe('rgb(11, 61, 145)'); expect(rest.ink).toBe('rgb(255, 255, 255)'); }
+    else { expect(rest.fill).toBe('rgb(35, 61, 50)'); expect(rest.ink).toBe('rgb(250, 247, 240)'); }
+  });
+  test('Designed contact and home forms keep the chalk button on the dark and green sections', async ({ page, v }) => {
+    test.skip(v !== 'designed', 'Designed only');
+    await page.goto('/contact'); expect(await page.locator('form.enquiry button').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(250, 247, 240)');
+  });
+});

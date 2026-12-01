@@ -24,3 +24,10 @@ Files changed: `src/pages/index.astro`, `src/styles/ui.css`, `src/data/enquiry.m
 
 ## Not covered by this round
 Photographic contrast (no photographs are used yet), hover and pressed states, screen reader and real-device keyboard checks, reduced motion on a real device, and an editorial read of every page by a person. The editorial review above is a read of the Plain text, which all three versions share, plus the scan of every list; it is not exhaustive.
+
+## G-07 (approved): "Register my interest" on the Designed careers page
+- **Applied (own commit):** on a light band the primary button is evergreen with a chalk label (`.band form.enquiry button` in `designed.css`, existing tokens only). Dimensions, alignment, type, spacing and press behaviour are unchanged. Plain and Mix are not touched; the dark and green forms keep the chalk button. Only the careers form sits on a light band.
+- **Measured contrast (WCAG):** chalk label on evergreen 11.0:1 (needs 4.5); evergreen button against the chalk band 11.0:1 (needs 3); keyboard focus ring (`#8a5a00`) against the chalk band 5.54:1.
+- **States checked** (test and screenshots at 390 and 1440, `evidence/audit-followup/g07-btn-*`): resting, hover (fill darkens), pointer down (moves 2px, darker), release (back at rest, same size), keyboard focus (3px ring).
+- **Field borders: NOT applied.** The sage token (`--sage`, `#a8b49b`) fails: 2.03:1 against the chalk band and 2.15:1 against the field fill (needs 3:1). **Proposal for approval:** use the existing `--green` token (`#536f59`), a 1px border on the fields on the light band only: 5.18:1 against the band and 5.50:1 against the field fill.
+- The off-screen skip link is unchanged: it is off screen at rest and appears with a 2px outline on keyboard focus.
