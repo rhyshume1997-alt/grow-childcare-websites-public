@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { priceList, priceLabel, PRICE_PLACEHOLDER, OPTIONS, COLLECTIONS } from '../src/data/menu.ts';
+import { priceList, priceLabel, PRICE_PLACEHOLDER } from '../src/data/menu.ts';
 import { deliveryStatus, composeEnquiryEmail, inboxFor } from '../src/lib/delivery.ts';
 import { DIRECTOR_ROUTE, OFFICE_ROUTE } from '../src/data/recipients.ts';
 
@@ -86,7 +86,8 @@ test.describe('1. No online payment anywhere; bookings are invoiced through Xero
     }
     for (const v of VERSIONS) {
       await page.goto(at(v, '/our-childcare'));
-      await expect(page.locator('#little-guest-experience')).toContainText('There is no online payment.');
+      await expect(page.locator('#little-guest-experience')).toContainText('There’s no online payment.');
+      await expect(page.locator('#little-guest-experience')).toContainText('invoice through Xero');
       await expect(page.locator('#questions')).toContainText("No. Once your plan is agreed, we’ll send you an invoice through Xero.");
     }
   });
@@ -125,33 +126,35 @@ test.describe('5. The biggest message: tailored to each wedding or event', () =>
   }
 });
 
-test.describe('4 and 7. Staffing follows the national standards with no ratio detail; insurance wording is neutral', () => {
-  test('no built page shows a ratio, and the only insurance wording is the neutral, flagged sentence', () => {
+test.describe('4. Staffing follows the national standards with no ratio detail; no insurance claim until cover is in place', () => {
+  test('no built page shows a ratio, and nothing mentions insurance (Lesley: claim nothing until it is in place)', () => {
     for (const [file, html] of builtHtml()) {
       const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
       expect(text, file).not.toMatch(/\bratio|\b1\s*:\s*\d\b|\b\d\s+staff\s+(to|per)\s+\d/i);
-      const insurance = text.replace(/\s+/g, ' ').replace(/ \./g, '.').match(/[^.]*insur[^.]*\./gi) ?? [];
-      for (const sentence of insurance) expect(sentence, `${file}: insurance is only ever the neutral, per-booking sentence`).toContain('Specialist insurance is arranged for each booking (Unverified).');
+      expect(text, file).not.toMatch(/insur/i);
+      expect(html, file).not.toMatch(/insur/i); // not in attributes or notes either
     }
   });
 
   for (const v of VERSIONS) {
-    test(`${v}: staffing follows the National Health and Social Care Standards, and insurance is arranged per booking (both flagged)`, async ({ page }) => {
+    test(`${v}: staffing follows the National Health and Social Care Standards (flagged)`, async ({ page }) => {
       await page.goto(at(v, '/our-childcare'));
       const standards = page.locator('#nanny-or-creche [data-fact]', { hasText: 'National Health and Social Care Standards' });
       await expect(standards).toHaveAttribute('data-fact-status', 'unverified');
-      await expect(page.locator('#questions')).toContainText('Are you insured?');
-      await expect(page.locator('#questions [data-fact]', { hasText: 'Specialist insurance is arranged for each booking' })).toHaveAttribute('data-fact-status', 'unverified');
     });
   }
 });
 
-test.describe('7. A service menu: three levels, optional extras, placeholder prices only', () => {
-  test('the extras she named are there, and the price fields are editable placeholders', () => {
-    const names = OPTIONS.map((o) => o.name.toLowerCase()).join(' | ');
-    for (const extra of ['additional childcare practitioners', 'extended childcare hours', 'teepee', 'party bags']) expect(names).toContain(extra);
-    expect(COLLECTIONS.map((c) => c.tier)).toEqual(['Bronze', 'Silver', 'Gold']);
-    for (const item of [...OPTIONS, ...COLLECTIONS]) expect(priceLabel(item, {})).toBe(PRICE_PLACEHOLDER);
+test.describe('Service menu, rebuilt from the 2026 events price list (review, 1 Dec)', () => {
+  test('the menu holds only price-list items, every price is a placeholder, and there are no tiers or collections', async () => {
+    const menu = await import('../src/data/menu.ts');
+    expect(menu.COLLECTIONS, 'the bronze, silver and gold collections are gone').toBeUndefined();
+    expect(menu.STARTER.description).toMatch(/two and a half hours, with two of our team, for up to six children\. It includes a range of play equipment, toys, games and resources\./);
+    expect(menu.OPTIONS.map((o) => o.id)).toEqual(['practitioners', 'teepee', 'party-bags', 'equipment']);
+    for (const item of [menu.STARTER, ...menu.OPTIONS]) expect(priceLabel(item, {})).toBe(PRICE_PLACEHOLDER);
+    expect(menu.OPTIONS.find((o) => o.id === 'teepee').description).toMatch(/cushions and bunting or fairy lights/);
+    expect(menu.OPTIONS.find((o) => o.id === 'practitioners').description).toMatch(/day rate until 7pm and an evening rate from 7pm/);
+    expect(menu.OPTIONS.find((o) => o.id === 'equipment').description).toMatch(/inflatables and ball pools, on request/);
   });
 
   test('real prices can only come in privately at build time, and only when published is switched on', () => {
@@ -163,23 +166,36 @@ test.describe('7. A service menu: three levels, optional extras, placeholder pri
   });
 
   for (const v of VERSIONS) {
-    test(`${v}: the menu and the three collections show placeholders, never a price`, async ({ page }) => {
+    test(`${v}: starter package, options, inclusions and capacity, with no tiers, no unsupported items and no figures`, async ({ page }) => {
       await page.goto(at(v, '/our-childcare'));
-      await expect(page.locator('#collections h3')).toHaveCount(3);
-      for (const t of ['Bronze', 'Silver', 'Gold']) await expect(page.locator('#collections')).toContainText(t);
-      await expect(page.locator('#collections')).toContainText(PRICE_PLACEHOLDER);
-      await expect(page.locator('#little-guest-experience')).toContainText(PRICE_PLACEHOLDER);
-      for (const extra of ['Additional childcare practitioners', 'Extended childcare hours', 'Teepee hire', 'Party bags']) await expect(page.locator('#little-guest-experience')).toContainText(extra);
-      await expect(page.locator('body')).not.toContainText('£');
+      const menu = page.locator('#little-guest-experience');
+      await expect(menu).toContainText('Starter package');
+      await expect(menu).toContainText('two and a half hours, with two of our team');
+      await expect(menu).toContainText('for up to six children');
+      await expect(menu).toContainText('play equipment, toys, games and resources');
+      // distinguished from the registered capacity, which stays flagged
+      await expect(menu.locator('[data-fact]', { hasText: 'up to 32 children' })).toHaveAttribute('data-fact-status', 'unverified');
+      for (const o of ['Additional childcare practitioners', 'Teepee hire', 'Party bags', 'Additional toys, games and equipment']) await expect(menu).toContainText(o);
+      await expect(menu.locator('[data-fact]', { hasText: 'a complimentary consultation meeting of up to two hours' })).toHaveAttribute('data-fact-status', 'unverified');
+      await expect(menu.locator('[data-fact]', { hasText: 'set up and clear up time at each event' })).toHaveAttribute('data-fact-status', 'unverified');
+      await expect(menu).toContainText('Every arrangement is tailored to your event');
+      await expect(menu).toContainText(PRICE_PLACEHOLDER);
+      await expect(page.locator('#collections')).toHaveCount(0);
+      const body = page.locator('body');
+      await expect(body).not.toContainText('£');
+      for (const gone of [/bronze|silver|gold/i, /bell tent/i, /\bpet\b/i, /Extended childcare hours/, /Something for your event/]) await expect(body).not.toContainText(gone);
+      // credentials and travel, from the price list, flagged until approved
+      for (const fact of ['SSSC registered', 'qualified first aider and a member of senior management', 'mileage charge applies outside the Glasgow area']) {
+        await expect(page.locator('[data-fact]', { hasText: fact }).first()).toHaveAttribute('data-fact-status', 'unverified');
+      }
     });
   }
 
-  test('Designed and Mix set the menu and collections as stationery', async ({ page }) => {
+  test('Designed and Mix keep the menu as stationery', async ({ page }) => {
     await page.goto('/designed/our-childcare');
     await expect(page.locator('.menu-card')).toBeVisible();
     await page.goto('/mix/our-childcare');
     await expect(page.locator('.s-menu-card')).toBeVisible();
-    await expect(page.locator('#collections .s-stationery')).toBeVisible();
   });
 });
 

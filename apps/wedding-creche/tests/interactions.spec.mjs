@@ -547,8 +547,8 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   }
   await expect(compare).toContainText('CS2026000473');
   const menu = page.locator('.menu-card');
-  for (const o of ['Additional childcare practitioners', 'Extended childcare hours', 'Teepee hire', 'Party bags', 'Toys, games and play equipment']) await expect(menu).toContainText(o);
-  for (const t of ['Bronze', 'Silver', 'Gold']) await expect(page.locator('#collections')).toContainText(t); // Lesley, 30 Nov: a bronze, silver and gold style
+  for (const o of ['Additional childcare practitioners', 'Teepee hire', 'Party bags', 'Additional toys, games and equipment']) await expect(menu).toContainText(o);
+  await expect(page.locator('#collections')).toHaveCount(0); // review, 1 Dec: no tiers or collections
   await expect(page.locator('body')).not.toContainText('£');
 });
 

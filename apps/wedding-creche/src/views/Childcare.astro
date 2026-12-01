@@ -5,15 +5,15 @@ import Fact from '../components/Fact.astro';
 import Rich from '../components/Rich.astro';
 import Thistle from '../components/Thistle.astro';
 import { at, type Version } from '../lib/versions';
-import { STARTER, OPTIONS, COLLECTIONS, priceLabel, PRICES_PUBLISHED } from '../data/menu';
-import { PROVIDE_INTRO, PROVIDE, STEPS, COMPARE_INTRO, CRECHE, BABYSITTING, WHERE, COSTS_INTRO, COSTS_VERIFY, COSTS, FAQ_ALL } from '../content/site';
+import { STARTER, OPTIONS, priceLabel } from '../data/menu';
+import { MENU_INTRO, MENU_CAPACITY, MENU_CAPACITY_VERIFY, MENU_INCLUDED, MENU_FOOT, PROVIDE_INTRO, PROVIDE, STEPS, COMPARE_INTRO, CRECHE, BABYSITTING, WHERE, COSTS_INTRO, COSTS_VERIFY, COSTS, FAQ_ALL } from '../content/site';
 interface Props { version: Extract<Version, 'plain' | 'mix'>; lede: string }
 const { version, lede } = Astro.props;
 const mix = version === 'mix';
 const link = (p: string) => at(version, p);
 const h2 = mix ? 's-h2 s-script' : 's-h2';
 const contents = [
-  ['little-guest-experience', 'The menu: services and options'], ['provide', 'What we bring'], ['collections', 'Ways to put it together'],
+  ['little-guest-experience', 'The menu: services and options'], ['provide', 'What we bring'],
   ['how-it-works', 'How it works'], ['nanny-or-creche', 'A crèche or a babysitter'], ['where-we-cover', 'Where we work'],
   ['costs', 'What it costs'], ['questions', 'Questions'],
 ];
@@ -36,14 +36,17 @@ const contents = [
   <div class="s-wrap">
     <div class={mix ? 's-menu s-menu-card' : 's-menu'} data-verify="Please approve the services, options and descriptions. Prices stay hidden until you approve them.">
       <h2 class="s-h2" id="menu-title">{mix ? 'Childcare, tailored to the day' : 'The menu: services and options'}</h2>
-      <p class="s-intro">Start with the essentials, then add what your celebration needs.</p>
+      <p class="s-intro">{MENU_INTRO}</p>
       <h3>To start</h3>
-      <p class="s-menu-item"><strong><Fact path="wedding_creche.signature_offer_name" /></strong><br />{STARTER.description} <span class="s-price">{priceLabel(STARTER)}</span></p>
-      <h3>Add to your menu</h3>
+      <p class="s-menu-item"><strong>{STARTER.name}</strong><br /><span class="s-muted">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span><br />{STARTER.description} <span class="s-price">{priceLabel(STARTER)}</span></p>
+      <p class="s-muted" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={MENU_CAPACITY} version={version} /></p>
+      <h3>Add to suit your event</h3>
       <ul class="s-list">
         {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}<span class="s-price"> {priceLabel(o)}</span></li>)}
       </ul>
-      <p class="s-muted">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : 'Prices are set out in your plan, with an invoice once it is agreed. There is no online payment.'} Nothing is confirmed until it’s agreed in writing.</p>
+      <h3>Included</h3>
+      <ul class="s-list">{MENU_INCLUDED.map((r) => <li><Rich parts={r} version={version} /></li>)}</ul>
+      <p class="s-muted">{MENU_FOOT}</p>
     </div>
   </div>
 </section>
@@ -55,25 +58,6 @@ const contents = [
     <dl class="s-defs">
       {PROVIDE.map((i) => <div><dt>{i.title}</dt><dd><Rich parts={i.text} version={version} /></dd></div>)}
     </dl>
-  </div>
-</section>
-
-<section class="s-section" id="collections" aria-labelledby="collections-title">
-  <div class="s-wrap">
-    <h2 class="s-h2" id="collections-title">Ways to put it together</h2>
-    <p class="s-intro">Three starting points, shaped by how much of the day you’d like covered. Every one can be changed, added to or trimmed.</p>
-    <ul class={mix ? 's-cards s-stationery' : 's-cards'} data-verify="Please approve the collection names and what each includes, or suggest your own.">
-      {COLLECTIONS.map((c) => (
-        <li class="s-card">
-          <p class="s-tier">{c.tier}</p>
-          <h3>{c.name}</h3>
-          <p class="s-muted">{c.when}</p>
-          <ul class="s-list s-list-plain">{c.includes.map((i) => <li>{i}</li>)}</ul>
-          <p class="s-price">{priceLabel(c)}</p>
-        </li>
-      ))}
-    </ul>
-    <p>Nothing here is a fixed package. Tell us about the celebration and we’ll suggest what suits it.</p>
   </div>
 </section>
 

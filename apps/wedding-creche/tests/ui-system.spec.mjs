@@ -216,7 +216,7 @@ test.describe('W-05 (approved 1 Dec): standalone links and the "On this page" ro
       }
       await page.goto(`/${v}/our-childcare`);
       const rows = await page.locator('.s-contents li a').evaluateAll((as) => as.map((a) => ({ h: a.getBoundingClientRect().height, x: a.getBoundingClientRect().left })));
-      expect(rows).toHaveLength(8);
+      expect(rows).toHaveLength(7);
       for (const r of rows) expect(r.h).toBeGreaterThanOrEqual(43.5);
       // the text still starts at the same edge in each column (alignment preserved)
       expect(new Set(rows.map((r) => Math.round(r.x))).size).toBeLessThanOrEqual(2);

@@ -66,7 +66,8 @@ export const STEPS: Item[] = [
 
 export const PROVIDE_INTRO = 'We bring the people, the plan and the play. The venue provides the room.';
 export const PROVIDE: Item[] = [
-  { title: 'A childcare team', text: ["How many of us depends on the children’s ages and what each of them needs."] },
+  { title: 'A childcare team', text: ["How many of us depends on the children’s ages and what each of them needs. ", { pending: 'wedding_creche.staff_credentials' }, '.'] },
+  { title: 'Someone in charge', text: [{ pending: 'wedding_creche.event_lead' }, '.'] },
   { title: 'A welcoming space', text: ['A crèche room at the venue, set up before the guests arrive.'] },
   { title: 'The moments that suit the day', text: ['The ceremony, the meal, the speeches, the evening. One part of the day or all of it.'] },
   { title: 'A table of their own', text: ["Whether it’s offered and what it includes: ", { fact: 'wedding_creche.little_guests_table', placeholder: 'to be confirmed' }] },
@@ -96,12 +97,22 @@ export const BABYSITTING = {
   fits: ["You’re looking after one family’s children, often your own.", "You’d like one person with the children throughout.", 'The children are staying close to their parents, like in a room nearby.'],
 };
 
+// The service menu (rebuilt from the 2026 events price list). Facts render through PendingFact, flagged until approved.
+export const MENU_INTRO = 'Every arrangement is tailored to your event. Start with the starter package, then add what your celebration needs.';
+export const MENU_CAPACITY: Rich = ['For more children, add practitioners to suit. The crèche is registered for ', { pending: 'wedding_creche.creche_capacity' }, ' aged ', { pending: 'wedding_creche.creche_age_range' }, '.'];
+export const MENU_CAPACITY_VERIFY = 'Please confirm how larger groups are staffed and priced.';
+export const MENU_INCLUDED: Rich[] = [
+  ['Every booking includes ', { pending: 'wedding_creche.consultation' }, '.'],
+  ['It also includes ', { pending: 'wedding_creche.setup_included' }, '.'],
+];
+export const MENU_FOOT = 'Final quotes depend on the event: the children, the hours, the venue and the options you choose. Your plan sets out the price, with an invoice through Xero once it’s agreed. There’s no online payment.';
+
 export const COSTS_INTRO = "It depends on four things. Prices aren’t published yet, so the plan sets out the cost for the day.";
 export const COSTS_VERIFY = 'Please confirm whether prices should appear on the site.';
 export const COSTS: Item[] = [
   { title: 'The number of children', text: ['Their ages set how many of our team you need.'] },
   { title: 'The hours', text: ["Which parts of the day you’d like covered."] },
-  { title: 'The venue', text: ['Where it is and how far our team travels.'] },
+  { title: 'The venue', text: ['Where it is and how far our team travels. ', { pending: 'wedding_creche.travel_costs' }, '.'] },
   { title: 'Any extras', text: ['Chosen from ', { link: '/our-childcare#little-guest-experience', text: 'the menu' }, ' and agreed in your plan.'] },
 ];
 
@@ -116,8 +127,8 @@ export const TEAM: Rich[] = [
   ["We’ll introduce the team properly once their details and photos are approved."],
 ];
 export const TRUST: { label: string; value: Rich }[] = [
-  { label: 'Registration, staff checks and training', value: [{ fact: 'wedding_creche.registration_and_staff_checks', placeholder: 'Details to be supplied and confirmed before anything is shown' }] },
-  { label: 'Insurance', value: [{ pending: 'wedding_creche.insurance' }, '.'] },
+  { label: 'Staff checks', value: [{ pending: 'wedding_creche.staff_credentials' }, '.'] },
+  { label: 'At every event', value: [{ pending: 'wedding_creche.event_lead' }, '.'] },
   { label: 'Experience', value: [{ fact: 'wedding_creche.evidence_of_experience', placeholder: 'To be supplied' }] },
 ];
 
@@ -154,7 +165,6 @@ export const FAQ_ALL: Faq[] = [
   reserve, numbers, guest, planners,
   { id: 'ages', q: 'What ages do you look after?', a: ['The crèche looks after children aged ', { pending: 'wedding_creche.creche_age_range' }, ', ', { pending: 'wedding_creche.creche_capacity' }, ' at a time. Tell us the ages coming and we’ll plan around them.'] },
   { id: 'staff', q: 'How many staff will there be?', a: ["It depends on the children’s ages and what each of them needs, so it’s worked out for each event and set out in your plan. ", { pending: 'wedding_creche.staffing_standards' }, '.'] },
-  { id: 'insured', q: 'Are you insured?', a: [{ pending: 'wedding_creche.insurance' }, '. The details are confirmed with you when you book.'] },
   { id: 'registered', q: 'Is the crèche registered?', a: ["The crèche’s Care Inspectorate registration number is ", { pending: 'wedding_creche.care_inspectorate_number' }, ". We’ll verify it against the Care Inspectorate register before publishing. Babysitting is ", { pending: 'wedding_creche.babysitting_regulation' }, '.'], verify: "Please confirm this is right. We’ll check it against the Care Inspectorate register before publishing." },
   { id: 'food', q: 'What about food and allergies?', a: ['Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: ', { fact: 'wedding_creche.meals_and_dietary', placeholder: 'to be confirmed' }] },
   { id: 'parents', q: 'Can parents pop in during the day?', a: ["That’s being confirmed: ", { fact: 'wedding_creche.parent_visits', placeholder: 'to be supplied' }] },

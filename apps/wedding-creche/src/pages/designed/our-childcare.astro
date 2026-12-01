@@ -6,8 +6,8 @@ import Thistle from '../../components/Thistle.astro';
 import { familyLinks } from '../../lib/family';
 import PendingFact from '../../components/PendingFact.astro';
 import Rich from '../../components/Rich.astro';
-import { CRECHE, BABYSITTING, FAQ_ALL } from '../../content/site';
-import { STARTER, OPTIONS, COLLECTIONS, priceLabel, PRICES_PUBLISHED } from '../../data/menu';
+import { CRECHE, BABYSITTING, FAQ_ALL, PROVIDE, MENU_INTRO, MENU_CAPACITY, MENU_CAPACITY_VERIFY, MENU_INCLUDED, MENU_FOOT, COSTS } from '../../content/site';
+import { STARTER, OPTIONS, priceLabel } from '../../data/menu';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../../site.mjs';
@@ -33,16 +33,19 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="menu-card" id="little-guest-experience" aria-labelledby="lge-title">
         <p class="menu-kicker">The menu</p>
         <h2 class="menu-title" id="lge-title">Childcare, tailored to the day</h2>
-        <p class="menu-sub">Start with the essentials, then add what your celebration needs</p>
+        <p class="menu-sub">{MENU_INTRO}</p>
         <dl class="menu-courses" data-verify="Please approve the services, options and descriptions. Prices stay hidden until you approve them.">
-          <div><dt>To start</dt><dd><span class="menu-dish"><Fact path="wedding_creche.signature_offer_name" /></span><span class="menu-desc">{STARTER.description}</span><span class="menu-price">{priceLabel(STARTER)}</span></dd></div>
-          <div><dt>Add to your menu</dt><dd>
+          <div><dt>To start</dt><dd><span class="menu-dish">{STARTER.name}</span><span class="menu-desc">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span><span class="menu-desc">{STARTER.description}</span><span class="menu-price">{priceLabel(STARTER)}</span><span class="menu-desc" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={MENU_CAPACITY} version="designed" /></span></dd></div>
+          <div><dt>Add to suit your event</dt><dd>
             <ul class="menu-options">
               {OPTIONS.map((o) => <li><span class="menu-dish">{o.name}</span><span class="menu-desc">{o.description}</span><span class="menu-price">{priceLabel(o)}</span></li>)}
             </ul>
           </dd></div>
+          <div><dt>Included</dt><dd>
+            <ul class="menu-options">{MENU_INCLUDED.map((r) => <li><span class="menu-desc"><Rich parts={r} version="designed" /></span></li>)}</ul>
+          </dd></div>
         </dl>
-        <p class="menu-foot">Every celebration is different, so every menu is too. {PRICES_PUBLISHED ? 'Prices are a guide.' : 'Prices are set out in your plan, with an invoice once it is agreed. There is no online payment.'} Nothing is confirmed until it’s agreed in writing.</p>
+        <p class="menu-foot">{MENU_FOOT}</p>
       </div>
     </div>
   </section>
@@ -57,35 +60,9 @@ const provider = { '@type': 'Organization', name: site.name };
       <div class="service-card provide-sheet">
         <h3>The plan</h3>
         <ul>
-          <li><strong>A childcare team</strong>How many of us depends on the children’s ages and what each of them needs.</li>
-          <li><strong>A welcoming space</strong>A crèche room at the venue, set up before the guests arrive.</li>
-          <li><strong>The moments that suit the day</strong>The ceremony, the meal, the speeches, the evening. One part of the day or all of it.</li>
-          <li><strong>A table of their own</strong>Whether it’s offered and what it includes: <Fact path="wedding_creche.little_guests_table" placeholder="to be confirmed" /></li>
-          <li><strong>A plan with the venue</strong>The room, the timings and the practical details, agreed with the venue coordinator.</li>
-          <li><strong>Each family, directly</strong>Needs, allergies and routines are discussed with each family directly, never through this website.</li>
+          {PROVIDE.map((i) => <li><strong>{i.title}</strong><Rich parts={i.text} version="designed" /></li>)}
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="section collections" id="collections" aria-labelledby="collections-title">
-    <div class="wrap">
-      <div class="section-head centre">
-        <h2 class="section-title" id="collections-title">Ways to put it together</h2>
-        <p class="lede">Three starting points, shaped by how much of the day you’d like covered. Every one can be changed, added to or trimmed.</p>
-      </div>
-      <ul class="collection-list" data-verify="Please approve the collection names and what each includes, or suggest your own.">
-        {COLLECTIONS.map((c) => (
-          <li class="collection">
-            <p class="collection-tier">{c.tier}</p>
-            <h3 class="collection-name">{c.name}</h3>
-            <p class="collection-when">{c.when}</p>
-            <ul class="collection-includes">{c.includes.map((i) => <li>{i}</li>)}</ul>
-            <p class="collection-price">{priceLabel(c)}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="collections-note">Nothing here is a fixed package. Tell us about the celebration and we’ll suggest what suits it.</p>
     </div>
   </section>
 
@@ -155,10 +132,7 @@ const provider = { '@type': 'Organization', name: site.name };
         <h2 class="section-title" id="pricing-title">How much does wedding childcare cost?</h2>
         <p class="lede lede-gap" data-verify="Please confirm whether prices should appear on the site.">It depends on four things. Prices aren’t published yet, so the plan sets out the cost for the day.</p>
         <ul class="pricing-list" aria-labelledby="pricing-title">
-          <li><strong>The number of children</strong><span>Their ages set how many of our team you need.</span></li>
-          <li><strong>The hours</strong><span>Which parts of the day you’d like covered.</span></li>
-          <li><strong>The venue</strong><span>Where it is and how far our team travels.</span></li>
-          <li><strong>Any extras</strong><span>Chosen from <a href="#little-guest-experience">the menu</a> and agreed in your plan.</span></li>
+          {COSTS.map((i) => <li><strong>{i.title}</strong><span><Rich parts={i.text} version="designed" /></span></li>)}
         </ul>
       </div>
     </div>

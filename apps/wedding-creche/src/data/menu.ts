@@ -20,27 +20,22 @@ export const PRICES_PUBLISHED = Object.keys(PRICES).length > 0;
 
 export type MenuItem = { id: string; name: string; description: string };
 
+// The menu, rebuilt from Lesley's 2026 events price list (relayed 1 Dec 2026) and nothing else. No figures are kept
+// here: each price shows the placeholder until approved figures are supplied privately (see the note above).
+// Item ids for WCS_PRICE_LIST: starter, practitioners, teepee, party-bags, equipment.
+
+// The starter package. Its proposed name ("The Little Guest Experience") comes from the facts register.
 export const STARTER: MenuItem = {
-  id: 'starter', name: 'The Little Guest Experience',
-  description: 'A crèche at the venue, set up before the guests arrive. Our team looks after the children through the parts of the day you choose.',
+  id: 'starter', name: 'Starter package',
+  description: 'A daytime session of two and a half hours, with two of our team, for up to six children. It includes a range of play equipment, toys, games and resources.',
 };
 
+// Options that can be added to suit the event.
 export const OPTIONS: MenuItem[] = [
-  { id: 'practitioners', name: 'Additional childcare practitioners', description: 'More of the team, when there are more children or younger ones.' },
-  { id: 'hours', name: 'Extended childcare hours', description: 'From an early start to the last dance.' },
-  { id: 'teepee', name: 'Teepee hire', description: 'A cosy corner for quiet play and sleepy heads.' },
-  { id: 'party-bags', name: 'Party bags', description: 'A little something for each child to take home.' },
-  { id: 'play', name: 'Toys, games and play equipment', description: 'Chosen for the ages coming and the space at the venue.' },
-  { id: 'other', name: 'Something for your event', description: "Anything particular to the day. Ask, and we’ll see what we can do." },
-];
-
-// Suggested ways to put it together: three levels in the bronze, silver and gold style Lesley asked for (30 Nov),
-// each with a name from the day. Each is a starting point and is always tailored. The tier labels are data: change
-// or remove them here.
-export const COLLECTIONS: { id: string; tier: string; name: string; when: string; includes: string[] }[] = [
-  { id: 'ceremony', tier: 'Bronze', name: 'The Ceremony', when: 'For the vows and the photographs', includes: ['The Little Guest Experience', 'Toys, games and play equipment'] },
-  { id: 'celebration', tier: 'Silver', name: 'The Celebration', when: 'From the ceremony through the speeches', includes: ['The Little Guest Experience', 'Toys, games and play equipment', 'Party bags'] },
-  { id: 'last-dance', tier: 'Gold', name: 'The Last Dance', when: 'From the first hello to the evening', includes: ['The Little Guest Experience', 'Extended childcare hours', 'Teepee hire', 'Party bags'] },
+  { id: 'practitioners', name: 'Additional childcare practitioners', description: 'Charged by the hour, with a day rate until 7pm and an evening rate from 7pm.' },
+  { id: 'teepee', name: 'Teepee hire', description: 'Each teepee comes dressed, with cushions and bunting or fairy lights. Priced per teepee, per day or session.' },
+  { id: 'party-bags', name: 'Party bags', description: 'A memento for younger guests. Priced per bag.' },
+  { id: 'equipment', name: 'Additional toys, games and equipment', description: 'Including inflatables and ball pools, on request.' },
 ];
 
 /** What to show for an item's price: the approved figure if one was supplied privately at build time, otherwise the placeholder. */

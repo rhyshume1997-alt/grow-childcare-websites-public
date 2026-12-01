@@ -108,15 +108,15 @@ for (const v of SIMPLE) {
       }
       await page.goto(at(v, '/our-childcare'));
       for (const value of ['up to 32 children', '3 months to 12 years', 'CS2026000473']) await expect(page.locator('#nanny-or-creche [data-fact]', { hasText: value }).first()).toHaveAttribute('data-fact-status', 'unverified');
-      for (const t of ['Bronze', 'Silver', 'Gold']) await expect(page.locator('#collections')).toContainText(t); // Lesley, 30 Nov: a bronze, silver and gold style
+      await expect(page.locator('#collections')).toHaveCount(0); // review, 1 Dec: no tiers or collections
     });
 
     test('our childcare: the jump links all lead somewhere, and the menu lists the options', async ({ page }) => {
       await page.goto(at(v, '/our-childcare'));
       const targets = await page.locator('.s-contents a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-      expect(targets.length).toBe(8);
+      expect(targets.length).toBe(7);
       for (const t of targets) expect(await page.locator(t).count(), t).toBe(1);
-      for (const o of ['Additional childcare practitioners', 'Extended childcare hours', 'Teepee hire', 'Party bags', 'Toys, games and play equipment']) await expect(page.locator('#little-guest-experience')).toContainText(o);
+      for (const o of ['Additional childcare practitioners', 'Teepee hire', 'Party bags', 'Additional toys, games and equipment']) await expect(page.locator('#little-guest-experience')).toContainText(o);
     });
 
     test('parts of the day carry into the enquiry form', async ({ page }) => {

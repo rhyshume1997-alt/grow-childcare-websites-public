@@ -1,47 +1,42 @@
 # The service menu and prices
 
-Lesley (30 Nov 2026) asked for:
-- a service menu in a bronze, silver and gold style, with optional extras;
-- the menu presented like wedding stationery in the Designed and Mix versions;
-- editable placeholder values and **no real prices**. Her price list is private and this repository is public.
+**Source:** rebuilt on 1 Dec 2026 from Lesley's 2026 events price list (as relayed), and nothing else. The bronze, silver and gold collections and the unsupported items (extended hours as a separate item, and "something for your event") are removed.
 
-## What's on the site (all three versions)
-- **The starter:** The Little Guest Experience, the crèche at the venue.
-- **Optional extras:**
-  - additional childcare practitioners;
-  - extended childcare hours;
-  - teepee hire;
-  - party bags;
-  - toys, games and play equipment;
-  - something for your event.
-- **Three collections, in a bronze, silver and gold style:**
-  - **Bronze**, The Ceremony;
-  - **Silver**, The Celebration;
-  - **Gold**, The Last Dance.
-  - Each is a starting point, always tailored.
-- **Every price shows a placeholder:** "Price to follow". The menu also says prices are set out in the plan, invoiced once it's agreed, with no online payment.
-- **Presentation:**
-  - **Designed:** the menu is the printed menu card, and the collections sit side by side with their tier printed above each name.
-  - **Mix:** both are set as printed cards.
-  - **Plain:** a straightforward list.
+**Presentation:** the same on Plain, Designed and Mix. Designed and Mix keep the wedding stationery menu card.
 
-## Editing the menu
-Everything is in `apps/wedding-creche/src/data/menu.ts`: names, descriptions, the extras, and the collections with their `tier` labels (`Bronze`, `Silver`, `Gold`). Change the words there and all three versions follow.
+## What the menu shows
+- **To start, the starter package:** a daytime session of two and a half hours, with two of our team and a range of play equipment, toys, games and resources, for up to six children.
+  - Its proposed name, "The Little Guest Experience", is shown as a flagged proposal.
+  - It's distinguished from the crèche's registered capacity, up to 32 children aged 3 months to 12 years (flagged).
+- **Add to suit your event:**
+  - additional childcare practitioners (a day rate until 7pm, an evening rate from 7pm);
+  - teepee hire (dressed with cushions and bunting or fairy lights, priced per teepee per day or session);
+  - party bags (a memento for younger guests, priced per bag);
+  - additional toys, games and equipment (including inflatables and ball pools, on request).
+- **Included** (flagged until approved): a complimentary consultation meeting of up to two hours, and set up and clear up time at each event.
+- **Other price-list facts, shown elsewhere:**
+  - staff credentials and the first aider and senior manager at every event ("What we bring" and the home page team section);
+  - mileage outside the Glasgow area, and overnight costs (the costs section).
+- **Not on the site until confirmed:** bell tents, pet care and any insurance wording.
+- **The message throughout:** every arrangement is tailored to the event, and final quotes depend on the event.
 
-## Prices, without putting them in the repository
-Real prices are never written in any file here. When Lesley approves showing prices, whoever manages the hosting adds two private settings (environment variables) to the project:
+## Prices: configurable, unpublished
+Every price shows the placeholder "Price to follow". No figure is written in this public repository. When Lesley confirms the figures and that they can be shown, whoever manages the hosting adds two private settings (environment variables):
 
 | Setting | Value |
 |---|---|
 | `WCS_PRICES_PUBLISHED` | `true` |
-| `WCS_PRICE_LIST` | JSON of display strings keyed by item id, for example `{"starter":"from …","teepee":"…","ceremony":"…"}` |
+| `WCS_PRICE_LIST` | JSON of display strings keyed by item id |
 
-- **Item ids:**
-  - `starter`;
-  - `practitioners`, `hours`, `teepee`, `party-bags`, `play`, `other`;
-  - `ceremony`, `celebration`, `last-dance`.
-- **What a build shows:**
-  - any item missing from the list keeps the placeholder;
-  - without both settings, every item shows the placeholder;
-  - a malformed list stops the build with a clear message, rather than showing something wrong.
+- **Item ids:** `starter`, `practitioners`, `teepee`, `party-bags`, `equipment`.
+- **Wording:** the intended display wording was agreed in review. It isn't stored here, because the repository is public.
+- **Without both settings:** every price shows the placeholder.
+- **A malformed list:** stops the build with a clear message.
 - **Tests:** `tests/lesley.spec.mjs` covers this.
+
+## Still to confirm with Lesley
+- That the prices can be shown, and the exact figures (the evening rate in particular).
+- "The Little Guest Experience" as the starter package's name.
+- How larger groups are staffed and priced.
+- Approval to publish the staff checks, the first aider and senior manager statement, and the travel wording.
+- Whether pet care or bell tents are still offered (they're on the live site, not in the 2026 price list).
