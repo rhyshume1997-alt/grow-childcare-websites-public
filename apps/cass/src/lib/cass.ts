@@ -140,7 +140,7 @@ export function staffBadges(version: VersionOrRoot = 'root'): LanyardMember[] {
       bio: profile.intro ?? 'Introduction to be supplied by CASS.',
       org: String(fact('cass.name').value),
       links,
-      tone: ((i % 4) + 1) as 1 | 2 | 3 | 4,
+      tone: ((i % 6) + 1) as 1 | 2 | 3 | 4 | 5 | 6,
     };
   });
 }

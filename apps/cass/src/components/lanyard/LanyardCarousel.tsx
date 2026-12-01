@@ -428,7 +428,7 @@ export function LanyardCarousel(props: LanyardCarouselProps) {
     >
       <div className="lr-track" style={{ paddingInline: pad, width: pad * 2 + (n - 1) * pitch + W }}>
         {items.map((item, i) => {
-          const tone = TONES[((item.tone ?? (i % 4) + 1) - 1) % TONES.length] ?? TONES[0];
+          const tone = TONES[((item.tone ?? (i % TONES.length) + 1) - 1) % TONES.length] ?? TONES[0];
           return (
             <CarouselSlot
               key={item.id}

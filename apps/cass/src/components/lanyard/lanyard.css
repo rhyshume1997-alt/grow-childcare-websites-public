@@ -12,16 +12,21 @@
   --color-card: #fbf9f4;
   --color-border: #c6cfac;
   --color-ring: #263f35;
-  /* Strap and band colours: the owner's deep forest, muted olive and soft terracotta, plus one mid green. */
+  /* Strap and band colours: six close shades of the owner's deep forest green, so the six badges are not identical but stay in one family.
+     Each "deep" is the printed header and the text colour on the card. They are dark enough that the cream text in the header reaches 4.5:1
+     even where the header gradient is lightest (measured for all six, see evidence/results/badge-contrast-after.json). */
   --lr-tone-1: #263f35;
-  --lr-tone-2: #6c805b;
-  --lr-tone-3: #b87560;
-  --lr-tone-4: #4f6b52;
-  /* A deeper shade of each tone for the printed header, so light text on it reaches 4.5:1. The exact tone shows as the edge stripe. */
+  --lr-tone-2: #355f47;
+  --lr-tone-3: #2f5f58;
+  --lr-tone-4: #5a7d47;
+  --lr-tone-5: #497a66;
+  --lr-tone-6: #6b8456;
   --lr-deep-1: #1b2d25;
-  --lr-deep-2: #4c5f3c;
-  --lr-deep-3: #8a4a37;
-  --lr-deep-4: #3a5340;
+  --lr-deep-2: #223a2b;
+  --lr-deep-3: #1d3a33;
+  --lr-deep-4: #274227;
+  --lr-deep-5: #264135;
+  --lr-deep-6: #2a4430;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -33,6 +38,8 @@
 .lr-tone-2 { color: var(--lr-tone-2); --lr-deep: var(--lr-deep-2); --lr-exact: var(--lr-tone-2); }
 .lr-tone-3 { color: var(--lr-tone-3); --lr-deep: var(--lr-deep-3); --lr-exact: var(--lr-tone-3); }
 .lr-tone-4 { color: var(--lr-tone-4); --lr-deep: var(--lr-deep-4); --lr-exact: var(--lr-tone-4); }
+.lr-tone-5 { color: var(--lr-tone-5); --lr-deep: var(--lr-deep-5); --lr-exact: var(--lr-tone-5); }
+.lr-tone-6 { color: var(--lr-tone-6); --lr-deep: var(--lr-deep-6); --lr-exact: var(--lr-tone-6); }
 
 .lr-vignette { pointer-events: none; position: absolute; inset: 0; z-index: -10; background: radial-gradient(closest-side at 50% 46%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent); }
 

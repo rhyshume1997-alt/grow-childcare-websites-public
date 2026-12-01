@@ -1,0 +1,4754 @@
+[
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   43,
+   60,
+   52
+  ],
+  "min": 6.43,
+  "p05": 7.06,
+  "median": 11.34
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   243
+  ],
+  "min": 13.41,
+  "p05": 13.41,
+  "median": 13.41
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   238
+  ],
+  "min": 12.48,
+  "p05": 12.96,
+  "median": 13.16
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Riverside",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   234
+  ],
+  "min": 11.59,
+  "p05": 12.84,
+  "median": 12.96
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   231
+  ],
+  "min": 11.31,
+  "p05": 12.6,
+  "median": 12.71
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   38,
+   55,
+   47
+  ],
+  "min": 10.67,
+  "p05": 10.83,
+  "median": 11.15
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   42,
+   58,
+   51
+  ],
+  "min": 9.27,
+  "p05": 9.58,
+  "median": 10.67
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   214,
+   219,
+   214
+  ],
+  "min": 10.03,
+  "p05": 10.03,
+  "median": 10.13
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   252,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.89,
+  "median": 13.97
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Riverside",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   74,
+   60
+  ],
+  "min": 5.6,
+  "p05": 6.07,
+  "median": 9.04
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   242
+  ],
+  "min": 13.41,
+  "p05": 13.41,
+  "median": 13.41
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   244,
+   238
+  ],
+  "min": 12.95,
+  "p05": 12.95,
+  "median": 13.08
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Carlibar",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   234
+  ],
+  "min": 10.89,
+  "p05": 10.89,
+  "median": 10.98
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   230
+  ],
+  "min": 10.68,
+  "p05": 10.69,
+  "median": 10.78
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   45,
+   67,
+   53
+  ],
+  "min": 9.07,
+  "p05": 9.18,
+  "median": 9.47
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   71,
+   57
+  ],
+  "min": 7.83,
+  "p05": 8.1,
+  "median": 9.04
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   218
+  ],
+  "min": 10.65,
+  "p05": 10.65,
+  "median": 10.75
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Carlibar",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   47,
+   73,
+   67
+  ],
+  "min": 5.62,
+  "p05": 6.09,
+  "median": 9.51
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   244
+  ],
+  "min": 12.69,
+  "p05": 13.53,
+  "median": 13.53
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   248,
+   245,
+   239
+  ],
+  "min": 13.07,
+  "p05": 13.07,
+  "median": 13.2
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Netherlee",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   235
+  ],
+  "min": 10.31,
+  "p05": 11.01,
+  "median": 11.11
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   244,
+   241,
+   232
+  ],
+  "min": 9.91,
+  "p05": 10.79,
+  "median": 10.9
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   40,
+   68,
+   61
+  ],
+  "min": 9.08,
+  "p05": 9.21,
+  "median": 9.5
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   44,
+   71,
+   64
+  ],
+  "min": 7.85,
+  "p05": 8.13,
+  "median": 9.08
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   222
+  ],
+  "min": 10.67,
+  "p05": 10.67,
+  "median": 10.78
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.89,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Netherlee",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   57,
+   82,
+   57
+  ],
+  "min": 5.12,
+  "p05": 5.55,
+  "median": 8.12
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   243
+  ],
+  "min": 13.53,
+  "p05": 13.53,
+  "median": 13.53
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   248,
+   246,
+   239
+  ],
+  "min": 13.07,
+  "p05": 13.16,
+  "median": 13.27
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   234
+  ],
+  "min": 9.63,
+  "p05": 9.9,
+  "median": 9.91
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   229
+  ],
+  "min": 8.93,
+  "p05": 9.65,
+  "median": 9.71
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   49
+  ],
+  "min": 8.26,
+  "p05": 8.26,
+  "median": 8.54
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   53,
+   78,
+   53
+  ],
+  "min": 7.13,
+  "p05": 7.4,
+  "median": 8.25
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   225,
+   231,
+   219
+  ],
+  "min": 11.27,
+  "p05": 11.27,
+  "median": 11.38
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.89,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   248,
+   243
+  ],
+  "min": 7.28,
+  "p05": 7.34,
+  "median": 7.36
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   54,
+   79,
+   67
+  ],
+  "min": 5.07,
+  "p05": 5.48,
+  "median": 8.67
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   242
+  ],
+  "min": 13.41,
+  "p05": 13.41,
+  "median": 13.41
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   238
+  ],
+  "min": 12.95,
+  "p05": 13.04,
+  "median": 13.16
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Eaglesham",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   234
+  ],
+  "min": 9.84,
+  "p05": 9.93,
+  "median": 9.93
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   231
+  ],
+  "min": 9.65,
+  "p05": 9.68,
+  "median": 9.75
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   63
+  ],
+  "min": 8.15,
+  "p05": 8.27,
+  "median": 8.43
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   53,
+   78,
+   67
+  ],
+  "min": 7.06,
+  "p05": 7.29,
+  "median": 8.14
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   223,
+   230,
+   224
+  ],
+  "min": 11.17,
+  "p05": 11.17,
+  "median": 11.28
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Eaglesham",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   60,
+   84,
+   65
+  ],
+  "min": 4.94,
+  "p05": 5.4,
+  "median": 7.81
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   243
+  ],
+  "min": 13.3,
+  "p05": 13.53,
+  "median": 13.53
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   248,
+   245,
+   239
+  ],
+  "min": 12.7,
+  "p05": 13.08,
+  "median": 13.19
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Giffnock",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   235
+  ],
+  "min": 8.57,
+  "p05": 9.54,
+  "median": 9.62
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   244,
+   241,
+   231
+  ],
+  "min": 9.35,
+  "p05": 9.36,
+  "median": 9.44
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   58
+  ],
+  "min": 7.94,
+  "p05": 7.95,
+  "median": 8.21
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   56,
+   80,
+   61
+  ],
+  "min": 6.96,
+  "p05": 7.11,
+  "median": 7.93
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   228,
+   232,
+   222
+  ],
+  "min": 11.44,
+  "p05": 11.44,
+  "median": 11.47
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Giffnock",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   44,
+   60,
+   53
+  ],
+  "min": 6.33,
+  "p05": 6.97,
+  "median": 11.31
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   243
+  ],
+  "min": 13.41,
+  "p05": 13.41,
+  "median": 13.41
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   238
+  ],
+  "min": 12.48,
+  "p05": 12.96,
+  "median": 13.16
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Riverside",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   234
+  ],
+  "min": 11.75,
+  "p05": 12.84,
+  "median": 12.96
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   231
+  ],
+  "min": 11.31,
+  "p05": 12.6,
+  "median": 12.71
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   37,
+   55,
+   47
+  ],
+  "min": 10.83,
+  "p05": 10.83,
+  "median": 11.17
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   42,
+   58,
+   51
+  ],
+  "min": 9.27,
+  "p05": 9.57,
+  "median": 10.67
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   214,
+   219,
+   214
+  ],
+  "min": 10.03,
+  "p05": 10.03,
+  "median": 10.13
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.87,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Riverside",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   74,
+   60
+  ],
+  "min": 5.53,
+  "p05": 6.07,
+  "median": 9.03
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   242
+  ],
+  "min": 13.41,
+  "p05": 13.41,
+  "median": 13.41
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   244,
+   238
+  ],
+  "min": 12.95,
+  "p05": 12.95,
+  "median": 13.08
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Carlibar",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   234
+  ],
+  "min": 10.89,
+  "p05": 10.89,
+  "median": 10.99
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   230
+  ],
+  "min": 10.68,
+  "p05": 10.69,
+  "median": 10.78
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   45,
+   67,
+   53
+  ],
+  "min": 9.07,
+  "p05": 9.18,
+  "median": 9.47
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   71,
+   57
+  ],
+  "min": 7.74,
+  "p05": 8.08,
+  "median": 8.93
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   218
+  ],
+  "min": 10.65,
+  "p05": 10.65,
+  "median": 10.75
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Carlibar",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   47,
+   73,
+   67
+  ],
+  "min": 5.62,
+  "p05": 6.09,
+  "median": 9.51
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   244
+  ],
+  "min": 12.69,
+  "p05": 13.53,
+  "median": 13.53
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   248,
+   246,
+   239
+  ],
+  "min": 13.07,
+  "p05": 13.08,
+  "median": 13.27
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Netherlee",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   235
+  ],
+  "min": 10.03,
+  "p05": 11.01,
+  "median": 11.11
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   244,
+   241,
+   232
+  ],
+  "min": 9.72,
+  "p05": 10.8,
+  "median": 10.9
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   40,
+   68,
+   61
+  ],
+  "min": 9.08,
+  "p05": 9.21,
+  "median": 9.5
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   44,
+   71,
+   64
+  ],
+  "min": 7.85,
+  "p05": 8.13,
+  "median": 9.07
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   222
+  ],
+  "min": 10.67,
+  "p05": 10.67,
+  "median": 10.78
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.87,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Netherlee",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   57,
+   81,
+   57
+  ],
+  "min": 5.12,
+  "p05": 5.55,
+  "median": 8.13
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   243
+  ],
+  "min": 13.53,
+  "p05": 13.53,
+  "median": 13.53
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   248,
+   245,
+   239
+  ],
+  "min": 13.07,
+  "p05": 13.15,
+  "median": 13.19
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   234
+  ],
+  "min": 9.63,
+  "p05": 9.9,
+  "median": 9.91
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   229
+  ],
+  "min": 8.85,
+  "p05": 9.65,
+  "median": 9.71
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   49
+  ],
+  "min": 8.26,
+  "p05": 8.26,
+  "median": 8.54
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   53,
+   78,
+   53
+  ],
+  "min": 7.15,
+  "p05": 7.4,
+  "median": 8.25
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   225,
+   231,
+   219
+  ],
+  "min": 11.27,
+  "p05": 11.27,
+  "median": 11.3
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.89,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   248,
+   243
+  ],
+  "min": 7.29,
+  "p05": 7.34,
+  "median": 7.36
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   53,
+   78,
+   67
+  ],
+  "min": 5.15,
+  "p05": 5.57,
+  "median": 8.7
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   242
+  ],
+  "min": 12.66,
+  "p05": 13.41,
+  "median": 13.41
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   238
+  ],
+  "min": 12.9,
+  "p05": 12.96,
+  "median": 13.16
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Eaglesham",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   234
+  ],
+  "min": 9.84,
+  "p05": 9.84,
+  "median": 9.93
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   243,
+   240,
+   231
+  ],
+  "min": 9.65,
+  "p05": 9.68,
+  "median": 9.75
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   63
+  ],
+  "min": 8.15,
+  "p05": 8.27,
+  "median": 8.43
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   66
+  ],
+  "min": 7.14,
+  "p05": 7.39,
+  "median": 8.15
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   223,
+   230,
+   224
+  ],
+  "min": 11.17,
+  "p05": 11.17,
+  "median": 11.28
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   252,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.89,
+  "median": 13.97
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Eaglesham",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   60,
+   84,
+   65
+  ],
+  "min": 4.94,
+  "p05": 5.4,
+  "median": 7.81
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   243
+  ],
+  "min": 13.3,
+  "p05": 13.53,
+  "median": 13.53
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   248,
+   245,
+   239
+  ],
+  "min": 12.7,
+  "p05": 13.08,
+  "median": 13.19
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Giffnock",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   235
+  ],
+  "min": 8.57,
+  "p05": 9.54,
+  "median": 9.62
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   244,
+   241,
+   231
+  ],
+  "min": 9.35,
+  "p05": 9.36,
+  "median": 9.44
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   58
+  ],
+  "min": 7.94,
+  "p05": 7.95,
+  "median": 8.21
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   56,
+   80,
+   61
+  ],
+  "min": 6.87,
+  "p05": 7.11,
+  "median": 7.93
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   228,
+   232,
+   222
+  ],
+  "min": 11.44,
+  "p05": 11.44,
+  "median": 11.47
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   253,
+   251,
+   248
+  ],
+  "min": 13.86,
+  "p05": 13.89,
+  "median": 13.9
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Giffnock",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.69,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "rail",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.42
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   47,
+   63,
+   56
+  ],
+  "min": 6.33,
+  "p05": 6.94,
+  "median": 10.51
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   240
+  ],
+  "min": 13.18,
+  "p05": 13.27,
+  "median": 13.32
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Riverside",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   247,
+   244,
+   236
+  ],
+  "min": 13.07,
+  "p05": 13.18,
+  "median": 13.19
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   233
+  ],
+  "min": 12.83,
+  "p05": 12.85,
+  "median": 12.94
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   37,
+   54,
+   46
+  ],
+  "min": 10.99,
+  "p05": 10.99,
+  "median": 11.34
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   40,
+   57,
+   49
+  ],
+  "min": 9.41,
+  "p05": 9.74,
+  "median": 10.95
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   214,
+   219,
+   214
+  ],
+  "min": 10.03,
+  "p05": 10.03,
+  "median": 10.06
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Riverside",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.68,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.35,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   54,
+   75,
+   62
+  ],
+  "min": 5.37,
+  "p05": 5.9,
+  "median": 8.79
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.74
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.27,
+  "p05": 13.28,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Carlibar",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 11.18,
+  "p05": 11.18,
+  "median": 11.19
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   246,
+   242,
+   233
+  ],
+  "min": 10.88,
+  "p05": 10.9,
+  "median": 10.98
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   44,
+   67,
+   52
+  ],
+  "min": 9.21,
+  "p05": 9.21,
+  "median": 9.5
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   48,
+   70,
+   56
+  ],
+  "min": 7.87,
+  "p05": 8.21,
+  "median": 9.07
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   218
+  ],
+  "min": 10.65,
+  "p05": 10.65,
+  "median": 10.67
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Carlibar",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.35,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   69
+  ],
+  "min": 5.46,
+  "p05": 5.91,
+  "median": 8.8
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.18,
+  "p05": 13.27,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Netherlee",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   236
+  ],
+  "min": 11.2,
+  "p05": 11.2,
+  "median": 11.2
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   246,
+   242,
+   233
+  ],
+  "min": 10.92,
+  "p05": 10.92,
+  "median": 11
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   39,
+   66,
+   60
+  ],
+  "min": 9.35,
+  "p05": 9.36,
+  "median": 9.64
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   43,
+   70,
+   63
+  ],
+  "min": 7.99,
+  "p05": 8.26,
+  "median": 9.22
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   221
+  ],
+  "min": 10.67,
+  "p05": 10.67,
+  "median": 10.7
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Netherlee",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.35,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   58,
+   83,
+   58
+  ],
+  "min": 4.99,
+  "p05": 5.45,
+  "median": 8
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.27,
+  "p05": 13.3,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   244,
+   236
+  ],
+  "min": 9.99,
+  "p05": 9.99,
+  "median": 10.08
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   245,
+   241,
+   231
+  ],
+  "min": 9.73,
+  "p05": 9.73,
+  "median": 9.83
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   49
+  ],
+  "min": 8.27,
+  "p05": 8.27,
+  "median": 8.54
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   78,
+   52
+  ],
+  "min": 7.17,
+  "p05": 7.47,
+  "median": 8.26
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   225,
+   231,
+   219
+  ],
+  "min": 11.27,
+  "p05": 11.27,
+  "median": 11.27
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 6.64,
+  "p05": 6.64,
+  "median": 6.68
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   243
+  ],
+  "min": 7.28,
+  "p05": 7.28,
+  "median": 7.35
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   57,
+   82,
+   71
+  ],
+  "min": 4.99,
+  "p05": 5.46,
+  "median": 8.02
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.74
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.18,
+  "p05": 13.27,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Eaglesham",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 10.1,
+  "p05": 10.1,
+  "median": 10.11
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   246,
+   242,
+   233
+  ],
+  "min": 9.83,
+  "p05": 9.85,
+  "median": 9.93
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   48,
+   74,
+   62
+  ],
+  "min": 8.3,
+  "p05": 8.3,
+  "median": 8.56
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   66
+  ],
+  "min": 7.17,
+  "p05": 7.42,
+  "median": 8.27
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   222,
+   230,
+   224
+  ],
+  "min": 11.17,
+  "p05": 11.17,
+  "median": 11.17
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Eaglesham",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.35,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   61,
+   85,
+   66
+  ],
+  "min": 4.86,
+  "p05": 5.26,
+  "median": 7.69
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.74
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.18,
+  "p05": 13.27,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Giffnock",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 9.7,
+  "p05": 9.7,
+  "median": 9.71
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   233
+  ],
+  "min": 9.46,
+  "p05": 9.46,
+  "median": 9.55
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   57
+  ],
+  "min": 7.96,
+  "p05": 7.96,
+  "median": 8.21
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   56,
+   80,
+   61
+  ],
+  "min": 6.9,
+  "p05": 7.11,
+  "median": 7.94
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   228,
+   232,
+   221
+  ],
+  "min": 11.44,
+  "p05": 11.44,
+  "median": 11.44
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Giffnock",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "mix",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.35,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   47,
+   63,
+   56
+  ],
+  "min": 6.33,
+  "p05": 6.94,
+  "median": 10.51
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   240
+  ],
+  "min": 13.18,
+  "p05": 13.27,
+  "median": 13.39
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Riverside",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   247,
+   244,
+   236
+  ],
+  "min": 13.07,
+  "p05": 13.18,
+  "median": 13.19
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(27, 45, 37)",
+  "opacity": 1,
+  "bg": [
+   245,
+   242,
+   233
+  ],
+  "min": 12.83,
+  "p05": 12.85,
+  "median": 12.94
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   37,
+   54,
+   46
+  ],
+  "min": 10.99,
+  "p05": 10.99,
+  "median": 11.34
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   40,
+   57,
+   49
+  ],
+  "min": 9.41,
+  "p05": 9.74,
+  "median": 10.95
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   214,
+   219,
+   214
+  ],
+  "min": 10.03,
+  "p05": 10.03,
+  "median": 10.06
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Riverside",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.68,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 0,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.35,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   54,
+   76,
+   62
+  ],
+  "min": 5.37,
+  "p05": 5.88,
+  "median": 8.77
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.74
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.27,
+  "p05": 13.28,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Carlibar",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 11.18,
+  "p05": 11.18,
+  "median": 11.19
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(34, 58, 43)",
+  "opacity": 1,
+  "bg": [
+   246,
+   242,
+   233
+  ],
+  "min": 10.88,
+  "p05": 10.9,
+  "median": 11
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   44,
+   67,
+   52
+  ],
+  "min": 9.21,
+  "p05": 9.21,
+  "median": 9.5
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   48,
+   70,
+   56
+  ],
+  "min": 7.87,
+  "p05": 8.21,
+  "median": 9.07
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   218
+  ],
+  "min": 10.65,
+  "p05": 10.65,
+  "median": 10.67
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Carlibar",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 1,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   50,
+   76,
+   69
+  ],
+  "min": 5.45,
+  "p05": 5.91,
+  "median": 8.79
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.18,
+  "p05": 13.27,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Netherlee",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 11.2,
+  "p05": 11.2,
+  "median": 11.2
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(29, 58, 51)",
+  "opacity": 1,
+  "bg": [
+   246,
+   242,
+   233
+  ],
+  "min": 10.92,
+  "p05": 10.92,
+  "median": 11.02
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   40,
+   67,
+   60
+  ],
+  "min": 9.22,
+  "p05": 9.22,
+  "median": 9.51
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   44,
+   70,
+   64
+  ],
+  "min": 7.88,
+  "p05": 8.23,
+  "median": 9.08
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   218,
+   225,
+   221
+  ],
+  "min": 10.67,
+  "p05": 10.67,
+  "median": 10.7
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Netherlee",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 2,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   59,
+   83,
+   58
+  ],
+  "min": 4.97,
+  "p05": 5.38,
+  "median": 7.9
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.27,
+  "p05": 13.3,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   247,
+   244,
+   236
+  ],
+  "min": 9.99,
+  "p05": 9.99,
+  "median": 10.08
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(39, 66, 39)",
+  "opacity": 1,
+  "bg": [
+   245,
+   241,
+   231
+  ],
+  "min": 9.73,
+  "p05": 9.73,
+  "median": 9.83
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   49,
+   75,
+   49
+  ],
+  "min": 8.27,
+  "p05": 8.27,
+  "median": 8.54
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   78,
+   52
+  ],
+  "min": 7.17,
+  "p05": 7.47,
+  "median": 8.26
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   225,
+   231,
+   219
+  ],
+  "min": 11.27,
+  "p05": 11.27,
+  "median": 11.27
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "St Clare’s and Calderwood Lodg",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 6.64,
+  "p05": 6.64,
+  "median": 6.68
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 3,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   250,
+   248,
+   243
+  ],
+  "min": 7.28,
+  "p05": 7.29,
+  "median": 7.35
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   58,
+   82,
+   71
+  ],
+  "min": 4.99,
+  "p05": 5.4,
+  "median": 7.9
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   250,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.74
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.18,
+  "p05": 13.3,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Eaglesham",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 10.1,
+  "p05": 10.1,
+  "median": 10.11
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(38, 65, 53)",
+  "opacity": 1,
+  "bg": [
+   246,
+   242,
+   233
+  ],
+  "min": 9.83,
+  "p05": 9.85,
+  "median": 9.94
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   48,
+   74,
+   62
+  ],
+  "min": 8.3,
+  "p05": 8.3,
+  "median": 8.56
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   66
+  ],
+  "min": 7.17,
+  "p05": 7.42,
+  "median": 8.27
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   222,
+   230,
+   224
+  ],
+  "min": 11.17,
+  "p05": 11.17,
+  "median": 11.17
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Eaglesham",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 4,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.41
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-org",
+  "text": "Clarkston After School Service",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   61,
+   85,
+   67
+  ],
+  "min": 4.81,
+  "p05": 5.26,
+  "median": 7.67
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-sample",
+  "text": "Sample",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   245
+  ],
+  "min": 13.64,
+  "p05": 13.64,
+  "median": 13.65
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   249,
+   247,
+   241
+  ],
+  "min": 13.18,
+  "p05": 13.3,
+  "median": 13.4
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-service",
+  "text": "Giffnock",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   247,
+   245,
+   237
+  ],
+  "min": 9.7,
+  "p05": 9.7,
+  "median": 9.71
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "front",
+  "el": ".lr-hint",
+  "text": "Click for detailsTap for detai",
+  "ink": "rgb(42, 68, 48)",
+  "opacity": 1,
+  "bg": [
+   246,
+   243,
+   233
+  ],
+  "min": 9.46,
+  "p05": 9.46,
+  "median": 9.55
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--l",
+  "text": "Staff",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   52,
+   77,
+   57
+  ],
+  "min": 7.96,
+  "p05": 7.96,
+  "median": 8.21
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bandtext--r",
+  "text": "Sample",
+  "ink": "rgb(245, 241, 231)",
+  "opacity": 1,
+  "bg": [
+   56,
+   80,
+   61
+  ],
+  "min": 6.9,
+  "p05": 7.11,
+  "median": 7.94
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-idstrip",
+  "text": "Service manager",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   228,
+   232,
+   221
+  ],
+  "min": 11.44,
+  "p05": 11.44,
+  "median": 11.44
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-name",
+  "text": "Name to be supplied",
+  "ink": "rgb(31, 45, 39)",
+  "opacity": 1,
+  "bg": [
+   252,
+   251,
+   247
+  ],
+  "min": 13.86,
+  "p05": 13.86,
+  "median": 13.87
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-back-team",
+  "text": "Giffnock",
+  "ink": "rgb(76, 95, 60)",
+  "opacity": 1,
+  "bg": [
+   252,
+   250,
+   246
+  ],
+  "min": 6.68,
+  "p05": 6.69,
+  "median": 6.69
+ },
+ {
+  "mode": "carousel",
+  "version": "designed",
+  "badge": 5,
+  "face": "back",
+  "el": ".lr-bio",
+  "text": "Introduction to be supplied by",
+  "ink": "rgb(70, 86, 75)",
+  "opacity": 1,
+  "bg": [
+   251,
+   249,
+   244
+  ],
+  "min": 7.41,
+  "p05": 7.41,
+  "median": 7.41
+ }
+]

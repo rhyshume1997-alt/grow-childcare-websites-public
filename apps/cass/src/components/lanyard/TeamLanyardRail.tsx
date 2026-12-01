@@ -785,7 +785,7 @@ export function TeamLanyardRail({
         ) : (
         <>
         {items.map((item, i) => {
-          const tone = TONES[((item.tone ?? (i % 4) + 1) - 1) % TONES.length] ?? TONES[0];
+          const tone = TONES[((item.tone ?? (i % TONES.length) + 1) - 1) % TONES.length] ?? TONES[0];
           const isActive = active === i;
           const isFlipped = flipped === i;
           const strap = g.straps[i] ?? 0;

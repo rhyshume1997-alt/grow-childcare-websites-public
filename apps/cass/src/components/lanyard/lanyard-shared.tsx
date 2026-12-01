@@ -79,7 +79,7 @@ export interface LanyardMember {
   /** Contact links on the back. */
   links?: LanyardLink[];
   /** Colour of the strap and the badge band, 1 to 4. */
-  tone?: 1 | 2 | 3 | 4;
+  tone?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Extra lanyard length in pixels at a 124 px badge; it scales with the badge. */
   drop?: number;
 }
@@ -129,7 +129,7 @@ export const LAG = 0.12;
 export const REST_Y = [9, -10, 7, -8, 10, -7, 8, -9];
 export const REST_Z = [-1.6, 1.2, -2, 1.5, -1, 1.8, -1.3, 2];
 export const DROPS = [6, 20, 0, 13, 22, 4, 16, 9];
-export const TONES = ["lr-tone-1", "lr-tone-2", "lr-tone-3", "lr-tone-4"] as const;
+export const TONES = ["lr-tone-1", "lr-tone-2", "lr-tone-3", "lr-tone-4", "lr-tone-5", "lr-tone-6"] as const;
 export const METAL = "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 70%, black), color-mix(in oklab, var(--color-muted-foreground) 22%, white) 38%, var(--color-muted-foreground) 70%, color-mix(in oklab, var(--color-muted-foreground) 65%, black))";
 export const PLASTIC = "linear-gradient(180deg, color-mix(in oklab, var(--color-muted-foreground) 30%, var(--color-background)), color-mix(in oklab, var(--color-muted-foreground) 72%, var(--color-background)))";
 
