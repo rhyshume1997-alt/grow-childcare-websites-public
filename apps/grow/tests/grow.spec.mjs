@@ -1235,3 +1235,25 @@ test.describe('G-07: the careers interest button has a visible edge on the light
     await page.goto('/contact'); expect(await page.locator('form.enquiry button').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(250, 247, 240)');
   });
 });
+
+test.describe('no photographs: the build ships placeholders only (real photography is supplied or shot later)', () => {
+  test('no raster image files, no img or picture elements, no srcset, no social image and no photo backgrounds in any built page or style', async () => {
+    const dist = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '../dist');
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]);
+    const files = walk(dist);
+    expect(files.filter((f) => /\.(jpe?g|png|webp|avif|gif|bmp|tiff?|heic)$/i.test(f)), 'raster files in the build').toEqual([]);
+    for (const f of files.filter((x) => /\.(html|css|xml|json|svg|txt)$/.test(x))) {
+      const s = fs.readFileSync(f, 'utf8');
+      expect(s, `${f}`).not.toMatch(/<img\b|<picture\b|\bsrcset=|og:image|twitter:image|background(-image)?:[^;}]*url\((?!["']?data:image\/svg)/i);
+      expect(s, `${f}`).not.toMatch(/\.(jpe?g|png|webp|avif|gif)\b/i);
+    }
+  });
+  test('the management team shows labelled photograph placeholders and no image', async ({ page }) => {
+    await page.goto('/team');
+    expect(await page.locator('main img').count()).toBe(0);
+    await expect(page.locator('.portrait figcaption')).toHaveCount(4);
+    await expect(page.locator('.portrait figcaption').first()).toHaveText('Approved photograph to come');
+    await page.goto('/our-services'); expect(await page.locator('main img').count()).toBe(0);
+    await page.goto('/'); expect(await page.locator('main img').count()).toBe(0);
+  });
+});
