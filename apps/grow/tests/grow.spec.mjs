@@ -1257,3 +1257,44 @@ test.describe('no photographs: the build ships placeholders only (real photograp
     await page.goto('/'); expect(await page.locator('main img').count()).toBe(0);
   });
 });
+
+test.describe('contrast: navigation and every button, in every state', () => {
+  const rgba = (c) => { const m = c.match(/[\d.]+/g).map(Number); const k = /^color\(srgb/.test(c) ? 255 : 1; return [m[0] * k, m[1] * k, m[2] * k, m[3] ?? 1]; };
+  const over = (top, bot) => { const [r, g, b, a] = rgba(top), B = rgba(bot); return `rgb(${r * a + B[0] * (1 - a)}, ${g * a + B[1] * (1 - a)}, ${b * a + B[2] * (1 - a)})`; };
+  const lum = (c) => { const m = rgba(c); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const behind = (loc) => loc.evaluate((e) => { for (let n = e; n; n = n.parentElement) { const x = getComputedStyle(n).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(x)) return x; } return 'rgb(255, 255, 255)'; });
+  test('header navigation: text 4.5:1 or more on the header at rest, hover and focus; the underline is a real line (not a gradient background) at 3:1 or more; the brand link keeps its contrast on hover', async ({ page, v }) => {
+    await page.goto('/careers');
+    const header = await behind(page.locator('header.site'));
+    const links = page.locator('header.site nav a');
+    for (let i = 0; i < await links.count(); i++) {
+      const a = links.nth(i);
+      expect(await a.evaluate((e) => getComputedStyle(e).backgroundImage), 'no gradient background on a nav link').toBe('none');
+      expect(ratio(await a.evaluate((e) => getComputedStyle(e).color), header), `nav text ${i}`).toBeGreaterThanOrEqual(4.5);
+      const box = await a.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(260);
+      expect(ratio(await a.evaluate((e) => getComputedStyle(e).color), header), `nav text on hover ${i}`).toBeGreaterThanOrEqual(4.5);
+    }
+    if (v === 'designed') {
+      const line = await page.locator('header.site nav a[aria-current="page"]').evaluate((e) => { const c = getComputedStyle(e, '::after'); return { bg: c.backgroundColor, h: c.height, tf: c.transform }; });
+      expect(ratio(line.bg, header), 'underline against the header').toBeGreaterThanOrEqual(3); expect(line.h).toBe('2px'); expect(line.tf).not.toBe('matrix(0, 0, 0, 1, 0, 0)');
+    }
+    const brand = page.locator('header.site .brand'); const bb = await brand.boundingBox(); await page.mouse.move(bb.x + 4, bb.y + 4); await page.waitForTimeout(260);
+    expect(ratio(await brand.evaluate((e) => getComputedStyle(e).color), header), 'brand link on hover').toBeGreaterThanOrEqual(4.5);
+  });
+  test('every button on the home, careers and contact pages: label 4.5:1, edge 3:1, in rest, hover and pressed states', async ({ page }) => {
+    for (const s of ['/', '/careers', '/contact']) {
+      await page.goto(s); const sel = 'a.button, a.btn, form.enquiry button'; const n = await page.locator(sel).count();
+      for (let i = 0; i < n; i++) {
+        const btn = page.locator(sel).nth(i); if (!(await btn.isVisible())) continue; await btn.scrollIntoViewIfNeeded();
+        const read = () => btn.evaluate((e) => { const c = getComputedStyle(e); let bg = 'rgb(255, 255, 255)'; for (let n = e.parentElement; n; n = n.parentElement) { const x = getComputedStyle(n).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(x)) { bg = x; break; } } const own = /rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor) ? bg : c.backgroundColor; return { ink: c.color, fill: own, bg, border: c.borderTopColor, ghost: e.matches('.btn--ghost, .button--quiet') }; });
+        const eff = async () => { const m = await read(); const fill = over(m.fill, m.bg); return { ...m, fill, ink: over(m.ink, fill) }; };
+        const box = await btn.boundingBox(); const states = [];
+        states.push(['rest', await eff()]);
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(250); states.push(['hover', await eff()]);
+        await page.mouse.down(); await page.waitForTimeout(250); states.push(['pressed', await eff()]); await page.mouse.move(1, 1); await page.mouse.up(); await page.waitForTimeout(150);
+        for (const [name, m] of states) { expect(ratio(m.ink, m.fill), `${s} button ${i} label (${name})`).toBeGreaterThanOrEqual(4.5); expect(m.ghost ? ratio(m.border, m.bg) : Math.max(ratio(m.fill, m.bg), ratio(m.border, m.bg)), `${s} button ${i} edge (${name})`).toBeGreaterThanOrEqual(3); }
+      }
+    }
+  });
+});

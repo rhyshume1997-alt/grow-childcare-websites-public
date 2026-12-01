@@ -22,6 +22,7 @@ header.site { background: var(--evergreen); color: #faf7f0; border-bottom: 0; }
 nav a { color: #faf7f0; font-family: var(--text); font-weight: 500; }
 nav a[aria-current="page"] { color: #fff; text-decoration-color: #cfdcb4; }
 nav a:hover { color: #fff; }
+.brand:hover { color: #fff; }
 nav a:focus-visible, .brand:focus-visible { outline-color: #ffd54a; }
 footer.site { background: var(--evergreen); color: #faf7f0; border-top: 0; margin-top: 2.5rem; }
 footer.site a { color: #faf7f0; }

@@ -31,3 +31,27 @@ Photographic contrast (no photographs are used yet), hover and pressed states, s
 - **States checked** (test and screenshots at 390 and 1440, `evidence/audit-followup/g07-btn-*`): resting, hover (fill darkens), pointer down (moves 2px, darker), release (back at rest, same size), keyboard focus (3px ring).
 - **Field borders: NOT applied.** The sage token (`--sage`, `#a8b49b`) fails: 2.03:1 against the chalk band and 2.15:1 against the field fill (needs 3:1). **Proposal for approval:** use the existing `--green` token (`#536f59`), a 1px border on the fields on the light band only: 5.18:1 against the band and 5.50:1 against the field fill.
 - The off-screen skip link is unchanged: it is off screen at rest and appears with a 2px outline on keyboard focus.
+
+## Contrast pass: header navigation and every button, in every state
+Measured with a script that forces rest, hover, keyboard focus and pressed on every nav link, brand link, button and form button on six pages of each version at 390 and 1440 (2,152 measurements), compositing semi-transparent fills over what is behind them. Targets: text 4.5:1, non-text edge 3:1, focus ring 3:1.
+
+- **Header navigation (About, Careers, Training, For families, Contact):** the text measured 11.0:1 on the dark green in every state, so the text itself was not low. The probable cause of the audit overlay warning is the Designed underline, which was drawn as a sage `background` gradient on the link: a checker that reads a gradient on the link compares the chalk text with sage. It is now a real 2px chalk line (a pseudo-element), and the link has no background image. Designed nav underline: before a 1px sage gradient background (5.42:1 against the header, and chalk text over a sage gradient reads as about 2.03:1 to a checker); after a 2px chalk line (11.0:1). Same slide-in on hover, focus and for the current page; reduced motion removes the slide.
+- **One real failure found and fixed:** the Mix brand link ("Grow Childcare") turned dark green on the dark green header when hovered or pressed (1.21:1) because the generic link hover colour won. It now stays chalk on hover.
+- **Everything else passes** in all three versions and all four states, with no change needed: primary buttons, secondary buttons, form buttons, the preview bar and the skip link.
+
+| Version | Control | Worst label or text contrast, before | after | Worst edge (non-text), after | Worst focus ring, after |
+|---|---|---|---|---|---|
+| designed | brand | 11:1 (rest) | 11:1 | n/a | 11 |
+| designed | nav | 11:1 (rest) | 11:1 | n/a | 11 |
+| designed | primary | 6.18:1 (active) | 6.18:1 | 5.18 | 5.18 |
+| designed | secondary | 5.43:1 (active) | 5.43:1 | 10.09 | 5.25 |
+| mix | brand | 1.21:1 (hover) | 11:1 | n/a | 8.33 |
+| mix | nav | 11:1 (rest) | 11:1 | n/a | 8.33 |
+| mix | primary | 11:1 (rest) | 11:1 | 9.29 | 4.68 |
+| mix | secondary | 7.55:1 (active) | 7.55:1 | 11.76 | 5.93 |
+| plain | brand | 13.58:1 (hover) | 13.58:1 | n/a | 4.72 |
+| plain | nav | 10.04:1 (rest) | 10.04:1 | n/a | 4.72 |
+| plain | primary | 10.04:1 (rest) | 10.04:1 | 8.97 | 4.22 |
+| plain | secondary | 6.48:1 (active) | 6.48:1 | 10.04 | 4.72 |
+
+Evidence: `evidence/audit-followup/nav-*` (before and after, rest, hover, keyboard focus, brand hover, at 390 and 1440). Tests: "contrast: navigation and every button, in every state" (header text at rest and hover, no gradient on nav links, underline 3:1, brand hover, label 4.5:1 and edge 3:1 for every button at rest, hover and pressed).

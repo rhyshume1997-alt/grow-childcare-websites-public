@@ -54,9 +54,12 @@ header.site .wrap { display: flex; gap: 0 1.5rem; align-items: center; justify-c
 .brand-word { font-family: var(--mark); font-size: 1.5rem; line-height: 1; letter-spacing: -0.01em; }
 .brand-sub { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; align-self: flex-end; padding-bottom: 0.1rem; }
 nav ul { display: flex; flex-wrap: nowrap; gap: 0 1.75rem; list-style: none; margin: 0; padding: 0; }
-nav a { display: inline-block; white-space: nowrap; padding: 0.65rem 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0.015em; text-decoration: none; background: linear-gradient(var(--sage), var(--sage)) left calc(100% - 0.45rem) / 0 1px no-repeat; transition: background-size 220ms var(--ease-out); }
-nav a[aria-current="page"] { background-size: 100% 1px; }
-@media (hover: hover) and (pointer: fine) { nav a:hover { background-size: 100% 1px; } }
+nav a { display: inline-block; white-space: nowrap; padding: 0.65rem 0; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0.015em; text-decoration: none; position: relative; }
+/* the underline is a real 2px chalk line (11:1 on the dark green), not a gradient background, so a contrast checker reads chalk text on the green */
+header.site nav a::after, footer.site nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.45rem; height: 2px; background: var(--chalk); transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--ease-out); }
+header.site nav a[aria-current="page"]::after, footer.site nav a[aria-current="page"]::after, header.site nav a:focus-visible::after, footer.site nav a:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { header.site nav a::after, footer.site nav a::after { transition: none; } }
+@media (hover: hover) and (pointer: fine) { header.site nav a:hover::after, footer.site nav a:hover::after { transform: scaleX(1); } }
 @media (max-width: 30rem) {
   header.site .wrap { gap: 0 0.75rem; } .brand-word { font-size: 1.4rem; } nav ul { gap: 0 0.8rem; } nav a { font-size: 0.92rem; letter-spacing: 0.005em; }
 }
