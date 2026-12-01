@@ -14,7 +14,7 @@ const holidayEmail = fact('route.holiday-club.inbox');
 <div class="svc-list" data-directory>
   {rows.map((r) => (
     <article class="svc" id={r.id} data-service={r.id} aria-labelledby={`svc-${r.id}-h`}>
-      <h3 id={`svc-${r.id}-h`}><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" /></h3>
+      <h3 id={`svc-${r.id}-h`}><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" quiet /></h3>
       <p class="svc-schools">Serves <CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" /></p>
       <p class="svc-contact">
         <span class="svc-contact-item"><span class="svc-label">Phone</span>
@@ -44,7 +44,7 @@ const holidayEmail = fact('route.holiday-club.inbox');
         <div><dt>Registered capacity</dt><dd><CassFact path={`local.svc.${r.id}.capacity`} /></dd></div>
         <div><dt>Service manager</dt><dd>{r.manager.name ? <>{r.manager.name} <span class="role">{r.manager.role}</span></> : <CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" />}</dd></div>
       </dl>
-      <p class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink /></p>
+      <p class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink button /></p>
     </article>
   ))}
   <article class="svc svc--holiday" id="holiday-club" data-service="holiday-club" aria-labelledby="svc-holiday-h">
@@ -72,6 +72,6 @@ const holidayEmail = fact('route.holiday-club.inbox');
       <div><dt>Service manager</dt><dd><CassFact path="cass.directory.hc.manager" placeholder="Name" /></dd></div>
       <div><dt>Where to find us</dt><dd><CassFact path="cass.directory.hc.venue" /></dd></div>
     </dl>
-    <p class="enquire-pair"><a class="btn btn--primary" href={L('/contact-us?service=holiday-club#enquire')} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /></p>
+    <p class="enquire-pair"><a class="btn btn--primary" href={L('/contact-us?service=holiday-club#enquire')} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink button /></p>
   </article>
 </div>

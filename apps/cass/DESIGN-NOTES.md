@@ -170,7 +170,7 @@ Nothing animates before the call to action. The only motion is the directory ope
 
 ## Facts, marks and the production guard
 
-Every business fact renders through `CassFact.astro`, which reads the one register (`facts/business.yaml`, per-service facts under `cass.directory`) with the lead's `resolveForRender`. `CassFact` is only a presentation layer: it gives compact tags, a dotted-underline form for running text and a tag-only form for gaps, none of which the shared `<Fact>` offers (it prints a long bracketed label). It adds no data and no logic of its own. Unconfirmed facts show a red tag (or a dotted underline in running text). Conflicts and gaps show a tag and never a value. A production build stops while any rendered fact is unverified (tested). The footer explains the marks. The final site, with verified facts, shows none of them.
+Every business fact renders through `CassFact.astro`, which reads the one register (`facts/business.yaml`, per-service facts under `cass.directory`) with the lead's `resolveForRender`. `CassFact` is only a presentation layer: it gives one small pill (the same pill in running text and for gaps), which the shared `<Fact>` does not offer (it prints a long bracketed label). It adds no data and no logic of its own. Unconfirmed facts show an amber pill, gaps a grey one and conflicts a red one. There is no dotted underline through body text any more. Conflicts and gaps show a tag and never a value. A production build stops while any rendered fact is unverified (tested). The footer explains the marks. The final site, with verified facts, shows none of them.
 
 ## Enquiry
 
@@ -184,3 +184,16 @@ The site is for customers. The "Work with us" section, the recruitment and train
 ## Our services shows every service open (Designed)
 
 On the Our services page of the Designed version every service starts open, with its schools, childcare options, opening times, school run, base, capacity, manager and enquiry button already showing, with JavaScript off too. Each row keeps a Hide details control that folds it away and Show details that opens it again. The home page keeps the compact closed overview, with a link to the full list. In every version the Our services link in the header lands on the list itself (`/our-services#services`), so the first service is on the screen on desktop and phone. Mix and Plain already show every service in full.
+
+
+## One shared system (consistency round, 30 Nov 2026)
+
+Rhys found the boxes, buttons and badges inconsistent. Everything now comes from one stylesheet, `src/styles/system.css`, linked last on every page of all three versions, so the three versions cannot drift apart. The per-site sheets keep only layout and identity.
+
+- **Buttons:** two kinds only. Primary is solid, secondary is an outline. Both are at least 48px tall, with one radius, padding, weight and arrow, a single border (no nested double borders), and side by side buttons are the same height. Show details and Hide details are a smaller outline button with the same press feel. Famly stays a plain direct link, styled as a secondary button.
+- **Boxes and cards:** one border weight, radius, padding and spacing scale, and no shadow, so a hairline border never meets a wide shadow. Photo frames share the same 6px radius.
+- **Markers:** one small pill with one colour logic (amber unconfirmed, grey to be supplied or to be decided, red conflict). No dotted underlines. The preview bar has a **Markers** switch copied from the Wedding site: Annotated (the default), Clean (every marker, legend and review strip hidden) and Notes (each pill says why). The choice is remembered on that browser. It is preview only and has no effect on the live site, which has no markers because production builds only allow verified facts.
+- **Timeline:** all six step headings are the same size and weight.
+- **Tap targets:** 44px minimum everywhere; markers wrap rather than overflow at 320px and at 200% text.
+- **Press feedback, one rule for every button and button-like link, including Show details and Hide details:** a clear hover, a pressed state that moves down 2px with a shorter shadow and slightly darker fill in 100ms, and a visible keyboard focus ring. On touch devices that support it, a 10ms `navigator.vibrate` on press, feature detected (iPhone Safari has no vibration, so the visual press carries it there), never on disabled controls, never with reduced motion, no sound. Reduced motion removes the movement and the transition. Plain gets the same feedback and no extra decoration. It is one CSS block plus one delegated script handler, not per button code, and adds under 1KB of script.
+- **A layout shift found and fixed:** the Markers switch used to appear only when the script ran, which made the preview bar two rows taller at 360px and pushed the page down. Its space is now reserved from first paint.

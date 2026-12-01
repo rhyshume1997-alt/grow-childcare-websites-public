@@ -5,8 +5,9 @@
 // flagOnly: just the tag, for a value already shown as a link.
 // conflict, missing and held_back facts never show a value. They show the placeholder (or just the tag) and always use the chip.
 import { fact, andList, clientSourceLabel } from '../lib/cass';
-interface Props { path: string; placeholder?: string; variant?: 'chip' | 'inline'; list?: 'and' | 'comma'; flagOnly?: boolean; }
-const { path, placeholder, variant = 'chip', list = 'and', flagOnly = false } = Astro.props;
+interface Props { path: string; placeholder?: string; variant?: 'chip' | 'inline'; list?: 'and' | 'comma'; flagOnly?: boolean; quiet?: boolean; }
+// quiet: a name in a heading or a row title. It keeps its status for the checks but shows no pill, so headings stay clean.
+const { path, placeholder, variant = 'chip', list = 'and', flagOnly = false, quiet = false } = Astro.props;
 const f = fact(path);
 const labels: Record<string, string> = {
   unverified: 'unconfirmed', proposed: 'proposed', conflict: 'to be decided', held_back: 'held back', missing: 'to be supplied',
@@ -23,9 +24,9 @@ const useInline = variant === 'inline' && shown;
 const tagOnly = !shown && placeholder === undefined;
 ---
 {flagOnly
-  ? (f.flagged && <span class="fact-flag" data-fact-status={mark} title={tip}>{labels[f.status]}</span>)
+  ? (f.flagged && <span class={`fact-flag fact-flag--${f.status}`} data-fact-status={mark} data-note={tip} title={tip}>{labels[f.status]}</span>)
   : tagOnly
-  ? <span class="fact" data-fact-status={mark}><span class="fact-flag" title={tip}>{labels[f.status]}</span></span>
+  ? <span class="fact" data-fact-status={mark}><span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></span>
   : useInline
-  ? <span class="fact fact--inline" data-fact-status={mark}>{display}{f.flagged && <span class="visually-hidden"> ({labels[f.status]})</span>}</span>
-  : <span class="fact" data-fact-status={mark}>{display}{f.flagged && <> <span class="fact-flag" title={tip}>{labels[f.status]}</span></>}</span>}
+  ? <span class="fact fact--inline" data-fact-status={mark}>{display}{f.flagged && !quiet && <> <span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></>}{f.flagged && quiet && <span class="visually-hidden"> ({labels[f.status]})</span>}</span>
+  : <span class="fact" data-fact-status={mark}>{display}{f.flagged && <> <span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></>}</span>}

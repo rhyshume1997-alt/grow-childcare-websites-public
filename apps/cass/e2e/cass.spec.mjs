@@ -32,7 +32,7 @@ test.describe('service directory', () => {
       const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Service manager', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Service manager', 'Base and facilities'];
       for (const label of labels) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
       await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(1);
-      await expect(d.locator('a.btn')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
+      await expect(d.locator('a.btn--primary')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
     }
     for (const id of SERVICES) await expect(page.locator(`details[data-service="${id}"] a[href^="tel:"]`)).toHaveCount(1);
     await ctx.close();
@@ -86,7 +86,7 @@ test.describe('service directory', () => {
     await page.keyboard.press('Space');
     await expect(page.locator('details.service').first()).toHaveAttribute('open', '');
     await page.keyboard.press('Tab');
-    await expect(page.locator('details.service').first().locator('a.btn')).toBeFocused();
+    await expect(page.locator('details.service').first().locator('a.btn--primary')).toBeFocused();
   });
 
   test('deep link with JavaScript opens the right service, scrolls it into view and focuses its row', async ({ page }) => {
@@ -173,7 +173,7 @@ test.describe('services we cover (accordion, no search)', () => {
     await page.keyboard.press('Enter');
     await expect(d).toHaveAttribute('open', '');
     for (const label of ['Schools covered', 'Childcare options', 'Opening times', 'Service manager']) await expect(d.locator('dt', { hasText: label })).toBeVisible();
-    await expect(d.locator('a.btn')).toHaveAttribute('href', /service=netherlee#enquire/);
+    await expect(d.locator('a.btn--primary')).toHaveAttribute('href', /service=netherlee#enquire/);
     await page.keyboard.press('Space');
     await expect(d).not.toHaveAttribute('open', '');
   });
@@ -225,7 +225,7 @@ test.describe('the school day, what we offer, parent information and the Grow fa
     const ratios = await page.locator('#life-at-cass .photo-ph, #life-at-cass .photo-frame img').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.width / r.height; }));
     for (const r of ratios) expect(Math.abs(r - 4 / 3), 'all frames are 4:3').toBeLessThan(0.02);
     const styles = await page.locator('#life-at-cass .photo-frame').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.borderRadius, c.boxShadow, c.borderTopWidth]; }));
-    for (const [radius, shadow] of styles) { expect(radius).toBe('0px'); expect(shadow).toBe('none'); }
+    for (const [radius, shadow] of styles) { expect(radius, 'the same radius as every other box').toBe('6px'); expect(shadow).toBe('none'); }
   });
 
   test('Parent information is an accordion with the eight questions and invents nothing: unconfirmed answers are marked', async ({ page }) => {

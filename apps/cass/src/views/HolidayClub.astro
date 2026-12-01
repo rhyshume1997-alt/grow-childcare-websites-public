@@ -21,7 +21,7 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
     <div class="wrap">
       <h1 id="page-h" class="page-title">Holiday club in East Renfrewshire</h1>
       <p class="lede">A full day of activities for <CassFact path="cass.directory.svc.age_group" variant="inline" /> in the school holidays. <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></p>
-      <p class="hero-actions"><a class="btn btn--primary btn--lg" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Ask about holiday club</a></p>
+      <p class="hero-actions"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Ask about holiday club</a></p>
     </div>
   </section>
 
@@ -63,7 +63,7 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
         <a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Send an enquiry</a>
         {email.showValue && <a href={`mailto:${email.value}`} data-contact="email" data-route="holiday-club">{email.value}</a>}
         {email.showValue && <CassFact path="route.holiday-club.inbox" flagOnly />}
-        <FamlyLink />
+        <FamlyLink button />
       </p>
     </div>
   </section>

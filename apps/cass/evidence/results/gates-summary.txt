@@ -1,22 +1,23 @@
-Client email (30 Nov 2026) built on all three versions, branch cass/options. Date: 2026-11-30
+Consistency round (one shared system, press and haptic feedback), built on all three versions, branch cass/options. Date: 2026-12-01
 == pnpm test:unit
 # pass 31
 # fail 0
 == node --test apps/cass/test
-# pass 32
+# pass 35
 # fail 0
 == pnpm check
 production readiness: 0/140 verified. A production build will fail while any rendered fact is not verified.
-copy lint: 0 errors, 15 warnings
+copy lint: 0 errors, 18 warnings
 seo check: 0 failures
 impeccable safety: 17/17 checks pass
+== pnpm check:ownership origin/main
+passes (only apps/cass/** changed)
 == pnpm test:e2e (all three apps)
   120 passed
-== CASS e2e (cass, versions, lesley, lanyard, lanyard-touch, mobile, widths specs), JSON in e2e-cass.json
-  expected 1188, unexpected 0, flaky 0, skipped 792 (by design: each spec runs only in the projects it applies to)
+== CASS e2e (every spec incl. the new system.spec.mjs), JSON in e2e-cass.json
+  expected 1258, unexpected 0, flaky 0, skipped 897 (by design: each spec runs only in the projects it applies to)
 == GROW_APP=cass pnpm gate:impeccable (CASS part in impeccable-gate.json)
-impeccable gate: 90/90 page-viewport checks pass (only finding left: cream-palette, at most 1 per page)
-== node apps/cass/evidence/design-audit.mjs (hydrated pages of all three versions at 1440 and 390; as loaded, accordions open, badge turned over, enquiry sent)
+impeccable gate: 90/90 page-viewport checks pass
+== node apps/cass/evidence/design-audit.mjs (hydrated pages of all three versions at 1440 and 390; results/design-audit.json)
 totals {"occluded":0,"cramped":0,"sideTab":0,"hairlineShadow":0} checks 76
-== pnpm check:ownership origin/main
-only apps/cass/** changed
+== performance (lab, results/performance-*.json): layout shift under 0.1 and main content under 2.5s on every page at every width (the one shift found, the Markers switch growing the preview bar at 360px, is fixed)

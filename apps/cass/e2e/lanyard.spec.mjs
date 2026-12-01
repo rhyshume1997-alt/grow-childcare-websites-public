@@ -295,7 +295,11 @@ test.describe('lanyard: mouse', () => {
     await page.locator('[data-links] a[data-service-link]').click({ delay: 40 });
     await page.waitForTimeout(300);
     await expect(badge, 'clicking contact links did not flip the badge').toHaveAttribute('aria-pressed', 'true');
-    await page.locator('[data-links] [data-turn-back]').click({ delay: 40 });
+    // The badge is still swinging after the earlier clicks. A press that goes down on a moving button can come up off it, which is no click at all,
+    // so wait until the button has held still before pressing it (this was the one intermittent failure of this test).
+    const turnBack = page.locator('[data-links] [data-turn-back]');
+    await expect.poll(async () => { const a = await turnBack.boundingBox(); await page.waitForTimeout(120); const b = await turnBack.boundingBox(); return !!a && !!b && Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5; }, { timeout: 8000 }).toBe(true);
+    await turnBack.click(); // no hold: down and up in the same instant, so a residual swing cannot carry the pointer off the button
     await expect(badge).toHaveAttribute('aria-pressed', 'false');
   });
 });

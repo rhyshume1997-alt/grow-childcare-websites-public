@@ -356,3 +356,46 @@ test('pricing: the private build setting merges amounts in without any file chan
   assert.throws(() => applyPrivatePricing(pricing, JSON.stringify({ rows: { nope: { revised: 'x' } } })), /no price row called "nope"/);
   assert.throws(() => applyPrivatePricing(pricing, JSON.stringify({ rows: { breakfast: { never: 'x' } } })), /no period called "never"/);
 });
+
+// The shared design system (buttons, boxes, markers, press feedback)
+test('design system: every page of every version links the shared system sheet last, and no page uses a third button kind', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of files(dist, ['.html'])) {
+    const html = read(f);
+    if (/^404\.html$/.test(path.basename(f))) continue;
+    const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+\.css)"/g)].map((m) => m[1]);
+    assert.ok(sheets.length >= 2, `${path.basename(f)} links its sheets`);
+    const at = sheets.findIndex((h) => /system\.[\w-]+\.css$/.test(h));
+    assert.ok(at > 0, `${path.basename(f)}: the system sheet follows the per-site sheet, so its rules win`);
+    // Sheets linked after it (island bundles) must not restyle buttons or markers.
+    for (const h of sheets.slice(at + 1)) {
+      const css = read(path.join(dist, h));
+      assert.doesNotMatch(css, /\.btn\b|\.fact-flag\b/, `${path.basename(f)}: ${h} must not define buttons or markers`);
+    }
+    for (const cls of html.matchAll(/class="([^"]*\bbtn\b[^"]*)"/g)) {
+      const kinds = cls[1].split(/\s+/).filter((c) => c.startsWith('btn') && c !== 'btn');
+      assert.deepEqual(kinds.length === 1 && ['btn--primary', 'btn--secondary'].includes(kinds[0]), true, `${path.basename(f)}: button "${cls[1]}" must be btn--primary or btn--secondary`);
+    }
+  }
+});
+
+test('design system: the button, box and marker rules live in one file and the per-site sheets no longer define them', () => {
+  const system = read(path.join(app, 'src/styles/system.css'));
+  assert.match(system, /min-height: 3rem/, 'buttons are at least 48px');
+  assert.match(system, /translateY\(2px\)/, 'the pressed state moves down 2px');
+  assert.match(system, /--press-ms: 100ms/, 'the press takes 100ms');
+  assert.match(system, /prefers-reduced-motion: reduce/, 'reduced motion is respected');
+  for (const f of ['site.css', 'simple.css']) {
+    const css = read(path.join(app, 'src/styles', f));
+    assert.doesNotMatch(css, /^\.btn\b|^\.fact-flag\b|^\.btn--/m, `${f} must not define buttons or markers`);
+    assert.doesNotMatch(css, /text-decoration: underline dotted/, `${f}: no dotted underline through body text`);
+  }
+});
+
+test('press and haptics: one shared script rule, feature-detected, skips disabled controls and reduced motion', () => {
+  const js = read(path.join(app, 'src/scripts/enhance.ts'));
+  assert.match(js, /typeof navigator\.vibrate === 'function'/, 'feature detected');
+  assert.match(js, /navigator\.vibrate\(10\)/, 'a 10ms vibration');
+  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(js, /aria-disabled="true"/, 'disabled controls are skipped');
+  assert.equal((js.match(/navigator\.vibrate\(/g) || []).length, 1, 'one place vibrates, not one per button');
+});

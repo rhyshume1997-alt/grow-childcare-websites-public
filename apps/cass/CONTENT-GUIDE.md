@@ -70,7 +70,7 @@ Costs are from the suppliers' public pricing pages and can change: check before 
 
 ## Rules the build enforces
 
-- A production build stops while any shown fact (register or local) is not verified. The preview shows marks instead: a dotted underline (unconfirmed), or a chip (to be decided, to be supplied).
+- A production build stops while any shown fact (register or local) is not verified. The preview shows marks instead: a small pill (unconfirmed, to be decided, to be supplied). The preview bar's Markers switch (Annotated, Clean, Notes) shows them, hides them all, or adds the reason to each.
 - Nothing about prices, deposits, contracts or private notes belongs in these files. The repository is public.
 - No emails are written into pages: they come from the routing file.
 - Famly stays a plain link to the existing enquiry form. There is no Famly integration.

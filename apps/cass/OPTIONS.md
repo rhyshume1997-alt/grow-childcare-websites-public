@@ -24,6 +24,7 @@ A middleware (`src/middleware.ts`) works out the version from the page address, 
 ## The switcher is preview only and easy to remove
 
 - It is one component, `src/components/VersionBar.astro`, included from the two layouts. It renders nothing when `VERSION_SWITCHER` in `src/lib/versions.ts` is `false`, and **nothing in a production build** (`SITE_ENV=production`).
+- The bar also holds the **Markers** switch (Annotated, Clean, Notes) for the unconfirmed marks. It is preview only too, so a client can see the pages with no markers at all. The same pill, button and press rules (`src/styles/system.css`) apply to all three versions, so launching one does not change how it looks.
 - Titles and descriptions of plain and mix pages carry a tag (`[Plain]`, `[Mix]`) so they stay unique in the preview.
 
 ### At launch

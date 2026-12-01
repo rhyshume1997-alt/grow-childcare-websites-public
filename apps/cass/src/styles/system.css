@@ -1,0 +1,81 @@
+/* One design system for all three versions (plain, designed, mix). Linked last by both layouts, so these rules win.
+   Only the colours differ per version (the tokens below). Buttons, boxes, markers, the timeline headings, tap targets and the press feedback
+   follow the same rules everywhere, so nothing is styled button by button.
+
+   1. Buttons: two kinds only. btn--primary (solid) and btn--secondary (outline). Every button is at least 48px tall, with the same radius,
+      padding, weight and a trailing arrow. Buttons side by side are the same height. A button never sits inside a second ring.
+   2. Boxes: one border (1px), one radius, one padding, no shadow, one spacing scale.
+   3. Markers: one small pill. Three status colours, the same on every site. No underline runs through body text.
+   4. Press feedback: hover darkens, press moves down 2px with a shorter shadow and a darker fill (100ms), a focus ring for the keyboard.
+      Reduced motion keeps the colour change and drops the movement. The same rule covers Show details and Hide details. */
+
+:root {
+  --r: 0.375rem;          /* one radius for buttons, boxes and fields */
+  --pad: 1.25rem;         /* one box padding */
+  --bw: 1px;              /* one box border */
+  --sp-1: 0.5rem; --sp-2: 1rem; --sp-3: 1.5rem; --sp-4: 2rem; --sp-5: 3rem; /* one spacing scale */
+  --press-ms: 100ms;
+  /* markers: the same three status colours on every site */
+  --mk-unverified-bg: #fff3d6; --mk-unverified-ink: #6a4300; --mk-unverified-line: #d9b45a;
+  --mk-missing-bg: #e8eef6;    --mk-missing-ink: #26466b;    --mk-missing-line: #9db3cf;
+  --mk-conflict-bg: #fbe3df;   --mk-conflict-ink: #8a2217;   --mk-conflict-line: #d99a92;
+}
+body.s-designed, body.s-mix {
+  --accent: #263f35; --accent-hover: #1b2d25; --accent-press: #121f19; --accent-ink: #fbf9f4;
+  --card-line: #6c805b; --card-bg: #fbf9f4; --card-tint: #e9eddc; --focus: #263f35;
+}
+body.s-plain {
+  --accent: #0a3a8c; --accent-hover: #072a66; --accent-press: #051f4d; --accent-ink: #ffffff;
+  --card-line: #595959; --card-bg: #ffffff; --card-tint: #f2f2f2; --focus: #0a3a8c;
+}
+
+/* 1. Buttons */
+:is(a, button).btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; max-width: 100%; padding: 0.7rem 1.5rem; border: 2px solid var(--accent); border-radius: var(--r); font-family: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; text-wrap: balance; overflow-wrap: anywhere; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+:is(a, button).btn::after { content: "\2192" / ""; flex: none; font-weight: 700; }
+.btn--primary { background: var(--accent); color: var(--accent-ink); --bg-hover: var(--accent-hover); --bg-press: var(--accent-press); --sh: var(--accent-press); }
+.btn--secondary { background: transparent; color: var(--accent); --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; pointer-events: none; box-shadow: none; }
+.hero-actions, .enquire-pair { align-items: stretch; } /* buttons side by side are the same height */
+.hero-actions > .btn, .enquire-pair > .btn, .enquire-pair .famly-link > .btn { align-self: stretch; }
+.famly-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
+
+/* 3. Markers: one small pill */
+.fact-flag { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 1.5rem; padding: 0.2rem 0.6rem; border: 1px solid var(--mk-unverified-line); border-radius: 999px; background: var(--mk-unverified-bg); color: var(--mk-unverified-ink); font-family: inherit; font-size: 0.8125rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.01em; vertical-align: 0.1em; overflow-wrap: anywhere; max-width: 100%; }
+.fact-flag--missing, .fact-flag--held_back { background: var(--mk-missing-bg); color: var(--mk-missing-ink); border-color: var(--mk-missing-line); }
+.fact-flag--conflict { background: var(--mk-conflict-bg); color: var(--mk-conflict-ink); border-color: var(--mk-conflict-line); }
+a + .fact-flag, .fact + .fact-flag, .fact-flag + .fact-flag { margin-left: 0.4rem; }
+.fact--inline > .fact-flag { margin-left: 0.35rem; }
+.fact { overflow-wrap: anywhere; }
+/* Annotated (the default), Clean (no markers at all) and Notes (each marker says why). Set by the preview bar. */
+html[data-markers="clean"] :is(.fact-flag, .legend, .review-strip, .marker-legend) { display: none !important; }
+html[data-markers="notes"] .fact-flag { white-space: normal; }
+html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); font-weight: 500; }
+
+/* 2. Boxes: one border, radius, padding and spacing rule, no shadow */
+.keybox, .choose li, .sim-note, .enquiry-result:not(:empty), .photo-frame { border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); box-shadow: none; }
+.keybox, .choose li, .sim-note, .enquiry-result:not(:empty) { padding: var(--pad); }
+.photo-frame { padding: 0.6rem; }                        /* the cream surround of a photograph */
+.photo-ph { border: 0; border-radius: calc(var(--r) - 2px); background: var(--card-tint); }  /* no second border inside the frame */
+.keyfacts-grid, .choose, .life-grid, .trust-grid, .family-list { gap: var(--sp-3); }
+.keybox h2 { margin-top: 0; }
+.sim-note { margin: 0; font-size: 1rem; }
+.enquiry-result:not(:empty) { margin-top: var(--sp-1); }
+
+/* 4. The timeline: all six headings the same size and weight (the school run steps differ only by their dark node) */
+.step h3, .steps h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+
+/* 5. Show details / Hide details: a small button, pressed like every other button */
+.s-toggle { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--accent); border-radius: var(--r); background: transparent; color: var(--accent); font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
+summary { -webkit-tap-highlight-color: transparent; }
+
+/* Press feedback: one rule for every button and button-like control, on all three sites */
+.btn, .s-toggle, .vbar a, .vbar button { box-shadow: 0 3px 0 var(--sh, transparent); transform: translateY(0); transition: transform var(--press-ms) ease, box-shadow var(--press-ms) ease, background-color var(--press-ms) ease, color var(--press-ms) ease, border-color var(--press-ms) ease; }
+.btn:hover, summary:hover .s-toggle { background: var(--bg-hover); transform: translateY(-1px); box-shadow: 0 4px 0 var(--sh, transparent); }
+.btn:active, summary:active .s-toggle { background: var(--bg-press); transform: translateY(2px); box-shadow: 0 1px 0 var(--sh, transparent); }
+.vbar a:active, .vbar button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.6); }
+.btn:focus-visible, summary:focus-visible, .vbar a:focus-visible, .vbar button:focus-visible { outline: 3px solid var(--focus, #263f35); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .s-toggle, .vbar a, .vbar button { transition: none; }
+  .btn:hover, .btn:active, summary:hover .s-toggle, summary:active .s-toggle, .vbar a:active, .vbar button:active { transform: none; }
+}
+@media (hover: none) { .btn:hover, summary:hover .s-toggle { transform: none; box-shadow: 0 3px 0 var(--sh, transparent); } }

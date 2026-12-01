@@ -19,9 +19,9 @@ for (const v of VERSIONS) {
       const s = page.locator(`#services [data-service="${id}"]`);
       await expect(s.locator('dt', { hasText: 'Schools covered' }).or(s.locator('.svc-schools'))).toBeVisible();
       for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity', 'Service manager']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
-      await expect(s.locator('a.btn')).toBeVisible();
+      await expect(s.locator('a.btn--primary')).toBeVisible();
     }
-    await expect(page.locator('#services [data-service="holiday-club"] a.btn')).toBeVisible();
+    await expect(page.locator('#services [data-service="holiday-club"] a.btn--primary')).toBeVisible();
     // the first service is on the screen the visitor lands on
     await expect(page.locator('#services [data-service="riverside"]')).toBeInViewport();
   });
@@ -98,14 +98,14 @@ for (const v of SIMPLE) {
         const s = page.locator(`#services article[data-service="${id}"]`);
         await expect(s.locator('a[href^="tel:"]')).toHaveCount(1);
         await expect(s.locator('a[href^="mailto:"]')).toHaveCount(1);
-        await expect(s.locator('a.btn')).toHaveAttribute('href', new RegExp(`^/${v}/contact-us\\?service=${id}#enquire$`));
+        await expect(s.locator('a.btn--primary')).toHaveAttribute('href', new RegExp(`^/${v}/contact-us\\?service=${id}#enquire$`));
         const famly = s.locator('a[data-famly]');
         await expect(famly).toHaveAttribute('href', /^https:\/\/app\.famly\.co\//);
         await expect(famly).toHaveAttribute('rel', /noopener/);
         await expect(famly).toHaveAttribute('target', '_blank');
         for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity', 'Service manager']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
       }
-      await expect(page.locator('#services article[data-service="holiday-club"] a.btn')).toHaveAttribute('href', `/${v}/contact-us?service=holiday-club#enquire`);
+      await expect(page.locator('#services article[data-service="holiday-club"] a.btn--primary')).toHaveAttribute('href', `/${v}/contact-us?service=holiday-club#enquire`);
     });
 
     test('each school sits with the service the live site names (ten schools, none missing), and each service shows only the options it runs', async ({ page }) => {
@@ -146,15 +146,15 @@ for (const v of SIMPLE) {
       await expect(page.locator('#recruitment')).toHaveCount(0); // this site is for customers: no recruitment section
     });
 
-    test('nothing moves: no animations, no transitions, no smooth scrolling, whatever the visitor prefers', async ({ page }) => {
+    test('nothing moves except the press feedback of buttons: no animations, no other transitions, no smooth scrolling', async ({ page }) => {
       await page.goto(at(v));
       await page.waitForTimeout(600);
       const r = await page.evaluate(() => {
         const main = document.querySelector('main');
-        const moving = [...document.querySelectorAll('body *')].filter((e) => !e.closest('[data-lanyard-reserve]')).filter((e) => { const c = getComputedStyle(e); return c.transitionDuration.split(',').some((d) => parseFloat(d) > 0) || c.animationName !== 'none'; }).slice(0, 5).map((e) => e.tagName + '.' + e.className);
+        const moving = [...document.querySelectorAll('body *')].filter((e) => !e.closest('[data-lanyard-reserve], .btn, .s-toggle, .vbar')).filter((e) => { const c = getComputedStyle(e); return c.transitionDuration.split(',').some((d) => parseFloat(d) > 0) || c.animationName !== 'none'; }).slice(0, 5).map((e) => e.tagName + '.' + e.className);
         return { moving, running: document.getAnimations().filter((a) => !a.effect?.target?.closest?.('[data-lanyard-reserve]')).length, smooth: getComputedStyle(document.documentElement).scrollBehavior, main: !!main };
       });
-      expect(r.moving, 'no element has a transition or animation').toEqual([]);
+      expect(r.moving, 'no element but a button has a transition or animation').toEqual([]);
       expect(r.running).toBe(0);
       expect(r.smooth).toBe('auto');
     });

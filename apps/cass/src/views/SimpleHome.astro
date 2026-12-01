@@ -36,7 +36,7 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
     <div class="wrap">
       <h1 id="hero-h" class="page-title">Clarkston After School Service</h1>
       <p class="lede"><CassFact path="local.home.lede" variant="inline" /> We cover primary schools across <CassFact path="cass.directory.svc.coverage" variant="inline" />.</p>
-      <p class="hero-actions"><a class="btn btn--primary btn--lg" href="#enquire">Send an enquiry</a><a class="btn btn--light btn--lg" href="#phone-email">Phone and email</a></p>
+      <p class="hero-actions"><a class="btn btn--primary" href="#enquire">Send an enquiry</a><a class="btn btn--secondary" href="#phone-email">Phone and email</a></p>
       <nav class="jump" aria-label="On this page"><p class="jump-label">On this page:</p><ul>{jump.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
     </div>
   </section>
@@ -84,8 +84,8 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
       </div>
       <div class="keybox" id="enquire-how">
         <h2>How to enquire</h2>
-        <p><a class="btn btn--primary btn--lg" href="#enquire">Send an enquiry</a></p>
-        <p>Or <FamlyLink label="use our Famly enquiry form" />.</p>
+        <p><a class="btn btn--primary" href="#enquire">Send an enquiry</a></p>
+        <p><FamlyLink button label="Use our Famly enquiry form" /></p>
         <p>Or email the team: {general.showValue ? <a href={`mailto:${general.value}`} data-contact="email" data-route="cass-general">{general.value}</a> : <CassFact path="route.cass-general.inbox" />}{general.showValue && <> <CassFact path="route.cass-general.inbox" flagOnly /></>}</p>
       </div>
     </div>

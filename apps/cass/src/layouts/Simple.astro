@@ -11,6 +11,7 @@ import VersionBar from '../components/VersionBar.astro';
 import { vlink, VERSION_LABELS } from '../lib/versions';
 import CassFact from '../components/CassFact.astro';
 import simpleCss from '../styles/simple.css?url';
+import systemCss from '../styles/system.css?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
 const site = getSite(SITE_KEY);
@@ -31,12 +32,13 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
     {look === 'mix' && <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />}
     {look === 'mix' && <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="stylesheet" href={simpleCss} />
+    <link rel="stylesheet" href={systemCss} />
     <SeoHead siteKey={SITE_KEY} path={L(path)} title={vtitle} description={vdesc} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body class={`s-${look}`}>
     <a class="skip" href="#main">Skip to content</a>
     <VersionBar path={path} />
-    <p class="review-strip"><span class="wrap">Private prototype. Details marked in red are unconfirmed or missing.</span></p>
+    <p class="review-strip"><span class="wrap">Private prototype. Details with a small label are unconfirmed or missing.</span></p>
     <header class="site"><div class="wrap">
       <a class="brand" href={L('/')} aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
       <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href) + (href === '/our-services' ? '#services' : '')} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>

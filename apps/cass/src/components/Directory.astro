@@ -23,7 +23,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
   {rows.map((r) => (
     <details class="service" data-service={r.id} open={open}>
       <summary>
-        <span class="s-name"><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" /></span>
+        <span class="s-name"><CassFact path={`cass.directory.services.${r.id}.name`} variant="inline" quiet /></span>
         <span class="s-schools">Serves <CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" /></span>
         <span class="s-toggle" aria-hidden="true"><span class="t-closed">Show details</span><span class="t-open">Hide details</span></span>
       </summary>
@@ -70,7 +70,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
           </div>
         </dl>
         <div class="actions">
-          <span class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink /></span>
+          <span class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink button /></span>
           <ul class="plain contact-list">
             <li>
               {r.email.showValue
@@ -126,7 +126,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
         </div>
       </dl>
       <div class="actions">
-        <span class="enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink /></span>
+        <span class="enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink button /></span>
         <ul class="plain contact-list">
           <li>
             {holidayEmail.showValue

@@ -85,23 +85,7 @@ h3 { font-weight: 500; letter-spacing: -0.003em; font-size: 1.4rem; line-height:
 .lede { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.45rem); line-height: 1.5; max-width: 36rem; color: var(--ink); }
 .section-intro { max-width: 42rem; color: var(--muted); font-size: 1.1875rem; margin-bottom: 2rem; }
 
-/* Buttons */
-.btn { max-width: 100%; text-align: center; overflow-wrap: anywhere; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.8rem 1.4rem; border-radius: 0.5rem; border: 2px solid var(--forest); font: 600 1.0625rem/1.2 var(--body); text-decoration: none; cursor: pointer; background: transparent; color: var(--forest); }
-.btn--primary { background: var(--forest); color: var(--paper); }
-.btn--primary:hover { background: var(--forest-2); border-color: var(--forest-2); }
-.btn--light { background: var(--linen); color: var(--forest); border-color: var(--linen); }
-.btn--light:hover { background: var(--fern); border-color: var(--fern); }
-.btn--lg { min-height: 3.5rem; padding-inline: 1.75rem; font-size: 1.125rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .btn { transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease); }
-  .btn:active { transform: scale(0.98); }
-}
 .text-link { font-weight: 600; }
-
-/* Draft marks */
-.fact-flag { display: inline-block; font: 600 0.8125rem/1 var(--body); letter-spacing: 0.01em; padding: 0.24rem 0.55rem; border-radius: 999px; color: var(--terra-text); background: var(--terra-tint); border: 1px solid color-mix(in srgb, var(--terra-text) 30%, transparent); vertical-align: 0.1em; max-width: 100%; }
-.fact--inline[data-fact-status]:not([data-fact-status="verified"]) { text-decoration: underline dotted var(--terracotta); text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; }
-.fact { overflow-wrap: anywhere; }
 
 /* Bands: each section has its own ground, so the page is not one cream from top to bottom. */
 .band { padding-block: clamp(3rem, 6vw, 5.25rem); }
@@ -147,7 +131,6 @@ h3 { font-weight: 500; letter-spacing: -0.003em; font-size: 1.4rem; line-height:
 .fold .s-name { min-width: 0; flex: 1 1 12rem; overflow-wrap: anywhere; font: 500 1.25rem/1.25 var(--display); color: var(--forest); }
 .fold .s-toggle { grid-column: auto; grid-row: auto; flex: none; }
 .fold[open] > summary .s-toggle::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
-.fold > summary:hover .s-toggle { text-decoration-color: var(--terracotta); }
 .fold[open] .t-open { display: inline; }
 .fold[open] .t-closed { display: none; }
 .fold-body { max-width: 42rem; padding: 0.15rem 0 1.25rem; }
@@ -166,7 +149,6 @@ h3 { font-weight: 500; letter-spacing: -0.003em; font-size: 1.4rem; line-height:
 .step:not(:last-child)::after { content: ""; position: absolute; left: 1.25rem; top: 2.5rem; bottom: -2rem; border-left: 1px solid var(--olive); }
 .step h3 { margin: 0 0 0.35rem; padding-top: 0.2rem; font-size: 1.3rem; }
 .step p { margin: 0; max-width: 28rem; }
-.step--key h3 { font-size: 1.65rem; }
 .step--key .step-node { background: var(--forest); border-color: var(--forest); color: var(--linen); }
 .step--key:not(:last-child)::after { border-left: 2px solid var(--forest); }
 @media (min-width: 60rem) {
@@ -186,10 +168,10 @@ h3 { font-weight: 500; letter-spacing: -0.003em; font-size: 1.4rem; line-height:
 .s-name { grid-column: 1; font: 500 1.55rem/1.2 var(--display); letter-spacing: -0.004em; color: var(--forest); }
 .s-schools { grid-column: 1; color: var(--muted); font-size: 1.0625rem; line-height: 1.4; margin-top: 0.15rem; }
 /* The expansion control is words, with a plus that becomes a minus. It says what it does, and it is not another ring and arrow. */
-.s-toggle { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 0.55rem; font: 600 1rem/1.2 var(--body); color: var(--olive-text); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+/* Show details / Hide details: the look is in system.css. This is only where it sits. */
+.s-toggle { grid-column: 2; grid-row: 1 / span 2; }
 .s-toggle::after { content: ""; width: 0.8rem; height: 0.8rem; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
 .service[open] > summary .s-toggle::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
-.service > summary:hover .s-toggle { text-decoration-color: var(--terracotta); }
 .t-open { display: none; }
 .service[open] .t-open { display: inline; }
 .service[open] .t-closed { display: none; }
@@ -237,10 +219,9 @@ details:not([open]) > :not(summary) { display: none; }
 /* Noticeboard (renders only with approved photographs, or in the labelled preview) */
 /* Photographs: one proportion (4:3), a thin border, a cream surround, an understated caption. No rounding, no shadow, no animation. */
 .photo { margin: 0; }
-.photo-frame { padding: 0.6rem; background: var(--paper); border: 1px solid var(--olive); }
 .life .photo-frame { background: var(--linen); }
 .photo-frame img, .photo-ph { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.photo-ph { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.4rem; padding: 1rem; background: var(--fern-soft); border: 1px dashed var(--olive); }
+.photo-ph { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.4rem; padding: 1rem; }
 .photo-ph .fact-flag { align-self: flex-start; }
 .ph-brief { font: 500 1.0625rem/1.4 var(--display); color: var(--forest); }
 .ph-label { display: block; margin-bottom: 0.2rem; font: 600 0.9375rem/1.3 var(--body); color: var(--olive-text); }
@@ -285,11 +266,9 @@ form.enquiry select { text-overflow: ellipsis; }
   form.enquiry select { font-size: 1rem; padding-inline: 0.55rem 0.35rem; }
 }
 form.enquiry button { justify-self: start; }
-.sim-note { margin: 0; padding: 0.7rem 0.9rem; background: var(--fern); border-radius: 0.5rem; font-size: 1rem; color: var(--forest); }
 .hint { color: var(--muted); margin: 0.3rem 0 0; font-size: 1rem; }
 .field-error { color: var(--terra-text); font-weight: 600; margin: 0.3rem 0 0; }
 form.enquiry [aria-invalid="true"] { border-color: var(--terra-text); border-width: 2px; }
-.enquiry-result:not(:empty) { margin-top: 0.5rem; padding: 1rem 1.1rem; border: 1px solid var(--olive); background: var(--fern); border-radius: 0.5rem; }
 
 /* Content pages */
 .page-head { padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem); }
@@ -340,7 +319,6 @@ header.site nav a, .text-link, .contact-list a, .routes a, .service-contacts a, 
 
 /* Body copy never ends on a single word (Impeccable "straggler"). Chrome and Safari honour this. */
 p, li, dd, figcaption, .section-intro, .lede { text-wrap: pretty; }
-a + .fact-flag { margin-left: 0.4rem; }
 /* Link text (an email address, say) breaks rather than pushing the page sideways. */
 a:not(.btn) { overflow-wrap: anywhere; }
 /* A link inside a sentence keeps the sentence's flow. */
