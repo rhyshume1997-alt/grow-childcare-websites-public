@@ -83,7 +83,7 @@ const RAW = [
     values: ['inclusion', 'reassurance', 'flexibility', 'celebration', 'personal care', 'peace of mind'], // proposed wording
     look: { palette: 'stationery', band: 'light', frame: 'arch', side: 'right', heading: 'italic' }, // A proposal. The Wedding Crèche builder owns its real identity
     label: 'Childcare for weddings and events',
-    summary: 'Childcare for weddings and events, so the grown ups can relax and enjoy the day. Wedding Crèche Scotland looks after the little guests.',
+    summary: 'Childcare for weddings and events, so the grown-ups can relax and enjoy the day. Wedding Crèche Scotland looks after the little guests.',
     linkLabel: 'Visit the weddings and events website',
     enquiryNudge: 'Wedding Crèche Scotland handles weddings and events. Their website address is still to be confirmed, so send your message here for now.',
   },

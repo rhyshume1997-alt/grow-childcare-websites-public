@@ -102,3 +102,6 @@ footer.site ul { gap: 0; }
 
 /* ---- Preview view switch (Annotated / Clean / Notes): Clean hides every marker and note ---- */
 html[data-view="clean"] :is(.draft, .fact-flag, .pending, .preview-bar, [data-note-only]) { display: none !important; }
+
+/* ---- editorial: About at a glance, every value starts with a capital whatever the register's wording ---- */
+dl.glance dd::first-letter { text-transform: uppercase; }

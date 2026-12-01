@@ -1176,3 +1176,37 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
     expect(await page.evaluate(() => window.__vib), 'no vibration with reduced motion').toEqual([]); await ctx.close();
   });
 });
+
+test.describe('audit follow-up: chooser action sizing and editorial consistency', () => {
+  test('chooser: the simulated enquiry button follows the shared button rule (48px or more, 4px corners) at 360, 390, 768, 1024, 1440 and 1920, with no sideways scroll', async ({ page, v }) => {
+    test.skip(v !== 'plain', 'the chooser is not part of a version; checked once');
+    for (const w of [360, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width: w, height: 900 }); await page.gotoRaw('/');
+      const btn = page.locator('form.enquiry button'); await expect(btn).toContainText('Send enquiry (simulation)');
+      const m = await btn.evaluate((e) => ({ h: e.getBoundingClientRect().height, r: getComputedStyle(e).borderRadius, over: document.documentElement.scrollWidth > innerWidth }));
+      expect(m.h, `button height at ${w}`).toBeGreaterThanOrEqual(47.5); expect(m.r).toBe('4px'); expect(m.over, `sideways scroll at ${w}`).toBe(false);
+      await expect(page.locator('form[data-simulated-enquiry]')).toBeVisible();
+    }
+  });
+  test('editorial: comparable list items read alike (capital start, parallel enquiry options, contact labels, email then phone, grown-ups)', async ({ page, v }) => {
+    await page.goto('/about');
+    for (const dd of await page.locator('dl.glance dd').all()) { const first = await dd.evaluate((e) => { const c = getComputedStyle(e, '::first-letter'); return c.textTransform; }); expect(first).toBe('uppercase'); }
+    await page.goto('/team');
+    expect(await page.locator('.profile .small a').allTextContents()).toEqual(['Contact the director', 'Contact HR and training', 'Contact office administration']);
+    await page.goto('/contact');
+    expect(await page.locator('form.enquiry select option').allTextContents()).toEqual(['General question', 'Working with us (recruitment)', 'Training and development', 'School, professional or partner enquiry', 'Childcare for my family: Clarkston After School Service', 'Childcare for my family: Wedding Crèche Scotland']);
+    const order = await page.locator('main').innerText(); expect(order.indexOf('Email:')).toBeLessThan(order.indexOf('Phone:'));
+    if (v !== 'designed') { await page.goto('/'); const home = await page.locator('[data-quick]').innerText(); expect(home.indexOf('Email:')).toBeLessThan(home.indexOf('Phone:')); }
+    await page.goto('/our-services'); expect(await page.locator('main').innerText()).toContain('grown-ups');
+  });
+  test('sister business links and heading structure are intact on every page', async ({ page }) => {
+    for (const s of ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy']) {
+      await page.goto(s || '/');
+      const foot = await page.locator('footer.site a[data-cross-site]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+      expect(foot, `sister links in the footer of ${s}`).toEqual(SERVICES.map((x) => x.href));
+      const heads = await page.locator('h1, h2, h3').evaluateAll((els) => els.map((e) => +e.tagName[1]));
+      expect(heads.filter((n) => n === 1).length).toBe(1);
+      for (let i = 1; i < heads.length; i++) expect(heads[i] - heads[i - 1], `heading levels do not skip on ${s}`).toBeLessThanOrEqual(1);
+    }
+  });
+});

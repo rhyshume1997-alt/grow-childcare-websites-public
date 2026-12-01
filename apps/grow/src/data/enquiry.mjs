@@ -18,10 +18,10 @@ export const RECIPIENTS = {
 
 // `nudge` is the short note shown under the chooser for that route.
 export const ENQUIRY_ROUTES = [
-  { key: 'general', label: 'A general question', recipient: 'office-administration', nudge: 'General questions go to our office administration team.' },
+  { key: 'general', label: 'General question', recipient: 'office-administration', nudge: 'General questions go to our office administration team.' },
   { key: 'recruitment', label: 'Working with us (recruitment)', recipient: 'hr', nudge: 'Recruitment enquiries go to HR. This form does not take CVs or application documents. Tell us a little about what you are looking for.' },
   { key: 'training', label: 'Training and development', recipient: 'hr', nudge: 'Training questions go to HR.' },
-  { key: 'professional', label: 'A school, professional or partner enquiry', recipient: 'office-administration', proposed: true, nudge: 'Enquiries from schools, childcare professionals and organisations go to our office administration team. (Recipient to be confirmed.)' },
+  { key: 'professional', label: 'School, professional or partner enquiry', recipient: 'office-administration', proposed: true, nudge: 'Enquiries from schools, childcare professionals and organisations go to our office administration team. (Recipient to be confirmed.)' },
 ];
 
 export const ROUTE_OPTIONS = [

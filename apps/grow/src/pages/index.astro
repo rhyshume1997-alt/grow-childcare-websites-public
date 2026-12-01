@@ -5,7 +5,9 @@ import { SITE_KEY } from '../site.mjs';
 import SeoHead from '@grow/seo/SeoHead.astro';
 import ContactSection from '../components/ContactSection.astro';
 import '../styles/plain.css';
+import PressFeedback from '../components/PressFeedback.astro';
 import '../styles/choose.css';
+import '../styles/ui.css';
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -35,5 +37,6 @@ import '../styles/choose.css';
       <p class="small">The words, facts and links are the same in all three. Anything not yet confirmed is marked.</p>
       <section class="choose-contact" aria-labelledby="touch-h"><ContactSection /></section>
     </main>
+    <PressFeedback />
   </body>
 </html>
