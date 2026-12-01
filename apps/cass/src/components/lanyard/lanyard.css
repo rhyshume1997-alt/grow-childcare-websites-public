@@ -169,7 +169,7 @@ a.lr-link:focus-visible, button.lr-link:focus-visible { outline: 2px solid var(-
 .lr-fade--l { left: 0; background: linear-gradient(to right, var(--color-background) 10%, transparent); }
 .lr-fade--r { right: 0; background: linear-gradient(to left, var(--color-background) 10%, transparent); }
 .lr-dots { position: relative; z-index: 10; margin-top: 0.25rem; display: flex; justify-content: center; }
-.lr-dot { display: grid; place-items: center; min-width: 1.75rem; height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; outline: none; }
+.lr-dot { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; outline: none; }
 .lr-dot::before { content: ""; display: block; height: 0.5rem; width: 0.5rem; border-radius: 999px; background: color-mix(in oklab, var(--color-foreground) 30%, transparent); }
 .lr-dot:hover::before { background: color-mix(in oklab, var(--color-foreground) 55%, transparent); }
 .lr-dot[aria-current="true"]::before { width: 1.5rem; background: var(--color-foreground); }

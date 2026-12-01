@@ -1,0 +1,473 @@
+{
+ "calls": [
+  {
+   "version": "plain",
+   "width": 360,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62.3,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 46.8,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 360,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 45.3,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 360,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 88.7,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 67.7,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 49,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "plain",
+   "width": 390,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62.3,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 46.8,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 390,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 45.3,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 390,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 88.7,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 67.7,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 49,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "plain",
+   "width": 768,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62.3,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 46.8,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 768,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 45.3,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 768,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 88.7,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 67.7,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 49,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "plain",
+   "width": 1024,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62.3,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 46.8,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 1024,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 45.3,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 1024,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 88.7,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 67.7,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 49,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "plain",
+   "width": 1440,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62.3,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 46.8,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 1440,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 45.3,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 1440,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 88.7,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 67.7,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 49,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "plain",
+   "width": 1920,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62.3,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 46.8,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 1920,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 80.9,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 62,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 45.3,
+     "h": 44
+    }
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 1920,
+   "links": [
+    {
+     "kind": "enquire",
+     "w": 88.7,
+     "h": 44
+    },
+    {
+     "kind": "email",
+     "w": 67.7,
+     "h": 44
+    },
+    {
+     "kind": "phone",
+     "w": 49,
+     "h": 44
+    }
+   ]
+  }
+ ],
+ "dots": [
+  {
+   "version": "designed",
+   "width": 360,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 360,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 390,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 390,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 768,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 768,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 1024,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "mix",
+   "width": 1024,
+   "count": 6,
+   "sizes": [
+    "44x44"
+   ]
+  },
+  {
+   "version": "designed",
+   "width": 1440,
+   "count": 0,
+   "note": "rail layout (no dots)"
+  },
+  {
+   "version": "mix",
+   "width": 1440,
+   "count": 0,
+   "note": "rail layout (no dots)"
+  },
+  {
+   "version": "designed",
+   "width": 1920,
+   "count": 0,
+   "note": "rail layout (no dots)"
+  },
+  {
+   "version": "mix",
+   "width": 1920,
+   "count": 0,
+   "note": "rail layout (no dots)"
+  }
+ ],
+ "failures": []
+}

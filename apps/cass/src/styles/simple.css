@@ -21,6 +21,7 @@ body.s-mix {
   --soft: #dde3cb; --paper: #fbf9f4; --accent: #263f35; --accent-ink: #fbf9f4; --accent-2: #345246;
   --mark-ink: #8a4a37; --mark-bg: #f2ddd3; --mark-line: #c9a090; --dot: #b87560;
   --head: "Fraunces", Georgia, "Times New Roman", serif; --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --display: var(--head); /* the lanyard badges read --display (as in the Designed version); without it Mix showed their names in the system serif */
   --radius: 0.25rem; --wrap: 60rem;
   --header-bg: #263f35; --header-ink: #f5f1e7; --footer-bg: #1b2d25; --footer-ink: #f5f1e7;
 }
