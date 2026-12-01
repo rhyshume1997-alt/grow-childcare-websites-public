@@ -172,3 +172,9 @@ html[data-theme="plain"] { --ui-accent-press: #081b2e; --ui-quiet-press: #dfe6ee
    are the review-view radios, whose label rows are already 44px tall. The one short row was the prototype-only
    "make the next send fail" checkbox (26px). Its label row is now 44px; the control itself looks the same. */
 .proto-control { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--ui-tap); cursor: pointer; }
+
+/* ---------- W-05 (approved 1 Dec): the "On this page" rows ----------
+   Each row's link is a full-width 44px target (the existing tap token) instead of a 22 to 27px line of text, so the
+   row pitch is the target itself and the old 0.3rem gap between rows goes. Text, numbering and alignment are unchanged. */
+.s-contents li { margin-bottom: 0; }
+.s-contents li a { display: flex; align-items: center; min-height: var(--ui-tap); }

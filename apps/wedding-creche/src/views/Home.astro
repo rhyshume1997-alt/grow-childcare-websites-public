@@ -42,7 +42,7 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
     <div class="s-prose">
       <h2 class="s-h2" id="what-title">Bring the children. Leave the planning to us.</h2>
       {INTRO.map((p) => <p><Rich parts={p} version={version} /></p>)}
-      <p><a href={link('/our-childcare')}>How our wedding childcare works</a></p>
+      <p><a class="text-link" href={link('/our-childcare')}>How our wedding childcare works</a></p>
     </div>
     <div class="s-panel">
       <h3>On the day</h3>
@@ -127,7 +127,7 @@ const h2 = mix ? 's-h2 s-script' : 's-h2';
     <div class="s-faqs">
       {FAQ_HOME.map((f) => <div class="s-faq"><h3>{f.q}</h3><p data-verify={f.verify}><Rich parts={f.a} version={version} /></p></div>)}
     </div>
-    <p><a href={link('/our-childcare#questions')}>More questions about our childcare</a></p>
+    <p><a class="text-link" href={link('/our-childcare#questions')}>More questions about our childcare</a></p>
   </div>
 </section>
 

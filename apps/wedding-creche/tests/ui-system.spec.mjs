@@ -203,3 +203,23 @@ test('W-01 (approved 1 Dec): the Mix place card shows it is a link before any ho
   const ring = await card.evaluate((e) => ({ fv: e.matches(':focus-visible'), style: getComputedStyle(e).outlineStyle, width: parseFloat(getComputedStyle(e).outlineWidth) }));
   expect(ring.fv).toBe(true); expect(ring.style).toBe('solid'); expect(ring.width).toBeGreaterThanOrEqual(2);
 });
+
+test.describe('W-05 (approved 1 Dec): standalone links and the "On this page" rows are 44px targets', () => {
+  for (const v of ['plain', 'mix']) {
+    test(`${v}: "How our wedding childcare works" and "More questions" use the standalone link style; every contents row is 44px`, async ({ page }) => {
+      await page.goto(`/${v}`);
+      for (const name of ['How our wedding childcare works', 'More questions about our childcare']) {
+        const a = page.getByRole('link', { name });
+        await expect(a).toHaveClass(/\btext-link\b/);
+        expect((await a.boundingBox()).height, name).toBeGreaterThanOrEqual(43.5);
+        expect(await a.evaluate((e) => getComputedStyle(e, '::after').content)).toContain('→');
+      }
+      await page.goto(`/${v}/our-childcare`);
+      const rows = await page.locator('.s-contents li a').evaluateAll((as) => as.map((a) => ({ h: a.getBoundingClientRect().height, x: a.getBoundingClientRect().left })));
+      expect(rows).toHaveLength(8);
+      for (const r of rows) expect(r.h).toBeGreaterThanOrEqual(43.5);
+      // the text still starts at the same edge in each column (alignment preserved)
+      expect(new Set(rows.map((r) => Math.round(r.x))).size).toBeLessThanOrEqual(2);
+    });
+  }
+});
