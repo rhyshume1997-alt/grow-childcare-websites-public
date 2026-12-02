@@ -7,6 +7,9 @@ import CassFact from '../components/CassFact.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import { routingForClient, ROUTE_OPTIONS } from '../lib/cass';
 import { VERSIONS, VERSION_LABELS, VERSION_BLURBS } from '../lib/versions';
+// The same private build setting as the enquiry section on the version pages: without it the form is a simulation.
+const live = process.env.CASS_ENQUIRY_LIVE === '1';
+const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
 ---
 <Simple
   path="/"
@@ -40,10 +43,10 @@ import { VERSIONS, VERSION_LABELS, VERSION_BLURBS } from '../lib/versions';
       <div class="enquire-intro">
         <h2 id="enquire-h">Get in touch</h2>
         <p>Pick your service from the list and send us a message. The team will get back to you in person.</p>
-        <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>
+        {!live && <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>}
       </div>
       <div class="enquire-form">
-        <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} />
+        <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} live={live} ack={ack} />
       </div>
     </div>
   </section>

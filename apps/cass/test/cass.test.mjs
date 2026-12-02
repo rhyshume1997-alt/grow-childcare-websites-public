@@ -471,11 +471,14 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   try {
     const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_ENQUIRY_LIVE: '1' }, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stdout + r.stderr);
-    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'designed.html']) {
+    assert.match(read(path.join(outDir, 'index.html')), /data-live-enquiry/, 'the chooser page form is live too');
+    assert.doesNotMatch(read(path.join(outDir, 'index.html')), /simulated for now|data-simulated-enquiry/, 'and carries no simulation hint');
+    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'plain.html', 'mix.html', 'designed.html']) {
       const html = read(path.join(outDir, f));
       assert.match(html, /data-live-enquiry/, `${f}: live form`);
       assert.doesNotMatch(html, /data-simulated-enquiry/, `${f}: not the simulation`);
       assert.doesNotMatch(html, /This form is a simulation/, `${f}: no simulation note`);
+      assert.doesNotMatch(html, /simulated for now|Nothing is sent until/, `${f}: no stale "simulated for now" hint`);
     }
     const js = fs.readdirSync(path.join(outDir, '_astro')).filter((x) => x.endsWith('.js')).map((x) => read(path.join(outDir, '_astro', x))).join('\n');
     assert.match(js, /\/api\/enquiry/, 'the form posts to the handler');
@@ -502,3 +505,10 @@ test('parent comments: the four approved comments are in, anonymous, with no ini
   }
 });
 
+test('the default build is still a simulation: the form and the "simulated for now" hint are there on the chooser and all three versions', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of ['index.html', 'plain.html', 'designed.html', 'mix.html', 'plain/contact-us.html']) {
+    const html = read(path.join(dist, f));
+    assert.match(html, /data-simulated-enquiry/, `${f}: simulated form`);
+    assert.match(html, /Enquiries are simulated for now/, `${f}: the hint stays while it is a simulation`);
+  }
+});

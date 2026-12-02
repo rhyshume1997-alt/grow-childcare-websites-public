@@ -14,7 +14,7 @@ const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
     <div class="enquire-intro">
       <h2 id="enquire-h">Enquire about a place</h2>
       <p>Pick your service from the list and send us a message. The team will get back to you in person.</p>
-      <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>
+      {!live && <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>}
       <ul class="plain routes kinds" data-enquiry-kinds>
         <li><span class="route-label">A general question</span> <a class="in-text" href={L("/contact-us?service=cass-general#enquire")} data-service-link data-route="cass-general">General enquiries</a></li>
         <li><span class="route-label">A place at one service</span> <a class="in-text" href={L("/#services")}>Choose your service</a> and use its Enquire button, or pick it in the form.</li>
