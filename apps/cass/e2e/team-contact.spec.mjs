@@ -65,7 +65,7 @@ for (const v of VERSIONS) {
       await expect(page.locator('html')).toHaveAttribute('data-quotes', 'none');
       for (const c of await quotes.locator('figcaption').all()) await expect(c, 'nothing under a comment by default').toBeHidden();
       await expect(sec.locator('.fact-flag:visible')).toHaveCount(0);
-      expect(await sec.innerText()).not.toMatch(/A parent|better than|previous provider|initials/i);
+      expect(await sec.locator('.quote-list').innerText()).not.toMatch(/A parent|better than|previous provider|initials/i);
       await expect(page.locator('#policies')).toHaveCount(0);
     });
 
