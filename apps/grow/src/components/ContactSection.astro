@@ -24,5 +24,5 @@ const nudges = Object.fromEntries(Object.entries(NUDGES).map(([k, n]: [string, a
       <p class="small">Phone: <ContactLink path="grow.phone" kind="tel" /></p>
     </div>
   </div>
-  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={nudges} action={L('/enquiry-simulated')} live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} linkOutRoutes={linkOut} />
+  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={nudges} action={L('/enquiry-simulated')} live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} linkOutRoutes={linkOut} turnstileKey={enquiry.siteKey} />
 </div>

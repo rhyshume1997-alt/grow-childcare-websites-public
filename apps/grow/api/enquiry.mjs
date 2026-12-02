@@ -7,6 +7,10 @@
 //   GROW_ENQUIRY_ROUTES_JSON  where each route goes, one line of JSON, every route optional: {"general":"...","recruitment":"...","training":"...","professional":"..."}
 //                             A route with no mailbox set takes no messages (the form says so): nothing is ever sent to a different route by guesswork.
 //   GROW_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
+//   GROW_TURNSTILE_SECRET_KEY optional (a secret). When set, every post must carry a valid Cloudflare Turnstile token (field "cf-turnstile-response"), checked with
+//                             Cloudflare BEFORE any email is sent. Fails closed: a missing or invalid token, or Cloudflare not answering, is a 403 and nothing is sent.
+//                             When it is not set there is no check, so dev builds and the simulation work with no keys. (The matching public site key,
+//                             GROW_TURNSTILE_SITE_KEY, is read at BUILD by the page, never by this function.) No token, IP address or Cloudflare answer is stored or logged.
 //   GROW_ENQUIRY_ACK          optional, "1" to also send the sender a short "we have it" email. OFF by default: anyone can post any email address to this
 //                             function, so an automatic email to that address could be misused to send text to strangers from the sending domain.
 //
@@ -47,7 +51,7 @@ export function readSettings(env = process.env) {
     if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
   const origins = String(env.GROW_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.GROW_ENQUIRY_FROM, routes, origins, ack: env.GROW_ENQUIRY_ACK === '1' };
+  return { live: true, key: env.RESEND_API_KEY, from: env.GROW_ENQUIRY_FROM, routes, origins, ack: env.GROW_ENQUIRY_ACK === '1', turnstileSecret: env.GROW_TURNSTILE_SECRET_KEY || null };
 }
 
 export function validate(input) {
@@ -84,6 +88,24 @@ async function resendSend(settings, payload, idem, fetchImpl) {
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`resend_${res.status}`);
+}
+
+// Cloudflare Turnstile server check. Fail closed: anything other than a clear "success: true" is a refusal. No remoteip is sent, nothing is logged.
+export async function turnstileOk(secret, token, fetchImpl) {
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048) return false;
+  try {
+    const res = await fetchImpl('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: token }).toString(),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return false;
+    const json = await res.json();
+    return json?.success === true;
+  } catch {
+    return false;
+  }
 }
 
 export function buildEmails(settings, route, input) {
@@ -145,6 +167,9 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
 
   const ip = String(req.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown';
   if (limited(ip, now)) return reply(res, 429, { ok: false, reason: 'slow_down' });
+
+  // Cloudflare Turnstile, when its secret is set: checked after the cheap checks and the rate limit, and BEFORE any email. Fails closed.
+  if (settings.turnstileSecret && !(await turnstileOk(settings.turnstileSecret, input['cf-turnstile-response'], fetchImpl))) return reply(res, 403, { ok: false, reason: 'captcha' });
 
   // Own-key lookup only ("constructor", "__proto__" and the like are not routes). An unknown route is treated as general; a route
   // with no mailbox set takes no messages, and nothing is redirected to another route by guesswork.

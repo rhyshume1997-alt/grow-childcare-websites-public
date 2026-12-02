@@ -115,3 +115,6 @@ dl.glance dd::first-letter { text-transform: uppercase; }
 .team-photo-note { max-width: 46ch; }
 .team-contact { margin-top: var(--ui-gap); }
 .team-contact a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* ---- Cloudflare Turnstile (live builds with a site key only): reserve its height so the page does not jump when it loads ---- */
+.turnstile { min-height: 65px; max-width: 300px; }

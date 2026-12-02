@@ -1362,8 +1362,10 @@ test.describe('live enquiry emails through Resend: built, tested with a fake Res
   test('no mailbox, key or sender is in the repository: the route data holds labels only', () => {
     const dir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..');
     for (const f of ['src/data/enquiry.mjs', 'api/enquiry.mjs', 'vercel.json']) expect(fs.readFileSync(nodePath.join(dir, f), 'utf8'), f).not.toMatch(/[\w.+-]+@(?!example\.)[\w-]+\.(co\.uk|com|org)\b/);
-    expect(liveBuildConfig({ live: undefined, ack: '1', routes: '{"general":"a@example.test"}' })).toEqual({ live: false, ack: false, routes: [] });
-    expect(liveBuildConfig({ live: '1', ack: '1', routes: '{"general":"a@example.test","cass":"x@example.test","constructor":"y"}' })).toEqual({ live: true, ack: true, routes: ['general'] });
+    expect(liveBuildConfig({ live: undefined, ack: '1', routes: '{"general":"a@example.test"}' })).toEqual({ live: false, ack: false, routes: [], siteKey: null });
+    expect(liveBuildConfig({ live: '1', ack: '1', routes: '{"general":"a@example.test","cass":"x@example.test","constructor":"y"}' })).toEqual({ live: true, ack: true, routes: ['general'], siteKey: null });
+    expect(liveBuildConfig({ live: '1', ack: '', routes: '{}', siteKey: '1x00000000000000000000AA' }).siteKey, 'the public site key is read at build, only in a live build').toBe('1x00000000000000000000AA');
+    expect(liveBuildConfig({ live: undefined, ack: '', routes: '', siteKey: '1x00000000000000000000AA' }).siteKey).toBeNull(); expect(liveBuildConfig({ live: '1', ack: '', routes: '{}', siteKey: 'bad key!' }).siteKey).toBeNull();
   });
   test('a build with the live setting shows the live form (no simulation wording, no addresses or key in the page); the default build stays a simulation', async ({}, info) => {
     test.skip(info.project.name !== 'plain-desktop', 'one build is enough');
@@ -1397,6 +1399,97 @@ test.describe('live enquiry emails through Resend: built, tested with a fake Res
       await form.getByLabel(/what is your enquiry about/i).selectOption('cass'); await send.click(); await expect(form.locator('[data-enquiry-result]')).toContainText('takes its own enquiries'); expect(posts.length, 'a link-out route posts nothing').toBe(before);
       await form.getByLabel(/what is your enquiry about/i).selectOption('wedding'); await send.click(); await expect(form.locator('[data-enquiry-result]')).toContainText('takes its own enquiries'); expect(posts.length).toBe(before);
       await ctx.close();
+    } finally { srv.kill(); fs.rmSync(out, { recursive: true, force: true }); }
+  });
+});
+
+
+test.describe('Cloudflare Turnstile on the enquiry function and form (tested with the published test keys and a mocked fetch: no live calls)', () => {
+  const SITE = '1x00000000000000000000AA', PASS_SECRET = '1x0000000000000000000000000000000AA', FAIL_SECRET = '2x0000000000000000000000000000000AA';
+  const ROUTES = { general: 'general@example.test', recruitment: 'recruit@example.test' };
+  const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), GROW_TURNSTILE_SECRET_KEY: PASS_SECRET };
+  const body = { name: 'Test Person', email: 'sender@example.test', route: 'recruitment', message: 'Hello', 'cf-turnstile-response': 'tok-123' };
+  function call(input, { env = ENV, siteverify, ip = '1.2.3.4' } = {}) {
+    const calls = [];
+    const fake = async (url, init) => {
+      calls.push({ url, init });
+      if (String(url).includes('challenges.cloudflare.com')) return siteverify ? siteverify(url, init) : { ok: true, status: 200, json: async () => ({ success: String(init.body).includes(`secret=${PASS_SECRET}`) }) };
+      return { ok: true, status: 200 };
+    };
+    const out = { status: 0, json: null };
+    const req = { method: 'POST', headers: { origin: 'https://site.example.test', host: 'site.example.test', 'content-type': 'application/json', 'x-forwarded-for': ip }, body: input };
+    const res = { setHeader: () => {}, set statusCode(v) { out.status = v; }, end: (t) => { out.json = JSON.parse(t); } };
+    return enquiryHandle(req, res, { env, fetchImpl: fake, now: 1_000_000 }).then(() => ({ ...out, calls, verify: calls.filter((c) => String(c.url).includes('challenges')), mail: calls.filter((c) => String(c.url).includes('resend')) }));
+  }
+  test('a good token passes: Cloudflare is asked first (form-encoded secret and response, no remoteip, short timeout), then the email goes', async () => {
+    const r = await call(body);
+    expect(r.status).toBe(200); expect(r.verify.length).toBe(1); expect(r.mail.length).toBe(1);
+    expect(r.calls[0].url).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify'); expect(r.calls[1].url).toBe('https://api.resend.com/emails'); // before any email
+    const v = r.verify[0].init; expect(v.method).toBe('POST'); expect(v.headers['Content-Type']).toBe('application/x-www-form-urlencoded');
+    const form = new URLSearchParams(v.body); expect([...form.keys()].sort()).toEqual(['response', 'secret']); expect(form.get('response')).toBe('tok-123'); expect(form.get('secret')).toBe(PASS_SECRET); expect(v.signal).toBeTruthy();
+    expect(JSON.stringify(JSON.parse(r.mail[0].init.body))).not.toMatch(/tok-123|cf-turnstile|1\.2\.3\.4/); // the token and the address never reach the email
+  });
+  test('a failing token, a missing token, an empty or huge token: 403, and no email is sent', async () => {
+    const bad = await call(body, { env: { ...ENV, GROW_TURNSTILE_SECRET_KEY: FAIL_SECRET } }); expect(bad.status).toBe(403); expect(bad.json).toEqual({ ok: false, reason: 'captcha' }); expect(bad.mail.length).toBe(0); expect(bad.verify.length).toBe(1);
+    for (const token of [undefined, '', 'x'.repeat(3000), 123, null]) { const r = await call({ ...body, 'cf-turnstile-response': token }, { ip: `2.0.0.${String(token).length}` }); expect(r.status, String(token).slice(0, 8)).toBe(403); expect(r.mail.length).toBe(0); expect(r.verify.length, 'no call to Cloudflare for a missing token').toBe(0); }
+  });
+  test('Cloudflare down, slow, or answering oddly fails closed (403, nothing sent)', async () => {
+    for (const [name, siteverify] of [['throws', async () => { throw new Error('network'); }], ['http 500', async () => ({ ok: false, status: 500, json: async () => ({ success: true }) })], ['bad json', async () => ({ ok: true, status: 200, json: async () => { throw new Error('bad'); } })], ['success as text', async () => ({ ok: true, status: 200, json: async () => ({ success: 'true' }) })], ['empty', async () => ({ ok: true, status: 200, json: async () => ({}) })]]) {
+      const r = await call(body, { siteverify, ip: `3.0.0.${name.length}` }); expect(r.status, name).toBe(403); expect(r.json.reason).toBe('captcha'); expect(r.mail.length, name).toBe(0);
+    }
+  });
+  test('with no secret there is no check (dev builds and previews without keys still work); the honeypot, validation and link-outs come before the check and never call Cloudflare', async () => {
+    const env = { ...ENV }; delete env.GROW_TURNSTILE_SECRET_KEY;
+    const none = await call({ ...body, 'cf-turnstile-response': undefined }, { env, ip: '4.0.0.1' }); expect(none.status).toBe(200); expect(none.verify.length).toBe(0); expect(none.mail.length).toBe(1);
+    const bot = await call({ ...body, company_website: 'spam' }, { ip: '4.0.0.2' }); expect(bot.status).toBe(200); expect(bot.verify.length).toBe(0); expect(bot.mail.length).toBe(0);
+    const invalid = await call({ ...body, email: 'nope' }, { ip: '4.0.0.3' }); expect(invalid.status).toBe(422); expect(invalid.verify.length, 'a form mistake does not use up the single-use token').toBe(0);
+    const link = await call({ ...body, route: 'cass' }, { ip: '4.0.0.4' }); expect(link.json.reason).toBe('link_out'); expect(link.verify.length).toBe(0);
+  });
+  test('no token, address or Cloudflare answer is logged or stored', async () => {
+    const logged = []; const orig = { log: console.log, info: console.info, warn: console.warn, error: console.error }; for (const k of Object.keys(orig)) console[k] = (...a) => logged.push(a.join(' '));
+    try { await call(body, { ip: '5.0.0.1' }); await call(body, { ip: '5.0.0.2', siteverify: async () => { throw new Error('tok-123 secret'); } }); } finally { Object.assign(console, orig); }
+    expect(logged.join(' ')).not.toMatch(/tok-123|5\.0\.0|siteverify|success/);
+    const src = fs.readFileSync(nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '../api/enquiry.mjs'), 'utf8'); expect(src).not.toMatch(/['"]remoteip|remoteip\s*[:=]|console\./);
+  });
+  test('a build with the public site key shows the widget container only in a live build; the secret key never reaches the page; no Cloudflare script is in the default build', async ({}, info) => {
+    test.skip(info.project.name !== 'plain-desktop', 'one build is enough');
+    const appDir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..'); const dist = nodePath.join(appDir, 'dist');
+    expect(fs.readFileSync(nodePath.join(dist, 'plain/contact.html'), 'utf8')).not.toMatch(/data-turnstile|challenges\.cloudflare\.com/);
+    const build = (env) => { const out = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'grow-ts-')); const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...env }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0); return out; };
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]);
+    const noKey = build(ENV); delete process.env.X; expect(fs.readFileSync(nodePath.join(noKey, 'plain/contact.html'), 'utf8'), 'live build without a site key: no widget').not.toContain('data-turnstile');
+    const simulated = build({ GROW_TURNSTILE_SITE_KEY: SITE, GROW_TURNSTILE_SECRET_KEY: PASS_SECRET }); expect(fs.readFileSync(nodePath.join(simulated, 'plain/contact.html'), 'utf8'), 'a simulation never loads a third party script').not.toContain('data-turnstile');
+    const live = build({ ...ENV, GROW_TURNSTILE_SITE_KEY: SITE }); const html = fs.readFileSync(nodePath.join(live, 'plain/contact.html'), 'utf8'); expect(html).toContain('data-turnstile');
+    for (const dir of [noKey, simulated, live]) { for (const f of walk(dir).filter((x) => /\.(html|js|css|json|xml|txt)$/.test(x))) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/1x0000000000000000000000000000000AA|2x0000000000000000000000000000000AA|test-key/); fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+  test('the form in a live build with a site key: only the Cloudflare script, token sent as cf-turnstile-response, widget reset after every attempt, plain messages when the check is missing, blocked or refused', async ({ browser }, info) => {
+    test.skip(info.project.name !== 'plain-desktop', 'one build is enough');
+    const appDir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..'); const repo = nodePath.resolve(appDir, '../..');
+    const out = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'grow-ts-')); const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...ENV, GROW_TURNSTILE_SITE_KEY: SITE }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0);
+    const srv = spawn('node', ['packages/testing/scripts/static-server.mjs', out, '4362'], { cwd: repo, stdio: 'ignore' }); await new Promise((res) => setTimeout(res, 900));
+    // The Cloudflare script is replaced with a stand-in: nothing here reaches the network.
+    const STUB = (auto) => `window.__ts = { renders: 0, resets: 0, key: null }; window.turnstile = { render(el, o) { window.__ts.renders++; window.__ts.key = o.sitekey; window.__ts.o = o; ${auto ? "setTimeout(() => o.callback('tok-' + window.__ts.renders), 30);" : ''} return 'w1'; }, reset() { window.__ts.resets++; ${auto ? "setTimeout(() => window.__ts.o.callback('tok-r' + window.__ts.resets), 30);" : ''} } };`;
+    try {
+      const open = async (script) => { const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4362' }); const page = await ctx.newPage(); const external = []; page.on('request', (q) => { if (!q.url().startsWith('http://127.0.0.1')) external.push(q.url()); });
+        await page.route('**/turnstile/v0/api.js*', (route) => (script === null ? route.abort() : route.fulfill({ status: 200, contentType: 'application/javascript', body: STUB(script) })));
+        const posts = []; let reply = { status: 200, body: { ok: true, label: 'Recruitment', acknowledged: false } }; await page.route('**/api/enquiry', (route) => { posts.push(route.request().postDataJSON()); route.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }); });
+        await page.goto('/plain/contact'); const form = page.locator('form[data-live-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+        return { ctx, page, form, posts, external, setReply: (x) => { reply = x; } }; };
+      const fill = async (form) => { await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('sender@example.test'); await form.getByLabel(/what is your enquiry about/i).selectOption('recruitment'); };
+      // 1. the check works: token sent, widget reset after success and after failure
+      let t = await open(true); await expect(t.form.locator('[data-turnstile]')).toHaveCount(1); await expect.poll(() => t.page.evaluate(() => window.__ts?.renders)).toBe(1);
+      expect(await t.page.evaluate(() => window.__ts.key)).toBe(SITE); expect(t.external, 'only the Cloudflare api.js is requested').toEqual(['https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit']);
+      await expect.poll(() => t.page.evaluate(() => Boolean(window.__ts.o))).toBe(true); await t.page.waitForTimeout(80); await fill(t.form);
+      await t.form.getByRole('button', { name: 'Send enquiry' }).click(); await expect(t.form.locator('[data-enquiry-result]')).toContainText('Thank you'); expect(t.posts[0]['cf-turnstile-response']).toBe('tok-1'); expect(await t.page.evaluate(() => window.__ts.resets), 'reset after success').toBe(1);
+      await t.page.waitForTimeout(80); t.setReply({ status: 403, body: { ok: false, reason: 'captcha' } }); await fill(t.form); await t.form.getByRole('button', { name: 'Send enquiry' }).click();
+      await expect(t.form.locator('[data-enquiry-error]')).toContainText('security check did not pass'); expect(t.posts[1]['cf-turnstile-response']).toBe('tok-r1'); expect(await t.page.evaluate(() => window.__ts.resets), 'reset after a refusal').toBe(2);
+      t.setReply({ status: 502, body: { ok: false, reason: 'send_failed' } }); await t.page.waitForTimeout(80); await t.form.getByRole('button', { name: 'Send enquiry' }).click(); await expect(t.form.locator('[data-enquiry-error]')).toContainText('was not sent'); expect(await t.page.evaluate(() => window.__ts.resets), 'reset after a failed send').toBe(3);
+      await t.ctx.close();
+      // 2. the check has not been completed: nothing is posted, plain message
+      t = await open(false); await expect.poll(() => t.page.evaluate(() => window.__ts?.renders)).toBe(1); await fill(t.form); await t.form.getByRole('button', { name: 'Send enquiry' }).click();
+      await expect(t.form.locator('[data-enquiry-error]')).toContainText('complete the security check'); expect(t.posts.length).toBe(0); await t.ctx.close();
+      // 3. The Cloudflare script is blocked: plain message, nothing posted
+      t = await open(null); await fill(t.form); await t.form.getByRole('button', { name: 'Send enquiry' }).click(); await expect(t.form.locator('[data-enquiry-error]')).toContainText('could not load'); expect(t.posts.length).toBe(0); await t.ctx.close();
     } finally { srv.kill(); fs.rmSync(out, { recursive: true, force: true }); }
   });
 });

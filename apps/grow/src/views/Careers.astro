@@ -60,7 +60,7 @@ const E = (k: string) => L(enquiryHref(k));
         <p>If you would like us to keep you in mind, tell us who you are and what you are interested in. Your message goes to HR. <span class="draft">Draft</span></p>
         <p class="small">This is a simulation for now: nothing is sent or saved.</p>
       </div>
-      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} />
+      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} turnstileKey={enquiry.siteKey} />
     </div>
   </section>
 

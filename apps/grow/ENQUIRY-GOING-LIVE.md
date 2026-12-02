@@ -23,9 +23,21 @@ Every route is optional. A route with no mailbox set takes no messages: the form
 | `GROW_ENQUIRY_ROUTES_JSON` | One line: `{"general":"<address>","recruitment":"<address>","training":"<address>","professional":"<address>"}`. Leave out any route that has no mailbox yet. Keys other than those four are refused |
 | `GROW_ENQUIRY_LIVE` | `1`. Read twice: at **build** (it changes the form from "Send enquiry (simulation)" to "Send enquiry", and tells the page which routes have a mailbox: names only, never addresses) and by the function. Set it last |
 | `GROW_ENQUIRY_ACK` | Optional, **off** by default. `1` also sends the sender one short "we have it" email (never containing the name or message). Anyone can post any address to the function, so an automatic email could be misused to send text to strangers from your domain. Leave it off unless the team wants it |
+| `GROW_TURNSTILE_SITE_KEY` | Optional. The Cloudflare Turnstile **site key** (public). Read at **build**: the Managed widget appears in the enquiry forms only in a live build that has it, and only Cloudflare's own script is loaded (`https://challenges.cloudflare.com/turnstile/v0/api.js`, explicit render, no npm package) |
+| `GROW_TURNSTILE_SECRET_KEY` | Optional. The Turnstile **secret key** (a secret). Read at **runtime** by the function only, never at build. When set, every post needs a valid token (`cf-turnstile-response`), checked with Cloudflare **before** any email is sent. It fails closed: a missing or invalid token, or Cloudflare not answering, is a 403 and nothing is sent. Set both or neither: the secret without the site key makes every message fail the check, the site key without the secret shows a widget that is not checked |
 | `GROW_ENQUIRY_ORIGINS` | Optional: extra site addresses allowed to post, comma separated. The site's own address always works |
 
 Then redeploy. A wrong or missing setting makes the function answer "not live" and send nothing; the form tells the visitor the message was not sent.
+
+## Cloudflare Turnstile (spam check)
+- The form shows the widget, sends its token as `cf-turnstile-response`, and resets the widget after every attempt (a token works once and expires after five minutes). If the check has not been completed, is refused, or Cloudflare's script is blocked, the form says so in plain words and nothing is sent. The widget is keyboard usable (it is Cloudflare's own).
+- The function checks the token with Cloudflare's siteverify (form-encoded secret and response, no visitor address, a short timeout) after the cheap checks and the rate limit, before any email. The honeypot stays. No token, address or Cloudflare answer is stored or logged.
+- A simulated page never loads Cloudflare's script.
+- There is no Content Security Policy in this project today. If one is added, allow `challenges.cloudflare.com` in `script-src` and `frame-src` only.
+- Tests use Cloudflare's published **test** keys and a mocked fetch only (site key `1x00000000000000000000AA`, secrets `1x…AA` passes and `2x…AA` fails). Those are for local tests: never set them in Vercel.
+
+## Every Vercel setting name the Grow function needs
+`RESEND_API_KEY`, `GROW_ENQUIRY_FROM`, `GROW_ENQUIRY_ROUTES_JSON`, `GROW_ENQUIRY_LIVE`; optional: `GROW_TURNSTILE_SITE_KEY`, `GROW_TURNSTILE_SECRET_KEY`, `GROW_ENQUIRY_ACK`, `GROW_ENQUIRY_ORIGINS`. The routes value is one line of JSON with the route names `general`, `recruitment`, `training` and `professional` (each optional); the addresses are typed into Vercel only, never into the repository.
 
 ## Before it can send to real people (not something the builder can do)
 1. **Verify the sending domain in Resend** (SPF, DKIM and, we recommend, DMARC). Whoever controls that domain's DNS adds the records. The builder has not changed and will not change any DNS.
@@ -36,4 +48,4 @@ Then redeploy. A wrong or missing setting makes the function answer "not live" a
 6. Send a test to yourself first: put your own address in every route in `GROW_ENQUIRY_ROUTES_JSON`.
 
 ## What the tests cover (fake Resend, nothing is sent)
-Off unless every setting is present; own-key route lookup; optional routes; links out refused; no automatic reply unless asked and never containing the name or message; sensitive fields refused; bots see success and nothing is sent; same-site, size and rate limits; Resend failures reported as not sent; no header injection; nothing logged or stored; no address, key or sender in the repository; a live build shows the live form and the default build stays a simulation; the form states in a browser against a mocked handler.
+Off unless every setting is present; Turnstile passes, fails, missing token, no secret and Cloudflare down (mocked); the widget and its messages in a browser (Cloudflare's script stubbed); own-key route lookup; optional routes; links out refused; no automatic reply unless asked and never containing the name or message; sensitive fields refused; bots see success and nothing is sent; same-site, size and rate limits; Resend failures reported as not sent; no header injection; nothing logged or stored; no address, key or sender in the repository; a live build shows the live form and the default build stays a simulation; the form states in a browser against a mocked handler.

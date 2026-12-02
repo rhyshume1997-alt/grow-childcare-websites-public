@@ -17,11 +17,13 @@ export const RECIPIENTS = {
 
 // Live emails, decided when the site is BUILT (private build settings, never in the repository). The page needs to know only whether live
 // emails are on, whether the sender gets a "we have it" email, and which routes have a mailbox set. Never the addresses themselves.
-export function liveBuildConfig(vars = { live: env('GROW_ENQUIRY_LIVE'), ack: env('GROW_ENQUIRY_ACK'), routes: env('GROW_ENQUIRY_ROUTES_JSON') }) {
+export function liveBuildConfig(vars = { live: env('GROW_ENQUIRY_LIVE'), ack: env('GROW_ENQUIRY_ACK'), routes: env('GROW_ENQUIRY_ROUTES_JSON'), siteKey: env('GROW_TURNSTILE_SITE_KEY') }) {
   const live = vars.live === '1';
   let routes = [];
   if (live) { try { const j = JSON.parse(vars.routes ?? ''); if (j && typeof j === 'object' && !Array.isArray(j)) routes = Object.keys(j).filter((k) => Object.hasOwn(j, k) && ['general', 'recruitment', 'training', 'professional'].includes(k)); } catch { routes = []; } }
-  return { live, ack: live && vars.ack === '1', routes };
+  // The Turnstile SITE key is public and is read here at build; the secret key is never read at build, only by api/enquiry.mjs. The widget exists only in a live build.
+  const siteKey = live && /^[0-9A-Za-z_-]{10,80}$/.test(String(vars.siteKey ?? '')) ? String(vars.siteKey) : null;
+  return { live, ack: live && vars.ack === '1', routes, siteKey };
 }
 
 // `nudge` is the short note shown under the chooser for that route.
