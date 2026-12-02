@@ -496,7 +496,7 @@ test('parent comments: the four approved comments are in, anonymous, with no ini
     assert.deepEqual(Object.keys(q).sort(), ['approvedBy', 'text']);
     assert.ok(q.approvedBy.length > 5);
     assert.doesNotMatch(q.text, /\b[A-Z]\s*&\s*[A-Z]\b|^[A-Z]\s[a-z]|\b\d{4}\b|[★⭐]|out of 5/, 'no child initials, year or rating');
-    assert.doesNotMatch(q.approvedBy, /Manson/, 'no surname in the public repository');
+    assert.match(q.approvedBy, /^[A-Z][a-z]+ \(CASS\), by email, \d{1,2} [A-Z][a-z]+ \d{4}$/, 'the approver is a first name only, with how and when, so no surname is in the public repository');
   }
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
