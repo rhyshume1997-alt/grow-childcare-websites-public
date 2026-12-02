@@ -17,5 +17,7 @@ export function enquiryProps() {
   const services: [string, string][] = [STARTER, ...OPTIONS].map((i) => [i.id, i.name]);
   const live = process.env.WEDDING_ENQUIRY_LIVE === '1';
   const ack = live && process.env.WEDDING_ENQUIRY_ACK === '1';
-  return { table, bookingTerms, services, live, ack };
+  // Public by design (it is in the page). Only a live form uses it: a simulation never posts, so it loads nothing from Cloudflare.
+  const turnstileSiteKey = live ? (process.env.WEDDING_TURNSTILE_SITE_KEY ?? '').trim() : '';
+  return { table, bookingTerms, services, live, ack, turnstileSiteKey };
 }

@@ -11,6 +11,9 @@
 //   WEDDING_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
 //   WEDDING_ENQUIRY_ACK          optional, "1" to also send the enquirer a short "we have it" email. OFF by default: anyone can post any email
 //                                address to this function, so an automatic email to that address could be misused to send text to strangers.
+//   WEDDING_TURNSTILE_SECRET_KEY optional, the Cloudflare Turnstile secret (a secret). When it is set, every enquiry must carry a Turnstile token
+//                                (cf-turnstile-response) that Cloudflare confirms, checked before any email is sent. Missing, invalid, or
+//                                Cloudflare unreachable: refused (fail closed). Its partner WEDDING_TURNSTILE_SITE_KEY is read at build by the form.
 //
 // What it does: checks the enquiry, works out the route itself (the same rule as routeFor() in src/data/recipients.ts: anything about a
 // particular wedding or event goes to Lesley, general questions to the office), then sends one plain text email through Resend to that
@@ -32,6 +35,8 @@ export const ROUTE_LABELS = { [DIRECTOR_ROUTE]: 'Lesley (wedding and event booki
 const SENSITIVE = ['medical', 'medication', 'allergies', 'diagnosis', 'additional_support', 'asn', 'safeguarding', 'social_work', 'cv', 'attachment', 'file'];
 const EMAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
 const HONEYPOT = 'company_website';
+const TURNSTILE_FIELD = 'cf-turnstile-response';
+const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 // The answers the form can give. Anything not listed here never reaches an email.
 export const ENQUIRERS = { couple: 'Getting married', guest: 'A guest at the wedding', family: 'Family helping organise the wedding', planner: 'A wedding planner or event organiser', venue: 'A venue', other: 'Other' };
@@ -75,7 +80,7 @@ export function readSettings(env = process.env) {
     if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
   const origins = String(env.WEDDING_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.WEDDING_ENQUIRY_FROM, routes, origins, ack: env.WEDDING_ENQUIRY_ACK === '1' };
+  return { live: true, key: env.RESEND_API_KEY, from: env.WEDDING_ENQUIRY_FROM, routes, origins, ack: env.WEDDING_ENQUIRY_ACK === '1', turnstileSecret: env.WEDDING_TURNSTILE_SECRET_KEY || '' };
 }
 
 export function validate(input) {
@@ -103,6 +108,26 @@ function limited(ip, now) {
   recent.push(now); hits.set(ip, recent);
   if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < WINDOW_MS)) hits.delete(k);
   return false;
+}
+
+/** Cloudflare Turnstile: is this token good? Form-encoded secret and response only (no remote IP). A short timeout, and any failure is a no.
+ *  Nothing about the token, the visitor or Cloudflare's answer is stored or logged. */
+export async function turnstileOk(secret, token, fetchImpl = fetch) {
+  const response = typeof token === 'string' ? token.trim() : '';
+  if (!response || response.length > 2048) return false;
+  try {
+    const res = await fetchImpl(SITEVERIFY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response }).toString(),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return false;
+    const answer = await res.json();
+    return answer?.success === true;
+  } catch {
+    return false;
+  }
 }
 
 async function resendSend(settings, payload, idem, fetchImpl) {
@@ -196,6 +221,9 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
 
   const ip = String(req.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown';
   if (limited(ip, now)) return reply(res, 429, { ok: false, reason: 'slow_down' });
+
+  // The spam check comes before any email. Without the secret (simulation, local builds) it is skipped.
+  if (settings.turnstileSecret && !(await turnstileOk(settings.turnstileSecret, input[TURNSTILE_FIELD], fetchImpl))) return reply(res, 403, { ok: false, reason: 'challenge' });
 
   const route = routeOf(settings, input);
   const mail = buildEmails(settings, route, input);

@@ -32,9 +32,30 @@ Every enquiry form on all three versions is **simulated** unless the site is bui
   - a hidden anti-spam field;
   - a size limit;
   - a same-site check;
-  - five enquiries per address per ten minutes (best effort).
+  - five enquiries per address per ten minutes (best effort);
+  - **Cloudflare Turnstile**, once its two keys are set (below).
 
-  For more, Cloudflare Turnstile can be added later.
+## Cloudflare Turnstile (spam check)
+- **On the form:** Cloudflare's Managed widget appears just above the send button, only in a live build made with `WEDDING_TURNSTILE_SITE_KEY`.
+  - It loads only Cloudflare's own script, `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit`. There's no package.
+  - A simulated build loads nothing from Cloudflare.
+  - The widget puts its token in the form as `cf-turnstile-response`.
+  - Tokens work once and expire after five minutes, so the widget resets after any failed send.
+  - If the check fails, or the script is blocked, the form says so in plain words and sends nothing.
+- **On the server:** when `WEDDING_TURNSTILE_SECRET_KEY` is set, the function asks Cloudflare (`/turnstile/v0/siteverify`) before any email is sent.
+  - The request is form-encoded (secret and response) and leaves out the visitor's IP. It has a 5-second timeout.
+  - A missing or invalid token, or Cloudflare not answering, is refused with 403 (fail closed).
+  - No token, IP or Cloudflare answer is stored or logged.
+  - The hidden anti-spam field stays as well.
+- **Without the secret,** the check is skipped, so simulated and local builds work with no keys.
+- **Privacy:** Turnstile is run by Cloudflare, so the privacy notice should name Cloudflare as a provider once it's switched on.
+- **No Content Security Policy exists yet.** If one is added, allow `challenges.cloudflare.com` in `script-src` and `frame-src` only.
+- **Local tests** use Cloudflare's published test keys:
+  - site key `1x00000000000000000000AA`;
+  - secret `1x0000000000000000000000000000000AA` (passes);
+  - secret `2x0000000000000000000000000000000AA` (fails).
+
+  The real keys go only in Vercel.
 
 ## Settings (Vercel, Settings, Environment Variables, Preview environment first)
 Nothing real is written in this repository.
@@ -47,6 +68,8 @@ Nothing real is written in this repository.
 | `WEDDING_ENQUIRY_LIVE` | `1`. This one is read twice: at **build**, where it changes the form from a simulation to the live form, and by the function. Set it last |
 | `WEDDING_ENQUIRY_ACK` | Optional, off by default. `1` also sends the enquirer a short "we have it" email. It's read at build too, because it changes the note on the form. Leave it off unless Lesley wants it and accepts the misuse risk |
 | `WEDDING_ENQUIRY_ORIGINS` | Optional: extra site addresses allowed to post, comma separated. The site's own address always works |
+| `WEDDING_TURNSTILE_SITE_KEY` | The Turnstile site key (public, shown in the page). Read at **build**: the live form shows the check only when it's set |
+| `WEDDING_TURNSTILE_SECRET_KEY` | The Turnstile secret (a secret: only ever typed into Vercel). Read by the function: every enquiry must then pass the check. Set both keys together |
 
 - **Redeploy** after setting them. The Lead redeploys: builders don't deploy.
 - **If a setting is wrong or missing:**
@@ -70,7 +93,8 @@ Nothing real is written in this repository.
 | Command | What it checks |
 |---|---|
 | `node --test apps/wedding-creche/test/enquiry-live.test.mjs` | The handler, with a fake Resend: off unless every setting is set; routing; date and services in the email; no echo in the automatic reply; validation; bot trap; origin; size; rate limit; send failures; header injection; nothing logged |
-| `node --test apps/wedding-creche/test/enquiry-live-build.test.mjs` | A temporary live build: the live form on every version; no key, setting name or mailbox in any built file; the date and services posted to a mocked handler; the failure message |
+| `node --test apps/wedding-creche/test/turnstile.test.mjs` | Turnstile on the server, with a mocked fetch and Cloudflare's test secrets: pass, fail, missing token, no secret, siteverify down. It's asked before any email, with no remote IP, and nothing is logged |
+| `node --test apps/wedding-creche/test/enquiry-live-build.test.mjs` | Two temporary live builds. **Without Turnstile keys:** the live form on every version; no key, setting name or mailbox in any built file; the date and services posted to a mocked handler; the failure message; nothing loaded from Cloudflare. **With the test site key:** Cloudflare's script loaded once, explicitly; the token sent; the widget reset after a failed send; a plain message when the script is blocked |
 | `tests/lesley.spec.mjs` (section 9) | The handler's lists and routing rule match the form, the menu and `recipients.ts` |
 
 ## Payment

@@ -9,8 +9,8 @@
 //  - prefers-reduced-motion opens it instantly; the nav and a plain link go straight to /enquire.
 // Escape (or "Put it back") folds it away and returns focus to the envelope.
 import EnquiryForm from './EnquiryForm.tsx';
-interface Props { table: unknown; bookingTerms: { text: string; status: string; flagged: boolean }; services?: [string, string][]; live?: boolean; ack?: boolean }
-const { table, bookingTerms, services, live, ack } = Astro.props;
+interface Props { table: unknown; bookingTerms: { text: string; status: string; flagged: boolean }; services?: [string, string][]; live?: boolean; ack?: boolean; turnstileSiteKey?: string }
+const { table, bookingTerms, services, live, ack, turnstileSiteKey } = Astro.props;
 ---
 <div class="invitation" id="invitation" data-invitation data-state="closed">
   <div class="inv-stage">
@@ -44,7 +44,7 @@ const { table, bookingTerms, services, live, ack } = Astro.props;
         <p class="inv-intro">An enquiry about childcare, not an RSVP to the wedding. Tell us about the celebration and the little guests. Rough is fine.</p>
       </div>
       <div class="inv-fold" data-invitation-fold>
-        <EnquiryForm client:idle table={table} variant="invitation" bookingTerms={bookingTerms} services={services} live={live} ack={ack} />
+        <EnquiryForm client:idle table={table} variant="invitation" bookingTerms={bookingTerms} services={services} live={live} ack={ack} turnstileSiteKey={turnstileSiteKey} />
         <p class="inv-actions"><button type="button" class="inv-close" data-invitation-close>Put it back in the envelope</button></p>
       </div>
     </article>

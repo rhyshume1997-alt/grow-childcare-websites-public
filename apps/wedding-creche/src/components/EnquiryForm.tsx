@@ -21,7 +21,8 @@ type Table = { mode: string; site: string; default: string; routes: Record<strin
 type BookingTerms = { text: string; status: string; flagged: boolean; note: string };
 // base: the address of the review version (/plain, /designed or /mix), so the privacy, childcare and home links stay in it.
 // services: the items on the service menu (id, name), never prices. live / ack: the private build settings (see the header note).
-type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean };
+// turnstileSiteKey: the public Cloudflare Turnstile site key (WEDDING_TURNSTILE_SITE_KEY at build). Only a live form shows the check.
+type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean; turnstileSiteKey?: string };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
@@ -43,6 +44,27 @@ const COPY: Record<Who, Copy> = {
 // Live sending (only in a build made with WEDDING_ENQUIRY_LIVE=1). Draft wording, for Lesley to approve.
 const LIVE_THANKS = (label: string, acknowledged: boolean) => `We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} Nothing is booked and there is nothing to pay.`;
 const SLOW_DOWN = 'You have sent a few enquiries in a short time. Please wait a few minutes and try again, or use the contact details at the bottom of the page.';
+// Cloudflare Turnstile (only in a live build with a site key). the script from Cloudflare, rendered explicitly, no package. The widget adds
+// its token to the form as cf-turnstile-response; tokens are single-use and expire after five minutes, so it is reset after any failed send.
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+type Turnstile = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void };
+declare global { interface Window { turnstile?: Turnstile } }
+let turnstileLoading: Promise<Turnstile> | null = null;
+function loadTurnstile(): Promise<Turnstile> {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  turnstileLoading ??= new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = TURNSTILE_SRC;
+    s.onload = () => (window.turnstile ? ok(window.turnstile) : fail(new Error('missing')));
+    s.onerror = () => { turnstileLoading = null; fail(new Error('blocked')); };
+    document.head.appendChild(s);
+  });
+  return turnstileLoading;
+}
+const CHECK_BLOCKED = 'The spam check couldn’t load, so this form can’t send right now. Please try again later, or use the contact details at the bottom of the page.';
+const CHECK_FAILED = 'The spam check didn’t work. Please try it again, or use the contact details at the bottom of the page.';
+const CHECK_FIRST = 'Please finish the spam check just above the button, then send again.';
+
 // Everything the form holds, with the tick-more-than-once answers kept as lists, so none is lost on the way to the handler.
 function payloadOf(form: HTMLFormElement): Record<string, string | string[]> {
   const fd = new FormData(form);
@@ -103,7 +125,7 @@ function shouldFail() {
   return /[?&]simulate=failure\b/.test(window.location.search) || Boolean(box?.checked);
 }
 
-export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false }: Props) {
+export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false, turnstileSiteKey = '' }: Props) {
   const id = useId();
   const full = variant === 'full';
   // The invitation card asks for the essentials: the day, rough numbers and ages, and how to reply.
@@ -124,6 +146,35 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
   const [busy, setBusy] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
   const [failText, setFailText] = useState('');
+  // The spam check: '' (none), loading, ready (waiting for the visitor), done (has a token), failed, blocked (script didn't load).
+  const useCheck = live && Boolean(turnstileSiteKey);
+  const checkRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const [check, setCheck] = useState<'' | 'loading' | 'ready' | 'done' | 'failed' | 'blocked'>('');
+  useEffect(() => {
+    if (!useCheck) return;
+    let cancelled = false;
+    setCheck('loading');
+    loadTurnstile().then((ts) => {
+      if (cancelled || !checkRef.current || widgetId.current) return;
+      setCheck('ready');
+      widgetId.current = ts.render(checkRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: 'light',
+        'response-field-name': 'cf-turnstile-response',
+        callback: () => setCheck('done'),
+        'expired-callback': () => setCheck('ready'),
+        'timeout-callback': () => setCheck('ready'),
+        'error-callback': () => setCheck('failed'),
+      });
+    }).catch(() => { if (!cancelled) setCheck('blocked'); });
+    return () => { cancelled = true; };
+  }, [useCheck, turnstileSiteKey]);
+  const resetCheck = () => {
+    if (!useCheck || !widgetId.current || !window.turnstile) return;
+    window.turnstile.reset(widgetId.current);
+    setCheck('ready');
+  };
   const [thanks, setThanks] = useState<{ first: string; ack: string; who: Who; date: string } | null>(null);
   const [saved, setSaved] = useState<'' | 'saving' | 'saved' | 'failed'>('');
   // Parts of the day: controlled, so the Order of the Day section (or ?moments= on the enquiry page) can pre-tick them.
@@ -177,6 +228,11 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
 
   async function sendLive(form: HTMLFormElement, data: Record<string, string>, routeKey: string) {
     // Live: the success message, the card and the event only happen once the handler says the email was sent. Nothing is stored here.
+    if (useCheck && check !== 'done') {
+      setFailText(check === 'blocked' ? CHECK_BLOCKED : check === 'failed' ? CHECK_FAILED : CHECK_FIRST);
+      setSendFailed(true);
+      return;
+    }
     setBusy(true);
     const reply = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadOf(form)) })
       .then((r) => r.json().then((j) => ({ status: r.status, ...j }))).catch(() => null);
@@ -186,13 +242,14 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
       track('enquiry_submitted', { site: table.site, route: routeKey, simulated: 'false', enquirer: who || 'unanswered' });
       return;
     }
+    resetCheck(); // any failed send uses up the token
     if (reply?.reason === 'invalid' && reply.errors) {
       setErrors(reply.errors);
       requestAnimationFrame(() => setSummary(true));
       track('enquiry_failed', { site: table.site, reason: 'validation' });
       return;
     }
-    setFailText(reply?.reason === 'slow_down' ? SLOW_DOWN : '');
+    setFailText(reply?.reason === 'slow_down' ? SLOW_DOWN : reply?.reason === 'challenge' ? CHECK_FAILED : '');
     setSendFailed(true);
     track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
   }
@@ -399,6 +456,14 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           <label htmlFor={fid('hp')}>Leave this empty</label>
           <input id={fid('hp')} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
         </div>
+
+        {useCheck && (
+          <div className="field turnstile-field" data-turnstile-field="">
+            <span className="hint" id={fid('check-hint')}>A quick check that this isn’t spam, run by Cloudflare.</span>
+            <div ref={checkRef} className="turnstile" aria-describedby={fid('check-hint')} />
+            {(check === 'blocked' || check === 'failed') && <p className="field-error" role="alert" data-check-error="">{check === 'blocked' ? CHECK_BLOCKED : CHECK_FAILED}</p>}
+          </div>
+        )}
 
         <div className="form-foot">
           <div className="send-error" role="alert" tabIndex={-1} ref={sendErrorRef} hidden={!sendFailed}>
