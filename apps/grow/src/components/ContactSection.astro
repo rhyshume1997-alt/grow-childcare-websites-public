@@ -4,9 +4,10 @@ import EnquiryForm from './EnquiryForm.tsx';
 import ContactLink from './ContactLink.astro';
 import { ROUTE_OPTIONS, NUDGES, ROUTING_TABLE, liveBuildConfig } from '../data/enquiry.mjs';
 import { SERVICES } from '../data/services.mjs';
+import HomeP from './HomeP.astro';
 import { linker } from '../../lib/versions.mjs';
-interface Props { headingLevel?: 'h1' | 'h2' }
-const { headingLevel = 'h2' } = Astro.props;
+interface Props { headingLevel?: 'h1' | 'h2'; copy?: { h2: string; blocks: any[] } }
+const { headingLevel = 'h2', copy } = Astro.props; // `copy`: the home page words (Rhys's), used instead of the two introductory paragraphs
 const Heading = headingLevel;
 const table = ROUTING_TABLE;
 const enquiry = liveBuildConfig(); // private build settings: live emails are OFF unless GROW_ENQUIRY_LIVE=1 at build
@@ -16,9 +17,11 @@ const nudges = Object.fromEntries(Object.entries(NUDGES).map(([k, n]: [string, a
 ---
 <div class="contact-grid" id="enquire">
   <div class="section-head">
-    <Heading>Get in touch</Heading>
-    <p>Choose what your enquiry is about and we'll point it to the right team. General questions go to our office administration team, and recruitment and training questions go to HR.</p>
-    <p>Looking for childcare for your own family? The two businesses have their own websites, and you can choose them below too.</p>
+    <Heading>{copy ? copy.h2 : 'Get in touch'}</Heading>
+    {copy
+      ? copy.blocks.map((b) => <HomeP b={b} />)
+      : <><p>Choose what your enquiry is about and we'll point it to the right team. General questions go to our office administration team, and recruitment and training questions go to HR.</p>
+    <p>Looking for childcare for your own family? The two businesses have their own websites, and you can choose them below too.</p></>}
     <div class="direct">
       <p class="small" data-contact-fallback>Email: <ContactLink path="grow.email" kind="mail" /></p>
       <p class="small">Phone: <ContactLink path="grow.phone" kind="tel" /></p>

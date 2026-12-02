@@ -1,6 +1,8 @@
 ---
 import { linker } from '../../lib/versions.mjs';
-import Fact from '../components/Fact.astro';
+import HomeP from '../components/HomeP.astro';
+import ToConfirm from '../components/ToConfirm.astro';
+import { HOME, businessCopy } from '../../lib/home-copy.mjs';
 import HeroPlant from '../components/HeroPlant.astro';
 import CrossLink from '../components/CrossLink.astro';
 import ServiceList from '../components/ServiceList.astro';
@@ -29,8 +31,7 @@ const E = (k: string) => L(enquiryHref(k));
   <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
     <div class="wrap hero-stack">
       <div class="hero-copy">
-        <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
-        <p class="lede">For staff, people who would like to work with us, and childcare professionals. <span class="draft">Draft</span></p>
+        <h1 id="hero-h">{HOME.h1}</h1>
       </div>
       <div class="hero-work">
         <ul class="work-routes" aria-label="Working with Grow Childcare">
@@ -40,6 +41,7 @@ const E = (k: string) => L(enquiryHref(k));
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
         </ul>
       </div>
+      <div class="hero-intro">{HOME.intro.map((b) => <HomeP b={b} />)}</div>
       <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
       <div class="hero-family">
         <div class="family-routes">
@@ -57,12 +59,12 @@ const E = (k: string) => L(enquiryHref(k));
   <section class="services-head" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="services-h">For families</h2>
+        <h2 id="services-h">{HOME.about.h2}</h2>
         <p>Clarkston After School Service and Wedding Crèche Scotland are exclusively for customers, and each has its own website. This site only points you to them.</p>
       </div>
     </div>
   </section>
-  <ServiceList />
+  <ServiceList copy={businessCopy()} />
 
   <section aria-labelledby="org-h">
     <div class="wrap">
@@ -76,7 +78,7 @@ const E = (k: string) => L(enquiryHref(k));
 
   <section class="tone-eucalyptus" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="work-h">Work with us</h2><p>For people who work with us, or would like to. <span class="draft">Draft</span></p></div>
+      <div class="section-head"><h2 id="work-h">{HOME.work.h2}</h2>{HOME.work.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}</div>
       <ol class="plates plates--three">
         {work.map(([t, x, href], i) => (
           <li class="plate"><span class="plate-no" aria-hidden="true">{roman[i]}.</span><h3><a href={L(href)}>{t}</a></h3><p>{x}</p></li>
@@ -84,6 +86,17 @@ const E = (k: string) => L(enquiryHref(k));
       </ol>
     </div>
   </section>
+
+  {[HOME.growing, HOME.meet].map((sec, i) => (
+    <section class={i === 1 ? 'tone-eucalyptus' : ''} aria-labelledby={`home-copy-h-${i}`}>
+      <div class="wrap">
+        <div class="prose">
+          <h2 id={`home-copy-h-${i}`}>{sec.h2}</h2>
+          {sec.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
+        </div>
+      </div>
+    </section>
+  ))}
 
   <section aria-labelledby="pro-h">
     <div class="wrap two-up">
@@ -101,6 +114,15 @@ const E = (k: string) => L(enquiryHref(k));
   </section>
 
   <section class="tone-green">
-    <div class="wrap"><ContactSection /></div>
+    <div class="wrap"><ContactSection copy={HOME.contact} /></div>
+  </section>
+
+  <section aria-labelledby="registration-h">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="registration-h">{HOME.registration.h2}</h2>
+        {HOME.registration.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
+      </div>
+    </div>
   </section>
 </Layout>

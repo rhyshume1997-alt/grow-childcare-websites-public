@@ -1,0 +1,7 @@
+---
+// A note from the home copy that was written to Lesley ("[... to be confirmed by Lesley.]"): shown as a visible to-confirm marker with the
+// note word for word, never as final copy. The Clean preview view hides it.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<p class="to-confirm" data-to-confirm data-note-only><span class="draft">To confirm</span> {text}</p>

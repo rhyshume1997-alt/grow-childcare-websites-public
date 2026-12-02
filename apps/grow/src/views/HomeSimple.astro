@@ -1,7 +1,9 @@
 ---
 // The home page of the Plain and Mix versions: what Grow is, the two businesses and how to get in touch come first, then the rest.
 // `mix` adds the small leaf touch (a sprig and the values words as leaf labels); the words and links are identical.
-import Fact from '../components/Fact.astro';
+import HomeP from '../components/HomeP.astro';
+import ToConfirm from '../components/ToConfirm.astro';
+import { HOME, businessCopy } from '../../lib/home-copy.mjs';
 import ContactLink from '../components/ContactLink.astro';
 import CrossLink from '../components/CrossLink.astro';
 import BusinessList from '../components/BusinessList.astro';
@@ -26,9 +28,14 @@ const [first, second] = SERVICES;
 <Layout path={L('/')} title="Grow Childcare | Growing with families" description="Grow Childcare is for staff, people who would like to work with us, and childcare professionals: careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
   <section class="intro" aria-labelledby="hero-h">
     <div class="wrap">
-      <h1 id="hero-h"><Fact path="grow.offer_direction" /></h1>
-      <p class="lede">For staff, people who would like to work with us, and childcare professionals. <span class="draft">Draft</span></p>
+      <h1 id="hero-h">{HOME.h1}</h1>
       {mix && <div class="sprig-touch" aria-hidden="true"><Plant data={sprig('leaf', { width: 300, height: 120 })} class="sprig" labels={false} /></div>}
+      <ul class="quick-businesses quick-work quick-compact" data-quick-compact aria-label="Work with Grow Childcare">
+        <li><a class="button" href={L('/careers')} data-quick-work="careers"><span>Careers and recruitment</span></a></li>
+        <li><a class="button" href={E('professional')} data-quick-work="professional"><span>Professional enquiries</span></a></li>
+      </ul>
+      <div class="intro-cols">
+      <div class="home-intro">{HOME.intro.map((b) => <HomeP b={b} />)}</div>
       <div class="quick" data-quick>
         <p class="quick-label" id="quick-work-h">Work with Grow Childcare</p>
         <ul class="quick-businesses quick-work" aria-labelledby="quick-work-h">
@@ -47,6 +54,7 @@ const [first, second] = SERVICES;
           {SERVICES.map((s) => <li><CrossLink s={s} class="family-link" data-quick-link={s.key}><span>{s.name}</span></CrossLink>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}
         </ul>
       </div>
+      </div>
     </div>
   </section>
 
@@ -60,10 +68,18 @@ const [first, second] = SERVICES;
     </div>
   </section>
 
+  <section aria-labelledby="families-h">
+    <div class="wrap">
+      <h2 id="families-h">{HOME.about.h2}</h2>
+      <p>Grow Childcare's two childcare services have their own websites. Customers should use those, not this one.</p>
+      <BusinessList copy={businessCopy()} />
+    </div>
+  </section>
+
   <section aria-labelledby="work-h">
     <div class="wrap">
-      <h2 id="work-h">Work with us</h2>
-      <p>For people who work with us, or would like to. <span class="draft">Draft</span></p>
+      <h2 id="work-h">{HOME.work.h2}</h2>
+      {HOME.work.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
       <ul class="link-list">
         <li><a href={L('/careers')}>Careers</a> <span>What working in childcare with us is like, and how to ask about roles.</span></li>
         <li><a href={L('/training')}>Training and development</a> <span>How we approach learning at work, and where to ask a question.</span></li>
@@ -74,15 +90,23 @@ const [first, second] = SERVICES;
     </div>
   </section>
 
-  <section aria-labelledby="families-h">
-    <div class="wrap">
-      <h2 id="families-h">For families</h2>
-      <p>Grow Childcare's two childcare services have their own websites. Customers should use those, not this one.</p>
-      <BusinessList />
-    </div>
-  </section>
+  {[HOME.growing, HOME.meet].map((sec, i) => (
+    <section aria-labelledby={`home-copy-h-${i}`}>
+      <div class="wrap">
+        <h2 id={`home-copy-h-${i}`}>{sec.h2}</h2>
+        {sec.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
+      </div>
+    </section>
+  ))}
 
   <section><div class="wrap"><Values level="h2" leaves={mix} /></div></section>
 
-  <section><div class="wrap"><ContactSection /></div></section>
+  <section><div class="wrap"><ContactSection copy={HOME.contact} /></div></section>
+
+  <section aria-labelledby="registration-h">
+    <div class="wrap">
+      <h2 id="registration-h">{HOME.registration.h2}</h2>
+      {HOME.registration.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
+    </div>
+  </section>
 </Layout>

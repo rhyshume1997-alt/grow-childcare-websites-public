@@ -143,3 +143,17 @@ footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.
   .intro { padding-block: 0.8rem 0.5rem; }
   .quick { margin-top: 0.8rem; }
 }
+
+/* the compact pair of work buttons under the headline: phones only, so Careers and Professional enquiries stay in the first screen above his opening words;
+   from the tablet width up the buttons are in the box after his text instead */
+.quick-compact { display: none; }
+@media (max-width: 52rem) {
+  .quick-compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0.6rem 0 0.9rem; padding: 0; }
+  .quick .quick-work, .quick #quick-work-h { display: none; }
+}
+
+/* from the tablet width up his opening words and the box with the work buttons sit side by side, so the buttons stay in the first screen with his words first */
+@media (min-width: 52rem) {
+  .intro-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+  .intro-cols .quick { margin-top: 0.4rem; }
+}

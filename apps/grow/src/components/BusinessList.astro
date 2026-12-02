@@ -4,18 +4,20 @@
 import CrossLink from './CrossLink.astro';
 import { linker } from '../../lib/versions.mjs';
 import { SERVICES } from '../data/services.mjs';
-interface Props { level?: 'h2' | 'h3' }
-const { level = 'h3' } = Astro.props;
+interface Props { level?: 'h2' | 'h3'; copy?: Record<string, { h3: string; ps: any[]; button: string }> }
+const { level = 'h3', copy } = Astro.props; // `copy`: the home page words (Rhys's) for each business, used instead of the summary and the button label
 const Heading = level;
 const L = linker(Astro);
 ---
 <ul class="businesses">
   {SERVICES.map((s) => (
     <li class="business" id={s.key} data-service={s.key}>
-      <Heading class="business-name">{s.name}</Heading>
+      <Heading class="business-name">{copy?.[s.name]?.h3 ?? s.name}</Heading>
       <p class="business-line">{s.label}</p>
-      <p class="business-summary">{s.summary} <span class="draft">Draft</span></p>
-      <p class="business-link"><CrossLink s={s} class="button"><span>{s.linkLabel}</span></CrossLink>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</p>
+      {copy?.[s.name]
+        ? copy[s.name].ps.map((p) => <p class="business-summary">{p.text}</p>)
+        : <p class="business-summary">{s.summary} <span class="draft">Draft</span></p>}
+      <p class="business-link"><CrossLink s={s} class="button"><span>{copy?.[s.name]?.button ?? s.linkLabel}</span></CrossLink>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</p>
       {s.dest.unconfirmed && <p class="pending">Their production website address is still to be confirmed{s.dest.kind === 'preview' ? ', so this goes to the private preview website' : ''}. <a href={L(`/contact?topic=${s.routeKey}#enquire`)}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>}
     </li>
   ))}

@@ -60,7 +60,7 @@ form.enquiry button { width: auto; }
 @media (max-width: 40rem) { form.enquiry button { width: 100%; } }
 
 /* ---- boxes and cards ---- */
-.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .box {
+.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .to-confirm, .box {
   box-sizing: border-box; border: var(--ui-box-line-w) solid var(--ui-line); border-radius: var(--ui-radius); padding: var(--ui-pad); box-shadow: none; outline: 0;
   background: var(--ui-surface);
 }
@@ -118,3 +118,8 @@ dl.glance dd::first-letter { text-transform: uppercase; }
 
 /* ---- Cloudflare Turnstile (live builds with a site key only): reserve its height so the page does not jump when it loads ---- */
 .turnstile { min-height: 65px; max-width: 300px; }
+
+/* ---- to-confirm notes (the lines of the home copy that were written to Lesley): a marked box, never final copy ---- */
+.to-confirm { margin: var(--ui-gap) 0; max-width: 62ch; font-size: 1rem; }
+.to-confirm .draft { margin: 0 0.5em 0 0; }
+.home-intro { margin-top: var(--ui-gap); }

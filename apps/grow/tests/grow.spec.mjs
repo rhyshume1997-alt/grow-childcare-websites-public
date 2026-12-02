@@ -13,6 +13,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import os from 'node:os';
 import { handle as enquiryHandle, readSettings as enquirySettings, buildEmails as enquiryEmails } from '../api/enquiry.mjs';
 import { liveBuildConfig } from '../src/data/enquiry.mjs';
+import { HOME_COPY } from '../src/data/home-copy.mjs';
 import nodePath from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { growth, sprig } from '../lib/botanical.mjs';
@@ -74,28 +75,28 @@ test.describe('service routes are always reachable', () => {
 
 test.describe('hero composition', () => {
   onlyDesigned();
-  test('mobile: headline, both business names and the branches sit in the first screen; the work and family links follow the plant', async ({ browser }) => {
+  test("mobile: the headline and the two work buttons are in the first screen, his opening words follow, then the plant with both business names and branches", async ({ browser }) => {
     for (const [w, h] of [[360, 800], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303/');
       expect((await page.locator('h1').boundingBox()).y + 10, `headline in first screen at ${w}`).toBeLessThan(h);
-      for (const l of await page.locator('.hp--narrow .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height, `business name inside ${w}x${h}`).toBeLessThanOrEqual(h); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w); }
-      const branch = await page.locator('.hp--narrow .hp-branch .hp-stem').first().boundingBox(); expect(branch.y, 'a branch is in the first screen').toBeLessThan(h - 60);
-      for (const sel of ['ul.work-routes a', 'ul.routes a']) for (const a of await page.locator(sel).all()) await expect(a).toBeVisible();
+      for (const a of await page.locator('ul.work-routes a').all()) { await expect(a).toBeVisible(); const b = await a.boundingBox(); expect(b.y + b.height, `work button in the first screen at ${w}`).toBeLessThanOrEqual(h); }
+      const intro = await page.locator('.hero-intro').boundingBox(), art = await page.locator('.hp--narrow').boundingBox(); expect(intro.y, 'his opening words come before the plant').toBeLessThan(art.y);
+      for (const l of await page.locator('.hp--narrow .hero-label').all()) { const b = await l.boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w); }
       const nav = await page.locator('header.site nav ul').boundingBox(); expect(nav.x + nav.width, `navigation fits at ${w}`).toBeLessThanOrEqual(w);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `no sideways scroll at ${w}`).toBeLessThanOrEqual(w);
       await ctx.close();
     }
   });
-  test('desktop: headline, links, the shared stem forking into two branches and both names are in the first screen', async ({ browser }) => {
+  test('desktop: the headline and work buttons are in the first screen, his opening words follow, then the shared stem forking into two branches with both names, the first business on the left', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto('http://127.0.0.1:4303/');
-    for (const l of await page.locator('.hp--wide .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(900); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
-    const svg = await page.locator('.hp--wide .hp-svg').boundingBox();
-    const bar = (await page.locator('.version-bar').boundingBox())?.height ?? 0; // the preview-only version bar sits above the design and is not part of it
-    expect(svg.y + svg.height - bar, 'the whole plant including its roots is in the first screen').toBeLessThanOrEqual(900);
+    expect((await page.locator('h1').boundingBox()).y).toBeLessThan(900);
+    for (const a of await page.locator('ul.work-routes a').all()) { const b = await a.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(900); }
+    const intro = await page.locator('.hero-intro').boundingBox(), svg = await page.locator('.hp--wide .hp-svg').boundingBox(); expect(intro.y, 'his opening words come before the plant').toBeLessThan(svg.y);
+    for (const l of await page.locator('.hp--wide .hero-label').all()) { const b = await l.boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
     const left = await page.locator('.hp--wide .hero-label[data-svc="cass"]').boundingBox(), right = await page.locator('.hp--wide .hero-label[data-svc="wedding"]').boundingBox();
     expect(left.x + left.width, 'first business on the left').toBeLessThan(right.x);
     await ctx.close();
@@ -617,7 +618,7 @@ test.describe('design check fixes (measured)', () => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   test('small text clears 7:1 on its real background (preview bar, wording note, photo captions, footer headings)', async ({ browser, v }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
-    for (const [route, sel] of (v === 'designed' ? [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']] : [['/', '.preview-bar'], ['/', '.foot-h'], ['/', '.draft'], ['/', '.lede'], ['/', '.small']])) {
+    for (const [route, sel] of (v === 'designed' ? [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']] : [['/', '.preview-bar'], ['/', '.foot-h'], ['/', '.draft'], ['/', '.small']])) {
       await page.goto('http://127.0.0.1:4303' + route);
       const r = await page.locator(sel).first().evaluate((el) => {
         const px = (c) => c.match(/[\d.]+/g).map(Number); let e = el, bg = null; while (e && !bg) { const b = px(getComputedStyle(e).backgroundColor); if (b[3] === undefined || b[3] > 0) bg = b; e = e.parentElement; }
@@ -639,7 +640,7 @@ test.describe('design check fixes (measured)', () => {
   test('line height: headings at least 1.3 (2-line), names 1.4, body 1.5 or more', async ({ page, v }) => {
     await page.goto('/');
     const lh = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) / parseFloat(getComputedStyle(e).fontSize));
-    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('.lede')).toBeGreaterThanOrEqual(1.49);
+    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('main p')).toBeGreaterThanOrEqual(1.49);
     if (v === 'designed') { expect(await lh('.service h2, .service h3')).toBeGreaterThanOrEqual(1.3); expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); }
     else { expect(await lh('.business-name')).toBeGreaterThanOrEqual(1.29); expect(await lh('.button')).toBeGreaterThanOrEqual(1.29); expect(await lh('.business-summary')).toBeGreaterThanOrEqual(1.5); }
   });
@@ -673,7 +674,7 @@ test.describe('nothing is painted over text (finished state, as the owner\'s ove
 });
 
 test.describe('Grow as the organisation: recruitment and professional site', () => {
-  const PAGES = [['/', 'Growing with families.'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet your team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
+  const PAGES = [['/', 'Welcome to Grow Childcare!'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet your team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
   for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page , v}) => {
     await page.goto(route);
     await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('h1')).toContainText(h1);
@@ -687,17 +688,31 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     await expect(page.locator('.hero .btn')).toHaveCount(2);
     await expect(page.locator('.hero ul.work-routes a').nth(0)).toHaveAttribute('href', vp(v, '/careers'));
     await expect(page.locator('.hero ul.work-routes a').nth(1)).toHaveAttribute('href', vp(v, '/contact?topic=professional#enquire'));
-    await expect(page.locator('.hero h1')).toHaveText(/Growing with families\./);
+    await expect(page.locator('.hero h1')).toHaveText('Welcome to Grow Childcare!');
     await expect(page.locator('.hero ul.routes a')).toHaveCount(SERVICES.length);
   });
   test('the home page explains the relationship, then the two businesses, then work with us, partnerships and staff', async ({ page, v }) => {
     test.skip(v !== 'designed', 'the Designed home page');
     await page.goto('/');
     const order = await page.locator('main h2').allTextContents();
-    expect(order).toContain('About Grow Childcare'); expect(order).toContain('For families');
-    for (const h of ['Work with us', 'Professional partnerships', 'For existing staff']) expect(order).toContain(h);
-    expect(order.indexOf('Work with us')).toBeGreaterThan(order.indexOf('About Grow Childcare'));
+    expect(order).toContain('About Grow Childcare'); expect(order).toContain(HOME_COPY.find((b) => b.t === 'h2').text); // his heading for the two businesses
+    for (const h of ['Come and work with us!', 'Professional partnerships', 'For existing staff']) expect(order).toContain(h);
+    expect(order.indexOf('Come and work with us!')).toBeGreaterThan(order.indexOf('About Grow Childcare'));
     await expect(page.locator('main [data-claim] .draft').first()).toContainText('To be verified');
+  });
+  test("the home page is Rhys's copy, character for character and in his order, with his notes to Lesley shown as to-confirm markers, and the enquiry form below it", async ({ page, v }) => {
+    await page.goto('/');
+    expect(HOME_COPY.length).toBe(39);
+    const text = await page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.draft, .spine, [aria-hidden="true"], svg, .hero-art, .branch-link').forEach((e) => e.remove()); return m.textContent.replace(/\s+/g, ' '); });
+    let pos = 0;
+    for (const b of HOME_COPY) { const want = (b.parts ? b.parts.map((x) => x.text).join('') : b.text).replace(/\s+/g, ' '); const at = text.indexOf(want, pos); expect(at, `"${want.slice(0, 60)}" is on the ${v} home page, in order`).toBeGreaterThanOrEqual(0); pos = at + want.length; }
+    await expect(page.locator('h1')).toHaveCount(1);
+    const notes = HOME_COPY.filter((b) => b.t === 'note'); expect(notes.length).toBe(4);
+    await expect(page.locator('[data-to-confirm]')).toHaveCount(4);
+    for (const n of notes) await expect(page.locator('[data-to-confirm]', { hasText: n.text })).toContainText('To confirm');
+    for (const a of await page.locator('main a[href^="mailto:"]').all()) { const t = await a.textContent(), h = await a.getAttribute('href'); if (t.includes('@')) expect(t).toBe(h.replace('mailto:', '')); }
+    await expect(page.locator('main form.enquiry')).toHaveCount(1); // the enquiry form is on the home page, below his text
+    expect(await page.locator('main img').count()).toBe(0);
   });
   test('About: history from the register (flagged), the relationship explained without claiming a legal structure, company details marked to be confirmed', async ({ page }) => {
     await page.goto('/about');
@@ -813,12 +828,11 @@ test.describe('nothing internal reaches the client (built output scan)', () => {
   });
 });
 
-test.describe('a missing headline fact cannot push the page sideways', () => {
-  for (const [w, h] of [[360, 800], [390, 844], [768, 1024]]) for (const placeholder of ['[grow.offer_direction] (Missing, to be supplied)', 'To be supplied (Missing, to be supplied)']) {
-    test(`home at ${w}: the h1 wraps with the placeholder "${placeholder.slice(0, 24)}…"`, async ({ browser }) => {
+test.describe('the home page never pushes sideways', () => {
+  for (const [w, h] of [[360, 800], [390, 844], [768, 1024]]) {
+    test(`home at ${w}: the headline and every line of the copy fit, with no sideways scroll`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
       await page.goto('http://127.0.0.1:4303/');
-      await page.evaluate((t) => { const f = document.querySelector('h1 .fact'); f.firstChild.textContent = t.split(' (')[0]; f.querySelector('.fact-flag').textContent = ' (' + t.split(' (')[1]; }, placeholder);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 'sideways overflow in px').toBeLessThanOrEqual(0);
       const b = await page.locator('h1').boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w);
       await ctx.close();
@@ -903,9 +917,9 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
     await page.goto('/');
     const bar = (await page.locator('nav[data-version-bar]').boundingBox())?.height ?? 0; // the preview-only bar is not part of the design, so it does not count against the first screen
     const h = page.viewportSize().height + bar;
-    await expect(page.locator('h1')).toHaveText(/Growing with families\./);
-    await expect(page.locator('.intro .lede')).toContainText('staff'); await expect(page.locator('.intro .lede')).toContainText('childcare professionals');
-    for (const [k, href] of [['careers', vp(v, '/careers')], ['professional', vp(v, '/contact?topic=professional#enquire')]]) { const a = page.locator(`[data-quick] a[data-quick-work="${k}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', href); const b = await a.boundingBox(); expect(b.y + b.height, `${k} button in the first screen`).toBeLessThanOrEqual(h); expect(b.height).toBeGreaterThanOrEqual(48); }
+    await expect(page.locator('h1')).toHaveText('Welcome to Grow Childcare!');
+    await expect(page.locator('.home-intro p').first()).toContainText('Our journey started all the way back in 2014');
+    for (const [k, href] of [['careers', vp(v, '/careers')], ['professional', vp(v, '/contact?topic=professional#enquire')]]) { const a = page.locator(`${page.viewportSize().width < 900 ? '[data-quick-compact]' : '[data-quick]'} a[data-quick-work="${k}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', href); const b = await a.boundingBox(); expect(b.y + b.height, `${k} button in the first screen`).toBeLessThanOrEqual(h); expect(b.height).toBeGreaterThanOrEqual(48); }
     for (const kind of ['tel', 'mail']) await expect(page.locator(`[data-quick] a[data-contact="${kind}"]`)).toBeVisible();
     await expect(page.locator('[data-quick] a.button--quiet')).toHaveAttribute('href', vp(v, '/contact?topic=general#enquire'));
     for (const s of SERVICES) { const a = page.locator(`[data-quick] a[data-quick-link="${s.key}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', s.href); await expect(a).toContainText(s.name); expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44); }
@@ -924,7 +938,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
   test('big readable text: body text at least 18px, buttons at least 48px tall, links underlined', async ({ page }) => {
     await page.goto('/');
     expect(await page.locator('.business-summary').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(18);
-    for (const a of await page.locator('a.button').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(48);
+    for (const a of await page.locator('a.button:visible').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(48);
     expect(await page.locator('.link-list a').first().evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline');
   });
   test('the values wording is on the page as plain lists, marked as proposed, with the claims note', async ({ page }) => {
@@ -944,7 +958,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
   test('keyboard: the skip link comes first and every link and button shows a visible focus indicator', async ({ page }) => {
     await page.goto('/'); await page.keyboard.press('Tab');
     expect(await page.evaluate(() => document.activeElement?.closest('[data-version-bar]') !== null || document.activeElement?.className)).toBeTruthy();
-    for (const sel of ['.business a.button', 'header.site nav a', '[data-quick] a.button']) { const l = page.locator(sel).first(); await l.focus(); expect(await l.evaluate((e) => { const c = getComputedStyle(e); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), sel).toBe(true); }
+    for (const sel of ['.business a.button', 'header.site nav a', 'main a.button:visible']) { const l = page.locator(sel).first(); await l.focus(); expect(await l.evaluate((e) => { const c = getComputedStyle(e); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2; }), sel).toBe(true); }
   });
   test('mobile: the page does not scroll sideways and nothing is clipped at 360 and 390', async ({ browser, v }) => {
     for (const w of [360, 390]) { const ctx = await browser.newContext({ viewport: { width: w, height: 800 } }); const page = await ctx.newPage();
@@ -991,7 +1005,7 @@ test.describe("Lesley's email: purpose, company story, routing, no Google, inter
   const PAGES_ALL = ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'];
   test('the site says it is for staff, people who would like to work with us and professionals, and only signposts customers to the two other sites', async ({ page, v }) => {
     await page.goto('/');
-    await expect(page.locator('.lede').first()).toContainText(/staff/i); await expect(page.locator('.lede').first()).toContainText(/childcare professionals/i);
+    await expect(page.locator('main')).toContainText('Grow Childcare is a place for those who already work with us and those who\'d like to find out a bit more about becoming part of our team.'); await expect(page.locator('main')).toContainText('two childcare websites below');
     await page.goto('/about');
     const t = await page.locator('main').innerText();
     expect(t).toMatch(/Who this website is for/i); expect(t).toMatch(/staff/i); expect(t).toMatch(/recruitment/i); expect(t).toMatch(/customers/i);
@@ -1066,7 +1080,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
       const r = await page.evaluate(() => [...document.querySelectorAll('a.button, a.btn, form.enquiry button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const c = getComputedStyle(e), b = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 24), h: b.height, r: c.borderRadius, bw: c.borderTopWidth, fw: c.fontWeight, before: getComputedStyle(e, '::before').content, after: getComputedStyle(e, '::after').content, svg: !!e.querySelector('svg.arrow') && getComputedStyle(e.querySelector('svg.arrow')).display !== 'none', ghost: e.matches('.btn--ghost, .button--quiet'), pad: parseFloat(c.paddingTop) / parseFloat(c.fontSize) }; }));
       for (const b of r) { expect(b.h, `${s} ${b.t} height`).toBeGreaterThanOrEqual(47.5); expect(b.r).toBe('4px'); expect(b.bw).toBe('2px'); expect(b.fw).toBe(v === 'plain' ? '700' : '500'); expect(b.before, 'no inner border').toMatch(/none|normal/); expect(b.after, 'arrow').toContain('→'); expect(b.svg).toBe(false); expect(Math.round(b.pad * 100) / 100).toBe(0.6); }
       const pairs = await page.evaluate(() => [...document.querySelectorAll('.work-routes, .quick-work')].map((g) => [...g.querySelectorAll('a')].filter((a) => a.getBoundingClientRect().width > 0).map((a) => Math.round(a.getBoundingClientRect().height * 10) / 10)));
-      for (const hs of pairs) expect(new Set(hs).size, `side-by-side buttons on ${s}: ${hs}`).toBe(1);
+      for (const hs of pairs) if (hs.length) expect(new Set(hs).size, `side-by-side buttons on ${s}: ${hs}`).toBe(1);
     }
   });
   test('boxes: one border (1px), radius (4px), no shadow, no outline, no inner or double border; markers: one pill, no dashed or dotted lines anywhere', async ({ page }) => {
@@ -1278,14 +1292,14 @@ test.describe('contrast: navigation and every button, in every state', () => {
   });
 });
 
-test.describe('Work with us (home): the line under the heading keeps clear of the rules below it', () => {
-  test('no text or marker of "For people who work with us, or would like to." touches the rule or list that follows, at 360, 390, 1440 and with text at 200%', async ({ page }) => {
+test.describe('Work with us (home): the text under the heading keeps clear of the rules and list below it', () => {
+  test('no text, note or marker of the Come and work with us! section touches the rules or list that follow, at 360, 390, 1440 and with text at 200%', async ({ page }) => {
     for (const [w, zoom] of [[360, false], [390, false], [390, true], [1440, false]]) {
       await page.setViewportSize({ width: w, height: 900 }); await page.goto('/');
       if (zoom) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-      const p = page.locator('main p', { hasText: 'For people who work with us' }).first(); await p.scrollIntoViewIfNeeded();
-      const m = await p.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); const rects = [...r.getClientRects()]; const textBottom = Math.max(...rects.map((x) => x.bottom)); const pill = e.querySelector('.draft'); const bottom = Math.max(textBottom, pill ? pill.getBoundingClientRect().bottom : 0); const list = e.closest('section').querySelector('.plates, .link-list'); const first = list.firstElementChild; const top = Math.min(list.getBoundingClientRect().top, first.getBoundingClientRect().top); return { gap: top - bottom }; });
-      expect(m.gap, `clear space between the line and the rules below at ${w}px${zoom ? ' with 200% text' : ''}`).toBeGreaterThanOrEqual(16);
+      const h = page.locator('#work-h'); await h.scrollIntoViewIfNeeded();
+      const m = await h.evaluate((e) => { const box = e.parentElement; const list = box.querySelector('.link-list') ?? box.parentElement.querySelector('.plates'); const last = [...box.children].filter((c) => c !== list && c !== e).pop(); const r = document.createRange(); r.selectNodeContents(last); const bottom = Math.max(...[...r.getClientRects()].map((x) => x.bottom), last.getBoundingClientRect().bottom); return { gap: list.getBoundingClientRect().top - bottom }; });
+      expect(m.gap, `clear space between the text and the list or rules below at ${w}px${zoom ? ' with 200% text' : ''}`).toBeGreaterThanOrEqual(16);
     }
   });
 });
