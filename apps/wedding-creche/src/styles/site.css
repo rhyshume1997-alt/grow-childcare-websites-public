@@ -2698,26 +2698,15 @@ html:not(.js) .tp-moment { cursor: default; }
 .menu-title { font-family: var(--display); font-weight: 600; font-size: var(--step-2); line-height: 1.25; }
 }
 
-/* The Little Guests as click-down accordions (Rhys, 3 Dec). Each card drops down under its moment, inside the menu: no tilt, no
-   offset, centred in the column with equal padding either side, its words centred like the menu around it. The board takes the
-   full width (no empty column where the cards used to sit), kept to the width it had beside them. */
-.tp-layout.moments-accordion { grid-template-columns: minmax(0, 1fr); max-width: 54rem; }
-.tp-layout.moments-accordion .tp-notes { display: none; }
-.tp-moments .tp-note {
-  transform: none; margin: 0.4rem 0 0.9rem; width: 100%; box-sizing: border-box;
-  padding: 1.1rem clamp(0.9rem, 0.6rem + 1.5vw, 1.4rem) 0.9rem; text-align: center;
-}
-.tp-moments .tp-note :is(.tp-note-lede, dd) { max-width: none; }
-.tp-moment[aria-expanded="true"] .tp-moment-name { color: var(--rose-ink); text-decoration-color: var(--rose); }
-.tp-moment[aria-expanded] .tp-moment-name::after {
-  content: ""; display: inline-block; width: 0.45rem; height: 0.45rem; margin-left: 0.5rem;
-  border-right: 1.5px solid var(--rose-ink); border-bottom: 1.5px solid var(--rose-ink);
-  transform: translateY(-0.2em) rotate(45deg); transition: transform 220ms var(--ease-out);
-}
-.tp-moment[aria-expanded="true"] .tp-moment-name::after { transform: translateY(0.05em) rotate(225deg); }
+/* The Little Guests card stands straight (Rhys, 3 Dec): no tilt or offset at any width. Under the board (narrower screens) it's
+   centred, with equal padding either side, and its words are centred like the menu above it. */
+.tp-note { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .tp-moments .tp-note.is-entering { animation: tp-note-drop 220ms var(--ease-out); }
-  @keyframes tp-note-drop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .tp-note.is-entering { animation-name: tp-note-in-straight; }
+  @keyframes tp-note-in-straight { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
-@media (prefers-reduced-motion: reduce) { .tp-moment[aria-expanded] .tp-moment-name::after { transition: none; } }
-
+@media (max-width: 74.99rem) {
+  .tp-notes { justify-self: center; margin-inline: auto; }
+  .tp-note { text-align: center; }
+  .tp-note :is(.tp-note-lede, dd) { max-width: none; }
+}

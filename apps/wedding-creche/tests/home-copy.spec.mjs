@@ -65,37 +65,3 @@ test('the existing home sections and buttons are all still there', async ({ page
     for (const sel of ['.s-hero .s-btn-big', '.s-glance', '[data-moments-form]', '.s-photo', '.s-faqs', '#family-title', '#enquire form']) await expect(page.locator(sel).first(), `${v} ${sel}`).toBeAttached();
   }
 });
-
-// Rhys, 3 Dec: the service sections are click-down accordions. Each shows only its title row to start; a click, Enter or Space
-// drops its words down, and several can be open at once. The words don't change, and without JavaScript nothing is hidden.
-const SECTIONS = ['So, what do we get up to?', 'A little something for your younger guests', 'Our childcare packages and prices', "Let's have a chat about your plans"];
-for (const v of ['plain', 'designed', 'mix']) {
-  test(`${v}: the four service sections are click-down accordions`, async ({ page }) => {
-    await page.goto(`/${v}`);
-    const toggles = page.locator('.acc-toggle');
-    await expect(toggles).toHaveText(SECTIONS);
-    for (const t of await toggles.all()) {
-      await expect(t).toHaveAttribute('aria-expanded', 'false');
-      for (const id of (await t.getAttribute('aria-controls')).split(' ')) await expect(page.locator(`#${id}`)).toBeHidden();
-      expect((await t.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
-    }
-    await toggles.nth(1).click();
-    await toggles.nth(2).focus();
-    await page.keyboard.press('Enter');
-    await expect(toggles.nth(1)).toHaveAttribute('aria-expanded', 'true');
-    await expect(toggles.nth(2)).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByText('Weddings are full of special moments')).toBeVisible();
-    await expect(page.getByText('We know there\'s a lot to think about')).toBeVisible();
-    await toggles.nth(1).press(' ');
-    await expect(toggles.nth(1)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByText('Weddings are full of special moments')).toBeHidden();
-  });
-
-  test(`${v}: without JavaScript every service section is open and readable`, async ({ browser }, info) => {
-    const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
-    const page = await ctx.newPage();
-    await page.goto(`/${v}`);
-    for (const t of ['Weddings are full of special moments', "We know there's a lot to think about"]) await expect(page.getByText(t)).toBeVisible();
-    await ctx.close();
-  });
-}

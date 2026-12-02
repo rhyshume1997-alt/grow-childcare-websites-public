@@ -171,40 +171,42 @@ const bottom = tables.slice(4);
 </div>
 
 <script>
-  // The Little Guests: five moments, each with a detail card. Review, 3 Dec (Rhys): click-down accordions. Each moment shows only
-  // its title row, collapsed to start; a click (or Enter or Space) drops its card down directly underneath, pushing the rest
-  // down, and several can be open at once. No card floats, tilts or sits beside the board. Without JavaScript all five cards
-  // stay readable under the board, as before.
   import { track } from '@grow/analytics';
   const plan = document.querySelector<HTMLElement>('[data-moments]');
-  const layout = document.querySelector<HTMLElement>('.tp-layout');
   if (plan) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const list = plan.querySelector('.tp-moments');
-    list?.removeAttribute('role'); list?.removeAttribute('aria-orientation'); // a list of disclosure buttons, not tabs
-    plan.querySelectorAll<HTMLButtonElement>('.tp-moment').forEach((btn) => {
-      const li = btn.closest('li');
-      const panel = document.getElementById(btn.getAttribute('aria-controls') ?? '');
-      if (!li || !panel) return;
-      li.removeAttribute('role');
-      btn.removeAttribute('role'); btn.removeAttribute('aria-selected'); btn.removeAttribute('tabindex');
-      btn.setAttribute('aria-expanded', 'false');
-      panel.setAttribute('role', 'region'); panel.removeAttribute('tabindex');
-      panel.hidden = true;
-      li.appendChild(panel); // the card drops down directly under its title
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        panel.hidden = !open;
-        panel.classList.remove('is-entering');
-        if (!open) return;
-        if (!reduce.matches) { void panel.offsetWidth; panel.classList.add('is-entering'); }
-        track('disclosure_opened', { item: btn.dataset.moment ?? '', where: 'table-plan' });
-        const r = panel.getBoundingClientRect();
-        if (r.bottom > window.innerHeight) panel.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    const tabs = Array.from(plan.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls') ?? '') as HTMLElement);
+    const select = (i: number, opts: { focus?: boolean; user?: boolean } = {}) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        panels[j].classList.remove('is-entering');
+      });
+      if (opts.user && !reduce.matches) { void panels[i].offsetWidth; panels[i].classList.add('is-entering'); }
+      if (opts.focus) tabs[i].focus();
+      if (opts.user) track('disclosure_opened', { item: tabs[i].dataset.moment ?? '', where: 'table-plan' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => {
+        if (t.getAttribute('aria-selected') === 'true') return;
+        select(i, { user: true });
+        // The note sits beside the board on wide screens and under it elsewhere: bring it into view if any of it is off screen
+        // (above or below). Its scroll margins keep it clear of the sticky header.
+        const r = panels[i].getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) panels[i].scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const next = ({ ArrowDown: (i + 1) % n, ArrowRight: (i + 1) % n, ArrowUp: (i - 1 + n) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, { focus: true, user: true });
       });
     });
-    layout?.classList.add('moments-accordion');
+    select(0);
     plan.classList.add('tabs-ready');
   }
 </script>

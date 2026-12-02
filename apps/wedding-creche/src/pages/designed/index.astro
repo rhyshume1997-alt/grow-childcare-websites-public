@@ -18,7 +18,6 @@ import { SITE_KEY } from '../../site.mjs';
 import { FAQ_HOME, TRUST } from '../../content/site';
 import CopyText from '../../components/CopyText.astro';
 import CopyBlocks from '../../components/CopyBlocks.astro';
-import AccordionScript from '../../components/AccordionScript.astro';
 import { copySection } from '../../lib/homeCopy';
 const [hero, different, upTo, something, prices, chat, people, love, booking] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => copySection(n));
 const form = enquiryProps(); // routing (with the director's route), booking terms (production guard applies), menu services, live switch
@@ -70,11 +69,11 @@ const site = getSite(SITE_KEY);
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="up-to-title" data-accordion>
+  <section class="section band" aria-labelledby="up-to-title">
     <div class="wrap">
       <div class="prose">
-        <h2 class="section-title" id="up-to-title" data-copy data-accordion-title><CopyText parts={upTo.heading} /></h2>
-        <div data-accordion-body><CopyBlocks blocks={upTo.blocks} /></div>
+        <h2 class="section-title" id="up-to-title" data-copy><CopyText parts={upTo.heading} /></h2>
+        <CopyBlocks blocks={upTo.blocks} />
       </div>
     </div>
   </section>
@@ -105,30 +104,30 @@ const site = getSite(SITE_KEY);
     </div>
   </section>
 
-  <section class="section keepsakes" aria-labelledby="keepsakes-title" data-accordion>
+  <section class="section keepsakes" aria-labelledby="keepsakes-title">
     <div class="wrap">
       <div class="section-head centre">
-        <h2 class="section-title" id="keepsakes-title" data-copy data-accordion-title><CopyText parts={something.heading} /></h2>
-        <div data-accordion-body><CopyBlocks blocks={something.blocks} lede="lede" /></div>
+        <h2 class="section-title" id="keepsakes-title" data-copy><CopyText parts={something.heading} /></h2>
+        <CopyBlocks blocks={something.blocks} lede="lede" />
       </div>
-      <div data-accordion-body><Keepsakes /></div>
+      <Keepsakes />
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="prices-title" data-accordion>
+  <section class="section band" aria-labelledby="prices-title">
     <div class="wrap">
       <div class="prose">
-        <h2 class="section-title" id="prices-title" data-copy data-accordion-title><CopyText parts={prices.heading} /></h2>
-        <div data-accordion-body><CopyBlocks blocks={prices.blocks} /></div>
+        <h2 class="section-title" id="prices-title" data-copy><CopyText parts={prices.heading} /></h2>
+        <CopyBlocks blocks={prices.blocks} />
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="chat-title" data-accordion>
+  <section class="section" aria-labelledby="chat-title">
     <div class="wrap">
       <div class="prose">
-        <h2 class="section-title" id="chat-title" data-copy data-accordion-title><CopyText parts={chat.heading} /></h2>
-        <div data-accordion-body><CopyBlocks blocks={chat.blocks} /></div>
+        <h2 class="section-title" id="chat-title" data-copy><CopyText parts={chat.heading} /></h2>
+        <CopyBlocks blocks={chat.blocks} />
       </div>
     </div>
   </section>
@@ -215,7 +214,6 @@ const site = getSite(SITE_KEY);
     </div>
   </section>
 
-  <AccordionScript />
   <script>
     import { track } from '@grow/analytics';
     document.querySelectorAll<HTMLDetailsElement>('details[data-faq]').forEach((d) => d.addEventListener('toggle', () => {
