@@ -523,7 +523,7 @@ test('turnstile build switch: the check appears only in a live build that has th
 test('holiday club: closed on public holidays and for two weeks over Christmas and New Year, on the home page, the holiday club page and the service sections of every version', { skip: !fs.existsSync(dist) }, () => {
   const strip = (f) => read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
   for (const v of ['plain', 'designed', 'mix']) {
-    assert.match(strip(path.join(dist, `${v}.html`)), /close on public holidays and for two weeks over Christmas and New Year/, `${v} home`);
+    assert.match(strip(path.join(dist, `${v}.html`)), /We do take a little break to ourselves on public holidays and during the Christmas and New Year school holidays\./, `${v} home (Rhys's wording)`);
     assert.match(strip(path.join(dist, `${v}.html`)), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} home service section`);
     assert.match(strip(path.join(dist, v, 'holiday-club.html')), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} holiday club page`);
     assert.match(strip(path.join(dist, v, 'our-services.html')), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} Our services`);
@@ -551,15 +551,75 @@ test('Life at CASS: real photographs only, each approved and with no children, n
   }
 });
 
-test('voice: no stock phrases, no em dashes and at most one exclamation mark on any page (two on the home pages, for the approved welcome) (the comments are the parents\' own words and have none)', { skip: !fs.existsSync(dist) }, () => {
+test('voice: no stock phrases, no em dashes and at most one exclamation mark on any page (seven on the home pages, for the approved copy) (the comments are the parents\' own words and have none)', { skip: !fs.existsSync(dist) }, () => {
   const stock = /\b(journey|nurtur\w*|tapestry|foster\w*|vibrant|thriv\w*|empower\w*|cherish\w*|embark\w*|bespoke|holistic)\b/i;
   for (const f of files(dist, ['.html'])) {
     const text = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
     const name = path.relative(dist, f);
     assert.doesNotMatch(text, stock, `${name}: stock phrase`);
     assert.ok(!text.includes('—'), `${name}: em dash`);
-    // Rhys's approved welcome paragraph on the home pages has two ("welcome ...!" and "we've grown over the years!"), so those three pages may have two.
-    const limit = /^(plain|designed|mix)\.html$/.test(name) ? 2 : 1;
+    // Rhys's home page copy has seven exclamation marks, so the three home pages may have seven. Every other page keeps to one.
+    const limit = /^(plain|designed|mix)\.html$/.test(name) ? 7 : /contact-us\.html$/.test(name) ? 2 : 1; // the Contact us pages share Rhys's "We'd love to hear from you!" block, which has two
     assert.ok((text.match(/!/g) || []).length <= limit, `${name}: more than ${limit} exclamation mark(s)`);
   }
+});
+
+// Rhys's latest home page copy, character for character. Nothing here may be tidied, shortened, reordered or corrected (not even obvious typos):
+// if the wording looks wrong, tell Rhys instead of changing it.
+const HOME_COPY = [
+  'Out of school care for families across East Renfrewshire',
+  'Hello and welcome to Clarkston After School Service!',
+  "We've been looking after primary school children across East Renfrewshire for over a decade, starting all the way back in 2014.",
+  "Just like your children, we've grown over the years! We now manage six services covering ten local primary schools in the area, and we've had the pleasure of getting to know so many children and their families along the way.",
+  "We know from our own experiences how busy family life can be, and this is where we come in to lend a helping hand, giving you one less thing to worry about and your children somewhere they can look forward to coming before and after school.",
+  'From the first school bell to the last',
+  'Mornings are an important start to the day, which is why our breakfast club opens at 7.30am and runs until 9am, giving your children time to enjoy a healthy breakfast and have a bit of fun with their friends before heading off to school.',
+  "And once that last school bell rings for the day, we're there to welcome them back!",
+  'Our after school care runs from the end of the school day until 6pm, giving you a little bit more flexibility around your working day while your children enjoy their time with their friends.',
+  "Of course, the school holidays can be a bit of a juggling act too! And once again, we are here to lend a helping hand during the East Renfrewshire Council school holidays, offering full days of childcare and plenty for the children to get up to so it is a fun packed holiday period for them",
+  'We do take a little break to ourselves on public holidays and during the Christmas and New Year school holidays.',
+  'So, what do we get up to at CASS?',
+  'We provide a range of healthy breakfast options and afternoon snacks, and we love encouraging good health and physical activity through plenty of outdoor play opportunities, where children can get out and about and explore the natural environment',
+  'Our activities are very much led by the children themselves, and we offer a broad range of games, arts and crafts, with lots of opportunities for physical, creative and imaginative play!',
+  "After spending most of their day at school, we think it's important that children have a bit of time to themselves and can choose what they fancy getting up to.",
+  "And for those who'd like to get their homework out of the way before heading home, we're more than happy to provide a bit of support and supervision during our after school sessions too.",
+  "There's a place for everyone at CASS",
+  'One of the most rewarding parts of working with children is getting to know their individual personalities, finding out what makes them tick and watching them grow over the years and seeing their little personalities grow.',
+  'Clarkston After School Service is an entirely secular and inclusive organisation, and we want every child who comes through our doors to feel welcome and comfortable being themselves.',
+  'Meet the people behind CASS',
+  "We know how important it is for you to feel comfortable with the people looking after your children, and we'd love for you to get to know a bit more about us and the people behind our services.",
+  'All of our services are registered with the Care Inspectorate, and every member of our staff team is subject to thorough vetting and enhanced PVG Disclosure Scotland checks, as well as being registered with the Scottish Social Services Council (SSSC).',
+  'Find your local CASS service',
+  'We operate six separate services covering ten local primary schools:',
+  "Have a look through our services to find out a bit more about the childcare we offer at your child's school and how to get in touch with your local team.",
+  "If you're not quite sure which service you need, just give us a shout and we'll help you work it out.",
+  "We'd love to hear from you!",
+  "Whether you're looking for childcare for the first time or you're simply looking for a bit of extra help around your family's busy routine, we'd love to hear from you.",
+  "If you'd like to enquire about a place for your child or have a chat with us about what we offer, please complete our contact form and one of the team will be in touch!",
+  'We look forward to getting to know you and your family.',
+];
+const TEN_SCHOOLS = ['Braidbar Primary School', 'Carlibar Primary School', 'Carolside Primary School', 'Busby Primary School', 'Eaglesham Primary School', 'Giffnock Primary School', 'Netherlee Primary School', "St Clare's Primary School", "St John's Primary School", 'Calderwood Lodge Primary School'];
+
+test('home copy: Rhys\'s latest wording is on all three home pages exactly as he wrote it, in his order, with the ten schools one per line', { skip: !fs.existsSync(dist) }, () => {
+  const decode = (t) => t.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  for (const v of ['plain', 'designed', 'mix']) {
+    const html = read(path.join(dist, `${v}.html`));
+    const text = decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n'));
+    let at = 0;
+    for (const line of HOME_COPY) {
+      const i = text.indexOf(line, at);
+      assert.ok(i >= 0, `${v}: missing or reworded, or out of order: "${line.slice(0, 70)}"`);
+      at = i + line.length;
+    }
+    // the exact endings that must not get a full stop added, and the repeated ending that must stay
+    assert.doesNotMatch(text, /explore the natural environment\./);
+    assert.doesNotMatch(text, /fun packed holiday period for them\./);
+    assert.match(text, /watching them grow over the years and seeing their little personalities grow\./);
+    const list = [...html.matchAll(/<ul class="school-list"[^>]*>([\s\S]*?)<\/ul>/g)][0][1];
+    assert.deepEqual([...list.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => decode(m[1])), TEN_SCHOOLS, `${v}: the ten schools, one per line, in his order`);
+    assert.ok(html.indexOf('id="team"') < html.indexOf('id="services"'), `${v}: Meet the people behind CASS comes before Find your local CASS service, as in his copy`);
+  }
+  // each of the ten schools is a school the register says a service covers (the factual check)
+  const covered = new Set(SIX.flatMap((id) => data.services[id].schools.value).map((n) => n.replace(/’/g, "'")));
+  for (const s of TEN_SCHOOLS) assert.ok(covered.has(s), `${s} is not covered by any service in the register`);
 });

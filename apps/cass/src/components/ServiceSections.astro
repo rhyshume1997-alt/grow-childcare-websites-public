@@ -18,9 +18,9 @@ const rows = serviceRows();
 <div class="svc-list" data-directory>
   {rows.map((r) => (
     <article class="svc" id={r.id} data-service={r.id} aria-labelledby={`svc-${r.id}-h`}>
-      <h3 id={`svc-${r.id}-h`}>Come and meet our {r.name} team</h3>
-      <p class="svc-lead">If your child goes to {r.schoolsText}, {r.name} is the service for you. <CassFact path="local.services.invite" variant="inline" quiet /></p>
+      <h3 id={`svc-${r.id}-h`}>{r.name} service</h3>
       <dl class="meta">
+        <div><dt>Schools</dt><dd><CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" quiet /></dd></div>
         <div><dt>What we run</dt><dd><CassFact path={r.offersPath} variant="inline" quiet /></dd></div>
         <div><dt>Where</dt><dd><CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" quiet />{fact(`cass.directory.services.${r.id}.address`).showValue && <>, <CassFact path={`cass.directory.services.${r.id}.address`} variant="inline" quiet /></>}</dd></div>
         <div><dt>School run</dt><dd><CassFact path={`local.svc.${r.id}.schoolrun`} variant="inline" quiet placeholder="Collection arrangements to be supplied" /></dd></div>

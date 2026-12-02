@@ -13,8 +13,10 @@ const turnstileSiteKey = live ? (process.env.CASS_TURNSTILE_SITE_KEY || null) : 
 <section class="band band--paper" id="enquire" aria-labelledby="enquire-h">
   <div class="wrap enquire-grid">
     <div class="enquire-intro">
-      <h2 id="enquire-h">Get in touch</h2>
-      <p><CassFact path="local.contact.body" variant="inline" quiet /></p>
+      <h2 id="enquire-h">We'd love to hear from you!</h2>
+      <p><CassFact path="local.contact.p1" variant="inline" quiet /></p>
+      <p><CassFact path="local.contact.p2" variant="inline" quiet /></p>
+      <p><CassFact path="local.contact.p3" variant="inline" quiet /></p>
       {!live && <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>}
       <ul class="plain routes kinds" data-enquiry-kinds>
         <li><span class="route-label">A general question</span> <a class="in-text" href={L("/contact-us?service=cass-general#enquire")} data-service-link data-route="cass-general">General enquiries</a></li>

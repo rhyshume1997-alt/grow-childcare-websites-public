@@ -155,3 +155,8 @@ body.s-plain .home-intro--photo, body.s-plain .home-intro--photo .page-title, bo
   .svc-list > .svc { padding: 1rem 1rem 1.25rem; }
   .do { padding: 1rem; }
 }
+
+/* 11. The ten schools, one per line. */
+.school-list { list-style: disc; margin: var(--sp-2, 1rem) 0; padding-left: 1.4rem; columns: 1; }
+.school-list li { padding: 0.15rem 0; }
+@media (min-width: 40rem) { .school-list { columns: 2; column-gap: var(--sp-4, 2rem); } }

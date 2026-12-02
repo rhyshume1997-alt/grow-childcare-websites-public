@@ -4,6 +4,8 @@
 // Same fact paths as the designed version, so the facts stay in one place.
 import Simple from '../layouts/Simple.astro';
 import ServiceSections from '../components/ServiceSections.astro';
+import SchoolList from '../components/SchoolList.astro';
+import CassFact from '../components/CassFact.astro';
 import MeetTeam from '../components/MeetTeam.astro';
 import Testimonials from '../components/Testimonials.astro';
 import LifeAtCass from '../components/LifeAtCass.astro';
@@ -27,15 +29,18 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
 
   <WhatWeDo />
 
+  <MeetTeam />
+
   <section class="band" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <h2 id="services-h">Our services</h2>
-      <p class="section-intro">Six services, each with its own team. Find the one for your child's school.</p>
+      <h2 id="services-h">Find your local CASS service</h2>
+      <p class="section-intro"><CassFact path="local.services.lead" variant="inline" quiet /></p>
+      <SchoolList />
+      <p class="section-intro"><CassFact path="local.services.p2" variant="inline" quiet /></p>
+      <p class="section-intro"><CassFact path="local.services.p3" variant="inline" quiet /></p>
       <ServiceSections />
     </div>
   </section>
-
-  <MeetTeam />
 
   <Testimonials />
 

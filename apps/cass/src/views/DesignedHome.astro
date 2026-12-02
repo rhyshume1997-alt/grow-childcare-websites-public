@@ -1,9 +1,10 @@
 ---
 // Home. Keeps: one h1, SeoHead via Base, every business fact through CassFact (the shared production guard).
-// Order, as Lesley asked: about us, what we do, our services, (meet your team), what parents say, Life at CASS, questions, Part of the Grow family, contact us.
+// Order, as Lesley asked: about us, what we do, (meet the people behind CASS), our services, what parents say, Life at CASS, questions, Part of the Grow family, contact us.
 import Base from '../layouts/Base.astro';
 import CassFact from '../components/CassFact.astro';
 import ServiceSections from '../components/ServiceSections.astro';
+import SchoolList from '../components/SchoolList.astro';
 import MeetTeam from '../components/MeetTeam.astro';
 import Testimonials from '../components/Testimonials.astro';
 import LifeAtCass from '../components/LifeAtCass.astro';
@@ -30,15 +31,18 @@ const L = (p: string) => vlink(Astro.locals.version, p);
 
   <WhatWeDo />
 
+  <MeetTeam />
+
   <section class="band" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <h2 id="services-h">Our services</h2>
-      <p class="section-intro">Six services, each with its own team. Find the one for your child's school.</p>
+      <h2 id="services-h">Find your local CASS service</h2>
+      <p class="section-intro"><CassFact path="local.services.lead" variant="inline" quiet /></p>
+      <SchoolList />
+      <p class="section-intro"><CassFact path="local.services.p2" variant="inline" quiet /></p>
+      <p class="section-intro"><CassFact path="local.services.p3" variant="inline" quiet /></p>
       <ServiceSections />
     </div>
   </section>
-
-  <MeetTeam />
 
   <Testimonials />
 

@@ -262,27 +262,37 @@
   }
  },
  "home": {
-  "hero_line": {
-   "value": "Out of school care for families across East Renfrewshire",
+  "hello": {
+   "value": "Hello and welcome to Clarkston After School Service!",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "welcome": {
-   "value": "Hello and welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire for over a decade, starting all the way back in 2014. Just like your children, we've grown over the years! We now manage six services covering ten local primary schools, and we've had the pleasure of getting to know so many lovely children and their families along the way. We know first-hand how busy family life can be, and that's where we come in, with a professional helping hand.",
+  "p1": {
+   "value": "We've been looking after primary school children across East Renfrewshire for over a decade, starting all the way back in 2014.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026 (welcome paragraph replaced the same day). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "p2": {
+   "value": "Just like your children, we've grown over the years! We now manage six services covering ten local primary schools in the area, and we've had the pleasure of getting to know so many children and their families along the way.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "p3": {
+   "value": "We know from our own experiences how busy family life can be, and this is where we come in to lend a helping hand, giving you one less thing to worry about and your children somewhere they can look forward to coming before and after school.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "team": {
-  "title": {
-   "value": "Meet the people behind CASS",
+  "p1": {
+   "value": "We know how important it is for you to feel comfortable with the people looking after your children, and we'd love for you to get to know a bit more about us and the people behind our services.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "body": {
-   "value": "When you leave your child with someone else, you want to know who they are. Our team is a big part of what makes CASS work, and we enjoy getting to know the families as much as the children. Every member of the team has an enhanced PVG check and is registered with the SSSC. All six services are registered with the Care Inspectorate. We're a secular and inclusive service, and we want every child to feel welcome.",
+  "p2": {
+   "value": "All of our services are registered with the Care Inspectorate, and every member of our staff team is subject to thorough vetting and enhanced PVG Disclosure Scotland checks, as well as being registered with the Scottish Social Services Council (SSSC).",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "testimonials": {
@@ -293,40 +303,60 @@
   }
  },
  "what": {
-  "title": {
-   "value": "What we do",
+  "bell_1": {
+   "value": "Mornings are an important start to the day, which is why our breakfast club opens at 7.30am and runs until 9am, giving your children time to enjoy a healthy breakfast and have a bit of fun with their friends before heading off to school.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "bell_title": {
-   "value": "From the first bell to the last",
+  "bell_2": {
+   "value": "And once that last school bell rings for the day, we're there to welcome them back!",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "bell": {
-   "value": "Breakfast club opens at 7.30am. Children have time for breakfast and a catch up with friends, and then we take them to school for 9am. When the school day finishes we're there to welcome them back. After school care runs until 6pm, which gives you a bit more room around your working day and gives the children something to look forward to.",
+  "bell_3": {
+   "value": "Our after school care runs from the end of the school day until 6pm, giving you a little bit more flexibility around your working day while your children enjoy their time with their friends.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "after_title": {
-   "value": "What do we get up to after school?",
+  "bell_4": {
+   "value": "Of course, the school holidays can be a bit of a juggling act too! And once again, we are here to lend a helping hand during the East Renfrewshire Council school holidays, offering full days of childcare and plenty for the children to get up to so it is a fun packed holiday period for them",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "after": {
-   "value": "That depends on what the children fancy that day. After a long day at school, some can't wait to get outside and play. Others head for arts and crafts. Some like to get their homework out of the way first, and we're happy to help with that. We like seeing children come up with their own ideas and choose how to spend their time. It's their afternoon, after all.",
+  "bell_5": {
+   "value": "We do take a little break to ourselves on public holidays and during the Christmas and New Year school holidays.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "holiday_title": {
-   "value": "A bit more adventure in the school holidays",
+  "do_1": {
+   "value": "We provide a range of healthy breakfast options and afternoon snacks, and we love encouraging good health and physical activity through plenty of outdoor play opportunities, where children can get out and about and explore the natural environment",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "holiday": {
-   "value": "The holidays can be a juggling act for parents, and that's where our holiday club comes in. We take some of the pressure off while the children get plenty of fun. Each week has a theme. We get out and about, sometimes on public transport and sometimes in our own minibus, Cassie. Holiday club runs full days from our Riverside service on Newford Grove in Clarkston. Book as many or as few days as you need. We close on public holidays and for two weeks over Christmas and New Year.",
+  "do_2": {
+   "value": "Our activities are very much led by the children themselves, and we offer a broad range of games, arts and crafts, with lots of opportunities for physical, creative and imaginative play!",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "do_3": {
+   "value": "After spending most of their day at school, we think it's important that children have a bit of time to themselves and can choose what they fancy getting up to.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "do_4": {
+   "value": "And for those who'd like to get their homework out of the way before heading home, we're more than happy to provide a bit of support and supervision during our after school sessions too.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "place_1": {
+   "value": "One of the most rewarding parts of working with children is getting to know their individual personalities, finding out what makes them tick and watching them grow over the years and seeing their little personalities grow.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "place_2": {
+   "value": "Clarkston After School Service is an entirely secular and inclusive organisation, and we want every child who comes through our doors to feel welcome and comfortable being themselves.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "holiday": {
@@ -337,27 +367,37 @@
   }
  },
  "services": {
-  "title": {
-   "value": "Come and meet our team",
+  "lead": {
+   "value": "We operate six separate services covering ten local primary schools:",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "invite": {
-   "value": "We'd like to hear about your family, answer your questions and tell you what your child can get up to with us.",
+  "p2": {
+   "value": "Have a look through our services to find out a bit more about the childcare we offer at your child's school and how to get in touch with your local team.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "p3": {
+   "value": "If you're not quite sure which service you need, just give us a shout and we'll help you work it out.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "contact": {
-  "title": {
-   "value": "Get in touch",
+  "p1": {
+   "value": "Whether you're looking for childcare for the first time or you're simply looking for a bit of extra help around your family's busy routine, we'd love to hear from you.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "body": {
-   "value": "If you have questions about mornings, afternoons or the holidays, send us a message or give us a call and one of the team will have a chat. We look forward to meeting you and your family.",
+  "p2": {
+   "value": "If you'd like to enquire about a place for your child or have a chat with us about what we offer, please complete our contact form and one of the team will be in touch!",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "p3": {
+   "value": "We look forward to getting to know you and your family.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (latest version, replaces all earlier home copy). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "journey": {

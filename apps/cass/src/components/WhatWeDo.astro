@@ -1,21 +1,21 @@
 ---
-// What we do: three short pieces of the approved home page copy (src/data/local-facts.json, "what"). Everything is on the page: nothing opens or closes.
+// What we do: Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "what"), under his three subheadings.
+// Everything is on the page: nothing opens or closes.
 import CassFact from './CassFact.astro';
-// The three titles are Rhys's approved headings, kept as plain text so a screen reader does not read "unconfirmed" inside a heading.
-const blocks: [string, string, string, string][] = [
-  ['breakfast-club', 'From the first bell to the last', 'local.what.bell', 'do-b'],
-  ['after-school-care', 'What do we get up to after school?', 'local.what.after', 'do-a'],
-  ['holiday-club-offer', 'A bit more adventure in the school holidays', 'local.what.holiday', 'do-h'],
+const blocks: [string, string, string[], string][] = [
+  ['breakfast-club', 'From the first school bell to the last', ['bell_1', 'bell_2', 'bell_3', 'bell_4', 'bell_5'], 'do-b'],
+  ['after-school-care', 'So, what do we get up to at CASS?', ['do_1', 'do_2', 'do_3', 'do_4'], 'do-a'],
+  ['place-for-everyone', "There's a place for everyone at CASS", ['place_1', 'place_2'], 'do-p'],
 ];
 ---
 <section class="band band--paper what" id="what-we-do" aria-labelledby="what-h">
   <div class="wrap">
     <h2 id="what-h">What we do</h2>
     <div class="do-grid">
-      {blocks.map(([id, title, body, hid]) => (
+      {blocks.map(([id, title, paras, hid]) => (
         <article class="do" id={id} aria-labelledby={hid}>
           <h3 id={hid}>{title}</h3>
-          <p><CassFact path={body} variant="inline" quiet /></p>
+          {paras.map((k) => <p><CassFact path={`local.what.${k}`} variant="inline" quiet /></p>)}
         </article>
       ))}
     </div>
