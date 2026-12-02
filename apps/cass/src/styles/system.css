@@ -86,10 +86,11 @@ html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); fo
 .home-intro .btn--primary { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); --bg-hover: color-mix(in srgb, var(--accent-ink) 88%, var(--accent)); --bg-press: color-mix(in srgb, var(--accent-ink) 78%, var(--accent)); --sh: rgb(0 0 0 / 0.35); }
 .home-intro .btn--secondary { color: var(--accent-ink); border-color: var(--accent-ink); --bg-hover: rgb(255 255 255 / 0.12); --bg-press: rgb(255 255 255 / 0.2); --sh: rgb(0 0 0 / 0.35); }
 .home-intro :focus-visible { outline-color: var(--accent-ink); }
-.home-intro--photo { padding-block: 0; min-height: clamp(20rem, 42vw, 30rem); display: flex; align-items: flex-end; }
-.home-intro--photo .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.home-intro--photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.1) 70%); }
-.home-intro--photo .hero-text { position: relative; padding-block: var(--sp-4, 2rem); }
+.home-intro--photo { padding-block: 0; min-height: clamp(18rem, 36vw, 26rem); display: flex; align-items: center; overflow: hidden; }
+.home-intro--photo .hero-img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+/* The photograph is a scenic background that fades into the page colour: a wash of the version's own colour sits over it, so the words stay easy to read. */
+.home-intro--photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 68%, transparent), color-mix(in srgb, var(--accent) 84%, transparent) 80%, var(--accent)); }
+.home-intro--photo .hero-text { position: relative; z-index: 2; padding-block: var(--sp-4, 2rem); }
 .band-jump { padding-block: 0.4rem; border-bottom: var(--bw) solid var(--card-line); background: var(--card-bg); }
 .band-jump .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
 .band-jump .jump-label { margin: 0; font-weight: 700; }
@@ -156,7 +157,7 @@ body.s-plain .home-intro .page-title, body.s-plain .home-intro .hero-line, body.
 body.s-plain .home-intro .btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); --bg-hover: var(--accent-hover); --bg-press: var(--accent-press); --sh: var(--accent-press); }
 body.s-plain .home-intro .btn--secondary { color: var(--accent); border-color: var(--accent); --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
 body.s-plain .home-intro :focus-visible { outline-color: var(--accent); }
-body.s-plain .home-intro--photo, body.s-plain .home-intro--photo .page-title, body.s-plain .home-intro--photo .hero-line, body.s-plain .home-intro--photo .lede { color: #fff; }
+body.s-plain .home-intro--photo::before { background: linear-gradient(to bottom, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.92) 85%, #fff); }
 
 /* 9. Phones: the photo ideas that still wait for a photograph stay small, so the gallery does not run on and on. */
 @media (max-width: 40rem) {

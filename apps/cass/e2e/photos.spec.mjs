@@ -1,4 +1,4 @@
-// The real photographs: nine in Life at CASS and three on the holiday club page, on every version. Each is shown whole (uncropped) in a Polaroid-style
+// The real photographs: eight in Life at CASS, three on the holiday club page and a scenic background at the top of the home page, on every version. Each is shown whole (uncropped) in a Polaroid-style
 // frame (white border, thicker at the bottom where the caption sits, soft shadow), with its alt text, lazy-loaded, tilted a very little on desktop only.
 import { test, expect, VERSIONS } from './fixtures.mjs';
 
@@ -6,10 +6,10 @@ const at = (v, p = '') => `/${v}${p}`;
 
 for (const v of VERSIONS) {
   test.describe(`${v}: photographs`, () => {
-    test('Life at CASS shows the nine photographs whole, each with alt text, a caption in the frame, and lazy loading', async ({ page }) => {
+    test('Life at CASS shows the eight photographs whole, each with alt text, a caption in the frame, and lazy loading', async ({ page }) => {
       await page.goto(at(v));
       const figs = page.locator('#life-at-cass figure.photo[data-approved="true"]');
-      await expect(figs).toHaveCount(9);
+      await expect(figs).toHaveCount(8);
       await page.locator('#life-at-cass').scrollIntoViewIfNeeded();
       for (const fig of await figs.all()) {
         const img = fig.locator('img');
@@ -47,6 +47,19 @@ for (const v of VERSIONS) {
       await page.goto(at(v, '/holiday-club'));
       await expect(page.locator('figure.photo[data-approved="true"]')).toHaveCount(3);
       for (const img of await page.locator('figure.photo img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
+    });
+
+    test('the top of the home page is a scenic photograph that fades into the version colour, with the words still easy to read', async ({ page }) => {
+      await page.goto(at(v));
+      const hero = page.locator('#about.home-intro--photo');
+      await expect(hero).toHaveCount(1);
+      const img = hero.locator('img.hero-img');
+      await expect(img).toHaveAttribute('alt', /fountain/);
+      const wash = await hero.evaluate((e) => getComputedStyle(e, '::before').backgroundImage);
+      expect(wash, 'a wash of the version colour sits over the photograph').toMatch(/gradient/);
+      await expect(page.locator('#about h1')).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
     });
   });
 }

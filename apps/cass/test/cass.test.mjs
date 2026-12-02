@@ -530,7 +530,7 @@ test('holiday club: closed on public holidays and for two weeks over Christmas a
   }
 });
 
-test('Life at CASS: the nine real photographs, each approved, uncropped, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
+test('Life at CASS: the eight real photographs, each approved, uncropped, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
   const photos = JSON.parse(read(path.join(app, 'src/data/photos.json')));
   const real = photos.slots.filter((s) => s.src);
   for (const s of real) {
@@ -547,7 +547,7 @@ test('Life at CASS: the nine real photographs, each approved, uncropped, no came
     const html = read(path.join(dist, `${v}.html`));
     assert.doesNotMatch(html, /A look at our settings/i, `${v}: the intro text is gone`);
     if (real.length) assert.ok(/<section[^>]*id="life-at-cass"[\s\S]*?data-approved="true"/.test(html), `${v}: real photographs show in the gallery`);
-    assert.equal((html.match(/data-photo="life-[a-z-]+"[^>]*data-approved="true"/g) || []).length, 9, `${v}: all nine real photographs show`);
+    assert.equal((html.match(/data-photo="life-[a-z-]+"[^>]*data-approved="true"/g) || []).length, 8, `${v}: all eight gallery photographs show`);
   }
 });
 

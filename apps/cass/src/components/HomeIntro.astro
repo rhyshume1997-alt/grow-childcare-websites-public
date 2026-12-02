@@ -9,7 +9,7 @@ const photo = hero && hero.src && hero.alt && hero.approvedBy && hero.showsChild
 const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What parents say'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']];
 ---
 <section class={`home-intro${photo ? ' home-intro--photo' : ''}`} id="about" aria-labelledby="hero-h">
-  {photo && <img class="hero-img" src={photo.src!} alt={photo.alt!} width="1600" height="700" fetchpriority="high" />}
+  {photo && <img class="hero-img" src={photo.src!} alt={photo.alt!} width={(photo as { width?: number }).width ?? 1600} height={(photo as { height?: number }).height ?? 528} fetchpriority="high" />}
   <div class="wrap hero-text">
     <h1 id="hero-h" class="page-title">Out of school care for families across East Renfrewshire</h1>
     <p class="hero-line"><CassFact path="local.home.hello" variant="inline" quiet /></p>

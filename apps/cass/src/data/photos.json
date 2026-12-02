@@ -6,11 +6,13 @@
    "section": "hero",
    "subject": "The top of the home page",
    "caption": "Clarkston After School Service",
-   "alt": null,
-   "src": null,
-   "approvedBy": null,
+   "alt": "The ornate fountain against a clear blue sky, with trees and rooftops behind it.",
+   "src": "/photos/hero-fountain.jpg",
+   "approvedBy": "Rhys (CASS), by message, 2 Dec 2026: make the fountain photo a scenic background",
    "showsChildren": false,
-   "brief": "One wide photograph for the top of the home page: the outdoor space or a room at one of our services, in good light, with nobody in it. Until one is approved the top of the page is deep green with the same words."
+   "brief": "One wide photograph for the top of the home page: the outdoor space or a room at one of our services, in good light, with nobody in it. Until one is approved the top of the page is deep green with the same words.",
+   "width": 1600,
+   "height": 528
   },
   {
    "id": "breakfast-1",
@@ -165,19 +167,6 @@
    "approvedBy": null,
    "showsChildren": false,
    "brief": "One group photograph of the staff who have agreed to be in it, in a CASS setting. Adults only, and only staff who consent. No names or captions on the photograph."
-  },
-  {
-   "id": "life-fountain",
-   "section": "life-real",
-   "subject": "A day out at the fountain",
-   "caption": "A day out at the fountain",
-   "alt": "Children in hi-vis vests on an outing, looking at a large ornate fountain on a sunny day.",
-   "src": "/photos/life-fountain.jpg",
-   "width": 1000,
-   "height": 750,
-   "approvedBy": "Lesley (CASS) is happy with these, from the current CASS website. Passed on by Rhys, 2 Dec 2026",
-   "showsChildren": true,
-   "brief": "A real photograph from the current CASS website, used as it is (not cropped)."
   },
   {
    "id": "life-halloween",
