@@ -16,12 +16,12 @@ body.s-plain {
   --header-bg: #ffffff; --header-ink: #111111; --footer-bg: #f2f2f2; --footer-ink: #111111;
 }
 body.s-mix {
-  --bg: #f5f1e7; --ink: #1f2d27; --muted: #46564b; --link: #263f35; --rule: #6c805b; --rule-soft: #cfccb5;
-  --soft: #dde3cb; --paper: #fbf9f4; --accent: #263f35; --accent-ink: #fbf9f4; --accent-2: #345246;
+  --bg: #f1f0e8; --ink: #1f2d27; --muted: #46564b; --link: #184f31; --rule: #5d7f62; --rule-soft: #d3d8c6;
+  --soft: #dfe9d8; --paper: #f8f7f1; --accent: #184f31; --accent-ink: #f8f7f1; --accent-2: #23663f;
   --mark-ink: #8a4a37; --mark-bg: #f2ddd3; --mark-line: #c9a090; --dot: #b87560;
   --head: "Fraunces", Georgia, "Times New Roman", serif; --text: "Source Serif 4", Georgia, "Times New Roman", serif;
   --radius: 0.25rem; --wrap: 60rem;
-  --header-bg: #263f35; --header-ink: #f5f1e7; --footer-bg: #1b2d25; --footer-ink: #f5f1e7;
+  --header-bg: #184f31; --header-ink: #f1f0e8; --footer-bg: #103a24; --footer-ink: #f1f0e8;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

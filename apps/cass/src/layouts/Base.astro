@@ -28,7 +28,7 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#263f35" />
+    <meta name="theme-color" content="#184f31" />
     <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={siteCss} />
@@ -60,7 +60,7 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
           </ul>
         </nav>
         <div>
-          <p class="foot-head">Part of the Grow family</p>
+          <p class="foot-head">Part of the Grow Childcare family</p>
           <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name} (address to be confirmed)</span>}</li>)}</ul>
           {growHref && <p class="foot-note foot-work" data-grow-job-link>Looking for work? <a href={growHref} data-cross-site="grow">See Grow Childcare</a></p>}
         </div>

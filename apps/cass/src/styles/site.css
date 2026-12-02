@@ -5,33 +5,33 @@
    weight 450 to 500, not bold. Source Serif 4 is the weight-only build. The comparison is in evidence/font-comparison/.
 
    Palette (the owner's five colours) and the contrast of each as text, computed with the WCAG formula:
-     linen #F5F1E7, light fern #DDE3CB, muted olive #6C805B, soft terracotta #B87560, deep forest #263F35.
+     linen #f1f0e8, light fern #dfe9d8, muted olive #5d7f62, soft terracotta #B87560, deep forest #184f31.
      forest on linen 10.1, forest on fern 8.6, ink on linen 12.7.
      Olive on linen is 3.8 and terracotta on linen is 3.2, so neither is used for small text. They are used for fills, rules,
      the lanyard straps and large type. Small text uses two darker shades of the same hues:
-     olive text #4C5F3C (6.2 on linen, 5.3 on fern) and terracotta text #8A4A37 (6.0 on linen, 5.1 on fern, 5.2 on its tint). */
+     olive text #3f5f44 (6.2 on linen, 5.3 on fern) and terracotta text #8A4A37 (6.0 on linen, 5.1 on fern, 5.2 on its tint). */
 
 @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Source Serif 4"; src: url("/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 
 :root {
-  --linen: #f5f1e7;
-  --paper: #fbf9f4;
-  --fern: #dde3cb;
-  --fern-soft: #e9eddc;
-  --fern-deep: #c6cfac;
-  --olive: #6c805b;
-  --olive-text: #4c5f3c;
+  --linen: #f1f0e8;
+  --paper: #f8f7f1;
+  --fern: #dfe9d8;
+  --fern-soft: #e8f0e2;
+  --fern-deep: #c8d9bd;
+  --olive: #5d7f62;
+  --olive-text: #3f5f44;
   --terracotta: #b87560;
   --terra-text: #8a4a37;
   --terra-tint: #f2ddd3;
-  --forest: #263f35;
-  --forest-2: #345246;
-  --forest-deep: #1b2d25;
+  --forest: #184f31;
+  --forest-2: #23663f;
+  --forest-deep: #103a24;
   --ink: #1f2d27;
   --muted: #46564b;
-  --line: #cfccb5;
-  --line-soft: #e1ddca;
+  --line: #d3d8c6;
+  --line-soft: #e0e4d3;
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

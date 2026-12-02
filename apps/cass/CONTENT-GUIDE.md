@@ -5,12 +5,11 @@ There is no admin area and no CMS. Everything a person is likely to change lives
 | To change | Edit | Notes |
 |---|---|---|
 | Opening times, service names, schools covered, venues, addresses, phone numbers | `facts/business.yaml` under `cass.directory` (owned by the technical lead) | One register for the whole site. Each value has a status and a source. Change the status to `verified` only when CASS has confirmed it |
-| School collection wording, the journey steps, the Life at CASS intro, the Grow family wording, the snack and registration answers | `src/data/local-facts.json` | Each entry is `{ value, status, source }`. Start as `unverified`. Set `verified` only once CASS has confirmed it. `null` with `missing` means "to be supplied" and shows a marked gap |
-| Opening times, per service options, registered capacities, walking buses, the offer wording, the history and the Care Inspectorate introduction | `src/data/local-facts.json` (`hours`, `svc.<service>`, `school_run`, `offer`, `trust`) | Client supplied from the family handbook on 30 Nov 2026 and marked unconfirmed until checked against official records. `svc.<id>.offers` wins over the register's list, so a service only shows the options it runs |
+| The home page words (welcome, What we do, Meet the people behind CASS, Part of the Grow Childcare family, Get in touch), the service invitation line, the closed days, the school run, snack and registration answers | `src/data/local-facts.json` (`home`, `what`, `team`, `services`, `contact`, `family`, `holiday`, `journey`, `faq`) | Each entry is `{ value, status, source }`. The home copy is the wording Rhys approved on 2 Dec 2026 and is kept word for word. Start as `unverified`. Set `verified` only once CASS confirms it |
+| Opening times, per service options, registered capacities, walking buses and the company note | `src/data/local-facts.json` (`hours`, `svc.<service>`, `school_run`, `offer`, `trust.company`) | Client supplied from the family handbook, so they start unconfirmed. Times are written 7.30am style |
 | Charges and the dates they apply from | `src/data/pricing.json` or the private build setting | Two columns, current and January increase (from January 2027). Every amount starts as a gap. See Pricing below |
-| Parent comments (testimonials) | `src/data/testimonials.json` | Anonymous only: each quote is `{ "text", "approvedBy" }`. No names, no child details. While the list is empty the section shows a marked gap. See Parent comments below |
-| The policies in brief | `src/data/local-facts.json` (`policies.topics`, `policies.summaries`) | Headline points only, a few words each. The full policies stay in the Family Handbook and are not copied here |
-| Care Inspectorate report links | `src/data/inspections.json` | One row per service. See Care Inspectorate below |
+| Parent comments | `src/data/testimonials.json` | Each comment is `{ text, approvedBy, initials, service }`. Only `text` and `approvedBy` are required. The parents' own words are kept as sent, with their initials under them. No names. See Parent comments below |
+| Care Inspectorate registration numbers and report links | `src/data/inspections.json` | One row per service: `registrationNumber`, and an optional `reportUrl`. See Care Inspectorate below |
 | Photographs | `src/data/photos.json` | See below |
 | Links to Grow Childcare and Wedding Crèche Scotland | `src/data/family.json` | `href` is the protected preview address for now. Change it when a domain is confirmed. `null` shows "address to be confirmed" and no link |
 | Which mailbox an enquiry goes to | `src/data/enquiry-routing.json` (general enquiries) and `facts/routing.yaml` (each service, technical lead) | The service chosen in the form picks the mailbox. General enquiries go to Lesley (the mailbox is not shown on any page). Sending is simulated until the owner says otherwise. See Enquiry routing below |
@@ -94,15 +93,17 @@ Each service has a **Call** button with that setting's own mobile number (from t
 
 ## Parent comments
 
-All the comments on the current live site may be used, anonymously. Add each one to `testimonials.json` as `{ "text": "...", "approvedBy": "who at CASS approved it" }` and nothing else. The build refuses any other field (so no name, no child, no photograph) and any comment without an approver. On the page each one is credited "A parent". An empty list shows a marked "to be supplied" line, so nothing is invented. The live site loads its comments with a script, so they could not be copied from here: paste them in from the live page or Lesley's list.
+Comments are shown in the parents' own words, word for word, with the parent's initials under them. Add each one to `testimonials.json` as `{ "text": "...", "approvedBy": "who at CASS approved it", "initials": "J.M.", "service": "Carlibar" }`. Only `text` and `approvedBy` are required. Until a comment has `initials` it shows "A parent" (or "A parent at Carlibar" when `service` is set) with a small "initials to be confirmed" mark. There is no field for a name and the build refuses one. Record the approver by first name only (the format is checked), so no surname goes into the public repository.
 
-## Policies in brief
+The four comments from the old website are kept under `parked` and are not shown, because they use several exclamation marks and the pages keep to one. Move one into `quotes` to use it. A comment saying CASS is better than a previous provider is not used anywhere.
 
-The policies section lists the handbook's headings (`policies.topics`) with one line saying the full policies are in the Family Handbook, which is given out on request. If CASS wants a few words under a heading, add them to `policies.summaries`. Keep each to a headline: the handbook is not reproduced in this repository.
+## The photographs
+
+`photos.json` has the slots. A photograph is only used if every field is filled in (`src`, `alt`, `caption`, `approvedBy`) and it shows no children. Until then the frame is a clearly marked placeholder that keeps its photo idea. **No photographs are committed in the public repository yet.** They are held back until Rhys says they can go in. To add one: put the file in `apps/cass/public/photos/` (strip the camera data, keep it under about 300 KB), then fill in its slot. The `hero` slot is the wide photograph at the top of the home page: until it is filled the top of the page is deep green with the same words.
 
 ## Care Inspectorate
 
-`inspections.json` has a row per service. To add a verified link: set `reportUrl` to the inspection report page on the Care Inspectorate website, `checkedBy` (who at CASS confirmed it is the right service) and `checkedOn`. The build refuses a link to any other website, or a link without a checker and a date. Do not copy ratings, grades or quotations: link to the report only. There are no review widgets, star ratings or testimonials on this site, by the client's choice.
+`inspections.json` has a row per service. `registrationNumber` is the Care Inspectorate registration number shown in that service's section. The six numbers come from the current CASS website and stay `unverified` until CASS checks them against the Care Inspectorate register. To add a verified report link: set `reportUrl` to the inspection report page on the Care Inspectorate website, `checkedBy` (who at CASS confirmed it is the right service) and `checkedOn`. The build refuses a link to any other website, or a link without a checker and a date. Do not copy ratings, grades or quotations: link to the report only. There are no review widgets, star ratings or testimonials on this site, by the client's choice.
 
 ## Rules the build enforces
 

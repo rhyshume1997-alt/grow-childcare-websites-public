@@ -21,8 +21,8 @@
   --mk-conflict-bg: #fbe3df;   --mk-conflict-ink: #8a2217;   --mk-conflict-line: #d99a92;
 }
 body.s-designed, body.s-mix {
-  --accent: #263f35; --accent-hover: #1b2d25; --accent-press: #121f19; --accent-ink: #fbf9f4;
-  --card-line: #6c805b; --card-bg: #fbf9f4; --card-tint: #e9eddc; --focus: #263f35;
+  --accent: #184f31; --accent-hover: #103a24; --accent-press: #0b2a19; --accent-ink: #f8f7f1;
+  --card-line: #5d7f62; --card-bg: #f8f7f1; --card-tint: #e8f0e2; --focus: #184f31;
 }
 body.s-plain {
   --accent: #0a3a8c; --accent-hover: #072a66; --accent-press: #051f4d; --accent-ink: #ffffff;
@@ -132,9 +132,26 @@ summary { -webkit-tap-highlight-color: transparent; }
 .btn:hover, summary:hover .s-toggle { background: var(--bg-hover); transform: translateY(-1px); box-shadow: 0 4px 0 var(--sh, transparent); }
 .btn:active, summary:active .s-toggle { background: var(--bg-press); transform: translateY(2px); box-shadow: 0 1px 0 var(--sh, transparent); }
 .vbar a:active, .vbar button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.6); }
-.btn:focus-visible, summary:focus-visible, .vbar a:focus-visible, .vbar button:focus-visible { outline: 3px solid var(--focus, #263f35); outline-offset: 3px; }
+.btn:focus-visible, summary:focus-visible, .vbar a:focus-visible, .vbar button:focus-visible { outline: 3px solid var(--focus, #184f31); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .s-toggle, .vbar a, .vbar button { transition: none; }
   .btn:hover, .btn:active, summary:hover .s-toggle, summary:active .s-toggle, .vbar a:active, .vbar button:active { transform: none; }
 }
 @media (hover: none) { .btn:hover, summary:hover .s-toggle { transform: none; box-shadow: 0 3px 0 var(--sh, transparent); } }
+
+/* 8. Plain keeps its classic look at the top of the page too: a light grey band with dark text, not a coloured one. */
+body.s-plain .home-intro { background: var(--card-tint); color: #111; }
+body.s-plain .home-intro .page-title, body.s-plain .home-intro .hero-line, body.s-plain .home-intro .lede { color: #111; }
+body.s-plain .home-intro .btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); --bg-hover: var(--accent-hover); --bg-press: var(--accent-press); --sh: var(--accent-press); }
+body.s-plain .home-intro .btn--secondary { color: var(--accent); border-color: var(--accent); --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
+body.s-plain .home-intro :focus-visible { outline-color: var(--accent); }
+body.s-plain .home-intro--photo, body.s-plain .home-intro--photo .page-title, body.s-plain .home-intro--photo .hero-line, body.s-plain .home-intro--photo .lede { color: #fff; }
+
+/* 9. Phones: the photo ideas that still wait for a photograph stay small, so the gallery does not run on and on. */
+@media (max-width: 40rem) {
+  .life-grid { gap: var(--sp-2, 1rem); }
+  .life-grid .photo-ph { aspect-ratio: auto; min-height: 0; padding: 0.7rem; }
+  .life-grid .photo-ph .ph-note { display: none; }
+  .svc-list > .svc { padding: 1rem 1rem 1.25rem; }
+  .do { padding: 1rem; }
+}
