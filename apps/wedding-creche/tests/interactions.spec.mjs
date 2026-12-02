@@ -24,34 +24,33 @@ test('table plan: one framed board with eight tables, and The Little Guests read
   await plan.scrollIntoViewIfNeeded();
   await expect(plan.locator('.tp-frame .tp-mat .tp-plan')).toHaveCount(1);
   await expect(plan.locator('#tp-little-title')).toHaveText('The Little Guests');
-  await expect(page.locator('.tp-note:visible')).toHaveCount(1); // the first moment's note is already showing
-  await expect(page.locator('#moment-panel-ceremony')).toBeVisible();
+  // 3 Dec: the moments are click-down accordions, so every card starts folded away under its title
+  await expect(page.locator('.tp-note:visible')).toHaveCount(0);
+  await expect(page.locator('#moment-ceremony')).toHaveAttribute('aria-expanded', 'false');
   await expect(plan.locator('figcaption')).toContainText('invented');
   const visibleTables = await plan.locator('.tp-table').evaluateAll((ts) => ts.filter((t) => t.getBoundingClientRect().height > 0).length);
   expect(visibleTables).toBe(8); // every table stays, on phones too: the sheet is recomposed, not cut down
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
-test('table plan: arrows, Home and End move between moments; Tab goes into the open detail', async ({ page }, info) => {
+test('table plan: each moment is a click-down accordion: Enter or Space opens and closes it, and several can be open at once', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'keyboard test runs on desktop');
   await listen(page);
   await page.goto('/designed');
   await page.focus('#moment-ceremony');
-  await page.keyboard.press('ArrowDown');
-  await expect(page.locator('#moment-reception')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#moment-ceremony')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#moment-panel-ceremony')).toBeVisible();
+  await page.keyboard.press('Tab'); // on to the next moment's title row
   await expect(page.locator('#moment-reception')).toBeFocused();
+  await page.keyboard.press(' ');
   await expect(page.locator('#moment-panel-reception')).toBeVisible();
+  await expect(page.locator('#moment-panel-ceremony'), 'the first stays open').toBeVisible();
+  await page.focus('#moment-ceremony');
+  await page.keyboard.press('Enter');
   await expect(page.locator('#moment-panel-ceremony')).toBeHidden();
-  await page.keyboard.press('End');
-  await expect(page.locator('#moment-evening')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('ArrowDown');
-  await expect(page.locator('#moment-ceremony')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('ArrowUp');
-  await expect(page.locator('#moment-evening')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('Home');
-  await page.keyboard.press('Tab');
-  await expect(page.locator('#moment-panel-ceremony')).toBeFocused();
-  expect(await page.locator('.tp-moments [role="tab"][tabindex="0"], .tp-moments [role="tab"]:not([tabindex])').count()).toBe(1);
+  await expect(page.locator('#moment-ceremony')).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.locator('.tp-moments [role="tab"], .tp-moments[role="tablist"]').count(), 'disclosure buttons, not tabs').toBe(0);
   const ev = (await events(page)).filter((e) => e.event === 'disclosure_opened');
   expect(ev.length).toBeGreaterThan(0);
   expect(ev[0].props.where).toBe('table-plan');
@@ -62,7 +61,7 @@ test('table plan: a tap on a moment shows its detail on screen, with comfortable
   await page.goto('/designed');
   await page.locator('#moment-speeches').scrollIntoViewIfNeeded();
   await page.locator('#moment-speeches').tap();
-  await expect(page.locator('#moment-speeches')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#moment-speeches')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#moment-panel-speeches')).toBeVisible();
   await page.waitForTimeout(600);
   const r = await page.locator('#moment-panel-speeches').boundingBox();
@@ -72,46 +71,40 @@ test('table plan: a tap on a moment shows its detail on screen, with comfortable
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
-// Review, 2 Dec: the detail card never floats over the menu. It stays in the page's flow: beside the board on wide screens,
-// below it where there's no room. Checked for every moment, at every scroll position through the board.
-test('table plan: the detail card never overlaps or covers the board, beside it on wide screens and below it on phones', async ({ page }, info) => {
-  await page.goto('/designed');
-  const wide = info.project.name === 'desktop';
-  expect(await page.locator('.tp-notes').evaluate((n) => getComputedStyle(n).position)).toBe('static');
-  for (const id of ['ceremony', 'reception', 'breakfast', 'speeches', 'evening']) {
-    const tab = page.locator(`#moment-${id}`);
-    await tab.scrollIntoViewIfNeeded();
-    await tab.click();
-    await expect(page.locator(`#moment-panel-${id}`)).toBeVisible();
-    await page.waitForTimeout(350);
-    const worst = await page.evaluate(async (pid) => {
-      const card = document.getElementById(pid), board = document.querySelector('.tp-frame');
-      const b = board.getBoundingClientRect();
-      let most = 0;
-      for (let y = Math.max(0, b.top + scrollY - 900); y <= b.bottom + scrollY; y += 80) {
-        window.scrollTo(0, y); await new Promise((r) => requestAnimationFrame(r));
-        const c = card.getBoundingClientRect(), f = board.getBoundingClientRect();
-        const ox = Math.min(c.right, f.right) - Math.max(c.left, f.left), oy = Math.min(c.bottom, f.bottom) - Math.max(c.top, f.top);
-        if (ox > 0 && oy > 0) most = Math.max(most, ox * oy);
-      }
-      return most;
-    }, `moment-panel-${id}`);
-    expect(worst, `${id}: the card overlaps the board`).toBe(0);
-    const [card, frame] = await Promise.all([page.locator(`#moment-panel-${id}`).boundingBox(), page.locator('.tp-frame').boundingBox()]);
-    if (wide) expect(card.x, `${id}: beside the board, with a gap`).toBeGreaterThan(frame.x + frame.width);
-    else expect(card.y, `${id}: below the board`).toBeGreaterThan(frame.y + frame.height);
-  }
-  if (wide) {
-    // With a moment in the middle of the screen, tapping it shows its card on screen too, level with The Little Guests.
-    const vh = page.viewportSize().height;
+// Rhys, 3 Dec: each card drops down directly under its moment, inside the menu, with no tilt or offset: centred in the column,
+// with equal padding either side, at phone and tablet widths too.
+for (const width of [360, 390, 768]) {
+  test(`table plan at ${width}px: a moment's card opens under its title, straight and centred with equal padding`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'phone');
+    const ctx = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    await page.goto('/designed');
     for (const id of ['ceremony', 'evening']) {
-      await page.locator(`#moment-${id}`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
-      await page.locator(`#moment-${id}`).click();
-      // the page may glide the card into view, so wait for it to settle on screen
-      await expect.poll(async () => { const r = await page.locator(`#moment-panel-${id}`).boundingBox(); return r.y >= 0 && r.y + r.height <= vh; }, { message: `${id}: card on screen`, timeout: 3000 }).toBe(true);
+      await page.locator(`#moment-${id}`).scrollIntoViewIfNeeded();
+      await page.locator(`#moment-${id}`).tap();
+      await expect(page.locator(`#moment-panel-${id}`)).toBeVisible();
+      // measured once its short drop-in (a 4px slide, no rotation) has finished
+      await page.locator(`#moment-panel-${id}`).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+      const m = await page.evaluate((id) => {
+        const card = document.getElementById(`moment-panel-${id}`), col = card.parentElement.getBoundingClientRect(), c = card.getBoundingClientRect();
+        const title = document.getElementById(`moment-${id}`).getBoundingClientRect(), cs = getComputedStyle(card);
+        const r = document.createRange(); let L = 1e9, R = -1e9;
+        const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) { if (!w.currentNode.textContent.trim()) continue; r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) { L = Math.min(L, q.left); R = Math.max(R, q.right); } }
+        return { transform: cs.transform, pad: [parseFloat(cs.paddingLeft), parseFloat(cs.paddingRight)], inCol: [c.left - col.left, col.right - c.right], text: [L - c.left, c.right - R], under: c.top - title.bottom, inside: card.parentElement.tagName };
+      }, id);
+      expect(m.transform, `${id}: no tilt`).toBe('none');
+      expect(m.inside, `${id}: inside its moment`).toBe('LI');
+      expect(m.under, `${id}: directly under its title`).toBeGreaterThanOrEqual(-1);
+      expect(Math.abs(m.pad[0] - m.pad[1]), `${id}: equal padding`).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(m.inCol[0] - m.inCol[1]), `${id}: centred in its column`).toBeLessThanOrEqual(1);
+      expect(Math.abs(m.text[0] - m.text[1]), `${id}: its words sit centred`).toBeLessThanOrEqual(2);
     }
-  }
-});
+    await expect(page.locator('.tp-note:visible'), 'several open at once').toHaveCount(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    await ctx.close();
+  });
+}
 
 test('without JavaScript all five moments and all six keepsakes are readable', async ({ browser }, info) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });

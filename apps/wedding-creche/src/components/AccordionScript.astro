@@ -1,0 +1,31 @@
+---
+// Click-down accordions for whole sections (Rhys, 3 Dec). Mark a section [data-accordion], its heading [data-accordion-title]
+// and the part (or parts) that drop down [data-accordion-body]. With JavaScript, the heading's words go inside a button
+// (aria-expanded, aria-controls); the bodies start collapsed and several sections can be open at once. Without JavaScript
+// nothing is hidden. The words themselves never change.
+---
+<script>
+  import { track } from '@grow/analytics';
+  let n = 0;
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((root) => {
+    const title = root.querySelector<HTMLElement>('[data-accordion-title]');
+    const bodies = Array.from(root.querySelectorAll<HTMLElement>('[data-accordion-body]'));
+    if (!title || !bodies.length || title.querySelector('.acc-toggle')) return;
+    bodies.forEach((b) => { if (!b.id) b.id = `acc-body-${++n}`; b.hidden = true; });
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'acc-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', bodies.map((b) => b.id).join(' '));
+    while (title.firstChild) btn.appendChild(title.firstChild);
+    title.appendChild(btn);
+    root.classList.add('is-accordion');
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      bodies.forEach((b) => { b.hidden = !open; });
+      root.classList.toggle('is-open', open);
+      if (open) track('disclosure_opened', { item: (root.getAttribute('aria-labelledby') ?? 'section').slice(0, 40), where: 'home-section' });
+    });
+  });
+</script>

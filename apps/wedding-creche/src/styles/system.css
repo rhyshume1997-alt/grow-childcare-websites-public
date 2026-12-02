@@ -191,3 +191,22 @@ html[data-theme="plain"] { --ui-accent-press: #081b2e; --ui-quiet-press: #dfe6ee
 .copy-note { padding: var(--ui-pad); border: var(--ui-border) solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-tint); }
 .copy-note .to-confirm { margin: 0 0.5em 0 0; }
 .copy-actions { margin-top: 1.5rem; }
+
+/* ---------- Click-down sections (Rhys, 3 Dec) ----------
+   The section's own heading is the title row: same type, same place, with a chevron. Its content drops down beneath it. */
+.acc-toggle {
+  display: inline-flex; align-items: center; gap: 0.6em; width: 100%; min-height: var(--ui-tap); padding: 0; margin: 0;
+  border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.centre .acc-toggle, .section-head.centre .acc-toggle { justify-content: center; }
+.acc-toggle::after {
+  content: ""; flex: none; width: 0.55rem; height: 0.55rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; opacity: 0.7;
+  transform: translateY(-25%) rotate(45deg); transition: transform 220ms ease;
+}
+.acc-toggle[aria-expanded="true"]::after { transform: translateY(15%) rotate(225deg); }
+.acc-toggle:focus-visible { outline: 2px solid var(--ui-text); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .acc-toggle::after { transition: none; } }
+/* A collapsed section is just its title row: no gap under the heading */
+.is-accordion:not(.is-open) [data-accordion-title] { margin-bottom: 0; }

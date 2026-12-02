@@ -13,6 +13,7 @@ import CopyText from '../components/CopyText.astro';
 import CopyBlocks from '../components/CopyBlocks.astro';
 import { copySection, plain } from '../lib/homeCopy';
 import EnquiryForm from '../components/EnquiryForm.tsx';
+import AccordionScript from '../components/AccordionScript.astro';
 import { enquiryProps } from '../lib/enquiry';
 const form = enquiryProps();
 const [hero, different, upTo, something, prices, chat, people, love, booking] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => copySection(n));
@@ -63,10 +64,10 @@ const copyH2 = (parts: Parameters<typeof plain>[0]) => { const t = plain(parts);
 </section>
 
 {[[upTo, 'up-to'], [something, 'something'], [prices, 'prices'], [chat, 'chat']].map(([sec, key], i) => (
-  <section class={i % 2 === 0 ? 's-section s-band' : 's-section'} aria-labelledby={`${key}-title`}>
+  <section class={i % 2 === 0 ? 's-section s-band' : 's-section'} aria-labelledby={`${key}-title`} data-accordion>
     <div class="s-wrap s-prose">
-      <h2 class={copyH2((sec as typeof upTo).heading)} id={`${key}-title`} data-copy><CopyText parts={(sec as typeof upTo).heading} /></h2>
-      <CopyBlocks blocks={(sec as typeof upTo).blocks} />
+      <h2 class={copyH2((sec as typeof upTo).heading)} id={`${key}-title`} data-copy data-accordion-title><CopyText parts={(sec as typeof upTo).heading} /></h2>
+      <div data-accordion-body><CopyBlocks blocks={(sec as typeof upTo).blocks} /></div>
     </div>
   </section>
 ))}
@@ -177,6 +178,8 @@ const copyH2 = (parts: Parameters<typeof plain>[0]) => { const t = plain(parts);
     <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} />
   </div></div>
 </section>
+
+<AccordionScript />
 
 <script>
   import { track } from '@grow/analytics';

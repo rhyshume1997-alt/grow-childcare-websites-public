@@ -6,7 +6,8 @@ import { test, expect } from '@playwright/test';
 const PAGES = ['/', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`])];
 // Controls that aren't buttons in the visual sense: the envelope picture, the table plan's tabs, the calendar's
 // own day and month controls (checked separately) and the calendar link.
-const NOT_BUTTONS = '.cal-nav, .cal-toggle, .cal-day, [role="tab"], [data-invitation-open], [data-invitation-close]';
+// The click-down title rows (3 Dec: the moments and the home page sections) are disclosure controls, like the FAQ rows.
+const NOT_BUTTONS = '.cal-nav, .cal-toggle, .cal-day, [role="tab"], .tp-moment, .acc-toggle, [data-invitation-open], [data-invitation-close]';
 
 async function measure(page) {
   return page.evaluate((NOT_BUTTONS) => {
