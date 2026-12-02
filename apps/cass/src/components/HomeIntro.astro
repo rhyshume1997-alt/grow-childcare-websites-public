@@ -6,7 +6,8 @@ import CassFact from './CassFact.astro';
 import photos from '../data/photos.json';
 const hero = (photos as { slots: { id: string; src: string | null; alt: string | null; approvedBy: string | null; showsChildren: boolean }[] }).slots.find((s) => s.id === 'hero');
 const photo = hero && hero.src && hero.alt && hero.approvedBy && hero.showsChildren === false ? hero : null;
-const links: [string, string][] = [['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What parents say'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'Questions'], ['#enquire', 'Get in touch']];
+// The menu uses Lesley's headings, in her order.
+const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What parents say'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']];
 ---
 <section class={`home-intro${photo ? ' home-intro--photo' : ''}`} id="about" aria-labelledby="hero-h">
   {photo && <img class="hero-img" src={photo.src!} alt={photo.alt!} width="1600" height="700" fetchpriority="high" />}

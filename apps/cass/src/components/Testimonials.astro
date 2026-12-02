@@ -1,7 +1,7 @@
 ---
 // What parents say: comments in the parents' own words, each with the parent's initials under it. The list is src/data/testimonials.json. There is no
-// field for a name, so a name cannot be shown, and the build stops if a comment has no approver. Until CASS supplies a comment's initials the caption
-// reads "A parent" with a small mark. No ratings, no stars, no review widget.
+// field for a name, so a name cannot be shown, and the build stops if a comment has no approver. Until CASS supplies a comment's initials it is shown
+// unattributed, with a small "initials to be confirmed" mark. No ratings, no stars, no review widget.
 import CassFact from './CassFact.astro';
 import data from '../data/testimonials.json';
 interface Quote { text: string; approvedBy: string | null; initials?: string | null; service?: string | null }
@@ -13,7 +13,6 @@ for (const [i, q] of quotes.entries()) {
   if (!q.approvedBy) throw new Error(`testimonials.json: comment ${i + 1} has no approvedBy. Nothing is shown until someone at CASS approves it.`);
   if (q.initials && !/^[A-Z]\.?( ?[A-Z]\.?){0,3}$/.test(q.initials)) throw new Error(`testimonials.json: comment ${i + 1} has initials "${q.initials}". Use capital letters only, like J.M.`);
 }
-const caption = (q: Quote) => q.initials ?? (q.service ? `A parent at ${q.service}` : 'A parent');
 ---
 <section class="band band--paper testimonials" id="parents-say" aria-labelledby="say-h">
   <div class="wrap">
@@ -21,7 +20,7 @@ const caption = (q: Quote) => q.initials ?? (q.service ? `A parent at ${q.servic
     {quotes.length > 0
       ? <ul class="quote-list" role="list" data-testimonials>
           {quotes.map((q) => (
-            <li><figure class="quote"><blockquote><p>{q.text}</p></blockquote><figcaption>{caption(q)}{!q.initials && <> <span class="fact-flag fact-flag--missing" data-fact-status="missing" data-note="Not supplied yet. Please provide this." title="Not supplied yet. Please provide this.">initials to be confirmed</span></>}</figcaption></figure></li>
+            <li><figure class="quote"><blockquote><p>{q.text}</p></blockquote><figcaption>{q.initials ?? <span class="fact-flag fact-flag--missing" data-fact-status="missing" data-note="Not supplied yet. Please provide this." title="Not supplied yet. Please provide this.">initials to be confirmed</span>}</figcaption></figure></li>
           ))}
         </ul>
       : <p class="section-intro" data-testimonials-empty><CassFact path="local.testimonials.placeholder" placeholder="Comments from our parents, shown without names" /></p>}

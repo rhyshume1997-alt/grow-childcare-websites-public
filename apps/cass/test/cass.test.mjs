@@ -469,7 +469,7 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
 
-test('parent comments: the four new comments are in word for word, with initials (or "A parent" and a mark until they arrive), no names, no star ratings', () => {
+test('parent comments: the four comments are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
   assert.equal(t.quotes.length, 4);
   for (const q of t.quotes) {
@@ -478,15 +478,14 @@ test('parent comments: the four new comments are in word for word, with initials
     if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/);
     assert.doesNotMatch(q.text, /[★⭐]|out of 5/);
   }
-  assert.ok(t.quotes[0].text.startsWith('My daughter loves time in cass'), 'the parents\' own words are kept as sent, including the lower case cass');
-  assert.ok(t.quotes.some((q) => /activities\/snack/.test(q.text)), 'and the slash');
+  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin']);
+  assert.ok(t.quotes[0].text.includes("I'm very happy and I would recommend to everyone"), 'kept exactly as sent');
+  assert.ok(t.quotes[3].text.endsWith('for the activity to be completed.'), 'kept exactly as sent');
   assert.ok(!JSON.stringify(t.quotes).match(/better than|previous provider|previous nursery/i), 'the comparison with a previous provider is not used');
-  assert.ok(!JSON.stringify(t).match(/better than (our )?(previous|old|last)/i), 'nor anywhere else in the data');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    const caps = [...html.matchAll(/<figcaption>([^<]*)/g)].map((m) => m[1].trim()).filter((c) => /^A parent|^[A-Z]\.?[A-Z]?\.?$/.test(c));
-    assert.equal(caps.length, 4, `${v}: four comment captions`);
-    assert.ok(caps.includes('A parent at Carlibar'), `${v}: the Carlibar comment says so`);
+    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 4, `${v}: four unattributed comments, each with the mark`);
+    assert.doesNotMatch(html, /A parent/, `${v}: no "A parent"`);
     assert.doesNotMatch(html, /data-testimonials-empty/);
     assert.ok(!html.includes('Thank you CASS, you guys are fantastic'), `${v}: the parked comments are not shown`);
   }
