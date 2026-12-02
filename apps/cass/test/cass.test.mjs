@@ -641,3 +641,26 @@ test('Our services: every service is a collapsed click-down panel (a native deta
     }
   }
 });
+
+test('What parents say: both options come from the same page (a switch, and a mark and initials slot under every comment); the comment words and the number of comments do not depend on the option', { skip: !fs.existsSync(dist) }, () => {
+  const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
+  for (const q of t.quotes) if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/, 'initials are only ever real, capital letters (none are known yet)');
+  for (const v of ['plain', 'designed', 'mix']) {
+    const html = read(path.join(dist, `${v}.html`));
+    assert.ok(html.includes('data-quote-switch'), `${v}: the switch is on the page`);
+    assert.ok(html.includes('?quotes=initials#parents-say') && html.includes('data-quotes-option="none"'), `${v}: both options are linked`);
+    assert.equal((html.match(/<figure class="quote">/g) || []).length, t.quotes.length, `${v}: every comment is on the page whichever option is chosen`);
+  }
+  assert.match(read(path.join(app, 'src/styles/system.css')), /html:not\(\[data-quotes="initials"\]\) \.quote figcaption \{ display: none; \}/, 'no initials by default');
+});
+
+test('dropdowns: only Our services has them. What we do (Breakfast club, After school care, a place for everyone), the opening, the FAQs and the holiday club page have none', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of ['plain.html', 'designed.html', 'mix.html', 'plain/our-services.html', 'designed/our-services.html', 'mix/our-services.html', 'plain/holiday-club.html', 'designed/holiday-club.html', 'mix/holiday-club.html']) {
+    const html = read(path.join(dist, f));
+    const all = (html.match(/<details/g) || []).length;
+    const inServices = ((html.match(/<section[^>]*id="services"[\s\S]*?<\/section>/) || [''])[0].match(/<details/g) || []).length;
+    assert.equal(all, inServices, `${f}: every dropdown is in Our services`);
+    const what = (html.match(/<section[^>]*id="what-we-do"[\s\S]*?<\/section>/) || [''])[0];
+    assert.doesNotMatch(what, /<details|<summary|aria-expanded/, `${f}: What we do has nothing to open`);
+  }
+});

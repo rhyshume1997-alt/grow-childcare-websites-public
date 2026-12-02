@@ -55,19 +55,42 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('What parents say: all eight comments word for word, unattributed with an "initials to be confirmed" mark, and no policies section', async ({ page }) => {
+    test('What parents say: all eight comments word for word; by default no initials and no mark, and no policies section', async ({ page }) => {
       await page.goto(at(v));
       const sec = page.locator('#parents-say');
       await expect(sec.locator('h2')).toHaveText('What parents say');
       const quotes = sec.locator('figure.quote');
       await expect(quotes).toHaveCount(8);
       await expect(quotes.nth(0).locator('blockquote')).toHaveText("My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone");
-      for (const c of await quotes.locator('figcaption').all()) {
-        await expect(c).toHaveText('initials to be confirmed');
+      await expect(page.locator('html')).toHaveAttribute('data-quotes', 'none');
+      for (const c of await quotes.locator('figcaption').all()) await expect(c, 'nothing under a comment by default').toBeHidden();
+      await expect(sec.locator('.fact-flag:visible')).toHaveCount(0);
+      expect(await sec.innerText()).not.toMatch(/A parent|better than|previous provider|initials/i);
+      await expect(page.locator('#policies')).toHaveCount(0);
+    });
+
+    test('What parents say, with initials (?quotes=initials): the same eight comments, each with its initials or the "initials to be confirmed" mark; the switch moves between the two', async ({ page }) => {
+      await page.goto(at(v));
+      const words = await page.locator('#parents-say figure.quote blockquote').allInnerTexts();
+      expect(words.length).toBe(8);
+      const sw = page.locator('[data-quote-switch]');
+      await expect(sw.locator('a[data-quotes-option="none"]')).toHaveAttribute('aria-current', 'true');
+      await sw.locator('a[data-quotes-option="initials"]').click();
+      await expect(page).toHaveURL(/\?quotes=initials/);
+      await expect(page.locator('html')).toHaveAttribute('data-quotes', 'initials');
+      await expect(sw.locator('a[data-quotes-option="initials"]')).toHaveAttribute('aria-current', 'true');
+      const caps = page.locator('#parents-say figure.quote figcaption');
+      await expect(caps).toHaveCount(8);
+      for (const c of await caps.all()) {
+        await expect(c).toBeVisible();
+        await expect(c).toHaveText('initials to be confirmed'); // no real initials are known yet, and none are made up
         await expect(c.locator('.fact-flag')).toBeVisible();
       }
-      expect(await sec.innerText()).not.toMatch(/A parent|better than|previous provider/i);
-      await expect(page.locator('#policies')).toHaveCount(0);
+      expect(await page.locator('#parents-say figure.quote blockquote').allInnerTexts(), 'the words are the same in both options').toEqual(words);
+      await page.locator('[data-quote-switch] a[data-quotes-option="none"]').click();
+      await expect(page.locator('html')).toHaveAttribute('data-quotes', 'none');
+      await expect(page.locator('#parents-say .fact-flag:visible')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'no sideways scroll').toBeLessThanOrEqual(0);
     });
 
     test('the home sections are in Lesley\'s order, the menu uses her headings, and What we do has three short pieces with nothing to open', async ({ page }) => {

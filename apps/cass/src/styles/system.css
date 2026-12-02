@@ -173,3 +173,8 @@ body.s-plain .home-intro--photo, body.s-plain .home-intro--photo .page-title, bo
 .school-list { list-style: disc; margin: var(--sp-2, 1rem) 0; padding-left: 1.4rem; columns: 1; }
 .school-list li { padding: 0.15rem 0; }
 @media (min-width: 40rem) { .school-list { columns: 2; column-gap: var(--sp-4, 2rem); } }
+
+/* 12. What parents say has two options to compare: without initials (the default) and with initials (?quotes=initials). The comment words never change. */
+html:not([data-quotes="initials"]) .quote figcaption { display: none; }
+.quote-switch { margin-top: 0; }
+.quote-switch a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }

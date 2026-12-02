@@ -2,6 +2,8 @@
 // What parents say: comments in the parents' own words, each with the parent's initials under it. The list is src/data/testimonials.json. There is no
 // field for a name, so a name cannot be shown, and the build stops if a comment has no approver. Until CASS supplies a comment's initials it is shown
 // unattributed, with a small "initials to be confirmed" mark. No ratings, no stars, no review widget.
+// Two options from the same page, for Lesley to compare: by default no initials are shown; with ?quotes=initials (or the "With initials" link) each comment
+// shows its initials, or the mark where none are known yet. The comment words are the same either way (src/scripts/enhance.ts sets html[data-quotes]).
 import CassFact from './CassFact.astro';
 import data from '../data/testimonials.json';
 interface Quote { text: string; approvedBy: string | null; initials?: string | null; service?: string | null }
@@ -17,6 +19,15 @@ for (const [i, q] of quotes.entries()) {
 <section class="band band--paper testimonials" id="parents-say" aria-labelledby="say-h">
   <div class="wrap">
     <h2 id="say-h">What parents say</h2>
+    {quotes.length > 0 && (
+      <nav class="service-links quote-switch" aria-label="How the comments are shown" data-quote-switch>
+        <p class="jump-label">Comments:</p>
+        <ul>
+          <li><a href="?quotes=none#parents-say" data-quotes-option="none" aria-current="true">Without initials</a></li>
+          <li><a href="?quotes=initials#parents-say" data-quotes-option="initials">With initials</a></li>
+        </ul>
+      </nav>
+    )}
     {quotes.length > 0
       ? <ul class="quote-list" role="list" data-testimonials>
           {quotes.map((q) => (

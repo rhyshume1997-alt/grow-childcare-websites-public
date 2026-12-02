@@ -95,6 +95,8 @@ Each service has a **Call** button with that setting's own mobile number (from t
 
 Comments are shown in the parents' own words, word for word, with the parent's initials under them. Add each one to `testimonials.json` as `{ "text": "...", "approvedBy": "who at CASS approved it", "initials": "J.M.", "service": "Carlibar" }`. Only `text` and `approvedBy` are required. Until a comment has `initials` it shows "A parent" (or "A parent at Carlibar" when `service` is set) with a small "initials to be confirmed" mark. There is no field for a name and the build refuses one. Record the approver by first name only (the format is checked), so no surname goes into the public repository.
 
+**Initials option for Lesley to compare.** What parents say shows the comments two ways from the same page: by default with no initials, and with initials when the address ends `?quotes=initials` (the two links above the comments do the same). With initials, a comment shows its `initials` from `testimonials.json`, or the "initials to be confirmed" mark where none are known. No parent initials are known yet (Lesley's emails say the comments are anonymous), so every comment shows the mark on that option; add real initials only from what Lesley or the evaluation forms give, never guess them.
+
 All eight of Lesley's comments are shown (four sent via Lauren and the four from the old website). The parents' own words are kept exactly, including their exclamation marks, which the voice test leaves out for comments. A comment saying CASS is better than a previous provider is not used anywhere.
 
 ## The photographs

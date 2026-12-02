@@ -66,3 +66,13 @@ document.addEventListener('pointerdown', (e) => {
   if (el.matches(':disabled, [disabled], [aria-disabled="true"]') || el.closest('fieldset:disabled')) return;
   try { navigator.vibrate(10); } catch { /* some browsers refuse without a recent tap: nothing to do */ }
 }, { passive: true });
+
+// 4. What parents say: two options to compare, from the same page. ?quotes=initials shows each comment's initials (or the "initials to be confirmed"
+// mark where none are known); anything else shows the comments without initials. The words of the comments are the same either way.
+{
+  const mode = new URLSearchParams(location.search).get('quotes') === 'initials' ? 'initials' : 'none';
+  document.documentElement.dataset.quotes = mode;
+  document.querySelectorAll('[data-quotes-option]').forEach((a) => {
+    if (a.getAttribute('data-quotes-option') === mode) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+}
