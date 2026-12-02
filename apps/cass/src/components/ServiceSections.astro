@@ -1,7 +1,9 @@
 ---
-// Our services: one section per service, the same in all three versions. Each holds what the service is (its schools and what it runs), how to
-// reach it (a Call button, its email, an Enquire button) and its Care Inspectorate registration number. Holiday club has its own section at the end.
-// Nothing opens or closes. Wording is the approved formula from the home page copy (src/data/local-facts.json, "services"); the details come from the
+// Our services: one click-down panel per service, the same in all three versions. Collapsed by default, opened by the service name or the Show details
+// button, and any number can be open at once. Each holds what the service is (its schools and what it runs), how to reach it (a Call button, its
+// email, an Enquire button) and its Care Inspectorate registration number. Holiday club has its own panel at the end. It is a native <details>, so it
+// works by keyboard (Tab, then Enter or Space), on phones and with scripting off. The id sits on the panel inside, so a link such as #riverside opens
+// that service. Wording is the approved formula from the home page copy (src/data/local-facts.json, "services"); the details come from the
 // register, src/data/local-facts.json and src/data/inspections.json, so they carry the usual marks until CASS confirms them.
 import CassFact from './CassFact.astro';
 import CallService from './CallService.astro';
@@ -17,36 +19,48 @@ const rows = serviceRows();
 </nav>
 <div class="svc-list" data-directory>
   {rows.map((r) => (
-    <article class="svc" id={r.id} data-service={r.id} aria-labelledby={`svc-${r.id}-h`}>
-      <h3 id={`svc-${r.id}-h`}>{r.name} service</h3>
-      <dl class="meta">
-        <div><dt>Schools</dt><dd><CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" quiet /></dd></div>
-        <div><dt>What we run</dt><dd><CassFact path={r.offersPath} variant="inline" quiet /></dd></div>
-        <div><dt>Where</dt><dd><CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" quiet />{fact(`cass.directory.services.${r.id}.address`).showValue && <>, <CassFact path={`cass.directory.services.${r.id}.address`} variant="inline" quiet /></>}</dd></div>
-        <div><dt>School run</dt><dd><CassFact path={`local.svc.${r.id}.schoolrun`} variant="inline" quiet placeholder="Collection arrangements to be supplied" /></dd></div>
-        <div><dt>Phone</dt><dd>{r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`cass.directory.services.${r.id}.phone`} />}{r.phone.showValue && <CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />}</dd></div>
-        <div><dt>Email</dt><dd>{r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}{r.email.showValue && <CassFact path={`route.${r.id}.inbox`} flagOnly />}</dd></div>
-        <div class="svc-ci">
-          <dt>Care Inspectorate</dt>
-          <dd>
-            Registration number {r.ciNumber ? <strong>{r.ciNumber}</strong> : <span class="fact-flag fact-flag--missing" data-fact-status="missing">to be supplied</span>}{r.ciNumber && !r.ciConfirmed && <> <span class="fact-flag fact-flag--unverified" data-fact-status="unverified" data-note="Taken from your current website. Please confirm it is still correct." title="Taken from your current website. Please confirm it is still correct.">unconfirmed</span></>}.
-            Registered for up to <CassFact path={`local.svc.${r.id}.capacity`} variant="inline" quiet /> children.
-            {r.ciReport && <> <a class="in-text" href={r.ciReport} target="_blank" rel="noopener noreferrer">Read the inspection report<span class="visually-hidden"> for {r.name} (opens the Care Inspectorate website in a new tab)</span></a></>}
-          </dd>
-        </div>
-      </dl>
-      <p class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><CallService id={r.id} name={r.name} /></p>
-    </article>
+    <details class="svc" data-service={r.id}>
+      <summary>
+        <span class="s-name">{r.name} service</span>
+        <span class="s-schools"><CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" quiet /></span>
+        <span class="s-toggle" aria-hidden="true"><span class="t-closed">Show details</span><span class="t-open">Hide details</span></span>
+      </summary>
+      <div class="svc-panel" id={r.id}>
+        <dl class="meta">
+          <div><dt>Schools</dt><dd><CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" quiet /></dd></div>
+          <div><dt>What we run</dt><dd><CassFact path={r.offersPath} variant="inline" quiet /></dd></div>
+          <div><dt>Where</dt><dd><CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" quiet />{fact(`cass.directory.services.${r.id}.address`).showValue && <>, <CassFact path={`cass.directory.services.${r.id}.address`} variant="inline" quiet /></>}</dd></div>
+          <div><dt>School run</dt><dd><CassFact path={`local.svc.${r.id}.schoolrun`} variant="inline" quiet placeholder="Collection arrangements to be supplied" /></dd></div>
+          <div><dt>Phone</dt><dd>{r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`cass.directory.services.${r.id}.phone`} />}{r.phone.showValue && <CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />}</dd></div>
+          <div><dt>Email</dt><dd>{r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}{r.email.showValue && <CassFact path={`route.${r.id}.inbox`} flagOnly />}</dd></div>
+          <div class="svc-ci">
+            <dt>Care Inspectorate</dt>
+            <dd>
+              Registration number {r.ciNumber ? <strong>{r.ciNumber}</strong> : <span class="fact-flag fact-flag--missing" data-fact-status="missing">to be supplied</span>}{r.ciNumber && !r.ciConfirmed && <> <span class="fact-flag fact-flag--unverified" data-fact-status="unverified" data-note="Taken from your current website. Please confirm it is still correct." title="Taken from your current website. Please confirm it is still correct.">unconfirmed</span></>}.
+              Registered for up to <CassFact path={`local.svc.${r.id}.capacity`} variant="inline" quiet /> children.
+              {r.ciReport && <> <a class="in-text" href={r.ciReport} target="_blank" rel="noopener noreferrer">Read the inspection report<span class="visually-hidden"> for {r.name} (opens the Care Inspectorate website in a new tab)</span></a></>}
+            </dd>
+          </div>
+        </dl>
+        <p class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><CallService id={r.id} name={r.name} /></p>
+      </div>
+    </details>
   ))}
-  <article class="svc svc--holiday" id="holiday-club" data-service="holiday-club" aria-labelledby="svc-holiday-h">
-    <h3 id="svc-holiday-h">Holiday club</h3>
-    <p class="svc-lead">Holiday club runs from our Riverside service for children from schools across <CassFact path="cass.directory.svc.coverage" variant="inline" />. <CassFact path="local.holiday.closures" variant="inline" /></p>
-    <dl class="meta">
-      <div><dt>Where</dt><dd><CassFact path="cass.directory.hc.venue" variant="inline" quiet /></dd></div>
-      <div><dt>Hours</dt><dd>Full day <CassFact path="local.hours.holiday_full" variant="inline" />, or <CassFact path="local.hours.holiday_short" variant="inline" /></dd></div>
-      <div><dt>Lunch</dt><dd><CassFact path="local.school_run.holiday_lunch" variant="inline" /></dd></div>
-      <div><dt>Booking</dt><dd><CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></dd></div>
-    </dl>
-    <p class="enquire-pair"><a class="btn btn--primary" href={L('/contact-us?service=holiday-club#enquire')} data-service-link data-route="holiday-club">Enquire about holiday club</a><a class="btn btn--secondary" href={L('/holiday-club')}>More about holiday club</a></p>
-  </article>
+  <details class="svc svc--holiday" data-service="holiday-club">
+    <summary>
+      <span class="s-name">Holiday club</span>
+      <span class="s-schools">For children from schools across <CassFact path="cass.directory.svc.coverage" variant="inline" quiet /></span>
+      <span class="s-toggle" aria-hidden="true"><span class="t-closed">Show details</span><span class="t-open">Hide details</span></span>
+    </summary>
+    <div class="svc-panel" id="holiday-club">
+      <p class="svc-lead">Holiday club runs from our Riverside service. <CassFact path="local.holiday.closures" variant="inline" /></p>
+      <dl class="meta">
+        <div><dt>Where</dt><dd><CassFact path="cass.directory.hc.venue" variant="inline" quiet /></dd></div>
+        <div><dt>Hours</dt><dd>Full day <CassFact path="local.hours.holiday_full" variant="inline" />, or <CassFact path="local.hours.holiday_short" variant="inline" /></dd></div>
+        <div><dt>Lunch</dt><dd><CassFact path="local.school_run.holiday_lunch" variant="inline" /></dd></div>
+        <div><dt>Booking</dt><dd><CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></dd></div>
+      </dl>
+      <p class="enquire-pair"><a class="btn btn--primary" href={L('/contact-us?service=holiday-club#enquire')} data-service-link data-route="holiday-club">Enquire about holiday club</a><a class="btn btn--secondary" href={L('/holiday-club')}>More about holiday club</a></p>
+    </div>
+  </details>
 </div>

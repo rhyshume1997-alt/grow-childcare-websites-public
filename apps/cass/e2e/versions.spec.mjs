@@ -7,11 +7,12 @@ const SIMPLE = ['plain', 'mix'];
 const at = (v, p = '') => `/${v}${p}`;
 
 for (const v of VERSIONS) {
-  test(`${v}: the Our services link lands on the list of services, with every service in full, on desktop and phone`, async ({ page }) => {
+  test(`${v}: the Our services link lands on the list of services, with every service as a panel that opens, on desktop and phone`, async ({ page }) => {
     await page.goto(at(v, '/prices'));
     await page.locator('header.site nav a', { hasText: 'Our services' }).click();
     await expect(page).toHaveURL(new RegExp(`/${v}/our-services#services$`));
-    await expect(page.locator('#services article.svc')).toHaveCount(7);
+    await expect(page.locator('#services details.svc')).toHaveCount(7);
+    for (const summary of await page.locator('#services details.svc summary').all()) await summary.click();
     for (const id of ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock']) {
       const s = page.locator(`#services [data-service="${id}"]`);
       for (const label of ['What we run', 'Where', 'School run', 'Phone', 'Email', 'Care Inspectorate']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
@@ -93,7 +94,7 @@ for (const v of SIMPLE) {
       const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
       const page = await ctx.newPage();
       await page.goto(at(v));
-      await expect(page.locator('#services article.svc')).toHaveCount(7);
+      await expect(page.locator('#services details.svc')).toHaveCount(7);
       await expect(page.locator('[data-contact-fallback]').first()).toBeVisible();
       await ctx.close();
     });

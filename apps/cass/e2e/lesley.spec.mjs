@@ -208,7 +208,7 @@ for (const v of VERSIONS) {
       await page.goto(at(v, '/our-services'));
       const text = await page.locator('main').evaluate((m) => m.textContent);
       for (const label of ['What we run', 'Where', 'School run', 'Care Inspectorate', 'Holiday club']) expect(text, `${v}: ${label}`).toContain(label);
-      await expect(page.locator('article.svc')).toHaveCount(7);
+      await expect(page.locator('details.svc')).toHaveCount(7);
       for (const id of SERVICES) expect(await page.locator(`a[href^="mailto:"][data-route="${id}"]`).count(), `${v} ${id} email`).toBeGreaterThan(0);
       for (const id of SERVICES) expect(await page.locator(`a[href^="tel:"][data-route="${id}"]`).count(), `${v} ${id} phone`).toBeGreaterThan(0);
     });

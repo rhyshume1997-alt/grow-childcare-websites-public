@@ -55,12 +55,12 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('What parents say: the four comments word for word, unattributed with an "initials to be confirmed" mark, and no policies section', async ({ page }) => {
+    test('What parents say: the five comments word for word, unattributed with an "initials to be confirmed" mark, and no policies section', async ({ page }) => {
       await page.goto(at(v));
       const sec = page.locator('#parents-say');
       await expect(sec.locator('h2')).toHaveText('What parents say');
       const quotes = sec.locator('figure.quote');
-      await expect(quotes).toHaveCount(4);
+      await expect(quotes).toHaveCount(5);
       await expect(quotes.nth(0).locator('blockquote')).toHaveText("My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone");
       for (const c of await quotes.locator('figcaption').all()) {
         await expect(c).toHaveText('initials to be confirmed');
@@ -89,17 +89,61 @@ for (const v of VERSIONS) {
       await expect(page.locator('#life-at-cass')).not.toContainText(/look at our settings/i);
     });
 
-    test('each service section holds its description, contact details and Care Inspectorate number, and a link row jumps to it', async ({ page }) => {
+    test('Our services: every service is a click-down panel, collapsed by default, more than one can be open, and each holds its content', async ({ page }) => {
       await page.goto(at(v));
-      await expect(page.locator('#services article.svc')).toHaveCount(7);
+      const panels = page.locator('#services details.svc');
+      await expect(panels).toHaveCount(7);
+      expect(await panels.evaluateAll((els) => els.filter((e) => e.open).length), 'all collapsed at first').toBe(0);
+      await expect(page.locator('#riverside')).toBeHidden();
+      const riverside = page.locator('#services details.svc[data-service="riverside"]');
+      await expect(riverside.locator('summary .s-name')).toHaveText('Riverside service');
+      await riverside.locator('summary').click();
+      await expect(riverside).toHaveJSProperty('open', true);
+      await page.locator('#services details.svc[data-service="giffnock"] summary').click();
+      await expect(riverside, 'a second one opening leaves the first open').toHaveJSProperty('open', true);
       const r = page.locator('#riverside');
-      await expect(r.locator('h3')).toHaveText('Riverside service');
+      await expect(r).toBeVisible();
       await expect(r).toContainText('Carolside Primary School and Busby Primary School');
       await expect(r).toContainText('CS2014324238');
       await expect(r.locator('a[href^="tel:"]').first()).toHaveAttribute('href', 'tel:07710618891');
       await expect(r.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:riverside@clarkstonafterschool.com');
+      await expect(r.locator('a.btn--primary')).toBeVisible();
+      await riverside.locator('summary').click();
+      await expect(riverside).toHaveJSProperty('open', false);
+    });
+
+    test('Our services by keyboard: Tab to a service name, Enter or Space opens and closes it, and the focus ring shows', async ({ page }) => {
+      await page.goto(at(v));
+      const sum = page.locator('#services details.svc summary').first();
+      await sum.focus();
+      await expect(sum).toBeFocused();
+      expect(await sum.evaluate((e) => getComputedStyle(e).outlineStyle)).not.toBe('none');
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#services details.svc').first()).toHaveJSProperty('open', true);
+      await page.keyboard.press('Space');
+      await expect(page.locator('#services details.svc').first()).toHaveJSProperty('open', false);
+      expect((await sum.boundingBox()).height, 'a tap target of at least 44px').toBeGreaterThanOrEqual(43.9);
+    });
+
+    test('a link to a service opens it: the Go to your service row and a #address, and it scrolls into view', async ({ page }) => {
+      await page.goto(at(v));
       await page.locator('.service-links a', { hasText: 'Giffnock' }).click();
+      await expect(page.locator('#services details.svc[data-service="giffnock"]')).toHaveJSProperty('open', true);
       await expect(page.locator('#giffnock')).toBeInViewport();
+      await page.goto(at(v, '/our-services#carlibar'));
+      await expect(page.locator('details.svc[data-service="carlibar"]')).toHaveJSProperty('open', true);
+      await expect(page.locator('#carlibar')).toBeInViewport();
+    });
+
+    test('Our services still works with scripting off: the panels open and close, and a link to a service reveals it', async ({ browser }, info) => {
+      const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+      const page = await ctx.newPage();
+      await page.goto(at(v, '/our-services'));
+      await page.locator('details.svc[data-service="netherlee"] summary').click();
+      await expect(page.locator('#netherlee')).toBeVisible();
+      await page.goto(at(v, '/our-services#eaglesham'));
+      await expect(page.locator('#eaglesham')).toBeVisible();
+      await ctx.close();
     });
 
     test('the new sections do not make the page wider than the screen and use no animation of their own', async ({ page }) => {

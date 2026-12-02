@@ -1,5 +1,5 @@
 {
- "_how": "Parent comments for the home page. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\", \"initials\": \"J.M.\" }. Only text and approvedBy are required. The comment is shown in the parent's own words, with their initials under it. Until initials is set the comment is shown unattributed, with a small \"initials to be confirmed\" mark under it. There is no field for a name, and the build refuses one. The four comments below are the wording Rhys sent on 2 Dec 2026 (from Lesley, via Lauren); the one about CASS being better than a previous provider is not used, because Lesley said it cannot be. \"parked\" holds the four earlier comments from the old website: they are not shown, because they use several exclamation marks and the pages keep to one. Move one back into quotes to use it.",
+ "_how": "Parent comments for the home page. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\", \"initials\": \"J.M.\" }. Only text and approvedBy are required. The comment is shown in the parent's own words, with their initials under it. Until initials is set the comment is shown unattributed, with a small \"initials to be confirmed\" mark under it. There is no field for a name, and the build refuses one. The first four comments below are the wording Rhys sent on 2 Dec 2026 (from Lesley, via Lauren), and the fifth is from a handwritten parent evaluation form Rhys supplied (the child's name is left out, and no name is used anywhere); the one about CASS being better than a previous provider is not used, because Lesley said it cannot be. \"parked\" holds the four earlier comments from the old website: they are not shown, because they use several exclamation marks and the pages keep to one. Move one back into quotes to use it.",
  "quotes": [
   {
    "text": "My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone",
@@ -22,6 +22,12 @@
   {
    "text": "Our child is enjoying the activities very much. They were not too keen on attending after school at first, while now they ask what activity is going to be on and whether we can leave them there for long enough for the activity to be completed.",
    "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+   "initials": null,
+   "service": null
+  },
+  {
+   "text": "He feels supported, safe and loved. Being there has helped him to thrive.",
+   "approvedBy": "Rhys (CASS), by message, 2 Dec 2026",
    "initials": null,
    "service": null
   }

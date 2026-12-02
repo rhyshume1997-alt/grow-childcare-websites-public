@@ -2,6 +2,23 @@
 // every service in full, and the contact routes still work.
 import { track } from '@grow/analytics';
 
+// 0. A link to a service (#riverside, or the Go to your service row) opens that service, scrolls to it and puts focus on its name. Native details already
+// reveals a closed panel when the address points inside it; this makes sure it also scrolls and focuses on every browser.
+function openFromHash(initial: boolean) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const details = document.getElementById(id)?.closest('details');
+  if (!details) return;
+  details.open = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => {
+    details.scrollIntoView({ block: 'start', behavior: initial || reduce ? 'auto' : 'smooth' });
+    details.querySelector('summary')?.focus({ preventScroll: true });
+  });
+}
+openFromHash(true);
+addEventListener('hashchange', () => openFromHash(false));
+
 // 1. Analytics events (no provider loads, nothing leaves the browser). Props are short strings, never personal details.
 document.addEventListener('click', (e) => {
   const a = (e.target as Element | null)?.closest('a');
@@ -11,6 +28,11 @@ document.addEventListener('click', (e) => {
   else if (a.getAttribute('data-contact') === 'phone') track('phone_clicked', { route });
   else if (a.getAttribute('data-contact') === 'email') track('email_clicked', { route });
 });
+// toggle does not bubble, so listen in the capture phase.
+document.addEventListener('toggle', (ev) => {
+  const d = ev.target as HTMLDetailsElement;
+  if (d instanceof HTMLDetailsElement && d.open && d.dataset.service) track('disclosure_opened', { route: d.dataset.service });
+}, { capture: true });
 document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
 
 // 3. Markers view (preview only): Annotated shows the pills, Clean hides every marker, Notes adds why. Remembered between pages.

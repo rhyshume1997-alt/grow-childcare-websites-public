@@ -18,17 +18,21 @@ async function noOverflow(page, where) {
 
 test.describe('the home page and the service sections on phones', () => {
   for (const w of WIDTHS) {
-    test(`${w}px: every service is a section on the page, nothing overflows, and the Enquire and Call buttons fit and are at least 44px tall`, async ({ page }, info) => {
+    test(`${w}px: every service is a collapsed panel, nothing overflows, and once open the Enquire and Call buttons fit and are at least 44px tall`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto('/');
       await noOverflow(page, `home at ${w}px`);
-      const cards = page.locator('#services article.svc');
+      const cards = page.locator('#services details.svc');
       await expect(cards).toHaveCount(7);
-      await expect(page.locator('main details')).toHaveCount(0);
+      await expect(page.locator('#what-we-do details')).toHaveCount(0);
       for (let i = 0; i < 7; i++) {
         const card = cards.nth(i);
         await card.scrollIntoViewIfNeeded();
+        const sb = await card.locator('summary').boundingBox();
+        expect(sb.height, 'the service name is a tap target').toBeGreaterThanOrEqual(43.9);
+        expect(sb.x + sb.width).toBeLessThanOrEqual(w + 0.5);
+        await card.locator('summary').click();
         const cb = await card.boundingBox();
         for (const btn of await card.locator('a.btn').all()) {
           const bb = await btn.boundingBox();
@@ -61,7 +65,8 @@ test.describe('the home page and the service sections on phones', () => {
     only390(info);
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/our-services#giffnock');
-    const card = page.locator('#giffnock');
+    await expect(page.locator('details.svc[data-service="giffnock"]')).toHaveJSProperty('open', true);
+    const card = page.locator('details.svc[data-service="giffnock"]');
     await expect(card).toBeInViewport();
     const bb = await card.boundingBox();
     expect(bb.x + bb.width).toBeLessThanOrEqual(320.5);
@@ -192,8 +197,8 @@ test.describe('text size, orientation and the home form', () => {
       for (const p of ['/', '/our-services', '/contact-us']) { await page.goto(p); await noOverflow(page, `${p} at ${w}x${h}`); }
       await page.goto('/');
       await expect(page.locator('header.site nav a').first()).toBeVisible();
-      await page.locator('#services article.svc').first().scrollIntoViewIfNeeded();
-      await expect(page.locator('#services article.svc h3').first()).toBeVisible();
+      await page.locator('#services details.svc').first().scrollIntoViewIfNeeded();
+      await expect(page.locator('#services details.svc summary').first()).toBeVisible();
     });
   }
 

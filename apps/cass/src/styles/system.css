@@ -106,22 +106,33 @@ html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); fo
 .team-text p { max-width: 36rem; }
 
 
-/* 7. Our services: one card per service (same in all three versions), and a row of links to jump to yours. */
+/* 7. Our services: one click-down panel per service (a native details), the same in all three versions, and a row of links to jump to yours. */
 .service-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; margin: var(--sp-2, 1rem) 0 var(--sp-3, 1.5rem); }
 .service-links .jump-label { margin: 0; font-weight: 700; }
 .service-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .service-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; border: var(--bw) solid var(--card-line); border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--card-bg); }
 .service-links a:hover { background: var(--card-tint); }
-.svc-list { display: grid; gap: var(--sp-3, 1.5rem); }
-.svc-list > .svc { margin: 0; padding: var(--pad) var(--pad) calc(var(--pad) + 0.25rem); border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); scroll-margin-top: 1rem; }
-.svc-list > .svc:first-child { padding-top: var(--pad); }
-.svc-list > .svc h3 { margin-top: 0; font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); }
-.svc-lead { max-width: 40rem; }
-.svc .meta { margin-top: var(--sp-2, 1rem); }
-.svc .meta > div:first-child { border-top: var(--bw) solid var(--card-line); padding-top: 0.7rem; }
-.svc .enquire-pair { margin: var(--sp-3, 1.5rem) 0 0; }
+.svc-list { display: grid; gap: var(--sp-2, 1rem); }
+details.svc { margin: 0; border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); scroll-margin-top: 1rem; }
+details.svc > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; min-height: 3.5rem; padding: 0.75rem var(--pad); list-style: none; cursor: pointer; }
+details.svc > summary::-webkit-details-marker { display: none; }
+details.svc > summary::marker { content: ""; }
+details.svc .s-name { flex: 1 1 14rem; font: 600 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)/1.25 var(--display, var(--head)); color: var(--accent); }
+details.svc .s-schools { flex: 2 1 16rem; color: var(--muted, #46564b); font-size: 1rem; }
+details.svc .s-toggle { flex: none; }
+details.svc .s-toggle::after { content: ""; width: 0.8rem; height: 0.8rem; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+details.svc[open] > summary .s-toggle::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+details.svc .t-open { display: none; }
+details.svc[open] .t-open { display: inline; }
+details.svc[open] .t-closed { display: none; }
+details.svc[open] > summary { border-bottom: var(--bw) solid var(--card-line); }
+.svc-panel { padding: var(--sp-2, 1rem) var(--pad) calc(var(--pad) + 0.25rem); scroll-margin-top: 1rem; }
+.svc-lead { max-width: 40rem; margin-top: 0; }
+.svc-panel .meta { margin-top: 0; }
+.svc-panel .meta > div:first-child { border-top: 0; }
+.svc-panel .enquire-pair { margin: var(--sp-3, 1.5rem) 0 0; }
 .svc-ci dd { overflow-wrap: anywhere; }
-@media (min-width: 64rem) { .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .svc-list > .svc--holiday { grid-column: 1 / -1; } }
+@media (max-width: 40rem) { details.svc > summary { padding: 0.7rem 1rem; } .svc-panel { padding: 0.75rem 1rem 1.25rem; } details.svc .s-toggle { margin-top: 0.15rem; } }
 
 /* 5. Show details / Hide details: a small button, pressed like every other button */
 .s-toggle { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--accent); border-radius: var(--r); background: transparent; color: var(--accent); font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -152,7 +163,6 @@ body.s-plain .home-intro--photo, body.s-plain .home-intro--photo .page-title, bo
   .life-grid { gap: var(--sp-2, 1rem); }
   .life-grid .photo-ph { aspect-ratio: auto; min-height: 0; padding: 0.7rem; }
   .life-grid .photo-ph .ph-note { display: none; }
-  .svc-list > .svc { padding: 1rem 1rem 1.25rem; }
   .do { padding: 1rem; }
 }
 

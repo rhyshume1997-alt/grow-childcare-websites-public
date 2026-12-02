@@ -154,7 +154,8 @@ for (const v of VERSIONS) {
       onlyTwoWidths(info);
       await page.addInitScript(noNavigate);
       await page.goto(at(v));
-      const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
+      await page.locator('#services details.svc summary').first().click();
+      const btn = page.locator('#services details.svc[open] .btn--primary').first(); // the first button in the green top band is inverted on purpose, so a plain one is checked
       await btn.scrollIntoViewIfNeeded();
       await page.mouse.move(2, 2);
       const idle = await btn.evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, dur: getComputedStyle(e).transitionDuration, props: getComputedStyle(e).transitionProperty }));
@@ -185,7 +186,8 @@ for (const v of VERSIONS) {
       onlyTwoWidths(info);
       await page.addInitScript(noNavigate);
       await page.goto(at(v, '/our-services'));
-      const btn = page.locator('.btn--secondary').first();
+      await page.locator('details.svc summary').first().click();
+      const btn = page.locator('details.svc[open] .btn--secondary').first();
       await btn.scrollIntoViewIfNeeded();
       const { rest, down } = await press(page, btn);
       expect(ty(down.transform) - ty(rest.transform)).toBeGreaterThanOrEqual(1.5);
@@ -198,7 +200,8 @@ for (const v of VERSIONS) {
       const page = await ctx.newPage();
       await page.addInitScript(noNavigate);
       await page.goto(at(v));
-      const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
+      await page.locator('#services details.svc summary').first().click();
+      const btn = page.locator('#services details.svc[open] .btn--primary').first(); // the first button in the green top band is inverted on purpose, so a plain one is checked
       await btn.scrollIntoViewIfNeeded();
       const idle = await btn.evaluate((e) => getComputedStyle(e).backgroundColor);
       const { rest, down } = await press(page, btn);
@@ -218,7 +221,9 @@ test.describe('haptics: a very short vibration where the device supports it', ()
       onlyTwoWidths(info);
       await page.addInitScript(stub);
       await page.goto(at(v, '/our-services'));
-      const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
+      await page.locator('#services details.svc summary').first().click();
+      await page.evaluate(() => { window.__vib = []; }); // opening a service vibrates too: start counting after it
+      const btn = page.locator('#services details.svc[open] .btn--primary').first(); // the first button in the green top band is inverted on purpose, so a plain one is checked
       await btn.scrollIntoViewIfNeeded();
       const box = await btn.boundingBox();
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -244,7 +249,8 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     await page.addInitScript(() => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true); Object.defineProperty(Navigator.prototype, 'vibrate', { configurable: true, value: undefined }); });
     await page.goto(at('mix', '/our-services'));
     expect(await page.evaluate(() => typeof navigator.vibrate)).toBe('undefined');
-    const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
+    await page.locator('#services details.svc summary').first().click();
+      const btn = page.locator('#services details.svc[open] .btn--primary').first(); // the first button in the green top band is inverted on purpose, so a plain one is checked
     await btn.scrollIntoViewIfNeeded();
     const b = await btn.boundingBox();
     await page.mouse.move(b.x + 10, b.y + 10);
@@ -258,7 +264,8 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     const page = await ctx.newPage();
     await page.addInitScript(stub);
     await page.goto(at('plain', '/our-services'));
-    const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
+    await page.locator('#services details.svc summary').first().click();
+      const btn = page.locator('#services details.svc[open] .btn--primary').first(); // the first button in the green top band is inverted on purpose, so a plain one is checked
     await btn.scrollIntoViewIfNeeded();
     const b = await btn.boundingBox();
     await page.mouse.move(b.x + 10, b.y + 10);
@@ -273,7 +280,8 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.addInitScript(() => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true); Object.defineProperty(Navigator.prototype, 'vibrate', { configurable: true, value: () => { throw new Error('refused'); } }); });
     await page.goto(at('designed'));
-    const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
+    await page.locator('#services details.svc summary').first().click();
+      const btn = page.locator('#services details.svc[open] .btn--primary').first(); // the first button in the green top band is inverted on purpose, so a plain one is checked
     const b = await btn.boundingBox();
     await page.mouse.move(b.x + 10, b.y + 10);
     await page.mouse.down(); await page.mouse.up();
