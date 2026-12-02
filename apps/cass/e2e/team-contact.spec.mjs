@@ -72,7 +72,7 @@ for (const v of VERSIONS) {
     test('the home sections are in Lesley\'s order, the menu uses her headings, and What we do has three short pieces with nothing to open', async ({ page }) => {
       await page.goto(at(v));
       const order = await page.locator('main > section[id], main > nav.jump').evaluateAll((els) => els.map((e) => e.id || 'menu'));
-      expect(order).toEqual(['about', 'menu', 'what-we-do', 'team', 'services', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
+      expect(order).toEqual(['about', 'menu', 'what-we-do', 'services', 'team', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
       await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What parents say', 'Life at CASS', 'FAQs', 'Contact us']);
       await expect(page.locator('#what-we-do .do')).toHaveCount(3);
       await expect(page.locator('#what-we-do details')).toHaveCount(0);

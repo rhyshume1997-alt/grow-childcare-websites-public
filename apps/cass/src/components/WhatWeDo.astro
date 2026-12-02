@@ -1,19 +1,20 @@
 ---
 // What we do: three short pieces of the approved home page copy (src/data/local-facts.json, "what"). Everything is on the page: nothing opens or closes.
 import CassFact from './CassFact.astro';
+// The three titles are Rhys's approved headings, kept as plain text so a screen reader does not read "unconfirmed" inside a heading.
 const blocks: [string, string, string, string][] = [
-  ['breakfast-club', 'local.what.bell_title', 'local.what.bell', 'do-b'],
-  ['after-school-care', 'local.what.after_title', 'local.what.after', 'do-a'],
-  ['holiday-club-offer', 'local.what.holiday_title', 'local.what.holiday', 'do-h'],
+  ['breakfast-club', 'From the first bell to the last', 'local.what.bell', 'do-b'],
+  ['after-school-care', 'What do we get up to after school?', 'local.what.after', 'do-a'],
+  ['holiday-club-offer', 'A bit more adventure in the school holidays', 'local.what.holiday', 'do-h'],
 ];
 ---
 <section class="band band--paper what" id="what-we-do" aria-labelledby="what-h">
   <div class="wrap">
-    <h2 id="what-h"><CassFact path="local.what.title" variant="inline" quiet /></h2>
+    <h2 id="what-h">What we do</h2>
     <div class="do-grid">
       {blocks.map(([id, title, body, hid]) => (
         <article class="do" id={id} aria-labelledby={hid}>
-          <h3 id={hid}><CassFact path={title} variant="inline" quiet /></h3>
+          <h3 id={hid}>{title}</h3>
           <p><CassFact path={body} variant="inline" quiet /></p>
         </article>
       ))}
