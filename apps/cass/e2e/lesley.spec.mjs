@@ -174,11 +174,12 @@ for (const v of VERSIONS) {
       expect(await page.locator('main').evaluate((m) => m.textContent)).not.toMatch(/£\s?\d/);
     });
 
-    test('there is a permanent photograph section of approved real photographs (at least six), each with alt text', async ({ page }) => {
+    test('there is a permanent photograph section of placeholders (at least six), and no image of a child', async ({ page }) => {
       await page.goto(at(v));
       expect(await page.locator('#life-at-cass figure.photo').count()).toBeGreaterThanOrEqual(6);
-      await expect(page.locator('#life-at-cass figure.photo[data-approved="false"]')).toHaveCount(0);
-      for (const alt of await page.locator('#life-at-cass img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''))) expect(alt.trim().length).toBeGreaterThan(10);
+      await expect(page.locator('#life-at-cass img')).toHaveCount(0);
+      const briefs = await page.locator('#life-at-cass .ph-brief').allInnerTexts();
+      for (const b of briefs) expect(b).not.toMatch(/\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i);
     });
 
     test('no Google Business Profile, no review widgets, no star ratings, no map embeds on any page', async ({ page }) => {

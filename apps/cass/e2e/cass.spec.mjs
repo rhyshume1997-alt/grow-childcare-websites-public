@@ -19,16 +19,22 @@ async function js(browser, info, opts = {}) {
 }
 
 test.describe('life at CASS and the Grow family', () => {
-  test('Life at CASS shows at least six approved real photographs, each with alt text and a caption, and no unmarked placeholder', async ({ page }) => {
+  test('Life at CASS has at least six distinct marked placeholders, each describing the photograph to take, no images and no children', async ({ page }) => {
     await page.goto('/');
     const frames = page.locator('#life-at-cass figure.photo');
     expect(await frames.count()).toBeGreaterThanOrEqual(6);
-    await expect(page.locator('#life-at-cass figure.photo[data-approved="true"]')).toHaveCount(await frames.count());
-    const imgs = page.locator('#life-at-cass figure.photo img');
-    expect(await imgs.count()).toBe(await frames.count());
-    for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''))) expect(alt.trim().length).toBeGreaterThan(10);
-    for (const cap of await page.locator('#life-at-cass figure.photo figcaption').allInnerTexts()) expect(cap.trim().length).toBeGreaterThan(3);
-    await expect(page.locator('#life-at-cass .photo-ph')).toHaveCount(0);
+    await expect(page.locator('#life-at-cass img')).toHaveCount(0);
+    const briefs = await page.locator('#life-at-cass .ph-brief').allInnerTexts();
+    expect(briefs.length).toBe(await frames.count());
+    expect(new Set(briefs).size, 'every brief is different').toBe(briefs.length);
+    for (const b of briefs) { expect(b).toMatch(/Photograph to take/); expect(b, 'a brief never asks for a child in the picture').not.toMatch(/\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i); }
+    await expect(page.locator('#life-at-cass .photo-ph .fact-flag')).toHaveCount(await frames.count());
+    if (page.viewportSize().width > 640) { // on phones the unfilled photo ideas stay small, so only the wide layout is 4:3
+    const ratios = await page.locator('#life-at-cass .photo-ph, #life-at-cass .photo-frame img').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.width / r.height; }));
+    for (const r of ratios) expect(Math.abs(r - 4 / 3), 'all frames are 4:3').toBeLessThan(0.02);
+    }
+    const styles = await page.locator('#life-at-cass .photo-frame').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.borderRadius, c.boxShadow, c.borderTopWidth]; }));
+    for (const [radius, shadow] of styles) { expect(radius, 'the same radius as every other box').toBe('6px'); expect(shadow).toBe('none'); }
   });
 
   test('Part of the Grow family is on the page and in every footer, with no address invented', async ({ page }) => {
@@ -184,11 +190,10 @@ test.describe('draft facts are always marked', () => {
 });
 
 test.describe('photographs', () => {
-  test('every photograph on the page is approved and has alt text; none is an unapproved placeholder', async ({ page }) => {
+  test('no photograph is on the page until one is approved: placeholders only', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('[data-photo][data-approved="false"] img')).toHaveCount(0);
-    for (const alt of await page.locator('main img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''))) expect(alt.trim().length).toBeGreaterThan(10);
-    await expect(page.locator('[data-photo][data-approved="true"]')).not.toHaveCount(0);
+    await expect(page.locator('main img')).toHaveCount(0);
+    await expect(page.locator('[data-photo][data-approved="true"]')).toHaveCount(0);
   });
 });
 

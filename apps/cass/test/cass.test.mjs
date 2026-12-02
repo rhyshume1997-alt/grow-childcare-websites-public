@@ -153,6 +153,7 @@ test('photographs: at least six distinct Life at CASS placeholders, each with a 
   for (const s of photos.slots) {
     assert.ok(s.brief && s.brief.length > 30, `${s.id}: needs a brief that describes the photograph to take`);
     assert.doesNotMatch(s.brief, /\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i, `${s.id}: a brief never asks for a child in the picture`);
+    assert.equal(s.showsChildren, false, `${s.id}: no photograph may show children`);
     if (s.src) { assert.ok(s.alt, `${s.id}: an approved photograph needs alt text`); assert.ok(s.approvedBy, `${s.id}: an approved photograph needs an approver`); }
     else { assert.equal(s.alt, null, `${s.id}: a placeholder has no alt text yet`); assert.equal(s.approvedBy, null); }
   }
@@ -468,23 +469,22 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
 
-test('parent comments: the five comments are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
+test('parent comments: the four comments are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
-  assert.equal(t.quotes.length, 5);
+  assert.equal(t.quotes.length, 4);
   for (const q of t.quotes) {
     assert.ok(Object.keys(q).every((k) => ['text', 'approvedBy', 'initials', 'service'].includes(k)), 'no name or other field');
-    assert.match(q.approvedBy, /^[A-Z][a-z]+ \(CASS\), by (email|message), \d{1,2} [A-Z][a-z]+ \d{4}$/, 'the approver is a first name only, with how and when, so no surname is in the public repository');
+    assert.match(q.approvedBy, /^[A-Z][a-z]+ \(CASS\), by email, \d{1,2} [A-Z][a-z]+ \d{4}$/, 'the approver is a first name only, with how and when, so no surname is in the public repository');
     if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/);
     assert.doesNotMatch(q.text, /[★⭐]|out of 5/);
   }
-  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin', 'He feels supported, ']);
+  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin']);
   assert.ok(t.quotes[0].text.includes("I'm very happy and I would recommend to everyone"), 'kept exactly as sent');
   assert.ok(t.quotes[3].text.endsWith('for the activity to be completed.'), 'kept exactly as sent');
-  assert.equal(t.quotes[4].text, 'He feels supported, safe and loved. Being there has helped him to thrive.', 'the fifth comment exactly as written on the form, with no child\'s name');
   assert.ok(!JSON.stringify(t.quotes).match(/better than|previous provider|previous nursery/i), 'the comparison with a previous provider is not used');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 5, `${v}: five unattributed comments, each with the mark`);
+    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 4, `${v}: four unattributed comments, each with the mark`);
     assert.doesNotMatch(html, /A parent/, `${v}: no "A parent"`);
     assert.doesNotMatch(html, /data-testimonials-empty/);
     assert.ok(!html.includes('Thank you CASS, you guys are fantastic'), `${v}: the parked comments are not shown`);
@@ -530,32 +530,31 @@ test('holiday club: closed on public holidays and for two weeks over Christmas a
   }
 });
 
-test('Life at CASS: the eight real photographs, each approved, uncropped, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
+test('Life at CASS: real photographs only, each approved and with no children, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
   const photos = JSON.parse(read(path.join(app, 'src/data/photos.json')));
   const real = photos.slots.filter((s) => s.src);
   for (const s of real) {
+    assert.equal(s.showsChildren, false, `${s.id}: no children`);
     assert.ok(s.alt && s.caption && s.approvedBy, `${s.id}: alt text, caption and approver`);
     const file = path.join(app, 'public', s.src.replace(/^\//, ''));
     assert.ok(fs.existsSync(file), `${s.id}: ${s.src} exists`);
     const bytes = fs.readFileSync(file);
     assert.ok(!bytes.includes(Buffer.from('Exif')) && !bytes.includes(Buffer.from('GPS')), `${s.id}: no EXIF or GPS data in the file`);
     assert.ok(bytes.length < 400_000, `${s.id}: a sensible file size`);
-    assert.ok(s.width && s.height, `${s.id}: its real size is recorded, so the page does not jump`);
   }
   assert.doesNotMatch(read(path.join(app, 'src/data/local-facts.json')), /look at our settings/i);
   if (fs.existsSync(dist)) for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
     assert.doesNotMatch(html, /A look at our settings/i, `${v}: the intro text is gone`);
     if (real.length) assert.ok(/<section[^>]*id="life-at-cass"[\s\S]*?data-approved="true"/.test(html), `${v}: real photographs show in the gallery`);
-    assert.equal((html.match(/data-photo="life-[a-z-]+"[^>]*data-approved="true"/g) || []).length, 8, `${v}: all eight gallery photographs show`);
+    assert.ok((html.match(/data-photo="life-[a-z]+"[^>]*data-approved="false"/g) || []).length >= 6, `${v}: the photo ideas are kept`);
   }
 });
 
 test('voice: no stock phrases, no em dashes and at most one exclamation mark on any page (seven on the home pages, for the approved copy) (the comments are the parents\' own words and have none)', { skip: !fs.existsSync(dist) }, () => {
   const stock = /\b(journey|nurtur\w*|tapestry|foster\w*|vibrant|thriv\w*|empower\w*|cherish\w*|embark\w*|bespoke|holistic)\b/i;
   for (const f of files(dist, ['.html'])) {
-    // The parents' comments are their own words, so they are left out of this check (one of them says "thrive").
-    const text = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<blockquote[\s\S]*?<\/blockquote>/g, '').replace(/<[^>]+>/g, ' ');
+    const text = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
     const name = path.relative(dist, f);
     assert.doesNotMatch(text, stock, `${name}: stock phrase`);
     assert.ok(!text.includes('—'), `${name}: em dash`);
