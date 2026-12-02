@@ -69,22 +69,6 @@ test('the demonstration staff from the supplied lanyard prompt appear nowhere in
   for (const f of targets) { const t = read(f); for (const n of names) assert.ok(!t.includes(n), `${path.relative(repo, f)} contains demo staff name "${n}"`); }
 });
 
-test('the lanyard has no fake badge identifiers, no autoplay, no demonstration media, and carries its author credit and MIT notice', () => {
-  const comp = read(path.join(app, 'src/components/lanyard/TeamLanyardRail.tsx'));
-  const code = comp.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-  // The original printed a generated QR code, a barcode and a 9 digit ID, and could flip badges by itself.
-  for (const banned of [/qrPath/, /barcode/i, /LANYARD_DEMO_TEAM/, /autoplay/i, /FIRST_DELAY/, /FLIP_DELAY/, /swayed/, /cdn\.21st\.dev/, /unsplash/i, /—/]) assert.ok(!banned.test(code), `the component code contains ${banned}`);
-  // Credit and licence, as the owner asked (MIT, DHxWhy).
-  assert.match(comp, /DHxWhy/);
-  assert.match(comp, /21st\.dev\/@dhxwhy\/components\/team-lanyard-rail/);
-  assert.match(comp, /Permission is hereby granted, free of charge/);
-  assert.match(comp, /THE SOFTWARE IS PROVIDED "AS IS"/);
-  const notices = read(path.join(app, 'THIRD-PARTY-NOTICES.md'));
-  for (const needle of [/DHxWhy/, /MIT/, /Permission is hereby granted/, /demonstration photographs/i, /not used/i]) assert.match(notices, needle);
-  // No other file in the app may bring the demonstration media in.
-  for (const f of files(path.join(app, 'src'), ['.astro', '.ts', '.tsx', '.mjs', '.json', '.css'])) assert.ok(!/cdn\.21st\.dev/.test(read(f)), `${path.relative(repo, f)} points at demonstration media`);
-});
-
 const VERSIONS = ['plain', 'designed', 'mix'];
 const PAGE_PATHS = ['', '/our-services', '/holiday-club', '/prices', '/contact-us'];
 test('built pages: the five existing pages exist once per version (/plain, /designed, /mix), the site address is the choose-a-version page, nothing else is indexable', { skip: !fs.existsSync(dist) }, () => {
@@ -119,10 +103,10 @@ test('versions: the switcher is preview only (off when SITE_ENV is production) a
   assert.deepEqual(users, ['src/layouts/Base.astro', 'src/layouts/Simple.astro'], 'the bar is included from the two layouts only');
 });
 
-test('built pages: nothing from the held back list, no prices, no registration numbers, no ratings, stars, testimonials or review widgets', { skip: !fs.existsSync(dist) }, () => {
+test('built pages: nothing from the held back list, no prices, no registration numbers, no ratings, stars or review widgets (anonymous parent comments are allowed)', { skip: !fs.existsSync(dist) }, () => {
   for (const f of files(dist, ['.html'])) {
     const t = read(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
-    for (const banned of [/CS20\d{8}/, /£/, /Edenred|Sodexo/i, /★|⭐|\bout of 5\b|\b\d(\.\d)? stars?\b/i, /google reviews?|testimonial|trustpilot/i]) assert.ok(!banned.test(t), `${path.basename(f)} renders ${banned}`);
+    for (const banned of [/CS20\d{8}/, /£/, /Edenred|Sodexo/i, /★|⭐|\bout of 5\b|\b\d(\.\d)? stars?\b/i, /google reviews?|trustpilot/i]) assert.ok(!banned.test(t), `${path.basename(f)} renders ${banned}`);
   }
 });
 
@@ -200,7 +184,6 @@ test('production guard: local facts are part of the dataset the guard checks, so
 
 // Client feedback revision (handbook information)
 const inspections = JSON.parse(read(path.join(app, 'src/data/inspections.json')));
-const managers = JSON.parse(read(path.join(app, 'src/data/managers.json')));
 const pricing = JSON.parse(read(path.join(app, 'src/data/pricing.json')));
 const SIX = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
 
@@ -228,15 +211,6 @@ test('inspections: six rows, no link until it is on a Care Inspectorate domain w
   assert.doesNotMatch(JSON.stringify(inspections.services.map(({ reportUrl, ...rest }) => rest)), /CS20\d{8}|grade|rating|stars?\b/i, 'a registration number may only appear inside a verified report address, never as text');
   const linked = inspections.services.filter((x) => x.reportUrl).map((x) => x.id);
   assert.deepEqual(linked, ['st-clares-and-calderwood-lodge'], 'only the address found on the public Care Inspectorate search is linked; the rest wait for confirmed addresses');
-});
-
-test('managers: six profiles, role set, and nothing shown without an approver', () => {
-  assert.deepEqual(managers.managers.map((m) => m.id), SIX);
-  for (const m of managers.managers) {
-    assert.ok(m.role);
-    if (!m.approvedBy) { assert.equal(m.name, null); assert.equal(m.photo, null); assert.equal(m.intro, null); }
-    else { assert.ok(m.name && m.intro); }
-  }
 });
 
 test('pricing: editable fields with effective dates, no amounts committed, rows match the prices page', () => {
@@ -400,29 +374,92 @@ test('press and haptics: one shared script rule, feature-detected, skips disable
   assert.equal((js.match(/navigator\.vibrate\(/g) || []).length, 1, 'one place vibrates, not one per button');
 });
 
-// The private staff setting, built into every page of all three versions (fictional names only). The default build above has none of this.
-test('staff setting: with CASS_STAFF_JSON the managers and the office team appear in all three versions, and the HR contact, photographs and bios never do', async () => {
-  const { FIXTURE } = await import(path.join(here, 'staff-fixture.mjs'));
-  const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-staff-'));
-  try {
-    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_STAFF_JSON: JSON.stringify(FIXTURE) }, encoding: 'utf8' });
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-    const text = (f) => read(path.join(outDir, f)).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-    for (const v of ['plain', 'designed', 'mix']) {
-      const home = text(`${v}.html`);
-      for (const n of ['Alex Example', 'Blake Example', 'Casey Example', 'Dana Example', 'Eli Example', 'Fran Example']) assert.ok(home.includes(n), `${v} home shows ${n}`);
-      assert.ok(home.includes('The office team'), `${v} home shows the office team`);
-      assert.ok(home.includes('Pat Director, Owner and director') && home.includes('Operational management'), `${v}: the owner and what she does`);
-      assert.ok(home.includes('Quinn Office, Office manager'), `${v}: the office manager`);
-      assert.ok(text(`${v}/contact-us.html`).includes('First point of contact Quinn Office, Office manager'), `${v} contact page names the enquiries contact`);
-      assert.ok(text(`${v}/our-services.html`).includes('Alex Example'), `${v} our services shows the manager`);
+// ---- Lesley's reply (2 Dec 2026): one Meet your team section, no Famly, a Call button for each service, one general enquiries link, a small
+// link to Grow Childcare, anonymous parent comments, and the policies in brief. Checked on every page of all three versions.
+const HOMES = ['plain', 'designed', 'mix'];
+const SERVICE_NAMES = { riverside: 'Riverside', carlibar: 'Carlibar', netherlee: 'Netherlee', 'st-clares-and-calderwood-lodge': 'St Clare’s and Calderwood Lodge', eaglesham: 'Eaglesham', giffnock: 'Giffnock' };
+const pageText = (f) => read(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const sectionOf = (html, id) => (html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)) ?? [''])[0];
+
+test('Famly is gone: no link, no text, no tracking, anywhere in the source or the built site', { skip: !fs.existsSync(dist) }, () => {
+  // The shared analytics package (lead-owned) still lists an old event name; it is never sent from a CASS page, so that one bundle is left out.
+  for (const f of [...files(path.join(app, 'src'), ['.astro', '.ts', '.tsx', '.mjs', '.json', '.css']), ...files(dist, ['.html', '.js', '.css'])].filter((x) => !/_astro[\\/]analytics\./.test(x))) {
+    assert.doesNotMatch(read(f), /famly/i, `${path.relative(repo, f)} still mentions Famly`);
+  }
+});
+
+test('Meet your team: one section on each home page with one photograph placeholder, and no names, roles, bios, cards, lanyard or images', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of HOMES) {
+    const html = read(path.join(dist, `${v}.html`));
+    assert.equal((html.match(/id="team"/g) || []).length, 1, `${v}: exactly one Meet your team section`);
+    const team = sectionOf(html, 'team');
+    assert.match(team, /<h2[^>]*>Meet your team<\/h2>/);
+    assert.equal((team.match(/data-photo="team-photo"/g) || []).length, 1, `${v}: one team photograph slot`);
+    assert.doesNotMatch(team, /<img\b|<li\b|<canvas\b|<svg\b/, `${v}: no image, no per-person cards in the section`);
+    const text = pageText(path.join(dist, `${v}.html`));
+    assert.doesNotMatch(read(path.join(dist, `${v}.html`)), />\s*Service manager\s*</i, `${v}: no Service manager label`);
+    assert.doesNotMatch(text, /Name to be supplied|Meet the managers|Our managers|office team|First point of contact/i, `${v}: no manager, role or named contact content`);
+  }
+  for (const f of files(dist, ['.html', '.js', '.css'])) assert.doesNotMatch(read(f), /lanyard|data-badge|StaffLanyard/i, `${path.relative(dist, f)} still has lanyard markup`);
+});
+
+test('contact: a Call button for each service with its own number, one general enquiries link, no general mailbox, no staff names, no other numbers', { skip: !fs.existsSync(dist) }, () => {
+  const numbers = Object.fromEntries(Object.keys(SERVICE_NAMES).map((id) => [id, String(data.services[id].phone.value).replace(/\D/g, '')]));
+  for (const v of HOMES) for (const page of ['contact-us', 'our-services']) {
+    const html = read(path.join(dist, v, `${page}.html`));
+    for (const [id, name] of Object.entries(SERVICE_NAMES)) {
+      const m = html.match(new RegExp(`<a class="btn btn--secondary" href="tel:(\\d+)"[^>]*data-route="${id}"[^>]*>Call ${name.replace(/[’']/g, '.')}`));
+      assert.ok(m, `${v}/${page}: a Call button for ${name}`);
+      assert.equal(m[1], numbers[id], `${v}/${page}: the Call button for ${name} uses that service's own number`);
     }
-    assert.ok(read(path.join(outDir, 'designed.html')).includes('No photo'), 'a real name with no photograph says "No photo", not "Sample"');
-    for (const f of fs.readdirSync(outDir, { recursive: true }).filter((x) => /\.(html|js|css)$/.test(String(x)))) {
-      const t = read(path.join(outDir, String(f)));
-      assert.doesNotMatch(t, /Robin People|HR and Training|people@example\.org|CASS_STAFF_JSON/, `${f}: the HR contact for Grow and the setting name never reach this site`);
-    }
-    assert.deepEqual(files(outDir, ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']), [], 'no photograph comes with the names');
-    for (const f of files(outDir, ['.html'])) assert.doesNotMatch(read(f), /<img\b/, `${path.basename(f)} has an image tag`);
-  } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
+  }
+  for (const v of HOMES) {
+    const html = read(path.join(dist, v, 'contact-us.html'));
+    assert.equal((html.match(/href="[^"]*service=cass-general[^"]*"/g) || []).length, 1, `${v}: exactly one general enquiries link on the contact page`);
+    assert.match(pageText(path.join(dist, v, 'contact-us.html')), /General enquiries/);
+  }
+  const allowed = new Set(Object.values(numbers));
+  for (const f of files(dist, ['.html', '.js'])) {
+    const t = read(f);
+    assert.doesNotMatch(t, /hello@/, `${path.relative(dist, f)} shows a general mailbox`);
+    for (const m of t.matchAll(/\b07\d{3} ?\d{6}\b/g)) assert.ok(allowed.has(m[0].replace(/\D/g, '')), `${path.relative(dist, f)} shows a number that is not a service number: ${m[0]}`);
+  }
+});
+
+test('Grow Childcare: every page has one small "Looking for work?" link to Grow, and no recruitment form, route or mailbox', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of files(dist, ['.html'])) {
+    const html = read(f);
+    assert.equal((html.match(/data-grow-job-link/g) || []).length, 1, `${path.relative(dist, f)}: one Grow link`);
+    assert.match(html, /data-grow-job-link>Looking for work\? <a href="[^"]+" data-cross-site="grow">See Grow Childcare<\/a>/);
+    assert.doesNotMatch(html, /service=recruitment|hr@|type="file"|Attach|We.re hiring/i, `${path.relative(dist, f)}: no recruitment form`);
+  }
+});
+
+test('parent comments are anonymous: the data holds only text and an approver, and the pages show "A parent" or a marked gap', { skip: !fs.existsSync(dist) }, () => {
+  const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
+  for (const q of t.quotes) {
+    assert.deepEqual(Object.keys(q).sort(), ['approvedBy', 'text'], 'a comment has no name or any other field');
+    assert.ok(q.approvedBy && q.text.trim());
+    assert.doesNotMatch(q.text, /\b(my (son|daughter)|Mrs?\.?|Ms\.?|Miss|Dr\.?)\s+[A-Z][a-z]+/, 'no names or child details in the text');
+  }
+  for (const v of HOMES) {
+    const html = read(path.join(dist, `${v}.html`));
+    const sec = sectionOf(html, 'parents-say');
+    assert.match(sec, /<h2[^>]*>What parents say<\/h2>/, `${v}: What parents say is there`);
+    if (t.quotes.length) { assert.equal((sec.match(/<figcaption>A parent<\/figcaption>/g) || []).length, t.quotes.length); }
+    else assert.match(sec, /data-testimonials-empty[\s\S]*to be supplied/, `${v}: an empty list shows a marked gap, not invented comments`);
+  }
+});
+
+test('policies: headline points only, a short list of topics, no handbook text', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of HOMES) {
+    const html = read(path.join(dist, `${v}.html`));
+    const sec = sectionOf(html, 'policies');
+    const items = [...sec.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
+    assert.ok(items.length >= 6 && items.length <= 12, `${v}: a short list of policy topics`);
+    for (const it of items) { assert.ok(it.split(/\s+/).length <= 6, `${v}: "${it}" is a headline, not a paragraph`); assert.doesNotMatch(it, /[.!?]$/, `${v}: "${it}" is not a sentence`); }
+    const text = sec.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.ok(text.length < 700, `${v}: the policies section stays short (${text.length} characters)`);
+    assert.match(text, /Family Handbook/);
+  }
 });

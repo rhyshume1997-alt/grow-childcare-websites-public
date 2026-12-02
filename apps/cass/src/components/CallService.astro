@@ -1,0 +1,12 @@
+---
+// A button to call a service's own manager line, per service, so a family goes straight to the right setting. The number is the service's own
+// mobile number from the register (already on the live site). It is a plain tel: link: nothing else. Without a number it shows the usual gap mark.
+import CassFact from './CassFact.astro';
+import { fact, telHref } from '../lib/cass';
+interface Props { id: string; name: string; flag?: boolean }
+const { id, name, flag = false } = Astro.props;
+const phone = fact(`cass.directory.services.${id}.phone`);
+---
+{phone.showValue
+  ? <><a class="btn btn--secondary" href={telHref(String(phone.value))} data-contact="phone" data-route={id}>Call {name}<span class="visually-hidden"> on {String(phone.value)}</span></a>{flag && <CassFact path={`cass.directory.services.${id}.phone`} flagOnly />}</>
+  : <CassFact path={`cass.directory.services.${id}.phone`} />}

@@ -32,3 +32,5 @@ All screenshots are real renders of the built site in Chromium, taken by `captur
 Test runs write to the ignored `reports/cass-e2e/`, so a run never changes a tracked file. When refreshing the evidence, copy `results.json` to `results/e2e-cass.json`, and `performance-*.json` and `directory-aria-snapshot-390.txt` into `results/`.
 
 Regenerate: `pnpm build:cass && node apps/cass/evidence/capture.mjs --states && node apps/cass/evidence/extract-copy.mjs && node apps/cass/evidence/record-mobile-lanyard.mjs`.
+
+**Note (2 Dec 2026):** the lanyard screenshots, recordings and results listed above were made for the earlier previews. The lanyard was removed after Lesley's reply, so they are history. New screenshots of the Meet your team, parent comments and policies sections (Plain, Designed and Mix at 390 and 1440) are in `screenshots/team-contact/`.

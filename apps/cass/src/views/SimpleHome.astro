@@ -1,14 +1,14 @@
 ---
 // Home for the plain and mix versions. One long page in a plain order, with jump links at the top: the things a parent came for first
 // (opening times, how to enquire, phone and email for every service), then each service in full, then the rest. Nothing is collapsed and
-// nothing moves. The plain look and the mix look share this page: the mix version adds the staff lanyards and a numbered line for the school day.
+// nothing moves. The plain look and the mix look share this page: the mix version adds a numbered line for the school day.
 // Same fact paths as the designed version, so the facts stay in one place.
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
-import FamlyLink from '../components/FamlyLink.astro';
 import ServiceList from '../components/simple/ServiceList.astro';
-import Managers from '../components/Managers.astro';
-import StaffLanyard from '../components/lanyard/StaffLanyard.tsx';
+import MeetTeam from '../components/MeetTeam.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Policies from '../components/Policies.astro';
 import Trust from '../components/Trust.astro';
 import LifeAtCass from '../components/LifeAtCass.astro';
 import CareInspectorate from '../components/CareInspectorate.astro';
@@ -16,15 +16,14 @@ import GrowFamily from '../components/GrowFamily.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { jsonld } from '@grow/seo';
 import { SITE_KEY } from '../site.mjs';
-import { SERVICE_IDS, fact, staffBadges, telHref, walkingBusServices, andList } from '../lib/cass';
+import { SERVICE_IDS, fact, telHref, walkingBusServices, andList } from '../lib/cass';
 import { vlink } from '../lib/versions';
 const v = Astro.locals.version;
 const L = (p: string) => vlink(v, p);
 const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.name').value) });
 const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`cass.directory.services.${id}.phone`) }));
 const walking = walkingBusServices();
-const general = fact('route.cass-general.inbox');
-const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-off', 'School drop off and collection'], ['#hours', 'Opening times'], ['#enquire-how', 'How to enquire'], ['#services', 'Our services'], ['#school-day', 'The school day'], ['#offer', 'What we offer'], ['#managers', 'Managers'], ['#our-story', 'Our story'], ['#parents', 'Parent information'], ['#enquire', 'Enquiry form']];
+const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-off', 'School drop off and collection'], ['#hours', 'Opening times'], ['#enquire-how', 'How to enquire'], ['#services', 'Our services'], ['#school-day', 'The school day'], ['#offer', 'What we offer'], ['#team', 'Meet your team'], ['#our-story', 'Our story'], ['#parents-say', 'What parents say'], ['#parents', 'Parent information'], ['#policies', 'Our policies'], ['#enquire', 'Enquiry form']];
 ---
 <Simple
   path="/"
@@ -85,8 +84,8 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
       <div class="keybox" id="enquire-how">
         <h2>How to enquire</h2>
         <p><a class="btn btn--primary" href="#enquire">Send an enquiry</a></p>
-        <p><FamlyLink button label="Use our Famly enquiry form" /></p>
-        <p>Or email the team: {general.showValue ? <a href={`mailto:${general.value}`} data-contact="email" data-route="cass-general">{general.value}</a> : <CassFact path="route.cass-general.inbox" />}{general.showValue && <> <CassFact path="route.cass-general.inbox" flagOnly /></>}</p>
+        <p>A general question? <a class="in-text" href={L('/contact-us?service=cass-general#enquire')} data-service-link data-route="cass-general">General enquiries</a></p>
+        <p>To reach a service directly, call it from the list above.</p>
       </div>
     </div>
   </section>
@@ -94,7 +93,7 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
   <section class="band" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <h2 id="services-h">Our services</h2>
-      <p class="section-intro">Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours, its manager and how to enquire. Not every service runs every kind of childcare.</p>
+      <p class="section-intro">Six services and holiday club. Each one shows the schools it covers, the childcare it offers, its hours and how to get in touch. Not every service runs every kind of childcare.</p>
       <ServiceList />
     </div>
   </section>
@@ -140,23 +139,11 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
     </div>
   </section>
 
-  <section class="band" id="managers" aria-labelledby="managers-h">
-    <div class="wrap">
-      <h2 id="managers-h">Our managers</h2>
-      <p class="section-intro">Every service has its own manager, who is your first point of contact. Names and photographs will appear here once CASS has approved them.</p>
-    </div>
-    {v === 'mix' && (
-      <div class="lanyard-reserve" data-lanyard-reserve>
-        <StaffLanyard client:visible items={staffBadges(v)} label="Service managers" caption="Click a badge for details. Contact links are in the list below." captionCarousel="Swipe to see each manager. Tap a badge for details." />
-      </div>
-      <noscript><style is:inline>[data-lanyard-reserve] { display: none; }</style></noscript>
-    )}
-    <div class="wrap">
-      <Managers />
-    </div>
-  </section>
+  <MeetTeam />
 
   <Trust />
+
+  <Testimonials />
 
   <LifeAtCass />
 
@@ -175,7 +162,7 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
         <h3>Is there holiday care?</h3>
         <p>Yes. Holiday club has <CassFact path="local.offer.holiday" variant="inline" />. <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> See the <a class="in-text" href={L('/holiday-club')}>holiday club page</a>.</p>
         <h3>How do I register?</h3>
-        <p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /> To ask about a place, use the form below, call or email your service, or <FamlyLink label="use our Famly enquiry form" flag={false} />.</p>
+        <p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /> To ask about a place, use the form below, call or email your service.</p>
         <h3>Can children from other schools come?</h3>
         <p>Each service covers particular schools, listed under <a class="in-text" href="#services">Our services</a>. <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /> If your child's school is not listed, ask your nearest service before assuming either way.</p>
         <h3>Fees and childcare vouchers</h3>
@@ -183,6 +170,8 @@ const jump: [string, string][] = [['#phone-email', 'Phone and email'], ['#drop-o
       </div>
     </div>
   </section>
+
+  <Policies />
 
   <CareInspectorate />
 

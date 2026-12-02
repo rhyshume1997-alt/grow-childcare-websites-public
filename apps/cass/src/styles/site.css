@@ -139,8 +139,6 @@ h3 { font-weight: 500; letter-spacing: -0.003em; font-size: 1.4rem; line-height:
 @media (min-width: 52rem) { .folds--row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; align-items: start; border-top: 0; } .folds--row .fold { border-top: 1px solid var(--olive); } }
 .enquire-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
 .enquire-pair > a.in-text { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.famly-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
-.famly-link a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 
 /* From breakfast to home time: six steps joined by a thin line. The school run (steps 3 and 4) is wider and drawn heavier. */
 .journey-steps { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: minmax(0, 1fr); }
@@ -205,16 +203,6 @@ details:not([open]) > :not(summary) { display: none; }
 /* A long email address wraps inside a narrow screen instead of pushing the page sideways (found at 320px). */
 .contact-list a { display: inline-block; padding-block: 0.4rem; font-weight: 600; overflow-wrap: anywhere; }
 
-/* Managers: the lanyard rail reserves its height so nothing shifts when it starts. The contact list sits outside it. */
-.lanyard-reserve { container-type: inline-size; margin-top: 1.5rem; --lr-bg: var(--fern); }
-.manager-head { margin-top: 2.5rem; }
-.manager-list { margin-top: 1rem; max-width: 52rem; border-top: 1px solid var(--fern-deep); }
-.manager-list li { display: grid; gap: 0.1rem 1.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--fern-deep); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 48rem) { .manager-list li { grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: center; } }
-.manager-list .who { font: 600 1.1875rem/1.4 var(--display); color: var(--forest); }
-.manager-list .role { color: var(--muted); font-size: 1rem; }
-.manager-list .acts { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.manager-list .acts a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 
 /* Noticeboard (renders only with approved photographs, or in the labelled preview) */
 /* Photographs: one proportion (4:3), a thin border, a cream surround, an understated caption. No rounding, no shadow, no animation. */
@@ -346,8 +334,3 @@ a:not(.btn) { overflow-wrap: anywhere; }
 .ci-link a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .th-sub { display: block; font-weight: 400; font-size: 0.9375rem; color: var(--muted); }
 .company-note { max-width: 42rem; margin: -1.25rem 0 2rem; font-size: 1.0625rem; color: var(--muted); }
-.roles { margin: 1.5rem 0 0; max-width: 52rem; }
-.roles > div { display: grid; gap: 0.1rem 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--fern-deep); }
-@media (min-width: 48rem) { .roles > div { grid-template-columns: 13rem minmax(0, 1fr); } }
-.roles dt { font: 600 1.1875rem/1.4 var(--display); color: var(--forest); }
-.roles dd { margin: 0; }

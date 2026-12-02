@@ -1,0 +1,27 @@
+---
+// What parents say: comments from parents, always anonymous ("A parent"). The list is src/data/testimonials.json. There is no field for a name, so
+// a name cannot be shown, and the build stops if a comment has a name or no approver. Until CASS supplies the comments the section shows a clearly
+// marked gap. No ratings, no stars, no review widget.
+import CassFact from './CassFact.astro';
+import data from '../data/testimonials.json';
+interface Quote { text: string; approvedBy: string | null }
+const quotes = (data as { quotes: Quote[] }).quotes;
+for (const [i, q] of quotes.entries()) {
+  const extra = Object.keys(q).filter((k) => !['text', 'approvedBy'].includes(k));
+  if (extra.length) throw new Error(`testimonials.json: comment ${i + 1} has ${extra.join(', ')}. Comments are anonymous: only "text" and "approvedBy" are allowed.`);
+  if (!q.text?.trim()) throw new Error(`testimonials.json: comment ${i + 1} has no text.`);
+  if (!q.approvedBy) throw new Error(`testimonials.json: comment ${i + 1} has no approvedBy. Nothing is shown until someone at CASS approves it.`);
+}
+---
+<section class="band band--paper testimonials" id="parents-say" aria-labelledby="say-h">
+  <div class="wrap">
+    <h2 id="say-h">What parents say</h2>
+    {quotes.length > 0
+      ? <ul class="quote-list" role="list" data-testimonials>
+          {quotes.map((q) => (
+            <li><figure class="quote"><blockquote><p>{q.text}</p></blockquote><figcaption>A parent</figcaption></figure></li>
+          ))}
+        </ul>
+      : <p class="section-intro" data-testimonials-empty><CassFact path="local.testimonials.placeholder" placeholder="Comments from our parents, shown without names" /></p>}
+  </div>
+</section>

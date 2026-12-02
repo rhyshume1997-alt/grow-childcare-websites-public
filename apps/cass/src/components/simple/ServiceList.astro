@@ -3,13 +3,12 @@
 // number, email address and enquiry button of each straight under its name. Same facts, same fact paths and same logic as the designed
 // directory (lib/services.ts), only the markup differs. No search, nothing to type.
 import CassFact from '../CassFact.astro';
-import FamlyLink from '../FamlyLink.astro';
+import CallService from '../CallService.astro';
 import { fact, telHref } from '../../lib/cass';
 import { serviceRows } from '../../lib/services';
 import { vlink } from '../../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const rows = serviceRows();
-const holidayEmail = fact('route.holiday-club.inbox');
 ---
 <div class="svc-list" data-directory>
   {rows.map((r) => (
@@ -42,20 +41,13 @@ const holidayEmail = fact('route.holiday-club.inbox');
         <div><dt>School run</dt><dd><CassFact path={`local.svc.${r.id}.schoolrun`} placeholder="Collection arrangements to be supplied" /></dd></div>
         <div><dt>Base and facilities</dt><dd><CassFact path={r.basePath} variant="inline" /><br /><CassFact path={`cass.directory.services.${r.id}.address`} /></dd></div>
         <div><dt>Registered capacity</dt><dd><CassFact path={`local.svc.${r.id}.capacity`} /></dd></div>
-        <div><dt>Service manager</dt><dd>{r.manager.name ? <>{r.manager.name} <span class="role">{r.manager.role}</span></> : <CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" />}</dd></div>
       </dl>
-      <p class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink button /></p>
+      <p class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><CallService id={r.id} name={r.name} /></p>
     </article>
   ))}
   <article class="svc svc--holiday" id="holiday-club" data-service="holiday-club" aria-labelledby="svc-holiday-h">
     <h3 id="svc-holiday-h">Holiday club</h3>
     <p class="svc-schools">For <CassFact path="cass.directory.svc.age_group" variant="inline" /> across <CassFact path="cass.directory.svc.coverage" variant="inline" /></p>
-    <p class="svc-contact">
-      <span class="svc-contact-item"><span class="svc-label">Email</span>
-        {holidayEmail.showValue ? <a href={`mailto:${holidayEmail.value}`} data-contact="email" data-route="holiday-club">{holidayEmail.value}</a> : <CassFact path="route.holiday-club.inbox" />}
-        {holidayEmail.showValue && <CassFact path="route.holiday-club.inbox" flagOnly />}
-      </span>
-    </p>
     <dl class="meta">
       <div><dt>Childcare options</dt><dd>Holiday club has <CassFact path="local.offer.holiday" variant="inline" />. It is based at Riverside.</dd></div>
       <div>
@@ -69,9 +61,8 @@ const holidayEmail = fact('route.holiday-club.inbox');
           </ul>
         </dd>
       </div>
-      <div><dt>Service manager</dt><dd><CassFact path="cass.directory.hc.manager" placeholder="Name" /></dd></div>
       <div><dt>Where to find us</dt><dd><CassFact path="cass.directory.hc.venue" /></dd></div>
     </dl>
-    <p class="enquire-pair"><a class="btn btn--primary" href={L('/contact-us?service=holiday-club#enquire')} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink button /></p>
+    <p class="enquire-pair"><a class="btn btn--primary" href={L('/contact-us?service=holiday-club#enquire')} data-service-link data-route="holiday-club">Enquire about holiday club</a></p>
   </article>
 </div>

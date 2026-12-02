@@ -29,12 +29,12 @@ test.describe('service directory', () => {
       expect(await d.evaluate((el) => el.open), `${id} starts open`).toBe(true);
       await expect(d.locator('.panel')).toBeVisible();
       const text = await d.evaluate((el) => el.textContent);
-      const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Service manager', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Service manager', 'Base and facilities'];
+      const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Base and facilities'];
       for (const label of labels) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
       await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(1);
       await expect(d.locator('a.btn--primary')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
     }
-    for (const id of SERVICES) await expect(page.locator(`details[data-service="${id}"] a[href^="tel:"]`)).toHaveCount(1);
+    for (const id of SERVICES) await expect(page.locator(`details[data-service="${id}"] a[href^="tel:"]`)).toHaveCount(2); // the number and the Call button
     await ctx.close();
   });
 
@@ -165,28 +165,27 @@ test.describe('services we cover (accordion, no search)', () => {
     expect(total).toBe(10);
   });
 
-  test('each row reveals schools, childcare options, opening times, manager and the enquiry route, and opens and closes by keyboard', async ({ page }) => {
+  test('each row reveals schools, childcare options, opening times and the enquiry route, and opens and closes by keyboard', async ({ page }) => {
     await page.goto('/');
     const d = page.locator('#services details[data-service="netherlee"]');
     const summary = d.locator('summary');
     await summary.focus();
     await page.keyboard.press('Enter');
     await expect(d).toHaveAttribute('open', '');
-    for (const label of ['Schools covered', 'Childcare options', 'Opening times', 'Service manager']) await expect(d.locator('dt', { hasText: label })).toBeVisible();
+    for (const label of ['Schools covered', 'Childcare options', 'Opening times']) await expect(d.locator('dt', { hasText: label })).toBeVisible();
     await expect(d.locator('a.btn--primary')).toHaveAttribute('href', /service=netherlee#enquire/);
     await page.keyboard.press('Space');
     await expect(d).not.toHaveAttribute('open', '');
   });
 
-  test('the enquire button works and Famly stays a plain link with no integration', async ({ page }) => {
+  test('each row has its own Call button with that service\'s number, and the Enquire button works, with no Famly link', async ({ page }) => {
     await page.goto('/');
     await page.locator('#services details[data-service="giffnock"] summary').click();
-    const famly = page.locator('#services details[data-service="giffnock"] [data-famly]');
-    await expect(famly).toHaveCount(1);
-    await expect(famly).toHaveAttribute('href', /^https:\/\/.*famly/i);
-    await expect(famly).toHaveAttribute('target', '_blank');
-    await expect(famly).toHaveAttribute('rel', /noopener/);
-    await expect(page.locator('iframe, script[src*="famly"]')).toHaveCount(0);
+    const d = page.locator('#services details[data-service="giffnock"]');
+    await expect(d.locator('a.btn--secondary[href^="tel:"]')).toHaveCount(1);
+    await expect(d.locator('a.btn--secondary[href^="tel:"]')).toContainText('Call Giffnock');
+    await expect(d.locator('a.btn--primary')).toHaveAttribute('href', /service=giffnock#enquire/);
+    await expect(page.locator('a[href*="famly"], [data-famly]')).toHaveCount(0);
   });
 });
 
@@ -249,7 +248,7 @@ test.describe('the school day, what we offer, parent information and the Grow fa
       await page.goto(p);
       await expect(page.locator('footer.site')).toContainText(/Part of the Grow family/);
       await expect(page.locator('footer.site')).toContainText('Wedding Crèche Scotland');
-      await expect(page.locator('footer.site a[data-cross-site]')).toHaveCount(2);
+      await expect(page.locator('footer.site a[data-cross-site]')).toHaveCount(3);
     }
   });
 });
@@ -300,13 +299,13 @@ test.describe('client feedback: handbook information', () => {
     expect(offer).toMatch(/drinks, snacks, indoor and outdoor activities, independent play and organised activities/);
   });
 
-  test('Our story: history since August 2014 and four themes, no testimonials, no stars, no review widget', async ({ page }) => {
+  test('Our story: history since August 2014 and four themes, no stars and no review widget', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#our-story .story-lead')).toContainText('since August 2014');
     await expect(page.locator('#our-story h3')).toHaveText(['Settling in', 'Children take part', 'Outdoor play', 'Working with families']);
     const body = await page.locator('body').evaluate((b) => b.textContent);
-    expect(body).not.toMatch(/★|⭐|testimonial|google review|trustpilot|\bout of 5\b/i);
-    await expect(page.locator('iframe, [class*="testimonial"], [class*="stars"], [class*="google"], [class*="rating"]')).toHaveCount(0);
+    expect(body).not.toMatch(/★|⭐|google review|trustpilot|\bout of 5\b/i);
+    await expect(page.locator('iframe, [class*="stars"], [class*="google"], [class*="rating"]')).toHaveCount(0);
   });
 
   test('Care Inspectorate: a row per service with a clearly marked gap and no link until the report is verified', async ({ page }) => {
@@ -319,13 +318,14 @@ test.describe('client feedback: handbook information', () => {
     await expect(page.locator('#care-inspectorate')).toContainText('checked against the Care Inspectorate register');
   });
 
-  test('enquiries: general and service specific routes are signposted (no recruitment route), and Famly stays a link', async ({ page }) => {
+  test('enquiries: general and service specific routes are signposted (no recruitment route), with one general link and no Famly', async ({ page }) => {
     await page.goto('/contact-us');
     const kinds = page.locator('[data-enquiry-kinds] a');
     await expect(kinds).toHaveCount(2);
     await expect(kinds.nth(0)).toHaveAttribute('href', /service=cass-general#enquire/);
+    await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(1);
     await expect(page.locator('a[href*="service=recruitment"], a[href*="service=training"]')).toHaveCount(0);
-    await expect(page.locator('#enquire a[data-famly]')).toHaveCount(1);
+    await expect(page.locator('a[data-famly], a[href*="famly"]')).toHaveCount(0);
   });
 
   test('prices: editable columns for current and revised charges from January 2027, every amount a marked gap', async ({ page }) => {
@@ -335,12 +335,6 @@ test.describe('client feedback: handbook information', () => {
     await expect(page.locator('.price-table tbody tr')).toHaveCount(5);
     await expect(page.locator('.price-table tbody td [data-fact-status="missing"]')).toHaveCount(10);
     expect(await page.locator('main').evaluate((m) => m.textContent)).not.toMatch(/£/);
-  });
-
-  test('the six manager profiles are editable placeholders: six rows, gaps marked, nothing invented', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('[data-managers] li')).toHaveCount(6);
-    await expect(page.locator('[data-managers] .role')).toHaveText(Array(6).fill('Service manager'));
   });
 });
 
@@ -417,12 +411,12 @@ test.describe('enquiry and routing (simulated)', () => {
     }
   });
 
-  test('Famly link keeps its exact address and opens safely', async ({ page }) => {
+  test('every service has a Call button with its own number, and Lesley\'s own number and the general mailbox are not on the page', async ({ page }) => {
     await page.goto('/contact-us');
-    const a = page.locator('a[data-famly]');
-    await expect(a).toHaveAttribute('href', 'https://app.famly.co/#/customInquiryForm/af63eba2-1288-4a95-a69c-c9125c3b216a/to/50278c03-51a6-4a65-aa7d-67f2403e04be/submit');
-    await expect(a).toHaveAttribute('rel', /noopener/);
-    await expect(a).toHaveAttribute('target', '_blank');
+    for (const id of SERVICES) await expect(page.locator(`a[data-route="${id}"][href^="tel:"]`)).toHaveCount(1);
+    const html = await page.content();
+    expect(html).not.toMatch(/hello@/);
+    expect(html).not.toMatch(/07496/);
   });
 });
 
@@ -452,7 +446,7 @@ test.describe('draft facts are always marked', () => {
     });
   }
 
-  test('the home page shows the breakfast time, prices and manager names as gaps, never as values', async ({ page }) => {
+  test('the home page shows the breakfast time, prices and parent comments as gaps, never as values', async ({ page }) => {
     await page.goto('/');
     const text = await page.locator('main').evaluate((m) => m.textContent);
     expect(text).not.toMatch(/7\.30|£/);
@@ -461,20 +455,7 @@ test.describe('draft facts are always marked', () => {
   });
 });
 
-test.describe('managers and photographs', () => {
-  test('the contact list has six rows of placeholders, no photographs, no fake identifiers, and a contact route outside the rail', async ({ page }) => {
-    await page.goto('/');
-    const items = page.locator('[data-managers] li');
-    await expect(items).toHaveCount(6);
-    await expect(page.locator('[data-managers] img, [data-managers] canvas, [data-managers] svg')).toHaveCount(0);
-    const text = await page.locator('[data-managers]').innerText();
-    expect(text).not.toMatch(/\b\d{6,}\b/); // no generated ID numbers
-    for (let i = 0; i < 6; i++) {
-      await expect(items.nth(i).locator('a').first()).toHaveAttribute('href', /\/contact-us\?service=.+#enquire/);
-      await expect(items.nth(i)).toContainText(/to be supplied/i);
-    }
-  });
-
+test.describe('photographs', () => {
   test('no photograph is on the page until one is approved: placeholders only', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('main img')).toHaveCount(0);

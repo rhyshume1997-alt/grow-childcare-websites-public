@@ -7,7 +7,7 @@
       "inbox": "hello@growchildcare.co.uk",
       "status": "unverified",
       "source": "Client email, 30 Nov 2026",
-      "handledBy": "General enquiries. Name to be supplied privately."
+      "handledBy": "The CASS general enquiries inbox. Who reads it is confirmed privately."
     }
   },
   "services": "Each service enquiry goes to that service's own manager mailbox (route.<service>.inbox in facts/routing.yaml).",

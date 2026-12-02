@@ -1,0 +1,4 @@
+{
+ "_how": "Parent comments for the home page, kept anonymous. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\" }. There is no field for a name: every comment is shown as coming from \"A parent\", and the build refuses a comment that has a name, or has no approver. Leave the list empty until CASS supplies them. The current comments from the old website are to be supplied by CASS (they were not in the copy we have).",
+ "quotes": []
+}

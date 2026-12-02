@@ -3,17 +3,12 @@
 // rendered fact that is not verified.
 import { loadFacts, resolveForRender } from '@grow/facts';
 import { loadRouting } from '@grow/enquiry/routing';
-import type { LanyardMember } from '../components/lanyard/TeamLanyardRail';
 import { SITE_KEY } from '../site.mjs';
 import localFacts from '../data/local-facts.json';
-import { vlink, type VersionOrRoot } from './versions';
 import enquiryRouting from '../data/enquiry-routing.json';
 import { checkEnquiryRouting, type EnquiryRoutingConfig } from './enquiry-routing';
 import pricingData from '../data/pricing.json';
 import { loadPricing, type PricingData } from './pricing';
-import { parseStaff, applyStaff, centralFor } from './staff';
-import managersData from '../data/managers.json';
-import teamData from '../data/team.json';
 
 export const SERVICE_IDS = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
@@ -32,13 +27,20 @@ export const routing = {
   },
 };
 
+// What the enquiry form (a client side island) is given. It only needs to know whether a route has an address, so the addresses themselves are
+// left out of the page: nothing here puts a mailbox in the page source. (The service mailboxes that are shown as text come from the facts below.)
+export const routingForClient = {
+  ...routing,
+  routes: Object.fromEntries(Object.entries(routing.routes).map(([k, r]) => [k, { ...r, inbox: (r as { inbox: string | null }).inbox ? 'on file' : null, note: undefined }])),
+};
+
 // Routing inboxes, shaped like facts so they carry their status (all unverified) and can be flagged.
 const routeFacts = Object.fromEntries(
   Object.entries(routing.routes).map(([key, r]) => [key, { inbox: { value: (r as { inbox: string | null }).inbox, status: (r as { status: string }).status, source: 'facts/routing.yaml (simulated)' } }]),
 );
 // `local` holds the claims written for this site that are not in the lead's register yet (src/data/local-facts.json). They have the same shape
 // and go through the same guard, so a production build stops on any of them that is not verified.
-export const dataset = { ...loadFacts(), route: routeFacts, local: localFacts, team: teamData, pricing: loadPricing(pricingData as unknown as PricingData, process.env.CASS_PRICING_JSON) };
+export const dataset = { ...loadFacts(), route: routeFacts, local: localFacts, pricing: loadPricing(pricingData as unknown as PricingData, process.env.CASS_PRICING_JSON) };
 
 // What a visitor sees when they hover a mark. Client-safe wording only: nothing about files, registers, notes, conflicts or who wrote what.
 // It depends on the status and on where the claim came from, never on the stored source text, which is internal.
@@ -100,47 +102,4 @@ export function servicesOffering(pattern: RegExp) {
 export function walkingBusServices() {
   const ids = (fact('local.school_run.walking_bus').value as string[] | null) ?? [];
   return ids.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value) }));
-}
-
-// Badges for the lanyard rail. Profiles come from src/data/managers.json (editable). Until CASS approves a name, photograph and introduction the badge
-// shows a silhouette and marked gaps. Every contact link comes from a fact, so a production build stops while any of them is unverified.
-export interface ManagerProfile { id: string; name: string | null; role: string; intro: string | null; photo: string | null; approvedBy: string | null }
-// Names and roles come from the private build setting CASS_STAFF_JSON (see staff.ts and CONTENT-GUIDE.md), never from this public repository.
-// Without it every profile keeps its placeholder.
-const staffSetting = parseStaff(process.env.CASS_STAFF_JSON, SERVICE_IDS);
-export const managerProfiles = applyStaff(managersData.managers as ManagerProfile[], staffSetting);
-// The office team shown on this site (audience "cass"), and the person marked as the first point of contact for enquiries. Empty without the setting.
-export const centralTeam = () => centralFor(staffSetting, 'cass');
-export const enquiriesContact = () => centralTeam().find((p) => p.enquiries) ?? null;
-export function profileOf(id: string): ManagerProfile {
-  const p = managerProfiles.find((m) => m.id === id);
-  if (!p) throw new Error(`managers.json has no profile for "${id}"`);
-  const approved = Boolean(p.approvedBy);
-  if (!approved && (p.name || p.photo || p.intro)) throw new Error(`managers.json: ${id} has content but no approvedBy. Nothing is shown until someone at CASS approves it.`);
-  return p;
-}
-
-export function staffBadges(version: VersionOrRoot = 'root'): LanyardMember[] {
-  return SERVICE_IDS.map((id, i) => {
-    const service = String(fact(`cass.directory.services.${id}.name`).value);
-    const profile = profileOf(id);
-    const email = fact(`route.${id}.inbox`);
-    const phone = fact(`cass.directory.services.${id}.phone`);
-    const links: NonNullable<LanyardMember['links']> = [{ label: 'Enquire', href: vlink(version, `/contact-us?service=${id}#enquire`), kind: 'enquire', route: id }];
-    if (email.showValue) links.push({ label: 'Email', href: `mailto:${email.value}`, kind: 'email', route: id });
-    if (phone.showValue) links.push({ label: 'Call', href: telHref(String(phone.value)), kind: 'phone', route: id });
-    return {
-      id,
-      name: profile.name ?? 'Name to be supplied',
-      role: profile.role,
-      team: service,
-      image: profile.photo ?? undefined,
-      // A real name beside a label that says "Sample" would read as if the name were a sample, so say what is missing.
-      sampleLabel: profile.name && !profile.photo ? 'No photo' : undefined,
-      bio: profile.intro ?? 'Introduction to be supplied by CASS.',
-      org: String(fact('cass.name').value),
-      links,
-      tone: ((i % 6) + 1) as 1 | 2 | 3 | 4 | 5 | 6,
-    };
-  });
 }

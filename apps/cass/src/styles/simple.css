@@ -1,7 +1,6 @@
 /* CASS styles for the plain and mix versions (and the choose-a-version page). Owned by the CASS builder.
    One structure, two looks, switched by the class on <body>: s-plain (black on white, Georgia) and s-mix (the designed palette and type).
-   Nothing here moves: no transitions, no animation, no smooth scrolling. The staff lanyards in the mix version have their own file
-   (components/lanyard/lanyard.css) and respect reduced motion.
+   Nothing here moves: no transitions, no animation, no smooth scrolling.
    Plain contrast: ink #111 on white 18.9, link #0a3a8c on white 10.1, mark text #7a2e00 on #fff1e6 8.2, muted #444 on white 9.7.
    Mix contrast: the same as the designed version (see site.css): forest on linen 10.1, ink on linen 12.7, olive text 6.2, terracotta text 6.0. */
 
@@ -21,7 +20,6 @@ body.s-mix {
   --soft: #dde3cb; --paper: #fbf9f4; --accent: #263f35; --accent-ink: #fbf9f4; --accent-2: #345246;
   --mark-ink: #8a4a37; --mark-bg: #f2ddd3; --mark-line: #c9a090; --dot: #b87560;
   --head: "Fraunces", Georgia, "Times New Roman", serif; --text: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --display: var(--head); /* the lanyard badges read --display (as in the Designed version); without it Mix showed their names in the system serif */
   --radius: 0.25rem; --wrap: 60rem;
   --header-bg: #263f35; --header-ink: #f5f1e7; --footer-bg: #1b2d25; --footer-ink: #f5f1e7;
 }
@@ -89,7 +87,6 @@ body.s-mix .band--forest h2, body.s-mix .band--forest a:not(.btn) { color: var(-
 .keyfacts { padding-block: 1.5rem; border-top: 1px solid var(--rule-soft); }
 
 .enquire-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 1rem 0 0; }
-.famly-link a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 
 /* The main things, straight under the heading */
 .keyfacts-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
@@ -159,14 +156,7 @@ body.s-mix .steps li:not(:last-child)::after { content: ""; position: absolute; 
 @media (min-width: 44rem) { .family-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .family-list h3 { font-size: 1.35rem; }
 .family-list a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-.manager-list { margin-top: 1rem; border-top: 1px solid var(--rule); }
-.manager-list li { display: grid; gap: 0.1rem 1.5rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule-soft); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 48rem) { .manager-list li { grid-template-columns: 14rem minmax(0, 1fr) auto; align-items: center; } }
-.manager-list .who { font: 700 1.2rem/1.4 var(--head); }
-.manager-list .acts { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.manager-list .acts a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-.lanyard-reserve { container-type: inline-size; margin-top: 1.5rem; --lr-bg: var(--soft); }
-body.s-mix #managers { background: var(--soft); }
+body.s-mix #team { background: var(--soft); }
 
 /* Photographs: the same frames as the designed version, with a thin border and a cream surround. Placeholders until approved. */
 .life-grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
@@ -213,8 +203,3 @@ form.enquiry textarea { min-height: 8rem; }
 .run-callout { border-top: 0; padding-block: 0.5rem 1rem; }
 .run-callout .keybox p { max-width: 42rem; }
 .company-note { margin: -0.5rem 0 1.5rem; font-size: 1.0625rem; color: var(--muted); }
-.roles { margin: 1rem 0 0; }
-.roles > div { display: grid; gap: 0.1rem 1.5rem; padding: 0.6rem 0; border-top: 1px solid var(--rule-soft); }
-@media (min-width: 48rem) { .roles > div { grid-template-columns: 14rem minmax(0, 1fr); } }
-.roles dt { font: 700 1.2rem/1.4 var(--head); }
-.roles dd { margin: 0; }

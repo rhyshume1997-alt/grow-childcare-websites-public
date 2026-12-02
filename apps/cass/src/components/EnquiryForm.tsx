@@ -5,8 +5,8 @@ import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
 import { track } from '@grow/analytics';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string; inbox?: string | null }> };
-const SOMETHING_WRONG = 'Something went wrong, and nothing was sent. Please try again, or use the Famly enquiry form or email the team directly.';
-const NOT_READY = 'That kind of enquiry is not ready to take messages yet, and nothing was sent. Please use the Famly enquiry form or email the team directly.';
+const SOMETHING_WRONG = 'Something went wrong, and nothing was sent. Please try again, or call your service directly.';
+const NOT_READY = 'That kind of enquiry is not ready to take messages yet, and nothing was sent. Please call your service directly.';
 type Props = { table: Table; routeOptions: [string, string][] | null };
 
 export default function EnquiryForm({ table, routeOptions }: Props) {

@@ -9,8 +9,8 @@ export type VersionOrRoot = Version | 'root';
 export const VERSION_LABELS: Record<Version, string> = { plain: 'Plain', designed: 'Designed', mix: 'Mix' };
 export const VERSION_BLURBS: Record<Version, string> = {
   plain: 'The straight-to-the-point version. Big plain text, everything laid out in order on the page, nothing that moves.',
-  designed: 'The current design. The colours, type and staff lanyards as they are on the preview now.',
-  mix: 'Plain layout and clarity, with the colours, type and the staff lanyards from the designed version.',
+  designed: 'The current design. The colours and type as they are on the preview now.',
+  mix: 'Plain layout and clarity, with the colours and type from the designed version.',
 };
 
 export const VERSION_SWITCHER = true;

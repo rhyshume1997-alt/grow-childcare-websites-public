@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { SERVICE_IDS, fact, telHref } from '../lib/cass';
+import CallService from '../components/CallService.astro';
+import { SERVICE_IDS, fact } from '../lib/cass';
 const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`cass.directory.services.${id}.phone`) }));
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
 ---
@@ -29,11 +30,11 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
         {rows.map((r) => (
           <li>
             <span class="who">{r.name}</span>
-            <span>
-              {r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}
-              <br />
-              {r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`cass.directory.services.${r.id}.phone`} />}
+            <span class="who-actions">
+              <CallService id={r.id} name={r.name} />
               {' '}<CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />
+              <br />
+              {r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}
             </span>
           </li>
         ))}

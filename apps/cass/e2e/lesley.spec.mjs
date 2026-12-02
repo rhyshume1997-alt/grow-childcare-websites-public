@@ -1,5 +1,5 @@
 // The points in the client's email, checked on all three versions (plain, designed, mix): breakfast club from 7:30am, school drop off and
-// collection, the six services, holiday club, Famly as a direct link, photographs with no children, the January price change, no Google
+// collection, the six services, holiday club, Call buttons for each service, photographs with no children, the January price change, no Google
 // Business Profile or reviews, Care Inspectorate links only once verified, and the three enquiry routes with validation, success and error states.
 // Everything is simulated: no test sends anything, and every test checks that nothing leaves the page.
 import { test, expect, VERSIONS } from './fixtures.mjs';
@@ -90,7 +90,7 @@ for (const v of VERSIONS) {
       await expect(alert).toBeVisible();
       await expect(alert).toHaveAttribute('role', 'alert');
       await expect(alert).toContainText(/nothing was sent/i);
-      await expect(alert).toContainText(/Famly enquiry form or email the team/);
+      await expect(alert).toContainText(/call your service directly/);
       await expect(form.locator('[data-enquiry-result]')).toBeEmpty();
       await page.evaluate(() => { window.FormData = window.__RealFormData; });
       await form.getByRole('button', { name: /send/i }).click();
@@ -107,18 +107,26 @@ for (const v of VERSIONS) {
       await expect(form.locator('[data-enquiry-result]')).not.toContainText(/would go to/);
     });
 
-    test('the mailboxes are shown: general (hello at the Grow domain) and each service its own, all marked unconfirmed', async ({ page }) => {
+    test('contact: each service has its own mailbox and Call button, there is one general enquiries link, and no general mailbox or staff name is shown', async ({ page }) => {
       await page.goto(at(v, '/contact-us'));
-      await expect(page.locator('a[href="mailto:hello@growchildcare.co.uk"]').first()).toBeVisible();
       for (const id of SERVICES) await expect(page.locator(`a[href="mailto:${id === 'st-clares-and-calderwood-lodge' ? 'stclares' : id}@clarkstonafterschool.com"]`).first()).toBeVisible();
-      await expect(page.locator('[data-contact-fallback] [data-fact-status="unverified"]').first()).toBeVisible();
+      for (const id of SERVICES) await expect(page.locator(`a.btn[href^="tel:"][data-route="${id}"]`)).toHaveCount(1);
+      await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(1);
+      await expect(page.locator('a[href^="mailto:hello@"]')).toHaveCount(0);
+      await expect(page.locator('[data-contact-fallback]')).toContainText(/Call your service/);
+      const html = await page.content();
+      expect(html).not.toMatch(/07496/);
     });
 
-    test('customers only: no staff recruitment, hiring, careers, HR or training content or links on any page', async ({ page }) => {
+
+
+    test('customers only: no recruitment section, form or HR mailbox, just one small link to Grow Childcare in the footer', async ({ page }) => {
       for (const p of ['', '/our-services', '/holiday-club', '/prices', '/contact-us']) {
         await page.goto(at(v, p));
         const text = await page.locator('body').evaluate((b) => b.textContent);
         expect(text, `${v}${p}`).not.toMatch(/recruit|we.re hiring|careers?\b|vacanc|job (opening|application)|apply (now|for a)|work(ing)? with us|hr@|training course/i);
+        await expect(page.locator('footer.site [data-grow-job-link] a')).toHaveCount(1);
+        await expect(page.locator('#recruitment')).toHaveCount(0);
         await expect(page.locator('a[href*="service=recruitment"], a[href*="service=training"], a[href^="mailto:hr@"]')).toHaveCount(0);
       }
     });
@@ -157,17 +165,15 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('Famly is a direct link on every page, in a new tab, with no embed', async ({ page }) => {
+    test('Famly is gone from every page: no link, no embed', async ({ page }) => {
       for (const p of ['', '/our-services', '/holiday-club', '/contact-us']) {
         await page.goto(at(v, p));
-        const links = page.locator('a[data-famly]');
-        expect(await links.count(), `${v}${p}`).toBeGreaterThan(0);
-        await expect(links.first()).toHaveAttribute('href', /^https:\/\/app\.famly\.co\//);
-        await expect(links.first()).toHaveAttribute('target', '_blank');
-        await expect(links.first()).toHaveAttribute('rel', /noopener/);
-        await expect(page.locator('iframe')).toHaveCount(0);
+        await expect(page.locator('a[data-famly], a[href*="famly"], iframe')).toHaveCount(0);
+        expect(await page.content()).not.toMatch(/famly/i);
       }
     });
+
+
 
     test('the January price change: two columns with the effective date, every amount an editable gap, and no pound sign anywhere', async ({ page }) => {
       await page.goto(at(v, '/prices'));
@@ -185,12 +191,12 @@ for (const v of VERSIONS) {
       for (const b of briefs) expect(b).not.toMatch(/\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i);
     });
 
-    test('no Google Business Profile, no reviews, no star ratings, no map embeds on any page', async ({ page }) => {
+    test('no Google Business Profile, no review widgets, no star ratings, no map embeds on any page', async ({ page }) => {
       for (const p of ['', '/our-services', '/holiday-club', '/prices', '/contact-us']) {
         await page.goto(at(v, p));
         const html = await page.content();
         expect(html, `${v}${p}`).not.toMatch(/business profile|google reviews?|leave a review|trustpilot|maps\.google|google\.com\/maps|g\.page|★|⭐|\bout of 5\b/i);
-        await expect(page.locator('iframe, [class*="review"]:not(.review-strip), [class*="rating"], [class*="testimonial"]')).toHaveCount(0);
+        await expect(page.locator('iframe, [class*="review"]:not(.review-strip), [class*="rating"]')).toHaveCount(0);
       }
     });
 
@@ -203,10 +209,10 @@ for (const v of VERSIONS) {
       await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
     });
 
-    test('six services each show schools, hours, base and facilities, manager and contact, and holiday club is there too', async ({ page }) => {
+    test('six services each show schools, hours, base and facilities and contact, and holiday club is there too', async ({ page }) => {
       await page.goto(at(v, '/our-services'));
       const text = await page.locator('main').evaluate((m) => m.textContent);
-      for (const label of ['Schools covered', 'Opening times', 'Base and facilities', 'Service manager', 'Holiday club']) expect(text, `${v}: ${label}`).toContain(label === 'Schools covered' && v !== 'designed' ? 'Serves' : label);
+      for (const label of ['Schools covered', 'Opening times', 'Base and facilities', 'Holiday club']) expect(text, `${v}: ${label}`).toContain(label === 'Schools covered' && v !== 'designed' ? 'Serves' : label);
       for (const id of SERVICES) expect(await page.locator(`a[href^="mailto:"][data-route="${id}"]`).count(), `${v} ${id} email`).toBeGreaterThan(0);
       for (const id of SERVICES) expect(await page.locator(`a[href^="tel:"][data-route="${id}"]`).count(), `${v} ${id} phone`).toBeGreaterThan(0);
     });

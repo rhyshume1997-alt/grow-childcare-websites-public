@@ -3,7 +3,6 @@
 // sections for opening times, childcare arrangements, activities and how to enquire. Every fact comes from the register or from
 // src/data/local-facts.json. Gaps show their tag. Nothing is invented.
 import CassFact from './CassFact.astro';
-import FamlyLink from './FamlyLink.astro';
 import Photo from './Photo.astro';
 import { servicesOffering, walkingBusServices, andList } from '../lib/cass';
 const breakfastAt = servicesOffering(/breakfast/i);
@@ -38,7 +37,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
           </details>
           <details class="fold">
             <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
-            <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us#enquire")}>Enquire about breakfast club</a><FamlyLink button /></div>
+            <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us#enquire")}>Enquire about breakfast club</a></div>
           </details>
         </div>
       </div>
@@ -63,7 +62,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
           </details>
           <details class="fold">
             <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
-            <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us#enquire")}>Enquire about after school care</a><FamlyLink button /></div>
+            <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us#enquire")}>Enquire about after school care</a></div>
           </details>
         </div>
       </div>
@@ -91,7 +90,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
         </details>
         <details class="fold">
           <summary><span class="s-name">Enquire</span><span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span></summary>
-          <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink button /><a class="in-text" href={L("/holiday-club")}>Holiday club page</a></div>
+          <div class="fold-body enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><a class="in-text" href={L("/holiday-club")}>Holiday club page</a></div>
         </details>
       </div>
     </article>

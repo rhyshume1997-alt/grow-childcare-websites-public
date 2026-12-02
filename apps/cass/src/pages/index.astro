@@ -4,11 +4,9 @@
 // At launch this page goes, and the chosen version moves to the root: see OPTIONS.md.
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
-import FamlyLink from '../components/FamlyLink.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
-import { routing, ROUTE_OPTIONS, fact } from '../lib/cass';
+import { routingForClient, ROUTE_OPTIONS } from '../lib/cass';
 import { VERSIONS, VERSION_LABELS, VERSION_BLURBS } from '../lib/versions';
-const general = fact('route.cass-general.inbox');
 ---
 <Simple
   path="/"
@@ -43,17 +41,9 @@ const general = fact('route.cass-general.inbox');
         <h2 id="enquire-h">Get in touch</h2>
         <p>Pick your service from the list and send us a message. The team will get back to you in person.</p>
         <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>
-        <ul class="plain routes" data-contact-fallback>
-          <li>
-            <span class="route-label">Email the team</span>
-            {general.showValue ? <a href={`mailto:${general.value}`} data-contact="email" data-route="cass-general">{general.value}</a> : <CassFact path="route.cass-general.inbox" />}
-            {general.showValue && <CassFact path="route.cass-general.inbox" flagOnly />}
-          </li>
-          <li><span class="route-label">Use our enquiry form on Famly</span> <FamlyLink label="Open the Famly form" /></li>
-        </ul>
       </div>
       <div class="enquire-form">
-        <EnquiryForm client:visible table={routing} routeOptions={ROUTE_OPTIONS} />
+        <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} />
       </div>
     </div>
   </section>

@@ -1,0 +1,14 @@
+---
+// Meet your team: ONE section, used on the home page of all three versions. A single team photograph and one warm line. It deliberately has no
+// names, roles, introductions, social details or per-person cards: the photograph is of the staff who have agreed to be in it, no children, and
+// until it is approved the shared photograph placeholder shows. The slot is "team-photo" in src/data/photos.json.
+import CassFact from './CassFact.astro';
+import Photo from './Photo.astro';
+---
+<section class="band band--fern team" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <h2 id="team-h">Meet your team</h2>
+    <p class="section-intro"><CassFact path="local.team.line" variant="inline" /></p>
+    <div class="team-photo"><Photo slot="team-photo" /></div>
+  </div>
+</section>

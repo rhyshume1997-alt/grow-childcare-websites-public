@@ -143,6 +143,17 @@
    "approvedBy": null,
    "showsChildren": false,
    "brief": "A wide, bright shot of an empty room, showing its layout and tidy shelves."
+  },
+  {
+   "id": "team-photo",
+   "section": "team",
+   "subject": "The CASS team together",
+   "caption": "The CASS team",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "One group photograph of the staff who have agreed to be in it, in a CASS setting. Adults only, and only staff who consent. No names or captions on the photograph."
   }
  ]
 }

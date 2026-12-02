@@ -4,16 +4,17 @@ There is no admin area and no CMS. Everything a person is likely to change lives
 
 | To change | Edit | Notes |
 |---|---|---|
-| Opening times, service names, schools covered, venues, addresses, phone numbers, managers | `facts/business.yaml` under `cass.directory` (owned by the technical lead) | One register for the whole site. Each value has a status and a source. Change the status to `verified` only when CASS has confirmed it |
+| Opening times, service names, schools covered, venues, addresses, phone numbers | `facts/business.yaml` under `cass.directory` (owned by the technical lead) | One register for the whole site. Each value has a status and a source. Change the status to `verified` only when CASS has confirmed it |
 | School collection wording, the journey steps, the Life at CASS intro, the Grow family wording, the snack and registration answers | `src/data/local-facts.json` | Each entry is `{ value, status, source }`. Start as `unverified`. Set `verified` only once CASS has confirmed it. `null` with `missing` means "to be supplied" and shows a marked gap |
 | Opening times, per service options, registered capacities, walking buses, the offer wording, the history and the Care Inspectorate introduction | `src/data/local-facts.json` (`hours`, `svc.<service>`, `school_run`, `offer`, `trust`) | Client supplied from the family handbook on 30 Nov 2026 and marked unconfirmed until checked against official records. `svc.<id>.offers` wins over the register's list, so a service only shows the options it runs |
 | Charges and the dates they apply from | `src/data/pricing.json` or the private build setting | Two columns, current and January increase (from January 2027). Every amount starts as a gap. See Pricing below |
-| The six manager profiles | `src/data/managers.json` | name, role, intro, photo and approver per service. See Managers below |
+| Parent comments (testimonials) | `src/data/testimonials.json` | Anonymous only: each quote is `{ "text", "approvedBy" }`. No names, no child details. While the list is empty the section shows a marked gap. See Parent comments below |
+| The policies in brief | `src/data/local-facts.json` (`policies.topics`, `policies.summaries`) | Headline points only, a few words each. The full policies stay in the Family Handbook and are not copied here |
 | Care Inspectorate report links | `src/data/inspections.json` | One row per service. See Care Inspectorate below |
 | Photographs | `src/data/photos.json` | See below |
 | Links to Grow Childcare and Wedding Crèche Scotland | `src/data/family.json` | `href` is the protected preview address for now. Change it when a domain is confirmed. `null` shows "address to be confirmed" and no link |
-| Which mailbox an enquiry goes to | `src/data/enquiry-routing.json` (general enquiries) and `facts/routing.yaml` (each service, technical lead) | The service chosen in the form picks the mailbox. General enquiries go to hello@growchildcare.co.uk. Sending is simulated until the owner says otherwise. See Enquiry routing below |
-| The team and how the service runs | `src/data/team.json` | One entry per role from the Family Handbook, in your own words. Do not copy the handbook into the repository |
+| Which mailbox an enquiry goes to | `src/data/enquiry-routing.json` (general enquiries) and `facts/routing.yaml` (each service, technical lead) | The service chosen in the form picks the mailbox. General enquiries go to Lesley (the mailbox is not shown on any page). Sending is simulated until the owner says otherwise. See Enquiry routing below |
+| The Meet your team photograph and line | `src/data/photos.json` (slot `team-photo`) and `src/data/local-facts.json` (`team.line`) | One group photograph, only staff who agree, no children. No names, roles or bios anywhere |
 
 ## Photographs
 
@@ -58,27 +59,23 @@ Costs are from the suppliers' public pricing pages and can change: check before 
 
 ## Enquiry routing (simulated, ready to switch on)
 
-`src/data/enquiry-routing.json` says where general enquiries go (`hello@growchildcare.co.uk`, unconfirmed). Each service enquiry goes to that service's own mailbox from the facts register. This site is for customers, so there is **no recruitment, HR or training route**. The form validates (name, email, message length), shows a simulated success naming where the enquiry would go, and shows a clear "nothing was sent" message if anything unexpected fails. **Nothing is ever sent.** The `delivery` block lists the sending settings still to be supplied (host, port, secure, from address and name); the user name and password are never written in the repository but set as private settings (`SMTP_USER`, `SMTP_PASS`) when sending is switched on. The build refuses any mode other than `simulated`. Switching on is a separate piece of work for the technical lead; the steps are in the file.
+`src/data/enquiry-routing.json` says where general enquiries go (the mailbox is on file, unconfirmed, and never printed in a page). Each service enquiry goes to that service's own mailbox from the facts register. This site is for customers, so there is **no recruitment, HR or training route**. The form validates (name, email, message length), shows a simulated success naming where the enquiry would go, and shows a clear "nothing was sent" message if anything unexpected fails. **Nothing is ever sent.** The `delivery` block lists the sending settings still to be supplied (host, port, secure, from address and name); the user name and password are never written in the repository but set as private settings (`SMTP_USER`, `SMTP_PASS`) when sending is switched on. The build refuses any mode other than `simulated`. Switching on is a separate piece of work for the technical lead; the steps are in the file.
 
-## Managers
+## Meet your team
 
-`managers.json` has a profile for each service. Leave a profile empty until CASS approves it. To add one: put a square portrait with no one else in it in `apps/cass/public/staff/`, then set `photo` (for example `/staff/jo.jpg`), `name`, `intro` (one or two sentences for the back of the badge), `role` (the approved management role) and `approvedBy`. The badge front shows the photograph, the name and "Click or tap for details". The back shows the role, the service and the introduction. The build refuses a profile with content but no approver. The contact list under the badges reads the same file.
+One section, one photograph, one warm line. There are no names, roles, bios, social details or per person cards, anywhere on CASS. To add the photograph: put the file in `apps/cass/public/photos/`, then fill `src`, `alt`, `caption` and `approvedBy` on the `team-photo` slot in `photos.json`. Only staff who have agreed to be in it, and no children. Until all four are set the frame shows a marked placeholder. The line under the heading is `team.line` in `local-facts.json`.
 
-## Staff names and roles (a private setting, nothing real in this repository)
+## Contact
 
-The repository is public, so real staff names are never written in it. They are supplied as the private build setting **`CASS_STAFF_JSON`**, in the same way as the prices (`CASS_PRICING_JSON`). The value is one line of JSON:
+Each service has a **Call** button with that setting's own mobile number (from the facts register). There is **one** general enquiries link, which opens the enquiry form on the general route. No general mobile number and no personal mobile number is shown anywhere. Famly is not linked anywhere. The general route's mailbox is held in `enquiry-routing.json` and is never written into a page: the form only says where a message would go. Recruitment is not on CASS: the footer carries one small "Looking for work? See Grow Childcare" link, whose address is `growHref` in `family.json`.
 
-```
-{"managers":{"riverside":{"name":"First Last"},"carlibar":{"name":"First Last"},"netherlee":{"name":"First Last"},"st-clares-and-calderwood-lodge":{"name":"First Last"},"eaglesham":{"name":"First Last"},"giffnock":{"name":"First Last"}},"central":[{"name":"First Last","title":"Owner and director","does":"One plain line about what they do.","audience":["cass"]},{"name":"First Last","title":"Office manager","does":"One plain line.","email":"office@example.org","audience":["cass"],"enquiries":true},{"name":"First Last","title":"HR and Training Manager","email":"people@example.org","audience":["grow"]}]}
-```
+## Parent comments
 
-- **managers:** keyed by service (`riverside`, `carlibar`, `netherlee`, `st-clares-and-calderwood-lodge`, `eaglesham`, `giffnock`). Each has a `name` and, optionally, a `role` (it defaults to "Service manager"). A service you leave out keeps its placeholder ("Name to be supplied").
-- **central:** the office and central team. Each has a `name`, a `title`, an optional one line `does`, an optional `email` and an `audience`: a list of `"cass"` and/or `"grow"`. **Only people whose audience includes `"cass"` are shown on this site.** Put the HR and recruitment contact as `["grow"]` so it never appears here (this site is for customers only). `"enquiries": true` marks the one person shown as the first point of contact on the contact page.
-- **Never loaded this way:** photographs, introductions and quotes. The build refuses `photo`, `image`, `intro`, `bio` and `quote`. Those are added later, with CASS's approval, in `src/data/managers.json` and `photos.json`. Until then each badge shows a silhouette marked "No photo" and "Introduction to be supplied by CASS."
-- **Who must not be in it:** anyone who is not for the public customer site, for example the finance officer.
-- **Where it shows:** the staff badges (Designed and Mix), the "Contact a manager" list, the Our services page, a short "The office team" list under the managers, and a "First point of contact" line on the contact page, in all three versions. The email in `central` is checked but not printed on this site.
-- **Setting it:** on the Vercel project, Settings, Environment Variables, add `CASS_STAFF_JSON` for the Preview environment with the one line as its value, then redeploy. With the setting absent, or empty, the site shows the placeholders and the build passes.
-- **A mistake stops the build** with a plain message that says what is wrong (an unknown service, a name with odd characters, a bad email address, two enquiries contacts, a refused field). The test `apps/cass/test/staff.test.mjs` shows each one.
+All the comments on the current live site may be used, anonymously. Add each one to `testimonials.json` as `{ "text": "...", "approvedBy": "who at CASS approved it" }` and nothing else. The build refuses any other field (so no name, no child, no photograph) and any comment without an approver. On the page each one is credited "A parent". An empty list shows a marked "to be supplied" line, so nothing is invented. The live site loads its comments with a script, so they could not be copied from here: paste them in from the live page or Lesley's list.
+
+## Policies in brief
+
+The policies section lists the handbook's headings (`policies.topics`) with one line saying the full policies are in the Family Handbook, which is given out on request. If CASS wants a few words under a heading, add them to `policies.summaries`. Keep each to a headline: the handbook is not reproduced in this repository.
 
 ## Care Inspectorate
 
@@ -89,7 +86,7 @@ The repository is public, so real staff names are never written in it. They are 
 - A production build stops while any shown fact (register or local) is not verified. The preview shows marks instead: a small pill (unconfirmed, to be decided, to be supplied). The preview bar's Markers switch (Annotated, Clean, Notes) shows them, hides them all, or adds the reason to each.
 - Nothing about prices, deposits, contracts or private notes belongs in these files. The repository is public.
 - No emails are written into pages: they come from the routing file.
-- Famly stays a plain link to the existing enquiry form. There is no Famly integration.
+- Famly is not used or linked anywhere on CASS.
 
 ## Before publishing a change
 

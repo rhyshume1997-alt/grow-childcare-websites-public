@@ -2,7 +2,6 @@
 // Parent information: a useful FAQ accordion. Answers are composed from the register and from src/data/local-facts.json. Where CASS has
 // not confirmed something the answer says so and carries the tag. No operational detail is invented.
 import CassFact from './CassFact.astro';
-import FamlyLink from './FamlyLink.astro';
 import { walkingBusServices, andList } from '../lib/cass';
 const walking = walkingBusServices();
 const t = '<span class="s-toggle" aria-hidden="true"><span class="t-closed">Show</span><span class="t-open">Hide</span></span>';
@@ -41,7 +40,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
         </details>
         <details class="fold">
           <summary><span class="s-name">How do I register?</span><Fragment set:html={t} /></summary>
-          <div class="fold-body"><p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /></p><p>To ask about a place, use the form below, call or email your service, or <FamlyLink label="use our Famly enquiry form" flag={false} />.</p></div>
+          <div class="fold-body"><p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /></p><p>To ask about a place, use the form below, call or email your service.</p></div>
         </details>
         <details class="fold">
           <summary><span class="s-name">Can children from other schools come?</span><Fragment set:html={t} /></summary>
@@ -60,7 +59,6 @@ const L = (p: string) => vlink(Astro.locals.version, p);
         <li><a href={L("/holiday-club")}>Holiday club<small>Dates, hours and how to book.</small></a></li>
         <li><a href={L("/our-services")}>Hours and addresses<small>Every service in one place.</small></a></li>
       </ul>
-      <p class="hint spaced"><FamlyLink label="Enquiry form on Famly" /></p>
       <p class="hint spaced"><CassFact path="cass.directory.svc.family_handbook" /></p>
     </aside>
   </div>

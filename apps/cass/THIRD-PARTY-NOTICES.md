@@ -2,7 +2,9 @@
 
 Software and fonts in `apps/cass` that were written by someone else, with the licence each one carries. The tooling the whole repo uses is in `docs/asset-licences.md`.
 
-## TeamLanyardRail (MIT)
+## TeamLanyardRail (MIT): no longer used
+
+**Removed on 2 Dec 2026.** CASS no longer has staff badges or a lanyard: the team is one photograph (see `DESIGN-NOTES.md`). The component and every file from it were deleted from this app. The notice is kept so the history of the earlier previews stays accurate.
 
 | | |
 |---|---|

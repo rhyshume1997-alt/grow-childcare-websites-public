@@ -6,6 +6,7 @@
 import SeoHead from '@grow/seo/SeoHead.astro';
 import { getSite } from '@grow/config';
 import family from '../data/family.json';
+const growHref = family.sites.find((l) => l.key === 'grow')?.href ?? null; // the recruitment pointer is a link to Grow Childcare, nothing more
 import { SITE_KEY } from '../site.mjs';
 import VersionBar from '../components/VersionBar.astro';
 import { vlink, VERSION_LABELS } from '../lib/versions';
@@ -61,6 +62,7 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
       </nav>
       <p class="foot-head">Part of the Grow family</p>
       <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name} (address to be confirmed)</span>}</li>)}</ul>
+      {growHref && <p class="foot-work" data-grow-job-link>Looking for work? <a href={growHref} data-cross-site="grow">See Grow Childcare</a></p>}
       <p class="foot-head">Reading the marks</p>
       <p><span class="fact-flag">unconfirmed</span> comes from the current website or from the family handbook and needs CASS to check it. <span class="fact-flag">to be decided</span> means the current website gives different answers. <span class="fact-flag">to be supplied</span> means we have nothing yet. A dotted underline in running text means unconfirmed.</p>
     </div></footer>

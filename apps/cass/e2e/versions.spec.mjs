@@ -1,5 +1,5 @@
 // The three versions on one site: the choose-a-version page, the preview-only switcher, and the plain and mix versions
-// (same facts as the designed version, different markup). The designed version is covered by cass.spec.mjs and the lanyard specs.
+// (same facts as the designed version, different markup). The designed version is covered by cass.spec.mjs.
 import { test, expect, VERSIONS, PAGE_PATHS } from './fixtures.mjs';
 
 const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
@@ -18,7 +18,7 @@ for (const v of VERSIONS) {
     for (const id of ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock']) {
       const s = page.locator(`#services [data-service="${id}"]`);
       await expect(s.locator('dt', { hasText: 'Schools covered' }).or(s.locator('.svc-schools'))).toBeVisible();
-      for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity', 'Service manager']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
+      for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
       await expect(s.locator('a.btn--primary')).toBeVisible();
     }
     await expect(page.locator('#services [data-service="holiday-club"] a.btn--primary')).toBeVisible();
@@ -76,7 +76,8 @@ for (const v of SIMPLE) {
       await expect(page.locator('#hours')).toContainText('from school closure until 6pm');
       await expect(page.locator('#hours')).toContainText('7:45am until 6pm');
       await expect(page.locator('#hours')).toContainText('10am until 3pm');
-      await expect(page.locator('#enquire-how a[data-famly]')).toHaveCount(1);
+      await expect(page.locator('#enquire-how a[data-route="cass-general"]')).toHaveCount(1);
+      await expect(page.locator('a[href*="famly"]')).toHaveCount(0);
       // the first screen on a laptop shows the heading, the enquiry button and the start of the contact table
       const box = await page.locator('#phone-email h2').boundingBox();
       if (page.viewportSize().width >= 1000) expect(box.y, 'the phone and email heading is near the top of the page').toBeLessThan(900);
@@ -89,21 +90,18 @@ for (const v of SIMPLE) {
       for (const h of hrefs) await expect(page.locator(h), h).toHaveCount(1);
     });
 
-    test('all six services and holiday club are laid out in full: no accordion, no search, each with phone, email, enquiry button and the Famly link', async ({ page }) => {
+    test('all six services and holiday club are laid out in full: no accordion, no search, each with phone, email, an enquiry button and its own Call button', async ({ page }) => {
       await page.goto(at(v));
       await expect(page.locator('input[type="search"], [data-finder]')).toHaveCount(0);
       await expect(page.locator('#services details')).toHaveCount(0);
       await expect(page.locator('#services article.svc')).toHaveCount(7);
       for (const id of SERVICES) {
         const s = page.locator(`#services article[data-service="${id}"]`);
-        await expect(s.locator('a[href^="tel:"]')).toHaveCount(1);
+        await expect(s.locator('a[href^="tel:"]')).toHaveCount(2); // the number itself, and the Call button
+        await expect(s.locator('a.btn--secondary[href^="tel:"]')).toHaveCount(1);
         await expect(s.locator('a[href^="mailto:"]')).toHaveCount(1);
         await expect(s.locator('a.btn--primary')).toHaveAttribute('href', new RegExp(`^/${v}/contact-us\\?service=${id}#enquire$`));
-        const famly = s.locator('a[data-famly]');
-        await expect(famly).toHaveAttribute('href', /^https:\/\/app\.famly\.co\//);
-        await expect(famly).toHaveAttribute('rel', /noopener/);
-        await expect(famly).toHaveAttribute('target', '_blank');
-        for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity', 'Service manager']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
+        for (const label of ['Childcare options', 'Opening times', 'School run', 'Base and facilities', 'Registered capacity']) await expect(s.locator('dt', { hasText: label })).toBeVisible();
       }
       await expect(page.locator('#services article[data-service="holiday-club"] a.btn--primary')).toHaveAttribute('href', `/${v}/contact-us?service=holiday-club#enquire`);
     });
@@ -142,8 +140,8 @@ for (const v of SIMPLE) {
       await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
       await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
       await expect(page.locator('#grow-family a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app');
-      await expect(page.locator('footer.site a[data-cross-site]')).toHaveCount(2);
-      await expect(page.locator('#recruitment')).toHaveCount(0); // this site is for customers: no recruitment section
+      await expect(page.locator('footer.site a[data-cross-site]')).toHaveCount(3); // the two Grow links and the small "Looking for work?" link
+      await expect(page.locator('#recruitment')).toHaveCount(0); // this site is for customers: no recruitment section, only the small Grow link in the footer
     });
 
     test('nothing moves except the press feedback of buttons: no animations, no other transitions, no smooth scrolling', async ({ page }) => {
@@ -195,10 +193,10 @@ for (const v of SIMPLE) {
 }
 
 test.describe('plain version only', () => {
-  test('no staff lanyards: a plain list of managers, and the classic look (white page, serif type, no web fonts)', async ({ page }) => {
+  test('Meet your team is one photograph and a warm line (no lanyards, no cards), and the classic look (white page, serif type, no web fonts)', async ({ page }) => {
     await page.goto(at('plain'));
-    await expect(page.locator('[data-slot="team-lanyard-rail"], [data-lanyard-reserve]')).toHaveCount(0);
-    await expect(page.locator('[data-managers] li')).toHaveCount(6);
+    await expect(page.locator('[data-slot="team-lanyard-rail"], [data-lanyard-reserve], [data-managers]')).toHaveCount(0);
+    await expect(page.locator('#team h2')).toHaveText('Meet your team');
     const look = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily, size: parseFloat(getComputedStyle(document.body).fontSize) }));
     expect(look.bg).toBe('rgb(255, 255, 255)');
     expect(look.font).toMatch(/Georgia/);
@@ -207,35 +205,16 @@ test.describe('plain version only', () => {
 });
 
 test.describe('mix version only', () => {
-  test('keeps the staff lanyards: six badges that flip, with the contact list under them, in the designed palette and type', async ({ page }) => {
+  test('Meet your team: one photograph placeholder and a short line, no badges or cards, in the designed palette and type', async ({ page }) => {
     await page.goto(at('mix'));
-    await page.locator('[data-lanyard-reserve]').scrollIntoViewIfNeeded();
-    await page.waitForSelector('[data-slot="team-lanyard-rail"]:not([data-mode="pending"])');
-    await expect(page.locator('[data-badge]')).toHaveCount(6);
-    const active = Number((await page.locator('[data-slot="team-lanyard-rail"]').getAttribute('data-active')) || 0);
-    const badge = page.locator(`[data-badge="${active}"]`);
-    await page.waitForTimeout(1200);
-    await badge.focus();
-    await page.keyboard.press('Enter');
-    await expect(badge).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-links] a[data-service-link]')).toHaveAttribute('href', new RegExp(`^/mix/contact-us\\?service=.+#enquire$`));
-    await page.keyboard.press('Escape');
-    await expect(badge).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('[data-managers] li')).toHaveCount(6);
+    await expect(page.locator('[data-badge], [data-lanyard-reserve], [data-managers]')).toHaveCount(0);
+    const team = page.locator('#team');
+    await expect(team.locator('h2')).toHaveText('Meet your team');
+    await expect(team.locator('[data-photo="team-photo"]')).toHaveCount(1);
+    await expect(team.locator('li, img')).toHaveCount(0);
     const look = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }));
     expect(look.bg).toBe('rgb(245, 241, 231)');
     expect(look.font).toMatch(/Source Serif 4/);
-  });
-
-  test('reduced motion: the lanyard turns over at once and nothing runs', async ({ browser }, info) => {
-    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
-    const page = await ctx.newPage();
-    await page.goto(at('mix'));
-    await page.locator('[data-lanyard-reserve]').scrollIntoViewIfNeeded();
-    await page.waitForSelector('[data-slot="team-lanyard-rail"]:not([data-mode="pending"])');
-    await page.waitForTimeout(500);
-    expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0);
-    await ctx.close();
   });
 });
 

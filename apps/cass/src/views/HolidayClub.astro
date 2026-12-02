@@ -5,9 +5,6 @@
 import Base from '../layouts/Base.astro';
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
-import FamlyLink from '../components/FamlyLink.astro';
-import { fact } from '../lib/cass';
-const email = fact('route.holiday-club.inbox');
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
@@ -61,9 +58,6 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
       <p>Send an enquiry and the holiday club team will reply. <CassFact path="cass.directory.hc.booking_note" /></p>
       <p class="hero-actions">
         <a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Send an enquiry</a>
-        {email.showValue && <a href={`mailto:${email.value}`} data-contact="email" data-route="holiday-club">{email.value}</a>}
-        {email.showValue && <CassFact path="route.holiday-club.inbox" flagOnly />}
-        <FamlyLink button />
       </p>
     </div>
   </section>

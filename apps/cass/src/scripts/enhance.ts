@@ -29,7 +29,6 @@ document.addEventListener('click', (e) => {
   if (a.hasAttribute('data-service-link')) track('service_selected', { route });
   else if (a.getAttribute('data-contact') === 'phone') track('phone_clicked', { route });
   else if (a.getAttribute('data-contact') === 'email') track('email_clicked', { route });
-  else if (a.hasAttribute('data-famly')) track('famly_link_clicked', { route: 'enquiry-form' });
 });
 // toggle does not bubble, so listen in the capture phase.
 document.addEventListener('toggle', (e) => {

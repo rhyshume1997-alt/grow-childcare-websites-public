@@ -316,5 +316,45 @@
    "status": "unverified",
    "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
   }
+ },
+ "team": {
+  "line": {
+   "value": "Each of our services has its own friendly team. They are looking forward to meeting you and your child.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "policies": {
+  "intro": {
+   "value": "These are the policies we keep, in a few words each. The full policies are in the Family Handbook, which we give out on request.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
+  },
+  "topics": {
+   "value": [
+    "Child protection",
+    "Complaints",
+    "Behaviour",
+    "Medication",
+    "Accidents and incidents",
+    "Sickness and infection control",
+    "Sun protection",
+    "Wet weather and winter clothing"
+   ],
+   "status": "unverified",
+   "source": "Client supplied (family handbook headings), 1 Dec 2026. The headings only: no policy wording is copied. To be checked by CASS."
+  },
+  "summaries": {
+   "value": null,
+   "status": "missing",
+   "source": null
+  }
+ },
+ "testimonials": {
+  "placeholder": {
+   "value": null,
+   "status": "missing",
+   "source": null
+  }
  }
 }

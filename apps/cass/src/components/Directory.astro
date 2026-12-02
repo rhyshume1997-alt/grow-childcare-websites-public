@@ -1,12 +1,12 @@
 ---
 // Services we cover: the service directory, an accessible expandable accordion. Pick a service to see the schools it covers, the childcare
-// it offers, its opening times, its manager and how to enquire. There is no search field: the schools are listed on each row.
+// it offers, its opening times and how to get in touch. There is no search field: the schools are listed on each row.
 // Native <details>/<summary>, so every detail is in the first HTML response and works without JavaScript.
 // Rules from the accordion guidance: no headings inside <summary>, no arrow key handling, items open independently.
 // Deep links: each panel carries the service id, so /our-services#riverside opens that service even with scripting off
 // (the browser reveals closed <details> that contain a fragment target). enhance.ts then scrolls the row into view.
 import CassFact from './CassFact.astro';
-import FamlyLink from './FamlyLink.astro';
+import CallService from './CallService.astro';
 import { fact, telHref } from '../lib/cass';
 import { serviceRows } from '../lib/services';
 
@@ -15,7 +15,6 @@ interface Props { class?: string; open?: boolean }
 const { class: extra = '', open = false } = Astro.props;
 
 const rows = serviceRows();
-const holidayEmail = fact('route.holiday-club.inbox');
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 ---
@@ -64,13 +63,9 @@ const L = (p: string) => vlink(Astro.locals.version, p);
             <dt>Registered capacity</dt>
             <dd><CassFact path={`local.svc.${r.id}.capacity`} /></dd>
           </div>
-          <div>
-            <dt>Service manager</dt>
-            <dd>{r.manager.name ? <>{r.manager.name} <span class="role">{r.manager.role}</span></> : <CassFact path={`cass.directory.services.${r.id}.manager`} placeholder="Name" />}</dd>
-          </div>
         </dl>
         <div class="actions">
-          <span class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><FamlyLink button /></span>
+          <span class="enquire-pair"><a class="btn btn--primary" href={L(`/contact-us?service=${r.id}#enquire`)} data-service-link data-route={r.id}>Enquire about {r.name}</a><CallService id={r.id} name={r.name} /></span>
           <ul class="plain contact-list">
             <li>
               {r.email.showValue
@@ -117,24 +112,12 @@ const L = (p: string) => vlink(Astro.locals.version, p);
           </dd>
         </div>
         <div>
-          <dt>Service manager</dt>
-          <dd><CassFact path="cass.directory.hc.manager" placeholder="Name" /></dd>
-        </div>
-        <div>
           <dt>Where to find us</dt>
           <dd><CassFact path="cass.directory.hc.venue" /></dd>
         </div>
       </dl>
       <div class="actions">
-        <span class="enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a><FamlyLink button /></span>
-        <ul class="plain contact-list">
-          <li>
-            {holidayEmail.showValue
-              ? <a href={`mailto:${holidayEmail.value}`} data-contact="email" data-route="holiday-club">{holidayEmail.value}</a>
-              : <CassFact path="route.holiday-club.inbox" />}
-            {holidayEmail.showValue && <CassFact path="route.holiday-club.inbox" flagOnly />}
-          </li>
-        </ul>
+        <span class="enquire-pair"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Enquire about holiday club</a></span>
       </div>
     </div>
   </details>

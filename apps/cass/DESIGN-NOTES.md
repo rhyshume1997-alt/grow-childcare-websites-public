@@ -100,7 +100,9 @@ The brief asks that the site not read as AI generated. These were the tells in t
 - Holiday club is the seventh row, with its own venue, hours, dates, activities, manager gap and enquiry route.
 - **Contact action in each row:** a button to the enquiry form with the service preselected, plus the service's email and phone.
 
-## Staff lanyard rail (signature component 02)
+## Staff lanyard rail (signature component 02): RETIRED on 2 Dec 2026
+
+The lanyard, the manager list and the private staff names setting were all removed after Lesley's reply (see "Meet your team" at the end of this file). The notes below are kept as a record of the earlier previews only.
 
 - **Source and licence.** TeamLanyardRail by DHxWhy, published on 21st.dev (https://21st.dev/@dhxwhy/components/team-lanyard-rail). MIT. The owner checked the licence on 2026-11-29. The author credit and the full MIT notice are in the header of `src/components/lanyard/TeamLanyardRail.tsx` and in `THIRD-PARTY-NOTICES.md`. The licence covers the code only, so the demonstration photographs and staff names are not used, and tests check they appear nowhere.
 - **Kept from the original.** The physics (a spring pendulum per badge), the metal rail, the woven strap and clip, the retractable cord and reel, badge turning in 3D, dragging a badge along the rail, pulling the cord, the carousel with swipe on narrow screens, roving keyboard focus, the live caption, and the snap to the end state under reduced motion. That code is the original's, taken line for line.
@@ -205,3 +207,12 @@ Real staff names are not stored in the public repository. `src/lib/staff.ts` rea
 ## Staff badge shades (1 Dec 2026)
 
 The six staff badges were four tones repeating, with one terracotta and two lighter olives whose header line ("Clarkston After School Service") was under 4.5:1. They are now six close shades of the one green family, so no two are identical, there is no terracotta, and every text element on every badge is at 4.5:1 or better (lowest measured 4.81). Each tone sets the strap and edge stripe; its darker "deep" sets the printed header and the card text. The values are in `components/lanyard/lanyard.css` (`--lr-tone-1` to `6`, `--lr-deep-1` to `6`), and `item.tone` cycles through six. The numbers for every element, front and back, before and after, are in `evidence/results/badge-contrast.md`, measured on real rendered pixels by `evidence/measure-badge-contrast.mjs`. `e2e/badge-shades.spec.mjs` keeps the six shades different and green, and the front text at 4.5:1.
+
+## Meet your team, contact, Grow link, comments and policies (2 Dec 2026, Lesley's reply)
+
+- **One section, one photograph.** The lanyards, the managers list, the office team list and the private `CASS_STAFF_JSON` setting are gone. `MeetTeam.astro` is a heading, one warm line and one `Photo` frame (slot `team-photo`). No names, roles, bios, social details or per person cards. The frame is the same shared Photo component as Life at CASS, so it keeps the shared box rule, the marker for an unapproved image and the press feel. It is on Plain, Designed and Mix, with one set of styles in `system.css` (`.team-photo`).
+- **Contact by service.** `CallService.astro` gives every service a Call button (the secondary button style) with its own mobile number. The Directory, the plain service list, Our services, Contact us and Holiday club use it. One general enquiries link opens the form on the general route. Lesley's own number, the general mailbox and the old general contact are not printed anywhere, and the enquiry form no longer receives mailbox addresses (`routingForClient` replaces each with "on file").
+- **No Famly.** Every Famly link, label, analytics call and error message was removed. Error messages now say "call your service directly".
+- **Recruitment replaced.** The footer has one small "Looking for work? See Grow Childcare" line on every page and every version. No recruitment section, route or mailbox.
+- **Parent comments.** `Testimonials.astro` reads `testimonials.json` and shows each comment as an anonymous quote ("A parent"). The data refuses any name or extra field. The live site's comments are loaded by a script that could not be read from the build environment, so the list is empty and the section shows a marked gap until they are pasted in.
+- **Policies in brief.** `Policies.astro` shows the handbook's headings as a short list and says the full policies are in the Family Handbook. Nothing from the handbook is copied.
