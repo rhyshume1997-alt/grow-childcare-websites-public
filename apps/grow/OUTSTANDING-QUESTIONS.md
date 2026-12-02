@@ -34,7 +34,7 @@ Everything below is marked on the site as Draft, Unverified, Unconfirmed or To b
 17. Which service opened during the pandemic? Until it is confirmed the site says only that "a service opened during the pandemic".
 
 ## Live enquiry emails and the team page (this round)
-24. Which mailbox takes each route? Recruitment and training: the HR mailbox, as your email said. General enquiries: not decided (you are moving CASS general to yourself, so do not assume Grow). Professional, school and partner enquiries: not decided. Each is only a private setting (ENQUIRY-GOING-LIVE.md); a route with no mailbox takes no messages.
+24. Routes (decided with the owner's team, for Lesley to confirm): general enquiries go to the general office mailbox; recruitment and training both go to the HR mailbox; professional, school and partner enquiries are left out for now and take no messages. Each is only a private setting (ENQUIRY-GOING-LIVE.md); no address is in the repository.
 25. Who controls the sending domain's DNS, so the Resend records (SPF, DKIM) can be added, and which sender address do you want?
 26. Is the draft live-form wording right, and does the privacy notice match it (messages are emailed to the team and not stored on the site)? Should the sender get a "we have it" email? It is off.
 27. Meet your team: do you want a team photograph at all? If yes, only staff who have agreed to be in it, adults only, no children, and who approves it. The one warm line is a draft for your wording. No names, roles, bios or social details are published, as you asked.

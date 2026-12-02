@@ -7,10 +7,10 @@ Out of the box every form (contact, and the careers "Register your interest") is
 ## Routes (data, editable settings only)
 | Route | What it is | Mailbox |
 |---|---|---|
-| `general` | General enquiries | A setting. To be confirmed by the client: do not assume |
-| `recruitment` | Working with us, and the careers interest form | A setting (the HR mailbox, as the client's email said) |
-| `training` | Training and development | A setting (the HR mailbox, as the client's email said) |
-| `professional` | Schools, professionals and partners | A setting. Proposed only; to be confirmed |
+| `general` | General enquiries | A setting: the general office mailbox (decided with the owner's team; Lesley still to confirm) |
+| `recruitment` | Working with us, and the careers interest form | A setting: the HR mailbox |
+| `training` | Training and development | A setting: the same HR mailbox as recruitment (decided) |
+| `professional` | Schools, professionals and partners | **Left out for now** (decided): the route takes no messages until it is added |
 | `cass`, `wedding` | **Links out** to those businesses' own websites | Never emailed from Grow. The form shows the link and posts nothing; the function refuses them |
 
 Every route is optional. A route with no mailbox set takes no messages: the form says it is not ready and nothing is sent. Nothing is ever redirected to another route by guesswork. An unknown route name is treated as `general`, and only if `general` is set.
@@ -20,7 +20,7 @@ Every route is optional. A route with no mailbox set takes no messages: the form
 |---|---|
 | `RESEND_API_KEY` | The Resend API key (a secret: only ever typed into Vercel) |
 | `GROW_ENQUIRY_FROM` | `Grow Childcare <name@your-verified-domain>`: a sender on a domain verified in Resend |
-| `GROW_ENQUIRY_ROUTES_JSON` | One line: `{"general":"<address>","recruitment":"<address>","training":"<address>","professional":"<address>"}`. Leave out any route that has no mailbox yet. Keys other than those four are refused |
+| `GROW_ENQUIRY_ROUTES_JSON` | One line: `{"general":"<general mailbox>","recruitment":"<HR mailbox>","training":"<HR mailbox>"}`. `professional` is left out for now. Leave out any route that has no mailbox yet. Keys other than those four are refused |
 | `GROW_ENQUIRY_LIVE` | `1`. Read twice: at **build** (it changes the form from "Send enquiry (simulation)" to "Send enquiry", and tells the page which routes have a mailbox: names only, never addresses) and by the function. Set it last |
 | `GROW_ENQUIRY_ACK` | Optional, **off** by default. `1` also sends the sender one short "we have it" email (never containing the name or message). Anyone can post any address to the function, so an automatic email could be misused to send text to strangers from your domain. Leave it off unless the team wants it |
 | `GROW_TURNSTILE_SITE_KEY` | Optional. The Cloudflare Turnstile **site key** (public). Read at **build**: the Managed widget appears in the enquiry forms only in a live build that has it, and only Cloudflare's own script is loaded (`https://challenges.cloudflare.com/turnstile/v0/api.js`, explicit render, no npm package) |
