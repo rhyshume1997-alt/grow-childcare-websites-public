@@ -529,3 +529,13 @@ test('turnstile build switch: the check appears only in a live build that has th
     for (const dir of [liveNoKey, simWithKey]) for (const [f, t] of all(dir).filter(([x]) => x.endsWith('.html'))) assert.ok(!t.includes(KEY), `${f}: no check without a live build and a key`);
   } finally { for (const d of dirs) fs.rmSync(d, { recursive: true, force: true }); }
 });
+
+test('holiday club: closed on public holidays and for two weeks over Christmas and New Year, on the home page, the holiday club page and the service sections of every version', { skip: !fs.existsSync(dist) }, () => {
+  const strip = (f) => read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+  for (const v of ['plain', 'designed', 'mix']) {
+    assert.match(strip(path.join(dist, `${v}.html`)), /close on public holidays and for two weeks over Christmas and New Year/, `${v} home`);
+    assert.match(strip(path.join(dist, `${v}.html`)), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} home service section`);
+    assert.match(strip(path.join(dist, v, 'holiday-club.html')), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} holiday club page`);
+    assert.match(strip(path.join(dist, v, 'our-services.html')), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} Our services`);
+  }
+});

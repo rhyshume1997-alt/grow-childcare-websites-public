@@ -1,7 +1,6 @@
 ---
-// /holiday-club: existing URL kept and expanded. The SEO research's clearest opportunity ("holiday club east
-// renfrewshire" is not on page one). Only facts from the live site are used. Dates, a sample day and the booking
-// process are missing and shown as gaps. Nothing is invented.
+// /holiday-club: existing URL kept. Same plain voice as the home page. The closed days (public holidays and two weeks over Christmas and New Year)
+// come from the client's reply. Dates, a sample day and the booking process are still missing and shown as gaps. Nothing is invented.
 import Base from '../layouts/Base.astro';
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
@@ -17,29 +16,29 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
   <section class="page-head" aria-labelledby="page-h">
     <div class="wrap">
       <h1 id="page-h" class="page-title">Holiday club in East Renfrewshire</h1>
-      <p class="lede">A full day of activities for <CassFact path="cass.directory.svc.age_group" variant="inline" /> in the school holidays. <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /></p>
+      <p class="lede">Holiday club runs full days for primary school children from our Riverside service on Newford Grove in Clarkston. <CassFact path="cass.directory.hc.flexible_booking" variant="inline" quiet /></p>
       <p class="hero-actions"><a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Ask about holiday club</a></p>
     </div>
   </section>
 
   <section class="band band--fern" aria-labelledby="dates-h">
     <div class="wrap">
-      <h2 id="dates-h">Dates and closures</h2>
+      <h2 id="dates-h">Hours and closed days</h2>
       <dl class="kv">
-        <div><dt>Holiday club dates</dt><dd><CassFact path="cass.directory.hc.dates" /></dd></div>
-        <div><dt>Closures</dt><dd><CassFact path="cass.directory.hc.closures" /></dd></div>
-        <div><dt>Where</dt><dd><CassFact path="cass.directory.hc.venue" /></dd></div>
         <div><dt>Full day</dt><dd><CassFact path="local.hours.holiday_full" /></dd></div>
-        <div><dt>Lunch</dt><dd><CassFact path="local.school_run.holiday_lunch" /></dd></div>
         <div><dt>Shorter session</dt><dd><CassFact path="local.hours.holiday_short" /></dd></div>
+        <div><dt>Closed</dt><dd><CassFact path="local.holiday.closures" /></dd></div>
+        <div><dt>Dates for each holiday</dt><dd><CassFact path="cass.directory.hc.dates" placeholder="Dates to be supplied" /></dd></div>
+        <div><dt>Where</dt><dd><CassFact path="cass.directory.hc.venue" /></dd></div>
+        <div><dt>Lunch</dt><dd><CassFact path="local.school_run.holiday_lunch" /></dd></div>
       </dl>
     </div>
   </section>
 
   <section class="band" aria-labelledby="day-h">
     <div class="wrap prose">
-      <h2 id="day-h">A day at holiday club</h2>
-      <p>Children get <CassFact path="cass.directory.hc.activities" variant="inline" />.</p>
+      <h2 id="day-h">What happens at holiday club</h2>
+      <p>Each week has a theme. There are games and activities, and we get out and about, sometimes on public transport and sometimes in our own minibus, Cassie.</p>
       <p><CassFact path="cass.directory.hc.sample_day" placeholder="An example day, written with CASS" /></p>
     </div>
   </section>
@@ -54,8 +53,8 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
 
   <section class="band band--fern" aria-labelledby="book-h">
     <div class="wrap prose">
-      <h2 id="book-h">How to book</h2>
-      <p>Send an enquiry and the holiday club team will reply. <CassFact path="cass.directory.hc.booking_note" /></p>
+      <h2 id="book-h">Book a place</h2>
+      <p>Send us a message or give us a call, and one of the team will get back to you. <CassFact path="cass.directory.hc.booking_note" /></p>
       <p class="hero-actions">
         <a class="btn btn--primary" href={L("/contact-us?service=holiday-club#enquire")} data-service-link data-route="holiday-club">Send an enquiry</a>
       </p>
