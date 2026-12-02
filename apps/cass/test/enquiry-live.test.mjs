@@ -26,23 +26,31 @@ test('it is off unless every setting is present: nothing is sent and the answer 
   assert.equal(readSettings({ ...ENV, CASS_ENQUIRY_LIVE: 'true' }).live, false, 'only "1" switches it on');
   assert.equal(readSettings({ ...ENV, CASS_ENQUIRY_ROUTES_JSON: JSON.stringify({ 'cass-general': 'not an address' }) }).live, false);
   assert.equal(readSettings({ ...ENV, CASS_ENQUIRY_ROUTES_JSON: JSON.stringify({ ...ROUTES, recruitment: 'hr@example.test' }) }).live, false, 'there is no recruitment route');
+  for (const bad of ['{"constructor":"a@example.test","cass-general":"g@example.test"}', '{"toString":"a@example.test","cass-general":"g@example.test"}', '{"riverside":"r@example.test"}', '[]']) assert.equal(readSettings({ ...ENV, CASS_ENQUIRY_ROUTES_JSON: bad }).live, false, bad);
 });
 
-test('a good enquiry sends the team an email (Reply-To is the parent) and the parent one "we have it" email, to the right mailbox', async () => {
+test('a good enquiry emails the team only (Reply-To is the parent); the parent gets no automatic email unless CASS_ENQUIRY_ACK=1', async () => {
   const r = await call(goodBody);
-  assert.equal(r.status, 200); assert.equal(r.json.ok, true);
+  assert.equal(r.status, 200); assert.equal(r.json.acknowledged, false); assert.equal(r.sent.length, 1);
+  assert.deepEqual(r.sent[0].body.to, ['riverside@example.test']); assert.equal(r.sent[0].body.reply_to, 'parent@example.test');
+  assert.match(r.sent[0].body.text, /Do you have space in January\?/); assert.match(r.sent[0].body.subject, /Riverside/);
+});
+
+test('with CASS_ENQUIRY_ACK=1 the parent also gets one short email, with no name and no copy of the message in it', async () => {
+  const r = await call(goodBody, { env: { ...ENV, CASS_ENQUIRY_ACK: '1' }, ip: '6.6.6.6' });
+  assert.equal(r.status, 200); assert.equal(r.json.ok, true); assert.equal(r.json.acknowledged, true);
   assert.equal(r.sent.length, 2);
   for (const s of r.sent) { assert.equal(s.url, 'https://api.resend.com/emails'); assert.equal(s.init.headers.Authorization, 'Bearer test-key'); assert.ok(s.init.headers['Idempotency-Key']); assert.equal(s.body.from, ENV.CASS_ENQUIRY_FROM); }
   const [team, parent] = r.sent.map((s) => s.body);
   assert.deepEqual(team.to, ['riverside@example.test']); assert.equal(team.reply_to, 'parent@example.test');
   assert.match(team.text, /Do you have space in January\?/); assert.match(team.subject, /Riverside/);
   assert.deepEqual(parent.to, ['parent@example.test']); assert.equal(parent.reply_to, 'riverside@example.test');
-  assert.match(parent.text, /not a booking confirmation/); assert.doesNotMatch(parent.text, /Do you have space/, 'the message is not echoed back');
+  assert.match(parent.text, /not a booking confirmation/); assert.doesNotMatch(parent.text, /Do you have space|Test Parent/, 'neither the message nor the name is echoed back');
 });
 
 test('an unknown or missing service goes to general enquiries, and a service with no mailbox set falls back to general too', async () => {
-  for (const route of ['nonsense', '', undefined, 'holiday-club', 'recruitment']) {
-    const r = await call({ ...goodBody, route }, { ip: `2.2.2.${String(route).length}` });
+  for (const route of ['nonsense', '', undefined, 'holiday-club', 'recruitment', 'constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+    const r = await call({ ...goodBody, route }, { ip: `2.2.${String(route).length}.${String(route).length}` });
     assert.equal(r.status, 200, String(route));
     assert.deepEqual(r.sent[0].body.to, ['general@example.test'], String(route));
   }
@@ -84,7 +92,7 @@ test('if Resend refuses the team email, the parent is told it was not sent; if o
   const timeout = await call(goodBody, { ip: '3.3.3.4', fetchImpl: async () => { throw new Error('network'); } });
   assert.equal(timeout.status, 502);
   let n = 0;
-  const second = await call(goodBody, { ip: '3.3.3.5', fetchImpl: async () => { n++; return n === 1 ? { ok: true, status: 200 } : { ok: false, status: 500 }; } });
+  const second = await call(goodBody, { ip: '3.3.3.5', env: { ...ENV, CASS_ENQUIRY_ACK: '1' }, fetchImpl: async () => { n++; return n === 1 ? { ok: true, status: 200 } : { ok: false, status: 500 }; } });
   assert.equal(second.status, 200); assert.equal(second.json.ok, true);
 });
 
@@ -97,30 +105,3 @@ test('emails cannot be hijacked: line breaks in the name never reach a header, a
   assert.match(notify.text, /Name: A B/); assert.match(notify.text, /No message was added/);
 });
 
-// The build switch. The default build (tested elsewhere) stays a simulation; CASS_ENQUIRY_LIVE=1 gives the live form on every version.
-import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (f) => fs.readFileSync(f, 'utf8');
-
-test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three versions, with no mailbox, key or setting name in any built file', () => {
-  const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-live-'));
-  try {
-    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_ENQUIRY_LIVE: '1' }, encoding: 'utf8' });
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'designed.html']) {
-      const html = read(path.join(outDir, f));
-      assert.match(html, /data-live-enquiry/, `${f}: live form`);
-      assert.doesNotMatch(html, /data-simulated-enquiry/, `${f}: not the simulation`);
-      assert.doesNotMatch(html, /This form is a simulation/, `${f}: no simulation note`);
-    }
-    const js = fs.readdirSync(path.join(outDir, '_astro')).filter((x) => x.endsWith('.js')).map((x) => read(path.join(outDir, '_astro', x))).join('\n');
-    assert.match(js, /\/api\/enquiry/, 'the form posts to the handler');
-    for (const f of fs.readdirSync(outDir, { recursive: true }).filter((x) => /\.(html|js|css)$/.test(String(x)))) {
-      const t = read(path.join(outDir, String(f)));
-      assert.doesNotMatch(t, /RESEND|CASS_ENQUIRY|re_[A-Za-z0-9]{10,}|hello@/, `${f}: no key, setting name or general mailbox`);
-    }
-  } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
-});

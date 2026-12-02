@@ -59,7 +59,7 @@ Costs are from the suppliers' public pricing pages and can change: check before 
 
 ## Enquiry routing and live emails with Resend
 
-Out of the box the form is a **simulation**: nothing is sent or saved, and the page says so. Live emails are built and tested, and switched **off**. They go through Resend (you have Pro) using one Vercel function, `api/enquiry.mjs`. It checks the message, emails the route's mailbox (Reply-To is the parent, so the team can just reply) and sends the parent one short "we have it" email that says it is not a booking confirmation. It stores nothing and logs no names, emails or messages.
+Out of the box the form is a **simulation**: nothing is sent or saved, and the page says so. Live emails are built and tested, and switched **off**. They go through Resend (you have Pro) using one Vercel function, `api/enquiry.mjs`. It checks the message, emails the route's mailbox (Reply-To is the parent, so the team can just reply). It can also send the parent one short "we have it" email (it never contains their name or message), but that is **off** unless you set `CASS_ENQUIRY_ACK=1`: anyone can post any address to the function, so an automatic email to that address could be misused to send text to strangers from your domain. It stores nothing and logs no names, emails or messages.
 
 Nothing real is written in this repository. To switch it on, in the CASS project on Vercel (Settings, Environment Variables, for the Preview environment first), set:
 
@@ -69,6 +69,7 @@ Nothing real is written in this repository. To switch it on, in the CASS project
 | `CASS_ENQUIRY_FROM` | `Clarkston After School <name@your-verified-domain>`: a sender on a domain verified in Resend |
 | `CASS_ENQUIRY_ROUTES_JSON` | One line: `{"cass-general":"<Lesley's mailbox>","riverside":"<address>","carlibar":"<address>","netherlee":"<address>","st-clares-and-calderwood-lodge":"<address>","eaglesham":"<address>","giffnock":"<address>","holiday-club":"<address>"}`. `cass-general` is required. A service left out goes to `cass-general`. There is no recruitment route |
 | `CASS_ENQUIRY_LIVE` | `1`. This one is read twice: at **build** (it changes the form from "Send enquiry (simulation)" to "Send enquiry") and by the function. Set it last |
+| `CASS_ENQUIRY_ACK` | Optional, off by default. `1` also sends the parent a short "we have it" email. Read at build too (it changes the wording on the form). Leave it off unless the team wants it and accepts the misuse risk |
 | `CASS_ENQUIRY_ORIGINS` | Optional: extra site addresses allowed to post, comma separated. The site's own address always works |
 
 Then redeploy. A wrong or missing setting makes the function answer "not live" and send nothing, and the form tells the visitor their enquiry was not sent and points them to call their service. The simulated page stays the fallback.
@@ -78,7 +79,8 @@ Then redeploy. A wrong or missing setting makes the function answer "not live" a
 2. **Decide the sender address and confirm Lesley's mailbox** (the general route). The service mailboxes are in `facts/routing.yaml`.
 3. **Approve the wording** the live form shows (the note above the form and the "Thank you" message are drafts, marked "Draft wording for your approval") and the privacy position: names and emails are emailed to CASS and are not stored on the site. Check the privacy notice says the same.
 4. The built-in protection is a hidden field, a size limit, a same-site check and five enquiries per address per ten minutes (best effort). For more, add Cloudflare Turnstile later.
-5. Send a test to yourself first: put your own address in every route in `CASS_ENQUIRY_ROUTES_JSON`.
+5. Vercel must pick up `apps/cass/api/` in this Astro project. This is confirmed on the first test deploy: no adapter is added.
+6. Send a test to yourself first: put your own address in every route in `CASS_ENQUIRY_ROUTES_JSON`.
 
 ## Meet your team
 

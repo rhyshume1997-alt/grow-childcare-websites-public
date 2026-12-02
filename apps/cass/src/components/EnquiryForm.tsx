@@ -8,11 +8,11 @@ import { track } from '@grow/analytics';
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string; inbox?: string | null }> };
 const SOMETHING_WRONG = 'Something went wrong, and nothing was sent. Please try again, or call your service directly.';
 const NOT_READY = 'That kind of enquiry is not ready to take messages yet, and nothing was sent. Please call your service directly.';
-type Props = { table: Table; routeOptions: [string, string][] | null; live?: boolean };
+type Props = { table: Table; routeOptions: [string, string][] | null; live?: boolean; ack?: boolean };
 const LIVE_FAILED = 'Something went wrong, and your enquiry was not sent. Please try again, or call your service directly.';
-const LIVE_THANKS = (label: string) => `Thank you. We have passed your enquiry to ${label}, and we have sent you an email to say we have it. That email is not a booking confirmation. A member of the team will be in touch.`;
+const LIVE_THANKS = (label: string, acknowledged: boolean) => `Thank you. We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} A member of the team will be in touch.`;
 
-export default function EnquiryForm({ table, routeOptions, live = false }: Props) {
+export default function EnquiryForm({ table, routeOptions, live = false, ack = false }: Props) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,7 +64,7 @@ export default function EnquiryForm({ table, routeOptions, live = false }: Props
         const reply = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then((r) => r.json().then((j) => ({ status: r.status, ...j }))).catch(() => null);
         setSending(false);
         if (reply?.ok) {
-          setResult(LIVE_THANKS(routed?.label ?? 'the team'));
+          setResult(LIVE_THANKS(routed?.label ?? 'the team', Boolean(reply.acknowledged)));
           track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'false' });
           form.reset();
           return;
@@ -93,7 +93,7 @@ export default function EnquiryForm({ table, routeOptions, live = false }: Props
   return (
     <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry={live ? undefined : ''} data-live-enquiry={live ? '' : undefined}>
       {live
-        ? <p className="sim-note" id={`${id}-sim`}>Draft wording for your approval. We email your message to the service team and send you one email to say we have it. We do not store it on this website.</p>
+        ? <p className="sim-note" id={`${id}-sim`}>Draft wording for your approval. We email your message to the service team{ack ? ' and send you one email to say we have it' : ''}. We do not store it on this website.</p>
         : <p className="sim-note" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>}
       <div className="field">
         <label htmlFor={`${id}-name`}>Your name</label>

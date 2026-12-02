@@ -463,3 +463,25 @@ test('policies: headline points only, a short list of topics, no handbook text',
     assert.match(text, /Family Handbook/);
   }
 });
+
+// The build switch (kept in this file so it never builds at the same time as the production guard test, which also writes a temporary build). The default build (tested elsewhere) stays a simulation; CASS_ENQUIRY_LIVE=1 gives the live form on every version.
+
+test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three versions, with no mailbox, key or setting name in any built file', () => {
+  const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-live-'));
+  try {
+    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_ENQUIRY_LIVE: '1' }, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'designed.html']) {
+      const html = read(path.join(outDir, f));
+      assert.match(html, /data-live-enquiry/, `${f}: live form`);
+      assert.doesNotMatch(html, /data-simulated-enquiry/, `${f}: not the simulation`);
+      assert.doesNotMatch(html, /This form is a simulation/, `${f}: no simulation note`);
+    }
+    const js = fs.readdirSync(path.join(outDir, '_astro')).filter((x) => x.endsWith('.js')).map((x) => read(path.join(outDir, '_astro', x))).join('\n');
+    assert.match(js, /\/api\/enquiry/, 'the form posts to the handler');
+    for (const f of fs.readdirSync(outDir, { recursive: true }).filter((x) => /\.(html|js|css)$/.test(String(x)))) {
+      const t = read(path.join(outDir, String(f)));
+      assert.doesNotMatch(t, /RESEND|CASS_ENQUIRY|re_[A-Za-z0-9]{10,}|hello@/, `${f}: no key, setting name or general mailbox`);
+    }
+  } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
+});

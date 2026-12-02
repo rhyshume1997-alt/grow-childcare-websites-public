@@ -6,9 +6,11 @@
 //   CASS_ENQUIRY_FROM         the sender, on a domain verified in Resend, for example: Clarkston After School <enquiries@your-verified-domain>
 //   CASS_ENQUIRY_ROUTES_JSON  where each route goes, one line of JSON: {"cass-general":"...","riverside":"...", ...} (see CONTENT-GUIDE.md)
 //   CASS_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
+//   CASS_ENQUIRY_ACK          optional, "1" to also send the parent a short "we have it" email. OFF by default: anyone can post any email address to this
+//                             function, so an automatic email to that address could be misused to send text to strangers from the sending domain.
 //
-// What it does: checks the message, then sends two plain text emails through Resend: one to the route's mailbox (Reply-To is the parent) and one
-// short "we have it" email to the parent. It stores nothing, keeps no log of names, emails or messages, and collects nothing sensitive.
+// What it does: checks the message, then sends a plain text email through Resend to the route's mailbox (Reply-To is the parent), and, only if
+// CASS_ENQUIRY_ACK=1, a short "we have it" email to the parent (it never contains the name or message the visitor typed). It stores nothing, keeps no log of names, emails or messages, and collects nothing sensitive.
 // It is self-contained on purpose (no workspace imports) so Vercel can bundle it on its own.
 
 const MAX_BODY = 8 * 1024;
@@ -30,6 +32,7 @@ const ROUTE_LABELS = {
   'holiday-club': 'Holiday club',
 };
 
+const own = (obj, key) => Object.hasOwn(obj, key);
 const clean = (v, max) => String(v ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, ' ').trim().slice(0, max);
 const oneLine = (v, max) => clean(v, max).replace(/\s+/g, ' ');
 
@@ -39,12 +42,12 @@ export function readSettings(env = process.env) {
   if (!env.CASS_ENQUIRY_FROM) return { live: false, why: 'no_sender' };
   let routes;
   try { routes = JSON.parse(env.CASS_ENQUIRY_ROUTES_JSON ?? ''); } catch { return { live: false, why: 'bad_routes' }; }
-  if (!routes || typeof routes !== 'object' || !EMAIL.test(String(routes['cass-general'] ?? ''))) return { live: false, why: 'bad_routes' };
+  if (!routes || typeof routes !== 'object' || Array.isArray(routes) || !own(routes, 'cass-general') || !EMAIL.test(String(routes['cass-general']))) return { live: false, why: 'bad_routes' };
   for (const [k, v] of Object.entries(routes)) {
-    if (!(k in ROUTE_LABELS) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
+    if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
   const origins = String(env.CASS_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.CASS_ENQUIRY_FROM, routes, origins };
+  return { live: true, key: env.RESEND_API_KEY, from: env.CASS_ENQUIRY_FROM, routes, origins, ack: env.CASS_ENQUIRY_ACK === '1' };
 }
 
 export function validate(input) {
@@ -112,8 +115,6 @@ export function buildEmails(settings, route, input) {
       reply_to: to,
       subject: 'We have your enquiry',
       text: [
-        `Hello ${name},`,
-        ``,
         `Thank you for getting in touch with Clarkston After School Service. We have passed your enquiry to the ${label} team, and someone will be in touch.`,
         ``,
         `This email is not a booking confirmation. Please do not send medical or support needs by email: we will talk about those with you directly.`,
@@ -143,7 +144,7 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   if (limited(ip, now)) return reply(res, 429, { ok: false, reason: 'slow_down' });
 
   const requested = oneLine(input.route, 80);
-  const route = requested in ROUTE_LABELS && settings.routes[requested] ? requested : 'cass-general';
+  const route = own(ROUTE_LABELS, requested) && own(settings.routes, requested) ? requested : 'cass-general';
   const mail = buildEmails(settings, route, input);
   const idem = `cass-${now}-${Math.random().toString(36).slice(2, 10)}`;
   try {
@@ -151,8 +152,11 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   } catch {
     return reply(res, 502, { ok: false, reason: 'send_failed' }); // nothing reached the team, so the form says so
   }
-  try { await resendSend(settings, mail.acknowledge, `${idem}-a`, fetchImpl); } catch { /* the team has it: a missed "we have it" email is not a failed enquiry */ }
-  return reply(res, 200, { ok: true, label: mail.label });
+  let acknowledged = false;
+  if (settings.ack) {
+    try { await resendSend(settings, mail.acknowledge, `${idem}-a`, fetchImpl); acknowledged = true; } catch { /* the team has it: a missed "we have it" email is not a failed enquiry */ }
+  }
+  return reply(res, 200, { ok: true, label: mail.label, acknowledged });
 }
 
 export default function handler(req, res) { return handle(req, res); }
