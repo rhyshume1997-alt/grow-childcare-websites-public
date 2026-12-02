@@ -1,6 +1,6 @@
-// Rhys's home page copy (2 Dec 2026), word for word, on Plain, Designed and Mix: every line of src/copy/home.md is on the page
-// exactly as written, nothing is added inside his sections, the private slots (prices, email) show markers in this public build,
-// the note to Lesley shows as a "to confirm" marker, and the enquiry form is still there and works.
+// Rhys's home page copy (2 Dec 2026), word for word, in the existing home page design on Plain, Designed and Mix: every line of
+// src/copy/home.md is on the page exactly as written and in his order (each carries data-copy), the private slots (prices,
+// email) show markers in this public build, the note to Lesley shows as a "to confirm" marker, and the enquiry form works.
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -21,9 +21,9 @@ test('the copy file holds no price figure and no email address (they are private
 });
 
 for (const v of ['plain', 'designed', 'mix']) {
-  test(`${v}: every line of Rhys’s copy is on the home page exactly as written, in his order, with nothing added`, async ({ page }) => {
+  test(`${v}: every line of Rhys’s copy is on the home page exactly as written, in his order`, async ({ page }) => {
     await page.goto(`/${v}`);
-    const blocks = await page.locator('[data-home-section] :is(h1,h2,h3,p,li)').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
+    const blocks = await page.locator('[data-copy]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
     const expected = LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l)));
     expect(blocks).toEqual(expected);
     await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
@@ -43,9 +43,10 @@ for (const v of ['plain', 'designed', 'mix']) {
     test.skip(info.project.name !== 'desktop');
     await page.goto(`/${v}`);
     const button = page.getByRole('link', { name: 'Tell us about your day' });
+    await expect(button).toHaveCount(1);
     await button.click();
     if (v === 'designed') await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
-    const form = page.locator('form[data-simulated-enquiry]');
+    const form = page.locator(v === 'designed' ? '[data-invitation] form[data-simulated-enquiry]' : '#enquire form[data-simulated-enquiry]');
     await expect(form).toBeVisible();
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     await form.getByLabel('Your name').fill('Sam Example');
@@ -54,3 +55,13 @@ for (const v of ['plain', 'designed', 'mix']) {
     await expect(page.locator('[data-enquiry-result]')).toContainText('Nothing has been sent');
   });
 }
+
+// Rhys, 2 Dec: same design, only the words change. The sections his copy has no text for are still there, unchanged.
+test('the existing home sections and buttons are all still there', async ({ page }) => {
+  await page.goto('/designed');
+  for (const sel of ['[data-invitation]', '[data-table-plan]', '.keepsakes', '.who-section', '.guestbook', '[data-order-of-day]', '.family', '.faqs', '.placecard-link']) await expect(page.locator(sel).first(), sel).toBeAttached();
+  for (const v of ['plain', 'mix']) {
+    await page.goto(`/${v}`);
+    for (const sel of ['.s-hero .s-btn-big', '.s-glance', '[data-moments-form]', '.s-photo', '.s-faqs', '#family-title', '#enquire form']) await expect(page.locator(sel).first(), `${v} ${sel}`).toBeAttached();
+  }
+});

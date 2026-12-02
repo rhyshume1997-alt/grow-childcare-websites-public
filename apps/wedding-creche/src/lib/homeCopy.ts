@@ -78,5 +78,12 @@ export function homeSections(env: Env = process.env): Section[] {
   return sections;
 }
 
+/** Rhys's sections by number: 0 is the opening (the h1 and what follows), 1 to 8 are his "## " sections, in his order. */
+export function copySection(n: number, env: Env = process.env): { heading: Part[]; blocks: Block[] } {
+  const s = homeSections(env)[n];
+  if (!s || !s.heading || !('parts' in s.heading)) throw new Error(`home.md: there is no section ${n}`);
+  return { heading: s.heading.parts, blocks: s.blocks };
+}
+
 /** The words of a heading or line, for ids and labels (private slots shown as their marker words). */
 export const plain = (parts: Part[]) => parts.map((p) => ('text' in p ? p.text : p.value ?? '')).join('');

@@ -7,16 +7,119 @@ async function listen(page) {
   await page.addInitScript(() => { window.__events = []; window.addEventListener('grow:analytics', (e) => window.__events.push(e.detail)); });
 }
 
-// Home (2 Dec): Rhys's copy, word for word (tests/home-copy.spec.mjs checks every line), then the invitation envelope.
-test('the home page heading and Rhys’s welcome are on screen straight away, with no animation, and the invitation is on the page', async ({ page }) => {
+test('the welcome message and the invitation are on screen straight away, with no animation', async ({ page }) => {
   await page.goto('/designed');
   const vh = page.viewportSize().height;
   const h1 = await page.locator('h1').boundingBox();
-  const hello = await page.locator('.home-hero strong').first().boundingBox();
+  const lede = await page.locator('.welcome-text .lede').first().boundingBox(); // Rhys's welcome (2 Dec) is several paragraphs
   expect(h1.y + h1.height).toBeLessThanOrEqual(vh);
-  expect(hello.y + hello.height).toBeLessThanOrEqual(vh);
+  expect(lede.y + lede.height).toBeLessThanOrEqual(vh);
   expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
-  await expect(page.locator('[data-invitation-open]')).toBeAttached();
+  await expect(page.locator('[data-invitation-open]')).toBeVisible();
+});
+
+test('table plan: one framed board with eight tables, and The Little Guests reads without any interaction', async ({ page }, info) => {
+  await page.goto('/designed');
+  const plan = page.locator('[data-table-plan]');
+  await plan.scrollIntoViewIfNeeded();
+  await expect(plan.locator('.tp-frame .tp-mat .tp-plan')).toHaveCount(1);
+  await expect(plan.locator('#tp-little-title')).toHaveText('The Little Guests');
+  await expect(page.locator('.tp-note:visible')).toHaveCount(1); // the first moment's note is already showing
+  await expect(page.locator('#moment-panel-ceremony')).toBeVisible();
+  await expect(plan.locator('figcaption')).toContainText('invented');
+  const visibleTables = await plan.locator('.tp-table').evaluateAll((ts) => ts.filter((t) => t.getBoundingClientRect().height > 0).length);
+  expect(visibleTables).toBe(8); // every table stays, on phones too: the sheet is recomposed, not cut down
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('table plan: arrows, Home and End move between moments; Tab goes into the open detail', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'keyboard test runs on desktop');
+  await listen(page);
+  await page.goto('/designed');
+  await page.focus('#moment-ceremony');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#moment-reception')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#moment-reception')).toBeFocused();
+  await expect(page.locator('#moment-panel-reception')).toBeVisible();
+  await expect(page.locator('#moment-panel-ceremony')).toBeHidden();
+  await page.keyboard.press('End');
+  await expect(page.locator('#moment-evening')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#moment-ceremony')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowUp');
+  await expect(page.locator('#moment-evening')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#moment-panel-ceremony')).toBeFocused();
+  expect(await page.locator('.tp-moments [role="tab"][tabindex="0"], .tp-moments [role="tab"]:not([tabindex])').count()).toBe(1);
+  const ev = (await events(page)).filter((e) => e.event === 'disclosure_opened');
+  expect(ev.length).toBeGreaterThan(0);
+  expect(ev[0].props.where).toBe('table-plan');
+});
+
+test('table plan: a tap on a moment shows its detail on screen, with comfortable targets', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'touch test runs on the phone project');
+  await page.goto('/designed');
+  await page.locator('#moment-speeches').scrollIntoViewIfNeeded();
+  await page.locator('#moment-speeches').tap();
+  await expect(page.locator('#moment-speeches')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#moment-panel-speeches')).toBeVisible();
+  await page.waitForTimeout(600);
+  const r = await page.locator('#moment-panel-speeches').boundingBox();
+  expect(r.y).toBeLessThan(page.viewportSize().height);
+  const box = await page.locator('#moment-speeches').boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+// Review, 2 Dec: the detail card never floats over the menu. It stays in the page's flow: beside the board on wide screens,
+// below it where there's no room. Checked for every moment, at every scroll position through the board.
+test('table plan: the detail card never overlaps or covers the board, beside it on wide screens and below it on phones', async ({ page }, info) => {
+  await page.goto('/designed');
+  const wide = info.project.name === 'desktop';
+  expect(await page.locator('.tp-notes').evaluate((n) => getComputedStyle(n).position)).toBe('static');
+  for (const id of ['ceremony', 'reception', 'breakfast', 'speeches', 'evening']) {
+    const tab = page.locator(`#moment-${id}`);
+    await tab.scrollIntoViewIfNeeded();
+    await tab.click();
+    await expect(page.locator(`#moment-panel-${id}`)).toBeVisible();
+    await page.waitForTimeout(350);
+    const worst = await page.evaluate(async (pid) => {
+      const card = document.getElementById(pid), board = document.querySelector('.tp-frame');
+      const b = board.getBoundingClientRect();
+      let most = 0;
+      for (let y = Math.max(0, b.top + scrollY - 900); y <= b.bottom + scrollY; y += 80) {
+        window.scrollTo(0, y); await new Promise((r) => requestAnimationFrame(r));
+        const c = card.getBoundingClientRect(), f = board.getBoundingClientRect();
+        const ox = Math.min(c.right, f.right) - Math.max(c.left, f.left), oy = Math.min(c.bottom, f.bottom) - Math.max(c.top, f.top);
+        if (ox > 0 && oy > 0) most = Math.max(most, ox * oy);
+      }
+      return most;
+    }, `moment-panel-${id}`);
+    expect(worst, `${id}: the card overlaps the board`).toBe(0);
+    const [card, frame] = await Promise.all([page.locator(`#moment-panel-${id}`).boundingBox(), page.locator('.tp-frame').boundingBox()]);
+    if (wide) expect(card.x, `${id}: beside the board, with a gap`).toBeGreaterThan(frame.x + frame.width);
+    else expect(card.y, `${id}: below the board`).toBeGreaterThan(frame.y + frame.height);
+  }
+  if (wide) {
+    // With a moment in the middle of the screen, tapping it shows its card on screen too, level with The Little Guests.
+    const vh = page.viewportSize().height;
+    for (const id of ['ceremony', 'evening']) {
+      await page.locator(`#moment-${id}`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await page.locator(`#moment-${id}`).click();
+      // the page may glide the card into view, so wait for it to settle on screen
+      await expect.poll(async () => { const r = await page.locator(`#moment-panel-${id}`).boundingBox(); return r.y >= 0 && r.y + r.height <= vh; }, { message: `${id}: card on screen`, timeout: 3000 }).toBe(true);
+    }
+  }
+});
+
+test('without JavaScript all five moments and all six keepsakes are readable', async ({ browser }, info) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+  const page = await ctx.newPage();
+  await page.goto('/designed');
+  expect(await page.locator('.tp-note').evaluateAll((ps) => ps.filter((p) => p.getBoundingClientRect().height > 0).length)).toBe(5);
+  expect(await page.locator('.print').evaluateAll((ps) => ps.filter((p) => getComputedStyle(p).opacity === '1').length)).toBe(6);
+  await ctx.close();
 });
 
 test('every unconfirmed fact shows its status flag, and missing facts never show a value', async ({ page }) => {
@@ -28,6 +131,14 @@ test('every unconfirmed fact shows its status flag, and missing facts never show
     // the price list and credentials are never rendered
     await expect(page.locator('body')).not.toContainText('£');
   }
+});
+
+test('a missing fact at the top of the home page wraps instead of overflowing the page (worst case: one long token)', async ({ page }) => {
+  await page.goto('/designed');
+  // the tagline went with the old wording (2 Dec); the place card's name is the fact at the top of the page now
+  await page.locator('.placecard-name .fact').evaluate((el) => { el.firstChild.textContent = '[wedding_creche.signature_offer_name]'; el.insertAdjacentText('beforeend', 'x'.repeat(60)); });
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(over).toBeLessThanOrEqual(0);
 });
 
 test('full RSVP: not-decided boxes, past date, success with focus and title, no personal data in events', async ({ page }, info) => {
@@ -140,12 +251,12 @@ for (const width of [320, 360, 390, 430, 768]) {
 }
 
 for (const [w, h] of [[1280, 720], [1366, 768], [1440, 900]]) {
-  test(`home at ${w}x${h}: the heading, Rhys’s welcome and the Enquire button are visible without scrolling`, async ({ browser }, info) => {
+  test(`hero at ${w}x${h}: service description and primary enquiry action visible without scrolling`, async ({ browser }, info) => {
     test.skip(info.project.name !== 'desktop');
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
     await page.goto('/designed');
-    for (const sel of ['h1', '.home-hero strong', 'header a[href="/designed/enquire"]']) {
+    for (const sel of ['.welcome-text .lede', '.env-seal']) {
       const b = await page.locator(sel).first().boundingBox();
       expect(b.y + b.height, sel).toBeLessThanOrEqual(h);
     }
@@ -227,12 +338,35 @@ test('invitation: without JavaScript the card is already open and the form is in
   await ctx.close();
 });
 
-test('the enquiry page picks up the parts of the day from the link', async ({ page }, info) => {
+test('order of the day: the ticked parts open the invitation already ticked, and the standard form stays one click away', async ({ page }) => {
+  await page.goto('/designed');
+  await expect(page.locator('.inv-plain a[href="/designed/enquire"]')).toBeVisible();
+  const otd = page.locator('[data-order-of-day]');
+  await otd.scrollIntoViewIfNeeded();
+  await expect(otd).toContainText('not a package');
+  await expect(otd).toContainText('Nothing is booked');
+  await otd.getByText('The ceremony').click();
+  await otd.getByText('The evening').click();
+  await otd.getByRole('button', { name: 'Add to my enquiry' }).click();
+  await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 4000 });
+  const form = page.locator('[data-invitation] form');
+  await expect(form).toHaveAttribute('data-hydrated', 'true');
+  await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value))).toEqual(['ceremony', 'evening']);
+  await expect(otd.locator('a[href="/designed/enquire"]')).toBeVisible();
+});
+
+test('order of the day: the enquiry page picks up the parts from the link, and without JavaScript the card is a plain form', async ({ page, browser }, info) => {
   test.skip(info.project.name !== 'desktop');
   await page.goto('/designed/enquire?moments=speeches,breakfast');
   const form = page.locator('form[data-simulated-enquiry]');
   await expect(form).toHaveAttribute('data-hydrated', 'true');
   await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value).sort())).toEqual(['breakfast', 'speeches']);
+  const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
+  const p = await ctx.newPage();
+  await p.goto('/designed');
+  await expect(p.locator('[data-order-of-day]')).toHaveAttribute('action', '/designed/enquire');
+  await expect(p.locator('[data-order-of-day]')).toHaveAttribute('method', 'get');
+  await ctx.close();
 });
 
 test('success card: "A date to remember" uses the event date, says enquiry received and confirms nothing, and downloads locally', async ({ page }, info) => {
@@ -364,7 +498,7 @@ test('invitation: a wedding guest can reply on a phone, and is told the couple o
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
-test('Grow family: the footer links go to the approved preview addresses, and the relationship is marked proposed', async ({ page }, info) => {
+test('Grow family: sister links go to the approved preview addresses, and the relationship is marked proposed', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   for (const path of ['/designed', '/designed/our-childcare', '/designed/enquire']) {
     await page.goto(path + '?view=clean'); // proposed wording must survive the clean view too
@@ -373,6 +507,12 @@ test('Grow family: the footer links go to the approved preview addresses, and th
     await expect(footer.locator('a[data-cross-site="cass"]')).toHaveAttribute('href', 'https://gcw-cass-preview.vercel.app/');
     await expect(footer).toContainText('proposed relationship, still to be confirmed');
   }
+  await page.goto('/designed');
+  const family = page.locator('.family');
+  await expect(family.locator('h2')).toHaveText('Part of the Grow family');
+  await expect(family.locator('.family-note')).toContainText('Proposed relationship, still to be confirmed');
+  await expect(family.locator('.family-note [data-fact]')).toHaveAttribute('data-fact-status', 'proposed');
+  await expect(family.locator('a[data-cross-site]')).toHaveCount(2);
 });
 
 // Client feedback revision (30 Nov): calendar, routing, services and the menu.

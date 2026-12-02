@@ -70,20 +70,28 @@ test.describe('the version switcher', () => {
 
 for (const v of SIMPLE) {
   test.describe(`${v} version`, () => {
-    test('the heading, Rhys’s welcome and a way to enquire are on the first screen', async ({ page }) => {
+    test('what it is, what it covers and how to enquire are on the first screen', async ({ page }) => {
       await page.goto(`/${v}`);
       const vh = page.viewportSize().height;
-      for (const sel of ['h1', '.home-hero strong', `header a[href="/${v}/enquire"]`]) {
-        const b = await page.locator(sel).first().boundingBox();
-        expect(b.y + b.height, sel).toBeLessThanOrEqual(vh);
+      const h1 = await page.locator('h1').boundingBox();
+      // 2 Dec: Rhys's welcome is several paragraphs, so the hero's own button can sit below the first screen; the header's
+      // enquiry button is always on it.
+      const btn = await page.locator(`header a[href="/${v}/enquire"]`).boundingBox();
+      expect(h1.y + h1.height).toBeLessThanOrEqual(vh);
+      expect(btn.y + btn.height, 'an enquiry button is visible without scrolling').toBeLessThanOrEqual(vh);
+      await expect(page.locator('.s-hero .s-btn-big')).toHaveAttribute('href', `/${v}/enquire`);
+      if (page.viewportSize().width >= 1024) {
+        const glance = await page.locator('.s-glance').boundingBox();
+        expect(glance.y, 'At a glance starts on the first screen').toBeLessThan(vh);
       }
-      await expect(page.getByRole('link', { name: 'Tell us about your day' })).toHaveAttribute('href', '#enquire');
+      for (const t of ['Tailored to your day', 'A registered crèche', 'Babysitting, separately', 'An enquiry is free']) await expect(page.locator('.s-glance')).toContainText(t);
     });
+
     test('big, readable text and no animation', async ({ page }) => {
       await page.goto(`/${v}`);
       const size = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
       expect(size).toBeGreaterThanOrEqual(20);
-      await page.locator('.home-actions .s-btn').hover();
+      await page.locator('.s-hero .s-btn-big').hover();
       await page.mouse.wheel(0, 1500);
       await page.waitForTimeout(200); // the buttons' press and hover feedback settles within 120ms
       expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
@@ -113,12 +121,18 @@ for (const v of SIMPLE) {
       for (const o of ['Additional childcare practitioners', 'Teepee hire', 'Party bags', 'Additional toys, games and equipment']) await expect(page.locator('#little-guest-experience')).toContainText(o);
     });
 
-    test('parts of the day carry into the enquiry form from the link', async ({ page }) => {
-      await page.goto(`/${v}/enquire?moments=breakfast&moments=speeches`);
+    test('parts of the day carry into the enquiry form', async ({ page }) => {
+      await page.goto(`/${v}`);
+      const card = page.locator('[data-moments-form]');
+      await card.getByLabel(/The speeches/).check();
+      await card.getByLabel(/Wedding breakfast/).check();
+      await card.getByRole('button', { name: 'Add to my enquiry' }).click();
+      await expect(page).toHaveURL(new RegExp(`/${v}/enquire\\?moments=breakfast&moments=speeches$`));
       const form = page.locator('form[data-simulated-enquiry]');
       await expect(form).toHaveAttribute('data-hydrated', 'true');
       await expect.poll(() => form.locator('input[name="moments"]:checked').evaluateAll((els) => els.map((e) => e.value).sort())).toEqual(['breakfast', 'speeches']);
     });
+
     test('the same enquiry pathways: routing, the calendar, and a simulated send that keeps you in this version', async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop');
       for (const [label, expected] of [["We’re getting married", 'Lesley (wedding and event bookings)'], ['Other', 'the Grow Childcare office (general enquiries)']]) {
@@ -154,8 +168,7 @@ for (const v of SIMPLE) {
 test('Mix keeps the identity lightly: the script only on short headings, and Plain downloads no web fonts', async ({ page }) => {
   await page.goto('/mix');
   const scripts = await page.locator('.s-script, .s-glance-title, .s-brand-script, .s-placecard-name').allTextContents();
-  // 2 Dec: Rhys's headings are mostly longer than the script allows, so the home page keeps the brand and "Booking your date".
-  expect(scripts.length).toBeGreaterThanOrEqual(2);
+  expect(scripts.length).toBeGreaterThan(2);
   for (const t of scripts) expect(t.replace(/\(.*?\)/g, '').trim().length, t).toBeLessThanOrEqual(32);
   const fonts = [];
   page.on('request', (r) => { if (r.url().includes('/fonts/')) fonts.push(r.url()); });

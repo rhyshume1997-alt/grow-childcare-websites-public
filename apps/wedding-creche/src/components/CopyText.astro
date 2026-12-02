@@ -1,0 +1,9 @@
+---
+// One line of Rhys's copy (src/copy/home.md), word for word. A private slot (a price or the email) shows its private value,
+// or a visible marker until it is set.
+import type { Part } from '../lib/homeCopy';
+interface Props { parts: Part[] }
+const { parts } = Astro.props;
+const MARKER: Record<string, string> = { price: 'Price to follow', email: 'Email address to follow' };
+---
+{parts.map((p) => ('text' in p ? p.text : p.value ?? <span class="to-confirm" data-private-slot={p.id}>{MARKER[p.slot]}</span>))}

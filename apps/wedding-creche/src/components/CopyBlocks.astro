@@ -1,0 +1,33 @@
+---
+// The lines under one of Rhys's headings (src/copy/home.md), word for word, in the existing design of the section they sit in.
+// Nothing here changes a word: it only picks the element. Every element carries data-copy, so a test can check his lines in order.
+//  - lede: the class for ordinary paragraphs (the hero's lede style there).
+//  - button: the section's existing button style; his label replaces the old one. openInvitation: it opens the envelope (Designed).
+import type { Block } from '../lib/homeCopy';
+import CopyText from './CopyText.astro';
+interface Props { blocks: Block[]; lede?: string; button?: { class: string; href: string; openInvitation?: boolean } }
+const { blocks, lede, button } = Astro.props;
+// Consecutive bullets form one list, with the bullets as typed.
+type Group = { kind: 'list'; items: Block[] } | { kind: 'one'; block: Block };
+const groups: Group[] = [];
+for (const b of blocks) {
+  const last = groups.at(-1);
+  if (b.kind === 'bullet') { if (last?.kind === 'list') last.items.push(b); else groups.push({ kind: 'list', items: [b] }); }
+  else groups.push({ kind: 'one', block: b });
+}
+---
+{groups.map((g) => {
+  if (g.kind === 'list') return <ul class="copy-bullets">{g.items.map((b) => 'parts' in b && <li data-copy><CopyText parts={b.parts} /></li>)}</ul>;
+  const b = g.block;
+  if (b.kind === 'h3') return <h3 data-copy><CopyText parts={b.parts} /></h3>;
+  if (b.kind === 'strong') return <p data-copy class={lede}><strong><CopyText parts={b.parts} /></strong></p>;
+  if (b.kind === 'p') return <p data-copy class={lede}><CopyText parts={b.parts} /></p>;
+  if (b.kind === 'button') return <p class="copy-actions"><a data-copy class={button?.class} href={button?.href} data-open-invitation={button?.openInvitation ? '' : undefined}>{b.label}</a></p>;
+  if (b.kind === 'email') {
+    const slot = b.parts.find((p) => !('text' in p));
+    const value = slot && !('text' in slot) ? slot.value : null;
+    return <p data-copy class="copy-email"><strong>{b.label}</strong> {value ? <a class="text-link" href={`mailto:${value}`}>{value}</a> : <span class="to-confirm" data-private-slot="email">Email address to follow</span>}</p>;
+  }
+  if (b.kind === 'note') return <p data-copy class="copy-note" data-to-confirm><span class="to-confirm">To confirm with Lesley</span> {b.text}</p>;
+  return null;
+})}
