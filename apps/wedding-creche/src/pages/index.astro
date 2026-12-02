@@ -8,7 +8,7 @@ import EnquiryForm from '../components/EnquiryForm.tsx';
 import Fact from '../components/Fact.astro';
 import { VERSIONS, at } from '../lib/versions';
 import { enquiryProps } from '../lib/enquiry';
-const { table, bookingTerms } = enquiryProps();
+const form = enquiryProps();
 ---
 <Simple path="/" title="Choose a Version to Review | Wedding Crèche Scotland" description="Three versions of the Wedding Crèche Scotland website for review: plain, designed, and a mix of the two. Choose one to look around.">
   <section class="s-page-head" aria-labelledby="page-title">
@@ -40,7 +40,7 @@ const { table, bookingTerms } = enquiryProps();
       <p>It’s the same form in every version. It’s a simulation, so nothing is sent.</p>
       <p><button type="button" class="s-btn s-btn-quiet" data-enquiry-opener aria-expanded="false" aria-controls="chooser-form" hidden>Show the enquiry form</button></p>
       <div id="chooser-form" data-chooser-form>
-        <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} base={at('plain', '/')} />
+        <EnquiryForm client:idle variant="full" {...form} base={at('plain', '/')} />
       </div>
     </div>
   </section>

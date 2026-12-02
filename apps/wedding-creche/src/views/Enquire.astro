@@ -7,7 +7,7 @@ import { enquiryProps } from '../lib/enquiry';
 import { NEXT_STEPS } from '../content/site';
 interface Props { version: Extract<Version, 'plain' | 'mix'> }
 const { version } = Astro.props;
-const { table, bookingTerms } = enquiryProps();
+const form = enquiryProps();
 ---
 <section class="s-page-head s-page-head-tight" aria-labelledby="page-title">
   <div class="s-wrap">
@@ -18,7 +18,7 @@ const { table, bookingTerms } = enquiryProps();
 </section>
 <div class="s-wrap"><div class="s-enquire">
   <div class="s-form">
-    <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} base={at(version, '/')} />
+    <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} />
     <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
   </div>
   <aside class="s-aside" aria-labelledby="next-title" data-hide-on-sent>

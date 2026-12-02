@@ -3,9 +3,11 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { priceList, priceLabel, PRICE_PLACEHOLDER } from '../src/data/menu.ts';
-import { deliveryStatus, composeEnquiryEmail, inboxFor } from '../src/lib/delivery.ts';
-import { DIRECTOR_ROUTE, OFFICE_ROUTE } from '../src/data/recipients.ts';
+import { priceList, priceLabel, PRICE_PLACEHOLDER, STARTER as MENU_STARTER, OPTIONS as MENU_OPTIONS } from '../src/data/menu.ts';
+import { readSettings, buildEmails, routeFor as liveRouteFor, ROUTE_LABELS as LIVE_LABELS, ENQUIRERS, MOMENTS as LIVE_MOMENTS, AGE_BANDS as LIVE_BANDS, COUNTS as LIVE_COUNTS, SERVICES as LIVE_SERVICES } from '../api/enquiry.mjs';
+import { WHO, MOMENTS as FORM_MOMENTS, AGE_BANDS as FORM_BANDS, COUNTS as FORM_COUNTS, GUEST_COUNTS } from '../src/lib/enquiryOptions.ts';
+import { routeFor, ROUTE_LABELS } from '../src/data/recipients.ts';
+const COUNTS_KEYS = (list) => list.map(([k]) => k).filter(Boolean);
 
 const VERSIONS = ['plain', 'designed', 'mix'];
 const at = (v, p) => (p === '/' ? `/${v}` : `/${v}${p}`);
@@ -215,29 +217,34 @@ test.describe('Service menu, rebuilt from the 2026 events price list (review, 1 
 });
 
 test.describe('9. Routing: wedding bookings to Lesley, general enquiries to the Grow Childcare office', () => {
-  test('ready to switch on: nothing is live without a mode, every setting, every inbox and an explicit yes', () => {
-    expect(deliveryStatus({})).toMatchObject({ mode: 'simulated', live: false });
-    const smtp = deliveryStatus({ WCS_ENQUIRY_DELIVERY: 'smtp' });
-    expect(smtp.live).toBe(false);
-    expect(smtp.missing).toEqual(expect.arrayContaining(['SMTP_HOST', 'SMTP_PASSWORD', 'WCS_BOOKINGS_INBOX', 'WCS_ENQUIRY_LIVE=yes']));
-    expect(smtp.missing, 'the general inbox is already known').not.toContain('WCS_GENERAL_INBOX');
-    const graph = deliveryStatus({ WCS_ENQUIRY_DELIVERY: 'microsoft-graph', MS_TENANT_ID: 't', MS_CLIENT_ID: 'c', MS_CLIENT_SECRET: 's', MS_SENDER_MAILBOX: 'web@example.com', WCS_BOOKINGS_INBOX: 'bookings@example.com' });
-    expect(graph.missing).toEqual(['WCS_ENQUIRY_LIVE=yes']);
-    expect(deliveryStatus({ ...Object.fromEntries(['MS_TENANT_ID', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET'].map((k) => [k, 'x'])), WCS_ENQUIRY_DELIVERY: 'microsoft-graph', MS_SENDER_MAILBOX: 'web@example.com', WCS_BOOKINGS_INBOX: 'bookings@example.com', WCS_ENQUIRY_LIVE: 'yes' }).live).toBe(true);
-    expect(deliveryStatus({ WCS_ENQUIRY_DELIVERY: 'carrier-pigeon' }).mode, 'unknown modes fall back to simulated').toBe('simulated');
+  // Live sending is the Resend handler in api/enquiry.mjs (its own tests: test/enquiry-live.test.mjs). These check it agrees with the site.
+  test('live sending is off unless every WEDDING_ENQUIRY_ setting is there, and no mailbox is in the repository', () => {
+    expect(readSettings({}).live).toBe(false);
+    const env = { WEDDING_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'k', WEDDING_ENQUIRY_FROM: 'WCS <enquiries@example.test>', WEDDING_ENQUIRY_ROUTES_JSON: '{"wedding-director":"director@example.test"}' };
+    expect(readSettings(env).live).toBe(true);
+    for (const drop of Object.keys(env)) { const e = { ...env }; delete e[drop]; expect(readSettings(e).live, drop).toBe(false); }
+    expect(readSettings({ ...env, WEDDING_ENQUIRY_ROUTES_JSON: '{"wedding-general":"office@example.test"}' }).live, "Lesley's route is required").toBe(false);
   });
 
-  test('the email each route would get: the right inbox, only the form answers, never the anti-spam field', () => {
-    expect(inboxFor(OFFICE_ROUTE, {})).toBe('hello@growchildcare.co.uk');
-    expect(inboxFor(DIRECTOR_ROUTE, {}), "Lesley’s address is never in the repository").toBeNull();
-    const mail = composeEnquiryEmail(DIRECTOR_ROUTE, { name: 'Sam Example', email: 'sam@example.com', date: '2027-06-12', moments: ['ceremony', 'speeches'], company_website: 'spam', medical: 'x' }, { WCS_BOOKINGS_INBOX: 'bookings@example.com' });
-    expect(mail.to).toBe('bookings@example.com');
-    expect(mail.replyTo).toBe('sam@example.com');
-    expect(mail.subject).toBe('Wedding childcare enquiry for 2027-06-12 (website)');
-    expect(mail.text).toContain('Parts of the day: ceremony, speeches');
-    expect(mail.text).not.toMatch(/spam|medical/);
-    expect(mail.text).toContain('This is an enquiry, not a booking.');
-    expect(composeEnquiryEmail(OFFICE_ROUTE, { name: 'A', email: 'a@example.com' }, {}).subject).toBe('General enquiry (website)');
+  test('the handler routes and words things exactly as the site does: same rule, same labels, same answers', () => {
+    expect(LIVE_LABELS).toEqual(ROUTE_LABELS);
+    for (const who of ['', ...WHO.map(([w]) => w), 'nonsense']) for (const hasDate of [true, false]) expect(liveRouteFor(who, hasDate), `${who} ${hasDate}`).toBe(routeFor(who, hasDate));
+    expect(Object.keys(ENQUIRERS)).toEqual(WHO.map(([w]) => w));
+    expect(LIVE_MOMENTS).toEqual(Object.fromEntries(FORM_MOMENTS));
+    expect(LIVE_BANDS).toEqual(Object.fromEntries(FORM_BANDS));
+    expect(Object.keys(LIVE_COUNTS).sort()).toEqual([...new Set([...COUNTS_KEYS(FORM_COUNTS), ...COUNTS_KEYS(GUEST_COUNTS)])].sort());
+    expect(LIVE_SERVICES).toEqual(Object.fromEntries([MENU_STARTER, ...MENU_OPTIONS].map((i) => [i.id, i.name])));
+  });
+
+  test('the email Lesley gets carries the date and the services chosen, says it is not a booking, and never a price', () => {
+    const settings = readSettings({ WEDDING_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'k', WEDDING_ENQUIRY_FROM: 'WCS <enquiries@example.test>', WEDDING_ENQUIRY_ROUTES_JSON: '{"wedding-director":"director@example.test"}' });
+    const { notify } = buildEmails(settings, 'wedding-director', { name: 'Sam Example', email: 'sam@example.test', enquirer: 'couple', date: '2027-06-12', moments: ['ceremony', 'speeches'], services: ['starter', 'teepee', 'made-up'], company_website: 'spam', medical: 'x' });
+    expect(notify.subject).toBe('Wedding childcare enquiry for Saturday 12 June 2027 (website)');
+    expect(notify.text).toContain('Date: Saturday 12 June 2027');
+    expect(notify.text).toContain('Services of interest: Starter package, Teepee hire');
+    expect(notify.text).toContain('Parts of the day: Ceremony, Speeches');
+    expect(notify.text).toContain('This is an enquiry, not a booking. No date has been reserved and nothing has been paid.');
+    expect(notify.text).not.toMatch(/spam|medical|made-up|£|Price/);
   });
 
   for (const v of VERSIONS) {
@@ -272,4 +279,34 @@ test.describe('9. No Google reviews or business profile anywhere', () => {
       expect(html.replace(/<[^>]+>/g, ' '), file).not.toMatch(/google review/i);
     }
   });
+});
+
+// 2 Dec: Lesley hasn't answered these yet. Each is a marked placeholder, never a guess, on all three versions.
+test.describe('Open questions for Lesley, and the single-team approach (2 Dec)', () => {
+  for (const v of VERSIONS) {
+    test(`${v}: prices, weddings per date, the 7pm rate, deposit and cancellation are flagged placeholders; pet care stays off the page`, async ({ page }) => {
+      await page.goto(at(v, '/our-childcare'));
+      for (const q of ['Are your prices on the website?', 'Can you look after the children at more than one wedding on the same date?', 'Is it different in the evening?', 'Is there a deposit, and what if we need to cancel?']) {
+        const faq = page.locator('#questions').locator(':is(.faq, .s-faq, details)', { hasText: q }).first();
+        await expect(faq, q).toBeAttached();
+        const facts = faq.locator('[data-pending-fact]');
+        expect(await facts.count(), q).toBeGreaterThan(0);
+        for (const f of await facts.all()) {
+          await expect(f).toHaveAttribute('data-fact-status', 'missing');
+          await expect(f.locator('.fact-flag')).toHaveText(/Missing, to be supplied/);
+        }
+      }
+      await expect(page.locator('body')).not.toContainText(/\bpet\b/i);
+      await expect(page.locator('body')).not.toContainText(/deposit of|£/);
+    });
+
+    test(`${v}: the team is introduced as one team, with no staff names, biographies or individual photographs`, async ({ page }) => {
+      await page.goto(at(v, '/'));
+      const team = page.locator('section', { has: page.locator('#team-title') });
+      await expect(team).toContainText('We introduce ourselves as one team');
+      await expect(team).not.toContainText(/introduce the team properly|names and roles|biography/i);
+      await expect(team).toContainText('One team photograph to come');
+      expect(await team.locator('img, picture').count()).toBe(0);
+    });
+  }
 });

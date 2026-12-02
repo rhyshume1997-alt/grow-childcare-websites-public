@@ -13,7 +13,7 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 | `wedding_creche.reply_time` | Usual reply time to enquiries. Not stated anywhere yet | /our-childcare, /enquire | 2026-11-29 |
 | `wedding_creche.parent_visits` | Whether parents can check in during the day | /our-childcare FAQ | 2026-11-29 |
 | `wedding_creche.booking_terms` | When a date counts as booked (the copy says: once a plan is agreed and confirmed in writing) and lead times | /, /our-childcare, /enquire | 2026-11-29 |
-| `wedding_creche.team_photo` and consent | Approved panoramic team photo, names and roles, with consent recorded | / | 2026-11-29 |
+| `wedding_creche.team_photo` and consent | One approved team photograph, of staff who agree, with consent recorded. No names, roles or biographies (single-team approach, as CASS, 2 Dec). The register note still says "names and roles": the lead to update it | / | 2026-11-29 |
 | `wedding_creche.event_photos` and consent | Approved photos to replace the six Polaroid illustrations. No identifiable children without recorded consent | / | 2026-11-29 |
 | `wedding_creche.privacy_notice` | Approved notice text or the lead's template | /privacy | 2026-11-29 |
 | Routing `wedding-creche.wedding-general.inbox` | Already marked missing in `facts/routing.yaml`. Footer falls back to the Grow contact (unverified) until it's supplied | all pages | 2026-11-29 |

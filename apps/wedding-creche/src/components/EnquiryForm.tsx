@@ -1,6 +1,9 @@
-// Wedding Crèche RSVP enquiry form. SIMULATED routing only: nothing is sent, stored or followed up.
+// Wedding Crèche RSVP enquiry form. SIMULATED by default: nothing is sent, stored or followed up. When the site is built with
+// WEDDING_ENQUIRY_LIVE=1 (a private build setting, see docs/ENQUIRY-DELIVERY.md) the same form posts to the Resend handler in
+// api/enquiry.mjs instead, which emails Lesley or the office. The checks, layout and wording around it are the same.
 // Owned by the Wedding Crèche builder (markup and styling). Routing and core validation come from @grow/enquiry.
 // Without JavaScript the form posts to /enquiry-simulated, which says nothing was sent.
+// Still no booking and no payment: an enquiry never reserves a date, and the date and services are only what the visitor chose.
 // Only name and email are required, so anyone can enquire before the date, venue or numbers are settled.
 // "Who's making the enquiry?" adapts the wording for couples, guests, family, planners and venues.
 // Nothing here promises a place: availability and the organiser's or venue's agreement are confirmed afterwards.
@@ -12,11 +15,13 @@ import { downloadDateCard, type DateCardText } from '../lib/dateCard';
 import AvailabilityCalendar from './AvailabilityCalendar';
 import { stateFor, STATE_LABELS } from '../lib/availability';
 import { routeFor } from '../data/recipients';
+import { WHO, MOMENTS, AGE_BANDS, GUEST_COUNTS, COUNTS, MULTI_FIELDS, type Who } from '../lib/enquiryOptions';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type BookingTerms = { text: string; status: string; flagged: boolean; note: string };
 // base: the address of the review version (/plain, /designed or /mix), so the privacy, childcare and home links stay in it.
-type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string };
+// services: the items on the service menu (id, name), never prices. live / ack: the private build settings (see the header note).
+type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
@@ -24,17 +29,6 @@ const FLAG_LABELS: Record<string, string> = {
 type Errors = Record<string, string>;
 
 const FIELD_ORDER = ['name', 'email', 'date', 'message'];
-const MOMENTS: [string, string][] = [['ceremony', 'Ceremony'], ['reception', 'Drinks reception'], ['breakfast', 'Wedding breakfast'], ['speeches', 'Speeches'], ['evening', 'Evening'], ['unsure', 'Not sure yet']];
-const AGE_BANDS: [string, string][] = [['under-1', 'Under 1'], ['1-2', '1 to 2'], ['3-5', '3 to 5'], ['6-8', '6 to 8'], ['9-12', '9 to 12'], ['unsure', 'Not sure yet']];
-type Who = '' | 'couple' | 'guest' | 'family' | 'planner' | 'venue' | 'other';
-const WHO: [Exclude<Who, ''>, string][] = [
-  ['couple', "We’re getting married"],
-  ['guest', "I’m attending as a guest"],
-  ['family', "I’m a parent or relative helping organise the wedding"],
-  ['planner', "I’m a wedding planner or event organiser"],
-  ['venue', "I’m enquiring on behalf of a venue"],
-  ['other', 'Other'],
-];
 type Copy = { message: string; date: string; dateUnknown: string; venue: string; venueUnknown: string | null; count: string; note: string | null; org: boolean; thanks: string; terms: boolean };
 // Proposed wording, awaiting approval from Lesley. The notes describe a process still to be confirmed (data-verify).
 const COPY: Record<Who, Copy> = {
@@ -46,12 +40,20 @@ const COPY: Record<Who, Copy> = {
   venue: { message: "What would you like to talk about?", date: 'Date of the event', dateUnknown: "This is a general enquiry, not for one date", venue: 'Venue name', venueUnknown: null, count: 'Roughly how many children, if you know?', note: "Let us know whether you’re asking about one celebration or about working with us more generally.", org: false, thanks: "We’ll be in touch to talk about your venue and the celebrations you host.", terms: false },
   other: { message: "What childcare would help?", date: 'Date of the event', dateUnknown: "The date isn’t fixed yet", venue: 'Venue', venueUnknown: "The venue isn’t chosen yet", count: 'Roughly how many children?', note: "Tell us a little about the celebration and how you’re involved, and we’ll take it from there.", org: false, thanks: "We’ll be in touch to talk about the celebration and the little guests.", terms: true },
 };
-// Rough numbers only. A guest is asking about their own children, so their choices are smaller.
-const GUEST_COUNTS: [string, string][] = [['', 'Choose a number'], ['1', '1'], ['2', '2'], ['3', '3'], ['4+', '4 or more'], ['unsure', 'Not sure yet']];
-const COUNTS: [string, string][] = [
-  ['', 'Choose a rough number'], ['1-5', '1 to 5'], ['6-10', '6 to 10'],
-  ['11-20', '11 to 20'], ['21-30', '21 to 30'], ['30+', 'More than 30'], ['unsure', 'Not sure yet'],
-];
+// Live sending (only in a build made with WEDDING_ENQUIRY_LIVE=1). Draft wording, for Lesley to approve.
+const LIVE_THANKS = (label: string, acknowledged: boolean) => `We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} Nothing is booked and there is nothing to pay.`;
+const SLOW_DOWN = 'You have sent a few enquiries in a short time. Please wait a few minutes and try again, or use the contact details at the bottom of the page.';
+// Everything the form holds, with the tick-more-than-once answers kept as lists, so none is lost on the way to the handler.
+function payloadOf(form: HTMLFormElement): Record<string, string | string[]> {
+  const fd = new FormData(form);
+  const out: Record<string, string | string[]> = {};
+  for (const [k, v] of fd.entries()) {
+    if (typeof v !== 'string') continue;
+    if (MULTI_FIELDS.includes(k)) out[k] = [...((out[k] as string[] | undefined) ?? []), v];
+    else out[k] = v;
+  }
+  return out;
+}
 
 // What the calendar says about a date, for the line under the date field. Never a reservation.
 function dateStatus(day: string): string {
@@ -101,7 +103,7 @@ function shouldFail() {
   return /[?&]simulate=failure\b/.test(window.location.search) || Boolean(box?.checked);
 }
 
-export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed' }: Props) {
+export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false }: Props) {
   const id = useId();
   const full = variant === 'full';
   // The invitation card asks for the essentials: the day, rough numbers and ages, and how to reply.
@@ -121,6 +123,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
   const copy = COPY[who];
   const [busy, setBusy] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
+  const [failText, setFailText] = useState('');
   const [thanks, setThanks] = useState<{ first: string; ack: string; who: Who; date: string } | null>(null);
   const [saved, setSaved] = useState<'' | 'saving' | 'saved' | 'failed'>('');
   // Parts of the day: controlled, so the Order of the Day section (or ?moments= on the enquiry page) can pre-tick them.
@@ -172,10 +175,33 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
     return out;
   }
 
+  async function sendLive(form: HTMLFormElement, data: Record<string, string>, routeKey: string) {
+    // Live: the success message, the card and the event only happen once the handler says the email was sent. Nothing is stored here.
+    setBusy(true);
+    const reply = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadOf(form)) })
+      .then((r) => r.json().then((j) => ({ status: r.status, ...j }))).catch(() => null);
+    setBusy(false);
+    if (reply?.ok) {
+      setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: LIVE_THANKS(String(reply.label ?? 'the team'), Boolean(reply.acknowledged)), who, date: dateLabel(data) });
+      track('enquiry_submitted', { site: table.site, route: routeKey, simulated: 'false', enquirer: who || 'unanswered' });
+      return;
+    }
+    if (reply?.reason === 'invalid' && reply.errors) {
+      setErrors(reply.errors);
+      requestAnimationFrame(() => setSummary(true));
+      track('enquiry_failed', { site: table.site, reason: 'validation' });
+      return;
+    }
+    setFailText(reply?.reason === 'slow_down' ? SLOW_DOWN : '');
+    setSendFailed(true);
+    track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
+  }
+
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSendFailed(false);
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const extra = extraChecks(data);
     const res = simulateEnquiry(table, data);
     const errs: Errors = { ...(res.ok ? {} : res.errors ?? {}), ...extra };
@@ -188,10 +214,11 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
     }
     setErrors({});
     setSummary(false);
-    if (!res.routed) { // honeypot: bots see the same thanks, nothing is counted
-      setThanks({ first: '', ack: 'Simulation only. Nothing has been sent.', who, date: dateLabel(data) });
+    if (!res.routed) { // honeypot: bots see the same thanks, nothing is counted or posted
+      setThanks({ first: '', ack: live ? LIVE_THANKS('the team', false) : 'Simulation only. Nothing has been sent.', who, date: dateLabel(data) });
       return;
     }
+    if (live) { void sendLive(form, data, res.routeKey ?? 'none'); return; }
     setBusy(true);
     window.setTimeout(() => {
       setBusy(false);
@@ -223,7 +250,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
   return (
     <div className="rsvp-wrap">
       <form ref={formRef} className="rsvp-form" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit}
-        onInput={onFirstInput} data-simulated-enquiry="">
+        onInput={onFirstInput} data-simulated-enquiry={live ? undefined : ''} data-live-enquiry={live ? '' : undefined}>
         <div className="form-body" hidden={Boolean(thanks)}>
 
         <div className="error-summary" role="alert" tabIndex={-1} ref={summaryRef} hidden={!summary || ordered.length === 0}>
@@ -235,7 +262,9 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           </ul>
         </div>
 
-        <p className="hint form-sim-note" id={fid('sim')}>This form is a simulation. Nothing you type is sent or saved.</p>
+        {live
+          ? <p className="hint form-sim-note" id={fid('sim')} data-verify="Draft wording for your approval.">We email your enquiry to Lesley, or to the Grow Childcare office for general questions{ack ? ', and send you one email to say we have it' : ''}. We don’t store it on this website.</p>
+          : <p className="hint form-sim-note" id={fid('sim')}>This form is a simulation. Nothing you type is sent or saved.</p>}
         <p className="form-required-note">Only your name and email are needed. Everything else is optional, so answer what you can.</p>
 
         <fieldset className="who" aria-describedby={fid('who-hint')}>
@@ -315,6 +344,15 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
                 onChange={(e) => { const on = e.currentTarget.checked; setMoments((m) => on ? [...m, v] : m.filter((x) => x !== v)); }} /> {l}</label>)}
             </div>
           </fieldset>
+          {services.length > 0 && (
+            <fieldset className="field" data-verify="Please confirm the services and options on your menu.">
+              <legend className="field-label sub-legend">Which services would you like to talk about?</legend>
+              <span className="hint">From our menu. Tick any that apply. Prices are set out in your plan, and ticking doesn’t book anything.</span>
+              <div className="check-list">{/* one per line: the menu names are longer than the other tick-box answers */}
+                {services.map(([v, l]) => <label className="check" key={v}><input type="checkbox" name="services" value={v} /> {l}</label>)}
+              </div>
+            </fieldset>
+          )}
           <div className="field">
             <label htmlFor={fid('message')}>{copy.message}</label>
             <span className="hint" id={fid('msg-hint')}>For example, a quiet space for naps, or activities for older children. Please don’t include children’s names, or medical, support or safeguarding details. We’ll talk about those with each family directly.</span>
@@ -365,7 +403,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
         <div className="form-foot">
           <div className="send-error" role="alert" tabIndex={-1} ref={sendErrorRef} hidden={!sendFailed}>
             <h2>Sorry, that didn’t send</h2>
-            <p>Nothing you’ve typed has been lost. Please try again in a moment. If it still won’t send, use the contact details at the bottom of the page.</p>
+            <p>{failText || 'Nothing you’ve typed has been lost. Please try again in a moment. If it still won’t send, use the contact details at the bottom of the page.'}</p>
           </div>
           <button className="btn" type="submit" aria-busy={busy ? 'true' : 'false'} disabled={busy}>{busy ? 'Sending…' : 'Send your enquiry'}</button>
           <p>Sending this doesn’t confirm that childcare is available or reserve a date. We’ll only use your details to reply and talk it through with you. <a href={`${base}/privacy`}>Privacy notice</a>.</p>

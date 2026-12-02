@@ -124,7 +124,8 @@ export const WHERE: { text: Rich; verify?: string }[] = [
 
 export const TEAM: Rich[] = [
   ['Weddings are new to some children and busy for all of them. That’s why the little guests are looked after by people who work in childcare every day.'],
-  ["We’ll introduce the team properly once their details and photos are approved."],
+  // Privacy (2 Dec), the same single-team approach as CASS: no individual staff names, biographies or photographs.
+  ["We introduce ourselves as one team, so we don’t publish our staff’s names, biographies or photographs."],
 ];
 export const TRUST: { label: string; value: Rich }[] = [
   { label: 'Staff checks', value: [{ pending: 'wedding_creche.staff_credentials' }, '.'] },
@@ -171,4 +172,9 @@ export const FAQ_ALL: Faq[] = [
   { id: 'ahead', q: 'How far ahead should I get in touch?', a: ["Whenever you know you’d like childcare. You don’t need a final date, venue or numbers to start the conversation."] },
   { id: 'nanny', q: 'Do you provide wedding nannies?', a: ["Yes, as a separate babysitting service: one of our team looking after one family’s children. It isn’t covered by the crèche’s registration. ", { link: '#nanny-or-creche', text: "Here’s how the two compare" }, '.'] },
   { id: 'pay', q: 'Can I pay online?', a: ["No. Once your plan is agreed, we’ll send you an invoice through Xero."], verify: 'Please confirm how and when you send invoices.' },
+  // Waiting for Lesley (2 Dec): each answer is a marked placeholder in src/lib/pendingFacts.ts, never a guess.
+  { id: 'prices', q: 'Are your prices on the website?', a: ['Not yet. How prices will be shown: ', { pending: 'wedding_creche.price_display' }, '.'] },
+  { id: 'same-date', q: 'Can you look after the children at more than one wedding on the same date?', a: [{ pending: 'wedding_creche.weddings_per_date', placeholder: 'To be confirmed' }, '.'] },
+  { id: 'evening', q: 'Is it different in the evening?', a: ['Additional practitioners have a day rate until 7pm and an evening rate from 7pm. How the evening rate works: ', { pending: 'wedding_creche.evening_rate' }, '.'] },
+  { id: 'deposit', q: 'Is there a deposit, and what if we need to cancel?', a: ['Deposit: ', { pending: 'wedding_creche.deposit_terms' }, '. Cancelling: ', { pending: 'wedding_creche.cancellation_terms' }, '.'] },
 ];

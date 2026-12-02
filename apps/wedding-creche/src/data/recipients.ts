@@ -1,8 +1,8 @@
-// Who an enquiry goes to. Owned by the Wedding Crèche builder. SIMULATED: nothing is sent.
+// Who an enquiry goes to. Owned by the Wedding Crèche builder. Simulated unless the site is built with WEDDING_ENQUIRY_LIVE=1.
 // Lesley, 30 Nov 2026: wedding and event booking enquiries go straight to Lesley; general enquiries go to the Grow
 // Childcare office at hello@growchildcare.co.uk (already published on the site). Lesley's own address is never
 // written here, because this repository is public: it's supplied privately when delivery is switched on (see
-// src/lib/delivery.ts and docs/ENQUIRY-DELIVERY.md). The shared table (facts/routing.yaml, lead owned) gets the same
+// api/enquiry.mjs and docs/ENQUIRY-DELIVERY.md). The shared table (facts/routing.yaml, lead owned) gets the same
 // routes when the lead updates it; until then withWeddingRoutes() applies them, with no inboxes in the page.
 
 export const DIRECTOR_ROUTE = 'wedding-director';

@@ -1,17 +1,10 @@
 ---
-// Enquire: the full RSVP card. Owned by the Wedding Crèche builder. Simulated routing only.
+// Enquire: the full RSVP card. Owned by the Wedding Crèche builder. Simulated unless built with WEDDING_ENQUIRY_LIVE=1.
 import Base from '../../layouts/Base.astro';
 import EnquiryForm from '../../components/EnquiryForm.tsx';
-import { loadRouting } from '@grow/enquiry/routing';
-import { withWeddingRoutes } from '../../data/recipients';
-import { resolveForRender, displayValue } from '@grow/facts';
-import { clientSourceLabel } from '../../lib/client-labels.mjs';
-import { typographic } from '../../lib/typography';
-import { SITE_KEY } from '../../site.mjs';
-const table = withWeddingRoutes(loadRouting(SITE_KEY)); // adds the director's route until routing.yaml has it
-// Booking terms render inside the React island, so resolve them here: the production guard still applies.
-const booking = resolveForRender('wedding_creche.booking_terms');
-const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booking terms to be confirmed')), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
+import { enquiryProps } from '../../lib/enquiry';
+// Routing (with the director's route), booking terms (the production guard still applies), menu services and the live switch.
+const form = enquiryProps();
 ---
 <Base path="/designed/enquire" title="Make a Childcare Enquiry | Wedding Crèche Scotland"
   description="Getting married, going as a guest or planning an event? Tell us the date, the venue and roughly how many children are coming. An enquiry doesn’t book anything."
@@ -24,7 +17,7 @@ const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booki
             <h1 data-verify="Please approve this heading, or suggest your own.">Tell us about the celebration.</h1>
             <p>Whether it’s your wedding, you’re going as a guest, or you’re planning or hosting the celebration, tell us what you know so far. If something isn’t decided yet, tick the box or leave it blank.</p>
           </div>
-          <EnquiryForm client:idle table={table} variant="full" bookingTerms={bookingTerms} />
+          <EnquiryForm client:idle variant="full" {...form} />
         </div>
         <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
       </div>

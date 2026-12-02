@@ -1,37 +1,77 @@
-# Enquiry routing and delivery: ready to switch on, not switched on
+# Enquiry routing and live emails with Resend: built, switched off
 
-Every enquiry form on all three versions is **simulated**. Nothing is sent, stored or passed on. This page says how enquiries are routed, and what's needed to start sending real emails.
+Every enquiry form on all three versions is **simulated** unless the site is built with the settings below. With them, the same form emails each enquiry through Resend. This is the same pattern as CASS (`apps/cass/api/enquiry.mjs`). Nothing is booked and nothing is paid either way.
 
 ## Routing (Lesley, 30 Nov 2026)
 | Who's enquiring | Route | Goes to |
 |---|---|---|
 | A couple, a guest, family helping out, a planner, or a venue with a date | `wedding-director` | **Lesley**, directly (wedding and event bookings) |
-| A venue without a date, or "Other" | `wedding-general` | **the Grow Childcare office**, hello@growchildcare.co.uk |
+| A venue without a date, or "Other" | `wedding-general` | **the Grow Childcare office** (general enquiries) |
 
-- The rule is `routeFor()` in `src/data/recipients.ts`, and the visitor-facing labels are `ROUTE_LABELS` in the same file.
-- After a simulated send, the visitor is told who it *would* go to and that nothing was sent.
-- Lesley's own address is never written in this repository. It's a private setting, below.
+- The rule is `routeFor()` in `src/data/recipients.ts`. The handler works it out again on the server, from the answers, so the browser can't choose the mailbox. A test checks the two rules agree.
+- The visitor-facing labels are `ROUTE_LABELS` in the same file.
+- Lesley's address is never written in this repository. It's only in the private setting below.
 
-## Switching on real delivery (later, with approval)
-The site is static, so real sending needs three things:
-- a small server function (to be added and reviewed when approved);
-- one of the two email routes below;
-- the owner's go-ahead.
+## What is sent, and what isn't
+- **One email to Lesley or the office.** It's plain text and its Reply-To is the enquirer. It carries:
+  - who is enquiring;
+  - the date chosen on the form or the calendar (in words), or "not fixed yet" and a rough time;
+  - the venue, rough numbers, rough ages and the parts of the day;
+  - the services ticked from the menu (names only, never prices);
+  - the message and contact details.
 
-That function should use `deliveryStatus()` and `composeEnquiryEmail()` from `src/lib/delivery.ts`. They decide the route, the inbox and the email's wording, and they're already tested.
+  It ends: "This is an enquiry, not a booking. No date has been reserved and nothing has been paid."
+- **No automatic email to the enquirer** unless `WEDDING_ENQUIRY_ACK=1`.
+  - It's off by default, because anyone can post any email address to the function.
+  - When it's on, the email never contains the name, the message or any answer the visitor typed.
+- **Nothing is stored and nothing is logged.**
+  - Analytics events carry only categories, such as the route and "simulated: false", never what was typed.
+  - The handler doesn't log names, emails or messages. A test checks it logs nothing at all.
+- **Never collected:** medical, support or safeguarding details.
+- **Protection:**
+  - a hidden anti-spam field;
+  - a size limit;
+  - a same-site check;
+  - five enquiries per address per ten minutes (best effort).
 
-| Setting | For |
+  For more, Cloudflare Turnstile can be added later.
+
+## Settings (Vercel, Settings, Environment Variables, Preview environment first)
+Nothing real is written in this repository.
+
+| Setting | Value |
 |---|---|
-| `WCS_ENQUIRY_DELIVERY` | `smtp` or `microsoft-graph` (default `simulated`) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `WCS_FROM_ADDRESS` | sending through an SMTP mailbox |
-| `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_SENDER_MAILBOX` | sending through Microsoft 365 (Graph) |
-| `WCS_BOOKINGS_INBOX` | Lesley's address, for booking enquiries |
-| `WCS_GENERAL_INBOX` | optional; defaults to hello@growchildcare.co.uk |
-| `WCS_ENQUIRY_LIVE` | must be exactly `yes`, as a deliberate final switch |
+| `RESEND_API_KEY` | The Resend API key (a secret: only ever typed into Vercel) |
+| `WEDDING_ENQUIRY_FROM` | `Wedding Crèche Scotland <name@your-verified-domain>`: a sender on a domain verified in Resend |
+| `WEDDING_ENQUIRY_ROUTES_JSON` | One line: `{"wedding-director":"<Lesley's address>","wedding-general":"<office address>"}`. `wedding-director` is required. If `wedding-general` is left out, general enquiries go to Lesley too. No other route names are accepted |
+| `WEDDING_ENQUIRY_LIVE` | `1`. This one is read twice: at **build**, where it changes the form from a simulation to the live form, and by the function. Set it last |
+| `WEDDING_ENQUIRY_ACK` | Optional, off by default. `1` also sends the enquirer a short "we have it" email. It's read at build too, because it changes the note on the form. Leave it off unless Lesley wants it and accepts the misuse risk |
+| `WEDDING_ENQUIRY_ORIGINS` | Optional: extra site addresses allowed to post, comma separated. The site's own address always works |
 
-- **When it goes live:** `deliveryStatus()` reports live only when the mode, every setting, every inbox and `WCS_ENQUIRY_LIVE=yes` are all present. Otherwise it lists exactly what's missing.
-- **Where the settings go:** the hosting settings, never in this repository.
-- **What the email contains:** only the form's answers, never the hidden anti-spam field or anything unexpected. It ends "This is an enquiry, not a booking."
+- **Redeploy** after setting them. The Lead redeploys: builders don't deploy.
+- **If a setting is wrong or missing:**
+  - the function answers "not live" and sends nothing;
+  - the form tells the visitor their enquiry wasn't sent, and nothing they typed is lost;
+  - the simulated page stays the fallback.
+- **Without JavaScript,** the form goes to `/enquiry-simulated`, which says nothing was sent.
+
+## Before it can send to real people (not something the builder can do)
+1. **Verify the sending domain in Resend.**
+   - Resend gives SPF, DKIM and (recommended) DMARC records, and whoever controls that domain's DNS adds them.
+   - No DNS has been changed.
+2. **Confirm the mailboxes:** Lesley's address for `wedding-director` and the office address for `wedding-general`. Both go only into the private setting.
+3. **Approve the wording.**
+   - The note above the live form and the thank-you line are drafts, marked "Draft wording for your approval".
+   - The privacy position is that enquiries are emailed to Lesley or the office and aren't stored on the website. Check the privacy notice says the same.
+4. **Confirm Vercel picks up `apps/wedding-creche/api/`** in this Astro project. This is checked on the first test deploy, as for CASS. No adapter has been added.
+5. **Send a test to yourself first:** put your own address in both routes in `WEDDING_ENQUIRY_ROUTES_JSON`.
+
+## Tests
+| Command | What it checks |
+|---|---|
+| `node --test apps/wedding-creche/test/enquiry-live.test.mjs` | The handler, with a fake Resend: off unless every setting is set; routing; date and services in the email; no echo in the automatic reply; validation; bot trap; origin; size; rate limit; send failures; header injection; nothing logged |
+| `node --test apps/wedding-creche/test/enquiry-live-build.test.mjs` | A temporary live build: the live form on every version; no key, setting name or mailbox in any built file; the date and services posted to a mocked handler; the failure message |
+| `tests/lesley.spec.mjs` (section 9) | The handler's lists and routing rule match the form, the menu and `recipients.ts` |
 
 ## Payment
-There is no online payment anywhere. Once a plan is agreed, Lesley sends an invoice through Xero. There's no Xero integration: the site only says so.
+There's no online payment anywhere. Once a plan is agreed, Lesley sends an invoice through Xero. There's no Xero integration: the site only says so.

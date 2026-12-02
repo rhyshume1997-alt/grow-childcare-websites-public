@@ -21,6 +21,15 @@ export const PENDING: Record<string, Pending> = {
   'wedding_creche.event_lead': { value: 'A qualified first aider and a member of senior management attend every event to coordinate it', status: 'unverified', source: 'From your 2026 price list. Please confirm it can be published.' },
   'wedding_creche.travel_costs': { value: 'A mileage charge applies outside the Glasgow area. Overnight accommodation costs may apply for late finishes at remote venues, or more than 60 miles from our base', status: 'unverified', source: 'From your 2026 price list. Please confirm it can be published.' },
   'wedding_creche.babysitting_team': { value: 'the same team as the crèche', status: 'unverified', source: 'Please confirm the same team looks after both services.' },
+  // Questions Lesley hasn't answered yet (2 Dec). Each is an editable placeholder: replace null with the approved answer, set the
+  // status to 'unverified' until it's signed off, and record where it came from. Nothing is guessed here.
+  'wedding_creche.price_display': { value: null, status: 'missing', source: 'Not answered yet: should prices be public, shown as starting prices, or given only on enquiry?' },
+  'wedding_creche.weddings_per_date': { value: null, status: 'missing', source: 'Not answered yet: can you cover one wedding per date, or several?' },
+  'wedding_creche.evening_rate': { value: null, status: 'missing', source: 'Not answered yet: how the rate from 7pm works, and whether it can be published.' },
+  'wedding_creche.deposit_terms': { value: null, status: 'missing', source: 'Not answered yet: is there a deposit, and when is it due?' },
+  'wedding_creche.cancellation_terms': { value: null, status: 'missing', source: 'Not answered yet: what happens if a booking is cancelled?' },
+  // Not shown on any page: pet care was taken off the menu (1 Dec) because nothing supports it. Kept here so the answer has a place.
+  'wedding_creche.pet_care': { value: null, status: 'missing', source: 'Not answered yet: do you offer pet care? It stays off the site until you say so.' },
 };
 
 export const FLAG_LABELS: Record<Status, string> = {

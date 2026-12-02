@@ -54,7 +54,7 @@ For Lesley's review (30 November 2026). Each answer unlocks something shown on t
 
 ## You, the team and the family
 27. **Your welcome.** A short welcome in your own words for the guestbook page, and a photograph if you'd like one.
-28. **Team photographs, names and roles,** with consent recorded. No photographs of children are used.
+28. **One team photograph,** if you'd like one, of staff who agree, with consent recorded. As on CASS, the site introduces everyone as one team: no individual staff names, biographies or photographs. No photographs of children are used.
 29. **Grow family.** How are Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland related (one company, branches or separate companies)? The site marks the relationship as proposed.
 30. **Company details** for the footer and privacy notice, and the approved privacy notice itself.
 31. **The wedding website's domain.**
@@ -63,3 +63,15 @@ For Lesley's review (30 November 2026). Each answer unlocks something shown on t
 32. **The supporting line.** "Whether you're planning a wedding or joining the celebrations, we'll help make sure the little guests are part of the day too." Keep it?
 33. **The enquiry heading:** "Tell us about the celebration."
 34. **The Polaroid shots.** The captions describe photographs we'd like to take. Which would you like, and are there any you can supply? No identifiable children without consent.
+
+## Still waiting for an answer (2 December 2026)
+Each one is a marked placeholder on the site ("Missing, to be supplied"), kept in `src/lib/pendingFacts.ts`. Nothing has been guessed. To fill one in:
+- replace `null` with the approved answer;
+- set the status to `unverified` until it's signed off;
+- record where the answer came from.
+
+32. **Prices on the site:** public prices, starting prices ("from"), or only on enquiry? (`wedding_creche.price_display`, shown under "Are your prices on the website?") The figures themselves stay out of this repository either way (see `docs/MENU-AND-PRICES.md`).
+33. **Weddings per date:** can you cover one wedding on a date, or several? (`wedding_creche.weddings_per_date`) The calendar shows demonstration data until this and question 12 are answered.
+34. **Pet care:** do you offer it? (`wedding_creche.pet_care`) It was taken off the menu on 1 December because nothing supported it, so it isn't shown anywhere until you say so.
+35. **The 7pm rate:** how the evening rate from 7pm works, and whether it can be published. (`wedding_creche.evening_rate`)
+36. **Deposit and cancellation terms:** is there a deposit, when is it due, and what happens if a booking is cancelled? (`wedding_creche.deposit_terms` and `wedding_creche.cancellation_terms`) There's still no online payment.
