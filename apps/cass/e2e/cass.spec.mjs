@@ -31,7 +31,7 @@ test.describe('service directory', () => {
       const text = await d.evaluate((el) => el.textContent);
       const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Base and facilities'];
       for (const label of labels) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
-      await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(1);
+      await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(id === 'holiday-club' ? 0 : 1); // holiday club has no mailbox of its own: it uses the enquiry form
       await expect(d.locator('a.btn--primary')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
     }
     for (const id of SERVICES) await expect(page.locator(`details[data-service="${id}"] a[href^="tel:"]`)).toHaveCount(2); // the number and the Call button

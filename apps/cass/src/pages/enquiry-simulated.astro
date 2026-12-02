@@ -1,13 +1,13 @@
 ---
-// Where the form goes without JavaScript. Simulation only: nothing is received or sent.
+// Where the form goes without JavaScript. Nothing is received or sent from here, whether the site is a simulation or has live enquiries switched on.
 import Base from '../layouts/Base.astro';
 ---
-<Base path="/enquiry-simulated" title="Simulated enquiry | Clarkston After School" description="The enquiry form is a simulation at prototype stage. Nothing was sent." noindex>
+<Base path="/enquiry-simulated" title="Simulated enquiry | Clarkston After School" description="Without JavaScript the enquiry form cannot send anything. Nothing was sent." noindex>
   <section class="page-head" aria-labelledby="page-h">
     <div class="wrap">
       <h1 id="page-h" class="page-title">Nothing has been sent</h1>
-      <p class="lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
-      <p data-contact-fallback>To test the routing, turn JavaScript on and try again. <a href="/#enquire">Back to the enquiry form</a></p>
+      <p class="lede">Without JavaScript this form cannot send an enquiry. Your details weren't received, stored or passed on.</p>
+      <p data-contact-fallback>Please turn JavaScript on and try again, or call your service directly. <a href="/#enquire">Back to the enquiry form</a></p>
     </div>
   </section>
 </Base>

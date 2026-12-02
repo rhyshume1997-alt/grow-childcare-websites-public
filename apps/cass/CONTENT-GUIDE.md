@@ -57,9 +57,28 @@ There are two free ways. Pick one.
 
 Costs are from the suppliers' public pricing pages and can change: check before relying on them.
 
-## Enquiry routing (simulated, ready to switch on)
+## Enquiry routing and live emails with Resend
 
-`src/data/enquiry-routing.json` says where general enquiries go (the mailbox is on file, unconfirmed, and never printed in a page). Each service enquiry goes to that service's own mailbox from the facts register. This site is for customers, so there is **no recruitment, HR or training route**. The form validates (name, email, message length), shows a simulated success naming where the enquiry would go, and shows a clear "nothing was sent" message if anything unexpected fails. **Nothing is ever sent.** The `delivery` block lists the sending settings still to be supplied (host, port, secure, from address and name); the user name and password are never written in the repository but set as private settings (`SMTP_USER`, `SMTP_PASS`) when sending is switched on. The build refuses any mode other than `simulated`. Switching on is a separate piece of work for the technical lead; the steps are in the file.
+Out of the box the form is a **simulation**: nothing is sent or saved, and the page says so. Live emails are built and tested, and switched **off**. They go through Resend (you have Pro) using one Vercel function, `api/enquiry.mjs`. It checks the message, emails the route's mailbox (Reply-To is the parent, so the team can just reply) and sends the parent one short "we have it" email that says it is not a booking confirmation. It stores nothing and logs no names, emails or messages.
+
+Nothing real is written in this repository. To switch it on, in the CASS project on Vercel (Settings, Environment Variables, for the Preview environment first), set:
+
+| Setting | Value |
+|---|---|
+| `RESEND_API_KEY` | The Resend API key (a secret: only ever typed into Vercel) |
+| `CASS_ENQUIRY_FROM` | `Clarkston After School <name@your-verified-domain>`: a sender on a domain verified in Resend |
+| `CASS_ENQUIRY_ROUTES_JSON` | One line: `{"cass-general":"<Lesley's mailbox>","riverside":"<address>","carlibar":"<address>","netherlee":"<address>","st-clares-and-calderwood-lodge":"<address>","eaglesham":"<address>","giffnock":"<address>","holiday-club":"<address>"}`. `cass-general` is required. A service left out goes to `cass-general`. There is no recruitment route |
+| `CASS_ENQUIRY_LIVE` | `1`. This one is read twice: at **build** (it changes the form from "Send enquiry (simulation)" to "Send enquiry") and by the function. Set it last |
+| `CASS_ENQUIRY_ORIGINS` | Optional: extra site addresses allowed to post, comma separated. The site's own address always works |
+
+Then redeploy. A wrong or missing setting makes the function answer "not live" and send nothing, and the form tells the visitor their enquiry was not sent and points them to call their service. The simulated page stays the fallback.
+
+**Before it can send to real people (not something the builder can do):**
+1. **Verify the sending domain in Resend.** Resend gives SPF, DKIM and (we recommend) DMARC records. Whoever controls that domain's DNS adds them. The builder has not changed and will not change any DNS.
+2. **Decide the sender address and confirm Lesley's mailbox** (the general route). The service mailboxes are in `facts/routing.yaml`.
+3. **Approve the wording** the live form shows (the note above the form and the "Thank you" message are drafts, marked "Draft wording for your approval") and the privacy position: names and emails are emailed to CASS and are not stored on the site. Check the privacy notice says the same.
+4. The built-in protection is a hidden field, a size limit, a same-site check and five enquiries per address per ten minutes (best effort). For more, add Cloudflare Turnstile later.
+5. Send a test to yourself first: put your own address in every route in `CASS_ENQUIRY_ROUTES_JSON`.
 
 ## Meet your team
 

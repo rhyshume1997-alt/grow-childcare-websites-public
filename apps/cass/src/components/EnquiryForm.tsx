@@ -1,4 +1,5 @@
-// CASS enquiry form. SIMULATED routing only: nothing is sent, stored or followed up.
+// CASS enquiry form. SIMULATED by default: nothing is sent, stored or followed up. When the site is built with CASS_ENQUIRY_LIVE=1 (a private build
+// setting, see CONTENT-GUIDE.md) the same form posts to the Resend handler in api/enquiry.mjs instead. The checking and the layout are the same.
 // Owned by the CASS builder (markup and styling). Routing and validation come from @grow/enquiry.
 import { useEffect, useId, useRef, useState } from 'react';
 import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
@@ -7,9 +8,11 @@ import { track } from '@grow/analytics';
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string; inbox?: string | null }> };
 const SOMETHING_WRONG = 'Something went wrong, and nothing was sent. Please try again, or call your service directly.';
 const NOT_READY = 'That kind of enquiry is not ready to take messages yet, and nothing was sent. Please call your service directly.';
-type Props = { table: Table; routeOptions: [string, string][] | null };
+type Props = { table: Table; routeOptions: [string, string][] | null; live?: boolean };
+const LIVE_FAILED = 'Something went wrong, and your enquiry was not sent. Please try again, or call your service directly.';
+const LIVE_THANKS = (label: string) => `Thank you. We have passed your enquiry to ${label}, and we have sent you an email to say we have it. That email is not a booking confirmation. A member of the team will be in touch.`;
 
-export default function EnquiryForm({ table, routeOptions }: Props) {
+export default function EnquiryForm({ table, routeOptions, live = false }: Props) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -26,7 +29,9 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
     formRef.current?.setAttribute('data-hydrated', 'true');
   }, []);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     setFailure(null);
@@ -51,13 +56,33 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
         return;
       }
       setErrors({});
+      if (live) {
+        // Live: a bot that fills the hidden field gets the same thanks and nothing is posted. Everything else goes to the handler,
+        // and the success message and the event only happen once the handler says the team's email was sent.
+        if (!res.routed) { setResult('Thank you. We have your enquiry.'); return; }
+        setSending(true);
+        const reply = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then((r) => r.json().then((j) => ({ status: r.status, ...j }))).catch(() => null);
+        setSending(false);
+        if (reply?.ok) {
+          setResult(LIVE_THANKS(routed?.label ?? 'the team'));
+          track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'false' });
+          form.reset();
+          return;
+        }
+        if (reply?.reason === 'invalid' && reply.errors) { setErrors(reply.errors); setResult(null); track('enquiry_failed', { site: table.site }); return; }
+        setResult(null);
+        setFailure(reply?.reason === 'slow_down' ? 'You have sent a few enquiries in a short time. Please wait a few minutes, or call your service directly.' : LIVE_FAILED);
+        track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
+        return;
+      }
       setResult(res.routed ? (res.acknowledgement ?? null) : 'Simulation only. Nothing has been sent.');
       if (res.routed) track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true' }); // only after (simulated) success
     } catch {
       // Anything unexpected: say nothing was sent and point to the other routes. Nothing about the visitor is logged.
       setErrors({});
       setResult(null);
-      setFailure(SOMETHING_WRONG);
+      setSending(false);
+      setFailure(live ? LIVE_FAILED : SOMETHING_WRONG);
       track('enquiry_failed', { site: table.site, reason: 'error' });
     }
   }
@@ -66,8 +91,10 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
   const describedBy = (name: string, hint?: string) => [hint, errors[name] ? `${id}-${name}-error` : null].filter(Boolean).join(' ') || undefined;
 
   return (
-    <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry="">
-      <p className="sim-note" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>
+    <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry={live ? undefined : ''} data-live-enquiry={live ? '' : undefined}>
+      {live
+        ? <p className="sim-note" id={`${id}-sim`}>Draft wording for your approval. We email your message to the service team and send you one email to say we have it. We do not store it on this website.</p>
+        : <p className="sim-note" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>}
       <div className="field">
         <label htmlFor={`${id}-name`}>Your name</label>
         <input id={`${id}-name`} name="name" autoComplete="name" aria-invalid={errors.name ? true : undefined} aria-describedby={describedBy('name')} />
@@ -96,7 +123,7 @@ export default function EnquiryForm({ table, routeOptions }: Props) {
         <label htmlFor={`${id}-hp`}>Leave this empty</label>
         <input id={`${id}-hp`} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
       </div>
-      <button type="submit" className="btn btn--primary">Send enquiry (simulation)</button>
+      <button type="submit" className="btn btn--primary" disabled={sending}>{live ? (sending ? 'Sending…' : 'Send enquiry') : 'Send enquiry (simulation)'}</button>
       <div role="status" aria-live="polite" className="enquiry-result" data-enquiry-result="">{result}</div>
       {failure && <p role="alert" className="field-error" data-enquiry-error="">{failure}</p>}
     </form>
