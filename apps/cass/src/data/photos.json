@@ -2,6 +2,17 @@
  "_how": "One entry per photograph slot. To add an approved photograph: put the file in apps/cass/public/photos/, then set src (for example /photos/baking.jpg), alt (what it shows, for someone who cannot see it), caption, and approvedBy (who at CASS approved it). Until all of those are set the page shows a clearly marked placeholder that describes the photograph to take (the brief field). Keep the brief or delete it once the real photograph is in. showsChildren must stay false: the client does not want children in website photographs, so use empty rooms, equipment, finished work and food only. Keep photographs 4:3. The build checks every one of these rules.",
  "slots": [
   {
+   "id": "hero",
+   "section": "hero",
+   "subject": "The top of the home page",
+   "caption": "Clarkston After School Service",
+   "alt": null,
+   "src": null,
+   "approvedBy": null,
+   "showsChildren": false,
+   "brief": "One wide photograph for the top of the home page: the outdoor space or a room at one of our services, in good light, with nobody in it. Until one is approved the top of the page is deep green with the same words."
+  },
+  {
    "id": "breakfast-1",
    "section": "offer",
    "subject": "Breakfast table, laid and ready",

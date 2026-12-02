@@ -268,9 +268,9 @@
    "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
   "welcome": {
-   "value": "Welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire since 2014. We now run six services covering ten local primary schools, and we've got to know a lot of children and their families along the way. We know family life is busy, and we're here to help where we can.",
+   "value": "Hello and welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire for over a decade, starting all the way back in 2014. Just like your children, we've grown over the years! We now manage six services covering ten local primary schools, and we've had the pleasure of getting to know so many lovely children and their families along the way. We know first-hand how busy family life can be, and that's where we come in, with a professional helping hand.",
    "status": "unverified",
-   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026 (welcome paragraph replaced the same day). Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "team": {
@@ -370,13 +370,6 @@
    "value": "When school finishes we collect the children and bring them to the service. How that works depends on the school, so ask your service.",
    "status": "unverified",
    "source": "CASS builder draft, in the plain voice of the approved home page copy. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
-  }
- },
- "life": {
-  "intro": {
-   "value": "A look at our settings and the things children make, eat and play with. Our photographs show rooms, equipment, food and finished work. They don't show children.",
-   "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
   }
  }
 }

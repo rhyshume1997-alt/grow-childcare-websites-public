@@ -530,3 +530,37 @@ test('holiday club: closed on public holidays and for two weeks over Christmas a
     assert.match(strip(path.join(dist, v, 'our-services.html')), /Closed on public holidays and for two weeks over Christmas and New Year/, `${v} Our services`);
   }
 });
+
+test('Life at CASS: real photographs only, each approved and with no children, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
+  const photos = JSON.parse(read(path.join(app, 'src/data/photos.json')));
+  const real = photos.slots.filter((s) => s.src);
+  for (const s of real) {
+    assert.equal(s.showsChildren, false, `${s.id}: no children`);
+    assert.ok(s.alt && s.caption && s.approvedBy, `${s.id}: alt text, caption and approver`);
+    const file = path.join(app, 'public', s.src.replace(/^\//, ''));
+    assert.ok(fs.existsSync(file), `${s.id}: ${s.src} exists`);
+    const bytes = fs.readFileSync(file);
+    assert.ok(!bytes.includes(Buffer.from('Exif')) && !bytes.includes(Buffer.from('GPS')), `${s.id}: no EXIF or GPS data in the file`);
+    assert.ok(bytes.length < 400_000, `${s.id}: a sensible file size`);
+  }
+  assert.doesNotMatch(read(path.join(app, 'src/data/local-facts.json')), /look at our settings/i);
+  if (fs.existsSync(dist)) for (const v of ['plain', 'designed', 'mix']) {
+    const html = read(path.join(dist, `${v}.html`));
+    assert.doesNotMatch(html, /A look at our settings/i, `${v}: the intro text is gone`);
+    if (real.length) assert.ok(/<section[^>]*id="life-at-cass"[\s\S]*?data-approved="true"/.test(html), `${v}: real photographs show in the gallery`);
+    assert.ok((html.match(/data-photo="life-[a-z]+"[^>]*data-approved="false"/g) || []).length >= 6, `${v}: the photo ideas are kept`);
+  }
+});
+
+test('voice: no stock phrases, no em dashes and at most one exclamation mark on any page (two on the home pages, for the approved welcome) (the comments are the parents\' own words and have none)', { skip: !fs.existsSync(dist) }, () => {
+  const stock = /\b(journey|nurtur\w*|tapestry|foster\w*|vibrant|thriv\w*|empower\w*|cherish\w*|embark\w*|bespoke|holistic)\b/i;
+  for (const f of files(dist, ['.html'])) {
+    const text = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+    const name = path.relative(dist, f);
+    assert.doesNotMatch(text, stock, `${name}: stock phrase`);
+    assert.ok(!text.includes('—'), `${name}: em dash`);
+    // Rhys's approved welcome paragraph on the home pages has two ("welcome ...!" and "we've grown over the years!"), so those three pages may have two.
+    const limit = /^(plain|designed|mix)\.html$/.test(name) ? 2 : 1;
+    assert.ok((text.match(/!/g) || []).length <= limit, `${name}: more than ${limit} exclamation mark(s)`);
+  }
+});

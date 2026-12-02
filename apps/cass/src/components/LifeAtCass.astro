@@ -1,15 +1,17 @@
 ---
-// Life at CASS: a permanent editorial section of general experiences (not a weekly programme). No children appear in any photograph:
-// rooms, equipment, finished work and food only. Slots are in src/data/photos.json. Until a photograph is approved a clearly marked
-// placeholder shows.
-import CassFact from './CassFact.astro';
+// Life at CASS: the gallery. A permanent section of general experiences (not a weekly programme). No children appear in any photograph:
+// rooms, equipment, finished work and food only. Slots are in src/data/photos.json. Real photographs come from the current CASS website, and only
+// ones with no children in them; every other slot keeps its photo idea and shows a clearly marked placeholder until one is approved.
 import Photo from './Photo.astro';
-const slots = ['life-arts', 'life-steam', 'life-messy', 'life-loose', 'life-baking', 'life-outdoor', 'life-breakfast', 'life-snacks', 'life-settings'];
+import photos from '../data/photos.json';
+const ids = ['life-arts', 'life-steam', 'life-messy', 'life-loose', 'life-baking', 'life-outdoor', 'life-breakfast', 'life-snacks', 'life-settings'];
+const has = (id: string) => Boolean((photos as { slots: { id: string; src: string | null }[] }).slots.find((s) => s.id === id)?.src);
+// Real photographs first, then the photo ideas that are still waiting for one.
+const slots = [...ids.filter(has), ...ids.filter((id) => !has(id))];
 ---
 <section class="band band--paper life" id="life-at-cass" aria-labelledby="life-h">
   <div class="wrap">
     <h2 id="life-h">Life at CASS</h2>
-    <p class="section-intro"><CassFact path="local.life.intro" variant="inline" /></p>
     <ul class="life-grid" role="list">
       {slots.map((s) => <li><Photo slot={s} /></li>)}
     </ul>
