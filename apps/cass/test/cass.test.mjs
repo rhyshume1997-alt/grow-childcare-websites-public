@@ -188,9 +188,9 @@ const pricing = JSON.parse(read(path.join(app, 'src/data/pricing.json')));
 const SIX = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
 
 test('client information: opening times, capacities and per service options are recorded exactly and all unconfirmed', () => {
-  assert.equal(local.hours.breakfast.value, '7:30am until 9am');
+  assert.equal(local.hours.breakfast.value, '7.30am until 9am');
   assert.equal(local.hours.after_school.value, 'from school closure until 6pm');
-  assert.equal(local.hours.holiday_full.value, '7:45am until 6pm');
+  assert.equal(local.hours.holiday_full.value, '7.45am until 6pm');
   assert.equal(local.hours.holiday_short.value, '10am until 3pm');
   const caps = Object.fromEntries(SIX.map((id) => [id, local.svc[id].capacity.value]));
   assert.deepEqual(caps, { riverside: '33', carlibar: '60', netherlee: '60', 'st-clares-and-calderwood-lodge': '100', eaglesham: '60', giffnock: '64' });
@@ -226,8 +226,8 @@ test('built home page: no option is implied at every location, and the new secti
   const html = read(path.join(dist, 'designed.html'));
   const carlibar = html.match(/<details class="service" data-service="carlibar"[\s\S]*?<\/details>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.match(carlibar, /Breakfast club: not available at this service/);
-  assert.doesNotMatch(carlibar, /7:30am/);
-  for (const id of ['school-day', 'school-collection', 'offer', 'our-story', 'life-at-cass', 'parents', 'care-inspectorate', 'grow-family', 'enquire']) assert.match(html, new RegExp(`id="${id}"`), `home has #${id}`);
+  assert.doesNotMatch(carlibar, /7[.:]30am/);
+  for (const id of ['about', 'what-we-do', 'services', 'team', 'parents-say', 'life-at-cass', 'faq', 'care-inspectorate', 'grow-family', 'enquire']) assert.match(html, new RegExp(`id="${id}"`), `home has #${id}`);
   assert.match(html, /to be verified/);
 });
 
@@ -393,7 +393,7 @@ test('Meet your team: one section on each home page with one photograph placehol
     const html = read(path.join(dist, `${v}.html`));
     assert.equal((html.match(/id="team"/g) || []).length, 1, `${v}: exactly one Meet your team section`);
     const team = sectionOf(html, 'team');
-    assert.match(team, /<h2[^>]*>Meet your team<\/h2>/);
+    assert.match(team, /<h2[^>]*>[\s\S]*Meet the people behind CASS[\s\S]*<\/h2>/);
     assert.equal((team.match(/data-photo="team-photo"/g) || []).length, 1, `${v}: one team photograph slot`);
     assert.doesNotMatch(team, /<img\b|<li\b|<canvas\b|<svg\b/, `${v}: no image, no per-person cards in the section`);
     const text = pageText(path.join(dist, `${v}.html`));
@@ -451,16 +451,11 @@ test('parent comments are anonymous: the data holds only text and an approver, a
   }
 });
 
-test('policies: headline points only, a short list of topics, no handbook text', { skip: !fs.existsSync(dist) }, () => {
-  for (const v of HOMES) {
+test('policies: the policies section is gone from every version, and so are the old journey, offer and story sections', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    const sec = sectionOf(html, 'policies');
-    const items = [...sec.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
-    assert.ok(items.length >= 6 && items.length <= 12, `${v}: a short list of policy topics`);
-    for (const it of items) { assert.ok(it.split(/\s+/).length <= 6, `${v}: "${it}" is a headline, not a paragraph`); assert.doesNotMatch(it, /[.!?]$/, `${v}: "${it}" is not a sentence`); }
-    const text = sec.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-    assert.ok(text.length < 700, `${v}: the policies section stays short (${text.length} characters)`);
-    assert.match(text, /Family Handbook/);
+    for (const id of ['policies', 'school-day', 'offer', 'our-story', 'parents']) assert.doesNotMatch(html, new RegExp(`id="${id}"`), `${v}: no #${id}`);
+    assert.doesNotMatch(html, /Our policies in brief|Family Handbook, which we give out/);
   }
 });
 

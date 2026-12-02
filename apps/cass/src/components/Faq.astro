@@ -1,0 +1,41 @@
+---
+// Questions parents ask. One flat list of questions and answers, the same in all three versions, nothing to open. Answers come from the register and
+// from src/data/local-facts.json. Where CASS has not told us something, the answer says so and carries the usual mark. Nothing is invented.
+import CassFact from './CassFact.astro';
+import { walkingBusServices, andList } from '../lib/cass';
+import { vlink } from '../lib/versions';
+const L = (p: string) => vlink(Astro.locals.version, p);
+const walking = andList(walkingBusServices().map((w) => w.name));
+---
+<section class="band faq-band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap info-grid">
+    <div class="qa">
+      <h2 id="faq-h">Questions parents ask</h2>
+      <h3>What do you offer?</h3>
+      <p>We run <CassFact path="cass.directory.svc.offerings" variant="inline" /> for <CassFact path="cass.directory.svc.age_group" variant="inline" />. Not every service runs all three. <a class="in-text" href="#services">Each service</a> lists what it offers.</p>
+      <h3>How do children get to and from school?</h3>
+      <p><CassFact path="local.journey.to_school" variant="inline" /> <CassFact path="local.journey.from_school" variant="inline" /> A walking bus runs from {walking} <CassFact path="local.school_run.walking_bus" flagOnly />.</p>
+      <h3>What are your hours?</h3>
+      <p>Breakfast club is <CassFact path="local.hours.breakfast" variant="inline" />. After school care is <CassFact path="local.hours.after_school" variant="inline" />. Holiday club is <CassFact path="local.hours.holiday_full" variant="inline" />, with a shorter session from <CassFact path="local.hours.holiday_short" variant="inline" />. We are open <CassFact path="cass.directory.svc.days" variant="inline" /> and closed at weekends.</p>
+      <h3>What do the children eat?</h3>
+      <p>Breakfast club serves <CassFact path="cass.directory.svc.breakfast_description" variant="inline" />. After school care gives children a drink and a snack. <CassFact path="local.faq.snacks" placeholder="Menus and allergy arrangements are to be supplied by CASS." /></p>
+      <h3>Do you open in the school holidays?</h3>
+      <p>Yes. Holiday club runs from our Riverside base. <CassFact path="local.holiday.closures" variant="inline" /> <CassFact path="local.school_run.holiday_lunch" variant="inline" /> <CassFact path="cass.directory.hc.flexible_booking" variant="inline" /> There is more on the <a class="in-text" href={L('/holiday-club')}>holiday club page</a>.</p>
+      <h3>How do I book a place?</h3>
+      <p><CassFact path="cass.directory.svc.no_registration_fees" variant="inline" /> <CassFact path="local.faq.registration_how" placeholder="How to register is to be supplied by CASS." /> Use the form at the bottom of this page, or call your service.</p>
+      <h3>Can my child come from another school?</h3>
+      <p>Each service lists the schools it covers. <CassFact path="local.svc.eaglesham.schoolrun" variant="inline" /> If your child's school is not on a list, ask your nearest service.</p>
+      <h3>What does it cost?</h3>
+      <p><CassFact path="cass.directory.svc.payment_terms" variant="inline" /> <CassFact path="cass.directory.svc.vouchers" variant="inline" /> The fees are on the <a class="in-text" href={L('/prices')}>prices page</a>.</p>
+    </div>
+    <aside class="info-aside" aria-labelledby="more-h">
+      <h2 id="more-h" class="aside-h">More information</h2>
+      <ul class="info-list">
+        <li><a href={L('/prices')}>Prices and payment<small>Fees, how to pay and childcare vouchers.</small></a></li>
+        <li><a href={L('/holiday-club')}>Holiday club<small>Hours, closures and how to book.</small></a></li>
+        <li><a href={L('/our-services')}>Our services<small>Every service on its own page.</small></a></li>
+      </ul>
+      <p class="hint spaced"><CassFact path="cass.directory.svc.family_handbook" /></p>
+    </aside>
+  </div>
+</section>

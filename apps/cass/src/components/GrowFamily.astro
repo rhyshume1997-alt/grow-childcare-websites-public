@@ -1,13 +1,13 @@
 ---
-// Part of the Grow family: connects CASS with Grow Childcare and Wedding Crèche Scotland. The addresses are the protected preview
+// Part of the Grow Childcare family: connects CASS with Grow Childcare and Wedding Crèche Scotland. The addresses are the protected preview
 // addresses until verified domains exist. They live in src/data/family.json, so changing one is one edit. A null address shows no link.
 import CassFact from './CassFact.astro';
 import family from '../data/family.json';
 ---
 <section class="band band--fern family" id="grow-family" aria-labelledby="family-h">
   <div class="wrap">
-    <h2 id="family-h">Part of the Grow family</h2>
-    <p class="section-intro"><CassFact path="local.family.intro" variant="inline" /></p>
+    <h2 id="family-h"><CassFact path="local.family.title" variant="inline" quiet /></h2>
+    <p class="section-intro"><CassFact path="local.family.intro" variant="inline" quiet /></p>
     <ul class="family-list" role="list">
       {family.sites.map((s) => (
         <li>

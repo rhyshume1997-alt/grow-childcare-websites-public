@@ -1,53 +1,24 @@
 {
- "journey": {
-  "lead": {
-   "value": "The school day is the hardest part of the day to cover. We take care of the journey as well as the childcare: breakfast before school, the school run, and care after school until 6pm.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
-  },
-  "dropoff": {
-   "value": "You bring your child to their service.",
-   "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
-  },
-  "to_school": {
-   "value": "At the services with a walking bus, children are walked to school from the service.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
-  },
-  "from_school": {
-   "value": "At the end of the school day, children are collected from school and taken to their service. How this works depends on the service.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
-  },
-  "note": {
-   "value": "These steps describe the usual day. School run arrangements differ between services and schools. Each service lists its own under Services we cover.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's handbook topics. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
-  }
- },
- "life": {
-  "intro": {
-   "value": "A look at our settings and the things children make, eat and play with. Our photographs show rooms, equipment, food and finished work. They don't show children.",
-   "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
-  }
- },
  "family": {
-  "intro": {
-   "value": "Clarkston After School Service is part of the Grow family, alongside Grow Childcare and Wedding Crèche Scotland.",
+  "title": {
+   "value": "Part of the Grow Childcare family",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "intro": {
+   "value": "We're part of Grow Childcare, which also runs Wedding Crèche Scotland, looking after children at weddings and events.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
   "grow": {
-   "value": "The parent brand that connects our family of childcare services.",
+   "value": "The childcare company we are part of.",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
   "wedding": {
    "value": "Childcare at weddings and events.",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "faq": {
@@ -76,7 +47,7 @@
  },
  "hours": {
   "breakfast": {
-   "value": "7:30am until 9am",
+   "value": "7.30am until 9am",
    "status": "unverified",
    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
   },
@@ -86,7 +57,7 @@
    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
   },
   "holiday_full": {
-   "value": "7:45am until 6pm",
+   "value": "7.45am until 6pm",
    "status": "unverified",
    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
   },
@@ -279,75 +250,39 @@
    "status": "unverified",
    "source": "Client supplied (family handbook), 30 Nov 2026. To be checked against official records before publication."
   },
-  "settling": {
-   "value": "New children can come to settling in sessions before they start, so they get to know the service and the people there.",
+  "company": {
+   "value": "Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.",
    "status": "unverified",
-   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
-  },
-  "participation": {
-   "value": "Children take part in choosing and shaping what they do, so the days are theirs as much as ours.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
-  },
-  "outdoor": {
-   "value": "Outdoor play is part of the day, in the open air as well as indoors.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
-  },
-  "partnership": {
-   "value": "We work in partnership with families, and keep talking with you about how your child is getting on.",
-   "status": "unverified",
-   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
+   "source": "Client email, 30 Nov 2026. To be checked against Companies House before publication."
   },
   "ci_intro": {
    "value": "Our services are registered with the Care Inspectorate, which inspects them. We don't use review widgets or star ratings. The inspection reports are the public record of the quality of our care, and you can read them on the Care Inspectorate website.",
    "status": "unverified",
    "source": "Client request for a Care Inspectorate section. Registration must be checked against the official register before publication."
-  },
-  "company": {
-   "value": "Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.",
-   "status": "unverified",
-   "source": "Client email, 30 Nov 2026. To be checked against Companies House before publication."
   }
  },
  "home": {
-  "lede": {
-   "value": "We help families manage the school day: breakfast club before school, collection from school, and care after school until 6pm.",
+  "hero_line": {
+   "value": "Out of school care for families across East Renfrewshire",
    "status": "unverified",
-   "source": "CASS builder draft from the client's list of topics. Needs CASS to approve the wording before publishing."
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "welcome": {
+   "value": "Welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire since 2014. We now run six services covering ten local primary schools, and we've got to know a lot of children and their families along the way. We know family life is busy, and we're here to help where we can.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "team": {
-  "line": {
-   "value": "Each of our services has its own friendly team. They are looking forward to meeting you and your child.",
+  "title": {
+   "value": "Meet the people behind CASS",
    "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
-  }
- },
- "policies": {
-  "intro": {
-   "value": "These are the policies we keep, in a few words each. The full policies are in the Family Handbook, which we give out on request.",
-   "status": "unverified",
-   "source": "CASS builder draft. Needs CASS to approve the wording before publishing (see FACTS-NEEDED.md)"
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   },
-  "topics": {
-   "value": [
-    "Child protection",
-    "Complaints",
-    "Behaviour",
-    "Medication",
-    "Accidents and incidents",
-    "Sickness and infection control",
-    "Sun protection",
-    "Wet weather and winter clothing"
-   ],
+  "body": {
+   "value": "When you leave your child with someone else, you want to know who they are. Our team is a big part of what makes CASS work, and we enjoy getting to know the families as much as the children. Every member of the team has an enhanced PVG check and is registered with the SSSC. All six services are registered with the Care Inspectorate. We're a secular and inclusive service, and we want every child to feel welcome.",
    "status": "unverified",
-   "source": "Client supplied (family handbook headings), 1 Dec 2026. The headings only: no policy wording is copied. To be checked by CASS."
-  },
-  "summaries": {
-   "value": null,
-   "status": "missing",
-   "source": null
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
   }
  },
  "testimonials": {
@@ -355,6 +290,93 @@
    "value": null,
    "status": "missing",
    "source": null
+  }
+ },
+ "what": {
+  "title": {
+   "value": "What we do",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "bell_title": {
+   "value": "From the first bell to the last",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "bell": {
+   "value": "Breakfast club opens at 7.30am. Children have time for breakfast and a catch up with friends, and then we take them to school for 9am. When the school day finishes we're there to welcome them back. After school care runs until 6pm, which gives you a bit more room around your working day and gives the children something to look forward to.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "after_title": {
+   "value": "What do we get up to after school?",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "after": {
+   "value": "That depends on what the children fancy that day. After a long day at school, some can't wait to get outside and play. Others head for arts and crafts. Some like to get their homework out of the way first, and we're happy to help with that. We like seeing children come up with their own ideas and choose how to spend their time. It's their afternoon, after all.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "holiday_title": {
+   "value": "A bit more adventure in the school holidays",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "holiday": {
+   "value": "The holidays can be a juggling act for parents, and that's where our holiday club comes in. We take some of the pressure off while the children get plenty of fun. Each week has a theme. We get out and about, sometimes on public transport and sometimes in our own minibus, Cassie. Holiday club runs full days from our Riverside service on Newford Grove in Clarkston. Book as many or as few days as you need. We close on public holidays and for two weeks over Christmas and New Year.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  }
+ },
+ "holiday": {
+  "closures": {
+   "value": "Closed on public holidays and for two weeks over Christmas and New Year.",
+   "status": "unverified",
+   "source": "Client reply (Lesley), 2 Dec 2026"
+  }
+ },
+ "services": {
+  "title": {
+   "value": "Come and meet our team",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "invite": {
+   "value": "We'd like to hear about your family, answer your questions and tell you what your child can get up to with us.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  }
+ },
+ "contact": {
+  "title": {
+   "value": "Get in touch",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  },
+  "body": {
+   "value": "If you have questions about mornings, afternoons or the holidays, send us a message or give us a call and one of the team will have a chat. We look forward to meeting you and your family.",
+   "status": "unverified",
+   "source": "Home page copy approved by Rhys, 2 Dec 2026. Facts in it still need CASS to confirm (see FACTS-NEEDED.md)"
+  }
+ },
+ "journey": {
+  "to_school": {
+   "value": "At breakfast club we take the children to school for 9am. Where a walking bus runs, they walk from the service.",
+   "status": "unverified",
+   "source": "CASS builder draft, in the plain voice of the approved home page copy. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  },
+  "from_school": {
+   "value": "When school finishes we collect the children and bring them to the service. How that works depends on the school, so ask your service.",
+   "status": "unverified",
+   "source": "CASS builder draft, in the plain voice of the approved home page copy. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
+  }
+ },
+ "life": {
+  "intro": {
+   "value": "A look at our settings and the things children make, eat and play with. Our photographs show rooms, equipment, food and finished work. They don't show children.",
+   "status": "unverified",
+   "source": "CASS builder draft. Needs CASS to confirm before publishing (see FACTS-NEEDED.md)"
   }
  }
 }

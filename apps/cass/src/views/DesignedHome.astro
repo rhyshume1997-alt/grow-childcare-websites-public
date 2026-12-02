@@ -1,18 +1,15 @@
 ---
 // Home. Keeps: one h1, SeoHead via Base, every business fact through CassFact (the shared production guard).
-// Order: the service directory first (the job most visitors have), then the school day, what we offer, meet your team (one photograph, no names),
-// our story, what parents say, life at CASS, parent information, our policies in brief, the Care Inspectorate, the Grow family, and the enquiry form.
+// Order, as Lesley asked: about us, what we do, our services, (meet your team), what parents say, Life at CASS, questions, Part of the Grow family, contact us.
 import Base from '../layouts/Base.astro';
 import CassFact from '../components/CassFact.astro';
 import Directory from '../components/Directory.astro';
-import Journey from '../components/Journey.astro';
-import Offer from '../components/Offer.astro';
 import MeetTeam from '../components/MeetTeam.astro';
 import Testimonials from '../components/Testimonials.astro';
-import Policies from '../components/Policies.astro';
 import LifeAtCass from '../components/LifeAtCass.astro';
-import ParentFaq from '../components/ParentFaq.astro';
-import Trust from '../components/Trust.astro';
+import Faq from '../components/Faq.astro';
+import HomeIntro from '../components/HomeIntro.astro';
+import WhatWeDo from '../components/WhatWeDo.astro';
 import CareInspectorate from '../components/CareInspectorate.astro';
 import GrowFamily from '../components/GrowFamily.astro';
 import ContactSection from '../components/ContactSection.astro';
@@ -30,47 +27,30 @@ const L = (p: string) => vlink(Astro.locals.version, p);
   description="Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch."
   jsonLd={[jsonld.webSite(SITE_KEY), org]}
 >
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero-grid">
-      <h1 id="hero-h" class="hero-title">Familiar faces, happy afternoons.</h1>
-      <div class="hero-copy">
-        <p class="lede"><CassFact path="local.home.lede" variant="inline" /> We cover primary schools across <CassFact path="cass.directory.svc.coverage" variant="inline" />.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="#services">Find your local service</a>
-          <a class="btn btn--secondary" href="#school-day">See the school day</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <HomeIntro />
 
-  <section class="band band--paper" id="services" aria-labelledby="services-h">
+  <WhatWeDo />
+
+  <section class="band" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <h2 id="services-h">Services we cover</h2>
-      <p class="section-intro">Choose your service to see the schools it covers, the childcare it offers, its opening times and how to get in touch.</p>
+      <h2 id="services-h">Our services</h2>
+      <p class="section-intro">Six services and holiday club. Each one lists the schools it covers, what it offers, its hours and how to reach it.</p>
       <Directory />
       <p class="hint spaced"><a class="in-text" href={L('/our-services#services')}>See every service in full on one page</a>, with its details already open.</p>
     </div>
   </section>
 
-  <Journey />
-
-  <Offer />
-
   <MeetTeam />
-
-  <Trust />
 
   <Testimonials />
 
   <LifeAtCass />
 
-  <ParentFaq />
-
-  <Policies />
+  <Faq />
 
   <CareInspectorate />
 
-    <GrowFamily />
+  <GrowFamily />
 
   <ContactSection />
 </Base>

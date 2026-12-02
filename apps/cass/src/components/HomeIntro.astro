@@ -1,0 +1,20 @@
+---
+// The top of the home page: the name, one welcoming line, who we are and two buttons. The wording is the home page copy approved by Rhys
+// (src/data/local-facts.json, "home"). The hero shows a real photograph across the full width once one is approved (slot "hero" in
+// src/data/photos.json); until then it is deep green with the same words, so no placeholder box sits at the top of the page.
+import CassFact from './CassFact.astro';
+import photos from '../data/photos.json';
+const hero = (photos as { slots: { id: string; src: string | null; alt: string | null; approvedBy: string | null; showsChildren: boolean }[] }).slots.find((s) => s.id === 'hero');
+const photo = hero && hero.src && hero.alt && hero.approvedBy && hero.showsChildren === false ? hero : null;
+const links: [string, string][] = [['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What parents say'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'Questions'], ['#enquire', 'Get in touch']];
+---
+<section class={`home-intro${photo ? ' home-intro--photo' : ''}`} id="about" aria-labelledby="hero-h">
+  {photo && <img class="hero-img" src={photo.src!} alt={photo.alt!} width="1600" height="700" fetchpriority="high" />}
+  <div class="wrap hero-text">
+    <h1 id="hero-h" class="page-title">Clarkston After School Service</h1>
+    <p class="hero-line"><CassFact path="local.home.hero_line" variant="inline" quiet /></p>
+    <p class="lede"><CassFact path="local.home.welcome" variant="inline" quiet /></p>
+    <p class="hero-actions"><a class="btn btn--primary" href="#services">Find your service</a><a class="btn btn--secondary" href="#enquire">Get in touch</a></p>
+  </div>
+</section>
+<nav class="jump band-jump" aria-label="On this page"><div class="wrap"><p class="jump-label">On this page:</p><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></div></nav>
