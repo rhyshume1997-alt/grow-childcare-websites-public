@@ -1,6 +1,32 @@
 {
- "_how": "Parent comments for the home page, kept anonymous. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\" }. There is no field for a name: every comment is shown as coming from \"A parent\", and the build refuses a comment that has a name, or has no approver. These four are from the old CASS website, approved by CASS by email on 2 Dec 2026. Child initials were replaced with plain words and nothing else was changed.",
+ "_how": "Parent comments for the home page. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\", \"initials\": \"J.M.\", \"service\": \"Carlibar\" }. Only text and approvedBy are required. The comment is shown in the parent's own words, with their initials under it. If initials is null the page shows \"A parent\" (or \"A parent at Carlibar\" when service is set) with a small mark saying the initials are to be confirmed. There is no field for a name, and the build refuses one. The four comments below came from Lesley (sent via Lauren) on 2 Dec 2026; a fifth, about CASS being better than a previous provider, was left out as asked. \"parked\" holds the four earlier comments from the old website: they are not shown, because they use several exclamation marks and the page keeps to one. Move one back into quotes to use it.",
  "quotes": [
+  {
+   "text": "My daughter loves time in cass, the staff are friendly and kind. I am very happy and would recommend to everyone",
+   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+   "initials": null,
+   "service": null
+  },
+  {
+   "text": "CASS at Carlibar has been great for my children. The promotion of spending time outdoors is my favourite thing",
+   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+   "initials": null,
+   "service": "Carlibar"
+  },
+  {
+   "text": "I really like the use of the app and WhatsApp to inform families of activities/snack each week and the photos of the activities. My child enjoys her time in the service and the opportunity to choose to be indoors and out. I feel the service meets the needs of my child",
+   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+   "initials": null,
+   "service": null
+  },
+  {
+   "text": "Our child is enjoying the activities very much. They were not too keen on attending after school at first, while now they ask what activity is going to be on",
+   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+   "initials": null,
+   "service": null
+  }
+ ],
+ "parked": [
   {
    "text": "Our children love coming to CASS, so much so that we can't get them out the door at the end of the day! You guys are the best- thank you!",
    "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"

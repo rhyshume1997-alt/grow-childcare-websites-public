@@ -436,22 +436,6 @@ test('Grow Childcare: every page has one small "Looking for work?" link to Grow,
   }
 });
 
-test('parent comments are anonymous: the data holds only text and an approver, and the pages show "A parent" or a marked gap', { skip: !fs.existsSync(dist) }, () => {
-  const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
-  for (const q of t.quotes) {
-    assert.deepEqual(Object.keys(q).sort(), ['approvedBy', 'text'], 'a comment has no name or any other field');
-    assert.ok(q.approvedBy && q.text.trim());
-    assert.doesNotMatch(q.text, /\b(my (son|daughter)|Mrs?\.?|Ms\.?|Miss|Dr\.?)\s+[A-Z][a-z]+/, 'no names or child details in the text');
-  }
-  for (const v of HOMES) {
-    const html = read(path.join(dist, `${v}.html`));
-    const sec = sectionOf(html, 'parents-say');
-    assert.match(sec, /<h2[^>]*>What parents say<\/h2>/, `${v}: What parents say is there`);
-    if (t.quotes.length) { assert.equal((sec.match(/<figcaption>A parent<\/figcaption>/g) || []).length, t.quotes.length); }
-    else assert.match(sec, /data-testimonials-empty[\s\S]*to be supplied/, `${v}: an empty list shows a marked gap, not invented comments`);
-  }
-});
-
 test('policies: the policies section is gone from every version, and so are the old journey, offer and story sections', { skip: !fs.existsSync(dist) }, () => {
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
@@ -485,19 +469,26 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
 
-test('parent comments: the four approved comments are in, anonymous, with no initials, dates or ratings', () => {
+test('parent comments: the four new comments are in word for word, with initials (or "A parent" and a mark until they arrive), no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
   assert.equal(t.quotes.length, 4);
   for (const q of t.quotes) {
-    assert.deepEqual(Object.keys(q).sort(), ['approvedBy', 'text']);
-    assert.ok(q.approvedBy.length > 5);
-    assert.doesNotMatch(q.text, /\b[A-Z]\s*&\s*[A-Z]\b|^[A-Z]\s[a-z]|\b\d{4}\b|[★⭐]|out of 5/, 'no child initials, year or rating');
+    assert.ok(Object.keys(q).every((k) => ['text', 'approvedBy', 'initials', 'service'].includes(k)), 'no name or other field');
     assert.match(q.approvedBy, /^[A-Z][a-z]+ \(CASS\), by email, \d{1,2} [A-Z][a-z]+ \d{4}$/, 'the approver is a first name only, with how and when, so no surname is in the public repository');
+    if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/);
+    assert.doesNotMatch(q.text, /[★⭐]|out of 5/);
   }
+  assert.ok(t.quotes[0].text.startsWith('My daughter loves time in cass'), 'the parents\' own words are kept as sent, including the lower case cass');
+  assert.ok(t.quotes.some((q) => /activities\/snack/.test(q.text)), 'and the slash');
+  assert.ok(!JSON.stringify(t.quotes).match(/better than|previous provider|previous nursery/i), 'the comparison with a previous provider is not used');
+  assert.ok(!JSON.stringify(t).match(/better than (our )?(previous|old|last)/i), 'nor anywhere else in the data');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    assert.equal((html.match(/<figcaption>A parent<\/figcaption>/g) || []).length, 4, `${v}: four anonymous comments`);
+    const caps = [...html.matchAll(/<figcaption>([^<]*)/g)].map((m) => m[1].trim()).filter((c) => /^A parent|^[A-Z]\.?[A-Z]?\.?$/.test(c));
+    assert.equal(caps.length, 4, `${v}: four comment captions`);
+    assert.ok(caps.includes('A parent at Carlibar'), `${v}: the Carlibar comment says so`);
     assert.doesNotMatch(html, /data-testimonials-empty/);
+    assert.ok(!html.includes('Thank you CASS, you guys are fantastic'), `${v}: the parked comments are not shown`);
   }
 });
 
