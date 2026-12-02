@@ -170,3 +170,17 @@ body.s-plain .home-intro--photo, body.s-plain .home-intro--photo .page-title, bo
 .school-list { list-style: disc; margin: var(--sp-2, 1rem) 0; padding-left: 1.4rem; columns: 1; }
 .school-list li { padding: 0.15rem 0; }
 @media (min-width: 40rem) { .school-list { columns: 2; column-gap: var(--sp-4, 2rem); } }
+
+/* 10. Real photographs: a Polaroid-style frame, the same on all three versions with each version's own colours. The picture is shown whole, as it was
+   taken (nothing is cropped). White border, thicker at the bottom where the caption sits, a soft shadow, and a very small tilt on desktop only. */
+.photo[data-approved="true"] { background: var(--card-bg); padding: 0.65rem 0.65rem 0; border-radius: 3px; box-shadow: 0 8px 20px rgb(0 0 0 / 0.13), 0 1px 3px rgb(0 0 0 / 0.08); }
+.photo[data-approved="true"] .photo-frame { border: 0; padding: 0; border-radius: 0; background: none; }
+.photo[data-approved="true"] .photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+.photo[data-approved="true"] figcaption { margin: 0; padding: 0.8rem 0.25rem 1.15rem; text-align: center; color: var(--ink, #1f2d27); font-size: 1rem; line-height: 1.35; }
+.life-grid { align-items: start; gap: var(--sp-4, 2rem) var(--sp-3, 1.5rem); }
+@media (min-width: 64rem) {
+  .life-grid > li:nth-child(3n+1) .photo[data-approved="true"], .photo-row > li:nth-child(3n+1) .photo[data-approved="true"] { transform: rotate(-1deg); }
+  .life-grid > li:nth-child(3n+2) .photo[data-approved="true"], .photo-row > li:nth-child(3n+2) .photo[data-approved="true"] { transform: rotate(0.8deg); }
+  .life-grid > li:nth-child(3n) .photo[data-approved="true"], .photo-row > li:nth-child(3n) .photo[data-approved="true"] { transform: rotate(-0.6deg); }
+}
+.photo-row { list-style: none; margin: var(--sp-3, 1.5rem) 0 0; padding: 0; display: grid; gap: var(--sp-4, 2rem) var(--sp-3, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); align-items: start; }

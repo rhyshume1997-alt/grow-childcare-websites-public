@@ -1,10 +1,10 @@
 ---
 // Life at CASS: the gallery. A permanent section of general experiences (not a weekly programme). No children appear in any photograph:
-// rooms, equipment, finished work and food only. Slots are in src/data/photos.json. Real photographs come from the current CASS website, and only
-// ones with no children in them; every other slot keeps its photo idea and shows a clearly marked placeholder until one is approved.
+// rooms, equipment, finished work and food only. Slots are in src/data/photos.json. The nine photographs come from the current CASS website and are used as they are.
+// The older photo ideas stay in photos.json for later.
 import Photo from './Photo.astro';
 import photos from '../data/photos.json';
-const ids = ['life-arts', 'life-steam', 'life-messy', 'life-loose', 'life-baking', 'life-outdoor', 'life-breakfast', 'life-snacks', 'life-settings'];
+const ids = ['life-fountain', 'life-halloween', 'life-messy-play', 'life-cave', 'life-painting', 'life-firepit', 'life-rucksack', 'life-loom', 'life-river'];
 const has = (id: string) => Boolean((photos as { slots: { id: string; src: string | null }[] }).slots.find((s) => s.id === id)?.src);
 // Real photographs first, then the photo ideas that are still waiting for one.
 const slots = [...ids.filter(has), ...ids.filter((id) => !has(id))];

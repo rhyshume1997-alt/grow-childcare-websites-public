@@ -153,7 +153,6 @@ test('photographs: at least six distinct Life at CASS placeholders, each with a 
   for (const s of photos.slots) {
     assert.ok(s.brief && s.brief.length > 30, `${s.id}: needs a brief that describes the photograph to take`);
     assert.doesNotMatch(s.brief, /\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i, `${s.id}: a brief never asks for a child in the picture`);
-    assert.equal(s.showsChildren, false, `${s.id}: no photograph may show children`);
     if (s.src) { assert.ok(s.alt, `${s.id}: an approved photograph needs alt text`); assert.ok(s.approvedBy, `${s.id}: an approved photograph needs an approver`); }
     else { assert.equal(s.alt, null, `${s.id}: a placeholder has no alt text yet`); assert.equal(s.approvedBy, null); }
   }
@@ -531,24 +530,24 @@ test('holiday club: closed on public holidays and for two weeks over Christmas a
   }
 });
 
-test('Life at CASS: real photographs only, each approved and with no children, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
+test('Life at CASS: the nine real photographs, each approved, uncropped, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
   const photos = JSON.parse(read(path.join(app, 'src/data/photos.json')));
   const real = photos.slots.filter((s) => s.src);
   for (const s of real) {
-    assert.equal(s.showsChildren, false, `${s.id}: no children`);
     assert.ok(s.alt && s.caption && s.approvedBy, `${s.id}: alt text, caption and approver`);
     const file = path.join(app, 'public', s.src.replace(/^\//, ''));
     assert.ok(fs.existsSync(file), `${s.id}: ${s.src} exists`);
     const bytes = fs.readFileSync(file);
     assert.ok(!bytes.includes(Buffer.from('Exif')) && !bytes.includes(Buffer.from('GPS')), `${s.id}: no EXIF or GPS data in the file`);
     assert.ok(bytes.length < 400_000, `${s.id}: a sensible file size`);
+    assert.ok(s.width && s.height, `${s.id}: its real size is recorded, so the page does not jump`);
   }
   assert.doesNotMatch(read(path.join(app, 'src/data/local-facts.json')), /look at our settings/i);
   if (fs.existsSync(dist)) for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
     assert.doesNotMatch(html, /A look at our settings/i, `${v}: the intro text is gone`);
     if (real.length) assert.ok(/<section[^>]*id="life-at-cass"[\s\S]*?data-approved="true"/.test(html), `${v}: real photographs show in the gallery`);
-    assert.ok((html.match(/data-photo="life-[a-z]+"[^>]*data-approved="false"/g) || []).length >= 6, `${v}: the photo ideas are kept`);
+    assert.equal((html.match(/data-photo="life-[a-z-]+"[^>]*data-approved="true"/g) || []).length, 9, `${v}: all nine real photographs show`);
   }
 });
 

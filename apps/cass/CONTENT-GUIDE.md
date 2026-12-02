@@ -99,7 +99,7 @@ The four comments from the old website are kept under `parked` and are not shown
 
 ## The photographs
 
-`photos.json` has the slots. A photograph is only used if every field is filled in (`src`, `alt`, `caption`, `approvedBy`) and it shows no children. Until then the frame is a clearly marked placeholder that keeps its photo idea. **No photographs are committed in the public repository yet.** They are held back until Rhys says they can go in. To add one: put the file in `apps/cass/public/photos/` (strip the camera data, keep it under about 300 KB), then fill in its slot. The `hero` slot is the wide photograph at the top of the home page: until it is filled the top of the page is deep green with the same words.
+`photos.json` has the slots. A photograph shows only when every field is filled in (`src`, `alt`, `caption`, `approvedBy`); until then the frame is a marked placeholder that keeps its photo idea. Nine real photographs from the current CASS website are in `apps/cass/public/photos/` and shown in Life at CASS, whole (never cropped), in a Polaroid-style frame: a white border, thicker at the bottom where the caption sits, a soft shadow, and a very small tilt on desktop only (none on phones). Three of them also appear on the holiday club page. Several show children: Rhys and Lesley have approved them. To add one: put the file in `apps/cass/public/photos/` (strip the camera data, about 1000 px on the long side, under about 300 KB), then add a slot with its real `width` and `height`. Photographs load lazily, so the top of each page is not held up. The `hero` slot is the wide photograph at the top of the home page: until it is filled the top of the page is deep green with the same words.
 
 ## Care Inspectorate
 
