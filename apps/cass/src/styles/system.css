@@ -105,6 +105,24 @@ html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); fo
 .team-grid .team-photo { margin-top: 0; max-width: none; }
 .team-text p { max-width: 36rem; }
 
+
+/* 7. Our services: one card per service (same in all three versions), and a row of links to jump to yours. */
+.service-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; margin: var(--sp-2, 1rem) 0 var(--sp-3, 1.5rem); }
+.service-links .jump-label { margin: 0; font-weight: 700; }
+.service-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.service-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; border: var(--bw) solid var(--card-line); border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--card-bg); }
+.service-links a:hover { background: var(--card-tint); }
+.svc-list { display: grid; gap: var(--sp-3, 1.5rem); }
+.svc-list > .svc { margin: 0; padding: var(--pad) var(--pad) calc(var(--pad) + 0.25rem); border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); scroll-margin-top: 1rem; }
+.svc-list > .svc:first-child { padding-top: var(--pad); }
+.svc-list > .svc h3 { margin-top: 0; font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); }
+.svc-lead { max-width: 40rem; }
+.svc .meta { margin-top: var(--sp-2, 1rem); }
+.svc .meta > div:first-child { border-top: var(--bw) solid var(--card-line); padding-top: 0.7rem; }
+.svc .enquire-pair { margin: var(--sp-3, 1.5rem) 0 0; }
+.svc-ci dd { overflow-wrap: anywhere; }
+@media (min-width: 64rem) { .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .svc-list > .svc--holiday { grid-column: 1 / -1; } }
+
 /* 5. Show details / Hide details: a small button, pressed like every other button */
 .s-toggle { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--accent); border-radius: var(--r); background: transparent; color: var(--accent); font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
 summary { -webkit-tap-highlight-color: transparent; }

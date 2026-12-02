@@ -1,47 +1,59 @@
 {
- "_how": "One row per Care Inspectorate inspection report. To add a link: set reportUrl to the service's page on the Care Inspectorate website (careinspectorate.scot, careinspectorate.com or careinspectorate.gov.scot), then set checkedBy (who confirmed it is the right service) and checkedOn (a date). Set status to \"verified\" only when CASS has confirmed it. Until then the link shows with an unconfirmed mark. A row with no address shows a clearly marked gap and no link. Never copy a rating or a quotation: link to the page only.",
+ "_how": "One row per Care Inspectorate inspection report. To add a link: set reportUrl to the service's page on the Care Inspectorate website (careinspectorate.scot, careinspectorate.com or careinspectorate.gov.scot), then set checkedBy (who confirmed it is the right service) and checkedOn (a date). Set status to \"verified\" only when CASS has confirmed it. Until then the link shows with an unconfirmed mark. A row with no address shows a clearly marked gap and no link. Never copy a rating or a quotation: link to the page only. registrationNumber is the Care Inspectorate registration number shown on each service. These six come from the current CASS website (clarkstonafterschool.com, read on 2 Dec 2026), so they stay marked unconfirmed until CASS checks them against the Care Inspectorate register.",
  "services": [
   {
    "id": "riverside",
    "reportUrl": null,
    "checkedBy": null,
    "checkedOn": null,
-   "status": null
+   "status": null,
+   "registrationNumber": "CS2014324238",
+   "registrationStatus": "unverified"
   },
   {
    "id": "carlibar",
    "reportUrl": null,
    "checkedBy": null,
    "checkedOn": null,
-   "status": null
+   "status": null,
+   "registrationNumber": "CS2025000341",
+   "registrationStatus": "unverified"
   },
   {
    "id": "netherlee",
    "reportUrl": null,
    "checkedBy": null,
    "checkedOn": null,
-   "status": null
+   "status": null,
+   "registrationNumber": "CS2017360298",
+   "registrationStatus": "unverified"
   },
   {
    "id": "st-clares-and-calderwood-lodge",
    "reportUrl": "https://www.careinspectorate.scot/find-care/search-for-care/care-services/CS2017354277/clarkston-after-school-service-st-clares",
    "checkedBy": "Technical lead, from the public Care Inspectorate search. CASS to confirm.",
    "checkedOn": "2026-11-30",
-   "status": "unverified"
+   "status": "unverified",
+   "registrationNumber": "CS2017354277",
+   "registrationStatus": "unverified"
   },
   {
    "id": "eaglesham",
    "reportUrl": null,
    "checkedBy": null,
    "checkedOn": null,
-   "status": null
+   "status": null,
+   "registrationNumber": "CS2021000125",
+   "registrationStatus": "unverified"
   },
   {
    "id": "giffnock",
    "reportUrl": null,
    "checkedBy": null,
    "checkedOn": null,
-   "status": null
+   "status": null,
+   "registrationNumber": "CS2023000408",
+   "registrationStatus": "unverified"
   }
  ]
 }

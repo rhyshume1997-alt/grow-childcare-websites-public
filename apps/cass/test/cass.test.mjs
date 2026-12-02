@@ -103,10 +103,10 @@ test('versions: the switcher is preview only (off when SITE_ENV is production) a
   assert.deepEqual(users, ['src/layouts/Base.astro', 'src/layouts/Simple.astro'], 'the bar is included from the two layouts only');
 });
 
-test('built pages: nothing from the held back list, no prices, no registration numbers, no ratings, stars or review widgets (anonymous parent comments are allowed)', { skip: !fs.existsSync(dist) }, () => {
+test('built pages: nothing from the held back list, no prices, no ratings, stars or review widgets (anonymous parent comments are allowed)', { skip: !fs.existsSync(dist) }, () => {
   for (const f of files(dist, ['.html'])) {
     const t = read(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
-    for (const banned of [/CS20\d{8}/, /£/, /Edenred|Sodexo/i, /★|⭐|\bout of 5\b|\b\d(\.\d)? stars?\b/i, /google reviews?|trustpilot/i]) assert.ok(!banned.test(t), `${path.basename(f)} renders ${banned}`);
+    for (const banned of [/£/, /Edenred|Sodexo/i, /★|⭐|\bout of 5\b|\b\d(\.\d)? stars?\b/i, /google reviews?|trustpilot/i]) assert.ok(!banned.test(t), `${path.basename(f)} renders ${banned}`);
   }
 });
 
@@ -202,13 +202,15 @@ test('client information: opening times, capacities and per service options are 
   for (const k of Object.keys(local.hours)) assert.equal(local.hours[k].status, 'unverified');
 });
 
-test('inspections: six rows, no link until it is on a Care Inspectorate domain with a checker and date, never a number or a rating', () => {
+test('inspections: six rows with their registration numbers, no link until it is on a Care Inspectorate domain with a checker and date, never a rating', () => {
   assert.deepEqual(inspections.services.map((x) => x.id), SIX);
   for (const x of inspections.services) {
     if (x.reportUrl) { assert.match(x.reportUrl, /^https:\/\/(www\.)?careinspectorate\.(com|scot|gov\.scot)\//); assert.ok(x.checkedBy && x.checkedOn); assert.ok(['verified', 'unverified'].includes(x.status), `${x.id}: a link needs a status`); }
     else { assert.equal(x.checkedBy, null); assert.equal(x.checkedOn, null); }
   }
-  assert.doesNotMatch(JSON.stringify(inspections.services.map(({ reportUrl, ...rest }) => rest)), /CS20\d{8}|grade|rating|stars?\b/i, 'a registration number may only appear inside a verified report address, never as text');
+  assert.doesNotMatch(JSON.stringify(inspections.services.map(({ reportUrl, registrationNumber, ...rest }) => rest)), /grade|rating|stars?\b/i, 'no grade, rating or stars');
+  assert.deepEqual(Object.fromEntries(inspections.services.map((x) => [x.id, x.registrationNumber])), { riverside: 'CS2014324238', carlibar: 'CS2025000341', netherlee: 'CS2017360298', 'st-clares-and-calderwood-lodge': 'CS2017354277', eaglesham: 'CS2021000125', giffnock: 'CS2023000408' }, 'the six registration numbers shown on the current CASS website');
+  for (const x of inspections.services) assert.notEqual(x.registrationStatus, 'verified', `${x.id}: the number stays unconfirmed until CASS checks it against the Care Inspectorate register`);
   const linked = inspections.services.filter((x) => x.reportUrl).map((x) => x.id);
   assert.deepEqual(linked, ['st-clares-and-calderwood-lodge'], 'only the address found on the public Care Inspectorate search is linked; the rest wait for confirmed addresses');
 });
@@ -224,11 +226,10 @@ test('pricing: editable fields with effective dates, no amounts committed, rows 
 
 test('built home page: no option is implied at every location, and the new sections are present', { skip: !fs.existsSync(dist) }, () => {
   const html = read(path.join(dist, 'designed.html'));
-  const carlibar = html.match(/<details class="service" data-service="carlibar"[\s\S]*?<\/details>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(carlibar, /Breakfast club: not available at this service/);
-  assert.doesNotMatch(carlibar, /7[.:]30am/);
-  for (const id of ['about', 'what-we-do', 'services', 'team', 'parents-say', 'life-at-cass', 'faq', 'care-inspectorate', 'grow-family', 'enquire']) assert.match(html, new RegExp(`id="${id}"`), `home has #${id}`);
-  assert.match(html, /to be verified/);
+  const carlibar = html.match(/<article class="svc" id="carlibar"[\s\S]*?<\/article>/)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.doesNotMatch(carlibar, /Breakfast club/, 'Carlibar is after school care only');
+  assert.match(carlibar, /CS2025000341/);
+  for (const id of ['about', 'what-we-do', 'services', 'team', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']) assert.match(html, new RegExp(`id="${id}"`), `home has #${id}`);
 });
 
 test('built pages: hover text, labels, data attributes and comments are client safe (no file names, owner, brief, builder, source pack, conflict ids, live site)', { skip: !fs.existsSync(dist) }, () => {

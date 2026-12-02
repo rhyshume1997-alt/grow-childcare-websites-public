@@ -3,14 +3,13 @@
 // our services, meet your team, what parents say, Life at CASS, questions, Part of the Grow family, contact us. Nothing is collapsed and nothing moves.
 // Same fact paths as the designed version, so the facts stay in one place.
 import Simple from '../layouts/Simple.astro';
-import ServiceList from '../components/simple/ServiceList.astro';
+import ServiceSections from '../components/ServiceSections.astro';
 import MeetTeam from '../components/MeetTeam.astro';
 import Testimonials from '../components/Testimonials.astro';
 import LifeAtCass from '../components/LifeAtCass.astro';
 import Faq from '../components/Faq.astro';
 import HomeIntro from '../components/HomeIntro.astro';
 import WhatWeDo from '../components/WhatWeDo.astro';
-import CareInspectorate from '../components/CareInspectorate.astro';
 import GrowFamily from '../components/GrowFamily.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { jsonld } from '@grow/seo';
@@ -31,8 +30,8 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
   <section class="band" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <h2 id="services-h">Our services</h2>
-      <p class="section-intro">Six services and holiday club. Each one lists the schools it covers, what it offers, its hours and how to reach it.</p>
-      <ServiceList />
+      <p class="section-intro">Six services, each with its own team. Find the one for your child's school.</p>
+      <ServiceSections />
     </div>
   </section>
 
@@ -43,8 +42,6 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
   <LifeAtCass />
 
   <Faq />
-
-  <CareInspectorate />
 
   <GrowFamily />
 
