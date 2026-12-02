@@ -26,6 +26,7 @@ for (const v of VERSIONS) {
   test.describe(`${v}: small controls are at least 44px wide and tall`, () => {
     test('Call and Enquire for each service: 44px boxes that do not overlap and each take their own click', async ({ page }) => {
       await page.goto(`/${v}/our-services`);
+      await page.evaluate(() => { document.querySelectorAll('details.svc').forEach((d) => { d.open = true; }); });
       await page.evaluate(() => { window.__hits = []; document.addEventListener('click', (e) => { const a = e.target.closest('[data-service] a.btn'); if (a) { window.__hits.push(a.getAttribute('data-contact') || 'enquire'); e.preventDefault(); } }, true); });
       const rows = page.locator('[data-service]:not([data-service="holiday-club"])');
       expect(await rows.count()).toBeGreaterThanOrEqual(6);

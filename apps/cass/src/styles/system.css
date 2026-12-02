@@ -109,8 +109,9 @@ html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); fo
 /* 7. Our services: one click-down panel per service (a native details), the same in all three versions, and a row of links to jump to yours. */
 .service-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; margin: var(--sp-2, 1rem) 0 var(--sp-3, 1.5rem); }
 .service-links .jump-label { margin: 0; font-weight: 700; }
-.service-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.service-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; border: var(--bw) solid var(--card-line); border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--card-bg); }
+.service-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; min-width: 0; max-width: 100%; }
+.service-links li { min-width: 0; max-width: 100%; }
+.service-links a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; padding: 0.2rem 0.9rem; overflow-wrap: anywhere; border: var(--bw) solid var(--card-line); border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--card-bg); }
 .service-links a:hover { background: var(--card-tint); }
 .svc-list { display: grid; gap: var(--sp-2, 1rem); }
 details.svc { margin: 0; border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); scroll-margin-top: 1rem; }
@@ -119,7 +120,9 @@ details.svc > summary::-webkit-details-marker { display: none; }
 details.svc > summary::marker { content: ""; }
 details.svc .s-name { flex: 1 1 14rem; font: 600 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)/1.25 var(--display, var(--head)); color: var(--accent); }
 details.svc .s-schools { flex: 2 1 16rem; color: var(--muted, #46564b); font-size: 1rem; }
-details.svc .s-toggle { flex: none; }
+details.svc .s-toggle { flex: none; max-width: 100%; }
+details.svc .s-name, details.svc .s-schools { min-width: 0; overflow-wrap: anywhere; }
+details.svc > summary { min-width: 0; }
 details.svc .s-toggle::after { content: ""; width: 0.8rem; height: 0.8rem; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
 details.svc[open] > summary .s-toggle::after { background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
 details.svc .t-open { display: none; }
