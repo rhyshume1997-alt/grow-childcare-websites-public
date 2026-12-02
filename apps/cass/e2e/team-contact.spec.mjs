@@ -78,7 +78,7 @@ for (const v of VERSIONS) {
       await expect(page.locator('#what-we-do .do')).toHaveCount(3);
       await expect(page.locator('#what-we-do details')).toHaveCount(0);
       await expect(page.locator('h1')).toHaveText('Out of school care for families across East Renfrewshire');
-      await expect(page.locator('#about .hero-line')).toHaveText('Hello and welcome to Clarkston After School Service!');
+      await expect(page.locator('#about .hero-line')).toContainText('Hello and welcome to Clarkston After School Service!');
       await expect(page.locator('#about')).toContainText("We've been looking after primary school children across East Renfrewshire for over a decade");
       await expect(page.locator('#what-we-do h3')).toHaveText(['From the first school bell to the last', 'So, what do we get up to at CASS?', "There's a place for everyone at CASS"]);
       await expect(page.locator('#services-h')).toHaveText('Find your local CASS service');

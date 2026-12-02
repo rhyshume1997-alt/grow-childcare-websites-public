@@ -99,7 +99,7 @@ for (const v of VERSIONS) {
     const visibleFlags = () => page.locator('.fact-flag').evaluateAll((els) => els.filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0).length);
     expect(await visibleFlags()).toBeGreaterThan(10);
     await group.locator('button[data-markers-set="notes"]').click();
-    expect(await page.locator('.fact-flag').first().evaluate((e) => getComputedStyle(e, '::after').content)).toMatch(/confirm|supplied|provide|approval/i);
+    expect(await page.locator('.fact-flag[data-note]').first().evaluate((e) => getComputedStyle(e, '::after').content)).toMatch(/confirm|supplied|provide|approval/i);
     await group.locator('button[data-markers-set="clean"]').click();
     await expect(page.locator('html')).toHaveAttribute('data-markers', 'clean');
     await expect(group.locator('button[data-markers-set="clean"]')).toHaveAttribute('aria-pressed', 'true');
