@@ -105,3 +105,83 @@ test('emails cannot be hijacked: line breaks in the name never reach a header, a
   assert.match(notify.text, /Name: A B/); assert.match(notify.text, /No message was added/);
 });
 
+
+// Cloudflare Turnstile. Only Cloudflare's published test keys are used (they are public): a secret ending ...1x...AA always passes, 2x...AA always fails.
+// The mocked fetch answers like Cloudflare's siteverify does; nothing here reaches the network.
+const PASS_SECRET = '1x0000000000000000000000000000000AA';
+const FAIL_SECRET = '2x0000000000000000000000000000000AA';
+const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+function fakeCloudflare({ down = false, notJson = false, status = 200 } = {}) {
+  const calls = []; const mails = [];
+  const fetchImpl = async (url, init) => {
+    if (url === SITEVERIFY) {
+      calls.push({ url, body: String(init.body), method: init.method, hasSignal: Boolean(init.signal) });
+      if (down) throw new Error('network');
+      const params = new URLSearchParams(String(init.body));
+      return { ok: status === 200, status, json: async () => { if (notJson) throw new Error('not json'); return { success: params.get('secret') === PASS_SECRET && Boolean(params.get('response')) }; } };
+    }
+    mails.push(JSON.parse(init.body));
+    return { ok: true, status: 200 };
+  };
+  return { fetchImpl, calls, mails };
+}
+const withToken = (token = 'XXXX.DUMMY.TOKEN.XXXX') => ({ ...goodBody, 'cf-turnstile-response': token });
+const ENV_T = (secret) => ({ ...ENV, CASS_TURNSTILE_SECRET_KEY: secret });
+
+test('turnstile pass: the token is checked with Cloudflare (secret and response only, no visitor address), then the email is sent', async () => {
+  const cf = fakeCloudflare();
+  const r = await call(withToken(), { env: ENV_T(PASS_SECRET), fetchImpl: cf.fetchImpl, ip: '7.7.7.1' });
+  assert.equal(r.status, 200); assert.equal(cf.calls.length, 1); assert.equal(cf.mails.length, 1);
+  const c = cf.calls[0];
+  assert.equal(c.method, 'POST'); assert.ok(c.hasSignal, 'a timeout is set');
+  const sent = new URLSearchParams(c.body);
+  assert.deepEqual([...sent.keys()].sort(), ['response', 'secret'], 'no remoteip, nothing else');
+  assert.equal(sent.get('response'), 'XXXX.DUMMY.TOKEN.XXXX');
+  assert.doesNotMatch(JSON.stringify(cf.mails[0]), /XXXX\.DUMMY|cf-turnstile|1x0000/, 'the token and the secret are never in an email');
+  assert.doesNotMatch(JSON.stringify(r.json), /XXXX|1x0000|success/, 'nor in the answer');
+});
+
+test('turnstile fail, missing token, and a Cloudflare that is down or unreadable: 403 "verify", and no email is sent (fails closed)', async () => {
+  const cases = [
+    ['wrong secret/answer: Cloudflare says no', withToken(), ENV_T(FAIL_SECRET), fakeCloudflare()],
+    ['no token', goodBody, ENV_T(PASS_SECRET), fakeCloudflare()],
+    ['empty token', withToken(''), ENV_T(PASS_SECRET), fakeCloudflare()],
+    ['token that is not a string', { ...goodBody, 'cf-turnstile-response': { a: 1 } }, ENV_T(PASS_SECRET), fakeCloudflare()],
+    ['an enormous token', withToken('x'.repeat(3000)), ENV_T(PASS_SECRET), fakeCloudflare()],
+    ['Cloudflare unreachable', withToken(), ENV_T(PASS_SECRET), fakeCloudflare({ down: true })],
+    ['Cloudflare answers with an error', withToken(), ENV_T(PASS_SECRET), fakeCloudflare({ status: 500 })],
+    ['Cloudflare answers with something unreadable', withToken(), ENV_T(PASS_SECRET), fakeCloudflare({ notJson: true })],
+  ];
+  let i = 0;
+  for (const [name, body, env, cf] of cases) {
+    const r = await call(body, { env, fetchImpl: cf.fetchImpl, ip: `7.7.8.${++i}` });
+    assert.equal(r.status, 403, name); assert.deepEqual(r.json, { ok: false, reason: 'verify' }, name); assert.equal(cf.mails.length, 0, `${name}: nothing sent`);
+  }
+});
+
+test('no secret set: no Cloudflare call is made and the handler behaves exactly as before, token or no token', async () => {
+  const cf = fakeCloudflare();
+  for (const [body, ip] of [[goodBody, '7.7.9.1'], [withToken(), '7.7.9.2']]) {
+    const r = await call(body, { env: ENV, fetchImpl: cf.fetchImpl, ip });
+    assert.equal(r.status, 200);
+  }
+  assert.equal(cf.calls.length, 0, 'siteverify is never called without the secret');
+  assert.equal(cf.mails.length, 2);
+  assert.equal(readSettings(ENV).turnstile, null);
+});
+
+test('the honeypot, the origin check, validation and the rate limit still come first and cost no Cloudflare call', async () => {
+  const cf = fakeCloudflare();
+  const env = ENV_T(PASS_SECRET);
+  assert.equal((await call({ ...withToken(), company_website: 'spam' }, { env, fetchImpl: cf.fetchImpl, ip: '7.7.10.1' })).status, 200);
+  assert.equal((await call(withToken(), { env, fetchImpl: cf.fetchImpl, ip: '7.7.10.2', headers: { origin: 'https://evil.example.test' } })).status, 403);
+  assert.equal((await call({ ...withToken(), email: 'nope' }, { env, fetchImpl: cf.fetchImpl, ip: '7.7.10.3' })).status, 422);
+  assert.equal(cf.calls.length, 0, 'bots, strangers and bad forms never reach Cloudflare');
+  let last; for (let i = 0; i < 6; i++) last = await call(withToken(), { env, fetchImpl: cf.fetchImpl, ip: '7.7.10.4', now: 9_000_000 + i });
+  assert.equal(last.status, 429); assert.equal(cf.calls.length, 5, 'the sixth is stopped by the rate limit before Cloudflare is asked');
+});
+
+test('the handler never logs or stores a token, an address or Cloudflare\'s answer', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../api/enquiry.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /console\.|remoteip|writeFile|localStorage/, 'no logging, no remoteip, no storage');
+});

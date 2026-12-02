@@ -8,6 +8,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
 // A private build setting. Without it, the form stays a simulation and nothing is posted anywhere.
 const live = process.env.CASS_ENQUIRY_LIVE === '1';
 const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
+const turnstileSiteKey = live ? (process.env.CASS_TURNSTILE_SITE_KEY || null) : null; // public key, read at build
 ---
 <section class="band band--paper" id="enquire" aria-labelledby="enquire-h">
   <div class="wrap enquire-grid">
@@ -24,7 +25,7 @@ const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
       </ul>
     </div>
     <div class="enquire-form">
-      <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} live={live} ack={ack} />
+      <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} live={live} ack={ack} turnstileSiteKey={turnstileSiteKey} />
     </div>
   </div>
 </section>

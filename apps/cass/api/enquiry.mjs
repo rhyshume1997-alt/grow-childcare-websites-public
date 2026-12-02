@@ -5,6 +5,9 @@
 //   RESEND_API_KEY            the Resend API key (a secret).
 //   CASS_ENQUIRY_FROM         the sender, on a domain verified in Resend, for example: Clarkston After School <enquiries@your-verified-domain>
 //   CASS_ENQUIRY_ROUTES_JSON  where each route goes, one line of JSON: {"cass-general":"...","riverside":"...", ...} (see CONTENT-GUIDE.md)
+//   CASS_TURNSTILE_SECRET_KEY optional secret. When set, every post must carry a valid Cloudflare Turnstile token (field "cf-turnstile-response"), checked with
+//                             Cloudflare before anything is sent. If Cloudflare cannot be reached the post is refused (fails closed). The matching public
+//                             CASS_TURNSTILE_SITE_KEY is read when the site is built, and makes the form show the check.
 //   CASS_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
 //   CASS_ENQUIRY_ACK          optional, "1" to also send the parent a short "we have it" email. OFF by default: anyone can post any email address to this
 //                             function, so an automatic email to that address could be misused to send text to strangers from the sending domain.
@@ -47,7 +50,7 @@ export function readSettings(env = process.env) {
     if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
   const origins = String(env.CASS_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.CASS_ENQUIRY_FROM, routes, origins, ack: env.CASS_ENQUIRY_ACK === '1' };
+  return { live: true, key: env.RESEND_API_KEY, from: env.CASS_ENQUIRY_FROM, routes, origins, ack: env.CASS_ENQUIRY_ACK === '1', turnstile: env.CASS_TURNSTILE_SECRET_KEY || null };
 }
 
 export function validate(input) {
@@ -123,6 +126,19 @@ export function buildEmails(settings, route, input) {
   };
 }
 
+// Cloudflare Turnstile. Fails closed: a missing or wrong token, an error from Cloudflare, a timeout or an answer we cannot read all mean "not verified".
+// Nothing is stored or logged: not the token, not the visitor's address (it is never sent), not Cloudflare's answer.
+const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+async function verifyTurnstile(secret, token, fetchImpl) {
+  if (typeof token !== 'string' || token.length < 1 || token.length > 2048) return false;
+  try {
+    const res = await fetchImpl(SITEVERIFY, { method: 'POST', body: new URLSearchParams({ secret, response: token }), signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return false;
+    const out = await res.json();
+    return out?.success === true;
+  } catch { return false; }
+}
+
 const reply = (res, status, body) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body)); };
 
 export async function handle(req, res, { env = process.env, fetchImpl = fetch, now = Date.now() } = {}) {
@@ -142,6 +158,8 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
 
   const ip = String(req.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown';
   if (limited(ip, now)) return reply(res, 429, { ok: false, reason: 'slow_down' });
+
+  if (settings.turnstile && !(await verifyTurnstile(settings.turnstile, input['cf-turnstile-response'], fetchImpl))) return reply(res, 403, { ok: false, reason: 'verify' }); // before any email
 
   const requested = oneLine(input.route, 80);
   const route = own(ROUTE_LABELS, requested) && own(settings.routes, requested) ? requested : 'cass-general';

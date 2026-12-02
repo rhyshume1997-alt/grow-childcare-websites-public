@@ -512,3 +512,24 @@ test('the default build is still a simulation: the form and the "simulated for n
     assert.match(html, /Enquiries are simulated for now/, `${f}: the hint stays while it is a simulation`);
   }
 });
+
+test('turnstile build switch: the check appears only in a live build that has the public site key, and no setting name reaches a built file', () => {
+  const KEY = '1x00000000000000000000AA'; // Cloudflare's published test site key
+  const build = (env) => {
+    const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-ts-'));
+    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, ...env }, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    return outDir;
+  };
+  const all = (dir) => fs.readdirSync(dir, { recursive: true }).map(String).filter((x) => /\.(html|js|css)$/.test(x)).map((x) => [x, read(path.join(dir, x))]);
+  const dirs = [];
+  try {
+    const withKey = build({ CASS_ENQUIRY_LIVE: '1', CASS_TURNSTILE_SITE_KEY: KEY }); dirs.push(withKey);
+    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'index.html']) assert.ok(read(path.join(withKey, f)).includes(KEY), `${f}: the site key is passed to the form`);
+    for (const [f, t] of all(withKey)) assert.doesNotMatch(t, /CASS_TURNSTILE|SECRET_KEY|RESEND/, `${f}: no setting name`);
+    assert.ok(all(withKey).some(([, t]) => t.includes('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit')), 'only Cloudflare\'s own script is loaded, with explicit render');
+    const liveNoKey = build({ CASS_ENQUIRY_LIVE: '1' }); dirs.push(liveNoKey);
+    const simWithKey = build({ CASS_TURNSTILE_SITE_KEY: KEY }); dirs.push(simWithKey);
+    for (const dir of [liveNoKey, simWithKey]) for (const [f, t] of all(dir).filter(([x]) => x.endsWith('.html'))) assert.ok(!t.includes(KEY), `${f}: no check without a live build and a key`);
+  } finally { for (const d of dirs) fs.rmSync(d, { recursive: true, force: true }); }
+});

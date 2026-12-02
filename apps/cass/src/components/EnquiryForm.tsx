@@ -8,11 +8,15 @@ import { track } from '@grow/analytics';
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string; inbox?: string | null }> };
 const SOMETHING_WRONG = 'Something went wrong, and nothing was sent. Please try again, or call your service directly.';
 const NOT_READY = 'That kind of enquiry is not ready to take messages yet, and nothing was sent. Please call your service directly.';
-type Props = { table: Table; routeOptions: [string, string][] | null; live?: boolean; ack?: boolean };
+type Props = { table: Table; routeOptions: [string, string][] | null; live?: boolean; ack?: boolean; turnstileSiteKey?: string | null };
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const CHECK_MISSING = 'Please complete the security check before you send your enquiry.';
+const CHECK_BLOCKED = 'The security check could not load, so your enquiry cannot be sent from this page. Please try again, or call your service directly.';
+type Turnstile = { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void };
 const LIVE_FAILED = 'Something went wrong, and your enquiry was not sent. Please try again, or call your service directly.';
 const LIVE_THANKS = (label: string, acknowledged: boolean) => `Thank you. We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} A member of the team will be in touch.`;
 
-export default function EnquiryForm({ table, routeOptions, live = false, ack = false }: Props) {
+export default function EnquiryForm({ table, routeOptions, live = false, ack = false, turnstileSiteKey = null }: Props) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -30,6 +34,42 @@ export default function EnquiryForm({ table, routeOptions, live = false, ack = f
   }, []);
 
   const [sending, setSending] = useState(false);
+
+  // Cloudflare Turnstile (Managed), only in a live build that has the public site key. Cloudflare's own script is loaded here, once, with explicit render.
+  const check = !!(live && turnstileSiteKey);
+  const widgetEl = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const token = useRef<string | null>(null);
+  const [checkState, setCheckState] = useState<'loading' | 'ready' | 'blocked'>('loading');
+  useEffect(() => {
+    if (!check) return;
+    let cancelled = false;
+    const mount = () => {
+      const t = (window as unknown as { turnstile?: Turnstile }).turnstile;
+      if (cancelled || !t || !widgetEl.current || widgetId.current) return;
+      widgetId.current = t.render(widgetEl.current, {
+        sitekey: turnstileSiteKey,
+        callback: (v: string) => { token.current = v; setFailure(null); },
+        'expired-callback': () => { token.current = null; },
+        'error-callback': () => { token.current = null; setCheckState('blocked'); },
+      });
+      setCheckState('ready');
+    };
+    const existing = document.querySelector<HTMLScriptElement>('script[data-turnstile]');
+    if (existing) { if ((window as unknown as { turnstile?: Turnstile }).turnstile) mount(); else existing.addEventListener('load', mount); }
+    else {
+      const sc = document.createElement('script');
+      sc.src = TURNSTILE_SRC; sc.async = true; sc.defer = true; sc.setAttribute('data-turnstile', '');
+      sc.onload = mount; sc.onerror = () => { if (!cancelled) setCheckState('blocked'); };
+      document.head.appendChild(sc);
+    }
+    return () => { cancelled = true; };
+  }, [check, turnstileSiteKey]);
+  function resetCheck() {
+    token.current = null;
+    const t = (window as unknown as { turnstile?: Turnstile }).turnstile;
+    if (t && widgetId.current) { try { t.reset(widgetId.current); } catch { /* the widget is gone: nothing to reset */ } }
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,9 +100,13 @@ export default function EnquiryForm({ table, routeOptions, live = false, ack = f
         // Live: a bot that fills the hidden field gets the same thanks and nothing is posted. Everything else goes to the handler,
         // and the success message and the event only happen once the handler says the team's email was sent.
         if (!res.routed) { setResult('Thank you. We have your enquiry.'); return; }
+        if (check && checkState === 'blocked') { setResult(null); setFailure(CHECK_BLOCKED); track('enquiry_failed', { site: table.site, reason: 'check_blocked' }); return; }
+        if (check && !token.current) { setResult(null); setFailure(CHECK_MISSING); track('enquiry_failed', { site: table.site, reason: 'check_missing' }); return; }
         setSending(true);
-        const reply = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then((r) => r.json().then((j) => ({ status: r.status, ...j }))).catch(() => null);
+        const body = check ? { ...data, 'cf-turnstile-response': token.current } : data;
+        const reply = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => ({ status: r.status, ...j }))).catch(() => null);
         setSending(false);
+        if (check) resetCheck(); // a token works once, and expires after five minutes
         if (reply?.ok) {
           setResult(LIVE_THANKS(routed?.label ?? 'the team', Boolean(reply.acknowledged)));
           track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'false' });
@@ -71,7 +115,7 @@ export default function EnquiryForm({ table, routeOptions, live = false, ack = f
         }
         if (reply?.reason === 'invalid' && reply.errors) { setErrors(reply.errors); setResult(null); track('enquiry_failed', { site: table.site }); return; }
         setResult(null);
-        setFailure(reply?.reason === 'slow_down' ? 'You have sent a few enquiries in a short time. Please wait a few minutes, or call your service directly.' : LIVE_FAILED);
+        setFailure(reply?.reason === 'verify' ? 'The security check did not pass. Please try again, or call your service directly.' : reply?.reason === 'slow_down' ? 'You have sent a few enquiries in a short time. Please wait a few minutes, or call your service directly.' : LIVE_FAILED);
         track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
         return;
       }
@@ -119,6 +163,12 @@ export default function EnquiryForm({ table, routeOptions, live = false, ack = f
         <p className="hint" id={`${id}-msg-hint`}>Please don't include medical or support needs here. We'll talk about those with you directly.</p>
         {err('message')}
       </div>
+      {check && (
+        <div className="field" data-turnstile-field="">
+          <div ref={widgetEl} data-turnstile-widget="" />
+          {checkState === 'blocked' && <p className="field-error" role="alert" data-turnstile-blocked="">{CHECK_BLOCKED}</p>}
+        </div>
+      )}
       <div hidden>
         <label htmlFor={`${id}-hp`}>Leave this empty</label>
         <input id={`${id}-hp`} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />

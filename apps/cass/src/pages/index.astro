@@ -10,6 +10,7 @@ import { VERSIONS, VERSION_LABELS, VERSION_BLURBS } from '../lib/versions';
 // The same private build setting as the enquiry section on the version pages: without it the form is a simulation.
 const live = process.env.CASS_ENQUIRY_LIVE === '1';
 const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
+const turnstileSiteKey = live ? (process.env.CASS_TURNSTILE_SITE_KEY || null) : null; // public key, read at build
 ---
 <Simple
   path="/"
@@ -46,7 +47,7 @@ const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
         {!live && <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>}
       </div>
       <div class="enquire-form">
-        <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} live={live} ack={ack} />
+        <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} live={live} ack={ack} turnstileSiteKey={turnstileSiteKey} />
       </div>
     </div>
   </section>
