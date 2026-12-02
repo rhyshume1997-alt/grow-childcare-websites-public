@@ -1,0 +1,14 @@
+---
+// A scenic photograph across the full width of the page, straight under the opening words: the children on their day out at the fountain, the sky and
+// the trees behind them. It is the "hero" slot in src/data/photos.json, shown whole across its width and faded into the page colour at the top and
+// bottom, so it sits in the background of the site and never competes with the words. It loads lazily and keeps its alt text.
+import photos from '../data/photos.json';
+type Slot = { id: string; src: string | null; alt: string | null; approvedBy: string | null; width?: number; height?: number };
+const hero = (photos as { slots: Slot[] }).slots.find((s) => s.id === 'hero');
+const ok = Boolean(hero && hero.src && hero.alt && hero.approvedBy);
+---
+{ok && hero && (
+  <div class="scenic-band" data-scenic>
+    <img src={hero.src!} alt={hero.alt!} loading="lazy" width={hero.width ?? 1600} height={hero.height ?? 684} />
+  </div>
+)}

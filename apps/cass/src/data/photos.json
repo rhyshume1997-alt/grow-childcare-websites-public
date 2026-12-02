@@ -5,14 +5,14 @@
    "id": "hero",
    "section": "hero",
    "subject": "The top of the home page",
-   "caption": "Clarkston After School Service",
-   "alt": "The ornate fountain against a clear blue sky, with trees and rooftops behind it.",
+   "caption": "A day out at the fountain",
+   "alt": "Children in hi-vis vests lined up along the railings in front of an ornate fountain on a sunny day, with trees and houses behind.",
    "src": "/photos/hero-fountain.jpg",
-   "approvedBy": "Rhys (CASS), by message, 2 Dec 2026: make the fountain photo a scenic background",
-   "showsChildren": false,
+   "approvedBy": "Rhys (CASS), by message, 2 Dec 2026: the fountain photo as a scenic background, with the children in it",
+   "showsChildren": true,
    "brief": "One wide photograph for the top of the home page: the outdoor space or a room at one of our services, in good light, with nobody in it. Until one is approved the top of the page is deep green with the same words.",
    "width": 1600,
-   "height": 528
+   "height": 684
   },
   {
    "id": "breakfast-1",
