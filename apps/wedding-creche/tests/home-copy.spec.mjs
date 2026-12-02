@@ -1,0 +1,56 @@
+// Rhys's home page copy (2 Dec 2026), word for word, on Plain, Designed and Mix: every line of src/copy/home.md is on the page
+// exactly as written, nothing is added inside his sections, the private slots (prices, email) show markers in this public build,
+// the note to Lesley shows as a "to confirm" marker, and the enquiry form is still there and works.
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const SRC = fs.readFileSync(fileURLToPath(new URL('../src/copy/home.md', import.meta.url)), 'utf8');
+// What a reader sees for each line: the markdown marks are formatting, not words.
+const visible = (l) => l.replace(/^#{1,3} /, '').replace(/^\*\*Button:\*\* /, '').replace(/^\*\*Email:\*\* \[(.*)\]\(mailto:.*\)$/, 'Email: $1').replace(/^\*\*(.*)\*\*$/, '$1');
+const LINES = SRC.split('\n').filter((l) => l.trim()).map(visible);
+const MARKERS = { price: 'Price to follow', email: 'Email address to follow' };
+const withMarkers = (l) => l.replace(/\{\{price:[a-z-]+\}\}/g, MARKERS.price).replace(/\{\{email\}\}/g, MARKERS.email);
+const NOTE = LINES.find((l) => /^\[.*\]$/.test(l));
+
+test('the copy file holds no price figure and no email address (they are private settings)', () => {
+  expect(SRC).not.toMatch(/£\s?\d|\d+\s?(pounds|per hour)/i);
+  expect(SRC).not.toMatch(/[^\s@{}]+@[^\s@{}]+\.[a-z]{2,}/i);
+  expect(SRC).not.toMatch(/&#x20;|mailto\\:/, 'export artifacts removed');
+  expect(LINES.length).toBe(60);
+});
+
+for (const v of ['plain', 'designed', 'mix']) {
+  test(`${v}: every line of Rhys’s copy is on the home page exactly as written, in his order, with nothing added`, async ({ page }) => {
+    await page.goto(`/${v}`);
+    const blocks = await page.locator('[data-home-section] :is(h1,h2,h3,p,li)').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
+    const expected = LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l)));
+    expect(blocks).toEqual(expected);
+    await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+
+  test(`${v}: the note to Lesley and the private slots are visible markers, and they stay visible in the clean view`, async ({ page }) => {
+    await page.goto(`/${v}?view=clean`);
+    await expect(page.locator('[data-to-confirm]')).toHaveCount(1);
+    await expect(page.locator('[data-to-confirm] .to-confirm')).toBeVisible();
+    expect(await page.locator('[data-private-slot]').count()).toBe(6);
+    await expect(page.locator('body')).not.toContainText('£');
+    expect(await page.locator('main img, main picture, main video').count(), 'no photographs').toBe(0);
+  });
+
+  test(`${v}: "Tell us about your day" leads to the enquiry form on the same page, which still sends (simulated)`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop');
+    await page.goto(`/${v}`);
+    const button = page.getByRole('link', { name: 'Tell us about your day' });
+    await button.click();
+    if (v === 'designed') await expect(page.locator('[data-invitation]')).toHaveAttribute('data-state', 'open', { timeout: 3000 });
+    const form = page.locator('form[data-simulated-enquiry]');
+    await expect(form).toBeVisible();
+    await expect(form).toHaveAttribute('data-hydrated', 'true');
+    await form.getByLabel('Your name').fill('Sam Example');
+    await form.getByLabel('Email address').fill('sam@example.com');
+    await form.getByRole('button', { name: /send your enquiry/i }).click();
+    await expect(page.locator('[data-enquiry-result]')).toContainText('Nothing has been sent');
+  });
+}

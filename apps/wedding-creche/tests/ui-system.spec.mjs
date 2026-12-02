@@ -106,7 +106,7 @@ test.describe('press feedback', () => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 }, baseURL: info.project.use.baseURL });
     const page = await ctx.newPage();
     await page.goto('/mix');
-    const btn = page.locator('.s-hero .s-btn').first();
+    const btn = page.locator('.home-actions .s-btn').first();
     const box = await btn.boundingBox();
     await btn.evaluate((e) => e.addEventListener('click', (ev) => ev.preventDefault()));
     await page.mouse.move(box.x + 10, box.y + 10); await page.mouse.down();
@@ -145,7 +145,7 @@ test.describe('press feedback', () => {
     }
     const { ctx, page, errors } = await make(false); // like iPhone Safari: no vibration API
     await page.goto('/plain');
-    await page.locator('.s-hero .s-btn').first().tap({ noWaitAfter: true, trial: false }).catch(() => {});
+    await page.locator('.home-actions .s-btn').first().tap({ noWaitAfter: true, trial: false }).catch(() => {});
     expect(errors).toEqual([]);
     await ctx.close();
   });
@@ -182,38 +182,9 @@ test.describe('W-03 (audit, 1 Dec): form controls work by pointer, by label and 
   }
 });
 
-test('W-01 (approved 1 Dec): the Mix place card shows it is a link before any hover, and stays one link with visible focus', async ({ page }) => {
-  await page.goto('/mix');
-  await page.mouse.move(0, 0);
-  const card = page.locator('a.s-placecard');
-  await expect(card).toHaveAttribute('href', '/mix/our-childcare#little-guest-experience');
-  const cta = card.locator('.s-placecard-cta');
-  await expect(cta).toHaveText('See what it includes');
-  const rest = await cta.evaluate((e) => { const s = getComputedStyle(e); return { line: s.textDecorationLine, thickness: s.textDecorationThickness, weight: s.fontWeight, arrow: getComputedStyle(e, '::after').content }; });
-  expect(rest.line, 'underlined at rest').toBe('underline');
-  expect(rest.weight).toBe('600');
-  expect(rest.arrow).toContain('→');
-  expect(await card.locator('a').count(), 'one link: the whole card').toBe(0);
-  // Card treatment unchanged: the system card border, no fill change
-  const look = await card.evaluate((e) => { const s = getComputedStyle(e); return { border: s.borderTopWidth + ' ' + s.borderTopStyle, radius: s.borderTopLeftRadius }; });
-  expect(look).toEqual({ border: '1px solid', radius: '6px' });
-  // Keyboard focus is visible
-  await page.locator('h1').click();
-  for (let i = 0; i < 40 && !(await page.evaluate(() => document.activeElement?.classList.contains('s-placecard'))); i++) await page.keyboard.press('Tab');
-  const ring = await card.evaluate((e) => ({ fv: e.matches(':focus-visible'), style: getComputedStyle(e).outlineStyle, width: parseFloat(getComputedStyle(e).outlineWidth) }));
-  expect(ring.fv).toBe(true); expect(ring.style).toBe('solid'); expect(ring.width).toBeGreaterThanOrEqual(2);
-});
-
 test.describe('W-05 (approved 1 Dec): standalone links and the "On this page" rows are 44px targets', () => {
   for (const v of ['plain', 'mix']) {
-    test(`${v}: "How our wedding childcare works" and "More questions" use the standalone link style; every contents row is 44px`, async ({ page }) => {
-      await page.goto(`/${v}`);
-      for (const name of ['How our wedding childcare works', 'More questions about our childcare']) {
-        const a = page.getByRole('link', { name });
-        await expect(a).toHaveClass(/\btext-link\b/);
-        expect((await a.boundingBox()).height, name).toBeGreaterThanOrEqual(43.5);
-        expect(await a.evaluate((e) => getComputedStyle(e, '::after').content)).toContain('→');
-      }
+    test(`${v}: every "On this page" row is a 44px target (the home page links it covered went with the old home copy, 2 Dec)`, async ({ page }) => {
       await page.goto(`/${v}/our-childcare`);
       const rows = await page.locator('.s-contents li a').evaluateAll((as) => as.map((a) => ({ h: a.getBoundingClientRect().height, x: a.getBoundingClientRect().left })));
       expect(rows).toHaveLength(7);

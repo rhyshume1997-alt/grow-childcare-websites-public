@@ -1,0 +1,62 @@
+---
+// Rhys's home page copy (src/copy/home.md), word for word, in the style of each version. Nothing here changes a word:
+// it only chooses the elements. Private slots (prices, Lesley's email) show their private value, or a visible marker until
+// it's set. A [square bracket] note to Lesley shows as a "to confirm" marker.
+import { homeSections, type Part } from '../lib/homeCopy';
+import Thistle from './Thistle.astro';
+interface Props { version: 'designed' | 'plain' | 'mix'; enquireHref: string; openInvitation?: boolean }
+const { version, enquireHref, openInvitation = false } = Astro.props;
+const designed = version === 'designed';
+const sections = homeSections();
+const SLOT_MARKER: Record<string, string> = { price: 'Price to follow', email: 'Email address to follow' };
+const c = designed
+  ? { section: 'section', band: 'section band', wrap: 'wrap', prose: 'prose home-copy', h2: 'section-title', btn: 'btn' }
+  : { section: 's-section', band: 's-section s-band', wrap: 's-wrap', prose: 's-prose home-copy', h2: 's-h2', btn: 's-btn s-btn-big' };
+// Mix keeps its script only for short display words (4 words and 28 characters at most), the one rule for the script font.
+const h2Class = (text: string) => (version === 'mix' && text.split(/\s+/).length <= 4 && text.length <= 28 ? `${c.h2} s-script` : c.h2);
+const words = (parts: Part[]) => parts.map((p) => ('text' in p ? p.text : '')).join('');
+---
+{sections.map((s, i) => {
+  const first = i === 0;
+  const tag = first ? 'h1' : 'h2';
+  const id = first ? 'page-title' : `home-${i}`;
+  const Heading = tag;
+  const headingText = s.heading && 'parts' in s.heading ? words(s.heading.parts) : '';
+  return (
+    <section class={first ? (designed ? 'page-hero home-hero' : 's-page-head home-hero') : i % 2 ? c.band : c.section} aria-labelledby={id} data-home-section={i}>
+      <div class={c.wrap}>
+        <div class={c.prose}>
+          {first && designed && <Thistle class="sprig" />}
+          {s.heading && 'parts' in s.heading && (
+            <Heading id={id} class={first ? undefined : h2Class(headingText)}>
+              {s.heading.parts.map((p) => 'text' in p ? p.text : p.value ?? <span class="to-confirm" data-private-slot={p.id}>{SLOT_MARKER[p.slot]}</span>)}
+            </Heading>
+          )}
+          {(() => {
+            // Consecutive bullets form one list; everything else is a block of its own.
+            const out: any[] = [];
+            let list: any[] | null = null;
+            const flush = () => { if (list) { out.push(<ul class="home-bullets">{list}</ul>); list = null; } };
+            const render = (parts: Part[]) => parts.map((p) => 'text' in p ? p.text : p.value ?? <span class="to-confirm" data-private-slot={p.id}>{SLOT_MARKER[p.slot]}</span>);
+            for (const b of s.blocks) {
+              if (b.kind === 'bullet') { (list ??= []).push(<li>{render(b.parts)}</li>); continue; }
+              flush();
+              if (b.kind === 'h3') out.push(<h3>{render(b.parts)}</h3>);
+              else if (b.kind === 'strong') out.push(<p><strong>{render(b.parts)}</strong></p>);
+              else if (b.kind === 'p') out.push(<p class={first ? (designed ? 'lede' : 's-lede') : undefined}>{render(b.parts)}</p>);
+              else if (b.kind === 'button') out.push(<p class="home-actions"><a class={c.btn} href={enquireHref} data-open-invitation={openInvitation ? '' : undefined}>{b.label}</a></p>);
+              else if (b.kind === 'email') {
+                const address = b.parts.find((p) => !('text' in p) && p.slot === 'email');
+                const value = address && !('text' in address) ? address.value : null;
+                out.push(<p class="home-email"><strong>{b.label}</strong> {value ? <a class="text-link" href={`mailto:${value}`}>{value}</a> : <span class="to-confirm" data-private-slot="email">{SLOT_MARKER.email}</span>}</p>);
+              }
+              else if (b.kind === 'note') out.push(<p class="home-note" data-to-confirm><span class="to-confirm">To confirm with Lesley</span> {b.text}</p>);
+            }
+            flush();
+            return out;
+          })()}
+        </div>
+      </div>
+    </section>
+  );
+})}

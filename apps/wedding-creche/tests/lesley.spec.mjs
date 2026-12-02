@@ -115,13 +115,13 @@ test.describe('3 and 4. Registration, the crèche, and babysitting as a separate
   }
 });
 
-test.describe('5. The biggest message: tailored to each wedding or event', () => {
+test.describe('5. The biggest message, in Rhys’s words (2 Dec)', () => {
   for (const v of VERSIONS) {
-    test(`${v}: the home page heading says it, on the first screen`, async ({ page }) => {
+    test(`${v}: the home page heading is Rhys’s, on the first screen`, async ({ page }) => {
       await page.goto(at(v, '/'));
       const h1 = page.locator('h1');
-      await expect(h1).toHaveText(/tailored to your wedding or event/i);
-      await expect(page.locator('body')).toContainText('around your day and each family');
+      await expect(h1).toHaveText('Childcare for your little guests on your big day');
+      await expect(page.locator('body')).toContainText('No two weddings are quite the same');
       const box = await h1.boundingBox();
       expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize().height);
     });
@@ -300,13 +300,12 @@ test.describe('Open questions for Lesley, and the single-team approach (2 Dec)',
       await expect(page.locator('body')).not.toContainText(/deposit of|£/);
     });
 
-    test(`${v}: the team is introduced as one team, with no staff names, biographies or individual photographs`, async ({ page }) => {
+    test(`${v}: the people section introduces the team as a whole, with no staff names, biographies or photographs`, async ({ page }) => {
       await page.goto(at(v, '/'));
-      const team = page.locator('section', { has: page.locator('#team-title') });
-      await expect(team).toContainText('We introduce ourselves as one team');
-      await expect(team).not.toContainText(/introduce the team properly|names and roles|biography/i);
-      await expect(team).toContainText('One team photograph to come');
-      expect(await team.locator('img, picture').count()).toBe(0);
+      const team = page.locator('[data-home-section]', { has: page.locator('h2', { hasText: 'Meet the people looking after your little guests' }) });
+      await expect(team).toContainText('All of our childcare practitioners are registered with the Scottish Social Services Council');
+      await expect(team).not.toContainText(/biography|names and roles/i);
+      expect(await page.locator('main img, main picture').count()).toBe(0);
     });
   }
 });
