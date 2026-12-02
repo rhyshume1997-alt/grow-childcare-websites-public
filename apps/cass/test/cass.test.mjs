@@ -485,3 +485,20 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
     }
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
+
+test('parent comments: the four approved comments are in, anonymous, with no initials, dates or ratings', () => {
+  const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
+  assert.equal(t.quotes.length, 4);
+  for (const q of t.quotes) {
+    assert.deepEqual(Object.keys(q).sort(), ['approvedBy', 'text']);
+    assert.ok(q.approvedBy.length > 5);
+    assert.doesNotMatch(q.text, /\b[A-Z]\s*&\s*[A-Z]\b|^[A-Z]\s[a-z]|\b\d{4}\b|[★⭐]|out of 5/, 'no child initials, year or rating');
+    assert.doesNotMatch(q.approvedBy, /Manson/, 'no surname in the public repository');
+  }
+  for (const v of ['plain', 'designed', 'mix']) {
+    const html = read(path.join(dist, `${v}.html`));
+    assert.equal((html.match(/<figcaption>A parent<\/figcaption>/g) || []).length, 4, `${v}: four anonymous comments`);
+    assert.doesNotMatch(html, /data-testimonials-empty/);
+  }
+});
+
