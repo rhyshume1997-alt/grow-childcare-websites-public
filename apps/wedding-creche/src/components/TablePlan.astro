@@ -193,9 +193,10 @@ const bottom = tables.slice(4);
       t.addEventListener('click', () => {
         if (t.getAttribute('aria-selected') === 'true') return;
         select(i, { user: true });
-        // The note sits beside the board on wide screens and under it elsewhere: bring it into view if it's off screen.
+        // The note sits beside the board on wide screens and under it elsewhere: bring it into view if any of it is off screen
+        // (above or below). Its scroll margins keep it clear of the sticky header.
         const r = panels[i].getBoundingClientRect();
-        if (r.top > window.innerHeight - 80) panels[i].scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+        if (r.top < 0 || r.bottom > window.innerHeight) panels[i].scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
       });
       t.addEventListener('keydown', (e) => {
         const n = tabs.length;

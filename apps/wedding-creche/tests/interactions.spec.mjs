@@ -72,6 +72,47 @@ test('table plan: a tap on a moment shows its detail on screen, with comfortable
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });
 
+// Review, 2 Dec: the detail card never floats over the menu. It stays in the page's flow: beside the board on wide screens,
+// below it where there's no room. Checked for every moment, at every scroll position through the board.
+test('table plan: the detail card never overlaps or covers the board, beside it on wide screens and below it on phones', async ({ page }, info) => {
+  await page.goto('/designed');
+  const wide = info.project.name === 'desktop';
+  expect(await page.locator('.tp-notes').evaluate((n) => getComputedStyle(n).position)).toBe('static');
+  for (const id of ['ceremony', 'reception', 'breakfast', 'speeches', 'evening']) {
+    const tab = page.locator(`#moment-${id}`);
+    await tab.scrollIntoViewIfNeeded();
+    await tab.click();
+    await expect(page.locator(`#moment-panel-${id}`)).toBeVisible();
+    await page.waitForTimeout(350);
+    const worst = await page.evaluate(async (pid) => {
+      const card = document.getElementById(pid), board = document.querySelector('.tp-frame');
+      const b = board.getBoundingClientRect();
+      let most = 0;
+      for (let y = Math.max(0, b.top + scrollY - 900); y <= b.bottom + scrollY; y += 80) {
+        window.scrollTo(0, y); await new Promise((r) => requestAnimationFrame(r));
+        const c = card.getBoundingClientRect(), f = board.getBoundingClientRect();
+        const ox = Math.min(c.right, f.right) - Math.max(c.left, f.left), oy = Math.min(c.bottom, f.bottom) - Math.max(c.top, f.top);
+        if (ox > 0 && oy > 0) most = Math.max(most, ox * oy);
+      }
+      return most;
+    }, `moment-panel-${id}`);
+    expect(worst, `${id}: the card overlaps the board`).toBe(0);
+    const [card, frame] = await Promise.all([page.locator(`#moment-panel-${id}`).boundingBox(), page.locator('.tp-frame').boundingBox()]);
+    if (wide) expect(card.x, `${id}: beside the board, with a gap`).toBeGreaterThan(frame.x + frame.width);
+    else expect(card.y, `${id}: below the board`).toBeGreaterThan(frame.y + frame.height);
+  }
+  if (wide) {
+    // With a moment in the middle of the screen, tapping it shows its card on screen too, level with The Little Guests.
+    const vh = page.viewportSize().height;
+    for (const id of ['ceremony', 'evening']) {
+      await page.locator(`#moment-${id}`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await page.locator(`#moment-${id}`).click();
+      // the page may glide the card into view, so wait for it to settle on screen
+      await expect.poll(async () => { const r = await page.locator(`#moment-panel-${id}`).boundingBox(); return r.y >= 0 && r.y + r.height <= vh; }, { message: `${id}: card on screen`, timeout: 3000 }).toBe(true);
+    }
+  }
+});
+
 test('without JavaScript all five moments and all six keepsakes are readable', async ({ browser }, info) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
   const page = await ctx.newPage();

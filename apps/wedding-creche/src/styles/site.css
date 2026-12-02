@@ -2303,10 +2303,11 @@ html:not(.js) .tp-moment { cursor: default; }
 .tp-foot p { margin: 0; font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
 .tp figcaption { margin: 1.1rem auto 0; max-width: 40rem; text-align: center; font-size: 1rem; color: var(--ink-soft); text-wrap: balance; }
 
-/* the note: a printed card tucked into the side of the frame (wide screens) or under it */
-.tp-notes { position: relative; z-index: 5; width: min(34rem, 100%); justify-self: center; margin-top: 1.25rem; }
+/* the note: a printed card beside the frame (wide screens) or under it. Review, 2 Dec: it never floats over the menu, so it stays
+   in the page's flow (not sticky, nothing layered above the board) and keeps a clear gap from the frame */
+.tp-notes { position: static; width: min(34rem, 100%); justify-self: center; margin-top: 1.25rem; }
 @media (min-width: 75rem) {
-  .tp-notes { position: sticky; top: 7rem; width: auto; margin: clamp(6rem, 4rem + 4vw, 10rem) 0 0 -2.25rem; }
+  .tp-notes { width: auto; margin: 0 0 0 1.5rem; align-self: center; } /* level with The Little Guests, in the middle of the board */
 }
 .tp-note {
   padding: 1.5rem 1.5rem 1.25rem;
@@ -2315,6 +2316,7 @@ html:not(.js) .tp-moment { cursor: default; }
   box-shadow: 0 2px 3px rgb(73 59 53 / 0.16), 0 16px 26px -14px rgb(73 59 53 / 0.4);
   transform: rotate(1deg);
 }
+.tp-note { scroll-margin: 7rem 0 1rem; } /* clear of the sticky header when brought into view */
 .tp-note + .tp-note { margin-top: 1rem; }
 .tabs-ready .tp-note + .tp-note { margin-top: 0; }
 .tp-note:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
