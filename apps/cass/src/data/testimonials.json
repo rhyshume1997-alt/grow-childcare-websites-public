@@ -1,47 +1,45 @@
 {
- "_how": "Parent comments for the home page. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\", \"initials\": \"J.M.\" }. Only text and approvedBy are required. The comment is shown in the parent's own words, with their initials under it. Until initials is set the comment is shown unattributed, with a small \"initials to be confirmed\" mark under it. There is no field for a name, and the build refuses one. The four comments below are the wording Rhys sent on 2 Dec 2026 (from Lesley, via Lauren); the one about CASS being better than a previous provider is not used, because Lesley said it cannot be. \"parked\" holds the four earlier comments from the old website: they are not shown, because they use several exclamation marks and the pages keep to one. Move one back into quotes to use it.",
- "quotes": [
-  {
-   "text": "My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
-   "initials": null,
-   "service": null
-  },
-  {
-   "text": "CASS at Carlibar has been great for my children. The promotion of spending time outdoors is my favourite thing.",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
-   "initials": null,
-   "service": null
-  },
-  {
-   "text": "I really like the use of the app and WhatsApp to inform families of activities/snack each week and the photos of the activities. My child enjoys her time in the service and the opportunity to choose to be indoors and out. I feel the service meets the needs of my child.",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
-   "initials": null,
-   "service": null
-  },
-  {
-   "text": "Our child is enjoying the activities very much. They were not too keen on attending after school at first, while now they ask what activity is going to be on and whether we can leave them there for long enough for the activity to be completed.",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
-   "initials": null,
-   "service": null
-  }
- ],
- "parked": [
-  {
-   "text": "Our children love coming to CASS, so much so that we can't get them out the door at the end of the day! You guys are the best- thank you!",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
-  },
-  {
-   "text": "Our son thoroughly enjoys his CASS time to the point he tells us off for picking him up too early! Thank you CASS, you guys are fantastic!!!",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
-  },
-  {
-   "text": "The staff are all enthusiastic and clearly motivated to provide a stimulating and fun experience for all the kids. A lot of time and effort goes in to activity planning. A brilliant team! Thank you!",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
-  },
-  {
-   "text": "Wonderful staff team that obviously enjoy what they do and provide the most lovely care and support for our 2 girls. The slime making is a particular favourite! Thank you for all that you do!",
-   "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
-  }
- ]
+  "_how": "Parent comments for the home page. Add each comment as { \"text\": \"...\", \"approvedBy\": \"who at CASS approved it\", \"initials\": \"J.M.\" }. Only text and approvedBy are required. The comment is shown in the parent's own words, with their initials under it. Until initials is set the comment is shown unattributed, with a small \"initials to be confirmed\" mark under it. There is no field for a name, and the build refuses one. The eight comments below are all from Lesley, by email on 2 Dec 2026 (four sent via Lauren, and the four from the old website); the one about CASS being better than a previous provider is not used, because Lesley said it cannot be.",
+  "quotes": [
+    {
+      "text": "My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+      "initials": null,
+      "service": null
+    },
+    {
+      "text": "CASS at Carlibar has been great for my children. The promotion of spending time outdoors is my favourite thing.",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+      "initials": null,
+      "service": null
+    },
+    {
+      "text": "I really like the use of the app and WhatsApp to inform families of activities/snack each week and the photos of the activities. My child enjoys her time in the service and the opportunity to choose to be indoors and out. I feel the service meets the needs of my child.",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+      "initials": null,
+      "service": null
+    },
+    {
+      "text": "Our child is enjoying the activities very much. They were not too keen on attending after school at first, while now they ask what activity is going to be on and whether we can leave them there for long enough for the activity to be completed.",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026",
+      "initials": null,
+      "service": null
+    },
+    {
+      "text": "Our children love coming to CASS, so much so that we can't get them out the door at the end of the day! You guys are the best- thank you!",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
+    },
+    {
+      "text": "Our son thoroughly enjoys his CASS time to the point he tells us off for picking him up too early! Thank you CASS, you guys are fantastic!!!",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
+    },
+    {
+      "text": "The staff are all enthusiastic and clearly motivated to provide a stimulating and fun experience for all the kids. A lot of time and effort goes in to activity planning. A brilliant team! Thank you!",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
+    },
+    {
+      "text": "Wonderful staff team that obviously enjoy what they do and provide the most lovely care and support for our 2 girls. The slime making is a particular favourite! Thank you for all that you do!",
+      "approvedBy": "Lesley (CASS), by email, 2 Dec 2026"
+    }
+  ]
 }

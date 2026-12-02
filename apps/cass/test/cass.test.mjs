@@ -469,25 +469,25 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
 
-test('parent comments: the four comments are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
+test('parent comments: all eight comments from Lesley are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
-  assert.equal(t.quotes.length, 4);
+  assert.equal(t.quotes.length, 8);
   for (const q of t.quotes) {
     assert.ok(Object.keys(q).every((k) => ['text', 'approvedBy', 'initials', 'service'].includes(k)), 'no name or other field');
     assert.match(q.approvedBy, /^[A-Z][a-z]+ \(CASS\), by email, \d{1,2} [A-Z][a-z]+ \d{4}$/, 'the approver is a first name only, with how and when, so no surname is in the public repository');
     if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/);
     assert.doesNotMatch(q.text, /[★⭐]|out of 5/);
   }
-  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin']);
+  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin', 'Our children love co', 'Our son thoroughly e', 'The staff are all en', 'Wonderful staff team']);
   assert.ok(t.quotes[0].text.includes("I'm very happy and I would recommend to everyone"), 'kept exactly as sent');
   assert.ok(t.quotes[3].text.endsWith('for the activity to be completed.'), 'kept exactly as sent');
   assert.ok(!JSON.stringify(t.quotes).match(/better than|previous provider|previous nursery/i), 'the comparison with a previous provider is not used');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 4, `${v}: four unattributed comments, each with the mark`);
+    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 8, `${v}: eight unattributed comments, each with the mark`);
     assert.doesNotMatch(html, /A parent/, `${v}: no "A parent"`);
     assert.doesNotMatch(html, /data-testimonials-empty/);
-    assert.ok(!html.includes('Thank you CASS, you guys are fantastic'), `${v}: the parked comments are not shown`);
+    assert.ok(html.includes('Thank you CASS, you guys are fantastic'), `${v}: the four earlier comments are shown too`);
   }
 });
 
@@ -554,7 +554,8 @@ test('Life at CASS: real photographs only, each approved and with no children, n
 test('voice: no stock phrases, no em dashes and at most one exclamation mark on any page (seven on the home pages, for the approved copy) (the comments are the parents\' own words and have none)', { skip: !fs.existsSync(dist) }, () => {
   const stock = /\b(journey|nurtur\w*|tapestry|foster\w*|vibrant|thriv\w*|empower\w*|cherish\w*|embark\w*|bespoke|holistic)\b/i;
   for (const f of files(dist, ['.html'])) {
-    const text = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+    // The parents' comments are their own words, so they are left out of this check (they use exclamation marks and one says "thrive").
+    const text = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<blockquote[\s\S]*?<\/blockquote>/g, '').replace(/<[^>]+>/g, ' ');
     const name = path.relative(dist, f);
     assert.doesNotMatch(text, stock, `${name}: stock phrase`);
     assert.ok(!text.includes('—'), `${name}: em dash`);

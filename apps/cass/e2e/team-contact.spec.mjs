@@ -55,12 +55,12 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('What parents say: the four comments word for word, unattributed with an "initials to be confirmed" mark, and no policies section', async ({ page }) => {
+    test('What parents say: all eight comments word for word, unattributed with an "initials to be confirmed" mark, and no policies section', async ({ page }) => {
       await page.goto(at(v));
       const sec = page.locator('#parents-say');
       await expect(sec.locator('h2')).toHaveText('What parents say');
       const quotes = sec.locator('figure.quote');
-      await expect(quotes).toHaveCount(4);
+      await expect(quotes).toHaveCount(8);
       await expect(quotes.nth(0).locator('blockquote')).toHaveText("My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone");
       for (const c of await quotes.locator('figcaption').all()) {
         await expect(c).toHaveText('initials to be confirmed');
