@@ -1,6 +1,6 @@
-// Lesley's reply, checked in Plain, Designed and Mix at every width: one Meet your team section (a single photograph placeholder and a warm line),
+// Lesley's reply, checked in Plain, Designed and Mix at every width: Meet the people behind CASS (one group photo spot),
 // a Call button for each service, one general enquiries link, a small link to Grow Childcare in place of recruitment, parent comments that are
-// anonymous (or a marked gap), and the policies in brief. Nothing here sends anything.
+// word for word with a to-confirm mark, no policies section, Lesley's section order. Nothing here sends anything.
 import { test, expect, VERSIONS } from './fixtures.mjs';
 
 const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
@@ -8,16 +8,14 @@ const at = (v, p = '') => `/${v}${p}`;
 
 for (const v of VERSIONS) {
   test.describe(`${v}: team, contact, Grow link, parent comments and policies`, () => {
-    test('Meet your team: one section, one photograph placeholder, a short warm line, no cards, names or lanyards', async ({ page }) => {
+    test('Meet the people behind CASS: one section, the approved paragraph beside one group photo spot, no cards, names or lanyards', async ({ page }) => {
       await page.goto(at(v));
       const team = page.locator('#team');
       await expect(team).toHaveCount(1);
-      await expect(team.locator('h2')).toHaveText('Meet your team');
+      await expect(team.locator('h2')).toHaveText('Meet the people behind CASS');
       await expect(team.locator('[data-photo="team-photo"]')).toHaveCount(1);
       await expect(team.locator('li, img, canvas, svg')).toHaveCount(0);
-      const line = await team.locator('.section-intro').innerText();
-      expect(line.length).toBeGreaterThan(20);
-      expect(line.length).toBeLessThan(220);
+      await expect(team).toContainText('enhanced PVG check and is registered with the SSSC');
       await expect(page.locator('[data-badge], [data-lanyard-reserve], [data-managers], .manager-list, .lr-name')).toHaveCount(0);
       await team.scrollIntoViewIfNeeded();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -56,28 +54,52 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('parent comments are anonymous or a marked gap, and the policies are a short list of headline points', async ({ page }) => {
+    test('What parents say: the four comments word for word, unattributed with an "initials to be confirmed" mark, and no policies section', async ({ page }) => {
       await page.goto(at(v));
       const sec = page.locator('#parents-say');
       await expect(sec.locator('h2')).toHaveText('What parents say');
       const quotes = sec.locator('figure.quote');
-      if (await quotes.count()) {
-        for (const c of await quotes.locator('figcaption').allInnerTexts()) expect(c.trim()).toBe('A parent');
-      } else {
-        await expect(sec.locator('[data-testimonials-empty] [data-fact-status="missing"]')).toHaveCount(1);
+      await expect(quotes).toHaveCount(4);
+      await expect(quotes.nth(0).locator('blockquote')).toHaveText("My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone");
+      for (const c of await quotes.locator('figcaption').all()) {
+        await expect(c).toHaveText('initials to be confirmed');
+        await expect(c.locator('.fact-flag')).toBeVisible();
       }
-      const pol = page.locator('#policies');
-      await expect(pol.locator('h2')).toHaveText('Our policies in brief');
-      const n = await pol.locator('li').count();
-      expect(n).toBeGreaterThanOrEqual(6);
-      expect(n).toBeLessThanOrEqual(12);
-      for (const t of await pol.locator('li').allInnerTexts()) expect(t.split(/\s+/).length).toBeLessThanOrEqual(6);
-      expect((await pol.innerText()).length).toBeLessThan(700);
+      expect(await sec.innerText()).not.toMatch(/A parent|better than|previous provider/i);
+      await expect(page.locator('#policies')).toHaveCount(0);
+    });
+
+    test('the home sections are in Lesley\'s order, the menu uses her headings, and What we do has three short pieces with nothing to open', async ({ page }) => {
+      await page.goto(at(v));
+      const order = await page.locator('main > section[id], main > nav.jump').evaluateAll((els) => els.map((e) => e.id || 'menu'));
+      expect(order).toEqual(['about', 'menu', 'what-we-do', 'team', 'services', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
+      await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What parents say', 'Life at CASS', 'FAQs', 'Contact us']);
+      await expect(page.locator('#what-we-do .do')).toHaveCount(3);
+      await expect(page.locator('#what-we-do details')).toHaveCount(0);
+      await expect(page.locator('h1')).toHaveText('Clarkston After School Service');
+      await expect(page.locator('#about .hero-line')).toHaveText('Out of school care for families across East Renfrewshire');
+      await expect(page.locator('#about .lede')).toContainText("Hello and welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire for over a decade");
+      await expect(page.locator('#faq h2')).toHaveText('FAQs');
+      await expect(page.locator('#grow-family h2')).toHaveText('Part of the Grow Childcare family');
+      await expect(page.locator('#life-at-cass')).not.toContainText(/look at our settings/i);
+    });
+
+    test('each service section holds its description, contact details and Care Inspectorate number, and a link row jumps to it', async ({ page }) => {
+      await page.goto(at(v));
+      await expect(page.locator('#services article.svc')).toHaveCount(7);
+      const r = page.locator('#riverside');
+      await expect(r.locator('h3')).toHaveText('Come and meet our Riverside team');
+      await expect(r).toContainText('If your child goes to Carolside or Busby Primary School, Riverside is the service for you.');
+      await expect(r).toContainText('CS2014324238');
+      await expect(r.locator('a[href^="tel:"]').first()).toHaveAttribute('href', 'tel:07710618891');
+      await expect(r.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:riverside@clarkstonafterschool.com');
+      await page.locator('.service-links a', { hasText: 'Giffnock' }).click();
+      await expect(page.locator('#giffnock')).toBeInViewport();
     });
 
     test('the new sections do not make the page wider than the screen and use no animation of their own', async ({ page }) => {
       await page.goto(at(v));
-      for (const id of ['team', 'parents-say', 'policies']) {
+      for (const id of ['team', 'parents-say', 'what-we-do', 'services']) {
         const box = await page.locator(`#${id}`).boundingBox();
         expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width + 0.5);
         expect(await page.locator(`#${id} *`).evaluateAll((els) => els.filter((e) => getComputedStyle(e).animationName !== 'none').length)).toBe(0);

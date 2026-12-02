@@ -16,79 +16,57 @@ async function noOverflow(page, where) {
   expect(o.wide, `${where}: nothing sticks out of the screen`).toEqual([]);
 }
 
-test.describe('service directory on phones', () => {
+test.describe('the home page and the service sections on phones', () => {
   for (const w of WIDTHS) {
-    test(`${w}px: every service starts open, can be folded away and opened again, nothing overflows, text and targets are usable`, async ({ page }, info) => {
+    test(`${w}px: every service is a section on the page, nothing overflows, and the Enquire and Call buttons fit and are at least 44px tall`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: 800 });
+      await page.goto('/');
+      await noOverflow(page, `home at ${w}px`);
+      const cards = page.locator('#services article.svc');
+      await expect(cards).toHaveCount(7);
+      await expect(page.locator('main details')).toHaveCount(0);
+      for (let i = 0; i < 7; i++) {
+        const card = cards.nth(i);
+        await card.scrollIntoViewIfNeeded();
+        const cb = await card.boundingBox();
+        for (const btn of await card.locator('a.btn').all()) {
+          const bb = await btn.boundingBox();
+          expect(bb.height, 'tap target height').toBeGreaterThanOrEqual(43.9);
+          expect(bb.x, 'inside the card on the left').toBeGreaterThanOrEqual(cb.x - 0.5);
+          expect(bb.x + bb.width, 'inside the card on the right').toBeLessThanOrEqual(cb.x + cb.width + 0.5);
+        }
+      }
       await page.goto('/our-services');
-      const rows = page.locator('details.service');
-      await expect(rows).toHaveCount(7);
-      await expect(page.locator('details.service[open]')).toHaveCount(7);
-      for (let i = 0; i < 7; i++) await rows.nth(i).locator('summary').tap(); // Hide details
-      await expect(page.locator('details.service[open]')).toHaveCount(0);
-      for (let i = 0; i < 7; i++) await rows.nth(i).locator('summary').tap(); // Show details
-      await expect(page.locator('details.service[open]')).toHaveCount(7);
-      await page.waitForTimeout(450);
-      await noOverflow(page, `directory at ${w}`);
-      const bad = await page.evaluate(() => {
-        const out = [];
-        for (const s of document.querySelectorAll('details.service summary')) { const h = s.getBoundingClientRect().height; if (h < 44) out.push(`summary ${Math.round(h)}px`); }
-        for (const a of document.querySelectorAll('details.service .panel a')) { const r = a.getBoundingClientRect(); if (r.height < 43.5) out.push(`link "${a.textContent.trim().slice(0, 30)}" ${Math.round(r.height)}px`); }
-        for (const e of document.querySelectorAll('details.service .panel dd, details.service .panel li, details.service .s-name, details.service .s-schools')) { const fs = parseFloat(getComputedStyle(e).fontSize); if (fs < 16) out.push(`${e.className || e.tagName} ${fs}px`); }
-        // The long name must wrap, not be cut off.
-        for (const n of document.querySelectorAll('.s-name, .s-schools')) if (n.scrollWidth > n.clientWidth + 1) out.push(`clipped: ${n.textContent.trim().slice(0, 30)}`);
-        return out;
-      });
-      expect(bad).toEqual([]);
+      await noOverflow(page, `our services at ${w}px`);
     });
   }
 
-  test('a deep link opens its service and shows the whole panel on a 320px phone', async ({ page }, info) => {
-    only390(info);
-    await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/our-services#st-clares-and-calderwood-lodge');
-    const d = page.locator('details[data-service="st-clares-and-calderwood-lodge"]');
-    await expect(d).toHaveAttribute('open', '');
-    await page.waitForTimeout(500);
-    const box = await d.locator('.panel').boundingBox();
-    expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(320.5);
-    await expect(d.locator('summary')).toBeInViewport();
-  });
-});
-
-test.describe('services we cover on phones', () => {
   for (const w of [320, 390, 430]) {
-    test(`${w}px: no overflow, a tap opens a service, the panel fits and the schools are readable`, async ({ page }, info) => {
+    test(`${w}px: What we do, the comments, the gallery and the questions stack in one column, and the menu wraps without overflow`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto('/');
-      await noOverflow(page, `home at ${w}`);
-      await expect(page.locator('input[type="search"]')).toHaveCount(0);
-      const d = page.locator('#services details[data-service="riverside"]');
-      await d.locator('summary').tap();
-      await expect(d).toHaveAttribute('open', '');
-      await expect(d.locator('.panel')).toBeVisible();
-      const box = await d.locator('.panel').boundingBox();
-      expect(box.x).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(w + 0.5);
-      await noOverflow(page, `home with a row open at ${w}`);
-    });
-
-    test(`${w}px: the journey, the offer folds, the placeholders and the parent questions stack in one column`, async ({ page }, info) => {
-      only390(info);
-      await page.setViewportSize({ width: w, height: 800 });
-      await page.goto('/');
-      const cols = await page.locator('.journey-steps').evaluate((o) => getComputedStyle(o).gridTemplateColumns.split(' ').length);
-      expect(cols, 'one column of journey steps on a phone').toBe(1);
-      const life = await page.locator('.life-grid').evaluate((o) => getComputedStyle(o).gridTemplateColumns.split(' ').length);
-      expect(life, 'one or two photographs across on a phone').toBeLessThanOrEqual(2);
-      await page.locator('#offer .offer--after details.fold summary').first().tap();
-      await page.locator('#parents details.fold summary').first().tap();
-      await noOverflow(page, `home with folds open at ${w}`);
+      for (const sel of ['#what-we-do .do', '#parents-say figure.quote', '#life-at-cass figure.photo', '#team .team-text, #team .team-photo']) {
+        const xs = await page.locator(sel).evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().x)))]);
+        expect(xs.length, `${sel} start at one left edge`).toBe(1);
+      }
+      await noOverflow(page, `home at ${w}px`);
+      await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What parents say', 'Life at CASS', 'FAQs', 'Contact us']);
+      for (const a of await page.locator('nav.jump a').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(43.9);
     });
   }
+
+  test('a deep link to a service lands on its section on a 320px phone, and the whole section fits', async ({ page }, info) => {
+    only390(info);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/our-services#giffnock');
+    const card = page.locator('#giffnock');
+    await expect(card).toBeInViewport();
+    const bb = await card.boundingBox();
+    expect(bb.x + bb.width).toBeLessThanOrEqual(320.5);
+    await noOverflow(page, 'giffnock at 320px');
+  });
 });
 
 test.describe('enquiry form on phones, including the native controls', () => {
@@ -208,14 +186,14 @@ test.describe('text size, orientation and the home form', () => {
   }
 
   for (const [w, h] of [[844, 390], [667, 375], [932, 430]]) {
-    test(`${w}x${h} landscape phone: no overflow on any page, the menu and the directory work`, async ({ page }, info) => {
+    test(`${w}x${h} landscape phone: no overflow on any page, and the menu and the first service are visible`, async ({ page }, info) => {
       only390(info);
       await page.setViewportSize({ width: w, height: h });
       for (const p of ['/', '/our-services', '/contact-us']) { await page.goto(p); await noOverflow(page, `${p} at ${w}x${h}`); }
       await page.goto('/');
       await expect(page.locator('header.site nav a').first()).toBeVisible();
-      await page.locator('#services details.service summary').first().scrollIntoViewIfNeeded();
-      await expect(page.locator('#services details.service summary').first()).toBeVisible();
+      await page.locator('#services article.svc').first().scrollIntoViewIfNeeded();
+      await expect(page.locator('#services article.svc h3').first()).toBeVisible();
     });
   }
 

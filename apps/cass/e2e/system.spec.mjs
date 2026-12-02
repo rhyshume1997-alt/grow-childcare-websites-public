@@ -74,13 +74,6 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('the timeline: all six headings are the same size and weight', async ({ page }, info) => {
-      onlyTwoWidths(info);
-      await page.goto(at(v));
-      const hs = await page.locator(v === 'designed' ? '.journey-steps .step h3' : '.steps > li h3').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return `${c.fontSize}/${c.fontWeight}`; }));
-      expect(hs).toHaveLength(6);
-      expect(new Set(hs).size, hs.join(', ')).toBe(1);
-    });
   });
 }
 
@@ -161,7 +154,7 @@ for (const v of VERSIONS) {
       onlyTwoWidths(info);
       await page.addInitScript(noNavigate);
       await page.goto(at(v));
-      const btn = page.locator('.btn--primary').first();
+      const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
       await btn.scrollIntoViewIfNeeded();
       await page.mouse.move(2, 2);
       const idle = await btn.evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, dur: getComputedStyle(e).transitionDuration, props: getComputedStyle(e).transitionProperty }));
@@ -205,7 +198,7 @@ for (const v of VERSIONS) {
       const page = await ctx.newPage();
       await page.addInitScript(noNavigate);
       await page.goto(at(v));
-      const btn = page.locator('.btn--primary').first();
+      const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
       await btn.scrollIntoViewIfNeeded();
       const idle = await btn.evaluate((e) => getComputedStyle(e).backgroundColor);
       const { rest, down } = await press(page, btn);
@@ -217,39 +210,15 @@ for (const v of VERSIONS) {
   });
 }
 
-test('Show details and Hide details are pressed like every other button', async ({ page }, info) => {
-  onlyTwoWidths(info);
-  await page.goto(at('designed', '/our-services'));
-  const sum = page.locator('details.service summary').first();
-  const tog = sum.locator('.s-toggle');
-  await sum.scrollIntoViewIfNeeded();
-  const h = await tog.evaluate((e) => e.getBoundingClientRect().height);
-  expect(h).toBeGreaterThanOrEqual(43.5);
-  const box = await sum.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + 10);
-  const rest = await tog.evaluate((e) => ({ t: getComputedStyle(e).transform, s: getComputedStyle(e).boxShadow, dur: getComputedStyle(e).transitionDuration }));
-  expect(parseFloat(rest.dur)).toBeGreaterThanOrEqual(0.08);
-  await page.mouse.down();
-  await page.waitForTimeout(220);
-  const down = await tog.evaluate((e) => ({ t: getComputedStyle(e).transform, s: getComputedStyle(e).boxShadow }));
-  await page.mouse.up();
-  expect(ty(down.t) - ty(rest.t)).toBeGreaterThanOrEqual(1.5);
-  expect(shadowY(down.s)).toBeLessThan(shadowY(rest.s) + 0.01);
-  await expect(page.locator('details.service').first()).not.toHaveAttribute('open', ''); // and the press still toggles it
-  await page.locator('details.service summary').first().focus();
-  const ring = await page.evaluate(() => getComputedStyle(document.activeElement).outlineWidth);
-  expect(parseFloat(ring)).toBeGreaterThanOrEqual(2);
-});
-
 test.describe('haptics: a very short vibration where the device supports it', () => {
   const stub = () => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true); window.__vib = []; Object.defineProperty(Navigator.prototype, 'vibrate', { configurable: true, value: (p) => { window.__vib.push(p); return true; } }); };
 
   for (const v of VERSIONS) {
-    test(`${v}: pressing a button or Show details vibrates once for 10ms, and a plain link or a disabled button does not`, async ({ page }, info) => {
+    test(`${v}: pressing a button vibrates once for 10ms, and a plain link or a disabled button does not`, async ({ page }, info) => {
       onlyTwoWidths(info);
       await page.addInitScript(stub);
       await page.goto(at(v, '/our-services'));
-      const btn = page.locator('.btn--primary').first();
+      const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
       await btn.scrollIntoViewIfNeeded();
       const box = await btn.boundingBox();
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -268,18 +237,6 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     });
   }
 
-  test('designed: the Show details control vibrates too', async ({ page }, info) => {
-    onlyTwoWidths(info);
-    await page.addInitScript(stub);
-    await page.goto(at('designed', '/our-services'));
-    const sum = page.locator('details.service summary').first();
-    await sum.scrollIntoViewIfNeeded();
-    const b = await sum.boundingBox();
-    await page.mouse.move(b.x + 20, b.y + 10);
-    await page.mouse.down(); await page.mouse.up();
-    expect(await page.evaluate(() => window.__vib)).toEqual([10]);
-  });
-
   test('where vibration is not supported (iPhone Safari) nothing breaks and the page still works', async ({ page }, info) => {
     onlyTwoWidths(info);
     const errors = [];
@@ -287,7 +244,7 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     await page.addInitScript(() => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true); Object.defineProperty(Navigator.prototype, 'vibrate', { configurable: true, value: undefined }); });
     await page.goto(at('mix', '/our-services'));
     expect(await page.evaluate(() => typeof navigator.vibrate)).toBe('undefined');
-    const btn = page.locator('.btn--primary').first();
+    const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
     await btn.scrollIntoViewIfNeeded();
     const b = await btn.boundingBox();
     await page.mouse.move(b.x + 10, b.y + 10);
@@ -301,7 +258,7 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     const page = await ctx.newPage();
     await page.addInitScript(stub);
     await page.goto(at('plain', '/our-services'));
-    const btn = page.locator('.btn--primary').first();
+    const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
     await btn.scrollIntoViewIfNeeded();
     const b = await btn.boundingBox();
     await page.mouse.move(b.x + 10, b.y + 10);
@@ -316,7 +273,7 @@ test.describe('haptics: a very short vibration where the device supports it', ()
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.addInitScript(() => { document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true); Object.defineProperty(Navigator.prototype, 'vibrate', { configurable: true, value: () => { throw new Error('refused'); } }); });
     await page.goto(at('designed'));
-    const btn = page.locator('.btn--primary').first();
+    const btn = page.locator('#services .btn--primary').first(); // the first button in the green top band is inverted on purpose, so the plain ones are checked
     const b = await btn.boundingBox();
     await page.mouse.move(b.x + 10, b.y + 10);
     await page.mouse.down(); await page.mouse.up();

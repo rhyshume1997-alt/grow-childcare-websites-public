@@ -9,7 +9,6 @@ const results = path.resolve(here, '../../../reports/cass-e2e');
 fs.mkdirSync(results, { recursive: true });
 
 const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwood-lodge', 'eaglesham', 'giffnock'];
-const ALL_DETAILS = [...SERVICES, 'holiday-club'];
 const PAGES = ['/', '/our-services', '/holiday-club', '/prices', '/contact-us'];
 // Every page in every version, for the checks that apply to all three (marks, targets, requests, text size).
 const ALL = VERSIONS.flatMap((v) => PAGES.map((p) => ({ v, p, url: p === '/' ? `/${v}` : `/${v}${p}` })));
@@ -19,198 +18,7 @@ async function js(browser, info, opts = {}) {
   return { ctx, page: await ctx.newPage() };
 }
 
-test.describe('service directory', () => {
-  test('Our services: all seven items are open by default, with JavaScript off too, and every detail is showing', async ({ browser }, info) => {
-    const { ctx, page } = await js(browser, info, { javaScriptEnabled: false });
-    await page.goto('/our-services');
-    await expect(page.locator('details.service')).toHaveCount(7);
-    for (const id of ALL_DETAILS) {
-      const d = page.locator(`details[data-service="${id}"]`);
-      expect(await d.evaluate((el) => el.open), `${id} starts open`).toBe(true);
-      await expect(d.locator('.panel')).toBeVisible();
-      const text = await d.evaluate((el) => el.textContent);
-      const labels = id === 'holiday-club' ? ['Schools covered', 'Childcare options', 'Opening times', 'Where to find us'] : ['Schools covered', 'Childcare options', 'Opening times', 'School run', 'Registered capacity', 'Base and facilities'];
-      for (const label of labels) expect(text, `${id} has "${label}" in the initial HTML`).toContain(label);
-      await expect(d.locator('a[href^="mailto:"]').first()).toHaveCount(id === 'holiday-club' ? 0 : 1); // holiday club has no mailbox of its own: it uses the enquiry form
-      await expect(d.locator('a.btn--primary')).toHaveAttribute('href', new RegExp(`service=${id}#enquire`));
-    }
-    for (const id of SERVICES) await expect(page.locator(`details[data-service="${id}"] a[href^="tel:"]`)).toHaveCount(2); // the number and the Call button
-    await ctx.close();
-  });
-
-  test('the home page keeps the compact overview: its rows start closed, and Our services is one click away with everything open', async ({ browser }, info) => {
-    const { ctx, page } = await js(browser, info, { javaScriptEnabled: false });
-    await page.goto('/');
-    await expect(page.locator('#services details.service[open]')).toHaveCount(0);
-    await expect(page.locator('#services a[href="/designed/our-services#services"]')).toHaveCount(1);
-    await ctx.close();
-  });
-
-  test('mouse and touch: Hide details folds a row away and Show details opens it again', async ({ page }) => {
-    await page.goto('/our-services');
-    const d = page.locator('details[data-service="netherlee"]');
-    await expect(d).toHaveAttribute('open', '');
-    await expect(d.locator('.panel')).toBeVisible();
-    await expect(d.locator('.t-open')).toBeVisible();
-    await d.locator('summary').click();
-    await expect(d).not.toHaveAttribute('open', '');
-    await expect(d.locator('.panel')).toBeHidden();
-    await expect(d.locator('.t-closed')).toBeVisible();
-    await expect(page.locator('details.service[open]')).toHaveCount(6);
-    await d.locator('summary').click();
-    await expect(d).toHaveAttribute('open', '');
-    await expect(d.locator('.panel')).toBeVisible();
-  });
-
-  test('keyboard: Enter and Space toggle, arrows do not hijack scrolling, Tab order follows the open state, focus is visible', async ({ page }) => {
-    await page.goto('/our-services');
-    const first = page.locator('details.service summary').first();
-    const second = page.locator('details.service summary').nth(1);
-    await first.focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('details.service').first()).not.toHaveAttribute('open', '');
-    // Closed: Tab goes straight to the next row, because the hidden panel holds nothing focusable.
-    await page.keyboard.press('Tab');
-    await expect(second).toBeFocused();
-    await page.keyboard.press('Shift+Tab');
-    await expect(first).toBeFocused();
-    // Arrow keys are left to the browser: focus stays put and nothing changes.
-    await page.keyboard.press('ArrowDown');
-    await expect(first).toBeFocused();
-    await expect(page.locator('details.service[open]')).toHaveCount(6);
-    // Focus ring is drawn.
-    const ring = await first.evaluate((el) => { const s = getComputedStyle(el); return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) }; });
-    expect(ring.style).not.toBe('none');
-    expect(ring.width).toBeGreaterThanOrEqual(2);
-    // Space opens it again. Open: Tab moves into the panel, first to the enquiry button.
-    await page.keyboard.press('Space');
-    await expect(page.locator('details.service').first()).toHaveAttribute('open', '');
-    await page.keyboard.press('Tab');
-    await expect(page.locator('details.service').first().locator('a.btn--primary')).toBeFocused();
-  });
-
-  test('deep link with JavaScript opens the right service, scrolls it into view and focuses its row', async ({ page }) => {
-    await page.goto('/our-services#giffnock');
-    const d = page.locator('details[data-service="giffnock"]');
-    await expect(d).toHaveAttribute('open', '');
-    await expect(d.locator('summary')).toBeFocused();
-    await expect(d.locator('summary')).toBeInViewport();
-    // Changing the hash later works too (hashchange).
-    await page.evaluate(() => { location.hash = '#eaglesham'; });
-    await expect(page.locator('details[data-service="eaglesham"]')).toHaveAttribute('open', '');
-    // The holiday club is linkable as well.
-    await page.goto('/our-services#holiday-club');
-    await expect(page.locator('details[data-service="holiday-club"]')).toHaveAttribute('open', '');
-  });
-
-  test('deep link with JavaScript off still opens the service (the browser reveals the closed panel)', async ({ browser }, info) => {
-    const { ctx, page } = await js(browser, info, { javaScriptEnabled: false });
-    await page.goto('/our-services#riverside');
-    await expect(page.locator('details[data-service="riverside"]')).toHaveAttribute('open', '');
-    await expect(page.locator('details[data-service="riverside"] .panel')).toBeVisible();
-    await ctx.close();
-  });
-
-  test('reduced motion: opening is instant and nothing animates', async ({ browser }, info) => {
-    const { ctx, page } = await js(browser, info, { reducedMotion: 'reduce' });
-    await page.goto('/our-services');
-    await page.locator('details[data-service="carlibar"] summary').click(); // fold it away
-    await page.locator('details[data-service="carlibar"] summary').click(); // and open it again
-    const animations = await page.evaluate(() => document.getAnimations().length);
-    expect(animations).toBe(0);
-    await expect(page.locator('details[data-service="carlibar"] .panel')).toBeVisible();
-    await ctx.close();
-  });
-
-  test('normal motion: the panel finishes opening at its full height', async ({ page }) => {
-    await page.goto('/our-services');
-    await page.locator('details[data-service="eaglesham"] summary').click(); // fold it away
-    await page.locator('details[data-service="eaglesham"] summary').click(); // and open it again
-    await page.waitForTimeout(700);
-    const h = await page.locator('details[data-service="eaglesham"] .panel').evaluate((el) => el.getBoundingClientRect().height);
-    expect(h).toBeGreaterThan(150);
-  });
-
-  test('screen reader view: the directory exposes names, and a record of the accessibility tree is saved', async ({ page }, info) => {
-    await page.goto('/our-services');
-    await expect(page.locator('details.service summary').first()).toHaveAccessibleName(/^Riverside.*Serves Carolside Primary School and Busby Primary School/);
-    if (info.project.name.endsWith('@390')) {
-      fs.writeFileSync(path.join(results, 'directory-aria-snapshot-390.txt'), await page.locator('.directory').ariaSnapshot());
-    }
-  });
-});
-
-test.describe('services we cover (accordion, no search)', () => {
-  test('there is no search box anywhere, with or without JavaScript, and the seven locations are all kept', async ({ browser, page }, info) => {
-    const { ctx, page: plain } = await js(browser, info, { javaScriptEnabled: false });
-    for (const pg of [plain, page]) {
-      await pg.goto('/');
-      await expect(pg.locator('input[type="search"], [data-finder]')).toHaveCount(0);
-      await expect(pg.locator('#services details.service')).toHaveCount(7);
-      await expect(pg.locator('#services details.service[open]')).toHaveCount(0);
-    }
-    await ctx.close();
-  });
-
-  test('every school maps to the service the live site names (all ten, none missing, none twice)', async ({ page }) => {
-    await page.goto('/');
-    const rows = await page.locator('#services details.service:not(.service--holiday)').evaluateAll((els) => els.map((el) => [el.dataset.service, el.querySelector('.panel dl.meta > div dd').textContent.replace(/\(unconfirmed\)/g, '').replace(/\s+/g, ' ').trim()]));
-    const expected = {
-      riverside: ['Carolside Primary School', 'Busby Primary School'], carlibar: ['Carlibar Primary School', 'St John’s Primary School'],
-      netherlee: ['Netherlee Primary School'], 'st-clares-and-calderwood-lodge': ['St Clare’s Primary School', 'Calderwood Lodge Primary School'],
-      eaglesham: ['Eaglesham Primary School'], giffnock: ['Giffnock Primary School', 'Braidbar Primary School'],
-    };
-    let total = 0;
-    for (const [id, text] of rows) { for (const school of expected[id]) { expect(text, `${id} lists ${school}`).toContain(school); total++; } }
-    expect(total).toBe(10);
-  });
-
-  test('each row reveals schools, childcare options, opening times and the enquiry route, and opens and closes by keyboard', async ({ page }) => {
-    await page.goto('/');
-    const d = page.locator('#services details[data-service="netherlee"]');
-    const summary = d.locator('summary');
-    await summary.focus();
-    await page.keyboard.press('Enter');
-    await expect(d).toHaveAttribute('open', '');
-    for (const label of ['Schools covered', 'Childcare options', 'Opening times']) await expect(d.locator('dt', { hasText: label })).toBeVisible();
-    await expect(d.locator('a.btn--primary')).toHaveAttribute('href', /service=netherlee#enquire/);
-    await page.keyboard.press('Space');
-    await expect(d).not.toHaveAttribute('open', '');
-  });
-
-  test('each row has its own Call button with that service\'s number, and the Enquire button works, with no Famly link', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('#services details[data-service="giffnock"] summary').click();
-    const d = page.locator('#services details[data-service="giffnock"]');
-    await expect(d.locator('a.btn--secondary[href^="tel:"]')).toHaveCount(1);
-    await expect(d.locator('a.btn--secondary[href^="tel:"]')).toContainText('Call Giffnock');
-    await expect(d.locator('a.btn--primary')).toHaveAttribute('href', /service=giffnock#enquire/);
-    await expect(page.locator('a[href*="famly"], [data-famly]')).toHaveCount(0);
-  });
-});
-
-test.describe('the school day, what we offer, parent information and the Grow family', () => {
-  test('From breakfast to home time shows the six steps in order with the school run as the key steps', async ({ page }) => {
-    await page.goto('/');
-    const steps = page.locator('#school-day .step h3');
-    await expect(steps).toHaveText(['Parent drop off', 'Breakfast club', 'To school', 'Collected from school', 'After school activities', 'Parent collection']);
-    await expect(page.locator('#school-day .step--key')).toHaveCount(2);
-    await expect(page.locator('#school-day img, #school-day svg, #school-day canvas')).toHaveCount(0);
-  });
-
-  test('What we offer has breakfast club, after school care and holiday club, each with four folds that open independently', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#offer article.offer h3')).toHaveText(['Breakfast club', 'After school care', 'Holiday club']);
-    const a = page.locator('#offer .offer--breakfast details.fold');
-    await expect(a).toHaveCount(4);
-    await a.nth(0).locator('summary').click();
-    await a.nth(1).locator('summary').click();
-    await expect(page.locator('#offer .offer--breakfast details.fold[open]')).toHaveCount(2);
-    await expect(a.nth(0).locator('.s-toggle')).toBeVisible();
-    await a.nth(0).locator('summary').click();
-    await expect(page.locator('#offer .offer--breakfast details.fold[open]')).toHaveCount(1);
-  });
-
+test.describe('life at CASS and the Grow family', () => {
   test('Life at CASS has at least six distinct marked placeholders, each describing the photograph to take, no images and no children', async ({ page }) => {
     await page.goto('/');
     const frames = page.locator('#life-at-cass figure.photo');
@@ -221,26 +29,17 @@ test.describe('the school day, what we offer, parent information and the Grow fa
     expect(new Set(briefs).size, 'every brief is different').toBe(briefs.length);
     for (const b of briefs) { expect(b).toMatch(/Photograph to take/); expect(b, 'a brief never asks for a child in the picture').not.toMatch(/\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i); }
     await expect(page.locator('#life-at-cass .photo-ph .fact-flag')).toHaveCount(await frames.count());
+    if (page.viewportSize().width > 640) { // on phones the unfilled photo ideas stay small, so only the wide layout is 4:3
     const ratios = await page.locator('#life-at-cass .photo-ph, #life-at-cass .photo-frame img').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.width / r.height; }));
     for (const r of ratios) expect(Math.abs(r - 4 / 3), 'all frames are 4:3').toBeLessThan(0.02);
+    }
     const styles = await page.locator('#life-at-cass .photo-frame').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return [c.borderRadius, c.boxShadow, c.borderTopWidth]; }));
     for (const [radius, shadow] of styles) { expect(radius, 'the same radius as every other box').toBe('6px'); expect(shadow).toBe('none'); }
   });
 
-  test('Parent information is an accordion with the eight questions and invents nothing: unconfirmed answers are marked', async ({ page }) => {
-    await page.goto('/');
-    const folds = page.locator('#parents details.fold');
-    await expect(folds).toHaveCount(8);
-    await folds.nth(3).locator('summary').click();
-    await expect(folds.nth(3)).toHaveAttribute('open', '');
-    const text = await page.locator('#parents').innerText();
-    expect(text).not.toMatch(/£|\bVAT\b/);
-    expect(text).toMatch(/to be supplied|to be decided|unconfirmed/i);
-  });
-
   test('Part of the Grow family is on the page and in every footer, with no address invented', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#grow-family h2')).toHaveText(/Part of the Grow family/);
+    await expect(page.locator('#grow-family h2')).toHaveText(/Part of the Grow Childcare family/);
     await expect(page.locator('#grow-family')).toContainText('Wedding Crèche Scotland');
     await expect(page.locator('#grow-family a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app');
     await expect(page.locator('#grow-family a[data-cross-site="wedding-creche"]')).toHaveAttribute('href', 'https://gcw-wedding-preview.vercel.app');
@@ -254,70 +53,6 @@ test.describe('the school day, what we offer, parent information and the Grow fa
 });
 
 test.describe('client feedback: handbook information', () => {
-  test('each service shows only the options it runs: Carlibar is after school care only, Eaglesham has both', async ({ page }) => {
-    await page.goto('/');
-    const carlibar = page.locator('#services details[data-service="carlibar"]');
-    await carlibar.locator('summary').click();
-    await expect(carlibar.locator('.panel')).toContainText('After school care');
-    await expect(carlibar.locator('.panel')).toContainText('Breakfast club: not available at this service');
-    await expect(carlibar.locator('.panel')).not.toContainText('7:30am');
-    const eaglesham = page.locator('#services details[data-service="eaglesham"]');
-    await eaglesham.locator('summary').click();
-    await expect(eaglesham.locator('.panel')).toContainText('Breakfast club: 7:30am until 9am');
-    await expect(eaglesham.locator('.panel')).toContainText('After school care: from school closure until 6pm');
-    await expect(eaglesham.locator('.panel')).toContainText(/Jackton Primary pupils can attend after school care, but parents must arrange transport/);
-  });
-
-  test('registered capacities are shown per service and marked unconfirmed', async ({ page }) => {
-    await page.goto('/');
-    const expected = { riverside: '33', carlibar: '60', netherlee: '60', 'st-clares-and-calderwood-lodge': '100', eaglesham: '60', giffnock: '64' };
-    for (const [id, n] of Object.entries(expected)) {
-      const d = page.locator(`#services details[data-service="${id}"]`);
-      await d.locator('summary').click();
-      const dd = d.locator('dl.meta > div', { hasText: 'Registered capacity' }).locator('dd');
-      await expect(dd).toContainText(n);
-      await expect(dd.locator('[data-fact-status="unverified"]')).toHaveCount(1);
-    }
-  });
-
-  test('walking buses are named for Riverside, Giffnock and Netherlee only, and School collection lists all six services', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#school-day .step--key').first()).toContainText('Walking buses operate from Riverside, Giffnock and Netherlee');
-    await expect(page.locator('#school-collection .run-list dt')).toHaveText(['Riverside', 'Carlibar', 'Netherlee', 'St Clare’s and Calderwood Lodge', 'Eaglesham', 'Giffnock']);
-    const withBus = await page.locator('#school-collection .run-list > div').evaluateAll((els) => els.filter((e) => /walking bus/i.test(e.textContent)).map((e) => e.querySelector('dt').textContent));
-    expect(withBus).toEqual(['Riverside', 'Netherlee', 'Giffnock']);
-  });
-
-  test('the three opening times are shown on the offer, and the holiday club has a shorter session and a packed lunch', async ({ page }) => {
-    await page.goto('/');
-    const offer = await page.locator('#offer').evaluate((el) => el.textContent);
-    expect(offer).toContain('7:30am until 9am');
-    expect(offer).toContain('from school closure until 6pm');
-    expect(offer).toContain('7:45am until 6pm');
-    expect(offer).toContain('10am until 3pm');
-    expect(offer).toContain('Children bring a packed lunch');
-    expect(offer).toMatch(/drinks, snacks, indoor and outdoor activities, independent play and organised activities/);
-  });
-
-  test('Our story: history since August 2014 and four themes, no stars and no review widget', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#our-story .story-lead')).toContainText('since August 2014');
-    await expect(page.locator('#our-story h3')).toHaveText(['Settling in', 'Children take part', 'Outdoor play', 'Working with families']);
-    const body = await page.locator('body').evaluate((b) => b.textContent);
-    expect(body).not.toMatch(/★|⭐|google review|trustpilot|\bout of 5\b/i);
-    await expect(page.locator('iframe, [class*="stars"], [class*="google"], [class*="rating"]')).toHaveCount(0);
-  });
-
-  test('Care Inspectorate: a row per service with a clearly marked gap and no link until the report is verified', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#care-inspectorate .ci-list li')).toHaveCount(6);
-    await expect(page.locator('#care-inspectorate .ci-link .fact-flag')).toHaveCount(6);
-    await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(1); // only St Clare's, from the public search, marked unconfirmed
-    await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
-    await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
-    await expect(page.locator('#care-inspectorate')).toContainText('checked against the Care Inspectorate register');
-  });
-
   test('enquiries: general and service specific routes are signposted (no recruitment route), with one general link and no Famly', async ({ page }) => {
     await page.goto('/contact-us');
     const kinds = page.locator('[data-enquiry-kinds] a');
@@ -446,12 +181,11 @@ test.describe('draft facts are always marked', () => {
     });
   }
 
-  test('the home page shows the breakfast time, prices and parent comments as gaps, never as values', async ({ page }) => {
+  test('the home page shows unconfirmed gaps as marks, never a price', async ({ page }) => {
     await page.goto('/');
     const text = await page.locator('main').evaluate((m) => m.textContent);
-    expect(text).not.toMatch(/7\.30|£/);
-    expect(text).toMatch(/to be decided/);
-    expect(text).toMatch(/to be supplied/i);
+    expect(text).not.toMatch(/£/);
+    expect(text).toMatch(/to be supplied|to be confirmed/i);
   });
 });
 

@@ -136,33 +136,24 @@ for (const v of VERSIONS) {
         await page.goto(at(v, p));
         await expect(page.locator('footer.site [data-company-note]')).toContainText('Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014.');
       }
-      await page.goto(at(v));
-      await expect(page.locator('#our-story [data-company-note]')).toContainText('formerly Clarkston After School Service Ltd');
     });
   });
 
   test.describe(`${v}: the rest of the email`, () => {
-    test('breakfast club from 7:30am is on the home page, the services and the contact page, marked unconfirmed', async ({ page }) => {
+    test('breakfast club from 7.30am is on the home page, the services and the contact page, marked unconfirmed', async ({ page }) => {
       for (const p of ['', '/our-services', '/contact-us']) {
         await page.goto(at(v, p));
         const text = await page.locator('main').evaluate((m) => m.textContent);
-        expect(text, `${v}${p}`).toMatch(/7:30am until 9am/);
+        expect(text, `${v}${p}`).toMatch(/7\.30am/);
       }
     });
 
-    test('school drop off and collection are prominent: in the first screens, with the walking buses, and a row per service', async ({ page }) => {
+    test('school drop off and collection are on the home page: the morning school run, the walking buses, and a School run line in every service section', async ({ page }) => {
       await page.goto(at(v));
-      const where = v === 'designed' ? '#school-day' : '#drop-off';
-      await expect(page.locator(where)).toContainText(/Walking buses operate from Riverside, Giffnock and Netherlee/);
-      const y = await page.locator(where).evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
-      expect(y, 'within the first few screens').toBeLessThan(v === 'designed' ? 2600 : page.viewportSize().width >= 1000 ? 2200 : 3400);
-      await expect(page.locator('#school-collection')).toBeVisible();
-      await expect(page.locator('#school-collection')).toContainText('School collection');
-      for (const id of SERVICES) {
-        const name = { 'st-clares-and-calderwood-lodge': 'St Clare’s and Calderwood Lodge' }[id] ?? id[0].toUpperCase() + id.slice(1);
-        await expect(page.locator('#school-collection, #school-day').first()).toBeVisible();
-        expect(await page.locator('main').evaluate((m, n) => m.textContent.includes(n), name)).toBe(true);
-      }
+      await expect(page.locator('#what-we-do')).toContainText(/we take them to school for 9am/);
+      await expect(page.locator('#faq')).toContainText(/A walking bus runs from Riverside, Giffnock and Netherlee/);
+      for (const id of SERVICES) await expect(page.locator(`#${id}`)).toContainText('School run');
+      await expect(page.locator('#riverside')).toContainText('A walking bus operates from this service');
     });
 
     test('Famly is gone from every page: no link, no embed', async ({ page }) => {
@@ -200,19 +191,24 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('Care Inspectorate: a marked gap for each service and no link, until a verified report address is entered', async ({ page }) => {
+    test('Care Inspectorate: each service section shows its registration number marked unconfirmed, and only St Clare\'s links to its report', async ({ page }) => {
       await page.goto(at(v));
-      await expect(page.locator('#care-inspectorate .ci-list li')).toHaveCount(6);
-      await expect(page.locator('#care-inspectorate .ci-link .fact-flag')).toHaveCount(6);
-      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveCount(1); // only St Clare's, from the public search, marked unconfirmed
-      await expect(page.locator('#care-inspectorate a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
-      await expect(page.locator('#care-inspectorate .ci-link', { hasText: 'Read the inspection report' }).locator('.fact-flag')).toHaveText('unconfirmed');
+      const numbers = { riverside: 'CS2014324238', carlibar: 'CS2025000341', netherlee: 'CS2017360298', 'st-clares-and-calderwood-lodge': 'CS2017354277', eaglesham: 'CS2021000125', giffnock: 'CS2023000408' };
+      for (const [id, n] of Object.entries(numbers)) {
+        const ci = page.locator(`#${id} .svc-ci`);
+        await expect(ci).toContainText(n);
+        await expect(ci.locator('.fact-flag').first()).toHaveText('unconfirmed');
+      }
+      await expect(page.locator('#services a[href*="careinspectorate"]')).toHaveCount(1);
+      await expect(page.locator('#services a[href*="careinspectorate"]')).toHaveAttribute('href', /^https:\/\/www\.careinspectorate\.scot\/.*clarkston-after-school-service-st-clares$/);
+      await expect(page.locator('#care-inspectorate')).toHaveCount(0);
     });
 
-    test('six services each show schools, hours, base and facilities and contact, and holiday club is there too', async ({ page }) => {
+    test('six services each show what they run, where they are, the school run, contact and their Care Inspectorate number, and holiday club is there too', async ({ page }) => {
       await page.goto(at(v, '/our-services'));
       const text = await page.locator('main').evaluate((m) => m.textContent);
-      for (const label of ['Schools covered', 'Opening times', 'Base and facilities', 'Holiday club']) expect(text, `${v}: ${label}`).toContain(label === 'Schools covered' && v !== 'designed' ? 'Serves' : label);
+      for (const label of ['What we run', 'Where', 'School run', 'Care Inspectorate', 'Holiday club']) expect(text, `${v}: ${label}`).toContain(label);
+      await expect(page.locator('article.svc')).toHaveCount(7);
       for (const id of SERVICES) expect(await page.locator(`a[href^="mailto:"][data-route="${id}"]`).count(), `${v} ${id} email`).toBeGreaterThan(0);
       for (const id of SERVICES) expect(await page.locator(`a[href^="tel:"][data-route="${id}"]`).count(), `${v} ${id} phone`).toBeGreaterThan(0);
     });
