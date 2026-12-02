@@ -2,33 +2,26 @@
 import { linker } from '../../lib/versions.mjs';
 import { jsonld } from '@grow/seo';
 import { SITE_KEY } from '../site.mjs';
-import { TEAM } from '../data/team.mjs';
-import { enquiryHref } from '../data/enquiry.mjs';
+import { TEAM_LINE, TEAM_PHOTO as P } from '../data/team.mjs';
 const { Layout } = Astro.props;
 const L = linker(Astro);
-const E = (k: string) => L(enquiryHref(k));
+// A photograph shows only when it is fully filled in and approved, and never when it could show children.
+if (P.src && P.showsChildren !== false) throw new Error('The team photograph must have showsChildren set to false. The client does not want children in website photographs.');
+const approved = Boolean(P.src && P.alt && P.caption && P.approvedBy && P.showsChildren === false);
 ---
-<Layout path={L('/team')} title="Meet the management team | Grow Childcare" description="The people who lead Grow Childcare: director, HR and training, office administration and finance." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+<Layout path={L('/team')} title="Meet your team | Grow Childcare" description="The team behind Grow Childcare." jsonLd={[jsonld.webSite(SITE_KEY)]}>
   <section class="page-head tone-dark"><div class="wrap">
-    <h1>Meet the management team</h1>
-    <p class="lede">The people who lead Grow Childcare. <span class="draft">Draft</span></p>
+    <h1>Meet your team</h1>
+    <p class="lede">{TEAM_LINE} <span class="draft">Draft</span></p>
   </div></section>
   <section aria-labelledby="team-h"><div class="wrap">
     <h2 id="team-h" class="sr-only">Our team</h2>
-    <ul class="profiles">
-      {TEAM.map((m) => (
-        <li class="profile" id={m.key}>
-          <figure class="portrait">
-            {m.photo ? <img src={m.photo} alt={m.alt ?? ''} width="320" height="400" loading="lazy" /> : <figcaption>Approved photograph to come</figcaption>}
-          </figure>
-          <div>
-            <h3>{m.role}</h3>
-            <p class="profile-name">{m.name ?? <>Name to be confirmed <span class="draft">Unconfirmed</span></>}</p>
-            <p>{m.bio ?? <>An approved biography will go here. <span class="draft">To be supplied</span></>}</p>
-            {m.route && <p class="small"><a href={E(m.route)}>{m.contact ?? `Contact ${m.role}`}</a></p>}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <figure class="team-photo" data-photo="team-photo" data-approved={approved ? 'true' : 'false'}>
+      {approved
+        ? <img src={P.src!} alt={P.alt!} loading="lazy" width="1200" height="800" />
+        : <div class="team-photo-ph"><span class="draft">Placeholder</span><span class="team-photo-note">{P.brief}</span><figcaption>Approved photograph to come</figcaption></div>}
+      {approved && <figcaption>{P.caption}</figcaption>}
+    </figure>
+    <p class="team-contact"><a href={L('/contact#enquire')}>Get in touch with the team</a></p>
   </div></section>
 </Layout>

@@ -1,20 +1,28 @@
-// The enquiry routes on Grow, and who each one goes to. SIMULATED: nothing is sent, stored or followed up.
-// Recipients are configured here, in one place. The form never contacts an inbox: the simulation only says which team the
-// enquiry would go to. lib/enquiry-delivery.mjs holds the (switched off) delivery code and ENQUIRY-GOING-LIVE.md says how to turn it on. (facts/routing.yaml is the shared copy and is the lead's; see SHARED-REQUESTS.md.)
+// The enquiry routes on Grow, and who each one goes to.
 //   General enquiries            -> office administration
 //   Recruitment, training        -> HR
 //   Professional or partner      -> office administration (PROPOSED: the brief did not name a recipient)
+//   Clarkston After School, Wedding Crèche Scotland -> LINKS OUT to those businesses' own websites (never emailed from Grow)
+// NO mailbox address, person's name or key is stored in this repository. The mailbox for each route is a private Vercel setting,
+// GROW_ENQUIRY_ROUTES_JSON, read only by api/enquiry.mjs (ENQUIRY-GOING-LIVE.md). Until live emails are switched on, the form is a
+// SIMULATION: nothing is sent, stored or followed up, and it only says which team the message would go to.
 import { SERVICES } from './services.mjs';
 
 const env = (k) => globalThis.process?.env?.[k] || null;
-// The addresses come from the client's email (Lesley): general enquiries to hello@, recruitment and training to hr@. They are
-// CLIENT-SUPPLIED and not yet verified, so they are flagged wherever they are shown. They can be overridden at build time with
-// GROW_INBOX_OFFICE and GROW_INBOX_HR. NO PERSON'S NAME is stored here: the email named the people who answer each inbox, and whether
-// their names may appear is a question for the client (OUTSTANDING-QUESTIONS.md). Nothing here sends anything: sending is simulated.
+// The team a route belongs to (labels only: no addresses).
 export const RECIPIENTS = {
-  'office-administration': { label: 'Office administration', inbox: env('GROW_INBOX_OFFICE') ?? 'hello@growchildcare.co.uk', status: 'unverified' },
-  hr: { label: 'HR', inbox: env('GROW_INBOX_HR') ?? 'hr@growchildcare.co.uk', status: 'unverified' },
+  'office-administration': { label: 'Office administration', status: 'unverified' },
+  hr: { label: 'HR', status: 'unverified' },
 };
+
+// Live emails, decided when the site is BUILT (private build settings, never in the repository). The page needs to know only whether live
+// emails are on, whether the sender gets a "we have it" email, and which routes have a mailbox set. Never the addresses themselves.
+export function liveBuildConfig(vars = { live: env('GROW_ENQUIRY_LIVE'), ack: env('GROW_ENQUIRY_ACK'), routes: env('GROW_ENQUIRY_ROUTES_JSON') }) {
+  const live = vars.live === '1';
+  let routes = [];
+  if (live) { try { const j = JSON.parse(vars.routes ?? ''); if (j && typeof j === 'object' && !Array.isArray(j)) routes = Object.keys(j).filter((k) => Object.hasOwn(j, k) && ['general', 'recruitment', 'training', 'professional'].includes(k)); } catch { routes = []; } }
+  return { live, ack: live && vars.ack === '1', routes };
+}
 
 // `nudge` is the short note shown under the chooser for that route.
 export const ENQUIRY_ROUTES = [

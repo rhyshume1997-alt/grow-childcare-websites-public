@@ -23,8 +23,8 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 
 ## Added with the recruitment and professional revision
 - Client's own wording for: working within childcare, career development, the working environment and staff training; any approved vacancies (title, service, location, hours, pay only if it may be published), with who approved each and when.
-- Who answers: office administration inbox, HR inbox (set `GROW_INBOX_OFFICE` / `GROW_INBOX_HR` or edit `src/data/enquiry.mjs`), and who answers professional and partner enquiries (proposed: office administration).
-- Management team: names, approved biographies and approved photographs (with consent and alt text) for the director, HR and training, office administration and finance.
+- Team: one approved group photograph (adults only, no children, with consent and alt text), and approval of the one warm line. No names, bios or roles are published.
 - The relationship between Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland (separate companies, branches or trading names), the legal entity and registered details, to verify before publication.
 - Approved existing staff resources to signpost (and their addresses).
 - Confirmation of the 2014 start year and the history wording.
+- Enquiry mailboxes for each route (general, recruitment, training, professional): private settings only, see ENQUIRY-GOING-LIVE.md. General and professional are not decided.

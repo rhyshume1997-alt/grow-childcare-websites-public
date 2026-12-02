@@ -38,7 +38,6 @@ footer.site :focus-visible { outline-color: #ffd54a; }
 .band { background: var(--band); border-block: 0; }
 form.enquiry input, form.enquiry select, form.enquiry textarea { font-family: var(--text); border-color: var(--evergreen); background: #fff; }
 .nudge, [data-enquiry-result]:not(:empty) { border-color: var(--green); background: #fff; }
-.portrait { background: var(--band); border-color: var(--green); border-radius: 999px 999px 0 0; }
 
 /* the small leaf touch: a sprig beside the opening words, and the values words as leaf-shaped labels (all static) */
 .sprig-touch { margin: 0.4rem 0 0; max-width: 18rem; }

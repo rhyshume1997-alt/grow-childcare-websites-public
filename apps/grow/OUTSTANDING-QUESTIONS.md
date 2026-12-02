@@ -32,6 +32,10 @@ Everything below is marked on the site as Draft, Unverified, Unconfirmed or To b
 ## From the 15:44 email (history, names, addresses)
 16. Please confirm the company story shown as "To be verified": trading since 2014, originally Clarkston After School Service Ltd, renamed because the old name was too local, expanding year on year, and that Grow Childcare is the Companies House business name.
 17. Which service opened during the pandemic? Until it is confirmed the site says only that "a service opened during the pandemic".
-18. The email names the contacts for recruitment and training (HR) and for general enquiries. Their names are NOT on the site or in the public repository. May they be named publicly (with the role)? Staff names and photos stay off until approved.
-19. Please confirm hr@growchildcare.co.uk and hello@growchildcare.co.uk are live inboxes. Both show as "(Unverified)" until then.
-20. Professional enquiries are proposed to go to the general inbox. Is that right?
+
+## Live enquiry emails and the team page (this round)
+24. Which mailbox takes each route? Recruitment and training: the HR mailbox, as your email said. General enquiries: not decided (you are moving CASS general to yourself, so do not assume Grow). Professional, school and partner enquiries: not decided. Each is only a private setting (ENQUIRY-GOING-LIVE.md); a route with no mailbox takes no messages.
+25. Who controls the sending domain's DNS, so the Resend records (SPF, DKIM) can be added, and which sender address do you want?
+26. Is the draft live-form wording right, and does the privacy notice match it (messages are emailed to the team and not stored on the site)? Should the sender get a "we have it" email? It is off.
+27. Meet your team: do you want a team photograph at all? If yes, only staff who have agreed to be in it, adults only, no children, and who approves it. The one warm line is a draft for your wording. No names, roles, bios or social details are published, as you asked.
+

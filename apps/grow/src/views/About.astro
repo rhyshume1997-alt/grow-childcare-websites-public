@@ -28,7 +28,7 @@ const L = linker(Astro);
       <Claim text={NAME.text} />
       <h2 class="spaced">Who this website is for</h2>
       <Claim text={PURPOSE.text} />
-      <p><a href={L('/careers')}>Careers</a>, <a href={L('/training')}>training</a>, <a href={L('/team')}>our management team</a> and <a href={L('/partnerships')}>professional enquiries</a>, or <a href={L('/contact')}>get in touch</a>.</p>
+      <p><a href={L('/careers')}>Careers</a>, <a href={L('/training')}>training</a>, <a href={L('/team')}>our team</a> and <a href={L('/partnerships')}>professional enquiries</a>, or <a href={L('/contact')}>get in touch</a>.</p>
       <h2 class="spaced">How the pieces fit together</h2>
       <p>Families looking for childcare should use <CrossLink s={first}>{first.name}</CrossLink> or <CrossLink s={second}>{second.name}</CrossLink>{second.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}. Each has its own website. <span class="draft">Draft</span></p>
       <p>Whether these are separate companies, branches or trading names of Grow Childcare is still to be confirmed, so this site does not say. <span class="draft">To be confirmed</span></p>

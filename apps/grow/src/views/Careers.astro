@@ -5,15 +5,15 @@ import { SITE_KEY } from '../site.mjs';
 import { SERVICES } from '../data/services.mjs';
 import { VACANCIES, CAREER_AREAS } from '../data/careers.mjs';
 import { approvedVacancies, vacanciesHtml } from '../../lib/vacancies.mjs';
-import { enquiryHref, ROUTING_TABLE } from '../data/enquiry.mjs';
+import { enquiryHref, ROUTING_TABLE, liveBuildConfig } from '../data/enquiry.mjs';
 import EnquiryForm from '../components/EnquiryForm.tsx';
-import InboxLink from '../components/InboxLink.astro';
 const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
 const open = approvedVacancies(VACANCIES);
 const names = Object.fromEntries(SERVICES.map((s) => [s.key, s.name]));
 const { Layout } = Astro.props;
 const L = linker(Astro);
+const enquiry = liveBuildConfig(); // private build settings: live emails are OFF unless GROW_ENQUIRY_LIVE=1 at build
 const E = (k: string) => L(enquiryHref(k));
 ---
 <Layout path={L('/careers')} title="Careers at Grow Childcare | Work with us" description="Working in childcare with Grow Childcare: what the work is like, how people develop, available roles and how to get in touch." jsonLd={[jsonld.webSite(SITE_KEY)]}>
@@ -58,9 +58,9 @@ const E = (k: string) => L(enquiryHref(k));
       <div class="section-head">
         <h2 id="register-h">Register your interest</h2>
         <p>If you would like us to keep you in mind, tell us who you are and what you are interested in. Your message goes to HR. <span class="draft">Draft</span></p>
-        <p class="small">This is a simulation for now: nothing is sent or saved. You can also email HR at <InboxLink team="hr" />.</p>
+        <p class="small">This is a simulation for now: nothing is sent or saved.</p>
       </div>
-      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" />
+      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} />
     </div>
   </section>
 

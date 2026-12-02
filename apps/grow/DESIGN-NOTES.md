@@ -209,13 +209,13 @@ The client has revised Grow's purpose. Grow now represents the wider organisatio
 
 **Training.** An approach section with no courses, qualifications or accreditations, a visible list of what the team still needs to supply, and a route to HR.
 
-**Management team.** Editable profiles for director, HR and training, office administration and finance (`src/data/team.mjs`): name, biography, approved photograph and alt text, each with its own placeholder until supplied.
+**Meet your team.** One team photograph (a marked placeholder until approved: adults only, no children) and one warm draft line, on `/team`. No names, roles, biographies, social details or per-person cards, as the client asked (`src/data/team.mjs`, same approach as CASS).
 
 **Partnerships.** Schools, childcare professionals, potential partners, other organisations; factual, no partners named, one professional-enquiry route.
 
 **Existing staff.** `src/data/staff.mjs` lists approved existing resources only. None are supplied, so the page says so. No portal, sign-in, documents, training platform or HR system, and the page says it is not a staff portal.
 
-**Enquiries.** Four selectable routes plus the two businesses: general (office administration), recruitment and training (HR), professional (office administration, proposed because the brief named no recipient). Recipients are configured in one place (`src/data/enquiry.mjs`, with `GROW_INBOX_OFFICE` and `GROW_INBOX_HR` for the addresses, `null` until supplied). Sending is simulated: the form only says which team it would go to. The form takes no CV, file or sensitive detail. Pages link to a route with `/contact?topic=<route>#enquire`.
+**Enquiries.** Four selectable routes (general, recruitment, training, professional) plus links out to the two customer businesses, which are never emailed from Grow. Simulated by default; live emails through Resend are built and switched off (`api/enquiry.mjs`, `ENQUIRY-GOING-LIVE.md`): every route's mailbox is a private setting, none is in the repository.
 
 Revision 7 note: the Baskervville italic face is now preloaded with the other fonts. Without it the large italic numerals on the careers page swapped late on phones and caused a layout shift of 0.001; with the preload every page measures 0.
 

@@ -87,12 +87,6 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: 4px; 
 .to-supply { border: 3px solid var(--rule); padding: 1rem 1.25rem; background: var(--paper); align-self: start; }
 .to-supply ul { margin: 0 0 1rem; padding-left: 1.3rem; }
 .small-h { font-size: 1.2rem; border: 0; padding: 0; margin-bottom: 0.5rem; }
-.profiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
-@media (min-width: 46rem) { .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.profile { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: start; border-top: 3px solid var(--rule); padding-top: 0.8rem; }
-.portrait { margin: 0; min-height: 8.5rem; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 0.4rem; border: 2px solid var(--rule); background: var(--band); font-size: 0.875rem; line-height: 1.4; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
-.profile-name { font-style: italic; }
 .two-up { display: grid; gap: 2rem; }
 @media (min-width: 46rem) { .two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .resource-list { margin: 0 0 1.2rem; padding-left: 1.3rem; }

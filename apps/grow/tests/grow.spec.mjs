@@ -5,10 +5,14 @@ import { occlusion } from '../scripts/occlusion-audit.mjs';
 import { approvedVacancies, vacanciesHtml, vacancyHtml } from '../lib/vacancies.mjs';
 import { ENQUIRY_ROUTES, ROUTE_OPTIONS, ROUTING_TABLE, RECIPIENTS } from '../src/data/enquiry.mjs';
 import { simulateEnquiry } from '@grow/enquiry';
-import { TEAM } from '../src/data/team.mjs';
+import { TEAM_PHOTO, TEAM_LINE } from '../src/data/team.mjs';
 import { VACANCIES } from '../src/data/careers.mjs';
 import { clientSourceLabel } from '../lib/client-labels.mjs';
 import fs from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import os from 'node:os';
+import { handle as enquiryHandle, readSettings as enquirySettings, buildEmails as enquiryEmails } from '../api/enquiry.mjs';
+import { liveBuildConfig } from '../src/data/enquiry.mjs';
 import nodePath from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { growth, sprig } from '../lib/botanical.mjs';
@@ -669,7 +673,7 @@ test.describe('nothing is painted over text (finished state, as the owner\'s ove
 });
 
 test.describe('Grow as the organisation: recruitment and professional site', () => {
-  const PAGES = [['/', 'Growing with families.'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet the management team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
+  const PAGES = [['/', 'Growing with families.'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet your team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
   for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page , v}) => {
     await page.goto(route);
     await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('h1')).toContainText(h1);
@@ -730,12 +734,14 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     expect(text).not.toMatch(/accredited|certificate|diploma|\bSVQ\b|\bNVQ\b|book a course|enrol/i);
     expect(text).toMatch(/not find course lists/i);
   });
-  test('Team: editable profiles for the director, HR and training, office administration and finance, with nothing invented', async ({ page }) => {
-    expect(TEAM.map((m) => m.role)).toEqual(['Director', 'HR and training', 'Office administration', 'Finance']);
+  test('Meet your team: one photograph placeholder and one warm line, no names, roles, bios, social details or per-person cards', async ({ page }) => {
+    expect(TEAM_PHOTO.src).toBeNull(); expect(TEAM_PHOTO.showsChildren).toBe(false);
     await page.goto('/team');
-    await expect(page.locator('li.profile')).toHaveCount(4);
-    for (const m of TEAM) { const li = page.locator(`#${m.key}`); await expect(li).toContainText(m.role); await expect(li).toContainText(m.name ?? 'Name to be confirmed'); await expect(li).toContainText(m.bio ?? 'approved biography'); await expect(li).toContainText(m.photo ? '' : 'Approved photograph to come'); }
-    await expect(page.locator('li.profile img')).toHaveCount(TEAM.filter((m) => m.photo).length);
+    await expect(page.locator('h1')).toHaveText('Meet your team');
+    await expect(page.locator('main')).toContainText(TEAM_LINE);
+    await expect(page.locator('figure.team-photo')).toHaveCount(1); await expect(page.locator('figure.team-photo')).toHaveAttribute('data-approved', 'false');
+    await expect(page.locator('.team-photo figcaption')).toHaveText('Approved photograph to come');
+    for (const sel of ['li.profile', '.profile-name', '.portrait', 'main img', 'main h3']) await expect(page.locator(sel), sel).toHaveCount(0);
   });
   test('Partnerships: the four audiences, factual wording, no partners named', async ({ page , v}) => {
     await page.goto('/partnerships');
@@ -980,7 +986,6 @@ test.describe('Mix: plain structure with some of Grow\'s identity and a small le
   });
 });
 
-import { deliveryConfig, recipientFor, buildMessage, deliver, REQUIRED_SETTINGS } from '../lib/enquiry-delivery.mjs';
 
 test.describe("Lesley's email: purpose, company story, routing, no Google, interest form, switched-off delivery", () => {
   const PAGES_ALL = ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy'];
@@ -1020,30 +1025,6 @@ test.describe("Lesley's email: purpose, company story, routing, no Google, inter
     await expect(page.locator(`main a[href="${vp(v, '/careers')}"]:visible`).first()).toBeVisible();
     await expect(page.locator(`main a[href="${vp(v, '/contact?topic=professional#enquire')}"]:visible`).first()).toBeVisible();
   });
-  test('routing: recruitment and training go to hr@, general (and, proposed, professional) to hello@, customers never to Grow inboxes', () => {
-    expect(recipientFor('recruitment').inbox).toBe('hr@growchildcare.co.uk'); expect(recipientFor('training').inbox).toBe('hr@growchildcare.co.uk');
-    expect(recipientFor('general').inbox).toBe('hello@growchildcare.co.uk'); expect(recipientFor('professional')).toMatchObject({ inbox: 'hello@growchildcare.co.uk', proposed: true });
-    expect(recipientFor('cass')).toBeNull(); expect(recipientFor('wedding')).toBeNull();
-    for (const r of Object.values(RECIPIENTS)) expect(r.status).toBe('unverified');
-  });
-  test('delivery is switched off by default and cannot send without live mode, every SMTP setting and a transport; no secret is echoed', async () => {
-    const form = { name: 'Ann', email: 'ann@example.com', message: 'Hello' };
-    let sent = 0; const transport = { send: async () => { sent++; } };
-    expect(deliveryConfig({})).toMatchObject({ mode: 'simulated', ready: false });
-    expect(await deliver('recruitment', form, { env: {}, transport })).toMatchObject({ sent: false, simulated: true });
-    const partial = { ENQUIRY_MODE: 'live', SMTP_HOST: 'h' }; const c = deliveryConfig(partial);
-    expect(c.ready).toBe(false); expect(c.missing).toEqual(REQUIRED_SETTINGS.filter((k) => k !== 'SMTP_HOST'));
-    expect(await deliver('recruitment', form, { env: partial, transport })).toMatchObject({ sent: false });
-    const full = { ENQUIRY_MODE: 'live', SMTP_HOST: 'h', SMTP_PORT: '587', SMTP_USER: 'u', SMTP_PASS: 'SECRET-PASS', MAIL_FROM: 'noreply@example.com' };
-    expect(await deliver('recruitment', form, { env: full })).toMatchObject({ sent: false }); // no transport
-    expect(sent).toBe(0);
-    const res = await deliver('recruitment', form, { env: full, transport }); expect(res.sent).toBe(true); expect(sent).toBe(1);
-    expect(JSON.stringify(res)).not.toContain('SECRET-PASS');
-  });
-  test('a name or email cannot inject a mail header', () => {
-    const m = buildMessage('general', { name: 'Eve\r\nBcc: x@y.z', email: 'e@x.co\nBcc: x@y.z', message: 'hi' }, {});
-    expect(m.subject).not.toMatch(/[\r\n]/); expect(m.replyTo).not.toMatch(/[\r\n]/); expect(m.to).toBe('hello@growchildcare.co.uk');
-  });
   test('interest form (Careers): validates, then shows a simulated success going to HR with nothing sent, no file or CV field, no network request', async ({ page, v }) => {
     await page.goto('/careers');
     const form = page.locator('#register form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
@@ -1069,8 +1050,8 @@ test.describe("Lesley's email: purpose, company story, routing, no Google, inter
     await expect(form.locator('[data-enquiry-error]')).toContainText('nothing has been sent');
     await expect(form.locator('[data-enquiry-result]')).toHaveText(''); await expect(form.getByLabel(/your name/i)).toHaveValue('Test Person');
   });
-  test('management team and staff pages show no staff names or photos until approved', async ({ page }) => {
-    for (const p of ['/team', '/staff', '/about']) { await page.goto(p); expect(await page.locator('main img').count(), p).toBe(0); expect(await page.locator('main').innerText(), p).not.toMatch(/Lauren Rushworth|Stacey Thomson/); }
+  test('the team, staff and about pages show no person cards, names or photos', async ({ page }) => {
+    for (const p of ['/team', '/staff', '/about']) { await page.goto(p); expect(await page.locator('main img').count(), p).toBe(0); expect(await page.locator('.profile, .profile-name, .portrait').count(), p).toBe(0); }
   });
   test('every page keeps one h1 and the three versions share the same pages', async ({ page, v }) => {
     for (const p of PAGES_ALL) { await page.goto(p || '/'); await expect(page.locator('h1')).toHaveCount(1); }
@@ -1093,7 +1074,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
       await page.goto(s || '/');
       const r = await page.evaluate(() => {
         const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
-        const boxes = [...document.querySelectorAll('.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .profile')].filter(vis).map((e) => { const c = getComputedStyle(e), p = getComputedStyle(e, '::before'); return [e.className, c.borderTopWidth, c.borderTopStyle, c.borderRadius, c.boxShadow, c.outlineStyle, p.content]; });
+        const boxes = [...document.querySelectorAll('.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .team-photo-ph')].filter(vis).map((e) => { const c = getComputedStyle(e), p = getComputedStyle(e, '::before'); return [e.className, c.borderTopWidth, c.borderTopStyle, c.borderRadius, c.boxShadow, c.outlineStyle, p.content]; });
         const pills = [...document.querySelectorAll('.draft, .fact-flag')].filter(vis).map((e) => { const c = getComputedStyle(e); return [c.fontSize, c.borderRadius, c.borderTopStyle, c.backgroundColor, c.color, c.fontWeight]; });
         const lines = [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); return /dotted|dashed/.test(`${c.borderTopStyle} ${c.borderBottomStyle} ${c.borderLeftStyle} ${c.borderRightStyle} ${c.textDecorationLine !== 'none' ? c.textDecorationStyle : ''}`) && vis(e); }).map((e) => e.tagName + '.' + e.className);
         return { boxes, pills, lines };
@@ -1191,8 +1172,6 @@ test.describe('audit follow-up: chooser action sizing and editorial consistency'
   test('editorial: comparable list items read alike (capital start, parallel enquiry options, contact labels, email then phone, grown-ups)', async ({ page, v }) => {
     await page.goto('/about');
     for (const dd of await page.locator('dl.glance dd').all()) { const first = await dd.evaluate((e) => { const c = getComputedStyle(e, '::first-letter'); return c.textTransform; }); expect(first).toBe('uppercase'); }
-    await page.goto('/team');
-    expect(await page.locator('.profile .small a').allTextContents()).toEqual(['Contact the director', 'Contact HR and training', 'Contact office administration']);
     await page.goto('/contact');
     expect(await page.locator('form.enquiry select option').allTextContents()).toEqual(['General question', 'Working with us (recruitment)', 'Training and development', 'School, professional or partner enquiry', 'Childcare for my family: Clarkston After School Service', 'Childcare for my family: Wedding Crèche Scotland']);
     const order = await page.locator('main').innerText(); expect(order.indexOf('Email:')).toBeLessThan(order.indexOf('Phone:'));
@@ -1248,11 +1227,11 @@ test.describe('no photographs: the build ships placeholders only (real photograp
       expect(s, `${f}`).not.toMatch(/\.(jpe?g|png|webp|avif|gif)\b/i);
     }
   });
-  test('the management team shows labelled photograph placeholders and no image', async ({ page }) => {
+  test('the team page shows one labelled photograph placeholder and no image', async ({ page }) => {
     await page.goto('/team');
     expect(await page.locator('main img').count()).toBe(0);
-    await expect(page.locator('.portrait figcaption')).toHaveCount(4);
-    await expect(page.locator('.portrait figcaption').first()).toHaveText('Approved photograph to come');
+    await expect(page.locator('.team-photo figcaption')).toHaveCount(1);
+    await expect(page.locator('.team-photo figcaption').first()).toHaveText('Approved photograph to come');
     await page.goto('/our-services'); expect(await page.locator('main img').count()).toBe(0);
     await page.goto('/'); expect(await page.locator('main img').count()).toBe(0);
   });
@@ -1308,5 +1287,116 @@ test.describe('Work with us (home): the line under the heading keeps clear of th
       const m = await p.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); const rects = [...r.getClientRects()]; const textBottom = Math.max(...rects.map((x) => x.bottom)); const pill = e.querySelector('.draft'); const bottom = Math.max(textBottom, pill ? pill.getBoundingClientRect().bottom : 0); const list = e.closest('section').querySelector('.plates, .link-list'); const first = list.firstElementChild; const top = Math.min(list.getBoundingClientRect().top, first.getBoundingClientRect().top); return { gap: top - bottom }; });
       expect(m.gap, `clear space between the line and the rules below at ${w}px${zoom ? ' with 200% text' : ''}`).toBeGreaterThanOrEqual(16);
     }
+  });
+});
+
+
+test.describe('live enquiry emails through Resend: built, tested with a fake Resend, OFF by default', () => {
+  // Every address and name below is fictional. Nothing here touches the network or sends an email.
+  const ROUTES = { general: 'general@example.test', recruitment: 'recruit@example.test', training: 'training@example.test' }; // no "professional" on purpose
+  const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES) };
+  const good = { name: 'Test Person', email: 'sender@example.test', route: 'recruitment', message: 'I would like to hear about roles.' };
+  function call(body, { env = ENV, method = 'POST', headers = {}, fetchImpl, now = 1_000_000, ip = '1.1.1.1' } = {}) {
+    const sent = [];
+    const fake = fetchImpl ?? (async (url, init) => { sent.push({ url, init, body: JSON.parse(init.body) }); return { ok: true, status: 200 }; });
+    const req = { method, headers: { origin: 'https://site.example.test', host: 'site.example.test', 'content-type': 'application/json', 'x-forwarded-for': ip, ...headers }, body };
+    const out = { status: 0, json: null };
+    const res = { setHeader: () => {}, set statusCode(v) { out.status = v; }, end: (t) => { out.json = JSON.parse(t); } };
+    return enquiryHandle(req, res, { env, fetchImpl: fake, now }).then(() => ({ ...out, sent }));
+  }
+  test('off unless every setting is present: nothing is sent and the answer is "not live"; routes are own-key, valid and optional', async () => {
+    for (const drop of ['GROW_ENQUIRY_LIVE', 'RESEND_API_KEY', 'GROW_ENQUIRY_FROM', 'GROW_ENQUIRY_ROUTES_JSON']) { const env = { ...ENV }; delete env[drop]; const r = await call(good, { env }); expect(r.status, drop).toBe(503); expect(r.json.reason).toBe('not_live'); expect(r.sent.length).toBe(0); }
+    expect(enquirySettings({ ...ENV, GROW_ENQUIRY_LIVE: 'true' }).live, 'only "1" switches it on').toBe(false);
+    for (const bad of ['{}', '[]', '{"general":"not an address"}', '{"cass":"a@example.test"}', '{"wedding":"a@example.test"}', '{"constructor":"a@example.test"}', '{"__proto__":"a@example.test"}', 'nope']) expect(enquirySettings({ ...ENV, GROW_ENQUIRY_ROUTES_JSON: bad }).live, bad).toBe(false);
+    expect(enquirySettings({ ...ENV, GROW_ENQUIRY_ROUTES_JSON: '{"recruitment":"r@example.test"}' }).live, 'general is not required: every route is an editable setting').toBe(true);
+  });
+  test('a good enquiry emails the route mailbox only (Reply-To is the sender); no automatic email unless GROW_ENQUIRY_ACK=1', async () => {
+    const r = await call(good);
+    expect(r.status).toBe(200); expect(r.json).toEqual({ ok: true, label: 'Recruitment', acknowledged: false }); expect(r.sent.length).toBe(1);
+    expect(r.sent[0].url).toBe('https://api.resend.com/emails'); expect(r.sent[0].init.headers.Authorization).toBe('Bearer test-key'); expect(r.sent[0].body.from).toBe(ENV.GROW_ENQUIRY_FROM);
+    expect(r.sent[0].body.to).toEqual(['recruit@example.test']); expect(r.sent[0].body.reply_to).toBe('sender@example.test'); expect(r.sent[0].body.subject).toBe('Website enquiry: Recruitment'); expect(r.sent[0].body.text).toContain('I would like to hear about roles.');
+    const t = await call({ ...good, route: 'training' }, { ip: '1.1.1.2' }); expect(t.sent[0].body.to).toEqual(['training@example.test']);
+    const g = await call({ ...good, route: 'general' }, { ip: '1.1.1.3' }); expect(g.sent[0].body.to).toEqual(['general@example.test']);
+  });
+  test('with GROW_ENQUIRY_ACK=1 the sender gets one short email with no name and no copy of the message', async () => {
+    const r = await call(good, { env: { ...ENV, GROW_ENQUIRY_ACK: '1' }, ip: '6.6.6.6' });
+    expect(r.status).toBe(200); expect(r.json.acknowledged).toBe(true); expect(r.sent.length).toBe(2);
+    const [team, ack] = r.sent.map((x) => x.body);
+    expect(ack.to).toEqual(['sender@example.test']); expect(ack.reply_to).toBe('recruit@example.test'); expect(ack.text).not.toMatch(/Test Person|hear about roles|sender@example/);
+    expect(team.text).toContain('Test Person');
+  });
+  test('own-key lookup: "constructor", "__proto__" and unknown routes are treated as general; a route with no mailbox takes no messages and is never redirected', async () => {
+    for (const route of ['nonsense', '', undefined, 'constructor', '__proto__', 'toString', 'hasOwnProperty']) { const r = await call({ ...good, route }, { ip: `2.2.${String(route).length}.${String(route).length}` }); expect(r.status, String(route)).toBe(200); expect(r.sent[0].body.to, String(route)).toEqual(['general@example.test']); }
+    const none = await call({ ...good, route: 'professional' }, { ip: '2.3.4.5' }); expect(none.status).toBe(422); expect(none.json.reason).toBe('route_not_set'); expect(none.sent.length).toBe(0);
+    const noGeneral = await call({ ...good, route: 'nonsense' }, { env: { ...ENV, GROW_ENQUIRY_ROUTES_JSON: '{"recruitment":"r@example.test"}' }, ip: '2.3.4.6' }); expect(noGeneral.status).toBe(422); expect(noGeneral.sent.length).toBe(0);
+  });
+  test('the two customer routes are links out: the handler refuses them and nothing is sent', async () => {
+    for (const route of ['cass', 'wedding']) { const r = await call({ ...good, route }, { ip: `3.${route.length}.0.1` }); expect(r.status).toBe(422); expect(r.json.reason).toBe('link_out'); expect(r.sent.length).toBe(0); }
+  });
+  test('checks first: bad name or email, long message, sensitive fields (medical, CV, file) refused; a bot sees success and nothing is sent', async () => {
+    for (const body of [{ ...good, name: 'A' }, { ...good, email: 'nope' }, { ...good, message: 'x'.repeat(2001) }, { ...good, medical: 'yes' }, { ...good, cv: 'text' }, { ...good, attachment: 'x' }]) { const r = await call(body, { ip: '4.0.0.1' }); expect(r.status).toBe(422); expect(r.json.reason).toBe('invalid'); expect(r.sent.length).toBe(0); }
+    const bot = await call({ ...good, company_website: 'spam' }, { ip: '4.0.0.2' }); expect(bot.status).toBe(200); expect(bot.sent.length).toBe(0);
+  });
+  test('only the site itself can post (origin, JSON, POST, size); more than five from one address in ten minutes are slowed; a Resend failure is reported as not sent', async () => {
+    expect((await call(good, { headers: { origin: 'https://evil.example.test' }, ip: '5.0.0.1' })).status).toBe(403);
+    expect((await call(good, { headers: { origin: '' }, ip: '5.0.0.1' })).status).toBe(403);
+    expect((await call(good, { headers: { 'content-type': 'text/plain' }, ip: '5.0.0.1' })).status).toBe(415);
+    expect((await call(good, { method: 'GET', ip: '5.0.0.1' })).status).toBe(405);
+    expect((await call({ ...good, message: 'x'.repeat(9000) }, { ip: '5.0.0.1' })).status).toBe(400);
+    expect((await call(good, { env: { ...ENV, GROW_ENQUIRY_ORIGINS: 'https://other.example.test' }, headers: { origin: 'https://other.example.test' }, ip: '5.0.0.2' })).status).toBe(200);
+    let last; for (let i = 0; i < 6; i++) last = await call(good, { ip: '9.9.9.9', now: 5_000_000 + i }); expect(last.status).toBe(429); expect(last.sent.length).toBe(0);
+    expect((await call(good, { ip: '9.9.9.9', now: 5_000_000 + 11 * 60 * 1000 })).status, 'the window passes').toBe(200);
+    const refused = await call(good, { ip: '5.0.0.3', fetchImpl: async () => ({ ok: false, status: 422 }) }); expect(refused.status).toBe(502); expect(refused.json.reason).toBe('send_failed');
+    const down = await call(good, { ip: '5.0.0.4', fetchImpl: async () => { throw new Error('network'); } }); expect(down.status).toBe(502);
+    let n = 0; const second = await call(good, { ip: '5.0.0.5', env: { ...ENV, GROW_ENQUIRY_ACK: '1' }, fetchImpl: async () => { n++; return n === 1 ? { ok: true, status: 200 } : { ok: false, status: 500 }; } }); expect(second.json.ok, 'only the "we have it" email failed: the enquiry still counts').toBe(true);
+  });
+  test('headers cannot be hijacked, nothing is stored and nothing personal is logged', async () => {
+    const logged = []; const orig = { log: console.log, info: console.info, warn: console.warn, error: console.error };
+    for (const k of Object.keys(orig)) console[k] = (...a) => logged.push(a.join(' '));
+    let r; try { r = await call({ ...good, name: 'Test\r\nBcc: evil@example.test' }, { ip: '7.0.0.1' }); } finally { Object.assign(console, orig); }
+    expect(r.status).toBe(200); for (const x of r.sent) { expect(x.body.subject).not.toMatch(/[\r\n]/); expect(JSON.stringify(x.body.to) + x.body.reply_to).not.toMatch(/evil/); }
+    expect(JSON.stringify(r.json)).not.toMatch(/@/); expect(logged.join(' ')).not.toMatch(/Test|sender@|roles/);
+    const src = fs.readFileSync(nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '../api/enquiry.mjs'), 'utf8'); expect(src).not.toMatch(/console\.|writeFile|localStorage|\.put\(|kv\./);
+    expect(enquiryEmails(enquirySettings(ENV), 'general', { name: 'A\nB', email: 'a@example.test', message: '' }).notify.text).toMatch(/Name: A B[\s\S]*No message was added/);
+  });
+  test('no mailbox, key or sender is in the repository: the route data holds labels only', () => {
+    const dir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..');
+    for (const f of ['src/data/enquiry.mjs', 'api/enquiry.mjs', 'vercel.json']) expect(fs.readFileSync(nodePath.join(dir, f), 'utf8'), f).not.toMatch(/[\w.+-]+@(?!example\.)[\w-]+\.(co\.uk|com|org)\b/);
+    expect(liveBuildConfig({ live: undefined, ack: '1', routes: '{"general":"a@example.test"}' })).toEqual({ live: false, ack: false, routes: [] });
+    expect(liveBuildConfig({ live: '1', ack: '1', routes: '{"general":"a@example.test","cass":"x@example.test","constructor":"y"}' })).toEqual({ live: true, ack: true, routes: ['general'] });
+  });
+  test('a build with the live setting shows the live form (no simulation wording, no addresses or key in the page); the default build stays a simulation', async ({}, info) => {
+    test.skip(info.project.name !== 'plain-desktop', 'one build is enough');
+    const appDir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..'); const dist = nodePath.join(appDir, 'dist');
+    const def = fs.readFileSync(nodePath.join(dist, 'plain/contact.html'), 'utf8'); expect(def).toContain('data-simulated-enquiry'); expect(def).not.toContain('data-live-enquiry');
+    const out = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'grow-live-'));
+    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...ENV }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0);
+    const html = fs.readFileSync(nodePath.join(out, 'plain/contact.html'), 'utf8'); expect(html).toContain('data-live-enquiry'); expect(html).not.toContain('data-simulated-enquiry');
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]);
+    for (const f of walk(out).filter((x) => /\.(html|js|css|json|xml|txt)$/.test(x))) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/example\.test|test-key/);
+    fs.rmSync(out, { recursive: true, force: true });
+  });
+  test('live form states in a browser against a mocked handler: thanks, invalid, not sent, not ready, link-out never posts', async ({ browser }, info) => {
+    test.skip(info.project.name !== 'plain-desktop', 'one build is enough');
+    const appDir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..'); const repo = nodePath.resolve(appDir, '../..');
+    const out = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'grow-live-'));
+    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...ENV }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0);
+    const srv = spawn('node', ['packages/testing/scripts/static-server.mjs', out, '4361'], { cwd: repo, stdio: 'ignore' }); await new Promise((res) => setTimeout(res, 900));
+    try {
+      const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4361' }); const page = await ctx.newPage(); const posts = []; let reply = { status: 200, body: { ok: true, label: 'Recruitment', acknowledged: false } };
+      await page.route('**/api/enquiry', (route) => { posts.push(route.request().postDataJSON()); route.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }); });
+      await page.goto('/plain/contact'); const form = page.locator('form[data-live-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+      const send = form.getByRole('button', { name: 'Send enquiry' }); await expect(send).toBeVisible();
+      const fill = async () => { await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('sender@example.test'); };
+      await fill(); await form.getByLabel(/what is your enquiry about/i).selectOption('recruitment'); await send.click();
+      await expect(form.locator('[data-enquiry-result]')).toContainText('Thank you. We have passed your message to'); expect(posts.length).toBe(1); expect(posts[0].route).toBe('recruitment');
+      reply = { status: 502, body: { ok: false, reason: 'send_failed' } }; await fill(); await send.click(); await expect(form.locator('[data-enquiry-error]')).toContainText('was not sent'); await expect(form.getByLabel(/your name/i)).toHaveValue('Test Person');
+      reply = { status: 422, body: { ok: false, reason: 'invalid', errors: { email: 'Please enter an email address we can reply to, like name@example.com.' } } }; await send.click(); await expect(form.locator('[data-error-for="email"]')).toBeVisible();
+      const before = posts.length;
+      await form.getByLabel(/what is your enquiry about/i).selectOption('professional'); await send.click(); await expect(form.locator('[data-enquiry-error]')).toContainText('not ready to take enquiries'); expect(posts.length, 'a route with no mailbox set posts nothing').toBe(before);
+      await form.getByLabel(/what is your enquiry about/i).selectOption('cass'); await send.click(); await expect(form.locator('[data-enquiry-result]')).toContainText('takes its own enquiries'); expect(posts.length, 'a link-out route posts nothing').toBe(before);
+      await form.getByLabel(/what is your enquiry about/i).selectOption('wedding'); await send.click(); await expect(form.locator('[data-enquiry-result]')).toContainText('takes its own enquiries'); expect(posts.length).toBe(before);
+      await ctx.close();
+    } finally { srv.kill(); fs.rmSync(out, { recursive: true, force: true }); }
   });
 });

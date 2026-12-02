@@ -60,12 +60,12 @@ form.enquiry button { width: auto; }
 @media (max-width: 40rem) { form.enquiry button { width: 100%; } }
 
 /* ---- boxes and cards ---- */
-.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .profile, .box {
+.quick, .business, .vacancy, .empty-state, .to-supply, .pending, .nudge, [data-enquiry-result]:not(:empty), .box {
   box-sizing: border-box; border: var(--ui-box-line-w) solid var(--ui-line); border-radius: var(--ui-radius); padding: var(--ui-pad); box-shadow: none; outline: 0;
   background: var(--ui-surface);
 }
 .pending { margin: 0.9rem 0 0; font-size: 1rem; }
-.businesses, .vacancies, .profiles { gap: var(--ui-gap); }
+.businesses, .vacancies { gap: var(--ui-gap); }
 .nudge, [data-enquiry-result]:not(:empty) { margin-top: 0.75rem; }
 
 /* ---- markers: one small pill ---- */
@@ -105,3 +105,13 @@ html[data-view="clean"] :is(.draft, .fact-flag, .pending, .preview-bar, [data-no
 
 /* ---- editorial: About at a glance, every value starts with a capital whatever the register's wording ---- */
 dl.glance dd::first-letter { text-transform: uppercase; }
+
+/* ---- Meet your team: one photograph (or its marked placeholder) and one line ---- */
+.team-photo { margin: 0; max-width: 40rem; }
+.team-photo img { display: block; width: 100%; height: auto; border: var(--ui-box-line-w) solid var(--ui-line); border-radius: var(--ui-radius); }
+.team-photo figcaption { margin-top: 0.5rem; font-size: 1rem; }
+.team-photo-ph { box-sizing: border-box; display: grid; justify-items: start; align-content: center; gap: 0.6rem; min-height: 15rem; padding: var(--ui-pad); border: var(--ui-box-line-w) solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.team-photo-ph .draft { margin: 0; }
+.team-photo-note { max-width: 46ch; }
+.team-contact { margin-top: var(--ui-gap); }
+.team-contact a { display: inline-flex; align-items: center; min-height: 2.75rem; }

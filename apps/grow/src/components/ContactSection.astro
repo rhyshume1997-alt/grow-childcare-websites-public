@@ -2,12 +2,15 @@
 // The simple general enquiry: one form with a route chooser, plus direct details. Simulated routing only.
 import EnquiryForm from './EnquiryForm.tsx';
 import ContactLink from './ContactLink.astro';
-import { ROUTE_OPTIONS, NUDGES, ROUTING_TABLE } from '../data/enquiry.mjs';
+import { ROUTE_OPTIONS, NUDGES, ROUTING_TABLE, liveBuildConfig } from '../data/enquiry.mjs';
+import { SERVICES } from '../data/services.mjs';
 import { linker } from '../../lib/versions.mjs';
 interface Props { headingLevel?: 'h1' | 'h2' }
 const { headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
 const table = ROUTING_TABLE;
+const enquiry = liveBuildConfig(); // private build settings: live emails are OFF unless GROW_ENQUIRY_LIVE=1 at build
+const linkOut = SERVICES.map((s) => s.routeKey);
 const L = linker(Astro);
 const nudges = Object.fromEntries(Object.entries(NUDGES).map(([k, n]: [string, any]) => [k, { ...n, href: n.href ? L(n.href) : n.href }]));
 ---
@@ -21,5 +24,5 @@ const nudges = Object.fromEntries(Object.entries(NUDGES).map(([k, n]: [string, a
       <p class="small">Phone: <ContactLink path="grow.phone" kind="tel" /></p>
     </div>
   </div>
-  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={nudges} action={L('/enquiry-simulated')} />
+  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={nudges} action={L('/enquiry-simulated')} live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} linkOutRoutes={linkOut} />
 </div>

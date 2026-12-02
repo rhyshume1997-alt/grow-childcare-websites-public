@@ -73,7 +73,7 @@ const RAW = [
     label: 'After school care in Clarkston', // wording to be confirmed (builder brief)
     summary: 'After school care and a holiday club for primary school children. Their own website has the details, and the team can tell you about a place for your little one.',
     linkLabel: 'Visit the after school care website',
-    enquiryNudge: 'The Clarkston After School Service team can help with places and prices. You can go to their website, or send your message here and we will pass it on.',
+    enquiryNudge: 'Clarkston After School Service takes its own enquiries. Please use their website: nothing is sent from this form.',
   },
   {
     key: 'wedding',
@@ -85,7 +85,7 @@ const RAW = [
     label: 'Childcare for weddings and events',
     summary: 'Childcare for weddings and events, so the grown-ups can relax and enjoy the day. Wedding Crèche Scotland looks after the little guests.',
     linkLabel: 'Visit the weddings and events website',
-    enquiryNudge: 'Wedding Crèche Scotland handles weddings and events. Their website address is still to be confirmed, so send your message here for now.',
+    enquiryNudge: 'Wedding Crèche Scotland takes its own enquiries. Please use their website: nothing is sent from this form.',
   },
 ];
 

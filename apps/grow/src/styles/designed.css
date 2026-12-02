@@ -348,15 +348,6 @@ form.enquiry button { line-height: 1.4; }
 .to-supply ul { margin: 0 0 1rem; padding-left: 1.1rem; }
 .to-supply li { margin: 0 0 0.5rem; line-height: 1.55; }
 .to-supply p { max-width: 40ch; }
-.profiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem 3rem; }
-.profile { display: grid; gap: 1.1rem; align-content: start; }
-@media (min-width: 48rem) { .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profile { grid-template-columns: 9.5rem minmax(0, 1fr); } }
-.portrait { margin: 0; height: 12rem; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 0.7rem; background: var(--eucalyptus); border: 1px solid var(--green); border-radius: 999px 999px 0 0; }
-.portrait figcaption { font-size: 0.8125rem; line-height: 1.5; color: var(--evergreen); padding-bottom: 0.4rem; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 0 0; }
-.profile h3 { margin: 0 0 0.4rem; }
-.profile p { margin: 0 0 0.7rem; max-width: 40ch; line-height: 1.6; }
-.profile-name { font-style: italic; }
 .two-up { display: grid; gap: 2.25rem 3rem; }
 @media (min-width: 48rem) { .two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .resource-list { margin: 0 0 1.2rem; padding-left: 1.1rem; }

@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | Site is for staff, professionals, recruitment and training, not customers | DONE and tested | Home lede, About "Who this website is for", nav "For families" |
 | 2 | Customers get only basic signposting to Clarkston After School and Wedding Crèche Scotland | DONE and tested | "For families" page and home links; no customer forms. Wedding address still unconfirmed and marked |
-| 3 | Recruitment and training to hr@, general to hello@, simulated | DONE and tested (simulated) | Real sending switched off by design; see ENQUIRY-GOING-LIVE.md. Addresses flagged Unverified. Professional to hello@ is proposed |
+| 3 | Recruitment and training to HR, general enquiries to the general mailbox, simulated | DONE and tested; live emails through Resend built and switched off | Every route's mailbox is a private setting (see ENQUIRY-GOING-LIVE.md); no address is in the repository. General and professional are still to be confirmed |
 | 4 | Company story: registered business name, deliberately generic, originally Clarkston After School Service Ltd, since 2014, growing every year | DONE and tested | All shown with "To be verified" until confirmed |
 | 4b | A service opened in the pandemic | PARTLY | Stated without naming which service (question 17) |
 | 5 | No Google reviews or business profile | DONE and tested | Built-output scan finds none |
