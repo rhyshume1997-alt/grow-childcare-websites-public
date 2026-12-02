@@ -42,6 +42,7 @@ for (const v of VERSIONS) {
       await page.goto(at(v, '/contact-us'));
       await page.locator('a[href*="service=cass-general"]').click();
       const form = page.locator('form[data-simulated-enquiry]');
+      await form.scrollIntoViewIfNeeded();
       await expect(form).toHaveAttribute('data-hydrated', 'true');
       await expect(form.getByLabel(/which service/i)).toHaveValue('cass-general');
     });
@@ -79,7 +80,7 @@ for (const v of VERSIONS) {
       await expect(page.locator('h1')).toHaveText('Clarkston After School Service');
       await expect(page.locator('#about .hero-line')).toHaveText('Out of school care for families across East Renfrewshire');
       await expect(page.locator('#about .lede')).toContainText("Hello and welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire for over a decade");
-      await expect(page.locator('#faq h2')).toHaveText('FAQs');
+      await expect(page.locator('#faq-h')).toHaveText('FAQs');
       await expect(page.locator('#grow-family h2')).toHaveText('Part of the Grow Childcare family');
       await expect(page.locator('#life-at-cass')).not.toContainText(/look at our settings/i);
     });
