@@ -150,7 +150,7 @@ for (const v of VERSIONS) {
 
     test('school drop off and collection are on the home page: the morning school run, the walking buses, and a School run line in every service section', async ({ page }) => {
       await page.goto(at(v));
-      await expect(page.locator('#what-we-do')).toContainText(/we take them to school for 9am/);
+      await expect(page.locator('#what-we-do')).toContainText(/before heading off to school/);
       await expect(page.locator('#faq')).toContainText(/A walking bus runs from Riverside, Giffnock and Netherlee/);
       for (const id of SERVICES) await expect(page.locator(`#${id}`)).toContainText('School run');
       await expect(page.locator('#riverside')).toContainText('A walking bus operates from this service');

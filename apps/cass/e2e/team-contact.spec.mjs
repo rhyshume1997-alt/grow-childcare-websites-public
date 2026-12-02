@@ -15,7 +15,7 @@ for (const v of VERSIONS) {
       await expect(team.locator('h2')).toHaveText('Meet the people behind CASS');
       await expect(team.locator('[data-photo="team-photo"]')).toHaveCount(1);
       await expect(team.locator('li, img, canvas, svg')).toHaveCount(0);
-      await expect(team).toContainText('enhanced PVG check and is registered with the SSSC');
+      await expect(team).toContainText('enhanced PVG Disclosure Scotland checks');
       await expect(page.locator('[data-badge], [data-lanyard-reserve], [data-managers], .manager-list, .lr-name')).toHaveCount(0);
       await team.scrollIntoViewIfNeeded();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -73,13 +73,17 @@ for (const v of VERSIONS) {
     test('the home sections are in Lesley\'s order, the menu uses her headings, and What we do has three short pieces with nothing to open', async ({ page }) => {
       await page.goto(at(v));
       const order = await page.locator('main > section[id], main > nav.jump').evaluateAll((els) => els.map((e) => e.id || 'menu'));
-      expect(order).toEqual(['about', 'menu', 'what-we-do', 'services', 'team', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
+      expect(order).toEqual(['about', 'menu', 'what-we-do', 'team', 'services', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
       await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What parents say', 'Life at CASS', 'FAQs', 'Contact us']);
       await expect(page.locator('#what-we-do .do')).toHaveCount(3);
       await expect(page.locator('#what-we-do details')).toHaveCount(0);
-      await expect(page.locator('h1')).toHaveText('Clarkston After School Service');
-      await expect(page.locator('#about .hero-line')).toHaveText('Out of school care for families across East Renfrewshire');
-      await expect(page.locator('#about .lede')).toContainText("Hello and welcome to Clarkston After School Service! We've been looking after primary school children across East Renfrewshire for over a decade");
+      await expect(page.locator('h1')).toHaveText('Out of school care for families across East Renfrewshire');
+      await expect(page.locator('#about .hero-line')).toHaveText('Hello and welcome to Clarkston After School Service!');
+      await expect(page.locator('#about')).toContainText("We've been looking after primary school children across East Renfrewshire for over a decade");
+      await expect(page.locator('#what-we-do h3')).toHaveText(['From the first school bell to the last', 'So, what do we get up to at CASS?', "There's a place for everyone at CASS"]);
+      await expect(page.locator('#services-h')).toHaveText('Find your local CASS service');
+      await expect(page.locator('#services .school-list li')).toHaveCount(10);
+      await expect(page.locator('#enquire-h')).toHaveText("We'd love to hear from you!");
       await expect(page.locator('#faq-h')).toHaveText('FAQs');
       await expect(page.locator('#grow-family h2')).toHaveText('Part of the Grow Childcare family');
       await expect(page.locator('#life-at-cass')).not.toContainText(/look at our settings/i);
@@ -89,8 +93,8 @@ for (const v of VERSIONS) {
       await page.goto(at(v));
       await expect(page.locator('#services article.svc')).toHaveCount(7);
       const r = page.locator('#riverside');
-      await expect(r.locator('h3')).toHaveText('Come and meet our Riverside team');
-      await expect(r).toContainText('If your child goes to Carolside or Busby Primary School, Riverside is the service for you.');
+      await expect(r.locator('h3')).toHaveText('Riverside service');
+      await expect(r).toContainText('Carolside Primary School and Busby Primary School');
       await expect(r).toContainText('CS2014324238');
       await expect(r.locator('a[href^="tel:"]').first()).toHaveAttribute('href', 'tel:07710618891');
       await expect(r.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:riverside@clarkstonafterschool.com');
