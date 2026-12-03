@@ -187,7 +187,5 @@ body.s-plain .home-intro :focus-visible { outline-color: var(--accent); }
 }
 .photo-row { list-style: none; margin: var(--sp-3, 1.5rem) 0 0; padding: 0; display: grid; gap: var(--sp-4, 2rem) var(--sp-3, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); align-items: start; }
 
-/* 12. What parents say has two options to compare: without initials (the default) and with initials (?quotes=initials). The comment words never change. */
-html:not([data-quotes="initials"]) .quote figcaption { display: none; }
-.quote-switch { margin-top: 0; }
-.quote-switch a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* 12. What parents say: initials are always shown under each comment; the placeholder note sits above the list. */
+.placeholder-note { margin: 0.5rem 0 0; }

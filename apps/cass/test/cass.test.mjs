@@ -468,7 +468,7 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
 
-test('parent comments: the four comments are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
+test('parent comments: the four comments are in word for word, shown with placeholder initials and a confirm note until real initials arrive, no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
   assert.equal(t.quotes.length, 4);
   for (const q of t.quotes) {
@@ -483,7 +483,9 @@ test('parent comments: the four comments are in word for word, unattributed with
   assert.ok(!JSON.stringify(t.quotes).match(/better than|previous provider|previous nursery/i), 'the comparison with a previous provider is not used');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 4, `${v}: four unattributed comments, each with the mark`);
+    assert.deepEqual([...html.matchAll(/<figcaption><span data-placeholder-initials[^>]*>([^<]*)<\/span><\/figcaption>/g)].map((m) => m[1]), ['A.B.', 'C.D.', 'E.F.', 'G.H.'], `${v}: each of the four comments shows its obviously fake placeholder initials`);
+    assert.equal((html.match(/Placeholder initials: confirm with CASS before publishing live\./g) || []).length >= 1 && html.includes('data-placeholder-note'), true, `${v}: the confirm note is on the page`);
+    assert.doesNotMatch(html, /initials to be confirmed/, `${v}: the old mark is gone`);
     assert.doesNotMatch(html, /A parent/, `${v}: no "A parent"`);
     assert.doesNotMatch(html, /data-testimonials-empty/);
     assert.ok(!html.includes('Thank you CASS, you guys are fantastic'), `${v}: the parked comments are not shown`);
@@ -642,16 +644,18 @@ test('Our services: every service is a collapsed click-down panel (a native deta
   }
 });
 
-test('What parents say: both options come from the same page (a switch, and a mark and initials slot under every comment); the comment words and the number of comments do not depend on the option', { skip: !fs.existsSync(dist) }, () => {
+test('What parents say: initials show by default (placeholders until real ones arrive), one confirm note, and no switch', { skip: !fs.existsSync(dist) }, () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
-  for (const q of t.quotes) if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/, 'initials are only ever real, capital letters (none are known yet)');
+  for (const q of t.quotes) if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/, 'real initials are capital letters');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    assert.ok(html.includes('data-quote-switch'), `${v}: the switch is on the page`);
-    assert.ok(html.includes('?quotes=initials#parents-say') && html.includes('data-quotes-option="none"'), `${v}: both options are linked`);
-    assert.equal((html.match(/<figure class="quote">/g) || []).length, t.quotes.length, `${v}: every comment is on the page whichever option is chosen`);
+    assert.ok(!html.includes('data-quote-switch') && !html.includes('?quotes=') && !html.includes('data-quotes-option'), `${v}: the Without/With initials switch is gone`);
+    assert.equal((html.match(/<figure class="quote">/g) || []).length, t.quotes.length, `${v}: every comment is on the page`);
+    assert.equal((html.match(/<p class="placeholder-note"/g) || []).length, 1, `${v}: one note`);
   }
-  assert.match(read(path.join(app, 'src/styles/system.css')), /html:not\(\[data-quotes="initials"\]\) \.quote figcaption \{ display: none; \}/, 'no initials by default');
+  const css = read(path.join(app, 'src/styles/system.css'));
+  assert.doesNotMatch(css, /data-quotes|quote-switch/, 'no switch rules left');
+  assert.doesNotMatch(read(path.join(app, 'src/scripts/enhance.ts')), /quotes/, 'no switch script left');
 });
 
 test('dropdowns: only Our services has them. What we do (Breakfast club, After school care, a place for everyone), the opening, the FAQs and the holiday club page have none', { skip: !fs.existsSync(dist) }, () => {
