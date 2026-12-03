@@ -1,15 +1,10 @@
 ---
 // The top of the home page. The wording is Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "home").
-// The hero shows a full-width photograph across the top once one is approved (slot "hero" in src/data/photos.json); until then it is deep green.
 import CassFact from './CassFact.astro';
-import photos from '../data/photos.json';
-const hero = (photos as { slots: { id: string; src: string | null; alt: string | null; approvedBy: string | null; showsChildren: boolean }[] }).slots.find((s) => s.id === 'hero');
-const photo = hero && hero.src && hero.alt && hero.approvedBy && hero.showsChildren === false ? hero : null;
 // The menu uses Lesley's headings, in her order.
 const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What parents say'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']];
 ---
-<section class={`home-intro${photo ? ' home-intro--photo' : ''}`} id="about" aria-labelledby="hero-h">
-  {photo && <img class="hero-img" src={photo.src!} alt={photo.alt!} width="1600" height="700" fetchpriority="high" />}
+<section class="home-intro" id="about" aria-labelledby="hero-h">
   <div class="wrap hero-text">
     <h1 id="hero-h" class="page-title">Out of school care for families across East Renfrewshire</h1>
     <p class="hero-line"><CassFact path="local.home.hello" variant="inline" quiet /></p>

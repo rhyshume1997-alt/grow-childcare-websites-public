@@ -48,9 +48,9 @@ for (const v of VERSIONS) {
       const seen = [];
       for (const p of PAGE_PATHS) {
         await page.goto(at(v, p));
-        seen.push(...await page.evaluate(() => [...document.querySelectorAll('.keybox, .choose li, .sim-note, .photo-frame')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const c = getComputedStyle(e); return { cls: e.className, bw: c.borderTopWidth, bs: c.borderTopStyle, r: c.borderTopLeftRadius, pad: c.paddingTop, shadow: c.boxShadow }; })));
+        seen.push(...await page.evaluate(() => [...document.querySelectorAll('.keybox, .choose li, .sim-note, .photo[data-approved="false"] .photo-frame')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const c = getComputedStyle(e); return { cls: e.className, bw: c.borderTopWidth, bs: c.borderTopStyle, r: c.borderTopLeftRadius, pad: c.paddingTop, shadow: c.boxShadow }; })));
       }
-      expect(seen.length).toBeGreaterThan(5);
+      expect(seen.length).toBeGreaterThan(2);
       for (const b of seen) {
         expect(b.bw, b.cls).toBe('1px');
         expect(b.bs).toBe('solid');

@@ -55,12 +55,12 @@ for (const v of VERSIONS) {
       }
     });
 
-    test('What parents say: all eight comments word for word; by default no initials and no mark, and no policies section', async ({ page }) => {
+    test('What parents say: the four comments word for word; by default no initials and no mark, and no policies section', async ({ page }) => {
       await page.goto(at(v));
       const sec = page.locator('#parents-say');
       await expect(sec.locator('h2')).toHaveText('What parents say');
       const quotes = sec.locator('figure.quote');
-      await expect(quotes).toHaveCount(8);
+      await expect(quotes).toHaveCount(4);
       await expect(quotes.nth(0).locator('blockquote')).toHaveText("My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone");
       await expect(page.locator('html')).toHaveAttribute('data-quotes', 'none');
       for (const c of await quotes.locator('figcaption').all()) await expect(c, 'nothing under a comment by default').toBeHidden();
@@ -69,10 +69,10 @@ for (const v of VERSIONS) {
       await expect(page.locator('#policies')).toHaveCount(0);
     });
 
-    test('What parents say, with initials (?quotes=initials): the same eight comments, each with its initials or the "initials to be confirmed" mark; the switch moves between the two', async ({ page }) => {
+    test('What parents say, with initials (?quotes=initials): the same four comments, each with its initials or the "initials to be confirmed" mark; the switch moves between the two', async ({ page }) => {
       await page.goto(at(v));
       const words = await page.locator('#parents-say figure.quote blockquote').allInnerTexts();
-      expect(words.length).toBe(8);
+      expect(words.length).toBe(4);
       const sw = page.locator('[data-quote-switch]');
       await expect(sw.locator('a[data-quotes-option="none"]')).toHaveAttribute('aria-current', 'true');
       await sw.locator('a[data-quotes-option="initials"]').click();
@@ -80,7 +80,7 @@ for (const v of VERSIONS) {
       await expect(page.locator('html')).toHaveAttribute('data-quotes', 'initials');
       await expect(sw.locator('a[data-quotes-option="initials"]')).toHaveAttribute('aria-current', 'true');
       const caps = page.locator('#parents-say figure.quote figcaption');
-      await expect(caps).toHaveCount(8);
+      await expect(caps).toHaveCount(4);
       for (const c of await caps.all()) {
         await expect(c).toBeVisible();
         await expect(c).toHaveText('initials to be confirmed'); // no real initials are known yet, and none are made up

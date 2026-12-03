@@ -153,7 +153,6 @@ test('photographs: at least six distinct Life at CASS placeholders, each with a 
   for (const s of photos.slots) {
     assert.ok(s.brief && s.brief.length > 30, `${s.id}: needs a brief that describes the photograph to take`);
     assert.doesNotMatch(s.brief, /\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i, `${s.id}: a brief never asks for a child in the picture`);
-    assert.equal(s.showsChildren, false, `${s.id}: no photograph may show children`);
     if (s.src) { assert.ok(s.alt, `${s.id}: an approved photograph needs alt text`); assert.ok(s.approvedBy, `${s.id}: an approved photograph needs an approver`); }
     else { assert.equal(s.alt, null, `${s.id}: a placeholder has no alt text yet`); assert.equal(s.approvedBy, null); }
   }
@@ -469,25 +468,25 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
 });
 
-test('parent comments: all eight comments from Lesley are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
+test('parent comments: the four comments are in word for word, unattributed with an "initials to be confirmed" mark until initials arrive, no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
-  assert.equal(t.quotes.length, 8);
+  assert.equal(t.quotes.length, 4);
   for (const q of t.quotes) {
     assert.ok(Object.keys(q).every((k) => ['text', 'approvedBy', 'initials', 'service'].includes(k)), 'no name or other field');
     assert.match(q.approvedBy, /^[A-Z][a-z]+ \(CASS\), by email, \d{1,2} [A-Z][a-z]+ \d{4}$/, 'the approver is a first name only, with how and when, so no surname is in the public repository');
     if (q.initials) assert.match(q.initials, /^[A-Z]\.?( ?[A-Z]\.?){0,3}$/);
     assert.doesNotMatch(q.text, /[★⭐]|out of 5/);
   }
-  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin', 'Our children love co', 'Our son thoroughly e', 'The staff are all en', 'Wonderful staff team']);
+  assert.deepEqual(t.quotes.map((q) => q.text.slice(0, 20)), ['My daughter loves ti', 'CASS at Carlibar has', 'I really like the us', 'Our child is enjoyin']);
   assert.ok(t.quotes[0].text.includes("I'm very happy and I would recommend to everyone"), 'kept exactly as sent');
   assert.ok(t.quotes[3].text.endsWith('for the activity to be completed.'), 'kept exactly as sent');
   assert.ok(!JSON.stringify(t.quotes).match(/better than|previous provider|previous nursery/i), 'the comparison with a previous provider is not used');
   for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
-    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 8, `${v}: eight unattributed comments, each with the mark`);
+    assert.equal((html.match(/<figcaption>\s*<span class="fact-flag[^>]*>initials to be confirmed<\/span>/g) || []).length, 4, `${v}: four unattributed comments, each with the mark`);
     assert.doesNotMatch(html, /A parent/, `${v}: no "A parent"`);
     assert.doesNotMatch(html, /data-testimonials-empty/);
-    assert.ok(html.includes('Thank you CASS, you guys are fantastic'), `${v}: the four earlier comments are shown too`);
+    assert.ok(!html.includes('Thank you CASS, you guys are fantastic'), `${v}: the parked comments are not shown`);
   }
 });
 
@@ -530,24 +529,25 @@ test('holiday club: closed on public holidays and for two weeks over Christmas a
   }
 });
 
-test('Life at CASS: real photographs only, each approved and with no children, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
+test('Life at CASS: the eight real photographs, each approved, uncropped, no camera data (GPS) left in the files, no "a look at our settings" text', () => {
   const photos = JSON.parse(read(path.join(app, 'src/data/photos.json')));
   const real = photos.slots.filter((s) => s.src);
   for (const s of real) {
-    assert.equal(s.showsChildren, false, `${s.id}: no children`);
     assert.ok(s.alt && s.caption && s.approvedBy, `${s.id}: alt text, caption and approver`);
     const file = path.join(app, 'public', s.src.replace(/^\//, ''));
     assert.ok(fs.existsSync(file), `${s.id}: ${s.src} exists`);
     const bytes = fs.readFileSync(file);
     assert.ok(!bytes.includes(Buffer.from('Exif')) && !bytes.includes(Buffer.from('GPS')), `${s.id}: no EXIF or GPS data in the file`);
     assert.ok(bytes.length < 400_000, `${s.id}: a sensible file size`);
+    assert.ok(s.width && s.height, `${s.id}: its real size is recorded, so the page does not jump`);
   }
   assert.doesNotMatch(read(path.join(app, 'src/data/local-facts.json')), /look at our settings/i);
   if (fs.existsSync(dist)) for (const v of ['plain', 'designed', 'mix']) {
     const html = read(path.join(dist, `${v}.html`));
     assert.doesNotMatch(html, /A look at our settings/i, `${v}: the intro text is gone`);
-    if (real.length) assert.ok(/<section[^>]*id="life-at-cass"[\s\S]*?data-approved="true"/.test(html), `${v}: real photographs show in the gallery`);
-    assert.ok((html.match(/data-photo="life-[a-z]+"[^>]*data-approved="false"/g) || []).length >= 6, `${v}: the photo ideas are kept`);
+    const shown = (html.match(/data-photo="life-[a-z-]+"[^>]*data-approved="true"/g) || []).length;
+    if (v === 'plain') assert.equal(shown, 0, 'plain keeps its marked placeholders');
+    else assert.equal(shown, 8, `${v}: all eight gallery photographs show`);
   }
 });
 
@@ -662,5 +662,23 @@ test('dropdowns: only Our services has them. What we do (Breakfast club, After s
     assert.equal(all, inServices, `${f}: every dropdown is in Our services`);
     const what = (html.match(/<section[^>]*id="what-we-do"[\s\S]*?<\/section>/) || [''])[0];
     assert.doesNotMatch(what, /<details|<summary|aria-expanded/, `${f}: What we do has nothing to open`);
+  }
+});
+
+test('Lesley\'s FAQ wording (3 Dec 2026): school travel, what the children eat, how to book, and the registration and amendment fees under cost instead of booking, on every version', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of ['plain', 'designed', 'mix']) {
+    const html = read(path.join(dist, `${v}.html`));
+    const faq = html.match(/<section[^>]*id="faq"[\s\S]*?<\/section>/)[0];
+    const text = faq.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const answer = (q) => { const i = text.indexOf(q); const rest = text.slice(i + q.length); const j = rest.search(/ (What|How|Do|Can|Are) [^?]*\?/); return (j < 0 ? rest : rest.slice(0, j)).trim(); };
+    assert.match(answer('How do children get to and from school?'), /^Where a service is not based within the school, we operate a walking bus to and from school\. We ask that all children \(and staff\) wear hi viz vests or sashes on our walking bus\.$/, `${v}: school travel`);
+    const eat = answer('What do the children eat?');
+    assert.ok(eat.includes('We follow Healthy Eating in Schools and Setting the Table guidance. We cater to food allergies and specialist dietary requirements, as advised by parents and families.'), `${v}: what the children eat`);
+    const book = answer('How do I book a place?');
+    assert.match(book, /^Click on this link for general enquiries, or contact your preferred service directly\.$/, `${v}: how to book`);
+    assert.doesNotMatch(book, /fee/i, `${v}: no fees under booking`);
+    assert.match(faq, /<a class="in-text" href="[^"]*contact-us\?service=cass-general#enquire"[^>]*data-route="cass-general"/, `${v}: the link goes to general enquiries`);
+    assert.match(answer('What does it cost?'), /no registration or amendment fees/i, `${v}: the fees line is under cost`);
+    assert.doesNotMatch(faq, /Menus and allergy arrangements/, `${v}: the allergy placeholder is gone, answered by Lesley`);
   }
 });

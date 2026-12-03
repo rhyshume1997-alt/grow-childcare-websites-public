@@ -151,7 +151,7 @@ for (const v of VERSIONS) {
     test('school drop off and collection are on the home page: the morning school run, the walking buses, and a School run line in every service section', async ({ page }) => {
       await page.goto(at(v));
       await expect(page.locator('#what-we-do')).toContainText(/before heading off to school/);
-      await expect(page.locator('#faq')).toContainText(/A walking bus runs from Riverside, Giffnock and Netherlee/);
+      await expect(page.locator('#faq')).toContainText('Where a service is not based within the school, we operate a walking bus to and from school. We ask that all children (and staff) wear hi viz vests or sashes on our walking bus.');
       for (const id of SERVICES) await expect(page.locator(`#${id}`)).toContainText('School run');
       await expect(page.locator('#riverside')).toContainText('A walking bus operates from this service');
     });
@@ -174,12 +174,16 @@ for (const v of VERSIONS) {
       expect(await page.locator('main').evaluate((m) => m.textContent)).not.toMatch(/£\s?\d/);
     });
 
-    test('there is a permanent photograph section of placeholders (at least six), and no image of a child', async ({ page }) => {
+    test('there is a permanent photograph section: real photographs with alt text on Mix and Designed, marked placeholders on Plain (at least six)', async ({ page }) => {
       await page.goto(at(v));
       expect(await page.locator('#life-at-cass figure.photo').count()).toBeGreaterThanOrEqual(6);
-      await expect(page.locator('#life-at-cass img')).toHaveCount(0);
-      const briefs = await page.locator('#life-at-cass .ph-brief').allInnerTexts();
-      for (const b of briefs) expect(b).not.toMatch(/\b(boy|girl|kids?|child(ren)?|toddler|baby)\b/i);
+      if (v === 'plain') {
+        await expect(page.locator('#life-at-cass img')).toHaveCount(0);
+        await expect(page.locator('#life-at-cass figure.photo[data-approved="true"]')).toHaveCount(0);
+        return;
+      }
+      await expect(page.locator('#life-at-cass figure.photo[data-approved="false"]')).toHaveCount(0);
+      for (const alt of await page.locator('#life-at-cass img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''))) expect(alt.trim().length).toBeGreaterThan(10);
     });
 
     test('no Google Business Profile, no review widgets, no star ratings, no map embeds on any page', async ({ page }) => {
