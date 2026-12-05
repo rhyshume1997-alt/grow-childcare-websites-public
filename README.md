@@ -1,5 +1,9 @@
 # grow-childcare-websites
 
+## Built with Grok
+
+This project was built mostly with [Grok](https://grok.com) by xAI, used for architecture, code generation and iteration, with ChatGPT and Claude used to finish and polish it.
+
 Grow Childcare website family. **Private. Prototype stage.** Nothing here is deployed, connected to live email, or authorised for production.
 
 | Site | App | Status of current live site |
