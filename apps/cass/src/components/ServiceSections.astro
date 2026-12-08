@@ -13,6 +13,7 @@ import { serviceRows } from '../lib/services';
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const rows = serviceRows();
+import { SHOW_MARKERS, hasValue } from '../lib/markers';
 ---
 <nav class="service-links" aria-label="Go to your service">
   <p class="jump-label">Go to your service:</p>
@@ -31,13 +32,13 @@ const rows = serviceRows();
           <div><dt>Schools</dt><dd><CassFact path={`cass.directory.services.${r.id}.schools`} variant="inline" quiet /></dd></div>
           <div><dt>What we run</dt><dd><CassFact path={r.offersPath} variant="inline" quiet /></dd></div>
           <div><dt>Where</dt><dd><CassFact path={`cass.directory.services.${r.id}.venue`} variant="inline" quiet />{fact(`cass.directory.services.${r.id}.address`).showValue && <>, <CassFact path={`cass.directory.services.${r.id}.address`} variant="inline" quiet /></>}</dd></div>
-          <div><dt>School run</dt><dd><CassFact path={`local.svc.${r.id}.schoolrun`} variant="inline" quiet placeholder="Collection arrangements to be supplied" /></dd></div>
+          {hasValue(`local.svc.${r.id}.schoolrun`) && <div><dt>School run</dt><dd><CassFact path={`local.svc.${r.id}.schoolrun`} variant="inline" quiet placeholder="Collection arrangements to be supplied" /></dd></div>}
           <div><dt>Phone</dt><dd>{r.phone.showValue ? <a href={telHref(String(r.phone.value))} data-contact="phone" data-route={r.id}>{r.phone.value}</a> : <CassFact path={`cass.directory.services.${r.id}.phone`} />}{r.phone.showValue && <CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />}</dd></div>
           <div><dt>Email</dt><dd>{r.email.showValue ? <EmailLink id={r.id} address={String(r.email.value)} /> : <CassFact path={`route.${r.id}.inbox`} />}{r.email.showValue && <CassFact path={`route.${r.id}.inbox`} flagOnly />}</dd></div>
           <div class="svc-ci">
             <dt>Care Inspectorate</dt>
             <dd>
-              Registration number {r.ciNumber ? <strong>{r.ciNumber}</strong> : <span class="fact-flag fact-flag--missing" data-fact-status="missing">to be supplied</span>}{r.ciNumber && !r.ciConfirmed && <> <span class="fact-flag fact-flag--unverified" data-fact-status="unverified" data-note="Taken from your current website. Please confirm it is still correct." title="Taken from your current website. Please confirm it is still correct.">unconfirmed</span></>}.
+              {(r.ciNumber || SHOW_MARKERS) && <>Registration number {r.ciNumber ? <strong>{r.ciNumber}</strong> : <span class="fact-flag fact-flag--missing" data-fact-status="missing">to be supplied</span>}{r.ciNumber && !r.ciConfirmed && SHOW_MARKERS && <> <span class="fact-flag fact-flag--unverified" data-fact-status="unverified" data-note="Taken from your current website. Please confirm it is still correct." title="Taken from your current website. Please confirm it is still correct.">unconfirmed</span></>}.</>}
               Registered for up to <CassFact path={`local.svc.${r.id}.capacity`} variant="inline" quiet /> children.
               {r.ciReport && <> <a class="in-text" href={r.ciReport} target="_blank" rel="noopener noreferrer">Read the inspection report<span class="visually-hidden"> for {r.name} (opens the Care Inspectorate website in a new tab)</span></a></>}
             </dd>

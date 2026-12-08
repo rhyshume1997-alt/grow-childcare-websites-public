@@ -10,6 +10,7 @@ const periods = Object.entries(pricing.periods).map(([id, p]) => ({ id, label: p
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
+import { hasValue } from '../lib/markers';
 ---
 <Layout
   path="/prices"
@@ -36,10 +37,10 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => <tr><th scope="row">{r.label}</th>{periods.map((p) => <td><CassFact path={`pricing.rows.${r.id}.${p.id}`} /></td>)}</tr>)}
+          {rows.map((r) => <tr><th scope="row">{r.label}</th>{periods.map((p) => <td>{hasValue(`pricing.rows.${r.id}.${p.id}`) ? <CassFact path={`pricing.rows.${r.id}.${p.id}`} /> : <><span aria-hidden="true">–</span><span class="visually-hidden">not available yet</span></>}</td>)}</tr>)}
         </tbody>
       </table>
-      <p class="hint spaced">What “term time” and “non term time” families mean: <CassFact path="cass.directory.svc.term_time_definition" /></p>
+      {hasValue('cass.directory.svc.term_time_definition') && <p class="hint spaced">What “term time” and “non term time” families mean: <CassFact path="cass.directory.svc.term_time_definition" /></p>}
     </div>
   </section>
 

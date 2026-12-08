@@ -4,6 +4,7 @@
 // approved it) and showsChildren is false. Until then it shows a clearly marked placeholder, never a stock photograph. The client does not
 // want children in website photographs, so the build refuses a photograph that does not say showsChildren: false.
 import data from '../data/photos.json';
+import { SHOW_MARKERS } from '../lib/markers';
 interface Slot { width?: number; height?: number; id: string; section: string; subject: string; brief: string; caption: string; alt: string | null; src: string | null; approvedBy: string | null; showsChildren: boolean }
 interface Props { slot: string }
 const { slot } = Astro.props;
@@ -17,6 +18,7 @@ const approved = Boolean(p.src && p.alt && p.caption && p.approvedBy) && Astro.l
   <div class="photo-frame">
     {approved
       ? <img src={p.src!} alt={p.alt!} loading="lazy" width={p.width ?? 1200} height={p.height ?? 900} />
+      : !SHOW_MARKERS ? <div class="photo-ph photo-ph--plain" aria-hidden="true"></div>
       : <div class="photo-ph"><span class="fact-flag">placeholder</span><span class="ph-brief"><span class="ph-label">Photograph to take</span>{p.brief}</span><span class="ph-note">To be approved. It will show no children.</span></div>}
   </div>
   <figcaption>{p.caption}</figcaption>

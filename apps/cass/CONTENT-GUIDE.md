@@ -122,3 +122,7 @@ The four comments from the old website are kept under `parked` and are not shown
 pnpm build:cass
 node --test apps/cass/test/*.test.mjs
 ```
+
+## Showing the review markers again
+
+The site builds clean by default (no markers bar, no unconfirmed or to be supplied tags, no notes). To see them for an internal review, build with `CASS_MARKERS=1 pnpm build:cass`. FACTS-NEEDED.md still lists every fact CASS has to confirm.

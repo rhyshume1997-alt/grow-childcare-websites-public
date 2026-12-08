@@ -5,6 +5,7 @@
 import CassFact from './CassFact.astro';
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
+import { hasValue } from '../lib/markers';
 ---
 <section class="band faq-band" id="faq" aria-labelledby="faq-h">
   <div class="wrap info-grid">
@@ -30,7 +31,7 @@ const L = (p: string) => vlink(Astro.locals.version, p);
         <li>After school care gives children a drink and a snack.</li>
         <li>We follow Healthy Eating in Schools and Setting the Table guidance.</li>
         <li>We cater to food allergies and specialist dietary requirements, as advised by parents and families.</li>
-        <li><CassFact path="local.faq.snacks" placeholder="Menus are to be supplied by CASS." /></li>
+        {hasValue('local.faq.snacks') && <li><CassFact path="local.faq.snacks" placeholder="Menus are to be supplied by CASS." /></li>}
       </ul>
       <h3>Do you open in the school holidays?</h3>
       <p>Yes, we do. Holiday club runs from our Riverside base, and a few things are handy to know:</p>

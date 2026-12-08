@@ -46,7 +46,8 @@ function setMarkers(mode: string, remember: boolean) {
 let savedMode = 'annotated';
 try { savedMode = localStorage.getItem('cass-markers') ?? 'annotated'; } catch { /* storage is off */ }
 document.querySelectorAll<HTMLElement>('[data-markers]').forEach((g) => { g.setAttribute('data-ready', ''); }); // the switch needs scripting: its space is reserved, and it shows once the script runs
-setMarkers(savedMode, false);
+// With no switch in the page (the default build) the page keeps the clean view it was built with, whatever an earlier visit saved.
+if (document.querySelector('[data-markers-set]')) setMarkers(savedMode, false);
 document.addEventListener('click', (e) => {
   const b = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-markers-set]');
   if (b) setMarkers(b.dataset.markersSet ?? 'annotated', true);

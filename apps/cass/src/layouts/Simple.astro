@@ -28,9 +28,10 @@ const tag = v === 'plain' || v === 'mix' ? VERSION_LABELS[v] : ''; // the design
 const vtitle = tag ? `${title} [${tag}]` : title;
 const vdesc = tag ? `${description} [${tag}]` : description;
 const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
+import { SHOW_MARKERS } from '../lib/markers';
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-markers={SHOW_MARKERS ? undefined : 'clean'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,7 +45,7 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
   <body class={`s-${look}`}>
     <a class="skip" href="#main">Skip to content</a>
     <VersionBar path={path} />
-    <p class="review-strip"><span class="wrap">Private prototype. Details with a small label are unconfirmed or missing.</span></p>
+    {SHOW_MARKERS && <p class="review-strip"><span class="wrap">Private prototype. Details with a small label are unconfirmed or missing.</span></p>}
     <header class="site"><div class="wrap">
       <a class="brand" href={L('/')} aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
       <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={N(href) + (href === '/our-services' ? '#services' : '')} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
@@ -63,10 +64,12 @@ const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-c
         </ul>
       </nav>
       <p class="foot-head">Part of the Grow Childcare family</p>
-      <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name} (address to be confirmed)</span>}</li>)}</ul>
+      <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name}{SHOW_MARKERS && ' (address to be confirmed)'}</span>}</li>)}</ul>
       {growHref && <p class="foot-work" data-grow-job-link>Looking for work? <a href={growHref} data-cross-site="grow">See Grow Childcare</a></p>}
+      {SHOW_MARKERS && <>
       <p class="foot-head">Reading the marks</p>
       <p><span class="fact-flag">unconfirmed</span> comes from the current website or from the family handbook and needs CASS to check it. <span class="fact-flag">to be decided</span> means the current website gives different answers. <span class="fact-flag">to be supplied</span> means we have nothing yet. A dotted underline in running text means unconfirmed.</p>
+      </>}
     </div></footer>
     <script>import '../scripts/enhance.ts';</script>
   </body>

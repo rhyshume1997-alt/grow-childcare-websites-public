@@ -3,6 +3,7 @@
 // addresses until verified domains exist. They live in src/data/family.json, so changing one is one edit. A null address shows no link.
 import CassFact from './CassFact.astro';
 import family from '../data/family.json';
+import { SHOW_MARKERS } from '../lib/markers';
 ---
 <section class="band band--fern family" id="grow-family" aria-labelledby="family-h">
   <div class="wrap">
@@ -15,7 +16,7 @@ import family from '../data/family.json';
           <p><CassFact path={s.factPath} variant="inline" /></p>
           {s.href
             ? <p><a class="btn btn--secondary" href={s.href} data-cross-site={s.key}>Visit {s.name}<span class="visually-hidden"> (protected preview)</span></a></p>
-            : <p><span class="fact-flag">address to be confirmed</span></p>}
+            : SHOW_MARKERS ? <p><span class="fact-flag">address to be confirmed</span></p> : null}
         </li>
       ))}
     </ul>
