@@ -49,7 +49,7 @@
    }
   },
   "holiday_short": {
-   "label": "Holiday club, short session (10am until 3pm)",
+   "label": "Holiday club, half day (10am until 3pm)",
    "per": "per session",
    "current": {
     "value": null,

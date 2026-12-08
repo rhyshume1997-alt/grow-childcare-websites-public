@@ -28,5 +28,5 @@ const tagOnly = !shown && placeholder === undefined;
   : tagOnly
   ? <span class="fact" data-fact-status={mark}><span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></span>
   : useInline
-  ? <span class="fact fact--inline" data-fact-status={mark}>{display}{f.flagged && !quiet && <> <span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></>}{f.flagged && quiet && <span class="visually-hidden"> ({labels[f.status]})</span>}</span>
-  : <span class="fact" data-fact-status={mark}>{display}{f.flagged && <> <span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></>}</span>}
+  ? <span class="fact fact--inline" data-fact-status={mark}>{display}{f.flagged && !quiet && <><span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></>}{f.flagged && quiet && <span class="visually-hidden"> ({labels[f.status]})</span>}</span>
+  : <span class="fact" data-fact-status={mark}>{display}{f.flagged && <><span class={`fact-flag fact-flag--${f.status}`} data-note={tip} title={tip}>{labels[f.status]}</span></>}</span>}

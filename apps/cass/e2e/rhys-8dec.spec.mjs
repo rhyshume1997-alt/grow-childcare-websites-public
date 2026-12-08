@@ -7,7 +7,7 @@ const SERVICES = ['riverside', 'carlibar', 'netherlee', 'st-clares-and-calderwoo
 
 for (const v of VERSIONS.filter((x) => x !== 'plain')) {
   test.describe(`${v}: Rhys 8 Dec`, () => {
-    test('the hero and the page banners have a warm edge on top and underneath and stand apart from the header', async ({ page }) => {
+    test('the hero and the page banners have a green edge on top and underneath and stand apart from the header', async ({ page }) => {
       for (const [path, sel] of [['', '.home-intro'], ['/our-services', '.page-head'], ['/holiday-club', '.page-head'], ['/contact-us', '.page-head']]) {
         await page.goto(at(v, path));
         const b = await page.locator(sel).first().evaluate((el) => { const c = getComputedStyle(el); return { top: c.borderTopWidth + ' ' + c.borderTopColor, bottom: c.borderBottomWidth, bg: c.backgroundColor, bgImage: c.backgroundImage }; });
