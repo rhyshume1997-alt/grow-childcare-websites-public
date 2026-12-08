@@ -122,7 +122,7 @@ const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
       // Draw each botanical illustration once, when it first scrolls into view. Without JavaScript it simply shows complete.
       const growth = document.querySelectorAll('[data-plant]');
       if ('IntersectionObserver' in window && growth.length) {
-        const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } }), { threshold: 0.2 });
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px 30% 0px' }); // start drawing a little before it is on screen, so it is never an empty gap
         growth.forEach((g) => io.observe(g));
       } else growth.forEach((g) => g.classList.add('is-drawn'));
     </script>

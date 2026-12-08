@@ -15,7 +15,8 @@ export async function occlusion(page) {
   return page.evaluate(() => {
     const out = [];
     const desc = (e) => { const c = e.getAttribute('class'); const g = e.closest('.hp-g, .stem-g'); const gc = g ? (g.getAttribute('class') || '').replace(/\s+/g, '.') + (g.dataset.svc ? `[${g.dataset.svc}]` : '') : ''; const wd = e.closest('.hp-word'); return (e.tagName.toLowerCase() + (c ? '.' + c.trim().split(/\s+/).join('.') : '') + (wd ? ` (word leaf: ${wd.textContent.trim()})` : gc ? ` in ${gc}` : '')).slice(0, 110); };
-    const own = (top, owner) => owner.contains(top) || top.contains(owner);
+    // a card's stretched link (the whole card is the link) is over the card's own text on purpose
+    const own = (top, owner) => owner.contains(top) || top.contains(owner) || (top.tagName === 'A' && !!top.closest('.plate') && top.closest('.plate').contains(owner));
     const check = (owner, rects, label) => {
       let bad = 0, total = 0, by = {};
       for (const r of rects) { if (r.width < 2 || r.height < 2) continue; for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const x = r.left + ((i + 0.5) / 6) * r.width, y = r.top + ((j + 0.5) / 3) * r.height; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue; total++; const t = document.elementFromPoint(x, y); if (!t) continue; if (own(t, owner)) continue; if (owner.closest('.hp-word') && t.closest('.hp-word') === owner.closest('.hp-word')) continue; bad++; const k = desc(t); by[k] = (by[k] || 0) + 1; } }

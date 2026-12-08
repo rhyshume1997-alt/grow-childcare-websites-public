@@ -455,7 +455,7 @@ test.describe('typography and sections', () => {
     const a = await geo('cass'), b = await geo('wedding');
     expect(a.frame.x, 'ledger: window left of the text').toBeLessThan(a.body.x); expect(b.frame.x, 'arch: window right of the text').toBeGreaterThan(b.body.x);
     expect(a.bg).toBe('rgb(245, 241, 231)'); expect(b.bg).toBe('rgb(249, 244, 236)');
-    expect(parseFloat(a.radius)).toBeLessThan(5); expect(parseFloat(b.radius)).toBeGreaterThan(100);
+    expect(parseFloat(a.radius), 'one soft treatment for the photograph places: the same corners on both').toBe(parseFloat(b.radius)); expect(parseFloat(a.radius)).toBeGreaterThan(4);
     await ctx.close();
   });
 });
@@ -1124,7 +1124,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
       const items = await ul.locator('> li').evaluateAll((els) => els.map((li) => { const a = li.querySelector('a'), m = li.querySelector('.draft'), ab = a.getBoundingClientRect(), lb = li.getBoundingClientRect(); return { w: Math.round(lb.width), top: Math.round(ab.top), ul: getComputedStyle(a).textDecorationLine, uw: getComputedStyle(a).textDecorationThickness, arrow: getComputedStyle(a, '::after').content, markerBelow: m ? m.getBoundingClientRect().top >= ab.bottom - 1 : null }; }));
       expect(items.length).toBe(SERVICES.length);
       if (new Set(items.map((i) => i.top)).size === 1) expect(new Set(items.map((i) => i.w)).size, 'equal width').toBe(1);
-      for (const i of items) { expect(i.ul).toContain('underline'); expect(i.arrow).toContain('→'); if (i.markerBelow !== null) expect(i.markerBelow).toBe(true); }
+      for (const i of items) { expect(i.ul).toContain('underline'); if (!(await ul.evaluate((e) => e.classList.contains('foot-biz')))) expect(i.arrow).toContain('→'); /* the footer list has one plain underlined style, no arrows */ if (i.markerBelow !== null) expect(i.markerBelow).toBe(true); }
       expect(new Set(items.map((i) => i.uw)).size).toBe(1);
     }
   });

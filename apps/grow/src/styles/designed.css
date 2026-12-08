@@ -396,3 +396,57 @@ h1 .fact-flag { max-width: 100%; white-space: normal; }
 /* G-07: on a light band (the careers interest form) the primary button is evergreen with a chalk label, so it has an edge; on the
    dark and green sections the button stays chalk. Existing tokens only; size, type, spacing and press behaviour are unchanged (ui.css). */
 .band form.enquiry button { --b-bg: var(--evergreen); --b-ink: var(--chalk); --b-line: var(--evergreen); }
+
+/* ---- Design polish (8 Dec): one rhythm, matched pairs, equal-height cards, one soft look for the photograph places, calmer form and footer.
+   Rules: good defaults, no `transition: all`, hover only where hover exists, reduced motion respected, nothing under 14px. ---- */
+/* 1. hero: his words at a comfortable reading width, a little softer than pure chalk, with more room above them */
+.hero-intro { max-width: 38rem; margin-top: 1.9rem; color: color-mix(in srgb, var(--chalk) 92%, var(--evergreen)); }
+.hero-note { font-size: 0.9375rem; }
+/* 2. hero buttons: one solid, one outline, the same width, height, padding, radius and border weight */
+.hero .work-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34rem; }
+.hero .work-routes > li { display: grid; }
+.hero .work-routes .btn { width: 100%; min-height: var(--ui-btn-h, 3rem); padding: 0.6em 1.2em; border-width: 2px; border-radius: var(--ui-radius, 4px); }
+@media (max-width: 30rem) { .hero .work-routes { grid-template-columns: minmax(0, 1fr); max-width: 22rem; } }
+@media (min-width: 64rem) { .hero .work-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34rem; gap: 0.8rem; } .hero .work-routes .btn { width: 100%; } }
+/* 3. section rhythm: the same space between every major section (80px on desktop, 48px on a phone); the last thing in a section adds no margin of its own */
+section, .service { padding-block: 3rem; }
+@media (min-width: 48rem) { section, .service { padding-block: 5rem; } }
+section .wrap > :last-child, .prose > :last-child, .section-head > :last-child, .svc-body > :last-child, .two-up > .prose > :last-child { margin-bottom: 0; }
+.hero { padding-block: clamp(1.1rem, 3vw, 2.2rem) 3rem; }
+@media (min-width: 48rem) { .hero { padding-bottom: 5rem; } }
+.services-head { padding-bottom: 0; }
+/* 4. the two business cards: balanced columns, equal heights, the Visit buttons level at the foot of each */
+.service-list { display: grid; grid-auto-rows: 1fr; }
+.service { display: flex; align-items: center; }
+.service > .svc-grid { width: 100%; align-items: stretch; }
+.svc-window { display: flex; flex-direction: column; }
+.svc-window .frame { flex: 1 1 auto; }
+.svc-body .btn { margin-top: auto; }
+.svc-body > p:last-of-type:not(.pending) { margin-bottom: 1.1rem; }
+@media (min-width: 52rem) { .svc-grid, .service[data-side="right"] .svc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
+/* 5. Come and work with us!: the three links are soft cards of equal height, each one clickable all over */
+.plates { gap: 1.25rem; }
+.plate { position: relative; display: flex; flex-direction: column; border: 1px solid var(--sage); border-top: 1px solid var(--sage); border-radius: var(--ui-radius, 4px); padding: 1.4rem 1.4rem 1.2rem; background: color-mix(in srgb, var(--chalk) 55%, transparent); }
+.plate p:last-child { margin-bottom: 0; }
+.plate h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.plate:focus-within { outline: 3px solid var(--evergreen); outline-offset: 3px; }
+.plate h3 a:focus-visible { outline: none; }
+@media (prefers-reduced-motion: no-preference) { .plate { transition: background-color 120ms ease, border-color 120ms ease; } }
+@media (hover: hover) and (pointer: fine) { .plate:hover { background: color-mix(in srgb, var(--chalk) 85%, transparent); border-color: var(--evergreen); } }
+/* 6. photograph places: one soft treatment, the same corners, edge and fill on every business; the captions stay */
+.service .frame { border: 1px solid var(--pal-rule); border-radius: 0.75rem; background: color-mix(in srgb, var(--pal-window) 62%, var(--pal-paper, var(--chalk))); }
+.service[data-frame="arch"] .frame, .service[data-frame="ledger"] .frame { border-radius: 0.75rem; padding-top: 1.3rem; }
+.frame figcaption { font-size: 0.9375rem; font-style: italic; }
+/* 7. the form: slightly rounded fields to match the buttons, 48px tall, a clear focus, more room between fields */
+form.enquiry { gap: 1.5rem; }
+form.enquiry input, form.enquiry select, form.enquiry textarea { border-radius: var(--ui-radius, 4px); min-height: 3rem; }
+form.enquiry textarea { min-height: 8rem; }
+form.enquiry input:focus-visible, form.enquiry select:focus-visible, form.enquiry textarea:focus-visible { outline: 3px solid var(--chalk); outline-offset: 2px; border-color: var(--chalk); }
+form.enquiry label { margin-bottom: 0.45rem; }
+/* 8. footer: one link style, no stray arrows, columns that line up */
+footer.site a:not(.button):not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+footer.site .family-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; font-weight: 400; text-decoration-thickness: 1px; }
+footer.site .family-links a::after { content: none; }
+footer.site .foot-biz-line, footer.site .foot-note { font-size: 0.9375rem; }
+footer.site .foot-grid { align-items: start; }
+footer.site .foot-grid ul { gap: 0.1rem; }
