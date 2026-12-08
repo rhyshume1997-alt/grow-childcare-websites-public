@@ -49,7 +49,7 @@ for (const v of VERSIONS.filter((x) => x !== 'plain')) {
       for (const img of await page.locator('figure.photo img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
     });
 
-    test('under the opening words there is a scenic photograph of the children at the fountain, full width, faded into the page, lazy-loaded, with its alt text', async ({ page }) => {
+    test('under the opening words there is a scenic photograph of the children at the fountain, in a soft frame across the page whose edges fade into it, lazy-loaded, with its alt text', async ({ page }) => {
       await page.goto(at(v));
       const img = page.locator('[data-scenic] img');
       await expect(img).toHaveCount(1);
@@ -58,9 +58,10 @@ for (const v of VERSIONS.filter((x) => x !== 'plain')) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
       const box = await img.boundingBox();
-      expect(box.width, 'the full width of the page').toBeGreaterThanOrEqual(page.viewportSize().width - 2);
-      const mask = await img.evaluate((i) => getComputedStyle(i).maskImage || getComputedStyle(i).webkitMaskImage);
-      expect(mask, 'faded into the page at the top and bottom').toMatch(/gradient/);
+      const vw = page.viewportSize().width;
+      expect(box.width, 'wide across the page, inside its frame').toBeGreaterThanOrEqual(Math.min(vw - 2 * 20 - 24, 1100));
+      const mask = await img.evaluate((i) => { const f = i.closest('.scenic-frame'); return getComputedStyle(f).maskImage || getComputedStyle(f).webkitMaskImage; });
+      expect(mask, 'the frame fades into the page on every side').toMatch(/gradient/);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
     });

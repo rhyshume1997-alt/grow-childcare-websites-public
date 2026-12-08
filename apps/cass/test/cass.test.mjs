@@ -403,7 +403,7 @@ test('Meet your team: one section on each home page with one photograph placehol
   for (const f of files(dist, ['.html', '.js', '.css'])) assert.doesNotMatch(read(f), /lanyard|data-badge|StaffLanyard/i, `${path.relative(dist, f)} still has lanyard markup`);
 });
 
-test('contact: a Call button for each service with its own number, one general enquiries link, no general mailbox, no staff names, no other numbers', { skip: !fs.existsSync(dist) }, () => {
+test('contact: a Call button for each service with its own number, the dropdown wording instead of a general link, no general mailbox, no staff names, no other numbers', { skip: !fs.existsSync(dist) }, () => {
   const numbers = Object.fromEntries(Object.keys(SERVICE_NAMES).map((id) => [id, String(data.services[id].phone.value).replace(/\D/g, '')]));
   for (const v of HOMES) for (const page of ['contact-us', 'our-services']) {
     const html = read(path.join(dist, v, `${page}.html`));
@@ -415,8 +415,9 @@ test('contact: a Call button for each service with its own number, one general e
   }
   for (const v of HOMES) {
     const html = read(path.join(dist, v, 'contact-us.html'));
-    assert.equal((html.match(/href="[^"]*service=cass-general[^"]*"/g) || []).length, 1, `${v}: exactly one general enquiries link on the contact page`);
-    assert.match(pageText(path.join(dist, v, 'contact-us.html')), /General enquiries/);
+    assert.equal((html.match(/href="[^"]*service=cass-general[^"]*"/g) || []).length, 0, `${v}: no "a general question" link on the contact page any more`);
+    assert.doesNotMatch(html, /A general question/);
+    assert.ok(html.includes('For general enquiries, please select from our dropdown menu in the enquiry form adjacent. If you are looking for information from a service, or requesting a place from a service please select the service you require from the dropdown and we will be in touch with the relevant information.'), `${v}: the dropdown wording is on the contact page, exactly as Rhys supplied it`);
   }
   const allowed = new Set(Object.values(numbers));
   for (const f of files(dist, ['.html', '.js'])) {
@@ -685,4 +686,36 @@ test('Lesley\'s FAQ wording (3 Dec 2026): school travel, what the children eat, 
     assert.match(answer('What does it cost?'), /no registration or amendment fees/i, `${v}: the fees line is under cost`);
     assert.doesNotMatch(faq, /Menus and allergy arrangements/, `${v}: the allergy placeholder is gone, answered by Lesley`);
   }
+});
+
+test('emails: the public service addresses are not in the page source (no mailto, no plain address), each has a no-script link to the form, and the script puts them together', { skip: !fs.existsSync(dist) }, () => {
+  for (const f of files(dist, ['.html', '.js', '.xml', '.txt', '.json'])) {
+    const t = read(f);
+    if (f.endsWith('.html')) assert.doesNotMatch(t, /mailto:/i, `${path.relative(dist, f)}: no mailto: link in the page source`);
+    assert.doesNotMatch(t, /[A-Za-z0-9._-]+@(?:clarkstonafterschool|growchildcare)\.[a-z.]+/i, `${path.relative(dist, f)}: no plain email address in the source`);
+  }
+  for (const v of HOMES) for (const page of ['contact-us', 'our-services']) {
+    const html = read(path.join(dist, v, `${page}.html`));
+    const slots = html.match(/<span class="email-slot"[^>]*>.*?<\/span>/g) || [];
+    assert.equal(slots.length, 6, `${v}/${page}: six service email slots`);
+    for (const sl of slots) assert.match(sl, /<a class="in-text" href="[^"]*\/contact-us\?service=[a-z-]+#enquire" data-email-fallback>Email us through the enquiry form<\/a>/, `${v}/${page}: a plain link to the form without scripting`);
+  }
+  const js = read(path.join(app, 'src/scripts/enhance.ts'));
+  assert.match(js, /data-email-slot/);
+});
+
+test('Rhys 8 Dec: heading, curly quotes, What we do columns, holiday photo strip, scenic frame and the stronger banners are in the build', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of ['designed', 'mix']) {
+    const home = read(path.join(dist, `${v}.html`));
+    assert.match(home, /<h2 id="say-h">What our parents have to say about us<\/h2>/, `${v}: new parents heading`);
+    assert.ok(!home.includes('>What parents say<'), `${v}: the old heading is gone, nav included`);
+    assert.equal((home.match(/<blockquote><p>\u201c[^<]+\u201d<\/p><\/blockquote>/g) || []).length, 4, `${v}: every comment is in curly quotes`);
+    assert.ok(home.includes('class="scenic-frame"'), `${v}: the fountain photo has its frame`);
+    const holiday = read(path.join(dist, v, 'holiday-club.html'));
+    assert.match(holiday, /<ul class="photo-row" role="list">/, `${v}: holiday photos in one row`);
+  }
+  const css = read(path.join(app, 'src/styles/system.css'));
+  assert.match(css, /\.do-grid[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/, 'three columns on a wide screen');
+  assert.doesNotMatch(css, /\.do \{[^}]*border: var\(--bw\)/, 'What we do has no boxes');
+  assert.doesNotMatch(read(path.join(app, 'src/styles/simple.css')), /^\.svc \{/m, 'the old .svc rules that clipped the first service box are gone');
 });

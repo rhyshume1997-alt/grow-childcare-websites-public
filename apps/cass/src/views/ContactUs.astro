@@ -5,6 +5,7 @@ import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
 import ContactSection from '../components/ContactSection.astro';
 import CallService from '../components/CallService.astro';
+import EmailLink from '../components/EmailLink.astro';
 import { SERVICE_IDS, fact } from '../lib/cass';
 const rows = SERVICE_IDS.map((id) => ({ id, name: String(fact(`cass.directory.services.${id}.name`).value), email: fact(`route.${id}.inbox`), phone: fact(`cass.directory.services.${id}.phone`) }));
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
@@ -34,7 +35,7 @@ const Layout = Astro.locals.version === 'designed' ? Base : Simple;
               <CallService id={r.id} name={r.name} />
               {' '}<CassFact path={`cass.directory.services.${r.id}.phone`} flagOnly />
               <br />
-              {r.email.showValue ? <a href={`mailto:${r.email.value}`} data-contact="email" data-route={r.id}>{r.email.value}</a> : <CassFact path={`route.${r.id}.inbox`} />}
+              {r.email.showValue ? <EmailLink id={r.id} address={String(r.email.value)} /> : <CassFact path={`route.${r.id}.inbox`} />}
             </span>
           </li>
         ))}

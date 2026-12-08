@@ -107,11 +107,12 @@ for (const v of VERSIONS) {
       await expect(form.locator('[data-enquiry-result]')).not.toContainText(/would go to/);
     });
 
-    test('contact: each service has its own mailbox and Call button, there is one general enquiries link, and no general mailbox or staff name is shown', async ({ page }) => {
+    test('contact: each service has its own mailbox and Call button, the dropdown wording replaces the general link, and no general mailbox or staff name is shown', async ({ page }) => {
       await page.goto(at(v, '/contact-us'));
       for (const id of SERVICES) await expect(page.locator(`a[href="mailto:${id === 'st-clares-and-calderwood-lodge' ? 'stclares' : id}@clarkstonafterschool.com"]`).first()).toBeVisible();
       for (const id of SERVICES) await expect(page.locator(`a.btn[href^="tel:"][data-route="${id}"]`)).toHaveCount(1);
-      await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(1);
+      await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(0);
+      await expect(page.locator('[data-enquire-how]')).toContainText('For general enquiries, please select from our dropdown menu');
       await expect(page.locator('a[href^="mailto:hello@"]')).toHaveCount(0);
       await expect(page.locator('[data-contact-fallback]')).toContainText(/Call your service/);
       const html = await page.content();

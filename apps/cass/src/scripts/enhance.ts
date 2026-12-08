@@ -66,3 +66,18 @@ document.addEventListener('pointerdown', (e) => {
   if (el.matches(':disabled, [disabled], [aria-disabled="true"]') || el.closest('fieldset:disabled')) return;
   try { navigator.vibrate(10); } catch { /* some browsers refuse without a recent tap: nothing to do */ }
 }, { passive: true });
+
+// 5. Public service emails, put together here so no address or mailto: link is in the page source (src/components/EmailLink.astro). Without scripting
+// the visitor keeps the link to the enquiry form.
+document.querySelectorAll<HTMLElement>('[data-email-slot]').forEach((slot) => {
+  try {
+    const unpack = (s: string) => atob(s.split('').reverse().join(''));
+    const address = `${unpack(slot.dataset.eu ?? '')}@${unpack(slot.dataset.ed ?? '')}`;
+    const a = document.createElement('a');
+    a.href = `mailto:${address}`;
+    a.textContent = address;
+    a.setAttribute('data-contact', 'email');
+    a.setAttribute('data-route', slot.dataset.route ?? '');
+    slot.replaceChildren(a);
+  } catch { /* leave the link to the enquiry form in place */ }
+});

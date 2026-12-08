@@ -86,20 +86,37 @@ html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); fo
 .home-intro .btn--primary { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); --bg-hover: color-mix(in srgb, var(--accent-ink) 88%, var(--accent)); --bg-press: color-mix(in srgb, var(--accent-ink) 78%, var(--accent)); --sh: rgb(0 0 0 / 0.35); }
 .home-intro .btn--secondary { color: var(--accent-ink); border-color: var(--accent-ink); --bg-hover: rgb(255 255 255 / 0.12); --bg-press: rgb(255 255 255 / 0.2); --sh: rgb(0 0 0 / 0.35); }
 .home-intro :focus-visible { outline-color: var(--accent-ink); }
+/* The hero and the page banners must stand apart from the header and from the section below: a warm edge on top and underneath, a lighter body than the
+   header, and more height. Designed and Mix only; Plain keeps its flat look. */
+body:is(.s-designed, .s-mix) .home-intro { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.75rem); background: linear-gradient(180deg, #38584a 0%, #2c493d 100%); border-top: 6px solid #b87560; border-bottom: 6px solid #b87560; }
+body:is(.s-designed, .s-mix) .page-head { padding-block: clamp(2.5rem, 5vw, 3.75rem) clamp(2rem, 4vw, 3rem); background: #dde3cb; border-top: 6px solid #b87560; border-bottom: 6px solid #b87560; }
 /* The scenic photograph under the opening words: full width, faded into the page colour at the top and bottom. */
-.scenic-band { position: relative; background: var(--bg, var(--linen, #f5f1e7)); line-height: 0; }
-.scenic-band img { display: block; width: 100%; height: clamp(13rem, 36vw, 27rem); object-fit: cover; object-position: center 62%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 90%, transparent 100%); }
+.scenic-band { position: relative; padding: var(--sp-2, 1rem) var(--pad) var(--sp-3, 1.5rem); background: var(--bg, var(--linen, #f5f1e7)); line-height: 0; }
+.scenic-frame { max-width: 72rem; margin: 0 auto; padding: clamp(0.5rem, 1.4vw, 0.9rem); background: #fff; border-radius: 4px;
+  --feather-x: clamp(1.25rem, 5%, 3.5rem); --feather-y: clamp(1rem, 12%, 3rem);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--feather-x), #000 calc(100% - var(--feather-x)), transparent 100%), linear-gradient(to bottom, transparent 0, #000 var(--feather-y), #000 calc(100% - var(--feather-y)), transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--feather-x), #000 calc(100% - var(--feather-x)), transparent 100%), linear-gradient(to bottom, transparent 0, #000 var(--feather-y), #000 calc(100% - var(--feather-y)), transparent 100%); }
+.scenic-frame img { display: block; width: 100%; height: clamp(12rem, 34vw, 26rem); object-fit: cover; object-position: center 62%; border-radius: 2px; }
 .band-jump { padding-block: 0.4rem; border-bottom: var(--bw) solid var(--card-line); background: var(--card-bg); }
 .band-jump .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
 .band-jump .jump-label { margin: 0; font-weight: 700; }
 .band-jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
 .band-jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.6rem; font-weight: 600; }
-.do-grid { display: grid; gap: var(--sp-3, 1.5rem); margin-top: var(--sp-3, 1.5rem); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 60rem) { .do-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.do { padding: var(--pad); border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); }
-.do h3 { margin-top: 0; }
+.do-grid { display: grid; gap: 0; margin-top: var(--sp-3, 1.5rem); grid-template-columns: minmax(0, 1fr); }
+.do { position: relative; padding: var(--sp-3, 1.5rem) 0; }
+.do + .do::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--card-line); } /* a thin line between the three, across on phones */
+.do:first-child { padding-top: 0; }
+.do:last-child { padding-bottom: 0; }
+.do h3, body:is(.s-designed, .s-mix) .do h3 { margin-top: 0; font-weight: 700; }
 .do p:last-child { margin-bottom: 0; }
+@media (min-width: 60rem) {
+  .do-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .do { padding: 0 var(--sp-3, 1.5rem); }
+  .do:first-child { padding-left: 0; }
+  .do:last-child { padding-right: 0; }
+  .do + .do::before { top: 0; bottom: 0; left: 0; right: auto; width: 1px; height: auto; } /* a thin line down the side instead */
+}
 .team-grid { display: grid; gap: var(--sp-4, 2rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 56rem) { .team-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .team-grid .team-photo { margin-top: 0; max-width: none; }
@@ -165,7 +182,6 @@ body.s-plain .home-intro :focus-visible { outline-color: var(--accent); }
   .life-grid { gap: var(--sp-2, 1rem); }
   .life-grid .photo-ph { aspect-ratio: auto; min-height: 0; padding: 0.7rem; }
   .life-grid .photo-ph .ph-note { display: none; }
-  .do { padding: 1rem; }
 }
 
 /* 11. The ten schools, one per line. */
@@ -181,11 +197,15 @@ body.s-plain .home-intro :focus-visible { outline-color: var(--accent); }
 .photo[data-approved="true"] figcaption { margin: 0; padding: 0.8rem 0.25rem 1.15rem; text-align: center; color: var(--ink, #1f2d27); font-size: 1rem; line-height: 1.35; }
 .life-grid { align-items: start; gap: var(--sp-4, 2rem) var(--sp-3, 1.5rem); }
 @media (min-width: 64rem) {
-  .life-grid > li:nth-child(3n+1) .photo[data-approved="true"], .photo-row > li:nth-child(3n+1) .photo[data-approved="true"] { transform: rotate(-1deg); }
-  .life-grid > li:nth-child(3n+2) .photo[data-approved="true"], .photo-row > li:nth-child(3n+2) .photo[data-approved="true"] { transform: rotate(0.8deg); }
-  .life-grid > li:nth-child(3n) .photo[data-approved="true"], .photo-row > li:nth-child(3n) .photo[data-approved="true"] { transform: rotate(-0.6deg); }
+  .life-grid > li:nth-child(3n+1) .photo[data-approved="true"] { transform: rotate(-1deg); }
+  .life-grid > li:nth-child(3n+2) .photo[data-approved="true"] { transform: rotate(0.8deg); }
+  .life-grid > li:nth-child(3n) .photo[data-approved="true"] { transform: rotate(-0.6deg); }
 }
-.photo-row { list-style: none; margin: var(--sp-3, 1.5rem) 0 0; padding: 0; display: grid; gap: var(--sp-4, 2rem) var(--sp-3, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); align-items: start; }
+/* The holiday club photos sit in one straight line on a wide screen, side by side. On a phone they wrap, one under the other, so nothing slides sideways. */
+.photo-row { list-style: none; margin: var(--sp-3, 1.5rem) 0 0; padding: 0.25rem 0.25rem 0.5rem; display: flex; flex-wrap: wrap; gap: var(--sp-3, 1.5rem); align-items: flex-start; }
+.photo-row > li { flex: 1 1 min(16rem, 100%); min-width: 0; }
+@media (min-width: 48rem) { .photo-row { flex-wrap: nowrap; } .photo-row > li { flex: 1 1 0; } }
+.enquire-how { margin-top: var(--sp-2, 1rem); }
 
 /* 12. What parents say: initials are always shown under each comment; the placeholder note sits above the list. */
 .placeholder-note { margin: 0.5rem 0 0; }

@@ -89,7 +89,9 @@ One section, one photograph, one warm line. There are no names, roles, bios, soc
 
 ## Contact
 
-Each service has a **Call** button with that setting's own mobile number (from the facts register). There is **one** general enquiries link, which opens the enquiry form on the general route. No general mobile number and no personal mobile number is shown anywhere. Famly is not linked anywhere. The general route's mailbox is held in `enquiry-routing.json` and is never written into a page: the form only says where a message would go. Recruitment is not on CASS: the footer carries one small "Looking for work? See Grow Childcare" link, whose address is `growHref` in `family.json`.
+The wording beside the enquiry form ("For general enquiries, please select from our dropdown menu...") is in `src/components/ContactSection.astro` and is Rhys's, to be used as written. The service emails shown on the Contact and Our services pages come from the register, but they are never written into the page source: `src/components/EmailLink.astro` encodes them and `src/scripts/enhance.ts` puts the link together in the browser. With scripting off, a link to the enquiry form for that service shows instead.
+
+Each service has a **Call** button with that setting's own mobile number (from the facts register). The general route is chosen from the form's dropdown (the old "A general question" line is gone; the FAQ link on the home page still opens the form on the general route). No general mobile number and no personal mobile number is shown anywhere. Famly is not linked anywhere. The general route's mailbox is held in `enquiry-routing.json` and is never written into a page: the form only says where a message would go. Recruitment is not on CASS: the footer carries one small "Looking for work? See Grow Childcare" link, whose address is `growHref` in `family.json`.
 
 ## Parent comments
 

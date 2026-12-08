@@ -56,7 +56,7 @@ test.describe('the home page and the service sections on phones', () => {
         expect(xs.length, `${sel} start at one left edge`).toBe(1);
       }
       await noOverflow(page, `home at ${w}px`);
-      await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What parents say', 'Life at CASS', 'FAQs', 'Contact us']);
+      await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What our parents have to say about us', 'Life at CASS', 'FAQs', 'Contact us']);
       for (const a of await page.locator('nav.jump a').all()) expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(43.9);
     });
   }

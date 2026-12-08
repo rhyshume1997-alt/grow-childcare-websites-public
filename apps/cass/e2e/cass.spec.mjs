@@ -50,9 +50,9 @@ test.describe('client feedback: handbook information', () => {
   test('enquiries: general and service specific routes are signposted (no recruitment route), with one general link and no Famly', async ({ page }) => {
     await page.goto('/contact-us');
     const kinds = page.locator('[data-enquiry-kinds] a');
-    await expect(kinds).toHaveCount(2);
-    await expect(kinds.nth(0)).toHaveAttribute('href', /service=cass-general#enquire/);
-    await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(1);
+    await expect(kinds).toHaveCount(1);
+    await expect(page.locator('[data-enquire-how]')).toHaveText('For general enquiries, please select from our dropdown menu in the enquiry form adjacent. If you are looking for information from a service, or requesting a place from a service please select the service you require from the dropdown and we will be in touch with the relevant information.');
+    await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(0);
     await expect(page.locator('a[href*="service=recruitment"], a[href*="service=training"]')).toHaveCount(0);
     await expect(page.locator('a[data-famly], a[href*="famly"]')).toHaveCount(0);
   });

@@ -22,7 +22,7 @@ for (const v of VERSIONS) {
       expect(overflow, 'no sideways scroll').toBeLessThanOrEqual(0);
     });
 
-    test('Contact: a Call button for each service, one general enquiries link, nothing about Famly, Lesley\'s number or a general mailbox', async ({ page }) => {
+    test('Contact: a Call button for each service, the dropdown wording instead of a general link, nothing about Famly, Lesley\'s number or a general mailbox', async ({ page }) => {
       await page.goto(at(v, '/contact-us'));
       for (const id of SERVICES) {
         const call = page.locator(`a.btn--secondary[href^="tel:"][data-route="${id}"]`);
@@ -31,16 +31,16 @@ for (const v of VERSIONS) {
         const bb = await call.boundingBox();
         expect(bb.height).toBeGreaterThanOrEqual(43.9);
       }
-      await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(1);
+      await expect(page.locator('a[href*="service=cass-general"]')).toHaveCount(0);
       const html = await page.content();
       expect(html).not.toMatch(/famly|hello@|07496/i);
       const tels = await page.locator('a[href^="tel:"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
       expect(tels.length, 'six service numbers and no other').toBe(6);
     });
 
-    test('the general enquiries link opens the form with the general route chosen', async ({ page }) => {
-      await page.goto(at(v, '/contact-us'));
-      await page.locator('a[href*="service=cass-general"]').click();
+    test('the general enquiries link (in the FAQ on the home page) opens the form with the general route chosen', async ({ page }) => {
+      await page.goto(at(v));
+      await page.locator('a[href*="service=cass-general"]').first().click();
       const form = page.locator('form[data-simulated-enquiry]');
       await form.scrollIntoViewIfNeeded();
       await expect(form).toHaveAttribute('data-hydrated', 'true');
@@ -58,10 +58,10 @@ for (const v of VERSIONS) {
     test('What parents say: the four comments word for word, each with placeholder initials and one confirm note (shown in Annotated, hidden in Clean), no switch, no policies section', async ({ page }) => {
       await page.goto(at(v));
       const sec = page.locator('#parents-say');
-      await expect(sec.locator('h2')).toHaveText('What parents say');
+      await expect(sec.locator('h2')).toHaveText('What our parents have to say about us');
       const quotes = sec.locator('figure.quote');
       await expect(quotes).toHaveCount(4);
-      await expect(quotes.nth(0).locator('blockquote')).toHaveText("My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone");
+      await expect(quotes.nth(0).locator('blockquote')).toHaveText("“My daughter loves time in cass, the staff are friendly and kind. I'm very happy and I would recommend to everyone”");
       const caps = quotes.locator('figcaption');
       for (const [i, want] of ['A.B.', 'C.D.', 'E.F.', 'G.H.'].entries()) { await expect(caps.nth(i)).toBeVisible(); await expect(caps.nth(i)).toHaveText(want); }
       await expect(sec.locator('[data-quote-switch], a[href*="quotes="]')).toHaveCount(0);
@@ -81,7 +81,7 @@ for (const v of VERSIONS) {
       await page.goto(at(v));
       const order = await page.locator('main > section[id], main > nav.jump').evaluateAll((els) => els.map((e) => e.id || 'menu'));
       expect(order).toEqual(['about', 'menu', 'what-we-do', 'team', 'services', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
-      await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What parents say', 'Life at CASS', 'FAQs', 'Contact us']);
+      await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What our parents have to say about us', 'Life at CASS', 'FAQs', 'Contact us']);
       await expect(page.locator('#what-we-do .do')).toHaveCount(3);
       await expect(page.locator('#what-we-do details')).toHaveCount(0);
       await expect(page.locator('h1')).toHaveText('Out of school care for families across East Renfrewshire');

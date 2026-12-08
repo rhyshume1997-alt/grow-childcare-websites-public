@@ -1,0 +1,12 @@
+---
+// A service's public email address, kept out of the page source so it is harder to scrape. The HTML holds no address and no mailto: link, only the address
+// split into two reversed, encoded pieces. src/scripts/enhance.ts puts the real mailto link together when the page loads. With scripting off (or
+// before it runs) a visitor sees a plain link to the enquiry form for that service, which is the fallback. Phone numbers are not touched.
+import { vlink } from '../lib/versions';
+interface Props { id: string; address: string }
+const { id, address } = Astro.props;
+const at = address.lastIndexOf('@');
+const pack = (s: string) => Buffer.from(s, 'utf8').toString('base64').split('').reverse().join('');
+const form = vlink(Astro.locals.version, `/contact-us?service=${id}#enquire`);
+---
+<span class="email-slot" data-email-slot data-route={id} data-eu={pack(address.slice(0, at))} data-ed={pack(address.slice(at + 1))}><a class="in-text" href={form} data-email-fallback>Email us through the enquiry form</a></span>
