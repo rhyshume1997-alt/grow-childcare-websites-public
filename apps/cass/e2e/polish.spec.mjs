@@ -1,0 +1,111 @@
+// Design polish round (Designed). Measured, not eyeballed: matched hero buttons, equal section rhythm, quiet jump pills, a larger Show details button, equal-height
+// quotes, an even Life at CASS grid, a light price header, standard FAQ headings, one treatment for the More information links and one footer link style.
+import { test, expect } from '@playwright/test';
+
+const PX = (v) => parseFloat(v);
+
+test.describe('designed polish', () => {
+  test('hero buttons are a matched pair: same height, padding, radius and border weight', async ({ page }) => {
+    await page.goto('/designed');
+    const m = await page.locator('.home-intro .hero-actions .btn').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { h: Math.round(r.height), pt: c.paddingTop, pl: c.paddingLeft, br: c.borderTopLeftRadius, bw: c.borderTopWidth, bs: c.borderTopStyle, fs: c.fontSize, fw: c.fontWeight }; }));
+    expect(m).toHaveLength(2);
+    expect(m[0]).toEqual(m[1]);
+  });
+
+  test('every major section has the same space: 80px on a wide screen, 48px on a phone, and the last child adds no margin', async ({ page }, info) => {
+    await page.goto('/designed');
+    const wide = info.project.metadata.viewport.width >= 768;
+    const m = await page.locator('main > .band, main > section.band').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const last = e.querySelector(':scope > .wrap')?.lastElementChild; return { id: e.id || e.className, pt: c.paddingTop, pb: c.paddingBottom, lastMb: last ? getComputedStyle(last).marginBottom : '0px' }; }));
+    expect(m.length).toBeGreaterThan(3);
+    for (const s of m) {
+      expect.soft(PX(s.pb), `${s.id} bottom`).toBe(wide ? 80 : 48);
+      if (!/flush/.test(s.id)) expect.soft(PX(s.pt), `${s.id} top`).toBe(wide ? 80 : 48);
+      expect.soft(PX(s.lastMb), `${s.id} last child margin`).toBe(0);
+    }
+  });
+
+  test('On this page links are quiet pills: thin line, no shadow, at least 44px, quieter than a button', async ({ page }) => {
+    await page.goto('/designed');
+    const a = await page.locator('.band-jump a').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { h: r.height, radius: c.borderTopLeftRadius, bw: c.borderTopWidth, sh: c.boxShadow, tr: c.transitionProperty }; }));
+    expect(a.length).toBe(7);
+    for (const x of a) { expect(x.h).toBeGreaterThanOrEqual(44); expect(PX(x.radius)).toBeGreaterThanOrEqual(20); expect(x.bw).toBe('1px'); expect(x.sh).toBe('none'); expect(x.tr).not.toBe('all'); }
+  });
+
+  test('Show details is larger and every row has the same left and right padding', async ({ page }) => {
+    await page.goto('/designed');
+    const rows = await page.locator('details.svc > summary').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const t = e.querySelector('.s-toggle'); const r = t.getBoundingClientRect(); const sr = e.getBoundingClientRect(); return { pl: c.paddingLeft, pr: c.paddingRight, th: r.height, gapRight: Math.round(sr.right - r.right - parseFloat(c.borderRightWidth)) }; }));
+    expect(rows.length).toBe(7);
+    for (const r of rows) { expect(r.pl).toBe(r.pr); expect(r.th).toBeGreaterThanOrEqual(48); }
+    expect(new Set(rows.map((r) => r.gapRight)).size).toBe(1);
+  });
+
+  test('parent comment cards are equal height in a row and have room inside', async ({ page }, info) => {
+    await page.goto('/designed');
+    const q = await page.locator('.quote').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), h: Math.round(r.height), pl: getComputedStyle(e).paddingLeft }; }));
+    expect(q.length).toBe(4);
+    const rows = {}; for (const c of q) (rows[c.top] ||= []).push(c.h);
+    for (const hs of Object.values(rows)) expect(new Set(hs).size, 'same height in a row').toBe(1);
+    for (const c of q) expect(PX(c.pl)).toBeGreaterThanOrEqual(24);
+  });
+
+  test('Life at CASS is an even grid: the same gap both ways, tiles of one height in a row, no overflow', async ({ page }, info) => {
+    await page.goto('/designed');
+    const w = info.project.metadata.viewport.width;
+    const g = await page.locator('.life-grid').evaluate((e) => { const c = getComputedStyle(e); const tiles = [...e.children].map((t) => { const r = t.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), h: Math.round(r.height), w: Math.round(r.width) }; }); return { cols: c.gridTemplateColumns.split(' ').length, rg: c.rowGap, cg: c.columnGap, tiles, over: e.scrollWidth - e.clientWidth }; });
+    expect(g.rg).toBe(g.cg);
+    expect(g.over, 'at most the tilt of a corner').toBeLessThanOrEqual(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'no sideways scroll').toBe(true);
+    if (w >= 1024) expect(g.cols).toBe(4); else if (w >= 640) expect(g.cols).toBe(2);
+    const rows = {}; for (const t of g.tiles) (rows[t.top] ||= []).push(t.h);
+    for (const hs of Object.values(rows)) expect(new Set(hs).size).toBe(1);
+  });
+
+  test('the prices header row has a light background and the content is unchanged', async ({ page }) => {
+    await page.goto('/designed/prices');
+    const bg = await page.locator('.price-table thead th').first().evaluate((e) => getComputedStyle(e).backgroundColor);
+    expect(bg).not.toBe('rgba(0, 0, 0, 0)');
+    await expect(page.locator('.price-table tbody td').first()).toContainText('–');
+    await expect(page.locator('.price-table')).toContainText('from January 2027');
+  });
+
+  test('FAQ question headings are the standard heading size and weight, and More information links share one treatment', async ({ page }) => {
+    await page.goto('/designed');
+    const std = await page.locator('.step h3, .do h3').first().evaluate((e) => getComputedStyle(e).fontFamily);
+    const h = await page.locator('.qa h3').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return c.fontSize + '|' + c.fontWeight + '|' + c.fontFamily; }));
+    expect(new Set(h).size, 'all question headings alike').toBe(1);
+    expect(h[0].split('|')[0]).toBe('22.4px');
+    expect(h[0].split('|')[1]).toBe('500');
+    expect(std).toBeTruthy();
+    const links = await page.locator('.info-list a').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const a = getComputedStyle(e, '::after'); return c.textDecorationLine + '|' + a.content + '|' + c.fontWeight; }));
+    expect(links).toHaveLength(3);
+    expect(new Set(links).size, 'one treatment').toBe(1);
+    expect(links[0]).toContain('→');
+  });
+
+  test('the Meet the people frame is a soft tint, not a bare box, and keeps its caption', async ({ page }) => {
+    await page.goto('/designed');
+    const ph = page.locator('.team-photo .photo-ph');
+    await expect(ph).toHaveCount(1);
+    const s = await ph.evaluate((e) => { const c = getComputedStyle(e); return { img: c.backgroundImage, sh: c.boxShadow }; });
+    expect(s.img).toContain('gradient');
+    expect(s.sh).not.toBe('none');
+    await expect(page.locator('.team-photo figcaption')).toHaveText('The CASS team');
+  });
+
+  test('footer links all share one style, and the columns do not overflow', async ({ page }) => {
+    await page.goto('/designed');
+    const s = await page.locator('footer.site a').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return c.textDecorationLine + '|' + c.textDecorationThickness + '|' + c.fontSize + '|' + c.fontWeight; }));
+    expect(s.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(s).size).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+
+  test('no polished control uses transition: all, and reduced motion removes the press scale', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/designed');
+    const t = await page.locator('.info-list a').first().evaluate((e) => getComputedStyle(e, '::after').transitionProperty);
+    expect(t).not.toBe('all');
+    const r = await page.locator('.band-jump a').first().evaluate((e) => getComputedStyle(e).transitionDuration);
+    expect(r).toBe('0s');
+  });
+});
