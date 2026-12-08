@@ -27,7 +27,7 @@ export const AT_A_GLANCE: Item[] = [
   { title: 'Tailored to your day', text: ['Every wedding and event is different, and so is every family. We plan the childcare around yours: the moments, the children and the venue.'] },
   { title: 'A registered crèche', text: ['Care for ', { pending: 'wedding_creche.creche_capacity' }, ' aged ', { pending: 'wedding_creche.creche_age_range' }, ', in a crèche setting at the venue. Registration number ', { pending: 'wedding_creche.care_inspectorate_number' }, '.'] },
   { title: 'Babysitting, separately', text: ["One of our team with one family’s children. Babysitting is ", { pending: 'wedding_creche.babysitting_regulation' }, '.'] },
-  { title: 'An enquiry is free', text: ["It doesn’t book anything, and there’s nothing to pay online. Once a plan is agreed, we invoice through Xero."] },
+  { title: 'An enquiry is free', text: ["It doesn’t book anything."] },
 ];
 
 export const INTRO: Rich[] = [
@@ -107,7 +107,7 @@ export const MENU_INCLUDED: Rich[] = [
   ['Every booking includes ', { pending: 'wedding_creche.consultation' }, '.'],
   ['It also includes ', { pending: 'wedding_creche.setup_included' }, '.'],
 ];
-export const MENU_FOOT = 'Final quotes depend on the event: the children, the hours, the venue and the options you choose. Your plan sets out the price, with an invoice through Xero once it’s agreed. There’s no online payment.';
+export const MENU_FOOT = 'Final quotes depend on the event: the children, the hours, the venue and the options you choose. Your plan sets out the price.';
 
 export const COSTS_INTRO = "It depends on four things. Prices aren’t published yet, so the plan sets out the cost for the day.";
 export const COSTS_VERIFY = 'Please confirm whether prices should appear on the site.';
@@ -173,7 +173,6 @@ export const FAQ_ALL: Faq[] = [
   { id: 'parents', q: 'Can parents pop in during the day?', a: ["That’s being confirmed: ", { fact: 'wedding_creche.parent_visits', placeholder: 'to be supplied' }] },
   { id: 'ahead', q: 'How far ahead should I get in touch?', a: ["Whenever you know you’d like childcare. You don’t need a final date, venue or numbers to start the conversation."] },
   { id: 'nanny', q: 'Do you provide wedding nannies?', a: ["Yes, as a separate babysitting service: one of our team looking after one family’s children. It isn’t covered by the crèche’s registration. ", { link: '#nanny-or-creche', text: "Here’s how the two compare" }, '.'] },
-  { id: 'pay', q: 'Can I pay online?', a: ["No. Once your plan is agreed, we’ll send you an invoice through Xero."], verify: 'Please confirm how and when you send invoices.' },
   // Waiting for Lesley (2 Dec): each answer is a marked placeholder in src/lib/pendingFacts.ts, never a guess.
   { id: 'prices', q: 'Are your prices on the website?', a: ['Not yet. How prices will be shown: ', { pending: 'wedding_creche.price_display' }, '.'] },
   { id: 'same-date', q: 'Can you look after the children at more than one wedding on the same date?', a: [{ pending: 'wedding_creche.weddings_per_date', placeholder: 'To be confirmed' }, '.'] },

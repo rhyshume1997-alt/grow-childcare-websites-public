@@ -67,7 +67,8 @@ for (const v of SIMPLE) {
       const btn = await page.locator(`header a[href="/${v}/enquire"]`).boundingBox();
       expect(h1.y + h1.height).toBeLessThanOrEqual(vh);
       expect(btn.y + btn.height, 'an enquiry button is visible without scrolling').toBeLessThanOrEqual(vh);
-      await expect(page.locator('.s-hero .s-btn-big')).toHaveAttribute('href', `/${v}/enquire`);
+      // The one design (8 Dec): the opening button goes to the booking calendar on the same page
+      await expect(page.locator('.s-hero .s-btn-big')).toHaveAttribute('href', v === 'mix' ? '#book-your-date' : `/${v}/enquire`);
       const glance = v === 'mix' ? '[data-invite-card]' : '.s-glance'; // the one design (8 Dec): the invitation card
       if (page.viewportSize().width >= 1024) {
         const box = await page.locator(glance).boundingBox();
@@ -135,8 +136,11 @@ for (const v of SIMPLE) {
         const form = page.locator('form[data-simulated-enquiry]');
         await expect(form).toHaveAttribute('data-hydrated', 'true');
         await form.getByLabel(label, { exact: true }).check();
-        await form.getByRole('button', { name: 'Check availability on the calendar' }).click();
-        await expect(form.locator('.cal')).toBeVisible();
+        if (v === 'mix') await expect(form.getByRole('button', { name: /availability/i }), 'the one design shows no availability (8 Dec)').toHaveCount(0);
+        else {
+          await form.getByRole('button', { name: 'Check availability on the calendar' }).click();
+          await expect(form.locator('.cal')).toBeVisible();
+        }
         await form.getByLabel('Your name').fill('Sam Example');
         await form.getByLabel('Email address').fill('sam@example.com');
         await form.getByRole('button', { name: /send your enquiry/i }).click();

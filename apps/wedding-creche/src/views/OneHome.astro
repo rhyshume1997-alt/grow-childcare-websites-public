@@ -13,6 +13,7 @@ import SeatingBoard from '../components/SeatingBoard.astro';
 import CopyText from '../components/CopyText.astro';
 import CopyBlocks from '../components/CopyBlocks.astro';
 import EnquiryForm from '../components/EnquiryForm.tsx';
+import BookYourDate from '../components/BookYourDate.tsx';
 import { at } from '../lib/versions';
 import { STEPS_SHORT, FAQ_HOME, TRUST } from '../content/site';
 import { GLANCE_INVITE, ORDER_OF_SERVICE, COUPLES, CHAT_QUESTION } from '../content/one';
@@ -40,7 +41,7 @@ const ICONS: Record<string, string> = {
       <h1 id="home-title" data-copy><CopyText parts={hero.heading} /></h1>
       <CopyBlocks blocks={hero.blocks} lede="s-lede" />
       <p class="s-actions">
-        <a class="s-btn s-btn-big" href={link('/enquire')}>Make an enquiry</a>
+        <a class="s-btn s-btn-big" href="#book-your-date" data-book-cta>Book your date</a>
         <a class="s-btn s-btn-quiet" href={link('/our-childcare')}>Our childcare and costs</a>
       </p>
       <p class="s-contact-line">Or get in touch directly: <Fact path="grow.email" /> or <Fact path="grow.phone" /></p>
@@ -183,7 +184,7 @@ const ICONS: Record<string, string> = {
 <section class="s-section s-band s-cta" aria-labelledby="cta-title">
   <div class="s-wrap">
     <h2 class={copyH2(love.heading)} id="cta-title" data-copy><CopyText parts={love.heading} /></h2>
-    <CopyBlocks blocks={love.blocks} button={{ class: 's-btn s-btn-big', href: '#enquire' }} />
+    <CopyBlocks blocks={love.blocks} button={{ class: 's-btn s-btn-big', href: '#book-your-date' }} />
   </div>
 </section>
 
@@ -194,13 +195,30 @@ const ICONS: Record<string, string> = {
   </div>
 </section>
 
+{/* The booking calendar (8 Dec): a date request only, with no availability shown. Choosing a date fills the form below. */}
+<section class="s-section s-band book" id="book-your-date" aria-labelledby="book-title" data-booking-section>
+  <div class="s-wrap">
+    <h2 class="s-h2" id="book-title">Book your date below and we will be in touch</h2>
+    <p class="book-lede">Choose the date of your wedding or event, then add a few details in the form. It’s a request, not a booking: we’ll be in touch to confirm.</p>
+    <BookYourDate client:only="react">
+      <p slot="fallback" class="book-lede">The calendar needs JavaScript. You can type your date into the form below instead.</p>
+    </BookYourDate>
+  </div>
+</section>
+
 <section class="s-section" id="enquire" aria-label="Enquiry form">
   <div class="s-wrap"><div class="s-form">
-    <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} />
+    <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} availability={false} />
   </div></div>
 </section>
 
 <style>
+  /* The booking calendar: centred, with the calendar large enough to tap on a phone */
+  .book .s-wrap { text-align: center; }
+  .book-lede { max-width: 38rem; margin-inline: auto; }
+  .book :global(.book-date) { max-width: 30rem; margin: 1.25rem auto 0; text-align: left; }
+  .book :global(.cal) { max-width: none; }
+  .book :global(.book-date-chosen) { min-height: 1.5em; margin: 0.75rem 0 0; font-weight: 700; text-align: center; }
   /* B. The invitation card: cream, a fine double border, centred like printed stationery */
   .invite {
     align-self: start; padding: clamp(1.4rem, 1rem + 1.4vw, 2.2rem) clamp(1.1rem, 0.8rem + 1.4vw, 2rem);

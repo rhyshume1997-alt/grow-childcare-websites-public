@@ -7,7 +7,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { stateFor, iso, STATE_LABELS, AVAILABILITY_IS_SAMPLE, type DayState } from '../lib/availability';
 
-type Props = { value: string; onSelect: (day: string) => void; idPrefix: string };
+// states: false is the plain date picker for “Book your date” (8 Dec): no availability shown, only past days blocked.
+type Props = { value: string; onSelect: (day: string) => void; idPrefix: string; states?: boolean; label?: string };
 
 const WEEKDAYS: [string, string][] = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
 const longDate = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
@@ -15,7 +16,7 @@ const monthTitle = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', y
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const parse = (s: string) => new Date(`${s}T00:00:00`);
 
-export default function AvailabilityCalendar({ value, onSelect, idPrefix }: Props) {
+export default function AvailabilityCalendar({ value, onSelect, idPrefix, states = true, label }: Props) {
   const today = useMemo(() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }, []);
   const start = value && !Number.isNaN(parse(value).getTime()) && parse(value) >= today ? parse(value) : today;
   const [focus, setFocus] = useState<Date>(start);
@@ -81,7 +82,7 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix }: Prop
 
   const titleId = `${idPrefix}-cal-title`;
   return (
-    <div className="cal" role="group" aria-labelledby={titleId}>
+    <div className={`cal${states ? '' : ' cal-plain'}`} role="group" aria-label={label} aria-labelledby={label ? undefined : titleId}>
       <div className="cal-head">
         <button type="button" className="cal-nav" onClick={() => shiftMonth(-1)} disabled={month <= firstMonth} aria-label="Previous month">‹</button>
         <p className="cal-title" id={titleId} aria-live="polite">{monthTitle(month)}</p>
@@ -98,14 +99,14 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix }: Prop
                 if (!d) return <td key={j} />;
                 const day = iso(d);
                 const past = d < today;
-                const state = stateFor(day);
+                const state: DayState = states ? stateFor(day) : 'available';
                 const chosen = value === day;
                 const blocked = past || state === 'unavailable';
                 return (
                   <td key={j} role="gridcell" aria-selected={chosen ? 'true' : undefined}>
                     <button type="button" data-day={day} className={`cal-day is-${past ? 'past' : state}${chosen ? ' is-chosen' : ''}`}
                       tabIndex={iso(focus) === day ? 0 : -1} aria-disabled={blocked ? 'true' : undefined}
-                      aria-label={`${longDate(d)}, ${past ? 'in the past' : STATE_LABELS[state]}${chosen ? ', your chosen date' : ''}`}
+                      aria-label={`${longDate(d)}${past ? ', in the past' : states ? `, ${STATE_LABELS[state]}` : ''}${chosen ? ', your chosen date' : ''}`}
                       onClick={() => { setFocus(d); choose(d, state); }} onKeyDown={(e) => onKey(e, d, state)}>
                       {d.getDate()}
                     </button>
@@ -116,12 +117,14 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix }: Prop
           ))}
         </tbody>
       </table>
+      {states && <>
       <ul className="cal-key" aria-label="Key">
         <li><span className="cal-swatch is-available" aria-hidden="true"></span>{STATE_LABELS.available}</li>
         <li><span className="cal-swatch is-unconfirmed" aria-hidden="true"></span>{STATE_LABELS.unconfirmed}</li>
         <li><span className="cal-swatch is-unavailable" aria-hidden="true"></span>{STATE_LABELS.unavailable}</li>
       </ul>
       <p className="cal-note">Choosing a date doesn’t reserve it.{AVAILABILITY_IS_SAMPLE && <> <strong>Demonstration dates only: not real availability or bookings.</strong></>}</p>
+      </>}
     </div>
   );
 }

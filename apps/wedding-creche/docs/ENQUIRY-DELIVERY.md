@@ -98,4 +98,4 @@ Nothing real is written in this repository.
 | `tests/lesley.spec.mjs` (section 9) | The handler's lists and routing rule match the form, the menu and `recipients.ts` |
 
 ## Payment
-There's no online payment anywhere. Once a plan is agreed, Lesley sends an invoice through Xero. There's no Xero integration: the site only says so.
+There's no online payment anywhere, and (8 Dec) the site says nothing about how or when to pay.

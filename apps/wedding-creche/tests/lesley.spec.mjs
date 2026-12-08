@@ -31,7 +31,8 @@ test.describe('1. Availability calendar, driven by a data file she maintains', (
     }
   });
 
-  for (const v of VERSIONS) {
+  // The one design (Mix) shows no availability (8 Dec): its date is a request only, tested in booking.spec.mjs.
+  for (const v of VERSIONS.filter((x) => x !== 'mix')) {
     test(`${v}: pick a preferred date on the calendar, see its state, and send an enquiry that books nothing`, async ({ page }, info) => {
       desktopOnly(info);
       const busy = Object.entries(AVAILABILITY.dates).find(([, s]) => s === 'unavailable')[0];
@@ -80,17 +81,17 @@ test.describe('Forms validate on every version', () => {
   }
 });
 
-test.describe('1. No online payment anywhere; bookings are invoiced through Xero', () => {
-  test('no page takes payment or loads a payment service, and the menu says so', async ({ page }, info) => {
+test.describe('1. No online payment anywhere, and (the Lead, 8 Dec) no Xero or invoicing wording', () => {
+  test('no page takes payment or loads a payment service, and the menu and questions say nothing about paying', async ({ page }, info) => {
     desktopOnly(info);
     for (const [file, html] of builtHtml()) {
       expect(html, file).not.toMatch(/stripe|paypal|checkout|square\.com|cc-number|autocomplete="cc-/i);
     }
     for (const v of VERSIONS) {
       await page.goto(at(v, '/our-childcare'));
-      await expect(page.locator('#little-guest-experience')).toContainText('There’s no online payment.');
-      await expect(page.locator('#little-guest-experience')).toContainText('invoice through Xero');
-      await expect(page.locator('#questions')).toContainText("No. Once your plan is agreed, we’ll send you an invoice through Xero.");
+      await expect(page.locator('#little-guest-experience')).toContainText('Your plan sets out the price.');
+      await expect(page.locator('#little-guest-experience')).not.toContainText(/xero|invoice|online payment/i);
+      await expect(page.locator('#questions')).not.toContainText(/xero|invoice|pay online/i);
     }
   });
 });

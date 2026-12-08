@@ -22,7 +22,7 @@ type BookingTerms = { text: string; status: string; flagged: boolean; note: stri
 // base: the address of the review version (/plain, /designed or /mix), so the privacy, childcare and home links stay in it.
 // services: the items on the service menu (id, name), never prices. live / ack: the private build settings (see the header note).
 // turnstileSiteKey: the public Cloudflare Turnstile site key (WEDDING_TURNSTILE_SITE_KEY at build). Only a live form shows the check.
-type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean; turnstileSiteKey?: string };
+type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean; turnstileSiteKey?: string; availability?: boolean };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
@@ -42,7 +42,7 @@ const COPY: Record<Who, Copy> = {
   other: { message: "What childcare would help?", date: 'Date of the event', dateUnknown: "The date isn’t fixed yet", venue: 'Venue', venueUnknown: "The venue isn’t chosen yet", count: 'Roughly how many children?', note: "Tell us a little about the celebration and how you’re involved, and we’ll take it from there.", org: false, thanks: "We’ll be in touch to talk about the celebration and the little guests.", terms: true },
 };
 // Live sending (only in a build made with WEDDING_ENQUIRY_LIVE=1). Draft wording, for Lesley to approve.
-const LIVE_THANKS = (label: string, acknowledged: boolean) => `We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} Nothing is booked and there is nothing to pay.`;
+const LIVE_THANKS = (label: string, acknowledged: boolean) => `We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} Nothing is booked yet.`;
 const SLOW_DOWN = 'You have sent a few enquiries in a short time. Please wait a few minutes and try again, or use the contact details at the bottom of the page.';
 // Cloudflare Turnstile (only in a live build with a site key). the script from Cloudflare, rendered explicitly, no package. The widget adds
 // its token to the form as cf-turnstile-response; tokens are single-use and expire after five minutes, so it is reset after any failed send.
@@ -125,7 +125,8 @@ function shouldFail() {
   return /[?&]simulate=failure\b/.test(window.location.search) || Boolean(box?.checked);
 }
 
-export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false, turnstileSiteKey = '' }: Props) {
+// availability: false on the one design (8 Dec): the date is a request only, so no availability states or calendar key are shown.
+export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false, turnstileSiteKey = '', availability = true }: Props) {
   const id = useId();
   const full = variant === 'full';
   // The invitation card asks for the essentials: the day, rough numbers and ages, and how to reply.
@@ -189,6 +190,20 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
     const onPick = (e: Event) => setMoments(valid((e as CustomEvent<string[]>).detail ?? []));
     window.addEventListener('wcs:moments', onPick);
     return () => window.removeEventListener('wcs:moments', onPick);
+  }, []);
+
+  // A date chosen on the home page's “Book your date” calendar fills the date field (the event, or storage if it came before this loaded).
+  useEffect(() => {
+    const take = (d: string | null) => {
+      if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      setDateUnknown(false);
+      setDate(d);
+      setErrors((p) => { const n = { ...p }; delete n.date; return n; });
+    };
+    try { take(sessionStorage.getItem('wcs-date')); } catch { /* ignore */ }
+    const onDate = (e: Event) => take((e as CustomEvent<string>).detail ?? null);
+    window.addEventListener('wcs:date', onDate);
+    return () => window.removeEventListener('wcs:date', onDate);
   }, []);
 
   useEffect(() => { formRef.current?.setAttribute('data-hydrated', 'true'); }, []);
@@ -344,15 +359,15 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
             <input className="input" type="date" id={fid('date')} name="date" disabled={dateUnknown} value={date}
               aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date', fid('date-status'))}
               onChange={(e) => { setDate(e.currentTarget.value); recheck('date'); }} />
-            <p className="date-status hint" id={fid('date-status')} aria-live="polite">{date && !dateUnknown ? dateStatus(date) : ''}</p>
-            <button type="button" className="cal-toggle" aria-expanded={calendarOpen} aria-controls={fid('cal')} disabled={dateUnknown}
+            <p className="date-status hint" id={fid('date-status')} aria-live="polite">{date && !dateUnknown ? (availability ? dateStatus(date) : 'This is a request only and doesn’t reserve the date. We’ll be in touch to confirm.') : ''}</p>
+            {availability && <><button type="button" className="cal-toggle" aria-expanded={calendarOpen} aria-controls={fid('cal')} disabled={dateUnknown}
               onClick={() => setCalendarOpen((o) => !o)}>{calendarOpen ? 'Hide the calendar' : 'Check availability on the calendar'}</button>
             <div id={fid('cal')} hidden={!calendarOpen || dateUnknown}>
               {calendarOpen && !dateUnknown && <AvailabilityCalendar value={date} idPrefix={fid('cal')} onSelect={(d) => {
                 setDate(d);
                 setErrors((p) => { const n = { ...p }; delete n.date; return n; });
               }} />}
-            </div>
+            </div></>}
             <label className="check check-inline"><input type="checkbox" name="date_unknown" checked={dateUnknown}
               onChange={(e) => { setDateUnknown(e.currentTarget.checked); setErrors((p) => { const n = { ...p }; delete n.date; return n; }); }} /> {copy.dateUnknown}</label>
             {err('date')}
@@ -485,7 +500,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
               <p className="date-card-date">{thanks.date}</p>
               <p className="date-card-status">Enquiry received</p>
               <p className="date-card-body">Thank you{thanks.first ? `, ${thanks.first},` : ''} for telling us about the celebration. {COPY[thanks.who].thanks}</p>
-              <p className="date-card-note">Childcare arrangements are yet to be confirmed. This card isn’t a booking and doesn’t reserve the date.</p>
+              <p className="date-card-note">Childcare arrangements are yet to be confirmed.{thanks.date !== 'Date to be decided' && <span data-confirm-note=""> We’ll be in touch to confirm your date.</span>} This card isn’t a booking and doesn’t reserve the date.</p>
             </div>
             <p className="date-card-save">
               <button type="button" className="btn btn-quiet" onClick={async () => {

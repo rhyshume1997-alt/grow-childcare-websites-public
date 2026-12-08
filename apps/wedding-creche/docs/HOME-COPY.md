@@ -132,4 +132,19 @@ The site address now opens one design: Mix's layout, with Designed's interactive
 ### Cut as repetition (K)
 - **"Which parts of the day?"** (the tick boxes on the home page). The seating board covers the moments, and the enquiry form on the same page has the same tick boxes. A link with `?moments=` still fills them in.
 - **"Part of the Grow family".** The footer already carries the Grow family links and the "proposed relationship" note.
-- **"At a glance"**, including "An enquiry is free". The invitation card (B) replaces it. Payment by Xero invoice is still in the questions on Our childcare.
+- **"At a glance"**, including "An enquiry is free". The invitation card (B) replaces it.
+
+### The Lead's follow-ups (8 December)
+- **No payment wording.** "Xero", invoicing and how to pay are gone from every page:
+  - from "An enquiry is free" (now "It doesn’t book anything.");
+  - from the end of the service menu (now ends "Your plan sets out the price.");
+  - the question "Can I pay online?" is deleted.
+
+  The form's thank-you line now ends "Nothing is booked yet." in place of "Nothing is booked and there is nothing to pay." `tests/booking.spec.mjs` checks the built pages and scripts. The acknowledgement email in `api/enquiry.mjs` still says "There is nothing to pay": the handler wasn't to be touched, so that's for the Lead.
+- **"Book your date below and we will be in touch"**: a section on the home page, just before the enquiry form.
+  - The opening button is now "Book your date", and it goes to this section, as does "Tell us about your day".
+  - A month calendar, Monday first. Past days can't be chosen, and you can't go back before this month. Arrows, Page Up/Down, Home/End and Enter work; each day is announced by its full date.
+  - It's a date request only: no availability, no states, no key, nothing booked or paid. The one design's form no longer shows the availability calendar or the availability line either (Plain and Designed keep theirs).
+  - Choosing a date puts it in the form's date field, brings the form into view and moves to the next question (the venue). It's sent by the existing enquiry handler, unchanged.
+  - After sending, the card says "We’ll be in touch to confirm your date."
+- **"Registration number CS2026000473"** once in the footer of every page, as plain text with no link.

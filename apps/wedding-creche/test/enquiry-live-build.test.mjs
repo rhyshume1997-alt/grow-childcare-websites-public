@@ -86,7 +86,7 @@ test('build switch: WEDDING_ENQUIRY_LIVE=1 gives the live form everywhere, leaks
       assert.equal(sent.enquirer, 'couple'); assert.equal(sent.route, 'wedding-director'); assert.equal(sent.company_website, '');
       assert.equal('cf-turnstile-response' in sent, false);
       const thanks = await page.locator('[data-enquiry-result]').innerText();
-      assert.match(thanks, /We have passed your enquiry to Lesley \(wedding and event bookings\)\. Nothing is booked and there is nothing to pay\./);
+      assert.match(thanks, /We have passed your enquiry to Lesley \(wedding and event bookings\)\. Nothing is booked yet\./); assert.match(thanks, /We’ll be in touch to confirm your date\./); assert.doesNotMatch(thanks, /xero|invoic|nothing to pay/i);
       assert.doesNotMatch(thanks, /Simulation|would go to/);
 
       // The handler says it wasn't sent: the visitor is told, and nothing they typed is lost.
