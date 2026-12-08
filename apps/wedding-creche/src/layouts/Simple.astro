@@ -18,6 +18,7 @@ import '../styles/simple.css';
 import '../styles/theme-plain.css';
 import '../styles/theme-mix.css';
 import '../styles/system.css';
+import '../styles/one.css';
 interface Props { version?: Extract<Version, 'plain' | 'mix'>; path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { version: given, path, title, description, noindex: noindexProp = false, jsonLd = [] } = Astro.props;
 // One design (8 Dec): the shared pages (404, the no-JavaScript fallback) belong to it too, so they use its look and its links.
@@ -35,6 +36,9 @@ const current = (href: string | null) => (href && path === href ? 'page' : undef
 // As is (8 Dec): without WCS_REVIEW_MARKERS=1 the page is the Clean view for everyone (src/lib/markers.ts).
 const company = resolveForRender('client.legal_entity');
 const showCompany = MARKERS || company.showValue;
+// The footer's contact details (design review, 8 Dec): the same register facts, bigger, and as links you can tap.
+const email = resolveForRender('grow.email');
+const phone = resolveForRender('grow.phone');
 ---
 <!doctype html>
 <html lang="en-GB" data-theme={theme} data-view={MARKERS ? undefined : 'clean'}>
@@ -80,12 +84,19 @@ const showCompany = MARKERS || company.showValue;
     <footer class="s-footer">
       <div class="s-wrap s-footer-grid">
         <div>
-          <p class="s-footer-name">Wedding Crèche Scotland</p>
+          {theme === 'mix'
+            ? <p class="s-footer-brand"><span class="s-brand-script">Wedding Crèche</span> <span class="s-brand-caps">Scotland</span></p>
+            : <p class="s-footer-name">Wedding Crèche Scotland</p>}
           <p>Wedding and event childcare across Scotland.</p>
           <p data-registration>Registration number CS2026000473</p>
-          <p class="contact-fallback" data-contact-fallback>
-            Until a wedding inbox is set up, enquiries go to Grow Childcare: <Fact path="grow.email" /> or <Fact path="grow.phone" />.
-          </p>
+        </div>
+        <div class="contact-fallback" data-contact-fallback>
+          <h2 class="s-footer-title">Get in touch</h2>
+          <ul class="s-footer-contact">
+            <li>{email.showValue ? <a href={`mailto:${email.value}`}><Fact path="grow.email" /></a> : <Fact path="grow.email" />}</li>
+            <li>{phone.showValue ? <a href={`tel:${String(phone.value).replace(/\s+/g, '')}`}><Fact path="grow.phone" /></a> : <Fact path="grow.phone" />}</li>
+          </ul>
+          <p class="s-small">Enquiries go to the Grow Childcare office.</p>
         </div>
         {version && (
           <nav aria-label="Footer">
@@ -103,7 +114,6 @@ const showCompany = MARKERS || company.showValue;
           <ul>
             {links.map((l) => <li><a href={l.href} data-cross-site={l.key}>{l.name}</a></li>)}
           </ul>
-          <p class="s-small">A proposed relationship, still to be confirmed.</p>
         </div>
       </div>
       <div class="s-wrap s-footer-small">

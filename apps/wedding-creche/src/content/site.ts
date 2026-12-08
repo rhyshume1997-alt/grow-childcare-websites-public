@@ -20,7 +20,6 @@ export const HEADLINE = 'Childcare tailored to your wedding or event';
 export const HEADLINE_VERIFY = 'Please approve this heading, or suggest your own.';
 export const LEDE = "Whether you’re planning a wedding or joining the celebrations, we’ll plan the childcare around your day and each family.";
 export const LEDE_VERIFY = 'Please approve this line, or suggest your own.';
-export const REGISTER_NOTE = 'To be verified against the Care Inspectorate register before publishing.';
 
 // What it is and what it covers, for the top of the Plain and Mix home pages.
 export const AT_A_GLANCE: Item[] = [
@@ -84,7 +83,7 @@ export const CRECHE = {
   facts: [
     { label: 'How many', value: [{ pending: 'wedding_creche.creche_capacity' }] as Rich },
     { label: 'Ages', value: [{ pending: 'wedding_creche.creche_age_range' }, ', in a crèche setting'] as Rich },
-    { label: 'Care Inspectorate', value: ['Registration number ', { pending: 'wedding_creche.care_inspectorate_number' }, '. To be verified against the Care Inspectorate register before publishing.'] as Rich, verify: "Please confirm the registration number and what it covers. We’ll check it against the Care Inspectorate register before publishing." },
+    { label: 'Care Inspectorate', value: ['Registration number ', { pending: 'wedding_creche.care_inspectorate_number' }, '.'] as Rich, verify: "Please confirm the registration number and what it covers. We’ll check it against the Care Inspectorate register before publishing." },
     { label: 'Staffing', value: ["How many of us depends on the children’s ages and what each of them needs. ", { pending: 'wedding_creche.staffing_standards' }, ". It’s set out in your plan."] as Rich },
   ],
   fits: ['Several families are bringing children of different ages.', "You’d like a space at the venue set up for play and rest.", "You’d like the children to share the day together."],
@@ -121,7 +120,7 @@ export const COSTS: Item[] = [
 export const WHERE: { text: Rich; verify?: string }[] = [
   { text: ['Our service area is being confirmed: ', { fact: 'wedding_creche.service_area', placeholder: 'area to be supplied' }] },
   { text: ['Planning another kind of celebration? ', { link: '/enquire', text: 'Tell us about it' }, " and we’ll let you know if we can help."] },
-  { text: ["Looking for childcare beyond a wedding? We’re part of the Grow family, alongside ", { family: 'grow' }, ' and ', { family: 'cass' }, ' (a proposed relationship, still to be confirmed).'], verify: 'Please confirm how Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related.' },
+  { text: ["Looking for childcare beyond a wedding? We’re part of the Grow family, alongside ", { family: 'grow' }, ' and ', { family: 'cass' }, '.'], verify: 'Please confirm how Grow Childcare, Clarkston After School Service and Wedding Crèche Scotland are related.' },
 ];
 
 export const TEAM: Rich[] = [
@@ -168,7 +167,7 @@ export const FAQ_ALL: Faq[] = [
   reserve, numbers, guest, planners,
   { id: 'ages', q: 'What ages do you look after?', a: ['The crèche looks after children aged ', { pending: 'wedding_creche.creche_age_range' }, ', ', { pending: 'wedding_creche.creche_capacity' }, ' at a time. Tell us the ages coming and we’ll plan around them.'] },
   { id: 'staff', q: 'How many staff will there be?', a: ["It depends on the children’s ages and what each of them needs, so it’s worked out for each event and set out in your plan. ", { pending: 'wedding_creche.staffing_standards' }, '.'] },
-  { id: 'registered', q: 'Is the crèche registered?', a: ["The crèche’s Care Inspectorate registration number is ", { pending: 'wedding_creche.care_inspectorate_number' }, ". We’ll verify it against the Care Inspectorate register before publishing. Babysitting is ", { pending: 'wedding_creche.babysitting_regulation' }, '.'], verify: "Please confirm this is right. We’ll check it against the Care Inspectorate register before publishing." },
+  { id: 'registered', q: 'Is the crèche registered?', a: ["The crèche’s Care Inspectorate registration number is ", { pending: 'wedding_creche.care_inspectorate_number' }, ". Babysitting is ", { pending: 'wedding_creche.babysitting_regulation' }, '.'], verify: "Please confirm this is right. We’ll check it against the Care Inspectorate register before publishing." },
   { id: 'food', q: 'What about food and allergies?', a: ['Allergies and dietary needs are discussed with each family directly, not through this website. How meals are arranged: ', { fact: 'wedding_creche.meals_and_dietary', placeholder: 'to be confirmed' }] },
   { id: 'parents', q: 'Can parents pop in during the day?', a: ["That’s being confirmed: ", { fact: 'wedding_creche.parent_visits', placeholder: 'to be supplied' }] },
   { id: 'ahead', q: 'How far ahead should I get in touch?', a: ["Whenever you know you’d like childcare. You don’t need a final date, venue or numbers to start the conversation."] },

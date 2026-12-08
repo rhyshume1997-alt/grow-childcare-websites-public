@@ -3,10 +3,13 @@
 // Nothing here changes a word: it only picks the element. Every element carries data-copy, so a test can check his lines in order.
 //  - lede: the class for ordinary paragraphs (the hero's lede style there).
 //  - button: the section's existing button style; his label replaces the old one. openInvitation: it opens the envelope (Designed).
-import type { Block } from '../lib/homeCopy';
+//  - cards: the bullet list as a grid of small cards (the one design, 8 Dec). The bullet he typed is formatting there, so a card
+//    shows the words after it; every word is unchanged.
+import type { Block, Part } from '../lib/homeCopy';
 import CopyText from './CopyText.astro';
-interface Props { blocks: Block[]; lede?: string; button?: { class: string; href: string; openInvitation?: boolean } }
-const { blocks, lede, button } = Astro.props;
+interface Props { blocks: Block[]; lede?: string; button?: { class: string; href: string; openInvitation?: boolean }; cards?: boolean }
+const { blocks, lede, button, cards = false } = Astro.props;
+const unbullet = (parts: Part[]): Part[] => parts.map((p, i) => (i === 0 && 'text' in p ? { ...p, text: p.text.replace(/^•\s*/, '') } : p));
 // Consecutive bullets form one list, with the bullets as typed.
 type Group = { kind: 'list'; items: Block[] } | { kind: 'one'; block: Block };
 const groups: Group[] = [];
@@ -17,6 +20,7 @@ for (const b of blocks) {
 }
 ---
 {groups.map((g) => {
+  if (g.kind === 'list' && cards) return <ul class="one-grid one-activities">{g.items.map((b) => 'parts' in b && <li class="one-card" data-copy><CopyText parts={unbullet(b.parts)} /></li>)}</ul>;
   if (g.kind === 'list') return <ul class="copy-bullets">{g.items.map((b) => 'parts' in b && <li data-copy><CopyText parts={b.parts} /></li>)}</ul>;
   const b = g.block;
   if (b.kind === 'h3') return <h3 data-copy><CopyText parts={b.parts} /></h3>;

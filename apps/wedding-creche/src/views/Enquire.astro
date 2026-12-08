@@ -1,5 +1,6 @@
 ---
 // The enquiry page for the Plain and Mix versions: the same form, routing and calendar as the Designed version.
+// The Lead's design review (8 Dec): on desktop the form is on the left and "What happens next" stays in view on the right.
 import EnquiryForm from '../components/EnquiryForm.tsx';
 import Rich from '../components/Rich.astro';
 import { at, ONE_DESIGN, type Version } from '../lib/versions';
@@ -16,14 +17,14 @@ const form = enquiryProps();
     <p class="s-lede">Whether it’s your wedding, you’re going as a guest, or you’re planning or hosting the celebration, tell us what you know so far. If something isn’t decided yet, tick the box or leave it blank.</p>
   </div>
 </section>
-<div class="s-wrap"><div class="s-enquire">
+<div class="s-wrap"><div class="s-enquire one-enquire">
   <div class="s-form">
     <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} availability={version !== ONE_DESIGN} />
     <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
   </div>
-  <aside class="s-aside" aria-labelledby="next-title" data-hide-on-sent>
+  <aside class="s-aside one-next" aria-labelledby="next-title" data-hide-on-sent>
     <h2 class="s-h3" id="next-title">What happens next</h2>
-    <ol class="s-steps s-steps-small">
+    <ol class="one-timeline one-timeline-small">
       {NEXT_STEPS.map((i) => <li><h3>{i.title}</h3><p data-verify={i.verify}><Rich parts={i.text} version={version} /></p></li>)}
     </ol>
   </aside>

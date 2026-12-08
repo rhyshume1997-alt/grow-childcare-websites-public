@@ -100,7 +100,7 @@ test.describe('1. No online payment anywhere, and (the Lead, 8 Dec) no Xero or i
 
 test.describe('3 and 4. Registration, the crèche, and babysitting as a separate unregistered service', () => {
   for (const v of VERSIONS) {
-    test(`${v}: CS2026000473, up to 32 children, 3 months to 12 years in a crèche setting, all marked to be verified`, async ({ page }) => {
+    test(`${v}: CS2026000473, up to 32 children, 3 months to 12 years in a crèche setting, all marked unverified in the register`, async ({ page }) => {
       await page.goto(at(v, '/our-childcare'));
       const compare = page.locator('#nanny-or-creche');
       for (const value of ['CS2026000473', 'up to 32 children', '3 months to 12 years']) {
@@ -109,7 +109,7 @@ test.describe('3 and 4. Registration, the crèche, and babysitting as a separate
         if (REVIEW_MARKERS) await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
         else await expect(f.locator('.fact-flag')).toHaveCount(0);
       }
-      await expect(compare).toContainText('To be verified against the Care Inspectorate register before publishing.');
+      await expect(compare).not.toContainText(/to be verified/i); // no draft wording (design review, 8 Dec): the register check is the flag's job
       await expect(compare).toContainText('in a crèche setting');
       await expect(compare).toContainText('We are a professionally registered service'); // Rhys's words, 8 Dec
       await expect(compare).toContainText('not a registered service');
@@ -295,6 +295,9 @@ test.describe('Open questions for Lesley, and the single-team approach (2 Dec)',
       for (const q of ['Are your prices on the website?', 'Can you look after the children at more than one wedding on the same date?', 'Is it different in the evening?', 'Is there a deposit, and what if we need to cancel?']) {
         const faq = page.locator('#questions').locator(':is(.faq, .s-faq, details)', { hasText: q }).first();
         await expect(faq, q).toBeAttached();
+        // Design review, 8 Dec (item 5): in the default build the one design shows no draft wording, so these are answered
+        // "Just ask us and we’ll talk it through." The markers build still shows the flagged placeholders.
+        if (!REVIEW_MARKERS && v !== 'designed') { await expect(faq).toContainText('Just ask us and we’ll talk it through.'); await expect(faq.locator('[data-pending-fact]')).toHaveCount(0); continue; }
         const facts = faq.locator('[data-pending-fact]');
         expect(await facts.count(), q).toBeGreaterThan(0);
         for (const f of await facts.all()) {
@@ -311,8 +314,8 @@ test.describe('Open questions for Lesley, and the single-team approach (2 Dec)',
       await page.goto(at(v, '/'));
       const team = page.locator('section', { has: page.locator('#team-title') });
       await expect(team.locator('#team-title')).toHaveText('Meet the people looking after your little guests'); // Rhys's heading, 2 Dec
-      if (REVIEW_MARKERS || v !== 'mix') await expect(team).toContainText('One team photograph to come');
-      else { await expect(team).not.toContainText(/photograph to come|will go here/); await expect(team.locator('.s-photo[data-photo-placeholder] .s-photo-frame')).toHaveText(''); } // as is: a plain box
+      if (v === 'mix') { await expect(team.locator('.s-photo, [data-photo-placeholder]')).toHaveCount(0); await expect(team).not.toContainText(/photograph to come|will go here/); await expect(team.locator('[data-credentials] p')).toHaveCount(4); } // design review, 8 Dec: no empty frames, the credentials easy to scan
+      else await expect(team).toContainText('One team photograph to come');
       await expect(team).not.toContainText(/biography|names and roles/i);
       expect(await team.locator('img, picture').count()).toBe(0);
     });

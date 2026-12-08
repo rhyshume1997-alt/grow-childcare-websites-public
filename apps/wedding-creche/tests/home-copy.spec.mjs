@@ -9,7 +9,12 @@ import { fileURLToPath } from 'node:url';
 const SRC = fs.readFileSync(fileURLToPath(new URL('../src/copy/home.md', import.meta.url)), 'utf8');
 // What a reader sees for each line: the markdown marks are formatting, not words.
 const visible = (l) => l.replace(/\*([^*]+)\*/g, (m, w, i, all) => (/^\*\*/.test(all) ? m : w)).replace(/^#{1,3} /, '').replace(/^\*\*Button:\*\* /, '').replace(/^\*\*Email:\*\* \[(.*)\]\(mailto:.*\)$/, 'Email: $1').replace(/^\*\*(.*)\*\*$/, '$1');
-const LINES = SRC.split('\n').filter((l) => l.trim()).map(visible);
+const RAW = SRC.split('\n').filter((l) => l.trim());
+const LINES = RAW.map(visible);
+// Which of Rhys's sections each line is in: 0 is the opening, then one per "## " heading, in his order.
+const SECTION = (() => { let n = 0; return RAW.map((l) => (l.startsWith('## ') ? ++n : n)); })();
+// The three lines cut from the closing for a short statement (the Lead's design review, 8 Dec; listed in docs/HOME-COPY.md)
+const CLOSING_CUT = /^(You might already have most|If you'd like to find out|We look forward to hearing)/;
 const MARKERS = { price: 'Price to follow', email: 'Email address to follow' };
 const withMarkers = (l) => l.replace(/\{\{price:[a-z-]+\}\}/g, MARKERS.price).replace(/\{\{email\}\}/g, MARKERS.email);
 const NOTE = LINES.find((l) => /^\[.*\]$/.test(l));
@@ -27,17 +32,19 @@ for (const v of ['plain', 'designed', 'mix']) {
   test(`${v}: every line of Rhys’s copy is on the home page exactly as written, in his order`, async ({ page }) => {
     await page.goto(`/${v}`);
     const blocks = await page.locator('[data-copy]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
-    let expected = REVIEW_MARKERS ? LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l))) : LINES.map(asIs).filter((l) => l !== null && l !== 'Booking your date'); // as is: that section held only the note, so it isn't shown
+    const shown = (l) => (REVIEW_MARKERS ? (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l)) : asIs(l));
+    let items = LINES.map((l, i) => ({ v: shown(l), s: SECTION[i], raw: RAW[i] })).filter((p) => p.v !== null && (REVIEW_MARKERS || p.v !== 'Booking your date')); // as is: that section held only the note, so it isn't shown
     if (v === 'mix') {
-      // The one design (8 Dec): "Let's have a chat about your plans" is a question in the FAQ now, so its heading isn't shown and
-      // its paragraphs come after the team section, still word for word.
-      const start = expected.indexOf("Let's have a chat about your plans"), end = expected.indexOf('Meet the people looking after your little guests');
-      const chat = expected.slice(start + 1, end);
-      expected = expected.filter((l, i) => i < start || i >= end);
-      const afterTeam = expected.indexOf("We'd love to be part of your special day!");
-      expected.splice(afterTeam, 0, ...chat);
+      // The one design, after the Lead's design review (8 Dec). Still word for word, in this order: the opening's heading and first
+      // line, then the rest of the opening; the people (section 6); "a little bit different" (1); what we get up to (2) with "A little
+      // something for your younger guests" (3) folded in, its heading dropped as a repeat; the packages (4); "Let's have a chat" (5),
+      // a question in the FAQ now, so its heading isn't shown; the closing (7) with three lines cut for a short statement; and (8).
+      // The bullet list is a grid of cards, and a card shows the words after the bullet.
+      const sec = (n) => items.filter((p) => p.s === n);
+      items = [...sec(0), ...sec(6), ...sec(1), ...sec(2), ...sec(3).slice(1), ...sec(4), ...sec(5).slice(1), ...sec(7).filter((p) => !CLOSING_CUT.test(p.v)), ...sec(8)]
+        .map((p) => (p.raw.startsWith('• ') ? { ...p, v: p.v.replace(/^•\s*/, '') } : p));
     }
-    expect(blocks).toEqual(expected);
+    expect(blocks).toEqual(items.map((p) => p.v));
     await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
     await expect(page.locator('h1')).toHaveCount(1);
   });
@@ -78,7 +85,7 @@ test('the existing home sections and buttons are all still there', async ({ page
   // The one design (8 Dec): the invitation card, the order of service, the Polaroid placeholder, the seating board and the form
   for (const path of ['/', '/mix']) {
     await page.goto(path);
-    for (const sel of ['.s-hero .s-btn-big', '[data-invite-card]', '[data-order-of-service]', '[data-photo-placeholder]', '[data-seating-board]', '.s-photo', '.s-faqs', '[data-faq-chat]', '#enquire form']) await expect(page.locator(sel).first(), `${path} ${sel}`).toBeAttached();
+    for (const sel of ['.s-hero .s-btn-big', '[data-invite-card]', '[data-order-of-service]', '[data-photo-placeholder]', '[data-seating-board]', '[data-credentials]', '[data-audiences]', '.s-faqs', '[data-faq-chat]', '#enquire form']) await expect(page.locator(sel).first(), `${path} ${sel}`).toBeAttached();
   }
 });
 
@@ -99,7 +106,9 @@ test('the one design: the invitation card, "a little bit different", the order o
   await expect(oos, 'no times: our service, not a schedule').not.toContainText(/\d{1,2}(:\d{2})?\s?(am|pm)|\d{1,2}:\d{2}/i);
   await expect(page.locator('#who-title')).toHaveText(COUPLES.heading);
   await expect(page.locator('section:has(#who-title)')).toContainText(COUPLES.intro);
-  await expect(page.locator('section:has(#who-title) dt')).toHaveText(COUPLES.items.map((i) => i.title));
+  // Design review, 8 Dec: a row of audience cards, Rhys's two and then planners and venues in the site's existing words
+  await expect(page.locator('section:has(#who-title) .one-card h3')).toHaveText([...COUPLES.items.map((i) => i.title), 'Planners and organisers', 'Venues']);
+  for (const i of COUPLES.items) await expect(page.locator('section:has(#who-title)')).toContainText(i.text);
   await expect(page.locator('[data-faq-chat] h3')).toHaveText(CHAT_QUESTION);
   await expect(page.locator('#chat-title, h2:has-text("Let\'s have a chat about your plans")')).toHaveCount(0);
   if (REVIEW_MARKERS) await expect(page.locator('[data-photo-placeholder] [data-photo-marker]')).toHaveText('Photo to follow');

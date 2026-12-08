@@ -58,7 +58,8 @@ test('one system on every page of every version: buttons, boxes, markers, tap ta
 test('two button types only: primary is solid, secondary is outlined, and side by side they share a height', async ({ page }) => {
   for (const v of ['plain', 'designed', 'mix']) {
     await page.goto(v === 'designed' ? '/designed/our-childcare' : `/${v}`);
-    const kinds = await page.locator('.btn, .s-btn').evaluateAll((els) => [...new Set(els.filter((e) => e.offsetParent).map((e) => {
+    // On the darker closing band (design review, 8 Dec) the primary button is the same button with its two colours swapped
+    const kinds = await page.locator('.btn, .s-btn').evaluateAll((els) => [...new Set(els.filter((e) => e.offsetParent && !e.closest('.one-closing')).map((e) => {
       const s = getComputedStyle(e); return s.backgroundColor === 'rgba(0, 0, 0, 0)' ? `outline:${s.borderTopColor}` : `solid:${s.backgroundColor}`;
     }))]);
     expect(kinds.length, `${v}: ${kinds.join(', ')}`).toBeLessThanOrEqual(2);
@@ -222,14 +223,15 @@ test.describe('W-05 (approved 1 Dec): standalone links and the "On this page" ro
       const rows = await page.locator('.s-contents li a').evaluateAll((as) => as.map((a) => ({ h: a.getBoundingClientRect().height, x: a.getBoundingClientRect().left })));
       expect(rows).toHaveLength(7);
       for (const r of rows) expect(r.h).toBeGreaterThanOrEqual(43.5);
-      // the text still starts at the same edge in each column (alignment preserved)
-      expect(new Set(rows.map((r) => Math.round(r.x))).size).toBeLessThanOrEqual(2);
+      // Plain: the text still starts at the same edge in each column. Mix (design review, 8 Dec): wrapping links, so no column check.
+      if (v === 'plain') expect(new Set(rows.map((r) => Math.round(r.x))).size).toBeLessThanOrEqual(2);
     });
   }
 });
 
 // Rhys, 8 Dec: one set of fonts on the one design. Cards keep their invitation feel through layout only, so the script font is for the
-// logo and the short section headings, italics only for words Rhys italicised, and there are no small capitals or spaced capitals.
+// logo only (the design review, 8 Dec, moved the short section headings to the serif too), italics only for words Rhys italicised,
+// and there are no small capitals or spaced capitals outside the logo.
 test('the one design uses the site’s heading and body fonts everywhere: no one-off script, italic or small-caps text', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'computed fonts checked once, at desktop');
   for (const url of ['/', '/mix/our-childcare', '/mix/enquire', '/mix/privacy']) {
@@ -237,10 +239,10 @@ test('the one design uses the site’s heading and body fonts everywhere: no one
     const odd = await page.evaluate(() => [...document.querySelectorAll('body *')].flatMap((e) => {
       if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return [];
       const cs = getComputedStyle(e), out = [];
-      if (/Petit/.test(cs.fontFamily) && !e.closest('.s-brand, h2.s-script')) out.push('script');
+      if (/Petit/.test(cs.fontFamily) && !e.closest('.s-brand, .s-footer-brand')) out.push('script');
       if (cs.fontStyle === 'italic' && e.tagName !== 'EM') out.push('italic');
       if (cs.fontVariantCaps !== 'normal') out.push('small caps');
-      if (cs.textTransform === 'uppercase' && !e.closest('.s-brand')) out.push('capitals');
+      if (cs.textTransform === 'uppercase' && !e.closest('.s-brand, .s-footer-brand')) out.push('capitals');
       return out.length ? [`${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}": ${out.join(', ')}`] : [];
     }));
     expect(odd, url).toEqual([]);

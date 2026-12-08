@@ -165,11 +165,12 @@ for (const v of SIMPLE) {
   });
 }
 
-test('Mix keeps the identity lightly: the script only on short headings, and Plain downloads no web fonts', async ({ page }) => {
+test('Mix keeps the identity lightly: the script is the logo’s alone, and Plain downloads no web fonts', async ({ page }) => {
   await page.goto('/mix');
-  const scripts = await page.locator('.s-script, .s-glance-title, .s-brand-script, .s-placecard-name').allTextContents();
-  expect(scripts.length).toBeGreaterThan(2);
-  for (const t of scripts) expect(t.replace(/\(.*?\)/g, '').trim().length, t).toBeLessThanOrEqual(32);
+  // Design review, 8 Dec: every heading is in the site's serif; the script is only in the logo (the header and the footer)
+  await expect(page.locator('.s-script')).toHaveCount(0);
+  const scripts = await page.locator('main *, header *, footer *').evaluateAll((els) => els.filter((e) => /Petit/.test(getComputedStyle(e).fontFamily) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => e.className));
+  expect(scripts).toEqual(['s-brand-script', 's-brand-script']);
   const fonts = [];
   page.on('request', (r) => { if (r.url().includes('/fonts/')) fonts.push(r.url()); });
   for (const p of PAGES) await page.goto(at('plain', p));

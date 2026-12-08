@@ -44,7 +44,7 @@ test.describe('As is: the default build', () => {
       await expect(box).toHaveAttribute('aria-hidden', 'true');
       await expect(box.locator('svg, img')).toHaveCount(0);
     }
-    expect(await page.locator('[data-photo-placeholder]').count()).toBe(2);
+    expect(await page.locator('[data-photo-placeholder]').count()).toBe(1); // design review, 8 Dec: the team's empty frame is gone
     await expect(page.locator('main')).not.toContainText(/photograph to come|will go here/);
   });
 

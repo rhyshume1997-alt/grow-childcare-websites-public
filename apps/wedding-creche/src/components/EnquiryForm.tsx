@@ -356,8 +356,9 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           <legend>The day</legend>
           <div className="field">
             <label htmlFor={fid('date')}>{copy.date}</label>
+            <span className="hint" id={fid('date-hint')}>Day, month and year, for example 12/06/2027.</span>
             <input className="input" type="date" id={fid('date')} name="date" disabled={dateUnknown} value={date}
-              aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date', fid('date-status'))}
+              aria-invalid={errors.date ? true : undefined} aria-describedby={describedBy('date', `${fid('date-hint')} ${fid('date-status')}`)}
               onChange={(e) => { setDate(e.currentTarget.value); recheck('date'); }} />
             <p className="date-status hint" id={fid('date-status')} aria-live="polite">{date && !dateUnknown ? (availability ? dateStatus(date) : 'This is a request only and doesn’t reserve the date. We’ll be in touch to confirm.') : ''}</p>
             {availability && <><button type="button" className="cal-toggle" aria-expanded={calendarOpen} aria-controls={fid('cal')} disabled={dateUnknown}

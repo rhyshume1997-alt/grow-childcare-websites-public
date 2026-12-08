@@ -203,6 +203,38 @@ Every card on the one design uses the site's heading and body fonts. The invitat
 **Kept:**
 - the logo;
 - Rhys's italic *little*;
-- the site-wide rule that section headings of four words or fewer ("Find their place", "How it works", "Questions") are in the script.
+- ~~the site-wide rule that section headings of four words or fewer are in the script~~: the design review (below) moved every script or italic display heading to the serif. The script is now the logo only.
 
 `tests/ui-system.spec.mjs` checks the computed fonts on every page of the one design.
+
+## The Lead's design review (8 December)
+The 24 points, on the one design only (`/` and `/mix/*`). Same words, same stationery (the invitation card, the order of service and the seating board stay, refined), no new fonts or colours, no photographs, prices still private, review markers still off by default. The shared styles are in `src/styles/one.css`, loaded last; `tests/design-review.spec.mjs` checks each point.
+
+### Home page order now
+1. The hero: the heading, the first line of the opening, the two buttons and the invitation card.
+2. A welcome band with the rest of the opening (moved out of the hero so the hero has one paragraph).
+3. Meet the people: Lesley's two lines, then her credentials as a ticked list (no empty photo frame).
+4. "Every wedding is a little bit different", beside the Polaroid placeholder.
+5. How it works, as numbered steps in a row.
+6. The order of service (the repeated "Order of service" line under the title removed).
+7. Find their place: the seating board, about 23% shorter.
+8. So, what do we get up to? "A little something for your younger guests" is folded in here and its heading dropped as a repeat; the bullet list is a grid of cards (a card shows the words after the bullet).
+9. The packages: the starter package is the large card, the extras smaller cards.
+10. The Little Guest Experience, as a bordered card.
+11. Who we help: Rhys's two cards, then "Planners and organisers" and "Venues" in the site's existing wording (`AUDIENCES` in `src/content/site.ts`).
+12. Questions, with "Let's have a chat about your plans" as a question.
+13. The closing, short, on the dark band with one button.
+14. Book your date: a bigger calendar and one line, "Your date isn't reserved until we've confirmed it with you."
+15. The enquiry form.
+
+### Cut from the closing for a short statement
+- "You might already have most of your wedding planned out, or you might just be getting started and wondering how childcare could fit into your day."
+- "If you'd like to find out whether we're available for your date or have a chat about what we could arrange for your younger guests, please complete our enquiry form and we will be in touch."
+- "We look forward to hearing all about your plans and hopefully being part of your special day!"
+
+### No draft wording (`src/lib/drafts.ts`)
+With the review markers off, nothing reads "to be confirmed" or "to be supplied": a question whose answer needs a fact we don't have yet is answered "Just ask us and we'll talk it through.", and a list row that needs one is left out. With `WCS_REVIEW_MARKERS=1` everything shows, flagged, as before. Nothing is invented.
+
+### Not done
+- An accordion for the questions: the wedding site has no accordions (Rhys's earlier decision).
+- New colours, a new body font, a multi-step form, a map and stock photography (the Lead's own skips).

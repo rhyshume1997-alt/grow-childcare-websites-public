@@ -1,12 +1,17 @@
 ---
 // Our childcare for the Plain and Mix versions: one long, plain page with jump links at the top. The section ids match
 // the Designed page, so links between versions land in the same place.
+// The Lead's design review (8 Dec): the intro beside a photograph placeholder, "On this page" as wrapping links, the menu card in three
+// clearly separate parts, what we bring in two columns, how it works as a numbered timeline, the two services side by side with an
+// enquiry button under each (only facts already on the site), and the four cost factors as a 2 by 2 grid. A line that needs a detail
+// we don't have yet isn't shown as "to be confirmed": a question is answered "Just ask us", and a row is left out (src/lib/drafts.ts).
 import Fact from '../components/Fact.astro';
 import Rich from '../components/Rich.astro';
 import Thistle from '../components/Thistle.astro';
 import { at, type Version } from '../lib/versions';
 import { STARTER, OPTIONS, priceLabel, PRICE_PLACEHOLDER } from '../data/menu';
 import { MARKERS } from '../lib/markers';
+import { answer, shown } from '../lib/drafts';
 // As is (8 Dec): an unpublished price is left out, not marked “to follow”, unless the review markers are on (src/lib/markers.ts).
 const shownPrice = (i: { id: string }) => { const l = priceLabel(i); return l === PRICE_PLACEHOLDER && !MARKERS ? null : l; };
 
@@ -15,7 +20,6 @@ interface Props { version: Extract<Version, 'plain' | 'mix'>; lede: string }
 const { version, lede } = Astro.props;
 const mix = version === 'mix';
 const link = (p: string) => at(version, p);
-const h2 = mix ? 's-h2 s-script' : 's-h2';
 const contents = [
   ['little-guest-experience', 'The menu: services and options'], ['provide', 'What we bring'],
   ['how-it-works', 'How it works'], ['nanny-or-creche', 'A crèche or a babysitter'], ['where-we-cover', 'Where we work'],
@@ -25,51 +29,70 @@ const contents = [
 <section class="s-page-head" aria-labelledby="page-title">
   <div class="s-wrap">
     <nav class="s-breadcrumb" aria-label="Breadcrumb"><ol><li><a href={link('/')}>Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
-    {mix && <Thistle class="s-thistle" />}
-    <h1 id="page-title">Childcare that fits around the celebration</h1>
-    <p class="s-lede">{lede}</p>
-    <p class="s-actions"><a class="s-btn" href={link('/enquire')}>Make an enquiry</a></p>
-    <nav class="s-contents" aria-labelledby="contents-title">
+    <div class="one-split one-page-intro">
+      <div>
+        {mix && <Thistle class="s-thistle" />}
+        <h1 id="page-title">Childcare that fits around the celebration</h1>
+        <p class="s-lede">{lede}</p>
+        <p class="s-actions"><a class="s-btn" href={link('/enquire')}>Make an enquiry</a></p>
+      </div>
+      {MARKERS
+        ? <div class="s-photo" data-photo-placeholder><div class="s-photo-frame"><span class="to-confirm" data-photo-marker>Photo to follow</span></div></div>
+        : <div class="s-photo" data-photo-placeholder aria-hidden="true"><div class="s-photo-frame"></div></div>}
+    </div>
+    <nav class="s-contents one-jump" aria-labelledby="contents-title">
       <h2 class="s-contents-title" id="contents-title">On this page</h2>
-      <ol>{contents.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      <ul>{contents.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
     </nav>
   </div>
 </section>
 
-<section class="s-section" id="little-guest-experience" aria-labelledby="menu-title">
+<section class="s-section s-band" id="little-guest-experience" aria-labelledby="menu-title">
   <div class="s-wrap">
-    <div class={mix ? 's-menu s-menu-card' : 's-menu'} data-verify="Please approve the services, options and descriptions. Prices stay hidden until you approve them.">
+    <div class={mix ? 's-menu s-menu-card one-menu' : 's-menu one-menu'} data-verify="Please approve the services, options and descriptions. Prices stay hidden until you approve them.">
       <h2 class="s-h2" id="menu-title">{mix ? 'Childcare, tailored to the day' : 'The menu: services and options'}</h2>
       <p class="s-intro">{MENU_INTRO}</p>
-      <h3>To start</h3>
-      <p class="s-menu-item"><strong>{STARTER.name}</strong>{MARKERS && <><br /><span class="s-muted">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span></>}<br />{STARTER.description}{shownPrice(STARTER) && <> <span class="s-price">{shownPrice(STARTER)}</span></>}</p>
-      <p class="s-muted" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={MENU_CAPACITY} version={version} /></p>
-      <h3>Add to suit your event</h3>
-      <ul class="s-list">
-        {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}{shownPrice(o) && <span class="s-price"> {shownPrice(o)}</span>}</li>)}
-      </ul>
-      <h3>Included</h3>
-      <ul class="s-list">{MENU_INCLUDED.map((r) => <li><Rich parts={r} version={version} /></li>)}</ul>
-      <p class="s-muted">{MENU_FOOT}</p>
+      <div class="one-menu-part one-menu-start">
+        <h3>To start</h3>
+        <div>
+          <p class="s-menu-item"><strong>{STARTER.name}</strong>{MARKERS && <><br /><span class="s-muted">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span></>}<br />{STARTER.description}{shownPrice(STARTER) && <> <span class="s-price">{shownPrice(STARTER)}</span></>}</p>
+          {shown([MENU_CAPACITY], (r) => r).map((r) => <p class="s-muted" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={r} version={version} /></p>)}
+        </div>
+      </div>
+      <div class="one-menu-part">
+        <h3>Add to suit your event</h3>
+        <ul class="one-options">
+          {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}{shownPrice(o) && <span class="s-price"> {shownPrice(o)}</span>}</li>)}
+        </ul>
+      </div>
+      <div class="one-menu-part">
+        <h3>Included</h3>
+        <ul class="one-included">{shown(MENU_INCLUDED, (r) => r).map((r) => <li><Rich parts={r} version={version} /></li>)}</ul>
+      </div>
+      <p class="s-muted one-menu-foot">{MENU_FOOT}</p>
     </div>
   </div>
 </section>
 
-<section class="s-section s-band" id="provide" aria-labelledby="provide-title">
+<section class="s-section" id="provide" aria-labelledby="provide-title">
   <div class="s-wrap">
-    <h2 class="s-h2" id="provide-title">What we bring to the venue</h2>
-    <p class="s-intro">{PROVIDE_INTRO}</p>
-    <dl class="s-defs">
-      {PROVIDE.map((i) => <div><dt>{i.title}</dt><dd><Rich parts={i.text} version={version} /></dd></div>)}
+    <div class="one-head s-prose">
+      <h2 class="s-h2" id="provide-title">What we bring to the venue</h2>
+      <p class="s-intro">{PROVIDE_INTRO}</p>
+    </div>
+    <dl class="one-defs-grid">
+      {shown(PROVIDE, (i) => i.text).map((i) => <div><dt>{i.title}</dt><dd><Rich parts={i.text} version={version} /></dd></div>)}
     </dl>
   </div>
 </section>
 
 <section class="s-section s-band" id="how-it-works" aria-labelledby="process-title">
   <div class="s-wrap">
-    <h2 class={h2} id="process-title">How it works</h2>
-    <p class="s-intro">Five steps, from the first hello to the day itself.</p>
-    <ol class="s-steps">
+    <div class="one-head s-prose">
+      <h2 class="s-h2" id="process-title">How it works</h2>
+      <p class="s-intro">Five steps, from the first hello to the day itself.</p>
+    </div>
+    <ol class="one-timeline">
       {STEPS.map((i) => <li><h3>{i.title}</h3><p data-verify={i.verify}><Rich parts={i.text} version={version} /></p></li>)}
     </ol>
   </div>
@@ -77,47 +100,57 @@ const contents = [
 
 <section class="s-section" id="nanny-or-creche" aria-labelledby="compare-title">
   <div class="s-wrap">
-    <h2 class="s-h2" id="compare-title">A wedding crèche or a babysitter: which do you need?</h2>
-    <p class="s-intro">{COMPARE_INTRO}</p>
-    <div class="s-compare">
-      {[CRECHE, BABYSITTING].map((svc) => (
-        <div class="s-card">
-          <h3>{svc.title}</h3>
-          <p>{svc.text}</p>
-          <dl class="s-defs s-defs-compact">
-            {svc.facts.map((f) => <div><dt>{f.label}</dt><dd data-verify={'verify' in f ? f.verify : undefined}><Rich parts={f.value} version={version} /></dd></div>)}
-          </dl>
-          <p><strong>Often a good fit when:</strong></p>
-          <ul class="s-list">{svc.fits.map((x) => <li>{x}</li>)}</ul>
-        </div>
-      ))}
+    <div class="one-head s-prose">
+      <h2 class="s-h2" id="compare-title">A wedding crèche or a babysitter: which do you need?</h2>
+      <p class="s-intro">{COMPARE_INTRO}</p>
     </div>
-    <p>Not sure which suits the day? <a href={link('/enquire')}>Tell us about the celebration</a> and we’ll help you work it out.</p>
+    <div class="one-compare">
+      {[[CRECHE, 'Enquire about a crèche'], [BABYSITTING, 'Enquire about babysitting']].map(([svc, cta]) => {
+        const c = svc as typeof CRECHE;
+        return (
+        <article class="one-card one-compare-col" aria-labelledby={`compare-${c === CRECHE ? 'creche' : 'babysitting'}`}>
+          <h3 id={`compare-${c === CRECHE ? 'creche' : 'babysitting'}`}>{c.title}</h3>
+          <p>{c.text}</p>
+          <dl class="s-defs s-defs-compact one-compare-facts">
+            {shown(c.facts, (f) => f.value).map((f) => <div><dt>{f.label}</dt><dd data-verify={'verify' in f ? f.verify : undefined}><Rich parts={f.value} version={version} /></dd></div>)}
+          </dl>
+          <div class="one-compare-fits">
+            <p><strong>Often a good fit when:</strong></p>
+            <ul class="s-list">{c.fits.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <p class="one-compare-cta"><a class="s-btn" href={link('/enquire')}>{cta}</a></p>
+        </article>
+        );
+      })}
+    </div>
+    <p class="one-compare-note">Not sure which suits the day? <a href={link('/enquire')}>Tell us about the celebration</a> and we’ll help you work it out.</p>
   </div>
 </section>
 
 <section class="s-section s-band" id="where-we-cover" aria-labelledby="coverage-title">
   <div class="s-wrap s-prose">
     <h2 class="s-h2" id="coverage-title">Where we work</h2>
-    {WHERE.map((w) => <p data-verify={w.verify}><Rich parts={w.text} version={version} /></p>)}
+    {shown(WHERE, (w) => w.text).map((w) => <p data-verify={w.verify}><Rich parts={w.text} version={version} /></p>)}
   </div>
 </section>
 
 <section class="s-section" id="costs" aria-labelledby="pricing-title">
-  <div class="s-wrap s-prose">
-    <h2 class="s-h2" id="pricing-title">How much does wedding childcare cost?</h2>
-    <p class="s-intro" data-verify={COSTS_VERIFY}>{COSTS_INTRO}</p>
-    <dl class="s-defs" aria-labelledby="pricing-title">
-      {COSTS.map((i) => <div><dt>{i.title}</dt><dd><Rich parts={i.text} version={version} /></dd></div>)}
+  <div class="s-wrap">
+    <div class="one-head s-prose">
+      <h2 class="s-h2" id="pricing-title">How much does wedding childcare cost?</h2>
+      <p class="s-intro" data-verify={COSTS_VERIFY}>{COSTS_INTRO}</p>
+    </div>
+    <dl class="one-grid one-grid-2 one-costs" aria-labelledby="pricing-title">
+      {shown(COSTS, (i) => i.text).map((i) => <div class="one-card"><dt>{i.title}</dt><dd><Rich parts={i.text} version={version} /></dd></div>)}
     </dl>
   </div>
 </section>
 
 <section class="s-section s-band" id="questions" aria-labelledby="faq-title">
   <div class="s-wrap">
-    <h2 class={h2} id="faq-title">Questions</h2>
+    <h2 class="s-h2" id="faq-title">Questions</h2>
     <div class="s-faqs">
-      {FAQ_ALL.map((f) => <div class="s-faq"><h3>{f.q}</h3><p data-verify={f.verify}><Rich parts={f.a} version={version} /></p></div>)}
+      {FAQ_ALL.map((f) => <div class="s-faq"><h3>{f.q}</h3><p data-verify={f.verify}><Rich parts={answer(f.a)} version={version} /></p></div>)}
     </div>
     <p><a class="s-btn s-btn-big" href={link('/enquire')}>Make an enquiry</a></p>
   </div>
