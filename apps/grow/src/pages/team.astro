@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { jsonld } from '@grow/seo';
+import { SITE_KEY } from '../site.mjs';
+import { TEAM } from '../data/team.mjs';
+import { enquiryHref } from '../data/enquiry.mjs';
+---
+<Base path="/team" title="Meet the management team | Grow Childcare" description="The people who lead Grow Childcare: director, HR and training, office administration and finance." jsonLd={[jsonld.webSite(SITE_KEY)]}>
+  <section class="page-head tone-dark"><div class="wrap">
+    <h1>Meet the management team</h1>
+    <p class="lede">The people who lead Grow Childcare. <span class="draft">Draft</span></p>
+  </div></section>
+  <section aria-labelledby="team-h"><div class="wrap">
+    <h2 id="team-h" class="sr-only">Our team</h2>
+    <ul class="profiles">
+      {TEAM.map((m) => (
+        <li class="profile" id={m.key}>
+          <figure class="portrait">
+            {m.photo ? <img src={m.photo} alt={m.alt ?? ''} width="320" height="400" loading="lazy" /> : <figcaption>Approved photograph to come</figcaption>}
+          </figure>
+          <div>
+            <h3>{m.role}</h3>
+            <p class="profile-name">{m.name ?? <>Name to be confirmed <span class="draft">Unconfirmed</span></>}</p>
+            <p>{m.bio ?? <>An approved biography will go here. <span class="draft">To be supplied</span></>}</p>
+            {m.route && <p class="small"><a href={enquiryHref(m.route)}>Contact {m.role}</a></p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+</Base>

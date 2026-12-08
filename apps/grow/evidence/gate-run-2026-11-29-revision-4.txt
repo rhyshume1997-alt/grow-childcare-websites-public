@@ -1,0 +1,7 @@
+# pass 31
+# fail 0
+impeccable safety: 17/17 checks pass
+
+  120 passed (42.9s)
+impeccable gate: 35/35 page-viewport checks pass
+branch grow/pr: owner Grow Childcare builder, 108 files changed

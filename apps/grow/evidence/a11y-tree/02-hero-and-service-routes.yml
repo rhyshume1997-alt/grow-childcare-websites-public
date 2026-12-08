@@ -1,0 +1,10 @@
+- region "Growing with families. (Proposed, awaiting approval)":
+  - heading "Growing with families. (Proposed, awaiting approval)" [level=1]
+  - paragraph: Childcare that fits around everyday life and life's special occasions. Draft
+  - list "Choose a service":
+    - listitem:
+      - link "After school care in Clarkston":
+        - /url: https://clarkstonafterschool.com/
+    - listitem:
+      - link "Childcare for weddings and events":
+        - /url: /our-services#wedding

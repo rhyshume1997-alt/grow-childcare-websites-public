@@ -1,0 +1,159 @@
+<!doctype html><meta charset=utf-8><title>Grow type comparison (private)</title><meta name=robots content="noindex,nofollow"><style>
+@font-face{font-family:LB;src:url(fonts/libre-baskerville-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:LB;src:url(fonts/libre-baskerville-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:LCD;src:url(fonts/libre-caslon-display-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:BV;src:url(fonts/baskervville-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:BV;src:url(fonts/baskervville-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:SP;src:url(fonts/spectral-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:SP;src:url(fonts/spectral-500-normal.woff2);font-style:normal;font-weight:500}
+@font-face{font-family:SP;src:url(fonts/spectral-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:NR;src:url(fonts/newsreader-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:NR;src:url(fonts/newsreader-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:SS4;src:url(fonts/source-serif-4-400-normal.woff2);font-style:normal;font-weight:400}
+@font-face{font-family:SS4;src:url(fonts/source-serif-4-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:SSN;src:url(fonts/source-sans-3-400-normal.woff2);font-weight:400}
+@font-face{font-family:SSN;src:url(fonts/source-sans-3-500-normal.woff2);font-weight:500}
+@font-face{font-family:SSN;src:url(fonts/source-sans-3-600-normal.woff2);font-weight:600}
+
+:root{--chalk:#faf7f0;--euc:#e4e6d5;--sage:#a8b49b;--green:#536f59;--ever:#233d32}
+*{box-sizing:border-box}body{margin:0;background:#d9d6cc;font:14px/1.4 system-ui;color:#222;padding:20px}
+h1.sheet{font:600 20px system-ui;margin:0 0 4px}p.note{margin:0 0 20px;font:13px/1.45 system-ui;max-width:1100px}
+.pair{margin:0 0 28px}.pair>h2{font:600 15px system-ui;margin:0 0 8px}
+.row{display:flex;gap:16px;align-items:flex-start}
+.panel{padding:34px 36px;border-radius:2px}
+.dark{background:var(--ever);color:var(--chalk)}.light{background:var(--chalk);color:var(--ever)}
+.desk{width:700px}.mob{width:390px;padding:22px 20px}
+.col{display:flex;flex-direction:column;gap:12px}
+.nav{display:flex;gap:26px;font-size:17px;font-weight:500;margin-bottom:30px;letter-spacing:.015em}
+.h1{font-weight:400;letter-spacing:-.012em;margin:0}
+.lede{font-style:italic;margin:16px 0 0;max-width:30rem}
+.btns{display:grid;gap:10px;margin-top:22px;max-width:25rem}
+.btn{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 20px;border:1px solid currentColor;border-radius:2px;font-weight:500;font-size:17px;letter-spacing:.02em}
+.btn.fill{background:var(--chalk);color:var(--ever);border-color:var(--chalk)}.light .btn.fill{background:var(--ever);color:var(--chalk);border-color:var(--ever)}
+.h2{font-weight:400;margin:0 0 8px}.h3{font-weight:400;margin:18px 0 4px}.line{font-style:italic;margin:0 0 8px}
+p.t{margin:0 0 10px}.lab{font-weight:600;font-size:16px;margin:12px 0 4px}.inp{border:1px solid var(--green);background:#fffefb;height:48px;border-radius:2px}
+.tag{font:11px system-ui;opacity:.7;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+</style>
+<h1 class="sheet">Grow Childcare: private type comparison</h1><p class="note">Real site copy. Candidate heading faces over Spectral text. Dark and light grounds, desktop sizes (H1 66px) and mobile sizes (H1 35px). Not part of the site build. Weights: regular only, so nothing here is bold. Italic shown where the face has one (Libre Caslon Display has none, so it is the browser's slanted fake).</p>
+<div class="pair" id="p1"><h2>Libre Baskerville</h2><div class="row">
+<div class="panel dark desk"><div class="tag">desktop, hero on evergreen</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'LB';font-size:66px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:23px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div>
+<div class="panel light desk"><div class="tag">desktop, service section on chalk</div>
+<h2 class="h2" style="font-family:'LB';font-size:35px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'LB';font-size:22px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'LB';font-size:22px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div>
+<div class="col"><div class="panel dark mob"><div class="tag">mobile 390, hero</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'LB';font-size:35px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:19px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div></div>
+</div>
+<div class="row" style="margin-top:12px"><div class="panel light mob" style="width:390px"><div class="tag">mobile 390, section</div>
+<h2 class="h2" style="font-family:'LB';font-size:26px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'LB';font-size:20px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'LB';font-size:20px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div></div></div>
+<div class="pair" id="p2"><h2>Libre Caslon Display (no italic in the family: slanted by the browser, shown honestly)</h2><div class="row">
+<div class="panel dark desk"><div class="tag">desktop, hero on evergreen</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'LCD';font-size:66px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:23px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div>
+<div class="panel light desk"><div class="tag">desktop, service section on chalk</div>
+<h2 class="h2" style="font-family:'LCD';font-size:35px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'LCD';font-size:22px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'LCD';font-size:22px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div>
+<div class="col"><div class="panel dark mob"><div class="tag">mobile 390, hero</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'LCD';font-size:35px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:19px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div></div>
+</div>
+<div class="row" style="margin-top:12px"><div class="panel light mob" style="width:390px"><div class="tag">mobile 390, section</div>
+<h2 class="h2" style="font-family:'LCD';font-size:26px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'LCD';font-size:20px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'LCD';font-size:20px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div></div></div>
+<div class="pair" id="p3"><h2>Baskervville</h2><div class="row">
+<div class="panel dark desk"><div class="tag">desktop, hero on evergreen</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'BV';font-size:66px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:23px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div>
+<div class="panel light desk"><div class="tag">desktop, service section on chalk</div>
+<h2 class="h2" style="font-family:'BV';font-size:35px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'BV';font-size:22px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'BV';font-size:22px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div>
+<div class="col"><div class="panel dark mob"><div class="tag">mobile 390, hero</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'BV';font-size:35px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:19px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div></div>
+</div>
+<div class="row" style="margin-top:12px"><div class="panel light mob" style="width:390px"><div class="tag">mobile 390, section</div>
+<h2 class="h2" style="font-family:'BV';font-size:26px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'BV';font-size:20px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'BV';font-size:20px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div></div></div>
+<div class="pair" id="p4"><h2>Instrument Serif</h2><div class="row">
+<div class="panel dark desk"><div class="tag">desktop, hero on evergreen</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'IS';font-size:66px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:23px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div>
+<div class="panel light desk"><div class="tag">desktop, service section on chalk</div>
+<h2 class="h2" style="font-family:'IS';font-size:35px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'IS';font-size:22px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'IS';font-size:22px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div>
+<div class="col"><div class="panel dark mob"><div class="tag">mobile 390, hero</div>
+<div class="nav" style="font-family:'SP'"><span>About</span><span>Our services</span><span>Contact</span></div>
+<h1 class="h1" style="font-family:'IS';font-size:35px;line-height:1.13">Growing with families.</h1>
+<p class="lede" style="font-family:'SP';font-size:19px;line-height:1.5">Childcare that fits around everyday life and life's special occasions.</p>
+<div class="btns" style="font-family:'SP'"><div class="btn fill"><span>After school care in Clarkston</span><span>→</span></div><div class="btn"><span>Childcare for weddings and events</span><span>→</span></div></div></div></div>
+</div>
+<div class="row" style="margin-top:12px"><div class="panel light mob" style="width:390px"><div class="tag">mobile 390, section</div>
+<h2 class="h2" style="font-family:'IS';font-size:26px;line-height:1.22">Our services</h2>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Each service has its own website, so you can go straight to the one you need.</p>
+<h3 class="h3" style="font-family:'IS';font-size:20px;line-height:1.3">Clarkston After School Service</h3>
+<p class="line" style="font-family:'SP';font-size:17px">After school care in Clarkston</p>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">After school care and a holiday club for primary school children, run by the team at Clarkston After School Service.</p>
+<h3 class="h3" style="font-family:'IS';font-size:20px;line-height:1.3;font-style:italic">Wedding Crèche Scotland</h3>
+<p class="t" style="font-family:'SP';font-size:18px;line-height:1.65">Childcare for weddings and events, so everyone can enjoy the day. Wedding Crèche Scotland looks after the details.</p>
+<div class="lab" style="font-family:'SP'">Which service is this about?</div><div class="inp"></div></div></div></div>

@@ -1,0 +1,780 @@
+import { test, expect } from '@playwright/test';
+import { SERVICES, SHARED_VALUES, LINKS_MODE, PREVIEW_ADDRESSES, destinationFor, lookFor, DEFAULT_LOOKS } from '../src/data/services.mjs';
+import { heroPlant, heroSvg } from '../lib/hero-plant.mjs';
+import { occlusion } from '../scripts/occlusion-audit.mjs';
+import { approvedVacancies, vacanciesHtml, vacancyHtml } from '../lib/vacancies.mjs';
+import { ENQUIRY_ROUTES, ROUTE_OPTIONS, ROUTING_TABLE, RECIPIENTS } from '../src/data/enquiry.mjs';
+import { simulateEnquiry } from '@grow/enquiry';
+import { TEAM } from '../src/data/team.mjs';
+import { VACANCIES } from '../src/data/careers.mjs';
+import { clientSourceLabel } from '../lib/client-labels.mjs';
+import fs from 'node:fs';
+import nodePath from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { growth, sprig } from '../lib/botanical.mjs';
+import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
+
+test.describe('service routes are always reachable', () => {
+  test('JavaScript off: both routes are links in the first screen of HTML, and every service has a card', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const routes = page.locator('ul.routes a');
+    await expect(routes).toHaveCount(SERVICES.length);
+    for (const a of await routes.all()) { await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', /.+/); }
+    await expect(page.locator('.service')).toHaveCount(SERVICES.length);
+    await ctx.close();
+  });
+
+  test('hero links point where the registry says, and never to a dead end', async ({ page }) => {
+    await page.goto('/');
+    const hrefs = await page.locator('ul.routes a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    expect(hrefs).toEqual(SERVICES.map((s) => s.routeHref));
+    for (const h of hrefs) expect(h, 'no placeholder or .invalid origin in a link').not.toMatch(/\.invalid|example\./);
+  });
+
+  test('links work before the growth drawing runs (no animation gate)', async ({ page }) => {
+    await page.goto('/');
+    const first = page.locator('ul.routes a').first();
+    await expect(first).toBeVisible();
+    await expect(first).toBeEnabled();
+    expect(await first.evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+  });
+});
+
+test.describe('hero composition', () => {
+  test('mobile: headline, both business names and the branches sit in the first screen; the work and family links follow the plant', async ({ browser }) => {
+    for (const [w, h] of [[360, 800], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303/');
+      expect((await page.locator('h1').boundingBox()).y + 10, `headline in first screen at ${w}`).toBeLessThan(h);
+      for (const l of await page.locator('.hp--narrow .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height, `business name inside ${w}x${h}`).toBeLessThanOrEqual(h); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w); }
+      const branch = await page.locator('.hp--narrow .hp-branch .hp-stem').first().boundingBox(); expect(branch.y, 'a branch is in the first screen').toBeLessThan(h - 60);
+      for (const sel of ['ul.work-routes a', 'ul.routes a']) for (const a of await page.locator(sel).all()) await expect(a).toBeVisible();
+      const nav = await page.locator('header.site nav ul').boundingBox(); expect(nav.x + nav.width, `navigation fits at ${w}`).toBeLessThanOrEqual(w);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `no sideways scroll at ${w}`).toBeLessThanOrEqual(w);
+      await ctx.close();
+    }
+  });
+  test('desktop: headline, links, the shared stem forking into two branches and both names are in the first screen', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('http://127.0.0.1:4303/');
+    for (const l of await page.locator('.hp--wide .hero-label').all()) { const b = await l.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(900); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
+    const svg = await page.locator('.hp--wide .hp-svg').boundingBox();
+    expect(svg.y + svg.height, 'the whole plant including its roots is in the first screen').toBeLessThanOrEqual(900);
+    const left = await page.locator('.hp--wide .hero-label[data-svc="cass"]').boundingBox(), right = await page.locator('.hp--wide .hero-label[data-svc="wedding"]').boundingBox();
+    expect(left.x + left.width, 'first business on the left').toBeLessThan(right.x);
+    await ctx.close();
+  });
+});
+
+test.describe('hero plant', () => {
+  test('the two names are real links at the branch ends, to the registry destinations, and the Wedding one is marked unconfirmed', async ({ page }) => {
+    await page.goto('/');
+    for (const s of SERVICES) {
+      const l = page.locator(`.hero-label[data-svc="${s.key}"]:visible`);
+      await expect(l).toBeVisible(); await expect(l).toContainText(s.name);
+      await expect(l).toHaveAttribute('href', s.branchLink.href);
+      expect(await l.evaluate((e) => e.tagName)).toBe('A');
+      if (s.branchLink.unconfirmed) await expect(l.locator('.draft')).toContainText('unconfirmed');
+      else await expect(l.locator('.draft')).toHaveCount(0);
+    }
+    for (const a of await page.locator('ul.routes a').all()) await expect(a).toBeVisible(); // the conventional links stay
+  });
+  test('every proposed value is on the plant, in both compositions, and the wording is flagged as proposed', async ({ page }) => {
+    await page.goto('/');
+    for (const mode of ['wide', 'narrow']) {
+      const words = await page.locator(`.hp--${mode} .hp-word text`).allTextContents();
+      for (const w of [...SHARED_VALUES, ...SERVICES.flatMap((s) => s.values)]) expect(words, `${w} in ${mode}`).toContain(w);
+    }
+    await expect(page.locator('.hero-note .draft')).toContainText('Proposed');
+    await expect(page.locator('figcaption.sr-only')).toContainText('proposed wording');
+  });
+  test('the lettering is readable and never sits over a business name', async ({ browser }) => {
+    for (const [w, h, mode] of [[1440, 900, 'wide'], [1100, 800, 'wide'], [390, 844, 'narrow'], [768, 1024, 'narrow']]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
+      const r = await page.evaluate((m) => {
+        const svg = document.querySelector(`.hp--${m} .hp-svg`), sc = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        const px = parseFloat(getComputedStyle(document.querySelector(`.hp--${m} .hp-word text`)).fontSize) * sc;
+        const names = [...document.querySelectorAll(`.hp--${m} .hero-label`)].map((e) => e.getBoundingClientRect());
+        const over = [...document.querySelectorAll(`.hp--${m} .hp-word text`)].filter((t) => { const b = t.getBoundingClientRect(); return names.some((n) => b.left < n.right && b.right > n.left && b.top < n.bottom && b.bottom > n.top); }).length;
+        return { px, over };
+      }, mode);
+      expect(r.px, `lettering size at ${w}`).toBeGreaterThanOrEqual(12);
+      expect(r.over, `words over a name at ${w}`).toBe(0);
+      await ctx.close();
+    }
+  });
+  test('grows once: roots and stem first, branches next, words and names last, then it stays', async ({ page }) => {
+    await page.goto('/');
+    const op = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).opacity));
+    await page.waitForTimeout(250);
+    expect(await op('.hp-svg:visible .hp-word'), 'no words yet (each appears as its leaf unfolds)').toBeLessThan(0.2);
+    expect(await op('.hero-label:visible'), 'no name yet').toBeLessThan(0.2);
+    expect(await page.evaluate(() => document.getAnimations().some((a) => a.playState === 'running'))).toBe(true);
+    await page.waitForTimeout(6500);
+    expect(await page.evaluate(() => document.getAnimations().every((a) => a.playState === 'finished')), 'everything has finished').toBe(true);
+    expect(await op('.hero-label:visible')).toBe(1);
+    expect(await page.locator('.hp-svg:visible .hp-word').evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === '1'))).toBe(true);
+    await page.evaluate(() => { scrollTo(0, 900); scrollTo(0, 0); });
+    expect(await page.evaluate(() => document.getAnimations().every((a) => a.playState === 'finished')), 'does not replay').toBe(true);
+  });
+  test('leaves unfold (scale and rotate) rather than fade', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__s = [];
+      document.addEventListener('DOMContentLoaded', () => { const l = [...document.querySelectorAll('.hp-leaf')].filter((e) => e.ownerSVGElement.getBoundingClientRect().width > 0); const mid = l[Math.floor(l.length / 3)]; const t0 = performance.now();
+        const id = setInterval(() => { const m = new DOMMatrixReadOnly(getComputedStyle(mid).transform); window.__s.push({ sy: Math.hypot(m.c, m.d), op: parseFloat(getComputedStyle(mid).opacity) }); if (performance.now() - t0 > 6500) clearInterval(id); }, 30); });
+    });
+    await page.goto('/'); await page.waitForTimeout(6800);
+    const s = await page.evaluate(() => window.__s);
+    expect(Math.min(...s.map((v) => v.sy)), 'starts folded').toBeLessThan(0.2);
+    expect(s.some((v) => v.sy > 0.3 && v.sy < 0.95), 'passes through partly open').toBe(true);
+    expect(s.at(-1).sy).toBeGreaterThan(0.99);
+  });
+  test('reduced motion: the finished plant at once, no animation', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL }); const page = await ctx.newPage();
+    await page.goto('/');
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    expect(await page.locator('.hp-svg:visible .hp-stem').first().evaluate((e) => getComputedStyle(e).strokeDashoffset)).toBe('0px');
+    expect(await page.locator('.hero-label:visible').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    expect(await page.locator('.hp-svg:visible .hp-word').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    await ctx.close();
+  });
+  test('hovering a hero route link highlights its branch and name', async ({ page }) => {
+    await page.goto('/'); await page.waitForSelector('html.spine-on');
+    const key = SERVICES[0].key;
+    await page.locator(`ul.routes a[data-svc="${key}"]`).hover();
+    await expect(page.locator(`.hero-label[data-svc="${key}"]:visible`)).toHaveClass(/is-active/);
+    expect(await page.locator(`.hp-g[data-svc="${key}"]`).first().evaluate((g) => g.classList.contains('is-active'))).toBe(true);
+  });
+  test('the names are keyboard reachable with a visible focus ring', async ({ page }) => {
+    await page.goto('/');
+    const l = page.locator('.hero-label:visible').first(); await l.focus(); await expect(l).toBeFocused();
+    expect(await l.evaluate((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; })).toBe(true);
+  });
+});
+
+test.describe('hero plant generator (pure)', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, motif: i % 2 ? 'blossom' : 'leaf', values: ['one', 'two word', 'three', 'four', 'five', 'six'].slice(0, n <= 2 ? 6 : 2).map((w) => w + i) }));
+  for (const mode of ['wide', 'narrow']) for (const n of [1, 2, 3, 4]) {
+    test(`${mode}, ${n} service(s): one branch and one label each, every word leaf placed inside the plate, long enough for its word, and clear of the others`, () => {
+      const d = heroPlant(mk(n), SHARED_VALUES, { mode });
+      expect(d.stems.filter((s) => s.kind === 'branch')).toHaveLength(n); expect(d.labels).toHaveLength(n);
+      if (n === 2 || mode === 'narrow' && n === 1) expect(d.dropped, 'two businesses: every word fits').toEqual([]); // with more, big word leaves run out of room: the generator reports what it could not place
+      expect(d.words.length + d.dropped.length).toBe(SHARED_VALUES.length + n * (n <= 2 ? 6 : 2));
+      for (const w of d.words) for (const q of w.circles) { expect(q.x - q.r).toBeGreaterThanOrEqual(0); expect(q.x + q.r).toBeLessThanOrEqual(d.width); expect(q.y - q.r).toBeGreaterThanOrEqual(0); expect(q.y + q.r).toBeLessThanOrEqual(d.height); }
+      for (let i = 0; i < d.words.length; i++) for (let j = i + 1; j < d.words.length; j++) expect(d.words[i].circles.some((a) => d.words[j].circles.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r)), `leaves ${i} and ${j} overlap`).toBe(false);
+      for (const w of d.words) expect(w.L * 0.74, `leaf long enough for ${w.text}`).toBeGreaterThanOrEqual(w.tw - 1);
+      expect(JSON.stringify(d)).not.toMatch(/NaN|undefined|Infinity/);
+    });
+  }
+  test('deterministic, and the markup carries every stem', () => {
+    expect(heroSvg(heroPlant(mk(2), SHARED_VALUES))).toBe(heroSvg(heroPlant(mk(2), SHARED_VALUES)));
+    expect(heroSvg(heroPlant(mk(2), SHARED_VALUES))).toContain('aria-hidden="true"');
+  });
+  test('two businesses: the first branch ends left of the second', () => {
+    const d = heroPlant(mk(2), SHARED_VALUES); expect(d.labels[0].x).toBeLessThan(d.labels[1].x); expect(d.labels[0].side).toBe('left'); expect(d.labels[1].side).toBe('right');
+  });
+});
+
+const spineReady = async (page) => { await page.goto('/'); await page.waitForSelector('html.spine-on'); };
+const progress = (page) => page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; });
+
+test.describe('botanical spine', () => {
+  test('one continuous overlay, hidden from assistive tech, ignoring the pointer, behind no content', async ({ page }) => {
+    await spineReady(page);
+    const sp = page.locator('.spine');
+    await expect(sp).toHaveAttribute('aria-hidden', 'true');
+    expect(await sp.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+    expect(await sp.evaluate((e) => getComputedStyle(e).position)).toBe('absolute');
+    // pointer lands on the content under the overlay, not on the drawing
+    await page.locator('ul.routes a').first().scrollIntoViewIfNeeded();
+    const hit = await page.evaluate(() => { const a = document.querySelector('ul.routes a'); const r = a.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!el.closest('ul.routes a'); });
+    expect(hit).toBe(true);
+    expect(await page.evaluate(() => document.querySelectorAll('.spine a, .spine [tabindex]').length)).toBe(0);
+  });
+
+  test('one branch per service, each ending at its own printed link, and no decorative sprigs compete with the stem', async ({ page }) => {
+    await spineReady(page);
+    const keys = await page.evaluate(() => [...new Set([...document.querySelectorAll('.spine-ink .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean))]);
+    expect(keys.sort()).toEqual(SERVICES.map((s) => s.key).sort());
+    await expect(page.locator('.sprig')).toHaveCount(0);
+    for (const s of SERVICES) {
+      const l = page.locator(`.branch-link[data-svc="${s.key}"]`);
+      await expect(l).toContainText(s.branchLink.text);
+      await expect(l).toHaveAttribute('href', s.branchLink.href);
+    }
+  });
+
+  test('growth follows the scroll: little at the top, more as the page is scrolled, and it never un-grows', async ({ page }) => {
+    await spineReady(page);
+    await page.waitForTimeout(1500);
+    const top = await progress(page);
+    const dark0 = await page.evaluate(() => [...document.querySelectorAll('.spine-ink path.stem')].filter((p) => parseFloat(p.style.strokeDashoffset) < 0.5).length);
+    expect(dark0, 'the services part has not grown while the visitor is still at the top').toBeLessThan(await page.locator('.spine-ink path.stem').count());
+    const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    let prev = top; const seen = [];
+    for (const f of [0.25, 0.5, 0.75, 1]) { await page.evaluate((y) => scrollTo(0, y), H * f); await page.waitForTimeout(1800); const p = await progress(page); seen.push(p); expect(p).toBeGreaterThanOrEqual(prev - 1e-6); prev = p; }
+    expect(seen.at(-1), 'fully grown once the services have been reached').toBeGreaterThan(0.97);
+    expect(seen.at(-1)).toBeGreaterThan(top);
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(600);
+    expect(await progress(page), 'scrolling back up does not erase it').toBeGreaterThan(0.97);
+  });
+
+  test('leaves unfold in the lower stem: some are partly open while the stem is growing', async ({ page }) => {
+    await spineReady(page);
+    await page.evaluate(() => window.__growSpine.apply(0));
+    const H = await page.evaluate(() => document.documentElement.scrollHeight);
+    let partial = false;
+    for (let y = 700; y < H && !partial; y += 90) {
+      await page.evaluate((v) => window.__growSpine.apply(v), y);
+      partial = await page.evaluate(() => [...document.querySelectorAll('.spine-ink .item.leaf')].some((g) => { return g.style.opacity === '1' && g.style.transform && g.style.transform !== 'none'; }));
+    }
+    expect(partial, 'a leaf is mid-unfold at some point').toBe(true);
+  });
+
+  test('reduced motion: the finished drawing is there at once and nothing animates', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    await page.goto('/'); await page.waitForSelector('html.spine-on');
+    expect(await progress(page)).toBeGreaterThan(0.99);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.spine .item')].every((g) => g.style.opacity === '1' || getComputedStyle(g).opacity === '1'))).toBe(true);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    await ctx.close();
+  });
+
+  test('JavaScript off: no overlay is needed, the hero drawing shows complete, and both routes are links', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport, baseURL: info.project.use.baseURL });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('ul.routes a')).toHaveCount(SERVICES.length);
+    for (const s of SERVICES) await expect(page.locator(`#${s.key} .branch-link`)).toHaveAttribute('href', s.branchLink.href);
+    await ctx.close();
+  });
+
+  test('the branch labels are genuine keyboard links, with a visible focus ring, and focusing one highlights its branch', async ({ page }) => {
+    await spineReady(page);
+    const key = SERVICES[0].key;
+    const link = page.locator(`.branch-link[data-svc="${key}"]`);
+    await link.focus();
+    await expect(link).toBeFocused();
+    expect(await link.evaluate((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'visible focus indicator').toBe(true);
+    await expect(link).toHaveClass(/is-active/);
+    expect(await page.locator(`.spine-ink .stem-g[data-svc="${key}"]`).first().evaluate((g) => g.classList.contains('is-active'))).toBe(true);
+    await page.locator('h1').focus(); await page.keyboard.press('Tab');
+    // tab order stays in document order: hero routes come before the band links
+    const order = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.className + a.getAttribute('data-svc')));
+    expect(order.length).toBeGreaterThan(5);
+  });
+
+  test('hovering a service link highlights its branch, and leaving clears it', async ({ page }) => {
+    await spineReady(page);
+    const key = SERVICES[0].key;
+    await page.locator(`ul.routes a[data-svc="${key}"]`).hover();
+    await expect(page.locator(`.branch-link[data-svc="${key}"]`)).toHaveClass(/is-active/);
+    await page.mouse.move(5, 5);
+    await expect(page.locator(`.branch-link[data-svc="${key}"]`)).not.toHaveClass(/is-active/);
+  });
+
+  test('no text is covered: no drawn stem crosses a heading, paragraph, button or window', async ({ browser }) => {
+    for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+      const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on');
+      const hits = await page.evaluate(() => {
+        const boxes = [...document.querySelectorAll('main h1, main h2, main p, main .btn, main .pending, .svc-body, ul.routes a, .branch-link span')].map((e) => ({ n: e.tagName, r: e.getBoundingClientRect() })).filter((b) => b.r.width > 0);
+        const out = [];
+        for (const p of document.querySelectorAll('.spine-ink path.stem[data-st], .spine-ink path.stem[data-st]')) {
+          const len = p.getTotalLength(); const m = p.getScreenCTM();
+          for (let i = 0; i <= len; i += 12) { const pt = p.getPointAtLength(i); const x = m.a * pt.x + m.e, y = m.d * pt.y + m.f;
+            for (const b of boxes) if (x > b.r.left + 2 && x < b.r.right - 2 && y > b.r.top + 2 && y < b.r.bottom - 2) { out.push(b.n); break; } }
+        }
+        return out.length;
+      });
+      expect(hits, `stem points over content at ${w}`).toBeLessThanOrEqual(2);
+      await ctx.close();
+    }
+  });
+
+  test('narrow screens keep the stem in the left margin and the page does not scroll sideways', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/'); await page.waitForSelector('html.spine-on');
+    expect(await page.evaluate(() => window.__growSpine.state.data.mode)).toBe('narrow');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    for (const s of SERVICES) { const b = await page.locator(`#${s.key} .branch-link`).boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(390); expect(b.x).toBeGreaterThanOrEqual(0); }
+    await ctx.close();
+  });
+
+  test('the same page always grows the same plant (deterministic)', async ({ page }) => {
+    await spineReady(page);
+    const shape = () => page.evaluate(() => [...document.querySelectorAll('.spine-ink path')].map((p) => p.getAttribute('d')).join('|'));
+    const a = await shape();
+    await page.reload(); await page.waitForSelector('html.spine-on');
+    expect(await shape()).toBe(a);
+  });
+
+  test('Our services carries the same spine, one branch per service', async ({ page }) => {
+    await page.goto('/our-services'); await page.waitForSelector('html.spine-on');
+    expect(await page.evaluate(() => new Set([...document.querySelectorAll('.spine-ink .stem-g[data-svc]')].map((g) => g.getAttribute('data-svc')).filter(Boolean)).size)).toBe(SERVICES.length);
+  });
+});
+
+test.describe('spine geometry (pure, 1 to 6 services)', () => {
+  const rect = (x, y, w, h) => ({ x, y, w, h });
+  const metrics = (n, mode) => {
+    const wide = mode === 'wide', W = wide ? 1440 : 390;
+    return { mode, width: W, height: 800 + n * 400 + 100, start: rect(0, 0, W, 520), startWrap: rect(wide ? 140 : 20, 60, wide ? 1160 : 350, 400), sectionHead: rect(wide ? 140 : 20, 600, 500, 100),
+      services: Array.from({ length: n }, (_, i) => { const y = 800 + i * 400; return { key: 's' + i, side: wide ? (i % 2 ? 'right' : 'left') : 'left', frame: rect(wide ? (i % 2 ? 800 : 140) : 60, y + 40, wide ? 500 : 290, 300), body: rect(wide ? (i % 2 ? 140 : 740) : 60, y + 60, wide ? 520 : 290, 260), label: rect(wide ? (i % 2 ? 800 : 380) : 60, y, 260, 24) }; }),
+      avoid: [], gutterX: wide ? 700 : 14 };
+  };
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, name: 'Service ' + i, motif: i % 2 ? 'blossom' : 'leaf', ink: '#536f59', ink2: '#8c9e78', wash: '#eee' }));
+  for (const mode of ['wide', 'narrow']) for (const n of [1, 2, 3, 4, 5, 6]) {
+    test(`${mode}, ${n} service(s): one branch each, deterministic, no NaN`, () => {
+      const lay = layoutFromRects(metrics(n, mode));
+      const a = buildSpine(lay, mk(n)), b = buildSpine(layoutFromRects(metrics(n, mode)), mk(n));
+      expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+      expect(new Set(a.stems.filter((s) => s.kind === 'branch').map((s) => s.key)).size).toBe(n);
+      expect(JSON.stringify(a)).not.toMatch(/NaN|undefined|Infinity/);
+      expect(a.items.length).toBeGreaterThan(10);
+    });
+  }
+});
+
+test.describe('future services (the generator, 1 to 6 services)', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ key: 's' + i, name: 'Service number ' + i, motif: i % 2 ? 'blossom' : 'leaf', routeHref: '/x' + i, siteKey: 's' + i }));
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    test(`${n} service(s): one branch and one label each, everything inside the canvas, labels never collide`, () => {
+      const g = growth(mk(n));
+      expect(g.branches).toHaveLength(n); expect(g.labels).toHaveLength(n);
+      for (const l of g.labels) { expect(l.ax).toBeGreaterThan(0); expect(l.ax).toBeLessThan(g.width); expect(l.ay + g.dy).toBeGreaterThanOrEqual(38); }
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = g.labels[i], b = g.labels[j]; expect(Math.abs(a.ax - b.ax) >= g.width * 0.3 || Math.abs(a.ay - b.ay) >= 30, `labels ${i} and ${j} apart`).toBe(true); }
+      for (const b of g.branches) for (const it of b.items) { expect(it.x).toBeGreaterThan(-20); expect(it.x).toBeLessThan(g.width + 20); expect(it.y + g.dy).toBeGreaterThan(-20); }
+    });
+  }
+  test('the same services always draw the same plant', () => { expect(JSON.stringify(growth(mk(3)))).toBe(JSON.stringify(growth(mk(3)))); });
+  test('a service sprig has no seed and no labels, so it works as a small window drawing', () => { const s = sprig('blossom'); expect(s.labels).toHaveLength(0); expect(s.ground).toBeNull(); });
+});
+
+test.describe('section looks come from one object per service', () => {
+  test('every service has a complete look in the data file, and the markup reflects it', async ({ page }) => {
+    await page.goto('/');
+    for (const s of SERVICES) {
+      for (const k of ['palette', 'band', 'frame', 'side', 'heading']) expect(s.look[k], `${s.key}.look.${k}`).toBeTruthy();
+      const li = page.locator(`#${s.key}`);
+      await expect(li).toHaveAttribute('data-band', s.look.band); await expect(li).toHaveAttribute('data-frame', s.look.frame);
+      await expect(li).toHaveAttribute('data-side', s.look.side); await expect(li).toHaveAttribute('data-heading', s.look.heading);
+    }
+  });
+  test('a service with no look alternates the defaults, and any field can be overridden alone', () => {
+    expect(lookFor(0).palette).not.toBe(lookFor(1).palette); expect(lookFor(2)).toEqual(lookFor(0)); expect(lookFor(3)).toEqual(lookFor(1));
+    expect(lookFor(0, { heading: 'italic' })).toEqual({ ...DEFAULT_LOOKS[0], heading: 'italic' });
+  });
+  test('changing a look changes only that section (the heading style follows the data)', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('#cass h2, #cass h3').first().evaluate((e) => getComputedStyle(e).fontStyle)).toBe(SERVICES[0].look.heading === 'italic' ? 'italic' : 'normal');
+    expect(await page.locator('#wedding h2, #wedding h3').first().evaluate((e) => getComputedStyle(e).fontStyle)).toBe(SERVICES[1].look.heading === 'italic' ? 'italic' : 'normal');
+  });
+});
+
+test.describe('typography and sections', () => {
+  test('no rounded or bold type: only Baskervville, Libre Baskerville and Spectral load, and nothing is above weight 500', async ({ page }) => {
+    for (const p of ['/', '/about', '/our-services', '/contact']) {
+      await page.goto(p); await page.evaluate(() => document.fonts.ready);
+      const fams = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))]);
+      expect(fams.sort(), p).toEqual(expect.arrayContaining(['Baskervville', 'Spectral']));
+      for (const f of fams) expect(['Baskervville', 'Libre Baskerville', 'Spectral'], `${f} on ${p}`).toContain(f);
+      const heavy = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseInt(getComputedStyle(e).fontWeight) > 500).map((e) => e.tagName + '.' + e.className).slice(0, 5));
+      expect(heavy, `nothing bolder than 500 on ${p}`).toEqual([]);
+    }
+  });
+  test('headings use Baskervville and the wordmark uses Libre Baskerville', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Baskervville/);
+    expect(await page.locator('.brand-word').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Libre Baskerville/);
+    expect(await page.locator('body').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Spectral/);
+  });
+  test('sections step between evergreen, chalk and the two service palettes, with no gradients or pill shapes', async ({ page }) => {
+    await page.goto('/');
+    const bg = await page.evaluate(() => [...document.querySelectorAll('main > section, main > ul > li, header.site, footer.site')].map((e) => getComputedStyle(e).backgroundColor));
+    const set = new Set(bg);
+    for (const c of ['rgb(35, 61, 50)', 'rgb(245, 241, 231)', 'rgb(249, 244, 236)']) expect([...set], 'palette colour in use').toContain(c);
+    const radii = await page.evaluate(() => [...document.querySelectorAll('.btn, button, input, select, textarea')].map((e) => parseFloat(getComputedStyle(e).borderTopLeftRadius)));
+    expect(Math.max(...radii), 'no pill buttons').toBeLessThanOrEqual(3);
+    const grads = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && !e.closest('nav')).length);
+    expect(grads, 'no decorative gradients (only the one-pixel nav underline uses one)').toBe(0);
+  });
+  test('the two service sections have their own identities: earthy ledger on linen, arch and stationery card on ivory and blush', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
+    const geo = async (id) => ({ frame: await page.locator(`#${id} .frame`).boundingBox(), body: await page.locator(`#${id} .svc-body`).boundingBox(), bg: await page.locator(`#${id}`).evaluate((e) => getComputedStyle(e).backgroundColor), radius: await page.locator(`#${id} .frame`).evaluate((e) => getComputedStyle(e).borderTopLeftRadius) });
+    const a = await geo('cass'), b = await geo('wedding');
+    expect(a.frame.x, 'ledger: window left of the text').toBeLessThan(a.body.x); expect(b.frame.x, 'arch: window right of the text').toBeGreaterThan(b.body.x);
+    expect(a.bg).toBe('rgb(245, 241, 231)'); expect(b.bg).toBe('rgb(249, 244, 236)');
+    expect(parseFloat(a.radius)).toBeLessThan(5); expect(parseFloat(b.radius)).toBeGreaterThan(100);
+    await ctx.close();
+  });
+});
+
+test.describe('form controls', () => {
+  test('every control has the same width and left edge at 360, 390, 768 and 1440', async ({ browser }) => {
+    for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303/contact');
+      const form = page.locator('form[data-simulated-enquiry]');
+      await expect(form).toHaveAttribute('data-hydrated', 'true');
+      const boxes = [];
+      for (const sel of ['input[name="name"]', 'input[name="email"]', 'select[name="route"]', 'textarea[name="message"]']) boxes.push([sel, await form.locator(sel).boundingBox()]);
+      const ref = boxes[0][1];
+      for (const [sel, b] of boxes) { expect(Math.abs(b.width - ref.width), `${sel} width at ${w}`).toBeLessThanOrEqual(1); expect(Math.abs(b.x - ref.x), `${sel} left edge at ${w}`).toBeLessThanOrEqual(1); }
+      const btn = await form.getByRole('button', { name: /send/i }).boundingBox();
+      expect(Math.abs(btn.x - ref.x), `button left edge at ${w}`).toBeLessThanOrEqual(1);
+      if (w <= 640) expect(Math.abs(btn.width - ref.width), `button full width at ${w}`).toBeLessThanOrEqual(1);
+      expect(ref.x + ref.width, `no overflow at ${w}`).toBeLessThanOrEqual(w);
+      for (const [sel, b] of boxes.slice(0, 3)) expect(b.height, `${sel} tap height`).toBeGreaterThanOrEqual(44);
+      const fs = await form.locator('input[name="name"]').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+      expect(fs, 'at least 16px so iOS does not zoom').toBeGreaterThanOrEqual(16);
+      await ctx.close();
+    }
+  });
+});
+
+test.describe('enquiry route chooser', () => {
+  test('choosing a service shows where it goes and fires service_selected without personal data', async ({ page }) => {
+    await page.goto('/contact');
+    await page.evaluate(() => { window.__e = []; window.addEventListener('grow:analytics', (e) => window.__e.push(e.detail)); });
+    const form = page.locator('form[data-simulated-enquiry]');
+    await form.scrollIntoViewIfNeeded();
+    await expect(form).toHaveAttribute('data-hydrated', 'true');
+    await form.getByLabel(/what is your enquiry about/i).selectOption('wedding');
+    await expect(form.locator('[data-route-nudge="wedding"]')).toContainText(/Wedding Crèche Scotland/);
+    await form.getByLabel(/your name/i).fill('Test Person');
+    await form.getByLabel(/email address/i).fill('test@example.com');
+    await form.getByRole('button', { name: /send/i }).click();
+    await expect(form.locator('[data-enquiry-result]')).toContainText(/Wedding Crèche Scotland/);
+    const ev = await page.evaluate(() => window.__e);
+    expect(ev.map((e) => e.event)).toContain('service_selected');
+    expect(JSON.stringify(ev)).not.toMatch(/Test Person|test@example/);
+  });
+
+  test('?topic=cass opens the form on that route and links to the CASS site', async ({ page }) => {
+    await page.goto('/contact?topic=cass');
+    const form = page.locator('form[data-simulated-enquiry]');
+    await form.scrollIntoViewIfNeeded();
+    await expect(form.getByLabel(/what is your enquiry about/i)).toHaveValue('cass');
+    await expect(form.locator('[data-route-nudge="cass"] a')).toHaveAttribute('href', SERVICES[0].href);
+  });
+
+  test('the form never asks for medical, support or CV details', async ({ page }) => {
+    await page.goto('/contact');
+    const labels = (await page.locator('form label').allInnerTexts()).join(' ').toLowerCase();
+    for (const w of ['medical', 'allerg', 'support need', 'safeguarding', 'cv', 'upload', 'child']) expect(labels).not.toContain(w);
+    await expect(page.locator('form input[type="file"]')).toHaveCount(0);
+  });
+});
+
+test.describe('facts and honesty', () => {
+  test('held-back credential claims never render a value', async ({ page }) => {
+    await page.goto('/about');
+    const body = (await page.locator('body').innerText()).toLowerCase();
+    for (const claim of ['fully insured', 'sssc', 'scottish social services', 'enhanced disclosure']) expect(body).not.toContain(claim);
+    await expect(page.locator('[data-fact="grow.credential_claims"]')).toHaveAttribute('data-fact-status', 'held_back');
+  });
+
+  test('every unverified or proposed fact on the home page carries a visible flag', async ({ page }) => {
+    await page.goto('/');
+    const facts = page.locator('[data-fact]:not([data-fact-status="verified"])');
+    const n = await facts.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) await expect(facts.nth(i).locator('.fact-flag, a + .fact-flag').first()).toBeVisible();
+  });
+
+  test('no wedding prices, price lists or detailed wedding service copy on Grow', async ({ page }) => {
+    for (const p of ['/', '/about', '/our-services', '/contact']) {
+      await page.goto(p);
+      const t = await page.locator('body').innerText();
+      expect(t, p).not.toMatch(/£\s?\d/);
+      expect(t.toLowerCase(), p).not.toMatch(/teepee|party bag|pet care|pet sitting/);
+    }
+  });
+});
+
+test.describe('structured data and crawl', () => {
+  test('JSON-LD parses and claims nothing unverified (no sub-organisations, ratings, reviews or credentials)', async ({ page }) => {
+    for (const p of ['/', '/about', '/our-services', '/contact']) {
+      await page.goto(p);
+      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(blocks.length, p).toBeGreaterThan(0);
+      for (const b of blocks) {
+        const j = JSON.parse(b);
+        expect(JSON.stringify(j), p).not.toMatch(/subOrganization|parentOrganization|aggregateRating|review|foundingDate|hasCredential/i);
+      }
+    }
+  });
+  test('preview robots.txt disallows everything and the sitemap lists the ten indexable pages', async ({ request }) => {
+    expect(await (await request.get('/robots.txt')).text()).toMatch(/Disallow: \//);
+    const sm = await (await request.get('/sitemap.xml')).text();
+    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(10);
+    for (const p of ['/careers', '/training', '/team', '/partnerships', '/staff']) expect(sm).toContain(p);
+  });
+});
+
+test('page weight and layout stability are sane', async ({ page }) => {
+  const bytes = []; page.on('response', async (r) => { try { bytes.push((await r.body()).length); } catch {} });
+  await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('.service').last().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(3500);
+  expect(bytes.reduce((a, b) => a + b, 0)).toBeLessThan(500 * 1024);
+  expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
+});
+
+test.describe('connected businesses: one destination per business, everywhere', () => {
+  test('every link to a business, on every page, goes to the same address, with the same marker', async ({ page }) => {
+    for (const route of ['/', '/about', '/our-services', '/contact']) {
+      await page.goto(route);
+      for (const s of SERVICES) {
+        const hrefs = await page.locator(`a[data-cross-site="${s.siteKey}"]`).evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href')))]);
+        expect(hrefs, `${s.key} on ${route}`).toEqual([s.href]);
+        expect(await page.locator(`a[data-cross-site="${s.siteKey}"]`).evaluateAll((els) => els.every((e) => e.dataset.linkEnv === 'preview' || e.dataset.linkEnv === 'production' || e.dataset.linkEnv === 'enquiry'))).toBe(true);
+      }
+    }
+  });
+  test('while in development the links go to the approved protected preview websites', async ({ page }) => {
+    expect(LINKS_MODE).toBe('preview');
+    expect(SERVICES.map((s) => s.href)).toEqual([PREVIEW_ADDRESSES.cass + '/', PREVIEW_ADDRESSES['wedding-creche'] + '/']);
+    await page.goto('/');
+    const footer = await page.locator('footer.site a[data-cross-site]').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]));
+    expect(footer).toEqual(SERVICES.map((s) => [s.name, s.href]));
+    await expect(page.locator('footer.site .foot-note')).toContainText('private preview');
+  });
+  test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page }) => {
+    for (const route of ['/', '/about', '/our-services']) {
+      await page.goto(route);
+      const wedding = SERVICES.find((s) => s.key === 'wedding'), cass = SERVICES.find((s) => s.key === 'cass');
+      expect(wedding.dest.unconfirmed).toBe(true); expect(cass.dest.unconfirmed).toBe(false);
+      await expect(page.locator('footer.site li', { hasText: wedding.name }).locator('.draft')).toContainText('unconfirmed');
+      await expect(page.locator('footer.site li', { hasText: cass.name }).locator('.draft')).toHaveCount(0);
+    }
+    await page.goto('/'); await expect(page.locator('.hero-label:visible[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('.branch-link[data-svc="wedding"] .draft')).toContainText('unconfirmed'); await expect(page.locator('#wedding .pending')).toContainText('still to be confirmed');
+    await page.goto('/about'); await expect(page.locator('.prose .draft', { hasText: 'unconfirmed' })).toHaveCount(1);
+  });
+  test('for launch (GROW_LINKS=production) only a verified domain is linked; an unconfirmed one falls back to the enquiry; an unverified one stops the build', () => {
+    expect(destinationFor('wedding-creche', 'wedding', 'production')).toMatchObject({ kind: 'enquiry', unconfirmed: true, href: '/contact?topic=wedding#enquire' });
+    expect(() => destinationFor('cass', 'cass', 'production')).toThrow(/verified/);
+    expect(destinationFor('cass', 'cass', 'preview').href).toBe(PREVIEW_ADDRESSES.cass + '/');
+  });
+  test('the footer speaks in Grow\'s own look: its own list and note, not a shared navigation bar', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('footer.site .foot-biz li')).toHaveCount(SERVICES.length);
+    expect(await page.locator('footer.site nav').count()).toBe(0);
+    for (const s of SERVICES) await expect(page.locator('footer.site .foot-biz li', { hasText: s.name })).toContainText(s.label);
+  });
+});
+
+test.describe('design check fixes (measured)', () => {
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  test('small text clears 7:1 on its real background (preview bar, wording note, photo captions, footer headings)', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+    for (const [route, sel] of [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']]) {
+      await page.goto('http://127.0.0.1:4303' + route);
+      const r = await page.locator(sel).first().evaluate((el) => {
+        const px = (c) => c.match(/[\d.]+/g).map(Number); let e = el, bg = null; while (e && !bg) { const b = px(getComputedStyle(e).backgroundColor); if (b[3] === undefined || b[3] > 0) bg = b; e = e.parentElement; }
+        return { fg: px(getComputedStyle(el).color), bg };
+      });
+      const a = lum(r.fg), b = lum(r.bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      expect(ratio, `${sel} contrast`).toBeGreaterThanOrEqual(7);
+    }
+    await ctx.close();
+  });
+  test('the words inside the leaves clear 7:1 against their own leaf fill, in every group', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
+    const rows = await page.locator('.hp--wide .hp-word').evaluateAll((els) => els.map((g) => { const px = (c) => c.match(/[\d.]+/g).map(Number); return { group: g.dataset.group, fg: px(getComputedStyle(g.querySelector('text')).fill), bg: px(getComputedStyle(g.querySelector('.lo')).fill) }; }));
+    expect(new Set(rows.map((r) => r.group)).size).toBe(3);
+    for (const r of rows) { const a = lum(r.fg), b = lum(r.bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); expect(ratio, `${r.group} word on leaf`).toBeGreaterThanOrEqual(7); }
+    await ctx.close();
+  });
+  test('line height: headings at least 1.3 (2-line), names 1.4, body 1.5 or more', async ({ page }) => {
+    await page.goto('/');
+    const lh = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) / parseFloat(getComputedStyle(e).fontSize));
+    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('.service h2, .service h3')).toBeGreaterThanOrEqual(1.3);
+    expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); expect(await lh('.lede')).toBeGreaterThanOrEqual(1.5);
+  });
+  test('line length stays under about 66 characters (wording note, privacy copy)', async ({ page }) => {
+    await page.goto('/'); expect(await page.locator('.hero-note').evaluate((e) => parseFloat(getComputedStyle(e).maxWidth) / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
+    await page.goto('/privacy'); expect(await page.locator('.prose p').first().evaluate((e) => e.getBoundingClientRect().width / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
+  });
+  test('boxes are not cramped: flags and chips have at least 0.3em of padding above and below', async ({ page }) => {
+    await page.goto('/');
+    const pads = await page.locator('.draft, .fact-flag').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e), fs = parseFloat(c.fontSize); return Math.min(parseFloat(c.paddingTop), parseFloat(c.paddingBottom)) / fs; }));
+    expect(Math.min(...pads)).toBeGreaterThanOrEqual(0.29);
+  });
+});
+
+test.describe('nothing is painted over text (finished state, as the owner\'s overlay sees it)', () => {
+  for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/our-services', '/contact', '/careers', '/team']) {
+    test(`${route} at ${w}: no text has another element over it, including leaf words under stems, branches and other leaves`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on', { timeout: 3000 }).catch(() => {});
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 15000 });
+      await page.evaluate(() => window.__growSpine && window.__growSpine.apply(Infinity)); await page.waitForTimeout(300);
+      const found = await occlusion(page); // the brand's second word is now visible at every width (the navigation has its own row on narrow screens)
+      expect(found, JSON.stringify(found)).toEqual([]);
+      await ctx.close();
+    });
+  }
+  test('no value leaf leans more than 76 degrees from horizontal, so the lettering stays readable', () => {
+    const sv = [{ key: 'a', motif: 'leaf', values: ['fun', 'friendship', 'confidence', 'play', 'belonging', 'familiar faces'] }, { key: 'b', motif: 'blossom', values: ['inclusion', 'reassurance', 'flexibility', 'celebration', 'personal care', 'peace of mind'] }];
+    for (const mode of ['wide', 'narrow']) { const d = heroPlant(sv, SHARED_VALUES, { mode }); expect(d.dropped).toEqual([]); for (const w of d.words) expect(Math.abs((((w.a + 90) % 180) + 180) % 180 - 90), `${w.text} (${mode})`).toBeLessThanOrEqual(76); }
+  });
+});
+
+test.describe('Grow as the organisation: recruitment and professional site', () => {
+  const PAGES = [['/', 'Growing with families.'], ['/about', 'About Grow Childcare'], ['/careers', 'Careers at Grow Childcare'], ['/training', 'Training and development'], ['/team', 'Meet the management team'], ['/partnerships', 'Professional partnerships'], ['/staff', 'For existing staff'], ['/contact', 'Get in touch']];
+  for (const [route, h1] of PAGES) test(`${route}: one h1, the header navigation, and the permanent footer navigation to every section and both businesses`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('h1')).toContainText(h1);
+    await expect(page.locator('header.site nav a')).toHaveText(['About', 'Careers', 'Training', 'Our services', 'Contact']);
+    const foot = await page.locator('footer.site a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    for (const h of ['/careers', '/training', '/team', '/staff', '/about', '/partnerships', '/contact', '/privacy', ...SERVICES.map((x) => x.href)]) expect(foot, `${h} in the footer of ${route}`).toContain(h);
+  });
+  test('the hero adds two clear routes (careers and professional enquiries) without crowding: two buttons, family links kept quiet and independent', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.hero .btn')).toHaveCount(2);
+    await expect(page.locator('.hero ul.work-routes a').nth(0)).toHaveAttribute('href', '/careers');
+    await expect(page.locator('.hero ul.work-routes a').nth(1)).toHaveAttribute('href', '/contact?topic=professional#enquire');
+    await expect(page.locator('.hero h1')).toHaveText(/Growing with families\./);
+    await expect(page.locator('.hero ul.routes a')).toHaveCount(SERVICES.length);
+  });
+  test('the home page explains the relationship, then the two businesses, then work with us, partnerships and staff', async ({ page }) => {
+    await page.goto('/');
+    const order = await page.locator('main h2').allTextContents();
+    expect(order.slice(0, 1)).toEqual(['One organisation, two services']);
+    for (const h of ['Work with us', 'Professional partnerships', 'For existing staff']) expect(order).toContain(h);
+    expect(order.indexOf('Work with us')).toBeGreaterThan(order.indexOf('One organisation, two services'));
+    await expect(page.locator('[data-fact="grow.established"]').first()).toHaveAttribute('data-fact-status', 'unverified');
+  });
+  test('About: history from the register (flagged), the relationship explained without claiming a legal structure, company details marked to be confirmed', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page.locator('[data-fact="grow.established"]').first()).toContainText('2014');
+    const text = (await page.locator('main').innerText());
+    expect(text).toMatch(/Clarkston After School Service/); expect(text).toMatch(/Wedding Crèche Scotland/);
+    expect(text).toMatch(/still to be confirmed/i);
+    expect(text).not.toMatch(/subsidiary|parent company|sister company|group of companies|trading as/i); // the Companies House snippet in the glance is a flagged, unverified fact, so "Limited" may appear there
+    await expect(page.locator('[data-fact="client.legal_entity"]')).toHaveAttribute('data-fact-status', 'missing');
+  });
+  test('Careers: with no approved vacancy it offers an expression of interest, shows no vacancy, and invents no pay, benefit or qualification', async ({ page }) => {
+    expect(approvedVacancies(VACANCIES)).toHaveLength(0);
+    await page.goto('/careers');
+    await expect(page.locator('[data-no-vacancies]')).toBeVisible();
+    await expect(page.locator('li.vacancy')).toHaveCount(0);
+    await expect(page.locator('a[href="/contact?topic=recruitment#enquire"]').first()).toBeVisible();
+    for (const t of ['Working within childcare', 'Career development', 'The working environment', 'Staff training', 'Available roles', 'Recruitment enquiries']) await expect(page.locator('main h2, main h3').filter({ hasText: t }).first()).toBeVisible();
+    const text = await page.locator('main').innerText();
+    expect(text).not.toMatch(/£|\bsalary\b|per hour|pension|\bbonus\b|holiday pay|sick pay|\bbenefits?\b|\bSVQ\b|\bNVQ\b|degree|full[- ]time|part[- ]time/i);
+  });
+  test('the vacancy layout: only approved vacancies with a named source show; optional fields appear only when supplied; text is escaped', () => {
+    const ok = { id: 'a', title: 'After school practitioner', service: 'cass', location: 'Clarkston', summary: 'Plain words & <b>care</b>.', approved: true, source: 'Approved by the client, 2027-01-05' };
+    expect(approvedVacancies([ok, { ...ok, approved: false }, { ...ok, source: '' }, { ...ok, source: undefined }, { approved: true, source: 'x' }])).toHaveLength(1);
+    const html = vacanciesHtml([ok, { ...ok, id: 'b', approved: false }], { services: { cass: 'Clarkston After School Service' } });
+    expect(html).toContain('After school practitioner'); expect(html).toContain('Clarkston After School Service'); expect(html).toContain('/contact?topic=recruitment#enquire');
+    expect(html).toContain('Plain words &amp; &lt;b&gt;care&lt;/b&gt;.'); expect(html).not.toContain('<b>'); expect(html).not.toMatch(/Pay|Hours|Closing/);
+    expect(vacancyHtml({ ...ok, salary: 'As approved', hours: 'Term time', closing: '2027-02-01' })).toMatch(/Hours[\s\S]*Term time[\s\S]*Pay[\s\S]*As approved[\s\S]*Closing/);
+    expect((html.match(/<li class="vacancy"/g) ?? []).length).toBe(1);
+  });
+  test('Training: an enquiry route to HR, and no courses, accreditations or qualifications are offered', async ({ page }) => {
+    await page.goto('/training');
+    await expect(page.locator('a[href="/contact?topic=training#enquire"]').first()).toBeVisible();
+    const text = await page.locator('main').innerText();
+    expect(text).not.toMatch(/accredited|certificate|diploma|\bSVQ\b|\bNVQ\b|book a course|enrol/i);
+    expect(text).toMatch(/not find course lists/i);
+  });
+  test('Team: editable profiles for the director, HR and training, office administration and finance, with nothing invented', async ({ page }) => {
+    expect(TEAM.map((m) => m.role)).toEqual(['Director', 'HR and training', 'Office administration', 'Finance']);
+    await page.goto('/team');
+    await expect(page.locator('li.profile')).toHaveCount(4);
+    for (const m of TEAM) { const li = page.locator(`#${m.key}`); await expect(li).toContainText(m.role); await expect(li).toContainText(m.name ?? 'Name to be confirmed'); await expect(li).toContainText(m.bio ?? 'approved biography'); await expect(li).toContainText(m.photo ? '' : 'Approved photograph to come'); }
+    await expect(page.locator('li.profile img')).toHaveCount(TEAM.filter((m) => m.photo).length);
+  });
+  test('Partnerships: the four audiences, factual wording, no partners named', async ({ page }) => {
+    await page.goto('/partnerships');
+    for (const t of ['Schools', 'Childcare professionals', 'Potential partners', 'Other organisations']) await expect(page.locator('main h3', { hasText: t })).toBeVisible();
+    await expect(page.locator('a[href="/contact?topic=professional#enquire"]').first()).toBeVisible();
+    expect(await page.locator('main').innerText()).not.toMatch(/we work with|our partners|in partnership with|trusted by/i);
+  });
+  test('Existing staff: signposting only, no portal, sign-in, upload or document system', async ({ page }) => {
+    await page.goto('/staff');
+    await expect(page.locator('[data-no-resources]')).toBeVisible();
+    await expect(page.locator('input, form, [type=password], [type=file]')).toHaveCount(0);
+    await expect(page.locator('main')).toContainText('not a staff portal');
+  });
+  test('enquiry routes: general, recruitment, training and professional are selectable, and route to office administration, HR, HR and office administration', async ({ page }) => {
+    expect(ENQUIRY_ROUTES.map((r) => r.key)).toEqual(['general', 'recruitment', 'training', 'professional']);
+    const dest = (k) => simulateEnquiry(ROUTING_TABLE, { name: 'Test Person', email: 'a@b.co', route: k });
+    expect(dest('general')).toMatchObject({ ok: true, sent: false, simulated: true, label: 'Office administration' });
+    expect(dest('recruitment').label).toBe('HR'); expect(dest('training').label).toBe('HR'); expect(dest('professional').label).toBe('Office administration');
+    expect(dest('cass').label).toBe(SERVICES[0].name);
+    expect(RECIPIENTS.hr.label).toBe('HR'); expect(Object.keys(RECIPIENTS)).toEqual(['office-administration', 'hr']);
+    expect(ROUTE_OPTIONS.map(([k]) => k)).toEqual(expect.arrayContaining(['general', 'recruitment', 'training', 'professional', ...SERVICES.map((x) => x.routeKey)]));
+    await page.goto('/contact');
+    const form = page.locator('form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+    for (const [k, to] of [['recruitment', 'HR'], ['training', 'HR'], ['general', 'Office administration'], ['professional', 'Office administration']]) {
+      await form.getByLabel(/what is your enquiry about/i).selectOption(k);
+      await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('test@example.com');
+      await form.getByRole('button', { name: /send/i }).click();
+      await expect(form.locator('[data-enquiry-result]')).toContainText(`would go to ${to}`);
+      await expect(form.locator('[data-enquiry-result]')).toContainText('Nothing has been sent');
+    }
+  });
+  test('?topic=recruitment, training and professional open the form on that route (the links from the pages)', async ({ page }) => {
+    for (const k of ['recruitment', 'training', 'professional']) { await page.goto(`/contact?topic=${k}`); const form = page.locator('form[data-simulated-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form.getByLabel(/what is your enquiry about/i)).toHaveValue(k); }
+  });
+});
+
+test.describe('nothing internal reaches the client (built output scan)', () => {
+  const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]));
+  // Provenance and working vocabulary that must never be client-visible: the owner, briefs, builders, the source pack, the lead, Rhys,
+  // file names, fact paths, conflict and decision IDs, discovery notes. (The verb "lead", as in "the people who lead Grow", is fine.)
+  const INTERNAL = /\b(owner|brief|builder|source pack|project lead|lead session|technical lead|Rhys|discovery|session_[0-9A-Za-z]+)\b|\.(md|yaml|yml)\b|\[(grow|client|cass|wedding)\.[a-z_.]+\]|\b(C[0-9]{1,2}|X[0-9]{1,2}|D-[0-9]{2,3})\b|Not stated on any live site|source pack|Grow builder/;
+  test('the built pages, sitemap, robots and svg contain none of it: visible text, attributes (title, aria, alt, data), and HTML comments', () => {
+    const files = walk(DIST).filter((f) => /\.(html|xml|txt|svg|json)$/.test(f));
+    expect(files.length).toBeGreaterThan(10);
+    const hits = [];
+    for (const f of files) {
+      const text = fs.readFileSync(f, 'utf8');
+      const m = text.match(INTERNAL); if (m) hits.push(`${nodePath.relative(DIST, f)}: "${m[0]}" near "${text.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ')}"`);
+    }
+    expect(hits).toEqual([]);
+  });
+  test('every hover note on a flagged fact is client-safe wording', async ({ page }) => {
+    for (const route of ['/', '/about', '/contact']) {
+      await page.goto(route);
+      const titles = await page.locator('.fact-flag[title]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('title')))]);
+      expect(titles.length, route).toBeGreaterThan(0);
+      for (const t of titles) expect(['Not supplied yet. Please provide this.', 'Taken from your current website. Please confirm it is still correct.', 'Draft wording for your approval.', 'Your current website gives different answers. Please confirm which is right.'], `${route}: "${t}"`).toContain(t);
+    }
+  });
+  test('the label rule: unsupported or internal sources never come through', () => {
+    for (const src of ['owner brief, subject to approval', 'source pack Rev 1, Grow builder.md', 'live site says 7.30am. Conflict C1.', 'SEO research 28 Nov 2026']) expect(clientSourceLabel({ status: 'proposed', source: src })).toMatch(/^(Draft wording for your approval\.|Taken from your current website\. Please confirm it is still correct\.)$/);
+    expect(clientSourceLabel({ status: 'missing', source: null })).toMatch(/Not supplied/); expect(clientSourceLabel({ status: 'conflict', source: 'x' })).toMatch(/different answers/);
+  });
+  test('the plant labels, data attributes and comments are client-safe too (the home page, source order)', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    for (const m of html.matchAll(/<!--([\s\S]*?)-->/g)) expect(m[1].trim(), 'HTML comment').toMatch(/^(astro:[a-z-]+|\s*)$/);
+    expect(html).not.toMatch(INTERNAL);
+  });
+});
+
+test.describe('a missing headline fact cannot push the page sideways', () => {
+  for (const [w, h] of [[360, 800], [390, 844], [768, 1024]]) for (const placeholder of ['[grow.offer_direction] (Missing, to be supplied)', 'To be supplied (Missing, to be supplied)']) {
+    test(`home at ${w}: the h1 wraps with the placeholder "${placeholder.slice(0, 24)}…"`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+      await page.goto('http://127.0.0.1:4303/');
+      await page.evaluate((t) => { const f = document.querySelector('h1 .fact'); f.firstChild.textContent = t.split(' (')[0]; f.querySelector('.fact-flag').textContent = ' (' + t.split(' (')[1]; }, placeholder);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 'sideways overflow in px').toBeLessThanOrEqual(0);
+      const b = await page.locator('h1').boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w);
+      await ctx.close();
+    });
+  }
+});

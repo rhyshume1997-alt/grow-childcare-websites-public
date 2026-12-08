@@ -1,0 +1,7 @@
+---
+// Renders a botanical plant (see lib/botanical.mjs and lib/plant-svg.mjs). Decorative and aria-hidden.
+import { plantHtml } from '../../lib/plant-svg.mjs';
+interface Props { data: any; class?: string; labels?: boolean }
+const { data, class: cls = '', labels = true } = Astro.props;
+---
+<Fragment set:html={plantHtml(data, { cls, labels })} />

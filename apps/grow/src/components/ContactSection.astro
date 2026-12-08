@@ -1,0 +1,22 @@
+---
+// The simple general enquiry: one form with a route chooser, plus direct details. Simulated routing only.
+import EnquiryForm from './EnquiryForm.tsx';
+import ContactLink from './ContactLink.astro';
+import { ROUTE_OPTIONS, NUDGES, ROUTING_TABLE } from '../data/enquiry.mjs';
+interface Props { headingLevel?: 'h1' | 'h2' }
+const { headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+const table = ROUTING_TABLE;
+---
+<div class="contact-grid" id="enquire">
+  <div class="section-head">
+    <Heading>Get in touch</Heading>
+    <p>Choose what your enquiry is about and we'll point it to the right team. General questions go to our office administration team, and recruitment and training questions go to HR.</p>
+    <p>Looking for childcare for your own family? The two businesses have their own websites, and you can choose them below too.</p>
+    <div class="direct">
+      <p class="small" data-contact-fallback>Email: <ContactLink path="grow.email" kind="mail" /></p>
+      <p class="small">Phone: <ContactLink path="grow.phone" kind="tel" /></p>
+    </div>
+  </div>
+  <EnquiryForm client:visible table={table} routeOptions={ROUTE_OPTIONS} nudges={NUDGES} />
+</div>

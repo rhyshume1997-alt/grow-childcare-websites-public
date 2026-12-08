@@ -1,0 +1,16 @@
+---
+// Grow's own <Fact>: the shared component's behaviour (value from the register, visible flag when not verified, production
+// guard through resolveForRender), but the hover note is client-safe wording, and a hidden value shows "To be supplied"
+// instead of the register's internal path. Styling targets .fact, .fact-flag and [data-fact-status].
+import { resolveForRender, displayValue } from '@grow/facts';
+import { clientSourceLabel } from '../../lib/client-labels.mjs';
+interface Props { path: string; index?: number; placeholder?: string; as?: 'span' | 'div' }
+const { path, index, placeholder, as: Tag = 'span' } = Astro.props;
+const f = resolveForRender(path);
+const labels: Record<string, string> = {
+  unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
+  held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
+};
+const display = displayValue(f, index, placeholder ?? 'To be supplied');
+---
+<Tag class="fact" data-fact={index === undefined ? f.path : `${f.path}[${index}]`} data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> ({labels[f.status]})</span>}</Tag>
