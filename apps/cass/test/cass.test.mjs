@@ -362,8 +362,12 @@ test('design system: every page of every version links the shared system sheet l
 test('design system: the button, box and marker rules live in one file and the per-site sheets no longer define them', () => {
   const system = read(path.join(app, 'src/styles/system.css'));
   assert.match(system, /min-height: 3rem/, 'buttons are at least 48px');
-  assert.match(system, /translateY\(2px\)/, 'the pressed state moves down 2px');
-  assert.match(system, /--press-ms: 100ms/, 'the press takes 100ms');
+  assert.match(system, /\.btn:active[^}]*transform: scale\(0\.97\)/, 'the pressed state is a 0.97 scale');
+  assert.doesNotMatch(system, /\.btn:active[^}]*translateY/, 'no shadow dip stacked on the scale');
+  assert.match(system, /--press-ms: 160ms/, 'the press takes 160ms');
+  assert.match(system, /--press-ease: cubic-bezier\(0\.23, 1, 0\.32, 1\)/, 'the strong ease-out curve');
+  assert.match(system, /@media \(hover: hover\) and \(pointer: fine\) \{ \.btn:hover/, 'hover only where a real pointer can hover');
+  assert.doesNotMatch(system, /transition: all/, 'never transition: all');
   assert.match(system, /prefers-reduced-motion: reduce/, 'reduced motion is respected');
   for (const f of ['site.css', 'simple.css']) {
     const css = read(path.join(app, 'src/styles', f));

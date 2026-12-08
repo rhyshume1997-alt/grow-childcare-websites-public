@@ -145,12 +145,12 @@ async function press(page, locator) {
   await page.mouse.up();
   return { rest, down };
 }
-const ty = (t) => (t === 'none' ? 0 : Number(t.match(/matrix\(([^)]+)\)/)[1].split(',')[5]));
+const sx = (t) => (t === 'none' ? 1 : Number(t.match(/matrix\(([^)]+)\)/)[1].split(',')[0]));
 const shadowY = (s) => (s === 'none' ? 0 : Number((s.match(/(-?[\d.]+)px\s+(-?[\d.]+)px/) || [0, 0, 0])[2]));
 
 for (const v of VERSIONS) {
   test.describe(`${v}: press feedback`, () => {
-    test('a button moves down about 2px, its shadow gets shorter and its fill darker, in about 100ms, with a keyboard focus ring', async ({ page }, info) => {
+    test('a button shrinks to 0.97 and its fill gets darker, in 160ms on the strong ease-out curve, listing only what it animates, with a keyboard focus ring', async ({ page }, info) => {
       onlyTwoWidths(info);
       await page.addInitScript(noNavigate);
       await page.goto(at(v));
@@ -159,11 +159,13 @@ for (const v of VERSIONS) {
       await btn.scrollIntoViewIfNeeded();
       await page.mouse.move(2, 2);
       const idle = await btn.evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, dur: getComputedStyle(e).transitionDuration, props: getComputedStyle(e).transitionProperty }));
-      expect(idle.dur.split(',').every((d) => parseFloat(d) >= 0.08 && parseFloat(d) <= 0.12), idle.dur).toBe(true);
+      expect(idle.dur.split(',').every((d) => Math.abs(parseFloat(d) - 0.16) < 0.005), idle.dur).toBe(true);
+      expect(idle.props, 'never transition: all').not.toMatch(/\ball\b/);
+      expect(idle.props).toMatch(/transform/);
       const { rest, down } = await press(page, btn);
-      expect(ty(down.transform) - ty(rest.transform), 'pressed moves down').toBeGreaterThanOrEqual(1.5);
-      expect(ty(down.transform) - ty(rest.transform)).toBeLessThanOrEqual(3.5);
-      expect(shadowY(down.shadow), 'shorter shadow').toBeLessThan(shadowY(rest.shadow) + 0.01);
+      expect(sx(down.transform), 'pressed scales to 0.97').toBeCloseTo(0.97, 2);
+      expect(sx(rest.transform)).toBe(1);
+      expect(down.shadow, 'the shadow does not also dip').toBe(rest.shadow);
       expect(down.bg, 'slightly darker fill').not.toBe(idle.bg);
       // hover is clear on its own
       await page.mouse.move(2, 2);
@@ -190,8 +192,8 @@ for (const v of VERSIONS) {
       const btn = page.locator('details.svc[open] .btn--secondary').first();
       await btn.scrollIntoViewIfNeeded();
       const { rest, down } = await press(page, btn);
-      expect(ty(down.transform) - ty(rest.transform)).toBeGreaterThanOrEqual(1.5);
-      expect(shadowY(down.shadow)).toBeLessThan(shadowY(rest.shadow) + 0.01);
+      expect(sx(down.transform)).toBeCloseTo(0.97, 2);
+      expect(down.shadow).toBe(rest.shadow);
     });
 
     test('reduced motion: the colour still changes, nothing moves and nothing is timed', async ({ browser }, info) => {
@@ -205,7 +207,7 @@ for (const v of VERSIONS) {
       await btn.scrollIntoViewIfNeeded();
       const idle = await btn.evaluate((e) => getComputedStyle(e).backgroundColor);
       const { rest, down } = await press(page, btn);
-      expect(ty(down.transform)).toBe(ty(rest.transform));
+      expect(sx(down.transform)).toBe(sx(rest.transform));
       expect(down.bg).not.toBe(idle);
       expect(await btn.evaluate((e) => getComputedStyle(e).transitionDuration)).toMatch(/^0s/);
       await ctx.close();

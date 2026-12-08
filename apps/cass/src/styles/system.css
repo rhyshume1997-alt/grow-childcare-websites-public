@@ -14,7 +14,8 @@
   --pad: 1.25rem;         /* one box padding */
   --bw: 1px;              /* one box border */
   --sp-1: 0.5rem; --sp-2: 1rem; --sp-3: 1.5rem; --sp-4: 2rem; --sp-5: 3rem; /* one spacing scale */
-  --press-ms: 100ms;
+  --press-ms: 160ms;
+  --press-ease: cubic-bezier(0.23, 1, 0.32, 1);
   /* markers: the same three status colours on every site */
   --mk-unverified-bg: #fff3d6; --mk-unverified-ink: #6a4300; --mk-unverified-line: #d9b45a;
   --mk-missing-bg: #e8eef6;    --mk-missing-ink: #26466b;    --mk-missing-line: #9db3cf;
@@ -159,17 +160,17 @@ details.svc[open] > summary { border-bottom: var(--bw) solid var(--card-line); }
 .s-toggle { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--accent); border-radius: var(--r); background: transparent; color: var(--accent); font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 40%, transparent); }
 summary { -webkit-tap-highlight-color: transparent; }
 
-/* Press feedback: one rule for every button and button-like control, on all three sites */
-.btn, .s-toggle, .vbar a, .vbar button { box-shadow: 0 3px 0 var(--sh, transparent); transform: translateY(0); transition: transform var(--press-ms) ease, box-shadow var(--press-ms) ease, background-color var(--press-ms) ease, color var(--press-ms) ease, border-color var(--press-ms) ease; }
-.btn:hover, summary:hover .s-toggle { background: var(--bg-hover); transform: translateY(-1px); box-shadow: 0 4px 0 var(--sh, transparent); }
-.btn:active, summary:active .s-toggle { background: var(--bg-press); transform: translateY(2px); box-shadow: 0 1px 0 var(--sh, transparent); }
-.vbar a:active, .vbar button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.6); }
+/* Press feedback: one rule for every button and button-like control, on all three sites.
+   The press is a small scale (0.97) over 160ms on the strong ease-out curve; only the properties that change are listed; hover shows only where a real pointer can hover; reduced motion drops the movement and keeps the colour change. */
+.btn, .s-toggle, .vbar a, .vbar button { box-shadow: 0 3px 0 var(--sh, transparent); transition: transform var(--press-ms) var(--press-ease), background-color var(--press-ms) var(--press-ease), color var(--press-ms) var(--press-ease), border-color var(--press-ms) var(--press-ease); }
+@media (hover: hover) and (pointer: fine) { .btn:hover, summary:hover .s-toggle { background: var(--bg-hover); } }
+.btn:active, summary:active .s-toggle { background: var(--bg-press); transform: scale(0.97); }
+.vbar a:active, .vbar button:active { transform: scale(0.97); }
 .btn:focus-visible, summary:focus-visible, .vbar a:focus-visible, .vbar button:focus-visible { outline: 3px solid var(--focus, #263f35); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .s-toggle, .vbar a, .vbar button { transition: none; }
-  .btn:hover, .btn:active, summary:hover .s-toggle, summary:active .s-toggle, .vbar a:active, .vbar button:active { transform: none; }
+  .btn:active, summary:active .s-toggle, .vbar a:active, .vbar button:active { transform: none; }
 }
-@media (hover: none) { .btn:hover, summary:hover .s-toggle { transform: none; box-shadow: 0 3px 0 var(--sh, transparent); } }
 
 /* 8. Plain keeps its classic look at the top of the page too: a light grey band with dark text, not a coloured one. */
 body.s-plain .home-intro { background: var(--card-tint); color: #111; }
