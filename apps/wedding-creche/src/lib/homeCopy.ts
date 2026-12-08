@@ -11,6 +11,7 @@
 import raw from '../copy/home.md?raw';
 import { siteEnv } from '@grow/config';
 import { priceList } from '../data/menu';
+import { reviewMarkers } from './markers';
 
 type Env = Record<string, string | undefined>;
 // em: a word Rhys wants in italics, written *like this* in home.md (8 Dec: "Every wedding is a *little* bit different").
@@ -73,11 +74,33 @@ export function homeSections(env: Env = process.env): Section[] {
     throw new Error('Production build blocked: the home page copy still has a note to Lesley in [square brackets] (src/copy/home.md).');
   }
   const sections: Section[] = [];
-  for (const b of blocks) {
+  for (const b of reviewMarkers(env) ? blocks : asIs(blocks)) {
     if (b.kind === 'h1' || b.kind === 'h2') sections.push({ heading: b, blocks: [] });
     else (sections.at(-1) ?? sections[sections.push({ heading: null, blocks: [] }) - 1]).blocks.push(b);
   }
   return sections;
+}
+
+// As is (8 Dec, src/lib/markers.ts): with the review markers off, nothing "to follow" is shown. A price or the email that isn't set
+// is left out, with the " | " before it; a line that was only that slot goes; notes to Lesley aren't shown. His words are unchanged.
+const unset = (p: Part) => !('text' in p) && !p.value;
+function dropUnset(parts: Part[]): Part[] {
+  const out: Part[] = [];
+  for (const p of parts) {
+    if (!unset(p)) { out.push(p); continue; }
+    const prev = out.at(-1);
+    if (prev && 'text' in prev) { const t = prev.text.replace(/\s*\|\s*$/, ''); if (t) out[out.length - 1] = { ...prev, text: t }; else out.pop(); }
+  }
+  return out;
+}
+const isBlank = (parts: Part[]) => parts.every((p) => unset(p) || ('text' in p && !p.text.trim()));
+export function asIs(blocks: Block[]): Block[] {
+  return blocks.flatMap((b): Block[] => {
+    if (b.kind === 'note') return [];
+    if (b.kind === 'button') return [b];
+    if (isBlank(b.parts)) return [];
+    return [{ ...b, parts: dropUnset(b.parts) } as Block];
+  });
 }
 
 /** Rhys's sections by number: 0 is the opening (the h1 and what follows), 1 to 8 are his "## " sections, in his order. */

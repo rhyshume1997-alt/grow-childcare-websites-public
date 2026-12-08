@@ -3,8 +3,9 @@
 // flagged exactly like <Fact>. Missing facts show the placeholder, never a value.
 import { pendingFact, FLAG_LABELS } from '../lib/pendingFacts';
 import { typographic } from '../lib/typography';
+import { MARKERS } from '../lib/markers';
 interface Props { path: string; placeholder?: string }
 const { path, placeholder = 'to be confirmed' } = Astro.props;
 const f = pendingFact(path);
 ---
-<span class="fact" data-fact data-fact-status={f.status} data-pending-fact>{typographic(f.value ?? placeholder)}<span class="fact-flag" title={f.source}> ({FLAG_LABELS[f.status]})</span></span>
+<span class="fact" data-fact data-fact-status={f.status} data-pending-fact>{typographic(f.value ?? placeholder)}{MARKERS && <span class="fact-flag" title={f.source}> ({FLAG_LABELS[f.status]})</span>}</span>

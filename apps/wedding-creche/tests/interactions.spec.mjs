@@ -1,6 +1,7 @@
 // Interactions specific to Wedding Crèche Scotland. The shared suite (packages/testing/e2e) covers axe, overflow,
 // skip link, reduced motion, JS off, noindex and the basic simulated enquiry at all five viewports.
 import { test, expect } from '@playwright/test';
+import { MARKERS as REVIEW_MARKERS, markersOnly } from './markers.mjs';
 
 const events = async (page) => page.evaluate(() => window.__events ?? []);
 async function listen(page) {
@@ -164,6 +165,7 @@ test('without JavaScript all five moments and all six keepsakes are readable', a
 });
 
 test('every unconfirmed fact shows its status flag, and missing facts never show a value', async ({ page }) => {
+  markersOnly();
   for (const path of ['/designed', '/designed/our-childcare', '/designed/enquire']) {
     await page.goto(path);
     const facts = await page.locator('[data-fact]').evaluateAll((els) => els.map((e) => ({ s: e.dataset.factStatus, flag: !!e.querySelector('.fact-flag'), text: e.textContent })));
@@ -246,6 +248,7 @@ test('the form never asks for medical, support or safeguarding details, or child
 });
 
 test('clean review view hides the status flags but keeps them, and the register markers, in the page', async ({ page }, info) => {
+  markersOnly();
   test.skip(info.project.name !== 'desktop');
   await page.goto('/designed?view=clean');
   await expect(page.locator('html')).toHaveAttribute('data-view', 'clean');
@@ -452,6 +455,7 @@ test('success card: with no date it says the date is to be decided, and a guest 
 });
 
 test('the clean-view notice only shows in clean view', async ({ page }, info) => {
+  markersOnly();
   test.skip(info.project.name !== 'desktop');
   await page.goto('/designed');
   await expect(page.locator('html')).toHaveAttribute('data-view', 'annotated');
@@ -626,7 +630,8 @@ test('our childcare: crèche and babysitting are separate, client facts are flag
   for (const value of ['up to 32 children', '3 months to 12 years', 'CS2026000473']) {
     const f = compare.locator('[data-fact]', { hasText: value }).first();
     await expect(f).toHaveAttribute('data-fact-status', 'unverified');
-    await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
+    if (REVIEW_MARKERS) await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
+    else await expect(f.locator('.fact-flag')).toHaveCount(0);
   }
   await expect(compare).toContainText('CS2026000473');
   const menu = page.locator('.menu-card');
@@ -710,6 +715,7 @@ test.describe('nothing internal reaches the client', () => {
   });
 
   test('every hover note on a flagged fact is client wording', async ({ page }) => {
+    markersOnly();
     const pending = Object.values(PENDING).map((f) => f.source);
     const seen = new Set();
     for (const url of ['/', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`])]) {

@@ -1,6 +1,7 @@
 // The review versions on one site. Since 8 Dec there's one design (Mix with Designed's seating board): the site address opens it, and
 // nothing a visitor sees links to Plain or Designed, which are still built, unlinked and not indexable.
 import { test, expect } from '@playwright/test';
+import { MARKERS as REVIEW_MARKERS, markersOnly } from './markers.mjs';
 import { showVersionSwitcher, versionMeta, at, VERSIONS, ONE_DESIGN, SHOW_VERSION_LINKS } from '../src/lib/versions.ts';
 
 const SIMPLE = ['plain', 'mix'];
@@ -95,7 +96,7 @@ for (const v of SIMPLE) {
       for (const p of PAGES) {
         await page.goto(at(v, p));
         const facts = await page.locator('[data-fact]').evaluateAll((els) => els.map((e) => ({ flag: !!e.querySelector('.fact-flag'), text: e.textContent })));
-        for (const f of facts) expect(f.flag, `${p} ${f.text}`).toBe(true);
+        for (const f of facts) expect(f.flag, `${p} ${f.text}`).toBe(REVIEW_MARKERS); // as is (8 Dec): no flags unless the review markers are on
         await expect(page.locator('body')).not.toContainText('£');
         expect(await page.locator('main img, main picture, main video').count(), 'placeholders only, no photographs').toBe(0);
       }

@@ -9,6 +9,8 @@ import PrototypeBar from '../components/PrototypeBar.astro';
 import ReviewViewScript from '../components/ReviewViewScript.astro';
 import VersionBar from '../components/VersionBar.astro';
 import PressFeedback from '../components/PressFeedback.astro';
+import { MARKERS } from '../lib/markers';
+import { resolveForRender } from '@grow/facts';
 import { familyLinks } from '../lib/family';
 import { at, VERSIONS, ONE_DESIGN, SHOW_VERSION_LINKS, type Version } from '../lib/versions';
 import { SITE_KEY } from '../site.mjs';
@@ -30,9 +32,12 @@ const home = version ? at(version, '/') : '/';
 const childcare = version ? at(version, '/our-childcare') : null;
 const enquire = version ? at(version, '/enquire') : null;
 const current = (href: string | null) => (href && path === href ? 'page' : undefined);
+// As is (8 Dec): without WCS_REVIEW_MARKERS=1 the page is the Clean view for everyone (src/lib/markers.ts).
+const company = resolveForRender('client.legal_entity');
+const showCompany = MARKERS || company.showValue;
 ---
 <!doctype html>
-<html lang="en-GB" data-theme={theme}>
+<html lang="en-GB" data-theme={theme} data-view={MARKERS ? undefined : 'clean'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -45,7 +50,7 @@ const current = (href: string | null) => (href && path === href ? 'page' : undef
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <VersionBar current={version} path={pagePath} />
-    <PrototypeBar />
+    {MARKERS && <PrototypeBar />}
 
     <header class="s-header">
       <div class="s-wrap s-header-inner">
@@ -102,8 +107,8 @@ const current = (href: string | null) => (href && path === href ? 'page' : undef
         </div>
       </div>
       <div class="s-wrap s-footer-small">
-        <span>Company details: <Fact path="client.legal_entity" placeholder="to be supplied" /></span>
-        <span>Private prototype. Not for publication.</span>
+        {showCompany && <span>Company details: <Fact path="client.legal_entity" placeholder="to be supplied" /></span>}
+        {MARKERS && <span>Private prototype. Not for publication.</span>}
       </div>
     </footer>
 
@@ -111,7 +116,7 @@ const current = (href: string | null) => (href && path === href ? 'page' : undef
       import { track } from '@grow/analytics';
       document.querySelectorAll('a[data-cross-site]').forEach((a) => a.addEventListener('click', () => track('sister_link_clicked', { to: a.getAttribute('data-cross-site') ?? '' })));
     </script>
-    <ReviewViewScript />
+    {MARKERS && <ReviewViewScript />}
     <PressFeedback />
   </body>
 </html>

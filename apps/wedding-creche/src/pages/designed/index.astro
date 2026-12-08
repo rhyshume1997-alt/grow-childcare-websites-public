@@ -1,4 +1,5 @@
 ---
+import { MARKERS } from '../../lib/markers';
 // Home. Owned by the Wedding Crèche builder. One h1.
 // The words are Rhys's (2 Dec 2026), word for word, from src/copy/home.md, in the existing design: his headings are the section
 // headings and his button label is the button label. Sections with no text in his copy are unchanged (see docs/HOME-COPY.md).
@@ -150,7 +151,7 @@ const site = getSite(SITE_KEY);
             <small><Fact path="wedding_creche.team_photo" placeholder="One team photograph to come, once it’s approved" /></small>
           </div>
           <p class="guestbook-title" id="guestbook-title">A welcome from Lesley</p>
-          <p class="guestbook-entry" data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
+          <p class="guestbook-entry" data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here {MARKERS && <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span>}</p>
           <p class="guestbook-sign" aria-hidden="true">Lesley</p>
           <figcaption class="visually-hidden">A guestbook page with a welcome from Lesley. Her photograph and wording are still to come.</figcaption>
         </figure>
@@ -205,6 +206,7 @@ const site = getSite(SITE_KEY);
     </div>
   </section>
 
+  {booking.blocks.length > 0 && (
   <section class="section" aria-labelledby="booking-title">
     <div class="wrap">
       <div class="prose">
@@ -213,6 +215,7 @@ const site = getSite(SITE_KEY);
       </div>
     </div>
   </section>
+  )}
 
   <script>
     import { track } from '@grow/analytics';

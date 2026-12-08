@@ -1,6 +1,7 @@
 // Lesley's email of 30 Nov 2026, point by point, on all three versions (Plain, Designed and Mix).
 // Each test names the point it covers. Nothing here sends anything: every enquiry is simulated.
 import { test, expect } from '@playwright/test';
+import { MARKERS as REVIEW_MARKERS, markersOnly } from './markers.mjs';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { priceList, priceLabel, PRICE_PLACEHOLDER, STARTER as MENU_STARTER, OPTIONS as MENU_OPTIONS } from '../src/data/menu.ts';
@@ -72,7 +73,8 @@ test.describe('Forms validate on every version', () => {
       desktopOnly(info);
       await page.goto(at(v, '/enquire'));
       const form = page.locator('form[data-simulated-enquiry]');
-      await expect(form).toHaveAttribute('data-hydrated', 'true');
+      // client:idle can wait a while when the whole suite runs at once (AUDIT-2026-12): allow longer for the first page of a run
+      await expect(form).toHaveAttribute('data-hydrated', 'true', { timeout: 15000 });
       await form.getByRole('button', { name: /send your enquiry/i }).click();
       await expect(form.locator('.error-summary')).toBeVisible();
       await expect(form.locator('[data-error-for="email"]')).toBeVisible();
@@ -104,7 +106,8 @@ test.describe('3 and 4. Registration, the crèche, and babysitting as a separate
       for (const value of ['CS2026000473', 'up to 32 children', '3 months to 12 years']) {
         const f = compare.locator('[data-fact]', { hasText: value }).first();
         await expect(f).toHaveAttribute('data-fact-status', 'unverified');
-        await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
+        if (REVIEW_MARKERS) await expect(f.locator('.fact-flag')).toHaveText(/Unverified/);
+        else await expect(f.locator('.fact-flag')).toHaveCount(0);
       }
       await expect(compare).toContainText('To be verified against the Care Inspectorate register before publishing.');
       await expect(compare).toContainText('in a crèche setting');
@@ -183,7 +186,8 @@ test.describe('Service menu, rebuilt from the 2026 events price list (review, 1 
       await expect(menu.locator('[data-fact]', { hasText: 'a complimentary consultation meeting of up to two hours' })).toHaveAttribute('data-fact-status', 'unverified');
       await expect(menu.locator('[data-fact]', { hasText: 'set up and clear up time at each event' })).toHaveAttribute('data-fact-status', 'unverified');
       await expect(menu).toContainText('Every arrangement is tailored to your event');
-      await expect(menu).toContainText(PRICE_PLACEHOLDER);
+      if (REVIEW_MARKERS) await expect(menu).toContainText(PRICE_PLACEHOLDER);
+      else { await expect(menu).not.toContainText(PRICE_PLACEHOLDER); await expect(menu.locator('.s-price, .menu-price')).toHaveCount(0); } // as is: unpublished prices are left out
       await expect(page.locator('#collections')).toHaveCount(0);
       const body = page.locator('body');
       await expect(body).not.toContainText('£');
@@ -295,7 +299,8 @@ test.describe('Open questions for Lesley, and the single-team approach (2 Dec)',
         expect(await facts.count(), q).toBeGreaterThan(0);
         for (const f of await facts.all()) {
           await expect(f).toHaveAttribute('data-fact-status', 'missing');
-          await expect(f.locator('.fact-flag')).toHaveText(/Missing, to be supplied/);
+          if (REVIEW_MARKERS) await expect(f.locator('.fact-flag')).toHaveText(/Missing, to be supplied/);
+          else await expect(f.locator('.fact-flag')).toHaveCount(0);
         }
       }
       await expect(page.locator('body')).not.toContainText(/\bpet\b/i);
@@ -306,7 +311,8 @@ test.describe('Open questions for Lesley, and the single-team approach (2 Dec)',
       await page.goto(at(v, '/'));
       const team = page.locator('section', { has: page.locator('#team-title') });
       await expect(team.locator('#team-title')).toHaveText('Meet the people looking after your little guests'); // Rhys's heading, 2 Dec
-      await expect(team).toContainText('One team photograph to come');
+      if (REVIEW_MARKERS || v !== 'mix') await expect(team).toContainText('One team photograph to come');
+      else { await expect(team).not.toContainText(/photograph to come|will go here/); await expect(team.locator('.s-photo[data-photo-placeholder] .s-photo-frame')).toHaveText(''); } // as is: a plain box
       await expect(team).not.toContainText(/biography|names and roles/i);
       expect(await team.locator('img, picture').count()).toBe(0);
     });

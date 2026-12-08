@@ -5,7 +5,11 @@ import Fact from '../components/Fact.astro';
 import Rich from '../components/Rich.astro';
 import Thistle from '../components/Thistle.astro';
 import { at, type Version } from '../lib/versions';
-import { STARTER, OPTIONS, priceLabel } from '../data/menu';
+import { STARTER, OPTIONS, priceLabel, PRICE_PLACEHOLDER } from '../data/menu';
+import { MARKERS } from '../lib/markers';
+// As is (8 Dec): an unpublished price is left out, not marked “to follow”, unless the review markers are on (src/lib/markers.ts).
+const shownPrice = (i: { id: string }) => { const l = priceLabel(i); return l === PRICE_PLACEHOLDER && !MARKERS ? null : l; };
+
 import { MENU_INTRO, MENU_CAPACITY, MENU_CAPACITY_VERIFY, MENU_INCLUDED, MENU_FOOT, PROVIDE_INTRO, PROVIDE, STEPS, COMPARE_INTRO, CRECHE, BABYSITTING, WHERE, COSTS_INTRO, COSTS_VERIFY, COSTS, FAQ_ALL } from '../content/site';
 interface Props { version: Extract<Version, 'plain' | 'mix'>; lede: string }
 const { version, lede } = Astro.props;
@@ -38,11 +42,11 @@ const contents = [
       <h2 class="s-h2" id="menu-title">{mix ? 'Childcare, tailored to the day' : 'The menu: services and options'}</h2>
       <p class="s-intro">{MENU_INTRO}</p>
       <h3>To start</h3>
-      <p class="s-menu-item"><strong>{STARTER.name}</strong><br /><span class="s-muted">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span><br />{STARTER.description} <span class="s-price">{priceLabel(STARTER)}</span></p>
+      <p class="s-menu-item"><strong>{STARTER.name}</strong>{MARKERS && <><br /><span class="s-muted">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span></>}<br />{STARTER.description}{shownPrice(STARTER) && <> <span class="s-price">{shownPrice(STARTER)}</span></>}</p>
       <p class="s-muted" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={MENU_CAPACITY} version={version} /></p>
       <h3>Add to suit your event</h3>
       <ul class="s-list">
-        {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}<span class="s-price"> {priceLabel(o)}</span></li>)}
+        {OPTIONS.map((o) => <li><strong>{o.name}.</strong> {o.description}{shownPrice(o) && <span class="s-price"> {shownPrice(o)}</span>}</li>)}
       </ul>
       <h3>Included</h3>
       <ul class="s-list">{MENU_INCLUDED.map((r) => <li><Rich parts={r} version={version} /></li>)}</ul>

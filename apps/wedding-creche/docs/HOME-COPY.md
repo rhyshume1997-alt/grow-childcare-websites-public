@@ -148,3 +148,33 @@ The site address now opens one design: Mix's layout, with Designed's interactive
   - Choosing a date puts it in the form's date field, brings the form into view and moves to the next question (the venue). It's sent by the existing enquiry handler, unchanged.
   - After sending, the card says "We’ll be in touch to confirm your date."
 - **"Registration number CS2026000473"** once in the footer of every page, as plain text with no link.
+
+## As is (Rhys, 8 December): one private switch for the review markers
+Lesley sees the site as a visitor would. Every build is the Clean view for everyone unless the private build setting `WCS_REVIEW_MARKERS=1` is set (`src/lib/markers.ts`). With it off (the default):
+- **No prototype bar or review-view switch**, and no "Private prototype. Not for publication." line in the footer. A `?view=` link changes nothing.
+- **No fact flags or pills.** The facts are still in the register and in the page's `data-fact` attributes, so the production guard still applies.
+- **No "to follow" text:**
+  - **Prices:** where a price isn't published, the price is left out, not reworded.
+    - Package headings read "Starter package", "Teepee hire" and "Party bags", without the " | " and the marker.
+    - The two practitioner rate lines, which held only a price, aren't shown.
+    - On Our childcare, the menu's price lines aren't shown, and neither is the "Proposed name" note.
+    - Once `WCS_PRICES_PUBLISHED` and `WCS_PRICE_LIST` are set, the prices show as before.
+  - **Email:** the "Email:" line isn't shown until `WCS_CONTACT_EMAIL` is set.
+  - **Note to Lesley:** the note isn't shown. Rhys's "Booking your date" section held only that note, so the section isn't shown; "Book your date below and we will be in touch" follows it on the page.
+  - **Company details:** the footer's "Company details" line isn't shown until they're supplied.
+- **Placeholder photographs** are plain neutral boxes, with nothing drawn or written in them:
+  - the Polaroid by "So, what do we get up to?";
+  - the team photograph, with Lesley's welcome placeholder.
+- **Still noindex:** `robots.txt`, the robots meta tag and the `X-Robots-Tag` header.
+
+With `WCS_REVIEW_MARKERS=1`, everything above comes back exactly as before: the bar, the Annotated/Clean/Notes switch, the flags, the "to follow" markers and the drawn Polaroid.
+
+**Still showing, because they're the text of a missing fact rather than a marker:**
+- "to be confirmed" and "to be supplied" in some answers and moment cards, such as "Experience: To be supplied" and "Deposit: to be confirmed";
+- "To be verified against the Care Inspectorate register before publishing.";
+- "a proposed relationship, still to be confirmed".
+
+**Tests:** the suite reads which build it's given (`tests/markers.mjs`).
+- `tests/as-is.spec.mjs` checks the default build.
+- The marker tests run when the build has `WCS_REVIEW_MARKERS=1`.
+- Run the suite on both builds.

@@ -6,6 +6,7 @@
 import { resolveForRender, displayValue } from '@grow/facts';
 import { clientSourceLabel } from '../lib/client-labels.mjs';
 import { typographic } from '../lib/typography';
+import { MARKERS } from '../lib/markers';
 interface Props { path: string; index?: number; placeholder?: string; as?: 'span' | 'div' }
 const { path, index, placeholder, as: Tag = 'span' } = Astro.props;
 const f = resolveForRender(path);
@@ -15,4 +16,4 @@ const labels: Record<string, string> = {
 };
 const display = typographic(displayValue(f, index, placeholder ?? 'to be supplied'));
 ---
-<Tag class="fact" data-fact data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> ({labels[f.status]})</span>}</Tag>
+<Tag class="fact" data-fact data-fact-status={f.status}>{display}{MARKERS && f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}> ({labels[f.status]})</span>}</Tag>

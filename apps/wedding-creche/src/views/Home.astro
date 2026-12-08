@@ -1,4 +1,5 @@
 ---
+import { MARKERS } from '../lib/markers';
 // Home for the Plain and Mix versions. The words are Rhys's (2 Dec 2026), word for word, from src/copy/home.md, in the existing
 // layout: his headings are the section headings and his button label is the closing button's label. Sections with no text in
 // his copy are unchanged (see docs/HOME-COPY.md).
@@ -134,7 +135,7 @@ const copyH2 = (parts: Parameters<typeof plain>[0]) => { const t = plain(parts);
       <div class="s-photo-frame"><span><Fact path="wedding_creche.team_photo" placeholder="One team photograph to come, once it’s approved" /></span></div>
       <figcaption>
         <p class="s-photo-title" id="welcome-title">A welcome from Lesley</p>
-        <p data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
+        <p data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here {MARKERS && <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span>}</p>
       </figcaption>
     </figure>
   </div>
@@ -165,12 +166,15 @@ const copyH2 = (parts: Parameters<typeof plain>[0]) => { const t = plain(parts);
   </div>
 </section>
 
+{/* As is (8 Dec): this section is only a note to Lesley so far, so it shows only with the review markers on */}
+{booking.blocks.length > 0 && (
 <section class="s-section" aria-labelledby="booking-title">
   <div class="s-wrap s-prose">
     <h2 class={copyH2(booking.heading)} id="booking-title" data-copy><CopyText parts={booking.heading} /></h2>
     <CopyBlocks blocks={booking.blocks} />
   </div>
 </section>
+)}
 
 <section class="s-section" id="enquire" aria-label="Enquiry form">
   <div class="s-wrap"><div class="s-form">

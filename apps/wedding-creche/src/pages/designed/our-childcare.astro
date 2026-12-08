@@ -7,7 +7,11 @@ import { familyLinks } from '../../lib/family';
 import PendingFact from '../../components/PendingFact.astro';
 import Rich from '../../components/Rich.astro';
 import { CRECHE, BABYSITTING, FAQ_ALL, PROVIDE, MENU_INTRO, MENU_CAPACITY, MENU_CAPACITY_VERIFY, MENU_INCLUDED, MENU_FOOT, COSTS } from '../../content/site';
-import { STARTER, OPTIONS, priceLabel } from '../../data/menu';
+import { STARTER, OPTIONS, priceLabel, PRICE_PLACEHOLDER } from '../../data/menu';
+import { MARKERS } from '../../lib/markers';
+// As is (8 Dec): an unpublished price is left out, not marked “to follow”, unless the review markers are on (src/lib/markers.ts).
+const shownPrice = (i: { id: string }) => { const l = priceLabel(i); return l === PRICE_PLACEHOLDER && !MARKERS ? null : l; };
+
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../../site.mjs';
@@ -40,10 +44,10 @@ const provider = { '@type': 'Organization', name: site.name };
         <h2 class="menu-title" id="lge-title">Childcare, tailored to the day</h2>
         <p class="menu-sub">{MENU_INTRO}</p>
         <dl class="menu-courses" data-verify="Please approve the services, options and descriptions. Prices stay hidden until you approve them.">
-          <div><dt>To start</dt><dd><span class="menu-dish">{STARTER.name}</span><span class="menu-desc">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span><span class="menu-desc">{STARTER.description}</span><span class="menu-price">{priceLabel(STARTER)}</span><span class="menu-desc" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={MENU_CAPACITY} version="designed" /></span></dd></div>
+          <div><dt>To start</dt><dd><span class="menu-dish">{STARTER.name}</span>{MARKERS && <span class="menu-desc">Proposed name: <Fact path="wedding_creche.signature_offer_name" />.</span>}<span class="menu-desc">{STARTER.description}</span>{shownPrice(STARTER) && <span class="menu-price">{shownPrice(STARTER)}</span>}<span class="menu-desc" data-verify={MENU_CAPACITY_VERIFY}><Rich parts={MENU_CAPACITY} version="designed" /></span></dd></div>
           <div><dt>Add to suit your event</dt><dd>
             <ul class="menu-options">
-              {OPTIONS.map((o) => <li><span class="menu-dish">{o.name}</span><span class="menu-desc">{o.description}</span><span class="menu-price">{priceLabel(o)}</span></li>)}
+              {OPTIONS.map((o) => <li><span class="menu-dish">{o.name}</span><span class="menu-desc">{o.description}</span>{shownPrice(o) && <span class="menu-price">{shownPrice(o)}</span>}</li>)}
             </ul>
           </dd></div>
           <div><dt>Included</dt><dd>

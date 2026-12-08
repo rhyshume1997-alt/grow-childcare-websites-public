@@ -9,11 +9,12 @@ import { clientSourceLabel } from './client-labels.mjs';
 import { typographic } from './typography';
 import { SITE_KEY } from '../site.mjs';
 import { STARTER, OPTIONS } from '../data/menu';
+import { MARKERS } from './markers';
 
 export function enquiryProps() {
   const table = withWeddingRoutes(loadRouting(SITE_KEY));
   const booking = resolveForRender('wedding_creche.booking_terms');
-  const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booking terms to be confirmed')), status: booking.status, flagged: booking.flagged, note: clientSourceLabel(booking) };
+  const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booking terms to be confirmed')), status: booking.status, flagged: MARKERS && booking.flagged, note: clientSourceLabel(booking) };
   const services: [string, string][] = [STARTER, ...OPTIONS].map((i) => [i.id, i.name]);
   const live = process.env.WEDDING_ENQUIRY_LIVE === '1';
   const ack = live && process.env.WEDDING_ENQUIRY_ACK === '1';

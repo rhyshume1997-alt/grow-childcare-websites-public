@@ -2,6 +2,7 @@
 // the script font, and press feedback with haptics. Every page of Plain, Designed and Mix, at the phone and desktop
 // sizes of the two projects in playwright.config.mjs (390 and 1440).
 import { test, expect } from '@playwright/test';
+import { MARKERS as REVIEW_MARKERS, markersOnly } from './markers.mjs';
 
 const PAGES = ['/', ...['plain', 'designed', 'mix'].flatMap((v) => [`/${v}`, `/${v}/our-childcare`, `/${v}/enquire`, `/${v}/privacy`])];
 // Controls that aren't buttons in the visual sense: the envelope picture, the table plan's tabs, the calendar's
@@ -48,8 +49,10 @@ test('one system on every page of every version: buttons, boxes, markers, tap ta
   }
   expect([...radii], 'one button radius on all three versions').toEqual(['6px']);
   expect([...weights], 'one button weight').toEqual(['600']);
-  expect([...flagStyles], 'one marker style on all three versions: a small pill, no dashed box').toHaveLength(1);
-  expect([...flagStyles][0]).toMatch(/^none\|999px\|/);
+  if (REVIEW_MARKERS) {
+    expect([...flagStyles], 'one marker style on all three versions: a small pill, no dashed box').toHaveLength(1);
+    expect([...flagStyles][0]).toMatch(/^none\|999px\|/);
+  } else expect([...flagStyles], 'as is (8 Dec): no markers at all').toHaveLength(0);
 });
 
 test('two button types only: primary is solid, secondary is outlined, and side by side they share a height', async ({ page }) => {
@@ -172,7 +175,8 @@ test.describe('W-03 (audit, 1 Dec): form controls work by pointer, by label and 
       const guest = form.getByLabel('I’m attending as a guest', { exact: true });
       await form.getByLabel('We’re getting married', { exact: true }).focus(); await page.keyboard.press('ArrowDown');
       await expect(guest).toBeChecked();
-      // The prototype-only control and the review-view options work from their labels too (nothing is sent)
+      // The prototype-only control and the review-view options work from their labels too (nothing is sent). As is: there are none.
+      if (!REVIEW_MARKERS) { await expect(page.locator('.proto-bar')).toHaveCount(0); return; }
       const proto = page.locator('[data-simulate-failure]');
       await page.locator('label.proto-control').click({ position: { x: 120, y: 20 } }); await expect(proto).toBeChecked();
       await page.locator('.proto-bar label', { hasText: 'Clean' }).click();

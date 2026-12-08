@@ -11,6 +11,8 @@ import PrototypeBar from '../components/PrototypeBar.astro';
 import ReviewViewScript from '../components/ReviewViewScript.astro';
 import VersionBar from '../components/VersionBar.astro';
 import PressFeedback from '../components/PressFeedback.astro';
+import { MARKERS } from '../lib/markers';
+import { resolveForRender } from '@grow/facts';
 import { at } from '../lib/versions';
 import '../styles/site.css';
 import '../styles/system.css';
@@ -22,11 +24,14 @@ const { title, description } = versionMeta('designed', Astro.props.title, Astro.
 const noindex = true;
 const links = familyLinks();
 const current = (href: string) => (path === href ? 'page' : undefined);
+// As is (8 Dec): without WCS_REVIEW_MARKERS=1 the page is the Clean view for everyone (src/lib/markers.ts).
+const company = resolveForRender('client.legal_entity');
+const showCompany = MARKERS || company.showValue;
 const pagePath = path.replace(/^\/designed/, '') || '/'; // the same page in the other versions
 const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), enquire = at('designed', '/enquire');
 ---
 <!doctype html>
-<html lang="en-GB" data-theme="designed">
+<html lang="en-GB" data-theme="designed" data-view={MARKERS ? undefined : 'clean'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,7 +46,7 @@ const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), 
     <a class="skip-link" href="#main">Skip to content</a>
     <VersionBar current="designed" path={pagePath} />
 
-    <PrototypeBar />
+    {MARKERS && <PrototypeBar />}
 
     <header class="site-header">
       <div class="wrap">
@@ -94,8 +99,8 @@ const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), 
           </div>
         </div>
         <div class="footer-small">
-          <span>Company details: <Fact path="client.legal_entity" placeholder="to be supplied" /></span>
-          <span>Private prototype. Not for publication.</span>
+          {showCompany && <span>Company details: <Fact path="client.legal_entity" placeholder="to be supplied" /></span>}
+          {MARKERS && <span>Private prototype. Not for publication.</span>}
         </div>
       </div>
     </footer>
@@ -107,7 +112,7 @@ const home = at('designed', '/'), childcare = at('designed', '/our-childcare'), 
       const stuck = () => header?.classList.toggle('is-stuck', window.scrollY > 8);
       stuck(); window.addEventListener('scroll', stuck, { passive: true });
     </script>
-    <ReviewViewScript />
+    {MARKERS && <ReviewViewScript />}
     <PressFeedback />
   </body>
 </html>

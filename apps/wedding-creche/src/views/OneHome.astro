@@ -19,7 +19,11 @@ import { STEPS_SHORT, FAQ_HOME, TRUST } from '../content/site';
 import { GLANCE_INVITE, ORDER_OF_SERVICE, COUPLES, CHAT_QUESTION } from '../content/one';
 import { copySection, plain } from '../lib/homeCopy';
 import { enquiryProps } from '../lib/enquiry';
+import { MARKERS } from '../lib/markers';
+import { resolveForRender } from '@grow/facts';
 const form = enquiryProps();
+// As is (8 Dec): with the review markers off, a photograph that isn't approved yet is a plain neutral box, with nothing written in it.
+const teamPhoto = resolveForRender('wedding_creche.team_photo');
 const version = 'mix' as const;
 const [hero, different, upTo, something, prices, chat, people, love, booking] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => copySection(n));
 const link = (p: string) => at(version, p);
@@ -89,6 +93,7 @@ const ICONS: Record<string, string> = {
       <h2 class={copyH2(upTo.heading)} id="up-to-title" data-copy><CopyText parts={upTo.heading} /></h2>
       <CopyBlocks blocks={upTo.blocks} />
     </div>
+    {MARKERS ? (
     <figure class="polaroid" data-photo-placeholder aria-label="A photograph of a wedding-day activity, to follow">
       <div class="polaroid-photo">
         <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
@@ -100,6 +105,9 @@ const ICONS: Record<string, string> = {
         <span class="to-confirm" data-photo-marker>Photo to follow</span>
       </div>
     </figure>
+    ) : (
+    <div class="polaroid" data-photo-placeholder aria-hidden="true"><div class="polaroid-photo"></div></div>
+    )}
   </div>
 </section>
 
@@ -159,6 +167,9 @@ const ICONS: Record<string, string> = {
         {TRUST.filter((t) => t.label === 'Experience').map((t) => <div><dt>{t.label}</dt><dd><Rich parts={t.value} version={version} /></dd></div>)}
       </dl>
     </div>
+    {!MARKERS && !teamPhoto.showValue ? (
+    <div class="s-photo" data-photo-placeholder aria-hidden="true"><div class="s-photo-frame"></div></div>
+    ) : (
     <figure class="s-photo" aria-labelledby="welcome-title">
       <div class="s-photo-frame"><span><Fact path="wedding_creche.team_photo" placeholder="One team photograph to come, once it’s approved" /></span></div>
       <figcaption>
@@ -166,6 +177,7 @@ const ICONS: Record<string, string> = {
         <p data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
       </figcaption>
     </figure>
+    )}
   </div>
 </section>
 
@@ -188,12 +200,15 @@ const ICONS: Record<string, string> = {
   </div>
 </section>
 
+{/* As is (8 Dec): this section is only a note to Lesley so far, so it shows only with the review markers on */}
+{booking.blocks.length > 0 && (
 <section class="s-section" aria-labelledby="booking-title">
   <div class="s-wrap s-prose">
     <h2 class={copyH2(booking.heading)} id="booking-title" data-copy><CopyText parts={booking.heading} /></h2>
     <CopyBlocks blocks={booking.blocks} />
   </div>
 </section>
+)}
 
 {/* The booking calendar (8 Dec): a date request only, with no availability shown. Choosing a date fills the form below. */}
 <section class="s-section s-band book" id="book-your-date" aria-labelledby="book-title" data-booking-section>

@@ -2,6 +2,7 @@
 // src/copy/home.md is on the page exactly as written and in his order (each carries data-copy), the private slots (prices,
 // email) show markers in this public build, the note to Lesley shows as a "to confirm" marker, and the enquiry form works.
 import { test, expect } from '@playwright/test';
+import { MARKERS as REVIEW_MARKERS, markersOnly } from './markers.mjs';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +13,8 @@ const LINES = SRC.split('\n').filter((l) => l.trim()).map(visible);
 const MARKERS = { price: 'Price to follow', email: 'Email address to follow' };
 const withMarkers = (l) => l.replace(/\{\{price:[a-z-]+\}\}/g, MARKERS.price).replace(/\{\{email\}\}/g, MARKERS.email);
 const NOTE = LINES.find((l) => /^\[.*\]$/.test(l));
+// As is (8 Dec): with the review markers off, the note to Lesley isn't shown, and an unset price or email is left out (with its " | ").
+const asIs = (l) => (l === NOTE || /^\{\{price:[a-z-]+\}\}$/.test(l) || /^Email: \{\{email\}\}$/.test(l) ? null : l.replace(/\s*\|\s*\{\{price:[a-z-]+\}\}/g, ''));
 
 test('the copy file holds no price figure and no email address (they are private settings)', () => {
   expect(SRC).not.toMatch(/£\s?\d|\d+\s?(pounds|per hour)/i);
@@ -24,7 +27,7 @@ for (const v of ['plain', 'designed', 'mix']) {
   test(`${v}: every line of Rhys’s copy is on the home page exactly as written, in his order`, async ({ page }) => {
     await page.goto(`/${v}`);
     const blocks = await page.locator('[data-copy]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
-    let expected = LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l)));
+    let expected = REVIEW_MARKERS ? LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l))) : LINES.map(asIs).filter((l) => l !== null && l !== 'Booking your date'); // as is: that section held only the note, so it isn't shown
     if (v === 'mix') {
       // The one design (8 Dec): "Let's have a chat about your plans" is a question in the FAQ now, so its heading isn't shown and
       // its paragraphs come after the team section, still word for word.
@@ -40,6 +43,7 @@ for (const v of ['plain', 'designed', 'mix']) {
   });
 
   test(`${v}: the note to Lesley and the private slots are visible markers, and they stay visible in the clean view`, async ({ page }) => {
+    markersOnly();
     await page.goto(`/${v}?view=clean`);
     await expect(page.locator('[data-to-confirm]')).toHaveCount(1);
     await expect(page.locator('[data-to-confirm] .to-confirm')).toBeVisible();
@@ -98,7 +102,8 @@ test('the one design: the invitation card, "a little bit different", the order o
   await expect(page.locator('section:has(#who-title) dt')).toHaveText(COUPLES.items.map((i) => i.title));
   await expect(page.locator('[data-faq-chat] h3')).toHaveText(CHAT_QUESTION);
   await expect(page.locator('#chat-title, h2:has-text("Let\'s have a chat about your plans")')).toHaveCount(0);
-  await expect(page.locator('[data-photo-placeholder] [data-photo-marker]')).toHaveText('Photo to follow');
+  if (REVIEW_MARKERS) await expect(page.locator('[data-photo-placeholder] [data-photo-marker]')).toHaveText('Photo to follow');
+  else { await expect(page.locator('[data-photo-marker]')).toHaveCount(0); await expect(page.locator('.polaroid[data-photo-placeholder]')).toHaveText(''); }
   expect(await page.locator('main img, main picture').count(), 'no photographs').toBe(0);
   for (const gone of ['Which parts of the day?', 'Part of the Grow family', 'Who we help', 'Whoever you are at the wedding']) await expect(page.locator('main h2', { hasText: gone })).toHaveCount(0);
 });
