@@ -4,11 +4,11 @@
    Rules: buttons are primary (solid) or secondary (outline), 48px tall, 4px corners, 2px border, bold, an arrow after the label.
    Boxes have a 1px border, 4px corners, 1.25rem padding (1rem on phones), no shadow, no inner or double border.
    Markers (Draft, To be verified, Proposed, Address unconfirmed, Unverified) are one small pill. Tap targets are at least 44px.
-   Press feedback: hover fill, a pressed state that moves down 2px with a shorter shadow and a darker fill (100ms ease),
+   Press feedback: hover fill (mouse only), a pressed state that scales to 0.97 with a darker fill (160ms, cubic-bezier(0.23, 1, 0.32, 1); only transform and colours are animated),
    a 3px keyboard focus ring. Reduced motion keeps the fill change and drops the movement. */
 :where(:root) {
   --ui-radius: 4px; --ui-pad: 1.25rem; --ui-gap: 1.5rem; --ui-box-line-w: 1px; --ui-ctrl-line-w: 2px;
-  --ui-btn-h: 3rem; --ui-lift: 3px; --ui-shadow-c: rgb(0 0 0 / 0.28); --ui-press: 100ms;
+  --ui-btn-h: 3rem; --ui-lift: 3px; --ui-shadow-c: rgb(0 0 0 / 0.28); --ui-press: 160ms; --ui-ease: cubic-bezier(0.23, 1, 0.32, 1); --ui-press-scale: 0.97;
   --ui-pill-bg: #fff3b0; --ui-pill-ink: #3d2c00; --ui-pill-line: #cfae2a;
   --ui-focus: #b35c00;
 }
@@ -23,7 +23,7 @@
   background: var(--_bg); color: var(--_ink); border: var(--ui-ctrl-line-w) solid var(--_line); border-radius: var(--ui-radius);
   font: var(--ui-btn-weight, 500) 1.0625rem/1.4 var(--ui-btn-font, inherit); letter-spacing: 0; text-decoration: none; text-align: center;
   cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
-  box-shadow: 0 var(--ui-lift) 0 var(--ui-shadow-c); transform: translateY(0);
+  box-shadow: 0 var(--ui-lift) 0 var(--ui-shadow-c); transform: scale(1);
 }
 .button::before, .btn::before, form.enquiry button::before { content: none; }
 .button::after, .btn::after, form.enquiry button::after { content: "\2192"; flex: none; font-weight: 400; line-height: 1; transform: translateY(-0.04em); }
@@ -40,14 +40,14 @@
   .btn--ghost:hover, .button--quiet:hover { color: var(--_ink); }
 }
 .button:active, .btn:active, form.enquiry button:active, .btn.is-pressed {
-  background: var(--_down); color: var(--_ink); border-color: var(--_line); transform: translateY(2px); box-shadow: 0 calc(var(--ui-lift) - 2px) 0 var(--ui-shadow-c);
+  background: var(--_down); color: var(--_ink); border-color: var(--_line); transform: scale(var(--ui-press-scale));
 }
 .btn--ghost:active, .button--quiet:active { box-shadow: none; }
 .button:focus-visible, .btn:focus-visible, form.enquiry button:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 3px; border-radius: var(--ui-radius); }
 .button[disabled], .btn[disabled], form.enquiry button[disabled], [aria-disabled="true"].button, [aria-disabled="true"].btn { cursor: not-allowed; opacity: 0.55; transform: none; box-shadow: none; pointer-events: none; }
 /* movement only where the visitor allows it; reduced motion keeps the fill change (instant) and drops the movement */
 @media (prefers-reduced-motion: no-preference) {
-  .button, .btn, form.enquiry button { transition: transform var(--ui-press) ease, box-shadow var(--ui-press) ease, background-color var(--ui-press) ease, border-color var(--ui-press) ease, color var(--ui-press) ease; }
+  .button, .btn, form.enquiry button { transition: transform var(--ui-press) var(--ui-ease), background-color var(--ui-press) var(--ui-ease), border-color var(--ui-press) var(--ui-ease), color var(--ui-press) var(--ui-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .button:active, .btn:active, form.enquiry button:active, .btn.is-pressed { transform: none; }

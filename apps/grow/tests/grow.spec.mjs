@@ -945,7 +945,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
       await expect(page.locator('svg.hp-svg, .spine, .hp, .hero-art')).toHaveCount(0);
       await expect(page.locator('svg.plant'), 'only the small leaf touch of Mix, on the home page').toHaveCount(v === 'mix' && slug === '/' ? 1 : 0);
       expect(await page.evaluate(() => document.getAnimations().length), `animations on ${slug}`).toBe(0);
-      const moving = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); const press = e.matches('a.button, a.btn, form.enquiry button') && parseFloat(c.transitionDuration) <= 0.1; return (c.animationName !== 'none') || (parseFloat(c.transitionDuration) > 0 && !press); }).length); // the only motion is the 100ms press feedback on buttons
+      const moving = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e); const press = e.matches('a.button, a.btn, form.enquiry button') && parseFloat(c.transitionDuration) <= 0.16; return (c.animationName !== 'none') || (parseFloat(c.transitionDuration) > 0 && !press); }).length); // the only motion is the 160ms press feedback on buttons
       expect(moving, `elements with an animation or transition on ${slug}`).toBe(0);
     }
   });
@@ -1173,16 +1173,16 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
     await sw.getByRole('button', { name: 'Notes' }).click(); await expect(page.locator('[data-notes-panel]')).toBeVisible(); expect(await page.locator('[data-notes-panel] li').count()).toBeGreaterThan(3); expect(await shown()).toBeGreaterThan(0);
     await sw.getByRole('button', { name: 'Annotated' }).click(); await expect(page.locator('[data-notes-panel]')).toBeHidden(); expect(await shown()).toBeGreaterThan(0);
   });
-  test('press feedback: a real pressed state (moves down 2px, shorter shadow, darker fill) in 100ms, a visible focus ring, the same on every button', async ({ page, v }) => {
+  test('press feedback: a real pressed state (scales to 0.97, darker fill) in 160ms on an ease-out curve, only transform and colours animated, a visible focus ring, the same on every button', async ({ page, v }) => {
     for (const s of ['', '/contact']) {
       await page.goto(s || '/');
       const btn = page.locator('a.button:visible, a.btn:visible, form.enquiry button:visible').first(); await btn.scrollIntoViewIfNeeded();
       const rest = await btn.evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, tr: c.transform, sh: c.boxShadow, dur: c.transitionDuration, prop: c.transitionProperty }; });
-      expect(parseFloat(rest.dur.split(',')[0])).toBeCloseTo(0.1, 2); expect(rest.prop).toContain('transform');
+      expect(parseFloat(rest.dur.split(',')[0])).toBeCloseTo(0.16, 2); expect(rest.prop).toContain('transform'); expect(rest.prop, 'never transition: all').not.toMatch(/\ball\b/);
       const box = await btn.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await page.waitForTimeout(220);
       const down = await btn.evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, tr: c.transform, sh: c.boxShadow }; });
-      expect(down.tr, 'moves down').toBe('matrix(1, 0, 0, 1, 0, 2)'); expect(down.bg, 'darker fill').not.toBe(rest.bg);
-      if (v !== 'plain') expect(down.sh).not.toBe(rest.sh); // Plain has no decoration, so no shadow to shorten
+      expect(down.tr, 'scales to 0.97').toBe('matrix(0.97, 0, 0, 0.97, 0, 0)'); expect(down.bg, 'darker fill').not.toBe(rest.bg);
+      expect(down.sh, 'the shadow does not move or animate').toBe(rest.sh);
       await page.mouse.move(2, 2); await page.mouse.up(); // released away from the button, so the link is not followed
     }
     await page.goto('/');
@@ -1261,7 +1261,7 @@ test.describe('G-07: the careers interest button has a visible edge on the light
       expect(rest.h).toBeGreaterThanOrEqual(47.5);
       const box = await btn.boundingBox(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(250);
       const hover = await read(); expect(hover.fill, 'hover darkens').not.toBe(rest.fill);
-      await page.mouse.down(); await page.waitForTimeout(250); const down = await read(); expect(down.tr).toBe('matrix(1, 0, 0, 1, 0, 2)'); expect(down.fill).not.toBe(hover.fill);
+      await page.mouse.down(); await page.waitForTimeout(250); const down = await read(); expect(down.tr).toBe('matrix(0.97, 0, 0, 0.97, 0, 0)'); expect(down.fill).not.toBe(hover.fill);
       await page.mouse.move(2, 2); await page.mouse.up(); await page.waitForTimeout(250); const rel = await read(); expect(['none', 'matrix(1, 0, 0, 1, 0, 0)'], 'released: back at rest').toContain(rel.tr); expect(rel.w).toBeCloseTo(rest.w, 0); expect(rel.h).toBeCloseTo(rest.h, 0);
       await page.locator('#register textarea').focus(); await page.keyboard.press('Tab'); await expect(btn).toBeFocused(); const f = await read(); expect(f.ring, 'keyboard focus ring').toContain('solid 3px');
     } else if (v === 'plain') { expect(rest.fill).toBe('rgb(11, 61, 145)'); expect(rest.ink).toBe('rgb(255, 255, 255)'); }
