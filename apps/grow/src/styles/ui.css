@@ -87,6 +87,10 @@ abbr[title] { text-decoration: none; }
 .family-links > li { display: grid; align-content: start; justify-items: start; gap: 0.1rem; margin: 0; min-width: 0; }
 .family-links a { display: inline-block; min-height: 2.75rem; padding: 0.55rem 0; font-weight: var(--ui-btn-weight, 500); line-height: 1.35; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-style: solid; }
 .family-links a::after { content: "\00a0\2192"; text-decoration: none; display: inline-block; font-weight: 400; }
+/* centred block (home, family links under the label): the label and the pair of links sit in the middle at every width; on phones the links stack, still centred */
+.family-label-centred, .family-routes { text-align: center; }
+.family-links--centred { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2rem; margin-inline: auto; text-align: center; }
+.family-links--centred > li { justify-items: center; }
 .family-links .draft { margin: 0 0 0.35rem; }
 .family-links .foot-biz-line { display: block; margin: 0; }
 .business-link { display: grid; justify-items: start; gap: 0.5rem; }

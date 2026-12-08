@@ -702,7 +702,7 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
   });
   test("the home page is Rhys's copy, character for character and in his order, with his notes to Lesley shown as to-confirm markers, and the enquiry form below it", async ({ page, v }) => {
     await page.goto('/');
-    expect(HOME_COPY.length).toBe(39);
+    expect(HOME_COPY.length).toBe(41); // his 39 blocks, plus the sentence and the registration line he added on 8 Dec
     const text = await page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.draft, .spine, [aria-hidden="true"], svg, .hero-art, .branch-link').forEach((e) => e.remove()); return m.textContent.replace(/\s+/g, ' '); });
     let pos = 0;
     for (const b of HOME_COPY) { const want = (b.parts ? b.parts.map((x) => x.text).join('') : b.text).replace(/\s+/g, ' '); const at = text.indexOf(want, pos); expect(at, `"${want.slice(0, 60)}" is on the ${v} home page, in order`).toBeGreaterThanOrEqual(0); pos = at + want.length; }
@@ -1111,6 +1111,30 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
       for (const i of items) { expect(i.ul).toContain('underline'); expect(i.arrow).toContain('→'); if (i.markerBelow !== null) expect(i.markerBelow).toBe(true); }
       expect(new Set(items.map((i) => i.uw)).size).toBe(1);
     }
+  });
+  test('home: the "Looking for childcare for your family?" label and its two links are centred in the hero at every width; the sentence about Wedding Crèche Scotland follows the 2014 paragraph with the registration number under it', async ({ page, v }) => {
+    for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/');
+      const r = await page.evaluate(() => {
+        const ul = [...document.querySelectorAll('ul.family-links--centred')].find((u) => u.offsetParent);
+        const label = document.getElementById(ul.getAttribute('aria-labelledby'));
+        const lb = label.getBoundingClientRect(), box = (ul.closest('.quick, .hero-family') || ul.parentElement).getBoundingClientRect();
+        const items = [...ul.querySelectorAll('a')].map((a) => a.getBoundingClientRect());
+        const left = Math.min(...items.map((b) => b.left)), right = Math.max(...items.map((b) => b.right));
+        return { lc: (lb.left + lb.right) / 2, tc: getComputedStyle(label).textAlign, bc: (box.left + box.right) / 2, lc2: (left + right) / 2, items: items.length };
+      });
+      expect(r.items).toBe(2);
+      expect(r.tc, `label is centred at ${w}`).toBe('center');
+      expect(Math.abs(r.lc2 - r.bc), `the two links are centred at ${w} on ${v}`).toBeLessThanOrEqual(24);
+    }
+    const sentence = 'With childcare being the root of everything we do, we have grown quite a bit since then, and our love for working with children has taken us beyond the school day and into the world of weddings and events with Wedding Crèche Scotland!';
+    const order = await page.evaluate(() => [...document.querySelectorAll('main p')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()));
+    const i = order.findIndex((t) => t === sentence);
+    expect(i, 'sentence word for word').toBeGreaterThan(0);
+    expect(order[i - 1]).toMatch(/^Our journey started all the way back in 2014/);
+    expect(order[i + 1]).toMatch(/^Registration number CS2026000473/);
+    expect(await page.locator('footer').textContent()).not.toContain('CS2026000473');
   });
   test('tap targets: every navigation, footer, list link, button and form control is at least 44px tall (inline links inside sentences excepted)', async ({ page }) => {
     for (const s of ALL) {

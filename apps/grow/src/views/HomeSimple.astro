@@ -49,8 +49,8 @@ const [first, second] = SERVICES;
           <p class="touch-line">Phone: <ContactLink path="grow.phone" kind="tel" /></p>
           <p class="quick-message"><a class="button button--quiet" href={E('general')}><span>Send us a message</span></a></p>
         </div>
-        <p class="quick-label" id="quick-biz-h">Looking for childcare for your family?</p>
-        <ul class="quick-families family-links" aria-labelledby="quick-biz-h">
+        <p class="quick-label family-label-centred" id="quick-biz-h">Looking for childcare for your family?</p>
+        <ul class="quick-families family-links family-links--centred" aria-labelledby="quick-biz-h">
           {SERVICES.map((s) => <li><CrossLink s={s} class="family-link" data-quick-link={s.key}><span>{s.name}</span></CrossLink>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}
         </ul>
       </div>

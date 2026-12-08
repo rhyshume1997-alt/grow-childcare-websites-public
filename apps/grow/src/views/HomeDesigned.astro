@@ -46,7 +46,7 @@ const E = (k: string) => L(enquiryHref(k));
       <div class="hero-family">
         <div class="family-routes">
           <p id="family-routes-h">Looking for childcare for your family?</p>
-          <ul class="routes family-links" aria-labelledby="family-routes-h">
+          <ul class="routes family-links family-links--centred" aria-labelledby="family-routes-h">
             {SERVICES.map((s) => (
               <li><CrossLink s={s} class="route-link" data-svc={s.key}><span>{s.label}</span></CrossLink></li>
             ))}

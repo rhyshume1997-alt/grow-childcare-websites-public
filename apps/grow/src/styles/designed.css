@@ -390,8 +390,8 @@ h1 .fact-flag { max-width: 100%; white-space: normal; }
 .service .pending { color: var(--pal-text, var(--evergreen)); }
 .tone-dark, .tone-green { --ui-focus: var(--chalk); }
 .hero .family-links a { color: var(--chalk); }
-.hero .family-links { width: min(100%, 44rem); margin: 0; }
-.family-routes { text-align: left; }
+.hero .family-links { width: min(100%, 44rem); margin: 0 auto; }
+.family-routes { text-align: center; }
 
 /* G-07: on a light band (the careers interest form) the primary button is evergreen with a chalk label, so it has an edge; on the
    dark and green sections the button stays chalk. Existing tokens only; size, type, spacing and press behaviour are unchanged (ui.css). */
