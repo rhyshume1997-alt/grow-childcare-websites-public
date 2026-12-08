@@ -3,6 +3,8 @@
 // <Fact> (the register) and { pending: 'path' } through <PendingFact>, so every fact keeps its flag and its one source.
 // Links are written without a version (/our-childcare#costs) and <Rich> keeps them in the version being viewed.
 
+import { CRECHE_TEXT, BABYSITTING_TEXT } from './one';
+
 export type Part =
   | string
   | { fact: string; placeholder?: string }
@@ -78,7 +80,7 @@ export const PROVIDE: Item[] = [
 export const COMPARE_INTRO = "We offer two separate services, and we’ll help you choose. It depends on how many children are coming, their ages and how you’d like them looked after.";
 export const CRECHE = {
   title: 'A wedding crèche',
-  text: "A registered crèche: a space at the venue with our team, for several families’ children at once.",
+  text: CRECHE_TEXT, // Rhys's words (8 Dec), the same as the home page's invitation card
   facts: [
     { label: 'How many', value: [{ pending: 'wedding_creche.creche_capacity' }] as Rich },
     { label: 'Ages', value: [{ pending: 'wedding_creche.creche_age_range' }, ', in a crèche setting'] as Rich },
@@ -89,7 +91,7 @@ export const CRECHE = {
 };
 export const BABYSITTING = {
   title: 'Individual babysitting',
-  text: "One of our team looking after one family’s children, sometimes called a wedding nanny. For example, settling little ones in a hotel room while their parents enjoy the evening.",
+  text: BABYSITTING_TEXT, // Rhys's words (8 Dec)
   facts: [
     { label: 'Not registered', value: ['Babysitting is ', { pending: 'wedding_creche.babysitting_regulation' }, ". It isn’t part of the crèche, and isn’t covered by the crèche’s Care Inspectorate registration."] as Rich },
     { label: 'Who looks after them', value: [{ pending: 'wedding_creche.babysitting_team' }, '.'] as Rich },

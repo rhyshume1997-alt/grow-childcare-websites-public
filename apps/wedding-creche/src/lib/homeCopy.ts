@@ -13,7 +13,8 @@ import { siteEnv } from '@grow/config';
 import { priceList } from '../data/menu';
 
 type Env = Record<string, string | undefined>;
-export type Part = { text: string } | { slot: 'price' | 'email'; id: string; value: string | null };
+// em: a word Rhys wants in italics, written *like this* in home.md (8 Dec: "Every wedding is a *little* bit different").
+export type Part = { text: string; em?: boolean } | { slot: 'price' | 'email'; id: string; value: string | null };
 export type Block =
   | { kind: 'h1' | 'h2' | 'h3' | 'p' | 'strong' | 'bullet'; parts: Part[] }
   | { kind: 'button'; label: string }
@@ -43,7 +44,8 @@ function partsOf(line: string, prices: Record<string, string>, email: string | n
     at = m.index! + m[0].length;
   }
   if (at < line.length) out.push({ text: line.slice(at) });
-  return out;
+  // *word* is italics: split the plain text around it (the stars are formatting, not words)
+  return out.flatMap((p) => ('text' in p ? p.text.split(/(\*[^*\n]+\*)/).filter(Boolean).map((t) => (/^\*[^*]+\*$/.test(t) ? { text: t.slice(1, -1), em: true } : { text: t })) : [p]));
 }
 
 export function parseHomeCopy(text: string = raw, env: Env = process.env): Block[] {

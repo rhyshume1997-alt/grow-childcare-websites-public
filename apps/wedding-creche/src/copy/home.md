@@ -10,7 +10,7 @@ That's where we come in to lend a helping hand with our team of experienced chil
 
 After all, it's a special day for them too!
 
-## Every wedding is a bit different
+## Every wedding is a *little* bit different
 
 No two weddings are quite the same, and we know you'll have your own ideas about how you'd like your day to look, and that's where we work with you for what you're after.
 

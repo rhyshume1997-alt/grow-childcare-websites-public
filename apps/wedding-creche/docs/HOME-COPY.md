@@ -86,3 +86,50 @@ They're still unverified in the site's records, and are flagged on the Our child
 - **Line-for-line check:** a local build with the values filled matched every one of the 60 lines of Rhys's original exactly, on all three versions, with nothing extra in his sections.
 - **Export artifacts removed:** two. One was a `&#x20;` code after "what you're after.". The other was a backslash in `mailto\:`.
 - **Committed test:** `tests/home-copy.spec.mjs` checks every line of `src/copy/home.md` on the built pages, in his order. It also checks that the existing sections and buttons are all still there.
+
+## The one design (Rhys, 8 December 2026)
+The site address now opens one design: Mix's layout, with Designed's interactive seating board and moment cards. The other pages are under `/mix`.
+- There's no version switcher, chooser or link to Plain or Designed anywhere a visitor can see. Page titles carry no version label.
+- Plain and Designed are still built under `/plain` and `/designed`, unlinked, not indexable, and out of the sitemap. `SHOW_VERSION_LINKS` in `src/lib/versions.ts` brings the links back.
+- The home page is `src/views/OneHome.astro`. Rhys's 8 Dec words are in `src/content/one.ts`. The moment cards and the tables are in `src/data/moments.ts`, shared with the old Designed table plan. The board itself is `src/components/SeatingBoard.astro`.
+
+### What changed on the home page
+- **B. The card on the right** is an invitation card, in place of "At a glance". Title, top line, then "A registered crèche" and "Babysitting service", in Rhys's words.
+  - The registration number is plain text. There's no link: the Care Inspectorate register's search address couldn't be confirmed, and none was invented.
+- **C. "Every wedding is a *little* bit different",** with "little" in italics. `*word*` in `home.md` sets italics.
+- **D. "On the day" is now "Our order of service":**
+  - a cream card with a script title and a small-caps "ORDER OF SERVICE" with a thin rule;
+  - a thin line down the centre, with the four items alternating either side of it (stacked on phones), each with a fine-line icon;
+  - no times.
+- **E. "So, what do we get up to?"** has a Polaroid placeholder: a drawn teepee and bunting on a neutral ground, marked "Photo to follow". No photograph, no children.
+- **F. "Couples aren't the only ones who get in touch"** replaces "Who we help". It has his line under it, then "Getting married" and "Going as a guest".
+- **G. The seating board:**
+  - a light natural-wood frame around a cream board;
+  - a "Find your seat" card pegged at the top;
+  - eight table cards hanging from twine on wooden pegs, in two rows, with The Little Guests hanging between them;
+  - our palette throughout.
+
+  The moments are clickable as before, and the card sits beside the board on wide screens and below it otherwise, straight and never over it.
+- **H. The package names in "Our childcare packages and prices"** are bigger and bold. The price markers are unchanged.
+- **I. "Let's have a chat about your plans" is now a question in the FAQ,** with his paragraphs unchanged.
+- **J. (Our childcare) The menu headings are bigger,** each with a clear divider line above it, between every section.
+
+### Wording changes (Rhys's copy rule: spelling, capitals and punctuation only)
+1. **Apostrophes:** straight ones became curly, in line with the rest of the site, in "That’s", "family’s", "it’s", "children’s" and "aren’t".
+2. **Capitals:** "check us here at Registration number" became "check us here at registration number" (a capital mid-sentence).
+3. **The heading in `home.md`:** "Every wedding is a bit different" became "Every wedding is a *little* bit different". These are Rhys's new words; only the italics are formatting.
+4. **New question (our words):** "What’s included in the price, and are there any extra costs?" introduces the moved "Let's have a chat" content, because his heading isn't a question. The answer is his, unchanged.
+5. **The moment cards on the seating board, reworded in his conversational style with fewer full stops.** The facts are the same; the earlier wording is in git at 8dcec99. Each card's opening line, before then after:
+   - **The ceremony:** "Some couples want the children in the room for the vows. Others would love a hush. Both are fine, and we’ll plan whichever suits the day." became "Some couples love having the children in the room for the vows and others would rather a hush, both are lovely and we’ll plan whichever suits your day."
+   - **Drinks and photos:** "Photos take a while and little legs get restless. We keep the children busy…" became "Photos can take a while and little legs get restless, so we keep the children busy…"
+   - **The wedding breakfast:** "…a four-year-old. The children can eat with us…" became "…a four-year-old, so the children can eat with us…"
+   - **The speeches:** "…for weeks. We’ll make sure…" became "…for weeks and we’ll make sure…"
+   - **The evening:** "…the first dance. After that, a cosy space…" became "…the first dance, and after that there’s a cosy space…"
+
+   Some detail rows were joined the same way. For example, "A quieter room and a familiar face. Little ones can rest…" became "…a familiar face, so little ones can rest…".
+6. **Our childcare:** the crèche and babysitting cards now use Rhys's two paragraphs from the invitation card (the same topic). The flagged fact rows under them are unchanged.
+
+### Cut as repetition (K)
+- **"Which parts of the day?"** (the tick boxes on the home page). The seating board covers the moments, and the enquiry form on the same page has the same tick boxes. A link with `?moments=` still fills them in.
+- **"Part of the Grow family".** The footer already carries the Grow family links and the "proposed relationship" note.
+- **"At a glance"**, including "An enquiry is free". The invitation card (B) replaces it. Payment by Xero invoice is still in the questions on Our childcare.

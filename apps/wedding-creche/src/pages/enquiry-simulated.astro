@@ -2,7 +2,7 @@
 // Where the form goes without JavaScript, from any version. Nothing is received or sent from here, whether the site is a simulation
 // or has live enquiries switched on (WEDDING_ENQUIRY_LIVE=1): the live form needs JavaScript to post to api/enquiry.mjs.
 import Simple from '../layouts/Simple.astro';
-import { VERSIONS, at } from '../lib/versions';
+import { ONE_DESIGN, at } from '../lib/versions';
 const live = process.env.WEDDING_ENQUIRY_LIVE === '1';
 ---
 <Simple path="/enquiry-simulated" title="Simulated Enquiry | Wedding Crèche Scotland" description="Without JavaScript the enquiry form can’t send anything. Nothing was sent, stored or passed on." noindex>
@@ -15,7 +15,7 @@ const live = process.env.WEDDING_ENQUIRY_LIVE === '1';
       {live
         ? <p>Please turn JavaScript on and try again. Or use the contact details at the bottom of the page.</p>
         : <p>To try the full form, turn JavaScript on and go back to the enquiry page:</p>}
-      <ul class="s-list">{VERSIONS.map((v) => <li><a href={at(v.key, '/enquire')}>{v.label} version</a></li>)}</ul>
+      <p><a href={at(ONE_DESIGN, '/enquire')}>Back to the enquiry page</a></p>
     </div>
   </section>
 </Simple>

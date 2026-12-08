@@ -1,60 +1,47 @@
-// The three review versions on one site: the choose-a-version page, the preview-only switcher, and the Plain and Mix
-// versions (the Designed version keeps its own tests in interactions.spec.mjs, now under /designed).
+// The review versions on one site. Since 8 Dec there's one design (Mix with Designed's seating board): the site address opens it, and
+// nothing a visitor sees links to Plain or Designed, which are still built, unlinked and not indexable.
 import { test, expect } from '@playwright/test';
-import { showVersionSwitcher, versionMeta, at, VERSIONS } from '../src/lib/versions.ts';
+import { showVersionSwitcher, versionMeta, at, VERSIONS, ONE_DESIGN, SHOW_VERSION_LINKS } from '../src/lib/versions.ts';
 
 const SIMPLE = ['plain', 'mix'];
 const PAGES = ['/', '/our-childcare', '/enquire', '/privacy'];
 
-test.describe('choosing a version', () => {
-  test('the site address opens a simple choice of the three versions, each linking to its home page', async ({ page }) => {
+test.describe('one design (Rhys, 8 Dec)', () => {
+  test('the site address opens the one design’s home page, with no chooser and no switcher', async ({ page }) => {
+    expect(ONE_DESIGN).toBe('mix'); expect(SHOW_VERSION_LINKS).toBe(false);
     await page.goto('/');
-    await expect(page.locator('h1')).toHaveText('Wedding Crèche Scotland: choose a version');
-    for (const v of ['Plain', 'Designed', 'Mix']) await expect(page.getByRole('link', { name: `Open the ${v} version` })).toHaveAttribute('href', `/${v.toLowerCase()}`);
-    // With JavaScript the sample form is tucked away behind one button, so the page stays a simple choice.
-    await expect(page.locator('[data-chooser-form]')).toBeHidden();
-    await page.getByRole('button', { name: 'Show the enquiry form' }).click();
-    await expect(page.locator('form[data-simulated-enquiry]')).toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
+    await expect(page.locator('[data-seating-board]')).toBeAttached();
+    await expect(page.locator('[data-version-switcher]')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText(/choose a version|Plain version|Designed version|Mix version|About the three versions/i);
+    await expect(page.locator('form[data-simulated-enquiry]')).toBeAttached();
   });
 
-  test('without JavaScript the choice and the form are both there', async ({ browser }, info) => {
-    const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: info.project.use.baseURL });
-    const page = await ctx.newPage();
-    await page.goto('/');
-    await expect(page.getByRole('link', { name: 'Open the Mix version' })).toBeVisible();
-    await expect(page.locator('form[data-simulated-enquiry]')).toBeVisible();
-    await ctx.close();
-  });
-});
-
-test.describe('the version switcher', () => {
-  test('every page shows Plain | Designed | Mix, marks the current one, and each link opens the same page in that version', async ({ page }) => {
-    for (const v of ['plain', 'designed', 'mix']) {
-      for (const p of PAGES) {
-        await page.goto(at(v, p));
-        const bar = page.locator('[data-version-switcher]');
-        await expect(bar).toBeVisible();
-        await expect(bar.locator('a[aria-current="page"]')).toHaveText(VERSIONS.find((x) => x.key === v).label);
-        for (const other of ['plain', 'designed', 'mix']) await expect(bar.locator(`[data-version-link="${other}"]`)).toHaveAttribute('href', at(other, p));
-      }
+  test('no page of the one design, nor the shared pages, links to Plain or Designed, or shows a version label', async ({ page }) => {
+    for (const p of ['/', '/mix', '/mix/our-childcare', '/mix/enquire', '/mix/privacy', '/enquiry-simulated', '/404']) {
+      await page.goto(p);
+      expect(await page.locator('a[href^="/plain"], a[href^="/designed"]').count(), p).toBe(0);
+      await expect(page.locator('[data-version-switcher]'), p).toHaveCount(0);
+      await expect(page, p).not.toHaveTitle(/\b(Plain|Designed|Mix)\b/);
     }
   });
 
-  test('switching keeps you on the same page', async ({ page }) => {
-    await page.goto('/mix/our-childcare');
-    await page.locator('[data-version-link="plain"]').click();
-    await expect(page).toHaveURL(/\/plain\/our-childcare$/);
-    await page.locator('[data-version-link="designed"]').click();
-    await expect(page).toHaveURL(/\/designed\/our-childcare$/);
-    await expect(page.locator('h1')).toHaveText('Childcare that fits around the celebration');
+  test('Plain and Designed are still built, unlinked and not indexable, and only the one design is in the sitemap', async ({ page, request }) => {
+    for (const p of ['/plain', '/designed', '/plain/our-childcare', '/designed/enquire']) {
+      expect((await request.get(p)).status(), p).toBe(200);
+      await page.goto(p);
+      await expect(page.locator('meta[name="robots"]'), p).toHaveAttribute('content', /noindex/);
+    }
+    const map = await (await request.get('/sitemap.xml')).text();
+    expect(map).toMatch(/\/mix</); expect(map).not.toMatch(/\/(plain|designed)/);
   });
 
   test('the skip link is still the first thing you reach with the keyboard', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop');
-    for (const v of ['plain', 'designed', 'mix']) {
-      await page.goto(at(v, '/'));
+    for (const p of ['/', '/mix/our-childcare', '/mix/enquire']) {
+      await page.goto(p);
       await page.keyboard.press('Tab');
-      await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
+      await expect(page.locator(':focus'), p).toHaveAttribute('href', '#main');
     }
   });
 
@@ -64,7 +51,8 @@ test.describe('the version switcher', () => {
     const longest = versionMeta('plain', 'Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland', 'A wedding crèche or a babysitter, tailored to each celebration: how each works, the options you can add, and what changes the price.');
     expect(longest.title.length).toBeLessThanOrEqual(70);
     expect(longest.description.length).toBeLessThanOrEqual(160);
-    expect(versionMeta('designed', 'A', 'B')).toEqual({ title: 'A', description: 'B' });
+    expect(versionMeta('designed', 'A', 'B').title, 'the kept Designed pages say which version they are').toMatch(/Designed/);
+    expect(versionMeta('mix', 'A', 'B'), 'the one design is just the site').toEqual({ title: 'A', description: 'B' });
   });
 });
 
@@ -80,11 +68,13 @@ for (const v of SIMPLE) {
       expect(h1.y + h1.height).toBeLessThanOrEqual(vh);
       expect(btn.y + btn.height, 'an enquiry button is visible without scrolling').toBeLessThanOrEqual(vh);
       await expect(page.locator('.s-hero .s-btn-big')).toHaveAttribute('href', `/${v}/enquire`);
+      const glance = v === 'mix' ? '[data-invite-card]' : '.s-glance'; // the one design (8 Dec): the invitation card
       if (page.viewportSize().width >= 1024) {
-        const glance = await page.locator('.s-glance').boundingBox();
-        expect(glance.y, 'At a glance starts on the first screen').toBeLessThan(vh);
+        const box = await page.locator(glance).boundingBox();
+        expect(box.y, 'the card on the right starts on the first screen').toBeLessThan(vh);
       }
-      for (const t of ['Tailored to your day', 'A registered crèche', 'Babysitting, separately', 'An enquiry is free']) await expect(page.locator('.s-glance')).toContainText(t);
+      const words = v === 'mix' ? ['We invite you to look at what we do in a glance', 'A registered crèche', 'Babysitting service'] : ['Tailored to your day', 'A registered crèche', 'Babysitting, separately', 'An enquiry is free'];
+      for (const t of words) await expect(page.locator(glance)).toContainText(t);
     });
 
     test('big, readable text and no animation', async ({ page }) => {
@@ -122,11 +112,16 @@ for (const v of SIMPLE) {
     });
 
     test('parts of the day carry into the enquiry form', async ({ page }) => {
-      await page.goto(`/${v}`);
-      const card = page.locator('[data-moments-form]');
-      await card.getByLabel(/The speeches/).check();
-      await card.getByLabel(/Wedding breakfast/).check();
-      await card.getByRole('button', { name: 'Add to my enquiry' }).click();
+      if (v === 'plain') {
+        await page.goto(`/${v}`);
+        const card = page.locator('[data-moments-form]');
+        await card.getByLabel(/The speeches/).check();
+        await card.getByLabel(/Wedding breakfast/).check();
+        await card.getByRole('button', { name: 'Add to my enquiry' }).click();
+      } else {
+        // The one design (8 Dec) dropped the home page's "Which parts of the day?" as repetition; the link still fills the form.
+        await page.goto(`/${v}/enquire?moments=breakfast&moments=speeches`);
+      }
       await expect(page).toHaveURL(new RegExp(`/${v}/enquire\\?moments=breakfast&moments=speeches$`));
       const form = page.locator('form[data-simulated-enquiry]');
       await expect(form).toHaveAttribute('data-hydrated', 'true');

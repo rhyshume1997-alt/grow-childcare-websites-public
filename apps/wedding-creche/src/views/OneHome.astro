@@ -1,0 +1,259 @@
+---
+// Home for the one design (Rhys, 8 Dec 2026): Mix's layout, with Designed's interactive seating board and moment cards. The site
+// address and /mix both show it. Rhys's home copy (src/copy/home.md) and his 8 Dec words (src/content/one.ts) are used as written,
+// with only spelling, capitals and punctuation fixed (listed in docs/HOME-COPY.md).
+// Since 3 Dec's version: an invitation card on the right of the opening (B), the order of service card (D), a Polaroid placeholder for
+// what we get up to (E), "Couples aren't the only ones who get in touch" (F), the seating board (G), bolder package headings (H), and
+// "Let's have a chat" moved into the questions (I). Cut as repetition (K): "Which parts of the day?" (the seating board and the
+// enquiry form's own tick boxes cover it) and "Part of the Grow family" (the footer carries it).
+import Fact from '../components/Fact.astro';
+import Rich from '../components/Rich.astro';
+import Thistle from '../components/Thistle.astro';
+import SeatingBoard from '../components/SeatingBoard.astro';
+import CopyText from '../components/CopyText.astro';
+import CopyBlocks from '../components/CopyBlocks.astro';
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import { at } from '../lib/versions';
+import { STEPS_SHORT, FAQ_HOME, TRUST } from '../content/site';
+import { GLANCE_INVITE, ORDER_OF_SERVICE, COUPLES, CHAT_QUESTION } from '../content/one';
+import { copySection, plain } from '../lib/homeCopy';
+import { enquiryProps } from '../lib/enquiry';
+const form = enquiryProps();
+const version = 'mix' as const;
+const [hero, different, upTo, something, prices, chat, people, love, booking] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => copySection(n));
+const link = (p: string) => at(version, p);
+// The script is only for short display words (4 words and 28 characters at most): longer headings stay in the serif.
+const scriptOk = (t: string) => t.split(/\s+/).length <= 4 && t.length <= 28;
+const copyH2 = (parts: Parameters<typeof plain>[0]) => (scriptOk(plain(parts)) ? 's-h2 s-script' : 's-h2');
+// Fine-line icons for the order of service (drawn here, no image files)
+const ICONS: Record<string, string> = {
+  room: 'M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5',
+  team: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11.4a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8ZM3.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2M14 14.2c2.6-.4 5 1.1 5.6 4.8',
+  plan: 'M7 4.5h10a1 1 0 0 1 1 1V20H6V5.5a1 1 0 0 1 1-1ZM9.5 4.5V3h5v1.5M9 10l1.5 1.5L13 9M9 15l1.5 1.5L13 14',
+  cheers: 'M6.5 3h5l-.6 6.2a2 2 0 0 1-3.8 0L6.5 3ZM9 11v7M7 18h4M13.2 4.4l4.7 1.7-2.1 5.6a2 2 0 0 1-3.6-1.4l1-5.9ZM14.4 12.4l-2.3 6.4M10.6 18.3l3.5 1.3',
+};
+---
+<section class="s-hero" aria-labelledby="home-title">
+  <div class="s-wrap s-hero-grid">
+    <div class="s-hero-text">
+      <Thistle class="s-thistle" />
+      <h1 id="home-title" data-copy><CopyText parts={hero.heading} /></h1>
+      <CopyBlocks blocks={hero.blocks} lede="s-lede" />
+      <p class="s-actions">
+        <a class="s-btn s-btn-big" href={link('/enquire')}>Make an enquiry</a>
+        <a class="s-btn s-btn-quiet" href={link('/our-childcare')}>Our childcare and costs</a>
+      </p>
+      <p class="s-contact-line">Or get in touch directly: <Fact path="grow.email" /> or <Fact path="grow.phone" /></p>
+    </div>
+    <aside class="invite" aria-labelledby="invite-title" data-invite-card>
+      <p class="invite-title" id="invite-title">{GLANCE_INVITE.title}</p>
+      <span class="invite-rule" aria-hidden="true"></span>
+      <p class="invite-top">{GLANCE_INVITE.top}</p>
+      {GLANCE_INVITE.items.map((i) => (
+        <div class="invite-item">
+          <h2 class="invite-item-title">{i.title}</h2>
+          <p>{i.text}</p>
+        </div>
+      ))}
+    </aside>
+  </div>
+</section>
+
+<section class="s-section" aria-labelledby="what-title">
+  <div class="s-wrap">
+    <div class="s-prose">
+      <h2 class="s-h2" id="what-title" data-copy><CopyText parts={different.heading} /></h2>
+      <CopyBlocks blocks={different.blocks} />
+      <p><a class="text-link" href={link('/our-childcare')}>How our wedding childcare works</a></p>
+    </div>
+    <div class="oos" data-order-of-service aria-labelledby="oos-title">
+      <p class="oos-title" id="oos-title">{ORDER_OF_SERVICE.title}</p>
+      <p class="oos-kicker">{ORDER_OF_SERVICE.kicker}</p>
+      <ol class="oos-list">
+        {ORDER_OF_SERVICE.items.map((i) => (
+          <li class="oos-item">
+            <span class="oos-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d={ICONS[i.icon]} /></svg></span>
+            <h3 class="oos-item-title">{i.title}</h3>
+            <p>{i.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="s-section s-band" aria-labelledby="up-to-title">
+  <div class="s-wrap s-two">
+    <div class="s-prose">
+      <h2 class={copyH2(upTo.heading)} id="up-to-title" data-copy><CopyText parts={upTo.heading} /></h2>
+      <CopyBlocks blocks={upTo.blocks} />
+    </div>
+    <figure class="polaroid" data-photo-placeholder aria-label="A photograph of a wedding-day activity, to follow">
+      <div class="polaroid-photo">
+        <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+          <path class="pl-bunting" d="M8 26 Q100 58 192 26" />
+          <path class="pl-flags" d="M30 34l6 14 6-12M62 43l6 14 6-12M96 47l6 14 6-12M130 44l6 14 6-12M162 36l6 14 6-12" />
+          <path class="pl-teepee" d="M100 62 64 134h72L100 62ZM100 62l-6-8M100 62l6-8M100 62v72M92 134l8-30 8 30" />
+          <path class="pl-ground" d="M20 134h160" />
+        </svg>
+        <span class="to-confirm" data-photo-marker>Photo to follow</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="s-section" aria-labelledby="seating-title">
+  <div class="s-wrap">
+    <h2 class="s-h2 s-script" id="seating-title">Find their place</h2>
+    <p class="s-intro">Every table plan has a seat for each grown-up. Ours has one for the children too.</p>
+    <SeatingBoard />
+  </div>
+</section>
+
+{[[something, 'something', 's-section s-band'], [prices, 'prices', 's-section s-packages']].map(([sec, key, cls]) => (
+  <section class={cls as string} aria-labelledby={`${key}-title`}>
+    <div class="s-wrap s-prose">
+      <h2 class={copyH2((sec as typeof upTo).heading)} id={`${key}-title`} data-copy><CopyText parts={(sec as typeof upTo).heading} /></h2>
+      <CopyBlocks blocks={(sec as typeof upTo).blocks} />
+    </div>
+  </section>
+))}
+
+<section class="s-section s-section-tight" aria-label="The Little Guest Experience">
+  <div class="s-wrap">
+    <a class="s-placecard" href={link('/our-childcare#little-guest-experience')}>
+      <span class="s-placecard-for">Reserved for little guests</span>
+      <span class="s-placecard-name"><Fact path="wedding_creche.signature_offer_name" /></span>
+      <span class="s-placecard-text">Our way of making room for every child at the celebration. <span class="s-placecard-cta">See what it includes</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="s-section s-band" aria-labelledby="who-title">
+  <div class="s-wrap">
+    <h2 class="s-h2" id="who-title">{COUPLES.heading}</h2>
+    <p class="s-intro">{COUPLES.intro}</p>
+    <dl class="s-defs">
+      {COUPLES.items.map((i) => <div><dt>{i.title}</dt><dd>{i.text}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<section class="s-section" aria-labelledby="how-title">
+  <div class="s-wrap">
+    <h2 class="s-h2 s-script" id="how-title">How it works</h2>
+    <ol class="s-steps">
+      {STEPS_SHORT.map((i) => <li><h3>{i.title}</h3><p data-verify={i.verify}><Rich parts={i.text} version={version} /></p></li>)}
+    </ol>
+    <p><a href={link('/our-childcare#how-it-works')}>All five steps, from the first hello to the day itself</a></p>
+  </div>
+</section>
+
+<section class="s-section s-band" aria-labelledby="team-title">
+  <div class="s-wrap s-two">
+    <div class="s-prose">
+      <h2 class="s-h2" id="team-title" data-copy><CopyText parts={people.heading} /></h2>
+      <CopyBlocks blocks={people.blocks} />
+      <dl class="s-defs s-defs-compact">
+        {TRUST.filter((t) => t.label === 'Experience').map((t) => <div><dt>{t.label}</dt><dd><Rich parts={t.value} version={version} /></dd></div>)}
+      </dl>
+    </div>
+    <figure class="s-photo" aria-labelledby="welcome-title">
+      <div class="s-photo-frame"><span><Fact path="wedding_creche.team_photo" placeholder="One team photograph to come, once it’s approved" /></span></div>
+      <figcaption>
+        <p class="s-photo-title" id="welcome-title">A welcome from Lesley</p>
+        <p data-verify="Please send a short welcome in your own words for this page.">Lesley’s own words of welcome will go here <span class="fact-flag" title="Not supplied yet. Please provide this.">(Missing, to be supplied)</span></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s-section" aria-labelledby="faq-title">
+  <div class="s-wrap">
+    <h2 class="s-h2 s-script" id="faq-title">Questions</h2>
+    <div class="s-faqs">
+      {FAQ_HOME.map((f) => <div class="s-faq"><h3>{f.q}</h3><p data-verify={f.verify}><Rich parts={f.a} version={version} /></p></div>)}
+      {/* I. Rhys's "Let's have a chat about your plans", as a question: his words, unchanged */}
+      <div class="s-faq" data-faq-chat><h3>{CHAT_QUESTION}</h3><CopyBlocks blocks={chat.blocks} /></div>
+    </div>
+    <p><a class="text-link" href={link('/our-childcare#questions')}>More questions about our childcare</a></p>
+  </div>
+</section>
+
+<section class="s-section s-band s-cta" aria-labelledby="cta-title">
+  <div class="s-wrap">
+    <h2 class={copyH2(love.heading)} id="cta-title" data-copy><CopyText parts={love.heading} /></h2>
+    <CopyBlocks blocks={love.blocks} button={{ class: 's-btn s-btn-big', href: '#enquire' }} />
+  </div>
+</section>
+
+<section class="s-section" aria-labelledby="booking-title">
+  <div class="s-wrap s-prose">
+    <h2 class={copyH2(booking.heading)} id="booking-title" data-copy><CopyText parts={booking.heading} /></h2>
+    <CopyBlocks blocks={booking.blocks} />
+  </div>
+</section>
+
+<section class="s-section" id="enquire" aria-label="Enquiry form">
+  <div class="s-wrap"><div class="s-form">
+    <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} />
+  </div></div>
+</section>
+
+<style>
+  /* B. The invitation card: cream, a fine double border, centred like printed stationery */
+  .invite {
+    align-self: start; padding: clamp(1.4rem, 1rem + 1.4vw, 2.2rem) clamp(1.1rem, 0.8rem + 1.4vw, 2rem);
+    background: var(--s-panel); text-align: center;
+    border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 6px var(--s-panel), inset 0 0 0 7px var(--s-rule), 0 12px 22px -16px rgb(73 59 53 / 0.45);
+  }
+  .invite-title { margin: 0 auto; max-width: 22rem; font: italic 500 clamp(1.45rem, 1.25rem + 0.7vw, 1.75rem)/1.3 var(--s-head); color: var(--s-ink); text-wrap: balance; }
+  .invite-rule { display: block; width: 3rem; height: 1px; margin: 0.9rem auto; background: var(--s-rule-strong); }
+  .invite-top { margin: 0 auto 1.1rem; font-style: italic; color: var(--s-muted); }
+  .invite-item { padding-top: 0.9rem; border-top: 1px solid var(--s-rule); }
+  .invite-item + .invite-item { margin-top: 0.9rem; }
+  .invite-item-title { margin: 0 0 0.25rem; font: 400 clamp(1.6rem, 1.4rem + 0.6vw, 1.9rem)/1.3 var(--s-script); color: var(--s-ink); }
+  .invite p { margin-inline: auto; }
+  .invite-item p { margin-block: 0; }
+
+  /* D. The order of service: a cream card, script title, small-caps kicker with a thin rule, and a fine line down the centre
+     with the items either side of it. No times: it's our service, not a schedule. */
+  .oos {
+    max-width: 52rem; margin: clamp(1.5rem, 1rem + 2vw, 2.5rem) auto 0; padding: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem) clamp(1rem, 0.6rem + 2vw, 2.6rem);
+    background: var(--s-panel); text-align: center; border: 1px solid var(--s-rule);
+    box-shadow: inset 0 0 0 6px var(--s-panel), inset 0 0 0 7px var(--s-rule);
+  }
+  .oos-title { margin: 0; font: 400 clamp(2.1rem, 1.7rem + 1.6vw, 2.9rem)/1.25 var(--s-script); color: var(--s-ink); }
+  .oos-kicker {
+    margin: 0.4rem auto 0; padding-bottom: 0.7rem; width: fit-content; min-width: 11rem;
+    font-variant-caps: all-small-caps; letter-spacing: 0.22em; font-size: 1.15rem; color: var(--s-link); border-bottom: 1px solid var(--s-rule-strong);
+  }
+  .oos-list { position: relative; list-style: none; margin: 1.6rem 0 0; padding: 0; }
+  .oos-list::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--s-rule-strong); }
+  .oos-item { position: relative; max-width: none; padding: 0.5rem 0 1.4rem; }
+  .oos-icon {
+    position: relative; z-index: 1; display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: 0.4rem;
+    background: var(--s-panel); border: 1px solid var(--s-rule-strong); border-radius: 50%; color: var(--s-link);
+  }
+  .oos-icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .oos-item-title { position: relative; z-index: 1; width: fit-content; margin: 0 auto 0.3rem; padding: 0.1rem 0.5rem; background: var(--s-panel); font: italic 600 1.25rem/1.3 var(--s-head); color: var(--s-ink); max-width: 20rem; } /* the line passes behind it */
+  .oos-item p { position: relative; z-index: 1; margin: 0 auto; max-width: 22rem; padding: 0.25rem 0.5rem; background: var(--s-panel); color: var(--s-muted); font-size: 1.12rem; }
+  /* Wider screens: items alternate left and right of the line, each icon sitting on the line */
+  @media (min-width: 46rem) {
+    .oos-item { display: grid; grid-template-columns: 1fr 2.6rem 1fr; column-gap: 1.2rem; align-items: start; padding-bottom: 1.6rem; }
+    .oos-icon { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .oos-item-title, .oos-item p { grid-column: 1; text-align: right; margin: 0; width: auto; max-width: none; padding: 0; background: none; }
+    .oos-item-title { grid-row: 1; } .oos-item p { grid-row: 2; }
+    .oos-item:nth-child(even) .oos-item-title, .oos-item:nth-child(even) p { grid-column: 3; text-align: left; }
+  }
+
+  /* E. The Polaroid placeholder: a drawn picture on a neutral ground, clearly marked until a real photograph is approved */
+  .polaroid { align-self: center; justify-self: center; width: min(19rem, 100%); margin: 0; padding: 0.8rem 0.8rem 3rem; background: #fff; box-shadow: 0 2px 4px rgb(73 59 53 / 0.18), 0 14px 22px -14px rgb(73 59 53 / 0.45); }
+  .polaroid-photo { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: var(--s-band); color: var(--s-muted); }
+  .polaroid-photo svg { width: 82%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .polaroid-photo .pl-flags { stroke: var(--s-link); }
+  .polaroid-photo .to-confirm { position: absolute; left: 50%; bottom: -2.1rem; transform: translateX(-50%); white-space: nowrap; }
+
+  /* H. Packages and prices: the package names stand out from the lines under them */
+  .s-packages :global(h3) { margin: 1.6rem 0 0.35rem; font-size: clamp(1.45rem, 1.3rem + 0.6vw, 1.75rem); font-weight: 700; color: var(--s-ink); }
+</style>

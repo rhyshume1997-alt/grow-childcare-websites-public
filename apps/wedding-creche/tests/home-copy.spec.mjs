@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = fs.readFileSync(fileURLToPath(new URL('../src/copy/home.md', import.meta.url)), 'utf8');
 // What a reader sees for each line: the markdown marks are formatting, not words.
-const visible = (l) => l.replace(/^#{1,3} /, '').replace(/^\*\*Button:\*\* /, '').replace(/^\*\*Email:\*\* \[(.*)\]\(mailto:.*\)$/, 'Email: $1').replace(/^\*\*(.*)\*\*$/, '$1');
+const visible = (l) => l.replace(/\*([^*]+)\*/g, (m, w, i, all) => (/^\*\*/.test(all) ? m : w)).replace(/^#{1,3} /, '').replace(/^\*\*Button:\*\* /, '').replace(/^\*\*Email:\*\* \[(.*)\]\(mailto:.*\)$/, 'Email: $1').replace(/^\*\*(.*)\*\*$/, '$1');
 const LINES = SRC.split('\n').filter((l) => l.trim()).map(visible);
 const MARKERS = { price: 'Price to follow', email: 'Email address to follow' };
 const withMarkers = (l) => l.replace(/\{\{price:[a-z-]+\}\}/g, MARKERS.price).replace(/\{\{email\}\}/g, MARKERS.email);
@@ -24,7 +24,16 @@ for (const v of ['plain', 'designed', 'mix']) {
   test(`${v}: every line of Rhys’s copy is on the home page exactly as written, in his order`, async ({ page }) => {
     await page.goto(`/${v}`);
     const blocks = await page.locator('[data-copy]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
-    const expected = LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l)));
+    let expected = LINES.map((l) => (l === NOTE ? `To confirm with Lesley ${l}` : withMarkers(l)));
+    if (v === 'mix') {
+      // The one design (8 Dec): "Let's have a chat about your plans" is a question in the FAQ now, so its heading isn't shown and
+      // its paragraphs come after the team section, still word for word.
+      const start = expected.indexOf("Let's have a chat about your plans"), end = expected.indexOf('Meet the people looking after your little guests');
+      const chat = expected.slice(start + 1, end);
+      expected = expected.filter((l, i) => i < start || i >= end);
+      const afterTeam = expected.indexOf("We'd love to be part of your special day!");
+      expected.splice(afterTeam, 0, ...chat);
+    }
     expect(blocks).toEqual(expected);
     await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
     await expect(page.locator('h1')).toHaveCount(1);
@@ -60,8 +69,52 @@ for (const v of ['plain', 'designed', 'mix']) {
 test('the existing home sections and buttons are all still there', async ({ page }) => {
   await page.goto('/designed');
   for (const sel of ['[data-invitation]', '[data-table-plan]', '.keepsakes', '.who-section', '.guestbook', '[data-order-of-day]', '.family', '.faqs', '.placecard-link']) await expect(page.locator(sel).first(), sel).toBeAttached();
-  for (const v of ['plain', 'mix']) {
-    await page.goto(`/${v}`);
-    for (const sel of ['.s-hero .s-btn-big', '.s-glance', '[data-moments-form]', '.s-photo', '.s-faqs', '#family-title', '#enquire form']) await expect(page.locator(sel).first(), `${v} ${sel}`).toBeAttached();
+  await page.goto('/plain');
+  for (const sel of ['.s-hero .s-btn-big', '.s-glance', '[data-moments-form]', '.s-photo', '.s-faqs', '#family-title', '#enquire form']) await expect(page.locator(sel).first(), `plain ${sel}`).toBeAttached();
+  // The one design (8 Dec): the invitation card, the order of service, the Polaroid placeholder, the seating board and the form
+  for (const path of ['/', '/mix']) {
+    await page.goto(path);
+    for (const sel of ['.s-hero .s-btn-big', '[data-invite-card]', '[data-order-of-service]', '[data-photo-placeholder]', '[data-seating-board]', '.s-photo', '.s-faqs', '[data-faq-chat]', '#enquire form']) await expect(page.locator(sel).first(), `${path} ${sel}`).toBeAttached();
   }
+});
+
+// Rhys, 8 Dec: the one design's new pieces, with his words exactly (only spelling, capitals and punctuation fixed).
+import { GLANCE_INVITE, ORDER_OF_SERVICE, COUPLES, CHAT_QUESTION } from '../src/content/one.ts';
+test('the one design: the invitation card, "a little bit different", the order of service, the couples section and the chat question', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('[data-invite-card]');
+  await expect(card).toContainText(GLANCE_INVITE.title);
+  await expect(card).toContainText(GLANCE_INVITE.top);
+  for (const i of GLANCE_INVITE.items) { await expect(card).toContainText(i.title); await expect(card).toContainText(i.text); }
+  await expect(page.locator('#what-title')).toHaveText('Every wedding is a little bit different');
+  await expect(page.locator('#what-title em')).toHaveText('little');
+  const oos = page.locator('[data-order-of-service]');
+  await expect(oos.locator('.oos-item-title')).toHaveText(ORDER_OF_SERVICE.items.map((i) => i.title));
+  for (const i of ORDER_OF_SERVICE.items) await expect(oos).toContainText(i.text);
+  expect(await oos.locator('.oos-icon svg').count(), 'a fine-line icon for each').toBe(4);
+  await expect(oos, 'no times: our service, not a schedule').not.toContainText(/\d{1,2}(:\d{2})?\s?(am|pm)|\d{1,2}:\d{2}/i);
+  await expect(page.locator('#who-title')).toHaveText(COUPLES.heading);
+  await expect(page.locator('section:has(#who-title)')).toContainText(COUPLES.intro);
+  await expect(page.locator('section:has(#who-title) dt')).toHaveText(COUPLES.items.map((i) => i.title));
+  await expect(page.locator('[data-faq-chat] h3')).toHaveText(CHAT_QUESTION);
+  await expect(page.locator('#chat-title, h2:has-text("Let\'s have a chat about your plans")')).toHaveCount(0);
+  await expect(page.locator('[data-photo-placeholder] [data-photo-marker]')).toHaveText('Photo to follow');
+  expect(await page.locator('main img, main picture').count(), 'no photographs').toBe(0);
+  for (const gone of ['Which parts of the day?', 'Part of the Grow family', 'Who we help', 'Whoever you are at the wedding']) await expect(page.locator('main h2', { hasText: gone })).toHaveCount(0);
+});
+
+test('the one design: the seating board is clickable, and its card never covers the board', async ({ page }) => {
+  await page.goto('/');
+  const board = page.locator('[data-seating-board]');
+  await expect(board.locator('.sb-head-title')).toHaveText('Find your seat');
+  expect(await board.locator('.sb-card').count()).toBe(8);
+  expect(await board.locator('.sb-peg').count()).toBeGreaterThanOrEqual(11);
+  await page.locator('#moment-speeches').click();
+  await expect(page.locator('#moment-speeches')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#moment-panel-speeches')).toBeVisible();
+  await expect(page.locator('#moment-panel-ceremony')).toBeHidden();
+  const [c, f] = await Promise.all([page.locator('#moment-panel-speeches').boundingBox(), page.locator('.sb-frame').boundingBox()]);
+  const overlap = Math.min(c.x + c.width, f.x + f.width) > Math.max(c.x, f.x) && Math.min(c.y + c.height, f.y + f.height) > Math.max(c.y, f.y);
+  expect(overlap, 'the card sits beside or below the board, never over it').toBe(false);
+  expect(await page.locator('#moment-panel-speeches').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
 });

@@ -16,7 +16,7 @@ async function measure(page) {
     const flags = [...new Set([...document.querySelectorAll('.fact-flag')].filter(vis).map((e) => { const s = getComputedStyle(e); return [s.borderTopStyle, s.borderTopLeftRadius, s.fontSize, s.fontWeight, s.backgroundColor, s.color].join('|'); }))];
     const frameIn = (p) => p.content !== 'none' && p.position === 'absolute' && p.borderTopStyle !== 'none' && parseFloat(p.borderTopWidth) > 0;
     const nested = [...document.querySelectorAll('main *')].filter(vis).filter((e) => { const s = getComputedStyle(e); return /inset/.test(s.boxShadow) || s.borderTopStyle === 'double' || (s.outlineStyle !== 'none' && parseFloat(s.outlineOffset) < 0 && !e.matches(':focus')) || frameIn(getComputedStyle(e, '::before')) || frameIn(getComputedStyle(e, '::after')); })
-      .filter((e) => !e.closest('.tp-frame, .invitation, .keepsakes, .booklet, .guestbook')) // illustrations
+      .filter((e) => !e.closest('.tp-frame, .invitation, .keepsakes, .booklet, .guestbook, .invite, .oos, .sb, .polaroid')) // illustrations (8 Dec: the invitation card, order of service, seating board and Polaroid)
       .map((e) => (e.className.baseVal ?? e.className).toString());
     const small = [...document.querySelectorAll('a, button, select, input:not([type="checkbox"]):not([type="radio"]), summary, label.check, label.s-check, .view-option')].filter(vis)
       .filter((e) => !(e.matches('a') && getComputedStyle(e).display === 'inline' && e.closest('p, li, dd, td, figcaption, span')))

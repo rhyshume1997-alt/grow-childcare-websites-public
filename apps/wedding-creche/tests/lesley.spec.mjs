@@ -107,7 +107,7 @@ test.describe('3 and 4. Registration, the crèche, and babysitting as a separate
       }
       await expect(compare).toContainText('To be verified against the Care Inspectorate register before publishing.');
       await expect(compare).toContainText('in a crèche setting');
-      await expect(compare).toContainText('A registered crèche');
+      await expect(compare).toContainText('We are a professionally registered service'); // Rhys's words, 8 Dec
       await expect(compare).toContainText('not a registered service');
       await expect(compare).toContainText('the same team as the crèche');
       await expect(compare).toContainText("isn’t covered by the crèche’s Care Inspectorate registration");

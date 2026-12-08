@@ -63,6 +63,9 @@ html[data-theme="mix"] .cal-title { font: 400 1.6rem/1.3 var(--s-script); }
 .s-menu-card { margin-inline: auto; padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); text-align: center; background: var(--s-panel); border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 6px var(--s-panel), inset 0 0 0 7px var(--s-rule); }
 .s-menu-card .s-list { list-style: none; padding: 0; }
 .s-menu-card .s-intro { margin-inline: auto; }
+/* J (Rhys, 8 Dec): bigger menu headings, each with a clear divider above it, so every section of the menu stands apart */
+.s-menu-card h3 { margin: 1.8rem 0 0.8rem; padding-top: 1.6rem; border-top: 1px solid var(--s-rule-strong); font-size: clamp(1.55rem, 1.35rem + 0.8vw, 1.9rem); }
+.s-menu-card h3::after { content: ""; display: block; width: 2.5rem; height: 1px; margin: 0.6rem auto 0; background: var(--s-rule-strong); }
 
 /* Signature touch: the collections as three printed cards, like the menu */
 .s-stationery .s-card { text-align: center; padding: 1.5rem 1.25rem; border-color: var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); }

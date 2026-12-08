@@ -1,59 +1,15 @@
 ---
-// PREVIEW ONLY: the site address opens this page, where the client chooses which version to look at. At launch the
-// chosen version's home page replaces it (see docs/VERSIONS.md).
-// The shared site checks open the site address, so this page also carries a working simulated enquiry form. With
-// JavaScript it's tucked behind a button, so the page stays a simple choice; without JavaScript it's shown.
+// The site address. The preview is one design (Rhys, 8 Dec): Mix's layout with Designed's table plan and moment cards. The address opens
+// straight onto its home page; its other pages live under /mix, so every link stays inside it. Plain and Designed are still built
+// under /plain and /designed but nothing links to them. At launch the /mix pages move to the root: see docs/VERSIONS.md.
 import Simple from '../layouts/Simple.astro';
-import EnquiryForm from '../components/EnquiryForm.tsx';
-import Fact from '../components/Fact.astro';
-import { VERSIONS, at } from '../lib/versions';
-import { enquiryProps } from '../lib/enquiry';
-const form = enquiryProps();
+import OneHome from '../views/OneHome.astro';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../site.mjs';
 ---
-<Simple path="/" title="Choose a Version to Review | Wedding Crèche Scotland" description="Three versions of the Wedding Crèche Scotland website for review: plain, designed, and a mix of the two. Choose one to look around.">
-  <section class="s-page-head" aria-labelledby="page-title">
-    <div class="s-wrap s-prose">
-      <h1 id="page-title">Wedding Crèche Scotland: choose a version</h1>
-      <p class="s-lede">There are three versions of the website to compare. They have the same pages, the same details and the same enquiry form. Only the look and the layout change.</p>
-      <p>Use the <strong>Version</strong> bar at the top of every page to switch between them at any time. You’ll stay on the same page.</p>
-    </div>
-  </section>
-  <section class="s-section s-section-tight" aria-labelledby="versions-title">
-    <div class="s-wrap">
-      <h2 class="visually-hidden" id="versions-title">The three versions</h2>
-      <ol class="s-cards s-versions">
-        {VERSIONS.map((v, i) => (
-          <li class="s-card">
-            <p class="s-muted">Version {i + 1}</p>
-            <h3><a href={at(v.key, '/')}>{v.label}</a></h3>
-            <p>{v.summary}</p>
-            <p><a class="s-btn" href={at(v.key, '/')}>Open the {v.label} version</a></p>
-          </li>
-        ))}
-      </ol>
-      <p class="s-muted">Every version is a private prototype. Details marked "Unverified", "Proposed" or "Missing" still need your confirmation. Grow Childcare: <Fact path="grow.role_as_parent_brand" /></p>
-    </div>
-  </section>
-  <section class="s-section s-band" aria-labelledby="try-title">
-    <div class="s-wrap s-prose">
-      <h2 class="s-h2" id="try-title">Or try the enquiry form here</h2>
-      <p>It’s the same form in every version. It’s a simulation, so nothing is sent.</p>
-      <p><button type="button" class="s-btn s-btn-quiet" data-enquiry-opener aria-expanded="false" aria-controls="chooser-form" hidden>Show the enquiry form</button></p>
-      <div id="chooser-form" data-chooser-form>
-        <EnquiryForm client:idle variant="full" {...form} base={at('plain', '/')} />
-      </div>
-    </div>
-  </section>
-  <script>
-    const btn = document.querySelector<HTMLButtonElement>('[data-enquiry-opener]');
-    const panel = document.querySelector<HTMLElement>('[data-chooser-form]');
-    if (btn && panel) {
-      panel.hidden = true; btn.hidden = false;
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open;
-        btn.textContent = open ? 'Hide the enquiry form' : 'Show the enquiry form';
-      });
-    }
-  </script>
+<Simple version="mix" path="/mix" title="Wedding Crèche Scotland | Wedding and Event Childcare"
+  description="Wedding Crèche Scotland looks after the little guests at weddings and events, so couples, families and guests can enjoy the day. Tell us about yours."
+  jsonLd={[jsonld.webSite(SITE_KEY), jsonld.organization({ siteKey: SITE_KEY, name: getSite(SITE_KEY).name })]}>
+  <OneHome />
 </Simple>

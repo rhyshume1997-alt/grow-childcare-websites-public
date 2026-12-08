@@ -21,6 +21,13 @@ export function at(v: Version, path: string): string {
 }
 
 /** The switcher bar and the choose-a-version page exist only in previews. A production build never shows them. */
+// Rhys chose one design to send Lesley (8 Dec): Mix's layout with Designed's table plan and moment cards. The site address opens
+// straight onto it, and nothing a visitor can see links to the other versions. Plain and Designed are still built under /plain and
+// /designed, unlinked, unlisted and not indexable (the same treatment as CASS). Set SHOW_VERSION_LINKS to true to bring back the
+// version links and the choose-a-version page.
+export const ONE_DESIGN: Version = 'mix';
+export const SHOW_VERSION_LINKS = false;
+
 export function showVersionSwitcher(env: Record<string, string | undefined> = process.env): boolean {
   return siteEnv(env) !== 'production';
 }
@@ -28,7 +35,7 @@ export function showVersionSwitcher(env: Record<string, string | undefined> = pr
 /** Titles and descriptions must be unique across the site, so the Plain and Mix pages say which version they are.
  *  Designed keeps its own wording unchanged. Remove this at launch along with the other versions. */
 export function versionMeta(v: Version, title: string, description: string) {
-  if (v === 'designed') return { title, description };
+  if (v === ONE_DESIGN) return { title, description }; // the one design is just the site; the unlinked versions say which they are
   const label = VERSIONS.find((x) => x.key === v)!.label;
   // Descriptions stay within 160 characters: drop closing sentences until the version note fits.
   const sentences = description.match(/[^.!?]+[.!?]+/g) ?? [description];

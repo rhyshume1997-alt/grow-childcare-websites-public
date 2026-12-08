@@ -1,14 +1,14 @@
 ---
 import Simple from '../layouts/Simple.astro';
-import { VERSIONS, at } from '../lib/versions';
+import { ONE_DESIGN, at } from '../lib/versions';
 ---
 <Simple path="/404" title="Page Not Found | Wedding Crèche Scotland" description="This page has wandered off. Head back to the home page to find wedding and event childcare." noindex>
   <section class="s-page-head" aria-labelledby="page-title">
     <div class="s-wrap s-prose">
       <h1 id="page-title">This page can’t be found</h1>
       <p class="s-lede">The page you’re looking for has moved or never existed.</p>
-      <p class="s-actions"><a class="s-btn" href="/">Choose a version</a></p>
-      <ul class="s-list">{VERSIONS.map((v) => <li><a href={at(v.key, '/')}>{v.label} version: home page</a> or <a href={at(v.key, '/enquire')}>make an enquiry</a></li>)}</ul>
+      <p class="s-actions"><a class="s-btn" href="/">Back to the home page</a></p>
+      <p><a href={at(ONE_DESIGN, '/enquire')}>Make an enquiry</a></p>
     </div>
   </section>
 </Simple>

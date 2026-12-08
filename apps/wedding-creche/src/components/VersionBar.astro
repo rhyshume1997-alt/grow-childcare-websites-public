@@ -3,10 +3,10 @@
 // three versions on one link. Each link opens the same page in the other version. It renders nothing in a production
 // build, and it's self-contained (markup and styles here), so removing it at launch is: delete this file and its one
 // line in each layout. See docs/VERSIONS.md.
-import { VERSIONS, at, showVersionSwitcher, type Version } from '../lib/versions';
+import { VERSIONS, at, showVersionSwitcher, SHOW_VERSION_LINKS, type Version } from '../lib/versions';
 interface Props { current?: Version; path?: string }
 const { current, path = '/' } = Astro.props;
-const show = showVersionSwitcher();
+const show = showVersionSwitcher() && SHOW_VERSION_LINKS; // one design (8 Dec): no links to the other versions
 ---
 {show && (
   <nav class="vb" aria-label="Review versions" data-version-switcher>

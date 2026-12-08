@@ -6,4 +6,4 @@ interface Props { parts: Part[] }
 const { parts } = Astro.props;
 const MARKER: Record<string, string> = { price: 'Price to follow', email: 'Email address to follow' };
 ---
-{parts.map((p) => ('text' in p ? p.text : p.value ?? <span class="to-confirm" data-private-slot={p.id}>{MARKER[p.slot]}</span>))}
+{parts.map((p) => ('text' in p ? (p.em ? <em>{p.text}</em> : p.text) : p.value ?? <span class="to-confirm" data-private-slot={p.id}>{MARKER[p.slot]}</span>))}

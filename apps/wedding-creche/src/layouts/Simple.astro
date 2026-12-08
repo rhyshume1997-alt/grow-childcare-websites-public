@@ -10,14 +10,19 @@ import ReviewViewScript from '../components/ReviewViewScript.astro';
 import VersionBar from '../components/VersionBar.astro';
 import PressFeedback from '../components/PressFeedback.astro';
 import { familyLinks } from '../lib/family';
-import { at, VERSIONS, type Version } from '../lib/versions';
+import { at, VERSIONS, ONE_DESIGN, SHOW_VERSION_LINKS, type Version } from '../lib/versions';
 import { SITE_KEY } from '../site.mjs';
 import '../styles/simple.css';
 import '../styles/theme-plain.css';
 import '../styles/theme-mix.css';
 import '../styles/system.css';
 interface Props { version?: Extract<Version, 'plain' | 'mix'>; path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
-const { version, path, title, description, noindex = false, jsonLd = [] } = Astro.props;
+const { version: given, path, title, description, noindex: noindexProp = false, jsonLd = [] } = Astro.props;
+// One design (8 Dec): the shared pages (404, the no-JavaScript fallback) belong to it too, so they use its look and its links.
+const version = given ?? (SHOW_VERSION_LINKS ? undefined : (ONE_DESIGN as Extract<Version, 'plain' | 'mix'>));
+// One design (8 Dec): the Plain pages are kept, unlinked and never indexable. The site address shows the same home page as /mix, so
+// only /mix is indexable (one copy, one canonical).
+const noindex = noindexProp || given === 'plain' || /^\/(index\.html)?$/.test(Astro.url.pathname);
 const theme = version ?? 'plain';
 const links = familyLinks();
 const pagePath = version ? path.replace(new RegExp(`^/${version}`), '') || '/' : '/';
