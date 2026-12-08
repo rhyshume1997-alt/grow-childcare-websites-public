@@ -5,4 +5,5 @@
 export const SITE_KEY = 'cass';
 export const VERSION_KEYS = ['plain', 'designed', 'mix'];
 const PAGES = ['', '/our-services', '/holiday-club', '/prices', '/contact-us'];
-export const INDEXABLE_PAGES = ['/', ...VERSION_KEYS.flatMap((v) => PAGES.map((p) => `/${v}${p}`))];
+// One design is shared in the preview (designed), so only its pages are listed. /plain and /mix are still built but not listed or linked.
+export const INDEXABLE_PAGES = PAGES.map((p) => `/designed${p}`);

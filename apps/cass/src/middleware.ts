@@ -4,6 +4,7 @@ import { defineMiddleware } from 'astro:middleware';
 
 export const onRequest = defineMiddleware((context, next) => {
   const m = context.url.pathname.match(/^\/(plain|designed|mix)(?:\/|\.html$|$)/);
-  context.locals.version = (m?.[1] ?? 'root') as 'plain' | 'designed' | 'mix' | 'root';
+  const home = /^\/(index\.html)?$/.test(context.url.pathname); // the site address shows the designed version, the one design in this preview
+  context.locals.version = (m?.[1] ?? (home ? 'designed' : 'root')) as 'plain' | 'designed' | 'mix' | 'root';
   return next();
 });

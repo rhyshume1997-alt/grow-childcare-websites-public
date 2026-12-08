@@ -14,6 +14,9 @@ export const VERSION_BLURBS: Record<Version, string> = {
 };
 
 export const VERSION_SWITCHER = true;
+// Rhys chose one design (the designed version) to send Lesley, so the bar shows no links to the other versions. Plain and Mix are still built under
+// /plain and /mix, unlinked. Set this to true to bring the Version row and the "About these versions" link back.
+export const SHOW_VERSION_LINKS = false;
 export const switcherOn = () => VERSION_SWITCHER && process.env.SITE_ENV !== 'production';
 
 // A link inside a version. Pass the path as it would be in a single version site, for example "/contact-us?service=riverside#enquire".

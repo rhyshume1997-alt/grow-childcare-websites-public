@@ -4,7 +4,7 @@ The client can compare three versions of the CASS site on one preview link and f
 
 | Address | What it is |
 |---|---|
-| `/` | A simple choose-a-version page (with the working simulated enquiry form, so it is a complete page on its own) |
+| `/` | The designed version's home page (the one design in the preview; its other pages are under `/designed`). Nothing on the site links to Plain or Mix |
 | `/plain` and its pages | **Plain.** The straight-to-the-point version: classic black on white, Georgia, big text, the phone and email table straight under the heading, every service laid out in full, nothing collapsed, nothing that moves. No staff lanyards (a plain list of managers) |
 | `/designed` and its pages | **Designed.** Exactly the design on `cass/creative-revision` (accordion directory, journey, editorial offers, lanyards) |
 | `/mix` and its pages | **Mix.** The plain structure and clarity, with the palette (linen, fern, olive, terracotta, forest), Fraunces and Source Serif 4, a numbered school day with a thin line, and the staff lanyards |
@@ -20,6 +20,10 @@ Each version has the same five pages: home, `/our-services`, `/holiday-club`, `/
 - **Styles are separate on purpose.** `styles/site.css` (designed) and `styles/simple.css` (plain and mix) are linked by their layouts only, so neither leaks into the other.
 
 A middleware (`src/middleware.ts`) works out the version from the page address, and `vlink()` keeps every internal link inside its version.
+
+## One design in the preview (8 Dec 2026)
+
+Rhys chose the designed version to send Lesley. The site address opens straight onto it, and the bar has no Plain, Designed or Mix links and no "About these versions" link (`SHOW_VERSION_LINKS = false` in `src/lib/versions.ts`; set it to `true` to bring them back). The Markers switch stays. `/plain` and `/mix` are still built, unlisted and unlinked, and their code is untouched. The sitemap lists the designed pages only.
 
 ## The switcher is preview only and easy to remove
 

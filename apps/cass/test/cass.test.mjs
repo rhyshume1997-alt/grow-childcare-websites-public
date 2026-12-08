@@ -71,34 +71,41 @@ test('the demonstration staff from the supplied lanyard prompt appear nowhere in
 
 const VERSIONS = ['plain', 'designed', 'mix'];
 const PAGE_PATHS = ['', '/our-services', '/holiday-club', '/prices', '/contact-us'];
-test('built pages: the five existing pages exist once per version (/plain, /designed, /mix), the site address is the choose-a-version page, nothing else is indexable', { skip: !fs.existsSync(dist) }, () => {
+test('built pages: the five existing pages exist once per version (/plain, /designed, /mix), the site address is the designed home, only the designed pages are listed', { skip: !fs.existsSync(dist) }, () => {
   for (const f of ['index.html', '404.html', 'enquiry-simulated.html']) assert.ok(fs.existsSync(path.join(dist, f)), f);
   for (const v of VERSIONS) for (const p of PAGE_PATHS) assert.ok(fs.existsSync(path.join(dist, p ? `${v}${p}.html` : `${v}.html`)), `${v}${p}`);
   const sitemap = read(path.join(dist, 'sitemap.xml'));
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-  assert.deepEqual(locs, ['/', ...VERSIONS.flatMap((v) => PAGE_PATHS.map((p) => `/${v}${p}`))].sort());
-  const choose = read(path.join(dist, 'index.html'));
-  for (const v of VERSIONS) assert.match(choose, new RegExp(`href="/${v}"`), `the choose page links to /${v}`);
+  assert.deepEqual(locs, PAGE_PATHS.map((p) => `/designed${p}`).sort());
+  const root = read(path.join(dist, 'index.html'));
+  assert.match(root, /Out of school care for families across East Renfrewshire/, 'the site address is the designed home page');
+  assert.doesNotMatch(root, /Choose a version of the site/);
 });
 
-test('versions: every internal link on a version page stays inside that version, and the version bar is on every version page but not on the choose page', { skip: !fs.existsSync(dist) }, () => {
+test('versions: every internal link on a version page stays inside that version, and the bar carries no links to other versions anywhere', { skip: !fs.existsSync(dist) }, () => {
   for (const v of VERSIONS) for (const p of PAGE_PATHS) {
     const full = read(path.join(dist, p ? `${v}${p}.html` : `${v}.html`));
-    assert.match(full, /data-version-bar/, `${v}${p} has the version bar`);
-    const html = full.replace(/<nav class="vbar[\s\S]*?<\/nav>/, ''); // the bar itself links to the other versions, by design
+    assert.doesNotMatch(full, /data-version-bar|data-version=|About these versions/, `${v}${p}: no switcher and no link to another version`);
+    assert.match(full, /data-markers/, `${v}${p}: the Markers switch stays`);
+    const html = full;
     for (const m of html.matchAll(/\bhref="(\/[^"]*)"/g)) {
       const href = m[1];
       if (/^\/(_astro|fonts|favicon)/.test(href) || href === '/') continue; // assets, and the one link back to the choose page
       assert.ok(href.startsWith(`/${v}`) || href.startsWith('/enquiry-simulated'), `${v}${p}: link ${href} leaves the version`);
     }
   }
-  assert.doesNotMatch(read(path.join(dist, 'index.html')), /data-version-bar/);
+  for (const f of files(dist, ['.html'])) {
+    const t = read(f);
+    if (path.relative(dist, f).startsWith('plain') || path.relative(dist, f).startsWith('mix')) continue; // those two are unlinked, and may link inside themselves
+    assert.doesNotMatch(t, /href="\/(plain|mix)["\/#?]/, `${path.relative(dist, f)} links to a version that is not part of the preview`);
+  }
 });
 
 test('versions: the switcher is preview only (off when SITE_ENV is production) and removable in one place', () => {
   assert.match(read(path.join(app, 'src/components/VersionBar.astro')), /switcherOn\(\)/);
   assert.match(read(path.join(app, 'src/lib/versions.ts')), /process\.env\.SITE_ENV !== 'production'/);
   assert.match(read(path.join(app, 'src/lib/versions.ts')), /export const VERSION_SWITCHER = true/);
+  assert.match(read(path.join(app, 'src/lib/versions.ts')), /export const SHOW_VERSION_LINKS = false/, 'the links to the other versions are off');
   const users = files(path.join(app, 'src'), ['.astro']).filter((f) => /<VersionBar /.test(read(f)) && !f.endsWith('VersionBar.astro')).map((f) => path.relative(app, f)).sort();
   assert.deepEqual(users, ['src/layouts/Base.astro', 'src/layouts/Simple.astro'], 'the bar is included from the two layouts only');
 });
@@ -292,7 +299,7 @@ test('built pages: customers only. No recruitment, hiring, careers, HR or traini
 test('built pages: the company note is in every page of every version, and no Google Business Profile, review or map feature exists', { skip: !fs.existsSync(dist) }, () => {
   for (const f of files(dist, ['.html'])) {
     const html = read(f);
-    if (/^(404|enquiry-simulated)\.html$/.test(path.basename(f)) || path.basename(f) === 'index.html') continue;
+    if (/^(404|enquiry-simulated)\.html$/.test(path.basename(f))) continue;
     assert.match(html, /Grow Childcare, formerly Clarkston After School Service Ltd, trading since 2014\./, `${path.basename(f)} has the company note`);
   }
   for (const f of files(dist, ['.html'])) assert.doesNotMatch(read(f), /business profile|google reviews?|leave a review|maps\.google|google\.com\/maps|g\.page|<iframe/i, `${path.basename(f)}`);
@@ -451,7 +458,7 @@ test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three version
   try {
     const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_ENQUIRY_LIVE: '1' }, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stdout + r.stderr);
-    assert.match(read(path.join(outDir, 'index.html')), /data-live-enquiry/, 'the chooser page form is live too');
+    assert.match(read(path.join(outDir, 'index.html')), /data-live-enquiry/, 'the site address (the designed home) form is live too');
     assert.doesNotMatch(read(path.join(outDir, 'index.html')), /simulated for now|data-simulated-enquiry/, 'and carries no simulation hint');
     for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'plain.html', 'mix.html', 'designed.html']) {
       const html = read(path.join(outDir, f));
@@ -493,7 +500,7 @@ test('parent comments: the four comments are in word for word, shown with placeh
   }
 });
 
-test('the default build is still a simulation: the form and the "simulated for now" hint are there on the chooser and all three versions', { skip: !fs.existsSync(dist) }, () => {
+test('the default build is still a simulation: the form and the "simulated for now" hint are there on the site address and all three versions', { skip: !fs.existsSync(dist) }, () => {
   for (const f of ['index.html', 'plain.html', 'designed.html', 'mix.html', 'plain/contact-us.html']) {
     const html = read(path.join(dist, f));
     assert.match(html, /data-simulated-enquiry/, `${f}: simulated form`);
@@ -563,7 +570,7 @@ test('voice: no stock phrases, no em dashes and at most one exclamation mark on 
     assert.doesNotMatch(text, stock, `${name}: stock phrase`);
     assert.ok(!text.includes('—'), `${name}: em dash`);
     // Rhys's home page copy has seven exclamation marks, so the three home pages may have seven. Every other page keeps to one.
-    const limit = /^(plain|designed|mix)\.html$/.test(name) ? 7 : /contact-us\.html$/.test(name) ? 2 : 1; // the Contact us pages share Rhys's "We'd love to hear from you!" block, which has two
+    const limit = /^(plain|designed|mix|index)\.html$/.test(name) ? 7 : /contact-us\.html$/.test(name) ? 2 : 1; // the Contact us pages share Rhys's "We'd love to hear from you!" block, which has two
     assert.ok((text.match(/!/g) || []).length <= limit, `${name}: more than ${limit} exclamation mark(s)`);
   }
 });

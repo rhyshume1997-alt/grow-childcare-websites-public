@@ -1,54 +1,7 @@
 ---
-// The site address. PREVIEW ONLY: a simple choose-a-version page, so the client can open the plain, designed or mix version of the site
-// from one link. It also carries the working enquiry form (simulated), so this page is a complete page on its own.
-// At launch this page goes, and the chosen version moves to the root: see OPTIONS.md.
-import Simple from '../layouts/Simple.astro';
-import CassFact from '../components/CassFact.astro';
-import EnquiryForm from '../components/EnquiryForm.tsx';
-import { routingForClient, ROUTE_OPTIONS } from '../lib/cass';
-import { VERSIONS, VERSION_LABELS, VERSION_BLURBS } from '../lib/versions';
-// The same private build setting as the enquiry section on the version pages: without it the form is a simulation.
-const live = process.env.CASS_ENQUIRY_LIVE === '1';
-const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
-const turnstileSiteKey = live ? (process.env.CASS_TURNSTILE_SITE_KEY || null) : null; // public key, read at build
+// The site address. The preview is one design, the designed version, so the address opens straight onto its home page. Its other pages live under
+// /designed (the middleware gives this page the designed version, so every link stays inside it). The plain and mix versions are still built under
+// /plain and /mix but nothing links to them. At launch the designed pages move to the root: see OPTIONS.md.
+import DesignedHome from '../views/DesignedHome.astro';
 ---
-<Simple
-  path="/"
-  title="Clarkston After School Service | Choose a version of the site"
-  description="Three versions of the Clarkston After School Service website to compare: plain, designed and mix. Pick one to look around."
->
-  <section class="page-head" aria-labelledby="page-h">
-    <div class="wrap">
-      <h1 id="page-h" class="page-title">Choose a version of the site</h1>
-      <p class="lede">This is a private preview of the Clarkston After School Service website in three versions. All three show the same services, the same hours and the same facts. Pick one to look around. A bar at the top of every page lets you switch to another version, landing on the same page.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-label="The three versions">
-    <div class="wrap">
-      <ul class="choose" role="list">
-        {VERSIONS.map((v) => (
-          <li>
-            <h2><a href={`/${v}`} data-version-choice={v}>{VERSION_LABELS[v]} version</a></h2>
-            <p>{VERSION_BLURBS[v]}</p>
-            <p><a class="btn btn--primary" href={`/${v}`} data-version-choice={v}>Open the {VERSION_LABELS[v].toLowerCase()} version<span class="visually-hidden"> of the site</span></a></p>
-          </li>
-        ))}
-      </ul>
-      <p class="hint">The version bar and this page are only for comparing. They come out when the site goes live.</p>
-    </div>
-  </section>
-
-  <section class="band" id="enquire" aria-labelledby="enquire-h">
-    <div class="wrap enquire-grid">
-      <div class="enquire-intro">
-        <h2 id="enquire-h">Get in touch</h2>
-        <p>Pick your service from the list and send us a message. The team will get back to you in person.</p>
-        {!live && <p class="hint"><CassFact path="local.enquiry.mailbox" variant="inline" /></p>}
-      </div>
-      <div class="enquire-form">
-        <EnquiryForm client:visible table={routingForClient} routeOptions={ROUTE_OPTIONS} live={live} ack={ack} turnstileSiteKey={turnstileSiteKey} />
-      </div>
-    </div>
-  </section>
-</Simple>
+<DesignedHome />

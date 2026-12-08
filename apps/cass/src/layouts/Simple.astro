@@ -14,7 +14,9 @@ import CassFact from '../components/CassFact.astro';
 import simpleCss from '../styles/simple.css?url';
 import systemCss from '../styles/system.css?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
-const { path, title, description, noindex = false, jsonLd = [] } = Astro.props;
+const { path, title, description, noindex: noindexProp = false, jsonLd = [] } = Astro.props;
+// Plain and mix are still built but are not part of the preview any more: they are not linked, not listed and not indexable.
+const noindex = noindexProp || Astro.locals.version === 'plain' || Astro.locals.version === 'mix';
 const site = getSite(SITE_KEY);
 const v = Astro.locals.version;
 const L = (p: string) => vlink(v, p);

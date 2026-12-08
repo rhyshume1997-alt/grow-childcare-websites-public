@@ -21,11 +21,13 @@ import { fact } from '../lib/cass';
 const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.name').value) });
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
+// The site address shows this same page (and is not indexable, see the layout). Its title and description are worded a little differently so no two pages share them.
+const atRoot = /^\/(index\.html)?$/.test(Astro.url.pathname);
 ---
 <Base
   path="/"
-  title="After School Care East Renfrewshire | Clarkston After School"
-  description="Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch."
+  title={atRoot ? 'Clarkston After School Service | Out of school care' : 'After School Care East Renfrewshire | Clarkston After School'}
+  description={atRoot ? 'Clarkston After School Service runs breakfast club, after school care and holiday club for primary school children across East Renfrewshire. Find your service.' : 'Breakfast club, after school care and holiday club for primary children across East Renfrewshire. Find your service and get in touch.'}
   jsonLd={[jsonld.webSite(SITE_KEY), org]}
 >
   <HomeIntro />

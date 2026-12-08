@@ -4,12 +4,12 @@
 // look. It renders nothing when VERSION_SWITCHER is false in lib/versions.ts or when the build is SITE_ENV=production.
 // It also holds the Markers switch: Annotated (the default), Clean (every marker hidden) and Notes (each marker says why). The choice is remembered.
 // To remove it at launch: delete the <VersionBar /> lines in the layouts (grep VersionBar), then delete this file. See OPTIONS.md.
-import { VERSIONS, VERSION_LABELS, switcherOn, vlink } from '../lib/versions';
+import { VERSIONS, VERSION_LABELS, SHOW_VERSION_LINKS, switcherOn, vlink } from '../lib/versions';
 interface Props { path: string }
 const { path } = Astro.props;
 const current = Astro.locals.version;
 ---
-{switcherOn() && current !== 'root' && (
+{switcherOn() && SHOW_VERSION_LINKS && current !== 'root' && (
   <nav class="vbar" aria-label="Choose a version of the site" data-version-bar>
     <span class="vbar-label">Version:</span>
     <ul>
@@ -26,7 +26,7 @@ const current = Astro.locals.version;
     <a class="vbar-choose" href="/">About these versions</a>
   </nav>
 )}
-{switcherOn() && current === 'root' && (
+{switcherOn() && (!SHOW_VERSION_LINKS || current === 'root') && (
   <div class="vbar" data-markers-bar>
     <div class="vbar-markers" role="group" aria-label="Show markers" data-markers>
       <span class="vbar-label">Markers:</span>

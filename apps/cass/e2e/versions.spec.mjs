@@ -1,4 +1,4 @@
-// The three versions on one site: the choose-a-version page, the preview-only switcher, and the plain and mix versions
+// One design in the preview (designed) with the plain and mix versions still built but unlinked, and the plain and mix versions
 // (same facts as the designed version, different markup). The designed version is covered by cass.spec.mjs.
 import { test, expect, VERSIONS, PAGE_PATHS } from './fixtures.mjs';
 
@@ -22,38 +22,36 @@ for (const v of VERSIONS) {
   });
 }
 
-test.describe('choose-a-version page and the switcher', () => {
-  test('the site address is a simple choose-a-version page with the three versions and no version bar', async ({ page }, info) => {
-    await page.goto(`${info.project.use.baseURL}/`); // a full address, so it is the site root and not the designed version
-    await expect(page.locator('h1')).toHaveText('Choose a version of the site');
-    await expect(page.locator('[data-version-bar]')).toHaveCount(0);
-    for (const v of VERSIONS) await expect(page.locator(`a[data-version-choice="${v}"]`).first()).toHaveAttribute('href', `/${v}`);
-    await page.locator('a[data-version-choice="mix"]').last().click();
-    await expect(page).toHaveURL(/\/mix$/);
+test.describe('one design in the preview', () => {
+  test('the site address opens straight onto the designed home page, with the Markers switch and no link to the other versions', async ({ page }, info) => {
+    await page.goto(`${info.project.use.baseURL}/`);
+    await expect(page.locator('h1')).toHaveText('Out of school care for families across East Renfrewshire');
+    await expect(page.locator('body')).toHaveClass(/s-designed/);
+    await expect(page.locator('[data-version-bar], a[data-version], a[data-version-choice], .vbar-choose')).toHaveCount(0);
+    await expect(page.locator('a[href="/plain"], a[href="/mix"], a[href^="/plain/"], a[href^="/mix/"]')).toHaveCount(0);
+    await expect(page.locator('.vbar-markers button')).toHaveText(['Annotated', 'Clean', 'Notes']);
+    await expect(page.getByText(/choose a version|Plain|Mix\b/i, { exact: false }).filter({ visible: true })).toHaveCount(0);
   });
 
-  for (const v of VERSIONS) {
-    test(`${v}: the version bar shows the three versions, marks the current one, and keeps you on the same page when you switch`, async ({ page }) => {
-      await page.goto(at(v, '/prices'));
-      const bar = page.locator('[data-version-bar]');
-      await expect(bar).toBeVisible();
-      await expect(bar.locator('a[data-version]')).toHaveText(['Plain', 'Designed', 'Mix']);
-      await expect(bar.locator(`a[data-version="${v}"]`)).toHaveAttribute('aria-current', 'page');
-      for (const other of VERSIONS.filter((x) => x !== v)) await expect(bar.locator(`a[data-version="${other}"]`)).toHaveAttribute('href', `/${other}/prices`);
-      const target = VERSIONS.find((x) => x !== v);
-      await bar.locator(`a[data-version="${target}"]`).click();
-      await expect(page).toHaveURL(new RegExp(`/${target}/prices$`));
-      await expect(page.locator('[data-version-bar] a[aria-current="page"]')).toHaveAttribute('data-version', target);
+  for (const v of ['designed']) {
+    test(`${v}: no page shows a Plain, Designed or Mix switcher, and every header link stays in the one design`, async ({ page }) => {
+      for (const p of ['', '/our-services', '/holiday-club', '/prices', '/contact-us']) {
+        await page.goto(at(v, p));
+        await expect(page.locator('[data-version-bar], a[data-version], .vbar-choose')).toHaveCount(0);
+        await expect(page.locator('.vbar-markers')).toBeVisible();
+        const hrefs = await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+        for (const h of hrefs) expect(/^\/(plain|mix)(\/|$|#|\?)/.test(h), `${p}: ${h}`).toBe(false);
+      }
     });
   }
 
-  test('the bar is the first thing after the skip link, reachable by keyboard, with targets of 44px', async ({ page }) => {
-    await page.goto(at('plain'));
+  test('the markers bar is the first thing after the skip link and reachable by keyboard, with targets of 44px', async ({ page }) => {
+    await page.goto(at('designed'));
     await page.keyboard.press('Tab');
     await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
     await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toHaveAttribute('data-version', 'plain');
-    const heights = await page.locator('[data-version-bar] a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+    await expect(page.locator(':focus')).toHaveAttribute('data-markers-set', 'annotated');
+    const heights = await page.locator('.vbar-markers button').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
     for (const h of heights) expect(h).toBeGreaterThanOrEqual(43.5);
   });
 });
