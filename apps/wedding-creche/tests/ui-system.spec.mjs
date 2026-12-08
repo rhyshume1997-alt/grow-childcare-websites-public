@@ -227,3 +227,22 @@ test.describe('W-05 (approved 1 Dec): standalone links and the "On this page" ro
     });
   }
 });
+
+// Rhys, 8 Dec: one set of fonts on the one design. Cards keep their invitation feel through layout only, so the script font is for the
+// logo and the short section headings, italics only for words Rhys italicised, and there are no small capitals or spaced capitals.
+test('the one design uses the site’s heading and body fonts everywhere: no one-off script, italic or small-caps text', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'computed fonts checked once, at desktop');
+  for (const url of ['/', '/mix/our-childcare', '/mix/enquire', '/mix/privacy']) {
+    await page.goto(url);
+    const odd = await page.evaluate(() => [...document.querySelectorAll('body *')].flatMap((e) => {
+      if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return [];
+      const cs = getComputedStyle(e), out = [];
+      if (/Petit/.test(cs.fontFamily) && !e.closest('.s-brand, h2.s-script')) out.push('script');
+      if (cs.fontStyle === 'italic' && e.tagName !== 'EM') out.push('italic');
+      if (cs.fontVariantCaps !== 'normal') out.push('small caps');
+      if (cs.textTransform === 'uppercase' && !e.closest('.s-brand')) out.push('capitals');
+      return out.length ? [`${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}": ${out.join(', ')}`] : [];
+    }));
+    expect(odd, url).toEqual([]);
+  }
+});

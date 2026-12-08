@@ -28,6 +28,9 @@ html[data-theme="mix"] {
   --s-size: 1.3rem; /* EB Garamond has a small x-height */
   --s-measure: 58ch; /* and narrow letters, so fewer "0" widths make a comfortable line */
   --s-radius: 2px;
+  /* One font for every card title (Rhys, 8 Dec): the site's heading font and weight, the size of the package names (H).
+     Cards keep their invitation feel through layout only: the card, the border, the centring and the dividers. */
+  --s-card-title: 600 clamp(1.45rem, 1.3rem + 0.6vw, 1.75rem)/1.3 var(--s-head);
 }
 html[data-theme="mix"] h1, html[data-theme="mix"] h2, html[data-theme="mix"] h3 { font-weight: 600; }
 html[data-theme="mix"] .s-script { font-family: var(--s-script); font-weight: 400; font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); line-height: 1.3; }
@@ -43,8 +46,8 @@ html[data-theme="mix"] .rsvp-form .btn, html[data-theme="mix"] .thanks .btn { bo
 html[data-theme="mix"] .s-footer { background: var(--s-band); }
 html[data-theme="mix"] .proto-bar { background: #493b35; }
 html[data-theme="mix"] .date-card { border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); text-align: center; margin-inline: auto; }
-html[data-theme="mix"] .date-card-title { font: 400 2.2rem/1.3 var(--s-script); }
-html[data-theme="mix"] .cal-title { font: 400 1.6rem/1.3 var(--s-script); }
+html[data-theme="mix"] .date-card-title { font: var(--s-card-title); }
+html[data-theme="mix"] .cal-title { font: var(--s-card-title); }
 
 /* Signature touch: the place card from the Designed home page, still and plain */
 .s-placecard { display: block; max-width: 30rem; margin-inline: auto; padding: 1.5rem 1.75rem; text-align: center; text-decoration: none; color: var(--s-ink); background: var(--s-panel); border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 5px var(--s-panel), inset 0 0 0 6px var(--s-rule); }
@@ -55,8 +58,8 @@ html[data-theme="mix"] .cal-title { font: 400 1.6rem/1.3 var(--s-script); }
 .s-placecard-cta::after { content: "→" / ""; margin-left: 0.35rem; font-weight: 400; display: inline-block; text-decoration: none; }
 .s-placecard:hover .s-placecard-cta { text-decoration-thickness: 2px; }
 .s-placecard:active .s-placecard-cta { color: var(--ui-accent); }
-.s-placecard-for { display: block; font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--s-link); }
-.s-placecard-name { display: block; margin: 0.35rem 0; font: 400 2rem/1.35 var(--s-script); }
+.s-placecard-for { display: block; color: var(--s-link); }
+.s-placecard-name { display: block; margin: 0.35rem 0; font: var(--s-card-title); }
 .s-placecard-text { display: block; color: var(--s-muted); }
 
 /* Signature touch: the services menu as a printed card */

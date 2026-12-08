@@ -1,6 +1,6 @@
 ---
 // The seating board for the one design (Rhys, 8 Dec, after his reference): a light natural-wood frame around a cream board, a
-// "Find your seat" header card pegged at the top, and the table cards hanging from thin twine on small wooden pegs, script headings
+// "Find your seat" header card pegged at the top, and the table cards hanging from thin twine on small wooden pegs, headings in the site’s own fonts (8 Dec)
 // on white cards, in two rows, with The Little Guests hanging between them. In our palette, not black and white.
 // Choosing a moment works as before: an ARIA tab set (arrows, Home, End), and its card sits beside the board on wide screens and
 // under it elsewhere, straight, never over it. Without JavaScript every moment's card shows under the board.
@@ -120,8 +120,8 @@ const rows = [TABLES.slice(0, 4), TABLES.slice(4)];
     position: relative; width: min(20rem, 100%); margin: 0.6rem auto clamp(1.6rem, 1rem + 2vw, 2.4rem); padding: 1.1rem 1.25rem 0.9rem;
     background: var(--sb-card); box-shadow: 0 1px 2px rgb(73 59 53 / 0.18), 0 8px 14px -10px rgb(73 59 53 / 0.35);
   }
-  .sb-head-title { margin: 0; font: 400 clamp(2rem, 1.6rem + 1.6vw, 2.75rem)/1.2 var(--s-script, cursive); color: var(--sb-ink); }
-  .sb-head-sub { margin: 0.2rem 0 0; font-style: italic; color: var(--sb-rose); }
+  .sb-head-title { margin: 0; font: var(--s-card-title); color: var(--sb-ink); }
+  .sb-head-sub { margin: 0.2rem 0 0; color: var(--sb-rose); }
 
   /* Twine lines with cards hanging from them. Each card carries its own stretch of twine, so a line still reads as one when the
      cards wrap onto a second line on narrow screens. */
@@ -135,8 +135,8 @@ const rows = [TABLES.slice(0, 4), TABLES.slice(4)];
     content: ""; position: absolute; top: -0.95rem; left: calc(-1 * clamp(0.6rem, 0.3rem + 1vw, 1.25rem) / 2 - 1px);
     right: calc(-1 * clamp(0.6rem, 0.3rem + 1vw, 1.25rem) / 2 - 1px); height: 1px; background: var(--sb-twine);
   }
-  .sb-num { margin: 0; font-style: italic; font-size: 0.95rem; color: var(--sb-rose); }
-  .sb-name { margin: 0.1rem 0 0.5rem; font: 400 clamp(1.45rem, 1.2rem + 0.8vw, 1.8rem)/1.2 var(--s-script, cursive); color: var(--sb-ink); }
+  .sb-num { margin: 0; font-size: 0.95rem; color: var(--sb-rose); }
+  .sb-name { margin: 0.1rem 0 0.5rem; font: 600 var(--s-h3)/1.2 var(--s-head); color: var(--sb-ink); }
   .sb-card ul { list-style: none; margin: 0; padding: 0; font-size: 0.98rem; line-height: 1.55; color: var(--sb-soft); }
   .sb-card li { max-width: none; overflow-wrap: anywhere; }
   .has-little::after, .sb-key-dot {
@@ -151,8 +151,8 @@ const rows = [TABLES.slice(0, 4), TABLES.slice(4)];
     background: var(--sb-card); box-shadow: 0 2px 3px rgb(73 59 53 / 0.16), 0 14px 22px -14px rgb(73 59 53 / 0.4);
   }
   .sb-peg-l { left: 22%; } .sb-peg-r { left: 78%; }
-  .sb-little-title { margin: 0.1rem 0 0.35rem; font: 400 clamp(2.3rem, 1.9rem + 1.6vw, 3.1rem)/1.25 var(--s-script, cursive); color: var(--sb-ink); }
-  .sb-little-line { margin: 0 auto 0.9rem; max-width: 24rem; color: var(--sb-soft); font-style: italic; line-height: 1.5; }
+  .sb-little-title { margin: 0.1rem 0 0.35rem; font: var(--s-card-title); color: var(--sb-ink); }
+  .sb-little-line { margin: 0 auto 0.9rem; max-width: 24rem; color: var(--sb-soft); line-height: 1.5; }
   .sb-moments { list-style: none; margin: 0; padding: 0; }
   .sb-moments li { max-width: none; }
   .sb-moment {
@@ -160,16 +160,16 @@ const rows = [TABLES.slice(0, 4), TABLES.slice(4)];
     color: var(--sb-ink); font: inherit; text-align: center; line-height: 1.3;
   }
   .sb-moment-name { font-size: 1.15rem; text-decoration: underline 1px transparent; text-underline-offset: 0.25em; }
-  .sb-moment-hint { display: block; font-style: italic; font-size: 0.95rem; color: var(--sb-soft); }
+  .sb-moment-hint { display: block; font-size: 0.95rem; color: var(--sb-soft); }
   .sb-moment[aria-selected="true"] .sb-moment-name { color: var(--sb-rose); text-decoration-color: currentColor; }
   @media (hover: hover) and (pointer: fine) { .sb-moment:hover .sb-moment-name { text-decoration-color: #c99f8a; } }
   .sb-moment:focus-visible { outline: 2px solid var(--sb-ink); outline-offset: 1px; }
-  .sb-choose { display: none; margin: 0.6rem 0 0; font-size: 0.95rem; font-style: italic; color: var(--sb-soft); }
+  .sb-choose { display: none; margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--sb-soft); }
   :global(.tabs-ready) .sb-choose { display: block; }
   :global(html:not(.js)) .sb-moment { cursor: default; }
 
   .sb-board p { margin-inline: auto; } /* the page's reading measure would otherwise pull short lines to the left */
-  .sb-key { margin: clamp(1.3rem, 0.9rem + 1vw, 2rem) auto 0; font-style: italic; font-size: 0.98rem; color: var(--sb-soft); }
+  .sb-key { margin: clamp(1.3rem, 0.9rem + 1vw, 2rem) auto 0; font-size: 0.98rem; color: var(--sb-soft); }
   .sb-key-dot { margin: 0 0.3rem 0 0; }
   .sb figcaption { margin: 1rem auto 0; max-width: 40rem; text-align: center; font-size: 1rem; color: var(--sb-soft); text-wrap: balance; }
 
@@ -181,12 +181,12 @@ const rows = [TABLES.slice(0, 4), TABLES.slice(4)];
     box-shadow: 0 2px 3px rgb(73 59 53 / 0.12); scroll-margin: 7rem 0 1rem; text-align: center;
   }
   @media (min-width: 75rem) { .sb-note { text-align: left; } }
-  .sb-note-kicker { margin: 0; font-style: italic; font-size: 0.95rem; color: var(--sb-rose); }
-  .sb-note-title { margin: 0 0 0.5rem; font: 400 2rem/1.25 var(--s-script, cursive); color: var(--sb-ink); }
+  .sb-note-kicker { margin: 0; font-size: 0.95rem; color: var(--sb-rose); }
+  .sb-note-title { margin: 0 0 0.5rem; font: var(--s-card-title); color: var(--sb-ink); }
   .sb-note-lede { margin: 0 0 0.8rem; line-height: 1.6; max-width: none; }
   .sb-note dl { margin: 0; }
   .sb-note dl > div { padding-block: 0.5rem; border-top: 1px solid var(--s-rule, #e4d5c8); }
-  .sb-note dt { font-style: italic; color: var(--sb-rose); font-size: 1rem; max-width: none; }
+  .sb-note dt { font-weight: 600; color: var(--sb-rose); font-size: 1rem; max-width: none; }
   .sb-note dd { margin: 0.1rem 0 0; color: var(--sb-soft); font-size: 1rem; line-height: 1.55; max-width: none; }
 </style>
 

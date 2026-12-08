@@ -184,7 +184,7 @@ textarea.input { min-height: 8rem; resize: vertical; }
 .error-summary h2, .send-error h2 { font-size: 1.25rem; }
 .error-summary ul { padding-left: 1.2rem; margin: 0; }
 .error-summary a { color: var(--s-error); font-weight: 700; }
-.form-sim-note { font-style: italic; }
+.form-sim-note { color: var(--s-muted); }
 .form-required-note { font-weight: 700; }
 .form-foot { margin-top: 1rem; }
 .form-foot .btn { margin-bottom: 1rem; }

@@ -240,26 +240,26 @@ const ICONS: Record<string, string> = {
     background: var(--s-panel); text-align: center;
     border: 1px solid var(--s-rule-strong); box-shadow: inset 0 0 0 6px var(--s-panel), inset 0 0 0 7px var(--s-rule), 0 12px 22px -16px rgb(73 59 53 / 0.45);
   }
-  .invite-title { margin: 0 auto; max-width: 22rem; font: italic 500 clamp(1.45rem, 1.25rem + 0.7vw, 1.75rem)/1.3 var(--s-head); color: var(--s-ink); text-wrap: balance; }
+  .invite-title { margin: 0 auto; max-width: 22rem; font: var(--s-card-title); color: var(--s-ink); text-wrap: balance; }
   .invite-rule { display: block; width: 3rem; height: 1px; margin: 0.9rem auto; background: var(--s-rule-strong); }
-  .invite-top { margin: 0 auto 1.1rem; font-style: italic; color: var(--s-muted); }
+  .invite-top { margin: 0 auto 1.1rem; color: var(--s-muted); }
   .invite-item { padding-top: 0.9rem; border-top: 1px solid var(--s-rule); }
   .invite-item + .invite-item { margin-top: 0.9rem; }
-  .invite-item-title { margin: 0 0 0.25rem; font: 400 clamp(1.6rem, 1.4rem + 0.6vw, 1.9rem)/1.3 var(--s-script); color: var(--s-ink); }
+  .invite-item-title { margin: 0 0 0.25rem; font: 600 var(--s-h3)/1.3 var(--s-head); color: var(--s-ink); }
   .invite p { margin-inline: auto; }
   .invite-item p { margin-block: 0; }
 
-  /* D. The order of service: a cream card, script title, small-caps kicker with a thin rule, and a fine line down the centre
+  /* D. The order of service: a cream card, its title and a line under it with a thin rule (the site's own fonts, 8 Dec), and a fine line down the centre
      with the items either side of it. No times: it's our service, not a schedule. */
   .oos {
     max-width: 52rem; margin: clamp(1.5rem, 1rem + 2vw, 2.5rem) auto 0; padding: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem) clamp(1rem, 0.6rem + 2vw, 2.6rem);
     background: var(--s-panel); text-align: center; border: 1px solid var(--s-rule);
     box-shadow: inset 0 0 0 6px var(--s-panel), inset 0 0 0 7px var(--s-rule);
   }
-  .oos-title { margin: 0; font: 400 clamp(2.1rem, 1.7rem + 1.6vw, 2.9rem)/1.25 var(--s-script); color: var(--s-ink); }
+  .oos-title { margin: 0; font: var(--s-card-title); color: var(--s-ink); }
   .oos-kicker {
     margin: 0.4rem auto 0; padding-bottom: 0.7rem; width: fit-content; min-width: 11rem;
-    font-variant-caps: all-small-caps; letter-spacing: 0.22em; font-size: 1.15rem; color: var(--s-link); border-bottom: 1px solid var(--s-rule-strong);
+    color: var(--s-link); border-bottom: 1px solid var(--s-rule-strong);
   }
   .oos-list { position: relative; list-style: none; margin: 1.6rem 0 0; padding: 0; }
   .oos-list::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--s-rule-strong); }
@@ -269,7 +269,7 @@ const ICONS: Record<string, string> = {
     background: var(--s-panel); border: 1px solid var(--s-rule-strong); border-radius: 50%; color: var(--s-link);
   }
   .oos-icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-  .oos-item-title { position: relative; z-index: 1; width: fit-content; margin: 0 auto 0.3rem; padding: 0.1rem 0.5rem; background: var(--s-panel); font: italic 600 1.25rem/1.3 var(--s-head); color: var(--s-ink); max-width: 20rem; } /* the line passes behind it */
+  .oos-item-title { position: relative; z-index: 1; width: fit-content; margin: 0 auto 0.3rem; padding: 0.1rem 0.5rem; background: var(--s-panel); font: 600 var(--s-h3)/1.3 var(--s-head); color: var(--s-ink); max-width: 20rem; } /* the line passes behind it */
   .oos-item p { position: relative; z-index: 1; margin: 0 auto; max-width: 22rem; padding: 0.25rem 0.5rem; background: var(--s-panel); color: var(--s-muted); font-size: 1.12rem; }
   /* Wider screens: items alternate left and right of the line, each icon sitting on the line */
   @media (min-width: 46rem) {

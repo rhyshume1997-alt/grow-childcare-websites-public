@@ -178,3 +178,31 @@ With `WCS_REVIEW_MARKERS=1`, everything above comes back exactly as before: the 
 - `tests/as-is.spec.mjs` checks the default build.
 - The marker tests run when the build has `WCS_REVIEW_MARKERS=1`.
 - Run the suite on both builds.
+
+## One set of fonts (Rhys, 8 December)
+Every card on the one design uses the site's heading and body fonts. The invitation feel comes from layout only: the card, the border, the centring and the dividers. Card titles share one style (`--s-card-title` in `theme-mix.css`): the heading font, weight 600, the size of the package names. Smaller titles use the site's h3 size.
+
+| Where | Before | Now |
+|---|---|---|
+| Invitation card: "We invite you to look at what we do in a glance" | italic | card title |
+| Invitation card: the line under it | italic | body text |
+| Invitation card: "A registered crèche" and "Babysitting service" | script | heading font, h3 size |
+| Order of service: "Our order of service" | script | card title |
+| Order of service: "Order of service" under the title | small capitals, letter-spaced | body text, the thin rule kept |
+| Order of service: the four item titles | italic | heading font, h3 size |
+| Seating board: "Find your seat", "The Little Guests" and the moment card titles | script | card title |
+| Seating board: the table names | script | heading font, h3 size |
+| Seating board: "Isla & Callum", "Table one" and the other small lines | italic | body text |
+| Seating board: the labels in a moment card ("The little guests" and so on) | italic | body text, weight 600 |
+| Place card: "Reserved for little guests" | spaced capitals | body text |
+| Place card: "The Little Guest Experience" | script | card title |
+| Booking calendar: the month title | script | card title |
+| "A date to remember" card after sending | script | card title |
+| Form note: "This form is a simulation…" | italic | body text, muted |
+
+**Kept:**
+- the logo;
+- Rhys's italic *little*;
+- the site-wide rule that section headings of four words or fewer ("Find their place", "How it works", "Questions") are in the script.
+
+`tests/ui-system.spec.mjs` checks the computed fonts on every page of the one design.
