@@ -702,7 +702,7 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
   });
   test("the home page is Rhys's copy, character for character and in his order, with his notes to Lesley shown as to-confirm markers, and the enquiry form below it", async ({ page, v }) => {
     await page.goto('/');
-    expect(HOME_COPY.length).toBe(40); // his 39 blocks, plus the sentence he added on 8 Dec
+    expect(HOME_COPY.length).toBe(39); // his 39 blocks, with his 8 Dec sentence in place of the old "We've grown quite a bit since then" paragraph
     const text = await page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.draft, .spine, [aria-hidden="true"], svg, .hero-art, .branch-link').forEach((e) => e.remove()); return m.textContent.replace(/\s+/g, ' '); });
     let pos = 0;
     for (const b of HOME_COPY) { const want = (b.parts ? b.parts.map((x) => x.text).join('') : b.text).replace(/\s+/g, ' '); const at = text.indexOf(want, pos); expect(at, `"${want.slice(0, 60)}" is on the ${v} home page, in order`).toBeGreaterThanOrEqual(0); pos = at + want.length; }
@@ -1133,6 +1133,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
     const i = order.findIndex((t) => t === sentence);
     expect(i, 'sentence word for word').toBeGreaterThan(0);
     expect(order[i - 1]).toMatch(/^Our journey started all the way back in 2014/);
+    expect(order.some((t) => t.startsWith("We've grown quite a bit since then")), 'the old near-duplicate paragraph is gone').toBe(false);
     expect(order.some((t) => t.includes('CS2026000473') && !t.startsWith('Registration number CS2026000473'))).toBe(false);
     await expect(page.locator('main')).not.toContainText('CS2026000473');
     await expect(page.locator('footer [data-registration]')).toHaveCount(1);

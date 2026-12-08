@@ -3,7 +3,7 @@
 // mailto links). Anything he may have got wrong is LEFT AS WRITTEN and listed in the hand-over (for example the missing full stop after
 // "familiarity is important"). Lines in [square brackets] are notes to Lesley, shown as visible to-confirm markers, never as final copy.
 // Block types: h1, h2, h3, p (text, or parts with mail links), button (the label of a link out to a business), note (to confirm).
-// Added by Rhys on 8 Dec (word for word): the sentence "With childcare being the root of everything we do, ..." right after the paragraph about how Grow started.
+// Added by Rhys on 8 Dec (word for word): the sentence "With childcare being the root of everything we do, ..." right after the paragraph about how Grow started; it replaces his old paragraph "We've grown quite a bit since then..." (deleted on Rhys's instruction).
 // The registration number CS2026000473 covers all of Grow, so it is a small fact in the site footer, not part of this copy.
 export const HOME_COPY = [
  {
@@ -17,10 +17,6 @@ export const HOME_COPY = [
  {
   "t": "p",
   "text": "With childcare being the root of everything we do, we have grown quite a bit since then, and our love for working with children has taken us beyond the school day and into the world of weddings and events with Wedding Crèche Scotland!"
- },
- {
-  "t": "p",
-  "text": "We've grown quite a bit since then, and our love for working with children has taken us beyond the school day and into the world of weddings and events with Wedding Crèche Scotland!"
  },
  {
   "t": "p",
