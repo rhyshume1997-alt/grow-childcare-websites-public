@@ -56,7 +56,7 @@ html[data-theme="mix"] .cal-title { font: var(--s-card-title); }
    The whole card stays the link; its colours, outline, type and size are unchanged. */
 .s-placecard-cta { color: var(--ui-link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ui-link-line); text-underline-offset: 0.22em; white-space: nowrap; }
 .s-placecard-cta::after { content: "→" / ""; margin-left: 0.35rem; font-weight: 400; display: inline-block; text-decoration: none; }
-.s-placecard:hover .s-placecard-cta { text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) { .s-placecard:hover .s-placecard-cta { text-decoration-thickness: 2px; } }
 .s-placecard:active .s-placecard-cta { color: var(--ui-accent); }
 .s-placecard-for { display: block; color: var(--s-link); }
 .s-placecard-name { display: block; margin: 0.35rem 0; font: var(--s-card-title); }

@@ -257,6 +257,7 @@ const ICONS: Record<string, string> = {
   /* The rest of the welcome: larger reading text, in two columns on wide screens */
   .one-welcome-text { font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem); line-height: 1.6; }
   .one-welcome-text :global(p) { max-width: none; break-inside: avoid; }
+  .one-welcome-text :global(p:last-child) { margin-bottom: 0; }
   @media (min-width: 56rem) { .one-welcome-text { columns: 2; column-gap: 4rem; } }
 
   /* The booking calendar: centred, bigger, one line about confirming */
@@ -325,7 +326,7 @@ const ICONS: Record<string, string> = {
   .one-after :global(p:last-child) { margin-bottom: 0; }
 
   /* H. The packages: the starter package is the feature card, the extras are smaller cards beside it */
-  .one-packages { display: grid; gap: var(--ui-gap); }
+  .one-packages { display: grid; align-items: stretch; gap: var(--ui-gap); } /* equal heights in each row, text from the top */
   @media (min-width: 56rem) {
     .one-packages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .one-package-feature { grid-column: 1 / -1; }
@@ -340,7 +341,7 @@ const ICONS: Record<string, string> = {
   .one-lge { max-width: 52rem; padding: clamp(2rem, 1.4rem + 2.4vw, 3.5rem) clamp(1.25rem, 0.8rem + 3vw, 4rem); border: 1px solid var(--s-rule-strong); }
   .one-lge :global(.s-placecard-name) { font: 600 clamp(2rem, 1.6rem + 1.8vw, 3rem)/1.15 var(--s-head); margin: 0.6rem 0 0.9rem; }
   .one-lge :global(.s-placecard-text) { font-size: 1.3rem; max-width: 34rem; margin-inline: auto; }
-  .one-lge:hover { border-color: var(--s-ink); }
+  @media (hover: hover) and (pointer: fine) { .one-lge:hover { border-color: var(--s-ink); } }
 
   /* Who gets in touch: a row of four cards */
   .one-audiences { --one-min: 14rem; }
@@ -351,6 +352,6 @@ const ICONS: Record<string, string> = {
   .one-closing :global(p) { font-size: 1.35rem; }
   .one-closing :global(.copy-actions) { margin-top: 1.75rem; }
   .one-closing :global(.s-btn) { background: var(--s-accent-ink); color: var(--s-accent); border-color: var(--s-accent-ink); }
-  .one-closing :global(.s-btn:hover) { background: var(--s-panel); border-color: var(--s-panel); color: var(--s-accent); }
+  @media (hover: hover) and (pointer: fine) { .one-closing :global(.s-btn:hover) { background: var(--s-panel); border-color: var(--s-panel); color: var(--s-accent); } }
   .one-closing :global(.s-btn:not(:disabled):active) { background: var(--s-band); border-color: var(--s-band); }
 </style>

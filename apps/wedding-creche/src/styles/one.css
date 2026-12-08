@@ -24,6 +24,8 @@ html[data-theme="mix"] {
 /* ---------- 1. Spacing ---------- */
 html[data-theme="mix"] :is(.s-section, .s-hero) { padding-block: var(--one-space); }
 html[data-theme="mix"] .s-section-tight { padding-block: calc(var(--one-space) * 0.5); }
+/* The last thing in a section adds no space of its own, so every section ends on the same rhythm (polish round) */
+html[data-theme="mix"] :is(.s-section, .s-hero, .s-cta) .s-wrap > :last-child, html[data-theme="mix"] .rsvp-form .form-foot > :last-child { margin-bottom: 0; }
 html[data-theme="mix"] .s-page-head { padding-block: var(--one-space) calc(var(--one-space) * 0.5); }
 html[data-theme="mix"] :is(.s-section, .s-page-head) :is(h2.s-h2, h2.one-h2) { margin: 0 0 var(--one-head-gap); }
 html[data-theme="mix"] .s-intro { margin: 0 0 var(--one-block-gap); }
@@ -60,11 +62,23 @@ html[data-theme="mix"] .s-brand-caps { font: 600 clamp(0.78rem, 0.72rem + 0.25vw
 }
 
 /* ---------- 4. Buttons and links ---------- */
-/* One button everywhere: the system button (48px, the same padding, radius, weight and arrow), pill-shaped on this design */
-/* (Its radius is the system's 6px, the same on every button.) */
+/* One button everywhere: the system button (48px, the same padding, 1px border, 6px radius, weight and arrow). The outlined
+   (ghost) button is the same button with the fill taken away, so it shares every measurement and the same press.
+   Press feedback (polish round, Emil Kowalski's rules): the button shrinks to 97% while held, over 160ms on a strong ease-out
+   curve, listing only the properties that change (never "all"). The darker fill and the shorter ledge stay. With reduced
+   motion there is no movement and nothing animates; the darker fill still shows the press. */
+html[data-theme="mix"] { --one-press-ms: 160ms; --one-ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+html[data-theme="mix"] :is(.btn, .s-btn, .cal-nav) {
+  transition: transform var(--one-press-ms) var(--one-ease-out), background-color var(--one-press-ms) var(--one-ease-out), box-shadow var(--one-press-ms) var(--one-ease-out);
+}
+html[data-theme="mix"] :is(.btn, .s-btn, .cal-nav, .vb-link):not(:disabled):not([aria-disabled="true"]):active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="mix"] :is(.btn, .s-btn, .cal-nav) { transition: none; }
+  html[data-theme="mix"] :is(.btn, .s-btn, .cal-nav, .vb-link):not(:disabled):not([aria-disabled="true"]):active { transform: none; }
+}
 /* The main navigation: no permanent underline. The current page is marked by weight and a fine rule under it, a hover underlines. */
 html[data-theme="mix"] .s-nav a:not(.s-btn) { text-decoration: none; color: var(--s-ink); font-weight: 500; }
-html[data-theme="mix"] .s-nav a:not(.s-btn):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .s-nav a:not(.s-btn):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } }
 html[data-theme="mix"] .s-nav a[aria-current="page"]:not(.s-btn) { font-weight: 700; box-shadow: inset 0 -2px 0 var(--s-link); }
 /* In-text links keep their underline (simple.css) */
 
@@ -75,7 +89,7 @@ html[data-theme="mix"] .s-footer {
   --ui-focus-ring: var(--s-accent-ink);
 }
 html[data-theme="mix"] .s-footer :is(a, a:visited) { color: var(--s-accent-ink); text-decoration-color: rgb(249 244 236 / 0.55); }
-html[data-theme="mix"] .s-footer a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .s-footer a:hover { text-decoration-color: currentColor; } }
 html[data-theme="mix"] .s-footer :focus-visible { outline-color: var(--s-accent-ink); }
 html[data-theme="mix"] .s-footer-grid { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
 @media (min-width: 48rem) and (max-width: 63.99rem) { html[data-theme="mix"] .s-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -98,7 +112,7 @@ html[data-theme="mix"] .rsvp-form .input {
   background: #fffdfa; color: var(--s-ink); font: 400 1.2rem/1.4 var(--s-body);
 }
 html[data-theme="mix"] .rsvp-form textarea.input { min-height: 8rem; }
-html[data-theme="mix"] .rsvp-form .input:hover:not(:disabled) { border-color: var(--s-ink); }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .rsvp-form .input:hover:not(:disabled) { border-color: var(--s-ink); } }
 html[data-theme="mix"] .rsvp-form .input:focus-visible { outline: none; border-color: var(--s-ink); box-shadow: 0 0 0 3px var(--s-panel), 0 0 0 5px var(--ui-focus-ring); }
 html[data-theme="mix"] .rsvp-form .input[aria-invalid="true"] { border-color: var(--s-error); box-shadow: 0 0 0 1px var(--s-error); }
 html[data-theme="mix"] .rsvp-form .input:disabled { background: var(--s-band); color: var(--s-muted); }
@@ -111,12 +125,12 @@ html[data-theme="mix"] .rsvp-form .check:not(.check-inline) {
   position: relative; align-items: center; gap: 0.75rem; min-height: 3.25rem; margin: 0; padding: 0.65rem 0.95rem;
   border: 1px solid var(--s-rule); border-radius: var(--ui-radius); background: var(--s-panel); font-weight: 400; line-height: 1.35;
 }
-html[data-theme="mix"] .rsvp-form .check:not(.check-inline):hover { border-color: var(--s-rule-strong); }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .rsvp-form .check:not(.check-inline):hover { border-color: var(--s-rule-strong); } }
 html[data-theme="mix"] .rsvp-form .check:not(.check-inline):has(input:checked) { border-color: var(--s-ink); background: var(--s-band); box-shadow: inset 0 0 0 1px var(--s-ink); }
 html[data-theme="mix"] .rsvp-form .check:not(.check-inline):has(input:focus-visible) { outline: 3px solid var(--ui-focus-ring); outline-offset: 2px; }
 html[data-theme="mix"] .rsvp-form .check input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--s-ink); }
 html[data-theme="mix"] .rsvp-form .check-inline { margin-top: 0.5rem; }
-html[data-theme="mix"] .rsvp-form :is(.who-options, .check-grid, .check-list) { display: grid; gap: 0.6rem; }
+html[data-theme="mix"] .rsvp-form :is(.who-options, .check-grid, .check-list) { display: grid; align-items: stretch; gap: 0.6rem; } /* every card in a row is as tall as the tallest */
 html[data-theme="mix"] .rsvp-form .who-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 html[data-theme="mix"] .rsvp-form .check-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 html[data-theme="mix"] .rsvp-form .check-list { grid-template-columns: 1fr; }
@@ -129,7 +143,7 @@ html[data-theme="mix"] .rsvp-form .form-foot .btn[type="submit"] { min-height: 3
 .one-card { padding: var(--ui-pad); background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); }
 .one-card > :last-child { margin-bottom: 0; }
 .one-card h3 { font: var(--s-card-title); margin: 0 0 0.5rem; }
-.one-grid { display: grid; gap: var(--ui-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--one-min, 16rem)), 1fr)); list-style: none; margin: 0; padding: 0; }
+.one-grid { display: grid; align-items: stretch; gap: var(--ui-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--one-min, 16rem)), 1fr)); list-style: none; margin: 0; padding: 0; }
 .one-grid > li { max-width: none; }
 .one-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 47.99rem) { .one-grid-2 { grid-template-columns: 1fr; } }
@@ -168,8 +182,7 @@ html[data-theme="mix"] .rsvp-form .form-foot .btn[type="submit"] { min-height: 3
 
 /* ---------- 8. Our childcare ---------- */
 html[data-theme="mix"] .s-price { font-style: normal; } /* one design: no italics (the review build shows "Price to follow" here) */
-.one-page-intro { margin-bottom: 2rem; }
-.one-page-intro .s-photo-frame { aspect-ratio: 4 / 3; }
+.one-page-intro { max-width: 46rem; margin-bottom: 2rem; } /* on its own, at a reading width: no empty photo box (polish round) */
 /* "On this page": wrapping links, not a boxed numbered list */
 html[data-theme="mix"] .one-jump { margin: 0; padding: 1.25rem 0 0; border: 0; border-top: 1px solid var(--s-rule); border-radius: 0; background: none; max-width: none; }
 html[data-theme="mix"] .one-jump .s-contents-title { font: 600 1.1rem/1.3 var(--s-body); color: var(--s-muted); margin: 0 0 0.5rem; }
@@ -179,7 +192,7 @@ html[data-theme="mix"] .one-jump li a {
   display: inline-flex; align-items: center; min-height: var(--ui-tap); padding: 0.3rem 1rem; border: 1px solid var(--s-rule-strong);
   border-radius: 999px; background: var(--s-panel); color: var(--s-ink); text-decoration: none; font-size: 1.1rem;
 }
-html[data-theme="mix"] .one-jump li a:hover { border-color: var(--s-ink); background: var(--s-band); }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .one-jump li a:hover { border-color: var(--s-ink); background: var(--s-band); } }
 /* The menu card: three clearly separate parts, each with its heading beside it on wide screens */
 html[data-theme="mix"] .one-menu { max-width: 60rem; text-align: left; padding: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem); }
 html[data-theme="mix"] .one-menu > .s-h2, html[data-theme="mix"] .one-menu > .s-intro { text-align: center; margin-inline: auto; }
@@ -213,13 +226,13 @@ html[data-theme="mix"] .one-menu-foot { margin: 1.25rem 0 0; padding-top: 1.25re
   .one-compare-col { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 1rem; }
 }
 /* The cost factors: a 2 by 2 grid of cards */
-.one-costs > div { margin: 0; }
+.one-costs > div { margin: 0; } /* grid items stretch: equal heights in each row */
 .one-costs dt { font: var(--s-card-title); margin-bottom: 0.35rem; }
 .one-costs dd { margin: 0; }
 
 /* ---------- 9. Make an enquiry ---------- */
 @media (min-width: 64rem) {
-  html[data-theme="mix"] .one-enquire { max-width: none; grid-template-columns: minmax(0, 1fr) 22rem; gap: 4rem; align-items: start; }
+  html[data-theme="mix"] .one-enquire { max-width: none; grid-template-columns: minmax(0, 1fr) 22rem; gap: 6rem; align-items: start; } /* polish round: more room between the form and "What happens next" */
   html[data-theme="mix"] .one-next { position: sticky; top: calc(var(--one-header-h) + 1.5rem); }
 }
 html[data-theme="mix"] .one-next { padding: 1.75rem; background: var(--s-band); }

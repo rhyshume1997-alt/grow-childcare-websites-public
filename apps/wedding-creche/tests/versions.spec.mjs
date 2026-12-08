@@ -85,9 +85,9 @@ for (const v of SIMPLE) {
       expect(size).toBeGreaterThanOrEqual(20);
       await page.locator('.s-hero .s-btn-big').hover();
       await page.mouse.wheel(0, 1500);
-      await page.waitForTimeout(200); // the buttons' press and hover feedback settles within 120ms
+      await page.waitForTimeout(300); // the buttons' press and hover feedback settles within 160ms
       expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-      // The only transitions are the buttons' press feedback (Rhys, 30 Nov): 80 to 120ms, and nothing else moves.
+      // The only transitions are the buttons' press feedback (Rhys, 30 Nov; 160ms on the one design since the polish round), and nothing else moves.
       const transitions = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => !e.closest('[data-version-switcher]') && !e.matches('.btn, .s-btn, .cal-nav') && parseFloat(getComputedStyle(e).transitionDuration) > 0).length);
       expect(transitions).toBe(0);
     });

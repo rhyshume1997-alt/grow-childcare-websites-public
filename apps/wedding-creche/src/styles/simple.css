@@ -27,7 +27,7 @@ p, ul, ol, dl { margin: 0 0 1em; }
 p, li, dd, dt, figcaption, legend { max-width: var(--s-measure, 66ch); text-wrap: pretty; }
 h3 { text-wrap: balance; }
 a { color: var(--s-link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) { a:hover { text-decoration-thickness: 2px; } }
 :focus-visible { outline: 3px solid var(--s-focus); outline-offset: 2px; }
 main:focus { outline: none; }
 
@@ -80,7 +80,7 @@ html[data-view="clean"] .proto-control { display: none; }
 
 /* Buttons */
 .s-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.6rem 1.4rem; border: 2px solid var(--s-accent); border-radius: var(--s-radius); background: var(--s-accent); color: var(--s-accent-ink); font: 700 1.15rem/1.2 var(--s-body); text-decoration: none; cursor: pointer; }
-.s-btn:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) { .s-btn:hover { text-decoration: underline; } }
 .s-btn-big { min-height: 3.5rem; padding: 0.8rem 1.8rem; font-size: 1.3rem; }
 .s-btn-small { min-height: 2.6rem; font-size: 1.05rem; }
 .s-btn-quiet { background: transparent; color: var(--s-accent); }
@@ -207,7 +207,7 @@ textarea.input { min-height: 8rem; resize: vertical; }
 .cal-grid th { padding: 0.2rem 0; font-weight: 700; font-size: 1rem; color: var(--s-muted); text-align: center; }
 .cal-grid td { padding: 1px; text-align: center; }
 .cal-day { position: relative; width: 100%; aspect-ratio: 1; min-height: 2.5rem; max-height: 3rem; border: 1px solid transparent; background: none; cursor: pointer; font: inherit; font-size: 1.05rem; color: var(--s-ink); }
-.cal-day.is-available:hover { border-color: var(--s-accent); }
+@media (hover: hover) and (pointer: fine) { .cal-day.is-available:hover { border-color: var(--s-accent); } }
 .cal-day.is-unconfirmed::after { content: ""; position: absolute; inset: 12%; border: 2px dotted var(--s-accent); border-radius: 50%; }
 .cal-day.is-unavailable { color: var(--s-muted); cursor: not-allowed; text-decoration: line-through; }
 .cal-day.is-past { color: #8b8b86; cursor: default; }

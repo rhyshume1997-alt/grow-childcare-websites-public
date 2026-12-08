@@ -86,16 +86,17 @@ test.describe('press feedback', () => {
       await btn.evaluate((e) => e.addEventListener('click', (ev) => ev.preventDefault())); // press without leaving the page
       const rest = await btn.evaluate((e) => { const s = getComputedStyle(e); return { t: s.transitionDuration, shadow: s.boxShadow, bg: s.backgroundColor }; });
       const durations = rest.t.split(',').map((d) => parseFloat(d) * (d.includes('ms') ? 1 : 1000));
-      for (const d of durations) { expect(d, v).toBeGreaterThanOrEqual(80); expect(d, v).toBeLessThanOrEqual(120); }
+      // The one design (Mix), polish round: Emil Kowalski's press, 160ms. Plain and Designed keep 80 to 120ms.
+      for (const d of durations) { expect(d, v).toBeGreaterThanOrEqual(80); expect(d, v).toBeLessThanOrEqual(v === 'mix' ? 160 : 120); }
       const box = await btn.boundingBox();
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
-      await page.waitForTimeout(160);
+      await page.waitForTimeout(260);
       const pressed = await btn.evaluate((e) => { const s = getComputedStyle(e); return { transform: s.transform, shadow: s.boxShadow, bg: s.backgroundColor }; });
       await page.mouse.up();
-      const ty = Number((pressed.transform.match(/matrix\(([^)]+)\)/)?.[1] ?? '0,0,0,0,0,0').split(',')[5]);
-      expect(ty, `${v}: moves down 1 to 2px`).toBeGreaterThanOrEqual(1);
-      expect(ty).toBeLessThanOrEqual(2);
+      const mtx = (pressed.transform.match(/matrix\(([^)]+)\)/)?.[1] ?? '1,0,0,1,0,0').split(',').map(Number);
+      if (v === 'mix') expect(mtx[0], `${v}: shrinks to 97%`).toBeCloseTo(0.97, 2);
+      else { expect(mtx[5], `${v}: moves down 1 to 2px`).toBeGreaterThanOrEqual(1); expect(mtx[5]).toBeLessThanOrEqual(2); }
       expect(pressed.shadow, `${v}: shorter shadow`).not.toBe(rest.shadow);
       expect(pressed.bg, `${v}: darker fill`).not.toBe(rest.bg);
     }

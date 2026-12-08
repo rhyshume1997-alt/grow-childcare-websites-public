@@ -238,3 +238,14 @@ With the review markers off, nothing reads "to be confirmed" or "to be supplied"
 ### Not done
 - An accordion for the questions: the wedding site has no accordions (Rhys's earlier decision).
 - New colours, a new body font, a multi-step form, a map and stock photography (the Lead's own skips).
+
+## The polish round (8 December)
+Rhys's condition: a change is made only if it follows Emil Kowalski's design-engineering rules and keeps Impeccable at 25/25. No words changed.
+- Cards in a row are the same height (enquiry options, packages, extras, costs). Grid items stretch to the row.
+- More room between the enquiry form and "What happens next" (a 96px gap).
+- Seating board: more padding inside the table cards and more space between them. The guest names went back up to 16px and the moment hints to 15.2px, so nothing on the board is below a comfortable reading size.
+- One outlined button: the system button with the fill taken away (same padding, 1px border, 6px radius, 48px height).
+- Press feedback on the one design: 97% while held, over 160ms on cubic-bezier(0.23, 1, 0.32, 1), listing only transform, background colour and shadow. With reduced motion there is no movement or animation.
+- Hover effects only apply with a mouse (`@media (hover: hover) and (pointer: fine)`), so a tap on a phone leaves no hover state behind.
+- Every section ends on the standard rhythm (80px desktop, 48px phone). The last element in a section no longer adds its own margin; the seating board was already on it.
+- Our childcare: the empty photo box is gone and the intro sits on its own at a reading width. The home page Polaroid stays.

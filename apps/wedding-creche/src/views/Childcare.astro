@@ -1,7 +1,7 @@
 ---
 // Our childcare for the Plain and Mix versions: one long, plain page with jump links at the top. The section ids match
 // the Designed page, so links between versions land in the same place.
-// The Lead's design review (8 Dec): the intro beside a photograph placeholder, "On this page" as wrapping links, the menu card in three
+// The Lead's design review (8 Dec): the intro on its own (the photo placeholder was taken out in the polish round), "On this page" as wrapping links, the menu card in three
 // clearly separate parts, what we bring in two columns, how it works as a numbered timeline, the two services side by side with an
 // enquiry button under each (only facts already on the site), and the four cost factors as a 2 by 2 grid. A line that needs a detail
 // we don't have yet isn't shown as "to be confirmed": a question is answered "Just ask us", and a row is left out (src/lib/drafts.ts).
@@ -29,16 +29,11 @@ const contents = [
 <section class="s-page-head" aria-labelledby="page-title">
   <div class="s-wrap">
     <nav class="s-breadcrumb" aria-label="Breadcrumb"><ol><li><a href={link('/')}>Home</a></li><li aria-current="page">Our childcare</li></ol></nav>
-    <div class="one-split one-page-intro">
-      <div>
-        {mix && <Thistle class="s-thistle" />}
-        <h1 id="page-title">Childcare that fits around the celebration</h1>
-        <p class="s-lede">{lede}</p>
-        <p class="s-actions"><a class="s-btn" href={link('/enquire')}>Make an enquiry</a></p>
-      </div>
-      {MARKERS
-        ? <div class="s-photo" data-photo-placeholder><div class="s-photo-frame"><span class="to-confirm" data-photo-marker>Photo to follow</span></div></div>
-        : <div class="s-photo" data-photo-placeholder aria-hidden="true"><div class="s-photo-frame"></div></div>}
+    <div class="one-page-intro">
+      {mix && <Thistle class="s-thistle" />}
+      <h1 id="page-title">Childcare that fits around the celebration</h1>
+      <p class="s-lede">{lede}</p>
+      <p class="s-actions"><a class="s-btn" href={link('/enquire')}>Make an enquiry</a></p>
     </div>
     <nav class="s-contents one-jump" aria-labelledby="contents-title">
       <h2 class="s-contents-title" id="contents-title">On this page</h2>

@@ -46,11 +46,11 @@ html[data-theme="plain"] {
   transform: none; /* the press, the ledge shadow and the timing are in section 6 */
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-:is(.btn, .s-btn):hover { background: var(--ui-accent-hover); border-color: var(--ui-accent-hover); color: var(--ui-accent-ink); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { :is(.btn, .s-btn):hover { background: var(--ui-accent-hover); border-color: var(--ui-accent-hover); color: var(--ui-accent-ink); text-decoration: none; } }
 :is(.btn, .s-btn)::before { content: none; }
 /* Secondary: the same button, outlined */
 :is(.btn-quiet, .s-btn-quiet), :is(.btn-quiet, .s-btn-quiet):hover { background: transparent; color: var(--ui-accent); border-color: var(--ui-accent); }
-:is(.btn-quiet, .s-btn-quiet):hover { background: var(--ui-tint); }
+@media (hover: hover) and (pointer: fine) { :is(.btn-quiet, .s-btn-quiet):hover { background: var(--ui-tint); } }
 /* Sizes are one size: the old big and small variants now match */
 :is(.s-btn-big, .s-btn-small, .site-nav .btn, .site-nav .s-btn, .s-nav .s-btn) { min-height: var(--ui-btn-h); padding: var(--ui-btn-pad); font-size: 1.0625rem; }
 /* The arrow: every button that goes to another page ends with the same arrow. Buttons that act on this page don't. */
@@ -109,7 +109,7 @@ html[data-view="clean"] :is(.fact-flag, .proto-control) { display: none !importa
   color: var(--ui-link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px;
   text-decoration-color: var(--ui-link-line); text-underline-offset: 0.22em;
 }
-.text-link:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) { .text-link:hover { text-decoration-thickness: 2px; } }
 a.text-link::after { content: "→" / ""; font-weight: 400; text-decoration: none; display: inline-block; }
 
 /* ---------- 5. Tap targets ---------- */
@@ -134,7 +134,7 @@ html[data-theme="plain"] { --ui-accent-press: #081b2e; --ui-quiet-press: #dfe6ee
   box-shadow: 0 2px 0 var(--ui-ledge);
   transition: transform var(--ui-press-ms) ease, box-shadow var(--ui-press-ms) ease, background-color var(--ui-press-ms) ease, color var(--ui-press-ms) ease;
 }
-:is(.btn, .s-btn, .cal-nav):hover { box-shadow: 0 2px 0 var(--ui-ledge); }
+@media (hover: hover) and (pointer: fine) { :is(.btn, .s-btn, .cal-nav):hover { box-shadow: 0 2px 0 var(--ui-ledge); } }
 :is(.btn, .s-btn, .cal-nav, .vb-link):not(:disabled):not([aria-disabled="true"]):active {
   transform: translateY(1.5px); box-shadow: 0 0.5px 0 var(--ui-ledge);
 }
