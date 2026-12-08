@@ -1,42 +1,6 @@
 ---
-// The choose-a-version page (preview only). The site address opens here; each choice is a full version of Grow.
-import { VERSIONS } from '../../lib/versions.mjs';
-import { SITE_KEY } from '../site.mjs';
-import SeoHead from '@grow/seo/SeoHead.astro';
-import ContactSection from '../components/ContactSection.astro';
-import '../styles/plain.css';
-import PressFeedback from '../components/PressFeedback.astro';
-import '../styles/choose.css';
-import '../styles/ui.css';
+// The site address shows the Designed home (Rhys's one design). Same page as /designed; this copy is noindex so there is one canonical.
+import Layout from '../layouts/DesignedLayout.astro';
+import Home from '../views/HomeDesigned.astro';
 ---
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <SeoHead siteKey={SITE_KEY} path="/" title="Grow Childcare | Choose a version" description="Three versions of the Grow Childcare website for review. Choose one." noindex />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>
-    <main id="main" tabindex="-1" data-page-indexable="false" class="choose">
-      <h1>Grow Childcare</h1>
-      <p class="choose-lede">Three versions of the same website, to look at and compare. Choose one. A bar at the top of every page lets you switch to the same page in another version.</p>
-      <nav aria-label="Choose a version">
-      <ul class="choices">
-        {VERSIONS.map((v, i) => (
-          <li>
-            <h2>{i + 1}. {v.label}</h2>
-            <p>{v.blurb}</p>
-            <p><a class="choose-button" href={`/${v.key}`}>See the {v.label} version</a></p>
-          </li>
-        ))}
-      </ul>
-      </nav>
-      <p class="small">The words, facts and links are the same in all three. Anything not yet confirmed is marked.</p>
-      <section class="choose-contact" aria-labelledby="touch-h"><ContactSection /></section>
-    </main>
-    <PressFeedback />
-  </body>
-</html>
+<Home Layout={Layout} />

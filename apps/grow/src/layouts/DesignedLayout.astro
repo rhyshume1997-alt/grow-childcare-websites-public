@@ -11,7 +11,7 @@ import '../styles/designed.css';
 import '../styles/ui.css';
 import VersionBar from '../components/VersionBar.astro';
 import PressFeedback from '../components/PressFeedback.astro';
-import { linker, versionOfPath, VERSIONS } from '../../lib/versions.mjs';
+import { linker, versionOfPath, VERSIONS, MARKERS_ON } from '../../lib/versions.mjs';
 // Preload the faces used above the fold so text doesn't reflow when they arrive (layout shift).
 import baskervville400 from '@fontsource/baskervville/files/baskervville-latin-400-normal.woff2?url';
 import baskervville400i from '@fontsource/baskervville/files/baskervville-latin-400-italic.woff2?url';
@@ -20,21 +20,26 @@ import spectral400 from '@fontsource/spectral/files/spectral-latin-400-normal.wo
 import spectral500 from '@fontsource/spectral/files/spectral-latin-500-normal.woff2?url';
 import spectral400i from '@fontsource/spectral/files/spectral-latin-400-italic.woff2?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[]; spine?: boolean }
-const { path, title, description, noindex = false, jsonLd = [], spine = false } = Astro.props;
+const { path, title, description, noindex: noindexProp = false, jsonLd = [], spine = false } = Astro.props;
+// The site address shows the same home page as /designed, so only /designed is indexable (one copy, one canonical).
+const noindex = noindexProp || /^\/(index\.html)?$/.test(Astro.url.pathname);
 // What the page-length plant needs to know about each business (the drawing only; names and links are plain HTML).
 const spineServices = JSON.stringify(SERVICES.map((s) => ({ key: s.key, motif: s.motif, ink: s.palette.ink, ink2: s.palette.ink2, wash: s.palette.wash })));
 const site = getSite(SITE_KEY);
 const L = linker(Astro);
 // Each version's pages get their own title and description (the same page appears in three versions, and the SEO check wants unique ones).
-const vLabel = VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label;
-const seoTitle = vLabel ? `${title} · ${vLabel}` : title;
-const seoDescription = vLabel ? `${description} [${vLabel}]` : description;
+// Only Plain and Mix carry their version name in the title (they are noindex); the shown design, Designed, has clean titles.
+const vLabel = ['plain', 'mix'].includes(versionOfPath(Astro.url.pathname) ?? '') ? VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label : undefined;
+// The site address and its form fallback show the same pages as /designed; they are noindex copies, and the SEO check wants every title and description unique.
+const atRoot = /^\/(index\.html|enquiry-simulated(\.html)?)?$/.test(Astro.url.pathname);
+const seoTitle = vLabel ? `${title} · ${vLabel}` : atRoot ? `${title} · Welcome` : title;
+const seoDescription = vLabel ? `${description} [${vLabel}]` : atRoot ? `${description} (site address)` : description;
 const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'For families'], ['/contact', 'Contact']];
 const here = path.replace(/\/$/, '') || '/';
 const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-view={MARKERS_ON ? undefined : 'clean'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +52,7 @@ const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
   <body>
     <VersionBar />
     <a class="skip" href="#main">Skip to content</a>
-    <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>
+    {MARKERS_ON && <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>}
     <header class="site tone-dark"><div class="wrap">
       <a class="brand" href={L('/')}><svg class="brand-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 26V12"/><path d="M14 16C8.5 16 5.5 12.5 5.5 6.5 11.5 6.5 14 10.5 14 16Z"/><path d="M14 11.5c0-5 2.4-8 7.6-8 0 5.2-2.6 8-7.6 8Z"/><path d="M14 16c-3 0-5-2-6-5M14 12.5c1.8-1.3 3.2-3 4.4-5.5"/></svg><span class="brand-word">Grow</span>{" "}<span class="brand-sub">Childcare</span></a>
       <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href)} aria-current={hereRel === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>

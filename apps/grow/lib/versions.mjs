@@ -6,20 +6,25 @@ export const VERSIONS = [
   { key: 'mix', label: 'Mix', blurb: 'Plain layout and clarity, with some of the Grow colours, type and a small leaf touch with the values words.' },
 ];
 export const KEYS = VERSIONS.map((v) => v.key);
-// The switcher bar and the choose-a-version page are for the preview only. Build with GROW_SWITCHER=off to leave them out.
-export const SWITCHER_ON = globalThis.process?.env?.GROW_SWITCHER !== 'off';
+// Rhys chose Designed as Grow's one design. The site address shows it; Plain and Mix are still built under /plain and /mix, unlinked, noindex and unlisted.
+export const SHOWN = 'designed';
+// Markers (To confirm, Unverified, To follow, fact flags, the preview note) and the bar that switches them are off by default: everyone sees the Clean page.
+// Build with GROW_MARKERS=on to bring the markers and the View bar (Annotated | Clean | Notes) back for the team. See OPTIONS.md.
+export const MARKERS_ON = globalThis.process?.env?.GROW_MARKERS === 'on';
 // During the static build the page path ends in .html (format: 'file'); strip it so '/plain.html' is '/plain' and '/plain/about.html' is '/plain/about'.
 const clean = (p) => p.replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
 export const versionOfPath = (p) => { p = clean(p); return KEYS.find((k) => p === `/${k}` || p.startsWith(`/${k}/`)) ?? null; };
+// The version a page is shown as: the site address (/) shows Designed.
+export const shownVersion = (p) => versionOfPath(p) ?? (clean(p) === '/' ? SHOWN : null);
 // L('/about') -> '/designed/about' on a Designed page; L('/') -> '/designed'. Links to other sites and files are left alone.
 export const linker = (Astro) => {
-  const v = versionOfPath(Astro.url.pathname);
+  const v = shownVersion(Astro.url.pathname);
+  const atRoot = clean(Astro.url.pathname) === '/';
   return (href) => {
+    if (atRoot && href === '/enquiry-simulated') return href; // the form's no-JavaScript fallback at the site address
     if (!v || typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//')) return href;
     if (href === '/') return `/${v}`;
     if (href.startsWith('/?') || href.startsWith('/#')) return `/${v}${href.slice(1)}`;
     return `/${v}${href}`;
   };
 };
-// The same page in another version, for the switcher.
-export const swapVersion = (pathname, to) => { const p = clean(pathname), v = versionOfPath(p); return v ? `/${to}${p.slice(v.length + 1)}` : `/${to}`; };

@@ -17,14 +17,12 @@ Every version has the same ten pages (home, about, careers, training, management
 - **Components**: `Fact`, `ContactLink`, `CrossLink`, `EnquiryForm`, `ContactSection`, `BusinessList` and `Values` are shared. Each version has its own layout (`DesignedLayout`, and `PlainLayout` and `MixLayout`, which wrap the shared `SimpleShell`) and its own stylesheet (`designed.css`, `plain.css`, `mix.css`). A version's stylesheet is only sent to that version's pages.
 - **Links**: `lib/versions.mjs` prefixes every internal link with the version, so a visitor stays in the version they chose.
 
-## The switcher is preview-only and easy to remove
-A small bar at the top of every page (Version: Plain | Designed | Mix) switches to the same page in another version. It is one component, `src/components/VersionBar.astro`, with one stylesheet, `src/styles/switcher.css`.
+## One design is shown: Designed. Markers are off by default
+Rhys chose **Designed** as Grow's one design. The site address (`/`) shows the Designed home page (a noindex copy of `/designed`, so there is one canonical), there is no chooser page, no Version bar and no link to Plain or Mix anywhere a visitor can see. `/plain` and `/mix` are still built, unlinked, noindex and not in the sitemap, so they can be brought back or deleted later.
 
-To remove it at launch, choose one:
-1. **Build with `GROW_SWITCHER=off`.** The bar disappears from every page. Then publish only the chosen version at the site root (see below).
-2. Or delete `VersionBar.astro`, `switcher.css` and the single `<VersionBar />` line in `layouts/DesignedLayout.astro` and `layouts/SimpleShell.astro`.
+Everyone sees the **Clean** page: the markers (To confirm, Unverified, To follow, fact flags), the notes to Lesley and the "Private prototype" note are taken out of the built pages. They stay in the code behind one build flag, `GROW_MARKERS=on` (see `astro.config.mjs`, `lib/versions.mjs`): with it, the markers and a View bar (Annotated | Clean | Notes) come back for the team. The bar is one component, `src/components/VersionBar.astro`, with `src/styles/switcher.css`.
 
-To launch one version at the root: move its folder under `src/pages/` to the top level (for example `src/pages/designed/*` becomes `src/pages/*`), delete the other two folders, `src/pages/index.astro` (the choose page) and the version prefix helper's use (`linker` in `lib/versions.mjs` then returns links unchanged when there is no version in the path), update `INDEXABLE_PAGES` in `src/site.mjs`, and build with `GROW_LINKS=production`. Nothing about the facts or words changes.
+To launch one version at the root: move its folder under `src/pages/` to the top level (for example `src/pages/designed/*` becomes `src/pages/*`), delete the other two folders and the version prefix helper's use (`linker` in `lib/versions.mjs` then returns links unchanged when there is no version in the path), update `INDEXABLE_PAGES` in `src/site.mjs`, and build with `GROW_LINKS=production`. Nothing about the facts or words changes.
 
 ## Rules that apply to all three
 No prices, no photographs of children or identifiable people (photograph slots are labelled placeholders), no private briefs or credentials. Unconfirmed facts stay flagged (Draft, Unverified, Unconfirmed, To be supplied). The values wording is marked "Proposed wording" in every version, with the note that safety, professionalism and experience need checking before anything is published. Links to the two businesses go to the approved protected preview addresses while the site is in development; the Wedding link is marked "Address unconfirmed".

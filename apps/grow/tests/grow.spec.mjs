@@ -22,6 +22,9 @@ import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 
 // ---- one site, three versions: every test runs against the version of its project (plain, designed, mix) ----
 const ORIGIN = 'http://127.0.0.1:4303';
+// Markers (To confirm, Unverified, To follow, fact flags, the preview note and the View bar) are OFF in the shown site. Build and test with GROW_MARKERS=on for the team build.
+const MARKERS = process.env.GROW_MARKERS === 'on';
+const SKIP_MSG = 'markers are off by default; build and run with GROW_MARKERS=on';
 function rewrite(u, v) {
   if (typeof u !== 'string') return u;
   let origin = '', p = u;
@@ -106,6 +109,7 @@ test.describe('hero composition', () => {
 test.describe('hero plant', () => {
   onlyDesigned();
   test('the two names are real links at the branch ends, to the registry destinations, and the Wedding one is marked unconfirmed', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     for (const s of SERVICES) {
       const l = page.locator(`.hero-label[data-svc="${s.key}"]:visible`);
@@ -118,6 +122,7 @@ test.describe('hero plant', () => {
     for (const a of await page.locator('ul.routes a').all()) await expect(a).toBeVisible(); // the conventional links stay
   });
   test('every proposed value is on the plant, in both compositions, and the wording is flagged as proposed', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     for (const mode of ['wide', 'narrow']) {
       const words = await page.locator(`.hp--${mode} .hp-word text`).allTextContents();
@@ -523,6 +528,7 @@ test.describe('facts and honesty', () => {
   });
 
   test('every unverified or proposed fact on the home page carries a visible flag', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     const facts = page.locator('[data-fact]:not([data-fact-status="verified"])');
     const n = await facts.count();
@@ -552,11 +558,12 @@ test.describe('structured data and crawl', () => {
       }
     }
   });
-  test('preview robots.txt disallows everything and the sitemap lists the ten pages of each of the three versions', async ({ request }) => {
+  test('preview robots.txt disallows everything and the sitemap lists the ten Designed pages only (Plain and Mix are not listed)', async ({ request }) => {
     expect(await (await request.get('/robots.txt')).text()).toMatch(/Disallow: \//);
     const sm = await (await request.get('/sitemap.xml')).text();
-    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(30);
-    for (const v of ['plain', 'designed', 'mix']) for (const p of ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy']) expect(sm).toContain(`/${v}${p}<`);
+    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(10);
+    expect(sm).not.toMatch(/\/(plain|mix)[/<]/);
+    for (const v of ['designed']) for (const p of ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy']) expect(sm).toContain(`/${v}${p}<`);
   });
 });
 
@@ -590,6 +597,7 @@ test.describe('connected businesses: one destination per business, everywhere', 
     await expect(page.locator('footer.site .foot-note')).toContainText('private preview');
   });
   test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page, v }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     for (const route of ['/', '/about', '/our-services']) {
       await page.goto(route);
       const wedding = SERVICES.find((s) => s.key === 'wedding'), cass = SERVICES.find((s) => s.key === 'cass');
@@ -617,6 +625,7 @@ test.describe('connected businesses: one destination per business, everywhere', 
 test.describe('design check fixes (measured)', () => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   test('small text clears 7:1 on its real background (preview bar, wording note, photo captions, footer headings)', async ({ browser, v }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
     for (const [route, sel] of (v === 'designed' ? [['/', '.preview-bar'], ['/', '.hero-note'], ['/', '.frame figcaption'], ['/', '.foot-h']] : [['/', '.preview-bar'], ['/', '.foot-h'], ['/', '.draft'], ['/', '.small']])) {
       await page.goto('http://127.0.0.1:4303' + route);
@@ -698,18 +707,18 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     expect(order).toContain('About Grow Childcare'); expect(order).toContain(HOME_COPY.find((b) => b.t === 'h2').text); // his heading for the two businesses
     for (const h of ['Come and work with us!', 'Professional partnerships', 'For existing staff']) expect(order).toContain(h);
     expect(order.indexOf('Come and work with us!')).toBeGreaterThan(order.indexOf('About Grow Childcare'));
-    await expect(page.locator('main [data-claim] .draft').first()).toContainText('To be verified');
+    if (MARKERS) await expect(page.locator('main [data-claim] .draft').first()).toContainText('To be verified');
   });
   test("the home page is Rhys's copy, character for character and in his order, with his notes to Lesley shown as to-confirm markers, and the enquiry form below it", async ({ page, v }) => {
     await page.goto('/');
     expect(HOME_COPY.length).toBe(39); // his 39 blocks, with his 8 Dec sentence in place of the old "We've grown quite a bit since then" paragraph
     const text = await page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.draft, .spine, [aria-hidden="true"], svg, .hero-art, .branch-link').forEach((e) => e.remove()); return m.textContent.replace(/\s+/g, ' '); });
     let pos = 0;
-    for (const b of HOME_COPY) { const want = (b.parts ? b.parts.map((x) => x.text).join('') : b.text).replace(/\s+/g, ' '); const at = text.indexOf(want, pos); expect(at, `"${want.slice(0, 60)}" is on the ${v} home page, in order`).toBeGreaterThanOrEqual(0); pos = at + want.length; }
+    for (const b of HOME_COPY.filter((x) => MARKERS || x.t !== 'note')) { const want = (b.parts ? b.parts.map((x) => x.text).join('') : b.text).replace(/\s+/g, ' '); const at = text.indexOf(want, pos); expect(at, `"${want.slice(0, 60)}" is on the ${v} home page, in order`).toBeGreaterThanOrEqual(0); pos = at + want.length; }
     await expect(page.locator('h1')).toHaveCount(1);
     const notes = HOME_COPY.filter((b) => b.t === 'note'); expect(notes.length).toBe(4);
-    await expect(page.locator('[data-to-confirm]')).toHaveCount(4);
-    for (const n of notes) await expect(page.locator('[data-to-confirm]', { hasText: n.text })).toContainText('To confirm');
+    await expect(page.locator('[data-to-confirm]')).toHaveCount(MARKERS ? 4 : 0); // his notes to Lesley are in the team build only
+    if (MARKERS) for (const n of notes) await expect(page.locator('[data-to-confirm]', { hasText: n.text })).toContainText('To confirm');
     for (const a of await page.locator('main a[href^="mailto:"]').all()) { const t = await a.textContent(), h = await a.getAttribute('href'); if (t.includes('@')) expect(t).toBe(h.replace('mailto:', '')); }
     await expect(page.locator('main form.enquiry')).toHaveCount(1); // the enquiry form is on the home page, below his text
     expect(await page.locator('main img').count()).toBe(0);
@@ -810,6 +819,7 @@ test.describe('nothing internal reaches the client (built output scan)', () => {
     expect(hits).toEqual([]);
   });
   test('every hover note on a flagged fact is client-safe wording', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     for (const route of ['/', '/about', '/contact']) {
       await page.goto(route);
       const titles = await page.locator('.fact-flag[title]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('title')))]);
@@ -848,43 +858,47 @@ const VALUE_WORDS = [...SHARED_VALUES, ...SERVICES.flatMap((s) => s.values)];
 const mainText = (html) => (html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, ' ').trim();
 
 test.describe('three versions, one link', () => {
-  test('the site address opens a simple choose-a-version page with the three versions', async ({ page }) => {
+  test('the site address opens the Designed home straight away: same words, noindex, no chooser, and nothing links to Plain or Mix', async ({ page, v }) => {
+    test.skip(v !== 'designed', 'the site address shows Designed');
     await page.gotoRaw('http://127.0.0.1:4303/'); // the site address itself, not a version
-    await expect(page.locator('h1')).toHaveText('Grow Childcare');
-    const links = await page.locator('main .choices a').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]));
-    expect(links).toEqual([['See the Plain version', '/plain'], ['See the Designed version', '/designed'], ['See the Mix version', '/mix']]);
+    await expect(page.locator('h1')).toHaveText(HOME_COPY.find((b) => b.t === 'h1').text);
+    await expect(page.locator('.choices, [data-version-bar] a')).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/designed$/);
+    const hrefs = await page.locator('a[href]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    expect(hrefs.filter((h) => /^\/(plain|mix)(\/|$|#|\?)/.test(h))).toEqual([]);
+    expect(hrefs.filter((h) => /^\/(designed)/.test(h)).length).toBeGreaterThan(10); // links stay in Designed
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });
-  test('every page of every version has the same switcher bar: Version: Plain | Designed | Mix, with the current one marked, and it switches to the SAME page in another version', async ({ page, v }) => {
-    for (const slug of ['', '/careers', '/contact']) {
+  test('no page has a version bar or a link to another version; the shown site has no markers, no notes and no preview note; GROW_MARKERS=on brings back only the View bar', async ({ page, v }) => {
+    for (const slug of ['', '/careers', '/contact', '/about']) {
       await page.goto(slug || '/');
-      const bar = page.locator('nav[data-version-bar]');
-      await expect(bar).toHaveCount(1); await expect(bar).toContainText('Version:');
-      expect(await bar.locator('a').allTextContents()).toEqual(['Plain', 'Designed', 'Mix']);
-      await expect(bar.locator('a[aria-current="true"]')).toHaveText(v === 'plain' ? 'Plain' : v === 'designed' ? 'Designed' : 'Mix');
-      expect(await bar.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(['plain', 'designed', 'mix'].map((k) => `/${k}${slug}`));
+      await expect(page.locator('nav[data-version-bar] a')).toHaveCount(0); // no Plain | Designed | Mix links
+      const other = await page.locator('a[href]').evaluateAll((els, mine) => els.map((e) => e.getAttribute('href')).filter((h) => /^\/(plain|designed|mix)(\/|$)/.test(h) && !h.startsWith('/' + mine)), v);
+      expect(other, `links to another version on ${v}${slug}`).toEqual([]);
+      if (MARKERS) { await expect(page.locator('nav[data-version-bar]')).toHaveCount(1); await expect(page.locator('nav[data-version-bar]')).toContainText('View:'); }
+      else {
+        await expect(page.locator('[data-version-bar], [data-notes-panel], .preview-bar, .draft, .fact-flag, .pending, [data-to-confirm], [data-note-only]')).toHaveCount(0);
+        expect(await page.locator('html').getAttribute('data-view')).toBe('clean');
+      }
     }
-    await page.goto('/careers');
-    const other = v === 'plain' ? 'designed' : 'plain';
-    await page.locator(`nav[data-version-bar] a[data-version="${other}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`/${other}/careers$`));
-    await expect(page.locator('h1')).toContainText('Careers at Grow Childcare');
   });
-  test('the bar is small, readable and operable by keyboard, and is preview-only and easy to remove', async ({ page, v }) => {
+  test('the View bar (team build only) is small, readable, operable by keyboard, holds no version links and is one flag to switch off', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     const box = await page.locator('nav[data-version-bar]').boundingBox(); expect(box.height).toBeLessThanOrEqual(96);
-    for (const a of await page.locator('nav[data-version-bar] a').all()) { const b = await a.boundingBox(); expect(b.height, 'tap target').toBeGreaterThanOrEqual(24); expect(await a.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14); }
-    await page.locator('nav[data-version-bar] a').first().focus(); await expect(page.locator('nav[data-version-bar] a').first()).toBeFocused();
-    expect(await page.locator('nav[data-version-bar] a').first().evaluate((e) => getComputedStyle(e).outlineStyle !== 'none')).toBe(true);
+    await expect(page.locator('nav[data-version-bar] a')).toHaveCount(0);
+    for (const a of await page.locator('nav[data-version-bar] button').all()) { const b = await a.boundingBox(); expect(b.height, 'tap target').toBeGreaterThanOrEqual(24); expect(await a.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14); }
+    await page.locator('nav[data-version-bar] button').first().focus(); await expect(page.locator('nav[data-version-bar] button').first()).toBeFocused();
     expect(await page.locator('nav[data-version-bar]').evaluate((e) => e.closest('header, main, footer'))).toBeNull(); // outside the design
-    // easy to remove: one component, used in exactly two layouts and the choose page, switched off by one build flag
+  });
+  test('the markers switch is one flag, off by default, documented, and used by one component in two layouts', async () => {
     const dir = fileURLToPath(new URL('../src/', import.meta.url)); const users = [];
     for (const f of ['layouts/DesignedLayout.astro', 'layouts/SimpleShell.astro', 'layouts/PlainLayout.astro', 'layouts/MixLayout.astro']) if (fs.readFileSync(dir + f, 'utf8').includes('VersionBar')) users.push(f);
     expect(users).toEqual(['layouts/DesignedLayout.astro', 'layouts/SimpleShell.astro']);
-    expect(fs.readFileSync(dir + 'components/VersionBar.astro', 'utf8')).toMatch(/PREVIEW ONLY[\s\S]*GROW_SWITCHER=off/);
-    expect(fs.readFileSync(fileURLToPath(new URL('../OPTIONS.md', import.meta.url)), 'utf8')).toMatch(/GROW_SWITCHER=off/);
+    expect(fs.readFileSync(dir + 'components/VersionBar.astro', 'utf8')).toMatch(/OFF by default[\s\S]*GROW_MARKERS=on/);
+    expect(fs.readFileSync(fileURLToPath(new URL('../OPTIONS.md', import.meta.url)), 'utf8')).toMatch(/GROW_MARKERS=on/);
+    expect(fs.readFileSync(fileURLToPath(new URL('../lib/versions.mjs', import.meta.url)), 'utf8')).toMatch(/MARKERS_ON = globalThis\.process\?\.env\?\.GROW_MARKERS === 'on'/);
   });
   test('all ten pages exist in every version and every internal link stays in that version and resolves', async ({ request, v }) => {
     const seen = new Set();
@@ -915,7 +929,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
   test.skip(({ v }) => v === 'designed', 'the Plain and Mix versions');
   test('careers and professional enquiries are visible straight away (no scrolling); contact and the customer signposts follow', async ({ page, v }) => {
     await page.goto('/');
-    const bar = (await page.locator('nav[data-version-bar]').boundingBox())?.height ?? 0; // the preview-only bar is not part of the design, so it does not count against the first screen
+    const bar = (await page.locator('nav[data-version-bar]').count()) ? (await page.locator('nav[data-version-bar]').boundingBox()).height : 0; // the preview-only bar is not part of the design, so it does not count against the first screen
     const h = page.viewportSize().height + bar;
     await expect(page.locator('h1')).toHaveText('Welcome to Grow Childcare!');
     await expect(page.locator('.home-intro p').first()).toContainText('Our journey started all the way back in 2014');
@@ -923,7 +937,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
     for (const kind of ['tel', 'mail']) await expect(page.locator(`[data-quick] a[data-contact="${kind}"]`)).toBeVisible();
     await expect(page.locator('[data-quick] a.button--quiet')).toHaveAttribute('href', vp(v, '/contact?topic=general#enquire'));
     for (const s of SERVICES) { const a = page.locator(`[data-quick] a[data-quick-link="${s.key}"]`); await expect(a).toBeVisible(); await expect(a).toHaveAttribute('href', s.href); await expect(a).toContainText(s.name); expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44); }
-    await expect(page.locator('[data-quick] .draft', { hasText: 'unconfirmed' })).toHaveCount(1); // the Wedding address is still marked
+    await expect(page.locator('[data-quick] .draft', { hasText: 'unconfirmed' })).toHaveCount(MARKERS ? 1 : 0); // the Wedding address marker is in the team build only
   });
   test('no plant, no spine, no illustration, no animation, no transition and no scripted effect', async ({ page, v }) => {
     for (const slug of ['/', '/about', '/careers', '/contact']) {
@@ -942,6 +956,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
     expect(await page.locator('.link-list a').first().evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('underline');
   });
   test('the values wording is on the page as plain lists, marked as proposed, with the claims note', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     const v = page.locator('[data-values]'); await expect(v).toBeVisible(); await expect(v.locator('.draft')).toContainText('Proposed');
     const text = await v.innerText(); for (const w of VALUE_WORDS) expect(text, w).toContain(w);
@@ -952,7 +967,7 @@ test.describe('Plain and Mix: plain structure and clarity, no plant, no clever a
     await page.goto(`/${v}`);
     for (const s of SERVICES) await expect(page.locator(`#${s.key} a.button`)).toHaveAttribute('href', s.href);
     for (const s of SERVICES) await expect(page.locator(`[data-quick] a[data-quick-link="${s.key}"]`)).toHaveAttribute('href', s.href);
-    await expect(page.locator('nav[data-version-bar] a')).toHaveCount(3);
+    await expect(page.locator('nav[data-version-bar] a')).toHaveCount(0);
     await ctx.close();
   });
   test('keyboard: the skip link comes first and every link and button shows a visible focus indicator', async ({ page }) => {
@@ -990,6 +1005,7 @@ test.describe('Mix: plain structure with some of Grow\'s identity and a small le
     for (const f of fams) expect(['Baskervville', 'Spectral']).toContain(f);
   });
   test('the small leaf touch: a static sprig beside the opening words and the values words as leaf-shaped labels, all marked proposed', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     await expect(page.locator('.sprig-touch svg')).toHaveCount(1); await expect(page.locator('.sprig-touch')).toHaveAttribute('aria-hidden', 'true');
     const words = await page.locator('.values--leaves .leaf-words li').allTextContents();
@@ -1019,8 +1035,8 @@ test.describe("Lesley's email: purpose, company story, routing, no Google, inter
     const t = await page.locator('main').innerText();
     expect(t).toMatch(/2014/); expect(t).toMatch(/Clarkston After School Service Ltd/); expect(t).toMatch(/too local/i); expect(t).toMatch(/every year|year on year/i); expect(t).toMatch(/pandemic/i);
     expect(t).toMatch(/Companies House/); expect(t).toMatch(/generic|any childcare/i);
-    expect(await page.locator('[data-claim] .draft').count()).toBeGreaterThanOrEqual(5);
-    for (const f of await page.locator('[data-claim] .draft').all()) await expect(f).toContainText('To be verified');
+    if (MARKERS) { expect(await page.locator('[data-claim] .draft').count()).toBeGreaterThanOrEqual(5);
+    for (const f of await page.locator('[data-claim] .draft').all()) await expect(f).toContainText('To be verified'); } else expect(await page.locator('.draft, .fact-flag, .pending').count()).toBe(0);
     await page.goto('/');
     await expect(page.locator('main [data-claim]').first()).toBeVisible(); // a teaser on the home page too
   });
@@ -1094,7 +1110,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
         return { boxes, pills, lines };
       });
       for (const b of r.boxes) { expect(b.slice(1, 4), `${s} ${b[0]}`).toEqual(['1px', 'solid', '4px']); expect(b[4]).toBe('none'); expect(b[5]).toBe('none'); expect(b[6]).toMatch(/none|normal/); }
-      expect(new Set(r.pills.map((p) => p.join('|'))).size, `markers on ${s} share one style`).toBe(1);
+      expect(new Set(r.pills.map((p) => p.join('|'))).size, `markers on ${s} share one style`).toBe(MARKERS ? 1 : 0);
       if (r.pills.length) expect(r.pills[0][1]).toBe('999px');
       expect(r.lines, `no dashed or dotted lines on ${s}`).toEqual([]);
     }
@@ -1147,6 +1163,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
     }
   });
   test('Clean view hides every marker and note; Annotated brings them back; Notes lists them; the choice is kept across pages', async ({ page }) => {
+    test.skip(!MARKERS, SKIP_MSG);
     await page.goto('/');
     const sw = page.locator('[data-view-switch]');
     const shown = () => page.locator('.draft:visible, .fact-flag:visible, .pending:visible, .preview-bar:visible').count();

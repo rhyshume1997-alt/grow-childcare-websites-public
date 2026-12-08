@@ -10,20 +10,23 @@ import VersionBar from '../components/VersionBar.astro';
 import PressFeedback from '../components/PressFeedback.astro';
 import { SERVICES, LINKS_MODE } from '../data/services.mjs';
 import { SITE_KEY } from '../site.mjs';
-import { linker, versionOfPath, VERSIONS } from '../../lib/versions.mjs';
+import { linker, versionOfPath, VERSIONS, MARKERS_ON } from '../../lib/versions.mjs';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[]; preload?: string[] }
-const { path, title, description, noindex = false, jsonLd = [], preload = [] } = Astro.props;
+const { path, title, description, noindex: noindexProp = false, jsonLd = [], preload = [] } = Astro.props;
+// Plain and Mix are still built but are not part of the preview any more: not linked, not listed, not indexable.
+const noindex = true;
 const site = getSite(SITE_KEY);
 const L = linker(Astro);
 // Each version's pages get their own title and description (the same page appears in three versions, and the SEO check wants unique ones).
-const vLabel = VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label;
+// Only Plain and Mix carry their version name in the title (they are noindex); the shown design, Designed, has clean titles.
+const vLabel = ['plain', 'mix'].includes(versionOfPath(Astro.url.pathname) ?? '') ? VERSIONS.find((x) => x.key === versionOfPath(Astro.url.pathname))?.label : undefined;
 const seoTitle = vLabel ? `${title} · ${vLabel}` : title;
 const seoDescription = vLabel ? `${description} [${vLabel}]` : description;
 const nav: [string, string][] = [['/about', 'About'], ['/careers', 'Careers'], ['/training', 'Training'], ['/our-services', 'For families'], ['/contact', 'Contact']];
 const hereRel = (path.replace(/\/$/, '') || '/').replace(/^\/(plain|designed|mix)/, '') || '/';
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-view={MARKERS_ON ? undefined : 'clean'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,7 +38,7 @@ const hereRel = (path.replace(/\/$/, '') || '/').replace(/^\/(plain|designed|mix
   <body>
     <VersionBar />
     <a class="skip" href="#main">Skip to content</a>
-    <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>
+    {MARKERS_ON && <p class="preview-bar">Private prototype. Draft copy. Amber = unconfirmed.</p>}
     <header class="site"><div class="wrap">
       <a class="brand" href={L('/')}><slot name="brand-mark" /><span class="brand-word">Grow</span> <span class="brand-sub">Childcare</span></a>
       <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href)} aria-current={hereRel === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
