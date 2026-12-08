@@ -702,7 +702,7 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
   });
   test("the home page is Rhys's copy, character for character and in his order, with his notes to Lesley shown as to-confirm markers, and the enquiry form below it", async ({ page, v }) => {
     await page.goto('/');
-    expect(HOME_COPY.length).toBe(41); // his 39 blocks, plus the sentence and the registration line he added on 8 Dec
+    expect(HOME_COPY.length).toBe(40); // his 39 blocks, plus the sentence he added on 8 Dec
     const text = await page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.draft, .spine, [aria-hidden="true"], svg, .hero-art, .branch-link').forEach((e) => e.remove()); return m.textContent.replace(/\s+/g, ' '); });
     let pos = 0;
     for (const b of HOME_COPY) { const want = (b.parts ? b.parts.map((x) => x.text).join('') : b.text).replace(/\s+/g, ' '); const at = text.indexOf(want, pos); expect(at, `"${want.slice(0, 60)}" is on the ${v} home page, in order`).toBeGreaterThanOrEqual(0); pos = at + want.length; }
@@ -1112,7 +1112,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
       expect(new Set(items.map((i) => i.uw)).size).toBe(1);
     }
   });
-  test('home: the "Looking for childcare for your family?" label and its two links are centred in the hero at every width; the sentence about Wedding Crèche Scotland follows the 2014 paragraph with the registration number under it', async ({ page, v }) => {
+  test('home: the "Looking for childcare for your family?" label and its two links are centred in the hero at every width; the sentence about Wedding Crèche Scotland follows the 2014 paragraph and the registration number is a small line in the footer', async ({ page, v }) => {
     for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/');
@@ -1133,8 +1133,10 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
     const i = order.findIndex((t) => t === sentence);
     expect(i, 'sentence word for word').toBeGreaterThan(0);
     expect(order[i - 1]).toMatch(/^Our journey started all the way back in 2014/);
-    expect(order[i + 1]).toMatch(/^Registration number CS2026000473/);
-    expect(await page.locator('footer').textContent()).not.toContain('CS2026000473');
+    expect(order.some((t) => t.includes('CS2026000473') && !t.startsWith('Registration number CS2026000473'))).toBe(false);
+    await expect(page.locator('main')).not.toContainText('CS2026000473');
+    await expect(page.locator('footer [data-registration]')).toHaveCount(1);
+    await expect(page.locator('footer [data-registration]')).toHaveText('Registration number CS2026000473');
   });
   test('tap targets: every navigation, footer, list link, button and form control is at least 44px tall (inline links inside sentences excepted)', async ({ page }) => {
     for (const s of ALL) {

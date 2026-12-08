@@ -1,9 +1,6 @@
 ---
 // One paragraph of the home copy, exactly as written (see src/data/home-copy.mjs). A paragraph with an email link in it comes as parts.
-// A "fact" is a short line under a paragraph (for example a registration number), styled like the other small facts and marked Unverified.
 interface Props { b: { t?: string; text?: string; parts?: { text: string; mail?: string }[] }; class?: string }
 const { b, class: cls } = Astro.props;
 ---
-{b.t === 'fact'
-  ? <p class={`small home-fact ${cls ?? ''}`} data-home-fact>{b.text} <span class="draft">Unverified</span></p>
-  : <p class={cls}>{b.parts ? b.parts.map((x) => (x.mail ? <a href={`mailto:${x.mail}`} data-contact="mail">{x.text}</a> : x.text)) : b.text}</p>}
+<p class={cls}>{b.parts ? b.parts.map((x) => (x.mail ? <a href={`mailto:${x.mail}`} data-contact="mail">{x.text}</a> : x.text)) : b.text}</p>
