@@ -26,6 +26,7 @@ Brand name, all copy, sister links (`gcw-cass-options`, `gcw-wedding-options`), 
 - Adjusted to the new structure: hero composition, lettering, hover, occlusion, link rows, identities.
 
 ## Outstanding (not written, because not in today's copy)
+- **Grow photos needed (and whether the CASS approval covers Grow).** Lead's ruling: Rhys approved the CASS photos for the CASS website only, so they are not used here, even internally. Lead is putting the question to Rhys. The photo windows (`.xw`, `.service .frame`) have fixed 4:5 ratios and no placeholder text, so a photo can drop in without layout change.
 - No approved Grow photos exist, so none are used. The windows hold drawn sprigs and are shaped to take photos later. (CASS photos were not used because of consent concerns.)
 - Playbook section 11 items that are CASS facts and are not in Grow's copy: the walking bus, Healthy Eating, "How do I book", fee wording. Left out.
 - Lesley's answers to earlier questions remain outstanding.
