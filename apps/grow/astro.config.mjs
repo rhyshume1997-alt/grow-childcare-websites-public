@@ -29,6 +29,8 @@ const withoutMarkers = () => ({
   name: 'grow-without-markers',
   hooks: {
     'astro:build:done': ({ dir }) => {
+      // Plain and Mix are not part of the live site: their pages are dropped (vercel.json redirects their old addresses to Designed). GROW_ALT_VERSIONS=on keeps them for the team.
+      if (process.env.GROW_ALT_VERSIONS !== 'on') for (const v of ['plain', 'mix']) { const d = fileURLToPath(dir); fs.rmSync(path.join(d, v), { recursive: true, force: true }); fs.rmSync(path.join(d, v + '.html'), { force: true }); }
       if (MARKERS_ON) return;
       const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
         const f = path.join(d, e.name);

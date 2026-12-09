@@ -33,5 +33,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/plain",
+      "destination": "/designed",
+      "permanent": true
+    },
+    {
+      "source": "/mix",
+      "destination": "/designed",
+      "permanent": true
+    },
+    {
+      "source": "/plain/:path*",
+      "destination": "/designed/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/mix/:path*",
+      "destination": "/designed/:path*",
+      "permanent": true
+    }
   ]
 }

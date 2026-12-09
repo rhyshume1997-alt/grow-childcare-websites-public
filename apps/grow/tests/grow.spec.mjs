@@ -24,6 +24,7 @@ import { layoutFromRects, buildSpine } from '../lib/spine.mjs';
 const ORIGIN = 'http://127.0.0.1:4303';
 // Markers (To confirm, Unverified, To follow, fact flags, the preview note and the View bar) are OFF in the shown site. Build and test with GROW_MARKERS=on for the team build.
 const MARKERS = process.env.GROW_MARKERS === 'on';
+const ALT = process.env.GROW_ALT_VERSIONS === 'on';
 const SKIP_MSG = 'markers are off by default; build and run with GROW_MARKERS=on';
 function rewrite(u, v) {
   if (typeof u !== 'string') return u;
@@ -911,13 +912,14 @@ test.describe('three versions, one link', () => {
     for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
   });
   test('the facts and words are the same in all three versions: the shared pages carry identical text', async ({ request }) => {
+    test.skip(!ALT, 'Plain and Mix are not built by default (GROW_ALT_VERSIONS=on)');
     for (const slug of ['/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/privacy']) {
       const texts = await Promise.all(['plain', 'designed', 'mix'].map(async (k) => mainText(await (await request.get(`/${k}${slug}`)).text())));
       expect(texts[0].length, slug).toBeGreaterThan(MARKERS ? 200 : 100); expect(texts[1], `designed = plain on ${slug}`).toBe(texts[0]); expect(texts[2], `mix = plain on ${slug}`).toBe(texts[0]);
     }
   });
   test('the three versions use the same data: the businesses, links, values and routes come from one place', async ({ request }) => {
-    for (const k of ['plain', 'designed', 'mix']) {
+    for (const k of (ALT ? ['plain', 'designed', 'mix'] : ['designed'])) {
       const html = await (await request.get(`/${k}`)).text();
       for (const s of SERVICES) { expect(html, `${k}: ${s.name}`).toContain(s.name); expect(html, `${k}: ${s.key} link`).toContain(`href="${s.href}"`); }
       expect(html).toContain('Growing with families.');
@@ -1218,7 +1220,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
 
 test.describe('audit follow-up: chooser action sizing and editorial consistency', () => {
   test('chooser: the simulated enquiry button follows the shared button rule (48px or more, 4px corners) at 360, 390, 768, 1024, 1440 and 1920, with no sideways scroll', async ({ page, v }) => {
-    test.skip(v !== 'plain', 'the chooser is not part of a version; checked once');
+    test.skip(v !== 'designed', 'the chooser is not part of a version; checked once');
     for (const w of [360, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 900 }); await page.gotoRaw('/');
       const btn = page.locator('form.enquiry button'); await expect(btn).toContainText(MARKERS ? 'Send enquiry (simulation)' : 'Send enquiry');
@@ -1446,7 +1448,7 @@ test.describe('live enquiry emails through Resend: built, tested with a fake Res
     try {
       const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4361' }); const page = await ctx.newPage(); const posts = []; let reply = { status: 200, body: { ok: true, label: 'Recruitment', acknowledged: false } };
       await page.route('**/api/enquiry', (route) => { posts.push(route.request().postDataJSON()); route.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }); });
-      await page.goto('/plain/contact'); const form = page.locator('form[data-live-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+      await page.goto('/designed/contact'); const form = page.locator('form[data-live-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
       const send = form.getByRole('button', { name: 'Send enquiry' }); await expect(send).toBeVisible();
       const fill = async () => { await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('sender@example.test'); };
       await fill(); await form.getByLabel(/what is your enquiry about/i).selectOption('recruitment'); await send.click();
@@ -1532,7 +1534,7 @@ test.describe('Cloudflare Turnstile on the enquiry function and form (tested wit
       const open = async (script) => { const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4362' }); const page = await ctx.newPage(); const external = []; page.on('request', (q) => { if (!q.url().startsWith('http://127.0.0.1')) external.push(q.url()); });
         await page.route('**/turnstile/v0/api.js*', (route) => (script === null ? route.abort() : route.fulfill({ status: 200, contentType: 'application/javascript', body: STUB(script) })));
         const posts = []; let reply = { status: 200, body: { ok: true, label: 'Recruitment', acknowledged: false } }; await page.route('**/api/enquiry', (route) => { posts.push(route.request().postDataJSON()); route.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }); });
-        await page.goto('/plain/contact'); const form = page.locator('form[data-live-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
+        await page.goto('/designed/contact'); const form = page.locator('form[data-live-enquiry]'); await form.scrollIntoViewIfNeeded(); await expect(form).toHaveAttribute('data-hydrated', 'true');
         return { ctx, page, form, posts, external, setReply: (x) => { reply = x; } }; };
       const fill = async (form) => { await form.getByLabel(/your name/i).fill('Test Person'); await form.getByLabel(/email address/i).fill('sender@example.test'); await form.getByLabel(/what is your enquiry about/i).selectOption('recruitment'); };
       // 1. the check works: token sent, widget reset after success and after failure
@@ -1550,5 +1552,20 @@ test.describe('Cloudflare Turnstile on the enquiry function and form (tested wit
       // 3. The Cloudflare script is blocked: plain message, nothing posted
       t = await open(null); await fill(t.form); await t.form.getByRole('button', { name: 'Send enquiry' }).click(); await expect(t.form.locator('[data-enquiry-error]')).toContainText('could not load'); expect(t.posts.length).toBe(0); await t.ctx.close();
     } finally { srv.kill(); fs.rmSync(out, { recursive: true, force: true }); }
+  });
+});
+
+test.describe('the old Plain and Mix addresses', () => {
+  test('every old Plain/Mix address redirects permanently to its Designed equivalent, and the default build does not contain them', async ({}, info) => {
+    test.skip(info.project.metadata.version !== 'designed', 'checked once');
+    const fs = await import('node:fs'); const path = await import('node:path'); const { fileURLToPath } = await import('node:url');
+    const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+    const cfg = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+    for (const v of ['plain', 'mix']) {
+      expect(cfg.redirects, `${v} root`).toContainEqual({ source: `/${v}`, destination: '/designed', permanent: true });
+      expect(cfg.redirects, `${v} pages`).toContainEqual({ source: `/${v}/:path*`, destination: '/designed/:path*', permanent: true });
+      if (!ALT) { expect(fs.existsSync(path.join(root, 'dist', v)), `dist/${v}`).toBe(false); expect(fs.existsSync(path.join(root, 'dist', v + '.html')), `dist/${v}.html`).toBe(false); }
+    }
+    expect(fs.existsSync(path.join(root, 'dist', 'designed.html'))).toBe(true);
   });
 });
