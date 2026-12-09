@@ -47,7 +47,7 @@ test('one system on every page of every version: buttons, boxes, markers, tap ta
     expect(m.small, `${url}: every tap target is at least 44px`).toEqual([]);
     expect(m.script, `${url}: the script font is only for short display words`).toEqual([]);
   }
-  expect([...radii], 'one button radius on all three versions').toEqual(['6px']);
+  expect([...radii], 'one button radius on all three versions: the printed 2px corner (Design Experiment Rev 1)').toEqual(['2px']);
   expect([...weights], 'one button weight').toEqual(['600']);
   if (REVIEW_MARKERS) {
     expect([...flagStyles], 'one marker style on all three versions: a small pill, no dashed box').toHaveLength(1);
@@ -200,9 +200,9 @@ test('W-01 (approved 1 Dec): the Mix place card shows it is a link before any ho
   expect(rest.weight).toBe('600');
   expect(rest.arrow).toContain('→');
   expect(await card.locator('a').count(), 'one link: the whole card').toBe(0);
-  // Card treatment unchanged: the system card border, no fill change
+  // Card treatment: the system card border, with the printed 2px corner (Design Experiment Rev 1)
   const look = await card.evaluate((e) => { const s = getComputedStyle(e); return { border: s.borderTopWidth + ' ' + s.borderTopStyle, radius: s.borderTopLeftRadius }; });
-  expect(look).toEqual({ border: '1px solid', radius: '6px' });
+  expect(look).toEqual({ border: '1px solid', radius: '2px' });
   // Keyboard focus is visible
   await page.locator('h1').click();
   for (let i = 0; i < 40 && !(await page.evaluate(() => document.activeElement?.classList.contains('s-placecard'))); i++) await page.keyboard.press('Tab');

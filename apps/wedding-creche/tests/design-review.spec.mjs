@@ -108,12 +108,13 @@ test.describe('Home (items 6 to 16)', () => {
     await expect(team.locator('.s-photo, .polaroid, dl')).toHaveCount(0);
   });
 
-  test('7. "a little bit different" is a split section with the photograph placeholder on the right', async ({ page }, info) => {
+  test('7. "a little bit different" is a split section: the heading on the left, the words on the right (Design Experiment Rev 1: no empty photo frame)', async ({ page }, info) => {
     desktopOnly(info);
     await page.goto('/');
     const sec = page.locator('section:has(#what-title)');
-    const [text, photo] = await Promise.all([sec.locator('.s-prose').boundingBox(), sec.locator('[data-photo-placeholder]').boundingBox()]);
-    expect(photo.x).toBeGreaterThan(text.x + text.width - 1);
+    const [head, text] = await Promise.all([sec.locator('#what-title').boundingBox(), sec.locator('.s-prose').boundingBox()]);
+    expect(text.x).toBeGreaterThan(head.x + head.width - 1);
+    if (!MARKERS) await expect(sec.locator('[data-photo-placeholder]')).toHaveCount(0); // the review build keeps its “Photo to follow” marker
   });
 
   test('7. how it works: compact numbered steps in a row', async ({ page }, info) => {
@@ -163,7 +164,7 @@ test.describe('Home (items 6 to 16)', () => {
     await expect(page.locator('.one-package-feature')).toHaveCount(1);
   });
 
-  test('12 and 13. the Little Guest Experience is a larger bordered card, and four audience cards follow', async ({ page }) => {
+  test('12 and 13. the Little Guest Experience is a larger bordered card, and the four audiences follow', async ({ page }) => {
     await page.goto('/');
     expect(await page.locator('.one-lge').evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe('solid');
     await expect(page.locator('[data-audiences] > li')).toHaveCount(4);
@@ -212,8 +213,12 @@ test.describe('Our childcare (items 17 to 22)', () => {
       expect(Math.round(a.y)).toBe(Math.round(b.y));
       const ctaY = await cols.locator('.one-compare-cta').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
       expect(ctaY[0]).toBe(ctaY[1]); // the rows line up, so the buttons do too
+      // Design Experiment Rev 1: the costs are ruled rows, one under another, each heading beside its words
       const costs = await page.locator('#costs .one-costs > div').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
-      expect(new Set(costs).size).toBe(2);
+      expect(new Set(costs).size).toBe(1);
+      const row = page.locator('#costs .one-costs > div').first();
+      const [dt, dd] = await Promise.all([row.locator('dt').boundingBox(), row.locator('dd').boundingBox()]);
+      expect(Math.round(dd.x)).toBeGreaterThan(Math.round(dt.x + dt.width));
     }
   });
 });

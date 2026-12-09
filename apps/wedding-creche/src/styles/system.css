@@ -12,7 +12,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --ui-radius: 6px;          /* buttons and cards */
+  --ui-radius: 2px;          /* buttons and cards: the printed 2px corner (Design Experiment Rev 1, was 6px) */
   --ui-border: 1px;          /* every card and every button */
   --ui-btn-h: 3rem;          /* 48px: every button */
   --ui-btn-pad: 0.7rem 1.4rem;

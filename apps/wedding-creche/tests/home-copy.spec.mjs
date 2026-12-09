@@ -85,7 +85,7 @@ test('the existing home sections and buttons are all still there', async ({ page
   // The one design (8 Dec): the invitation card, the order of service, the Polaroid placeholder, the seating board and the form
   for (const path of ['/', '/mix']) {
     await page.goto(path);
-    for (const sel of ['.s-hero .s-btn-big', '[data-invite-card]', '[data-order-of-service]', '[data-photo-placeholder]', '[data-seating-board]', '[data-credentials]', '[data-audiences]', '.s-faqs', '[data-faq-chat]', '#enquire form']) await expect(page.locator(sel).first(), `${path} ${sel}`).toBeAttached();
+    for (const sel of ['.s-hero .s-btn-big', '[data-invite-card]', '[data-order-of-service]', '[data-seating-board]', '[data-credentials]', '[data-audiences]', '.s-faqs', '[data-faq-chat]', '#enquire form']) await expect(page.locator(sel).first(), `${path} ${sel}`).toBeAttached();
   }
 });
 
@@ -107,12 +107,12 @@ test('the one design: the invitation card, "a little bit different", the order o
   await expect(page.locator('#who-title')).toHaveText(COUPLES.heading);
   await expect(page.locator('section:has(#who-title)')).toContainText(COUPLES.intro);
   // Design review, 8 Dec: a row of audience cards, Rhys's two and then planners and venues in the site's existing words
-  await expect(page.locator('section:has(#who-title) .one-card h3')).toHaveText([...COUPLES.items.map((i) => i.title), 'Planners and organisers', 'Venues']);
+  await expect(page.locator('section:has(#who-title) [data-audiences] h3')).toHaveText([...COUPLES.items.map((i) => i.title), 'Planners and organisers', 'Venues']);
   for (const i of COUPLES.items) await expect(page.locator('section:has(#who-title)')).toContainText(i.text);
   await expect(page.locator('[data-faq-chat] h3')).toHaveText(CHAT_QUESTION);
   await expect(page.locator('#chat-title, h2:has-text("Let\'s have a chat about your plans")')).toHaveCount(0);
   if (REVIEW_MARKERS) await expect(page.locator('[data-photo-placeholder] [data-photo-marker]')).toHaveText('Photo to follow');
-  else { await expect(page.locator('[data-photo-marker]')).toHaveCount(0); await expect(page.locator('.polaroid[data-photo-placeholder]')).toHaveText(''); }
+  else { await expect(page.locator('[data-photo-marker]')).toHaveCount(0); await expect(page.locator('.polaroid[data-photo-placeholder]')).toHaveCount(0); } // Design Experiment Rev 1: no empty frame without an approved photo
   expect(await page.locator('main img, main picture').count(), 'no photographs').toBe(0);
   for (const gone of ['Which parts of the day?', 'Part of the Grow family', 'Who we help', 'Whoever you are at the wedding']) await expect(page.locator('main h2', { hasText: gone })).toHaveCount(0);
 });

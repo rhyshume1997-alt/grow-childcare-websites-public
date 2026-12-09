@@ -20,6 +20,7 @@ import '../styles/theme-plain.css';
 import '../styles/theme-mix.css';
 import '../styles/system.css';
 import '../styles/one.css';
+import '../styles/experiment.css';
 interface Props { version?: Extract<Version, 'plain' | 'mix'>; path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { version: given, path, title, description, noindex: noindexProp = false, jsonLd = [] } = Astro.props;
 // One design (8 Dec): the shared pages (404, the no-JavaScript fallback) belong to it too, so they use its look and its links.
