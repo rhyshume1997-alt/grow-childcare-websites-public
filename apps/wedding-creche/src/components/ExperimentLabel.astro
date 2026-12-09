@@ -1,0 +1,12 @@
+---
+// Design Experiment Rev 1: a slim strip at the very top of every page, so nobody mistakes this branch for the site (docs/EXPERIMENT-REV1.md).
+import { EXPERIMENT_LABEL } from '../lib/experiment';
+---
+<p class="xp-label" data-experiment-label><span>{EXPERIMENT_LABEL}</span><span class="xp-label-note">Internal design draft. Enquiries are simulated.</span></p>
+<style>
+  .xp-label {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.9rem; margin: 0; padding: 0.4rem 1rem;
+    background: #493b35; color: #fbf6ee; font: 600 0.95rem/1.35 "EB Garamond", Georgia, serif; letter-spacing: 0.02em; text-align: center;
+  }
+  .xp-label-note { font-weight: 400; opacity: 0.9; }
+</style>

@@ -3,7 +3,7 @@
 // or has live enquiries switched on (WEDDING_ENQUIRY_LIVE=1): the live form needs JavaScript to post to api/enquiry.mjs.
 import Simple from '../layouts/Simple.astro';
 import { ONE_DESIGN, at } from '../lib/versions';
-const live = process.env.WEDDING_ENQUIRY_LIVE === '1';
+const live = false; // Design Experiment Rev 1: always the simulation (src/lib/experiment.ts)
 ---
 <Simple path="/enquiry-simulated" title="Simulated Enquiry | Wedding Crèche Scotland" description="Without JavaScript the enquiry form can’t send anything. Nothing was sent, stored or passed on." noindex>
   <section class="s-page-head" aria-labelledby="page-title">

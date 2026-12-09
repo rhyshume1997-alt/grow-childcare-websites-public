@@ -10,6 +10,7 @@ import { typographic } from './typography';
 import { SITE_KEY } from '../site.mjs';
 import { STARTER, OPTIONS } from '../data/menu';
 import { MARKERS } from './markers';
+import { EXPERIMENT } from './experiment';
 
 export function enquiryProps() {
   const table = withWeddingRoutes(loadRouting(SITE_KEY));
@@ -24,5 +25,7 @@ export function enquiryProps() {
   const ack = email && process.env.WEDDING_ENQUIRY_ACK === '1';
   // Public by design (it is in the page). Only a live form uses it: a simulation never posts, so it loads nothing from Cloudflare.
   const turnstileSiteKey = live ? (process.env.WCS_TURNSTILE_SITE_KEY || process.env.WEDDING_TURNSTILE_SITE_KEY || '').trim() : '';
+  // Design Experiment Rev 1: always the simulation, whatever the settings above say (src/lib/experiment.ts).
+  if (EXPERIMENT) return { table, bookingTerms, services, live: false, ack: false, turnstileSiteKey: '', bookings: false, email: false };
   return { table, bookingTerms, services, live, ack, turnstileSiteKey, bookings, email };
 }

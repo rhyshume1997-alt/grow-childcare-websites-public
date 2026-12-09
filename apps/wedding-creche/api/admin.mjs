@@ -14,6 +14,7 @@
 import { storeFrom } from './_lib/store.mjs';
 import { publicStates, openRequests, decide, setMark } from './_lib/bookings.mjs';
 import { authSettings, sameSecret, signSession, readSession, csrfFor, cookieValue, sessionCookie, clearedCookie, sameOrigin, clientIp, overLoginLimit } from './_lib/admin-auth.mjs';
+import { experimentOptions } from './_lib/experiment.mjs';
 
 const MAX_BODY = 4 * 1024;
 
@@ -97,4 +98,5 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   }
 }
 
-export default function handler(req, res) { return handle(req, res); }
+// Design Experiment Rev 1: the deployed entry ignores process.env and has no network (api/_lib/experiment.mjs).
+export default function handler(req, res) { return handle(req, res, experimentOptions()); }

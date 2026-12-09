@@ -4,6 +4,7 @@
 // 503 and the calendar keeps using the sample data bundled with the site. If the store can't be reached it answers 503 too.
 import { storeFrom } from './_lib/store.mjs';
 import { publicStates } from './_lib/bookings.mjs';
+import { experimentOptions } from './_lib/experiment.mjs';
 
 function reply(res, status, body, cache) {
   res.statusCode = status;
@@ -26,4 +27,5 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   }
 }
 
-export default function handler(req, res) { return handle(req, res); }
+// Design Experiment Rev 1: the deployed entry ignores process.env and has no network (api/_lib/experiment.mjs).
+export default function handler(req, res) { return handle(req, res, experimentOptions()); }

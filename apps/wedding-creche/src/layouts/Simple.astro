@@ -6,6 +6,7 @@
 import SeoHead from '@grow/seo/SeoHead.astro';
 import Fact from '../components/Fact.astro';
 import PrototypeBar from '../components/PrototypeBar.astro';
+import ExperimentLabel from '../components/ExperimentLabel.astro';
 import ReviewViewScript from '../components/ReviewViewScript.astro';
 import VersionBar from '../components/VersionBar.astro';
 import PressFeedback from '../components/PressFeedback.astro';
@@ -45,7 +46,7 @@ const phone = resolveForRender('grow.phone');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
+    <SeoHead siteKey={SITE_KEY} path={path} title={title} description={description} noindex={true} jsonLd={jsonLd} />
     <meta name="theme-color" content={theme === 'mix' ? '#f9f4ec' : '#ffffff'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {theme === 'mix' && <link rel="preload" href="/fonts/eb-garamond-wght.woff2" as="font" type="font/woff2" crossorigin />}
@@ -53,6 +54,7 @@ const phone = resolveForRender('grow.phone');
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <ExperimentLabel />
     <VersionBar current={version} path={pagePath} />
     {MARKERS && <PrototypeBar />}
 

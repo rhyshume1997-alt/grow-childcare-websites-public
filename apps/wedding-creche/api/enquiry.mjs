@@ -32,6 +32,7 @@
 
 import { storeFrom } from './_lib/store.mjs';
 import { recordEnquiry } from './_lib/bookings.mjs';
+import { experimentOptions } from './_lib/experiment.mjs';
 
 const MAX_BODY = 12 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -305,4 +306,5 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   return reply(res, 200, { ok: true, label: mail.label, acknowledged, held });
 }
 
-export default function handler(req, res) { return handle(req, res); }
+// Design Experiment Rev 1: the deployed entry ignores process.env and has no network (api/_lib/experiment.mjs).
+export default function handler(req, res) { return handle(req, res, experimentOptions()); }
