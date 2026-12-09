@@ -17,7 +17,7 @@
 ## What protects the preview today (unchanged by this pass)
 - `<meta name="robots" content="noindex, nofollow">` on every page (`seoMeta()` gives `noindex` unless `SITE_ENV=production`).
 - `robots.txt`: `Disallow: /`.
-- `apps/wedding-creche/vercel.json`: `X-Robots-Tag: noindex, nofollow, noarchive` on every response.
+- `apps/wedding-creche/vercel.json`: `X-Robots-Tag: noindex, nofollow, noarchive` on every response. Two more rules send the same header only when the host is `gcw-wedding-options.vercel.app` or `gcw-wedding-preview.vercel.app` (the Lead, 9 Dec; `test/headers.test.mjs`), so those previews stay noindex after launch.
 - Vercel Authentication on the preview project.
 - The facts register: a production build stops on any unverified fact.
 
@@ -28,7 +28,7 @@
    - Delete the choose-a-version page and `VersionBar.astro`.
    - Remove `versionMeta()` so titles lose the version name.
    - Set `INDEXABLE_PAGES` back to `['/', '/our-childcare', '/enquire']`.
-3. **Indexing:** only at launch, with the owner's approval. A production build (`SITE_ENV=production`) gives `index, follow` and a robots file that allows crawling. Remove the `X-Robots-Tag noindex` header from `vercel.json` in the same change. Until then all three protections stay.
+3. **Indexing:** only at launch, with the owner's approval. A production build (`SITE_ENV=production`) gives `index, follow` and a robots file that allows crawling. Remove the `X-Robots-Tag noindex` header rule that has no host condition from `vercel.json` in the same change, and keep the two host-scoped preview rules. Until then all three protections stay.
 4. **Check:** run `pnpm check:seo`. It confirms one canonical per page matching the origin, that the sitemap matches the indexable pages, and that titles and descriptions are unique.
 
 ## Still needed from the client before launch
