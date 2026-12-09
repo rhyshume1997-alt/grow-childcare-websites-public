@@ -12,7 +12,7 @@ test.describe('clean build', () => {
       await page.goto(p);
       await expect(page.locator('[data-markers-set], .vbar, .review-strip, .legend, .fact-flag, .placeholder-note')).toHaveCount(0);
       const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-      expect(text, p).not.toMatch(/Annotated|Notes\b.*Clean|to be supplied|to be confirmed|to be decided|Unverified|unconfirmed|Photograph to take|Photo to follow|Placeholder initials|confirm with CASS|Private prototype\. Details/i);
+      expect(text, p).not.toMatch(/Annotated|Notes\b.*Clean|to be supplied|to be confirmed|to be decided|Unverified|unconfirmed|Photograph to take|Photo to follow|Placeholder initials|confirm with CASS|Private prototype|Not for publication|protected preview|Draft wording|will be added here once/i);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${p}: no sideways scroll`).toBe(true);
     }
   });

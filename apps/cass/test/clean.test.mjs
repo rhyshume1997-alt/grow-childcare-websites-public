@@ -47,3 +47,15 @@ test('clean build: the markers still exist in the code and a CASS_MARKERS=1 buil
   assert.match(fs.readFileSync(path.join(app, 'src/lib/markers.ts'), 'utf8'), /CASS_MARKERS === '1'/);
   assert.ok(fs.existsSync(path.join(app, 'FACTS-NEEDED.md')), 'FACTS-NEEDED.md is kept');
 });
+
+test('clean build: no draft, prototype or preview wording and no empty photo slot anywhere visitors can look', { skip }, () => {
+  for (const f of [...PAGES, ...PLAIN_AND_MIX]) {
+    const html = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+    assert.doesNotMatch(html, /Private prototype|Not for publication|protected preview|Draft wording|for your approval|will be added here once|Simulated enquiry|>[^<]*\bplaceholder\b|photo-ph|data-approved="false"/i, `${f}: no draft or prototype signal`);
+  }
+  const home = read('designed.html');
+  assert.doesNotMatch(home, /data-photo="team-photo"/, 'no empty team photograph slot');
+  assert.match(home, /Meet the people behind CASS/, 'the section itself stays');
+  assert.match(home, /team-grid team-grid--solo/, 'and reads as one column of text');
+  assert.match(home, /id="life-at-cass"/, 'Life at CASS keeps its approved photographs');
+});

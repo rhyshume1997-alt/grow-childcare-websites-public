@@ -51,7 +51,6 @@ import { SHOW_MARKERS } from '../lib/markers';
       <div class="foot-grid">
         <div>
           <p class="foot-brand">{site.name}</p>
-          <p class="foot-note">Private prototype. Not for publication.</p>
           <p class="foot-note" data-company-note><CassFact path="local.trust.company" variant="inline" /></p>
         </div>
         <nav aria-label="Footer">
@@ -64,7 +63,7 @@ import { SHOW_MARKERS } from '../lib/markers';
         </nav>
         <div>
           <p class="foot-head">Part of the Grow Childcare family</p>
-          <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}<span class="visually-hidden"> (protected preview)</span></a> : <span>{l.name}{SHOW_MARKERS && ' (address to be confirmed)'}</span>}</li>)}</ul>
+          <ul>{family.sites.map((l) => <li>{l.href ? <a href={l.href} data-cross-site={l.key}>{l.name}</a> : <span>{l.name}{SHOW_MARKERS && ' (address to be confirmed)'}</span>}</li>)}</ul>
           {growHref && <p class="foot-note foot-work" data-grow-job-link>Looking for work? <a href={growHref} data-cross-site="grow">See Grow Childcare</a></p>}
         </div>
         {SHOW_MARKERS && (

@@ -48,7 +48,7 @@ a + .fact-flag, .fact + .fact-flag, .fact-flag + .fact-flag { margin-left: 0.4re
 .fact > .fact-flag:only-child { margin-left: 0; }
 .fact { overflow-wrap: anywhere; }
 /* Annotated (the default), Clean (no markers at all) and Notes (each marker says why). Set by the preview bar. */
-html[data-markers="clean"] :is(.fact-flag, .legend, .review-strip, .marker-legend) { display: none !important; }
+html[data-markers="clean"] :is(.fact-flag, .legend, .review-strip, .marker-legend) { display: none; }
 html[data-markers="notes"] .fact-flag { white-space: normal; }
 html[data-markers="notes"] .fact-flag::after { content: ": " attr(data-note); font-weight: 500; }
 
@@ -122,6 +122,7 @@ body:is(.s-designed, .s-mix) .page-head { padding-block: clamp(2.5rem, 5vw, 3.75
 .team-grid { display: grid; gap: var(--sp-4, 2rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 56rem) { .team-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .team-grid .team-photo { margin-top: 0; max-width: none; }
+.team-grid--solo { grid-template-columns: minmax(0, 1fr); }
 .team-text p { max-width: 36rem; }
 
 

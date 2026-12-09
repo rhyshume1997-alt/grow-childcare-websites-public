@@ -15,7 +15,7 @@ import { SHOW_MARKERS } from '../lib/markers';
           <h3>{s.name}</h3>
           <p><CassFact path={s.factPath} variant="inline" /></p>
           {s.href
-            ? <p><a class="btn btn--secondary" href={s.href} data-cross-site={s.key}>Visit {s.name}<span class="visually-hidden"> (protected preview)</span></a></p>
+            ? <p><a class="btn btn--secondary" href={s.href} data-cross-site={s.key}>Visit {s.name}</a></p>
             : SHOW_MARKERS ? <p><span class="fact-flag">address to be confirmed</span></p> : null}
         </li>
       ))}

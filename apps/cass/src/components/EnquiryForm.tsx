@@ -138,7 +138,7 @@ export default function EnquiryForm({ table, routeOptions, live = false, ack = f
   return (
     <form ref={formRef} className="enquiry" method="post" action="/enquiry-simulated" noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry={live ? undefined : ''} data-live-enquiry={live ? '' : undefined}>
       {live
-        ? <p className="sim-note" id={`${id}-sim`}>Draft wording for your approval. We email your message to the service team{ack ? ' and send you one email to say we have it' : ''}. We do not store it on this website.</p>
+        ? <p className="sim-note" id={`${id}-sim`}>We email your message to the service team{ack ? ' and send you one email to say we have it' : ''}. We do not store it on this website.</p>
         : <p className="sim-note" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>}
       <div className="field">
         <label htmlFor={`${id}-name`}>Your name</label>

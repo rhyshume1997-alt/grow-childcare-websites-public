@@ -1,8 +1,9 @@
 ---
 // The top of the home page. The wording is Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "home").
 import CassFact from './CassFact.astro';
+import { photoShown } from '../lib/photos';
 // The menu uses Lesley's headings, in her order.
-const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What our parents have to say about us'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']];
+const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What our parents have to say about us'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']].filter(([h]) => h !== '#life-at-cass' || photoShown('life-halloween', Astro.locals.version) || photoShown('life-river', Astro.locals.version));
 ---
 <section class="home-intro" id="about" aria-labelledby="hero-h">
   <div class="wrap hero-text">

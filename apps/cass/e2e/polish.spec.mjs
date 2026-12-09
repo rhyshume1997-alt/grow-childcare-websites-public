@@ -82,14 +82,14 @@ test.describe('designed polish', () => {
     expect(links[0]).toContain('→');
   });
 
-  test('the Meet the people frame is a soft tint, not a bare box, and keeps its caption', async ({ page }) => {
+  test('Meet the people: with no approved group photograph the section is just its text in one column (the review build still shows the marked slot)', async ({ page }) => {
     await page.goto('/designed');
-    const ph = page.locator('.team-photo .photo-ph');
-    await expect(ph).toHaveCount(1);
-    const s = await ph.evaluate((e) => { const c = getComputedStyle(e); return { img: c.backgroundImage, sh: c.boxShadow }; });
-    expect(s.img).toContain('gradient');
-    expect(s.sh).not.toBe('none');
-    await expect(page.locator('.team-photo figcaption')).toHaveText('The CASS team');
+    await expect(page.locator('#team .team-text')).toBeVisible();
+    if (await page.locator('[data-markers-set]').count()) { await expect(page.locator('.team-photo')).toHaveCount(1); return; }
+    await expect(page.locator('.team-photo, #team .photo-ph, #team figure')).toHaveCount(0);
+    const cols = await page.locator('#team .team-grid').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    expect(cols, 'one column').toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 
   test('footer links all share one style, and the columns do not overflow', async ({ page }) => {

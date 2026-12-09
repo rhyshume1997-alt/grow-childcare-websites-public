@@ -4,16 +4,17 @@
 // The older photo ideas stay in photos.json for later.
 import Photo from './Photo.astro';
 import photos from '../data/photos.json';
+import { photoShown } from '../lib/photos';
 const ids = ['life-halloween', 'life-messy-play', 'life-cave', 'life-painting', 'life-firepit', 'life-rucksack', 'life-loom', 'life-river'];
 const has = (id: string) => Boolean((photos as { slots: { id: string; src: string | null }[] }).slots.find((s) => s.id === id)?.src);
 // Real photographs first, then the photo ideas that are still waiting for one.
-const slots = [...ids.filter(has), ...ids.filter((id) => !has(id))];
+const slots = [...ids.filter(has), ...ids.filter((id) => !has(id))].filter((id) => photoShown(id, Astro.locals.version));
 ---
-<section class="band band--paper life" id="life-at-cass" aria-labelledby="life-h">
+{slots.length > 0 && <section class="band band--paper life" id="life-at-cass" aria-labelledby="life-h">
   <div class="wrap">
     <h2 id="life-h">Life at CASS</h2>
     <ul class="life-grid" role="list">
       {slots.map((s) => <li><Photo slot={s} /></li>)}
     </ul>
   </div>
-</section>
+</section>}

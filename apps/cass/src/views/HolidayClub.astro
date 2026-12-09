@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
 import Photo from '../components/Photo.astro';
+import { photoShown } from '../lib/photos';
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
@@ -42,7 +43,7 @@ import { hasValue } from '../lib/markers';
       <h2 id="day-h">What happens at holiday club</h2>
       <p>Each week has a theme. There are games and activities, and we get out and about, sometimes on public transport and sometimes in our own minibus, Cassie.</p>
       {hasValue('cass.directory.hc.sample_day') && <p><CassFact path="cass.directory.hc.sample_day" placeholder="An example day, written with CASS" /></p>}
-      {Astro.locals.version !== 'plain' && <ul class="photo-row" role="list"><li><Photo slot="life-river" /></li><li><Photo slot="life-firepit" /></li><li><Photo slot="life-cave" /></li></ul>}
+      {['life-river', 'life-firepit', 'life-cave'].some((id) => photoShown(id, Astro.locals.version)) && <ul class="photo-row" role="list"><li><Photo slot="life-river" /></li><li><Photo slot="life-firepit" /></li><li><Photo slot="life-cave" /></li></ul>}
     </div>
   </section>
 
