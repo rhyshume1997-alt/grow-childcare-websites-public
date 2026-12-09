@@ -40,7 +40,14 @@ const own = (obj, key) => Object.hasOwn(obj, key);
 const clean = (v, max) => String(v ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, ' ').trim().slice(0, max);
 const oneLine = (v, max) => clean(v, max).replace(/\s+/g, ' ');
 
+// DESIGN EXPERIMENT REV 1 (branch cass/experiment-rev1): this branch must never email anyone, because the Preview environment holds real staff mailboxes.
+// So the handler is hard-wired off. No environment setting (CASS_ENQUIRY_LIVE, RESEND_API_KEY, the routes, Turnstile) can switch it on: readSettings
+// ignores them and always answers "not live", so handle() replies 503 before it reads the body, checks Turnstile or calls Resend.
+// The live code below is kept only so the file still matches the main line; it is unreachable here. test/experiment-simulated.test.mjs proves it.
+export const EXPERIMENT_HARD_SIMULATED = true;
+
 export function readSettings(env = process.env) {
+  if (EXPERIMENT_HARD_SIMULATED) return { live: false, why: 'experiment_simulated' };
   if (env.CASS_ENQUIRY_LIVE !== '1') return { live: false, why: 'switch_off' };
   if (!env.RESEND_API_KEY) return { live: false, why: 'no_key' };
   if (!env.CASS_ENQUIRY_FROM) return { live: false, why: 'no_sender' };

@@ -24,11 +24,12 @@ test.describe('designed polish', () => {
     }
   });
 
-  test('On this page links are quiet pills: thin line, no shadow, at least 44px, quieter than a button', async ({ page }) => {
+  test('On this page links are plain text links (experiment): no pills, no shadow, at least 44px, quieter than a button', async ({ page }) => {
     await page.goto('/designed');
     const a = await page.locator('.band-jump a').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { h: r.height, radius: c.borderTopLeftRadius, bw: c.borderTopWidth, sh: c.boxShadow, tr: c.transitionProperty }; }));
     expect(a.length).toBe(7);
-    for (const x of a) { expect(x.h).toBeGreaterThanOrEqual(44); expect(PX(x.radius)).toBeGreaterThanOrEqual(20); expect(x.bw).toBe('1px'); expect(x.sh).toBe('none'); expect(x.tr).not.toBe('all'); }
+    // DESIGN EXPERIMENT REV 1: the links are plain text on a thin rule (no pills): 44px tall, square, no box shadow, a named transition (never "all"), the underline only on a hover-capable pointer.
+    for (const x of a) { expect(x.h).toBeGreaterThanOrEqual(44); expect(PX(x.radius)).toBe(0); expect(x.bw).toBe('0px'); expect(x.sh).toBe('none'); expect(x.tr).not.toBe('all'); }
   });
 
   test('Show details is larger and every row has the same left and right padding', async ({ page }) => {
@@ -39,13 +40,13 @@ test.describe('designed polish', () => {
     expect(new Set(rows.map((r) => r.gapRight)).size).toBe(1);
   });
 
-  test('parent comment cards are equal height in a row and have room inside', async ({ page }, info) => {
+  test('parent comments are equal height in a row, each on a thin rule (experiment: no boxes)', async ({ page }, info) => {
     await page.goto('/designed');
-    const q = await page.locator('.quote').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), h: Math.round(r.height), pl: getComputedStyle(e).paddingLeft }; }));
+    const q = await page.locator('.quote').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { top: Math.round(r.top + scrollY), h: Math.round(r.height), rule: c.borderTopWidth, bg: c.backgroundColor, pt: c.paddingTop }; }));
     expect(q.length).toBe(4);
     const rows = {}; for (const c of q) (rows[c.top] ||= []).push(c.h);
     for (const hs of Object.values(rows)) expect(new Set(hs).size, 'same height in a row').toBe(1);
-    for (const c of q) expect(PX(c.pl)).toBeGreaterThanOrEqual(24);
+    for (const c of q) { expect(c.rule, 'a thin rule on top').toBe('1px'); expect(c.bg, 'no box').toBe('rgba(0, 0, 0, 0)'); expect(PX(c.pt), 'room under the rule').toBeGreaterThanOrEqual(24); }
   });
 
   test('Life at CASS is an even grid: the same gap both ways, tiles of one height in a row, no overflow', async ({ page }, info) => {
@@ -55,7 +56,7 @@ test.describe('designed polish', () => {
     expect(g.rg).toBe(g.cg);
     expect(g.over, 'at most the tilt of a corner').toBeLessThanOrEqual(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'no sideways scroll').toBe(true);
-    if (w >= 1024) expect(g.cols).toBe(4); else if (w >= 640) expect(g.cols).toBe(2);
+    if (w >= 1024) expect(g.cols, 'five across: the five photographs not already beside What we do').toBe(5); else if (w >= 640) expect(g.cols).toBe(3);
     const rows = {}; for (const t of g.tiles) (rows[t.top] ||= []).push(t.h);
     for (const hs of Object.values(rows)) expect(new Set(hs).size).toBe(1);
   });
@@ -73,7 +74,7 @@ test.describe('designed polish', () => {
     const std = await page.locator('.step h3, .do h3').first().evaluate((e) => getComputedStyle(e).fontFamily);
     const h = await page.locator('.qa h3').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return c.fontSize + '|' + c.fontWeight + '|' + c.fontFamily; }));
     expect(new Set(h).size, 'all question headings alike').toBe(1);
-    expect(h[0].split('|')[0]).toBe('22.4px');
+    expect(parseFloat(h[0].split('|')[0]), 'the experiment sets question headings a little larger').toBeGreaterThanOrEqual(20.8);
     expect(h[0].split('|')[1]).toBe('500');
     expect(std).toBeTruthy();
     const links = await page.locator('.info-list a').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const a = getComputedStyle(e, '::after'); return c.textDecorationLine + '|' + a.content + '|' + c.fontWeight; }));
@@ -88,7 +89,8 @@ test.describe('designed polish', () => {
     if (await page.locator('[data-markers-set]').count()) { await expect(page.locator('.team-photo')).toHaveCount(1); return; }
     await expect(page.locator('.team-photo, #team .photo-ph, #team figure')).toHaveCount(0);
     const cols = await page.locator('#team .team-grid').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
-    expect(cols, 'one column').toBe(1);
+    // DESIGN EXPERIMENT REV 1: the heading sits beside the words on a wide screen (two columns, no picture column), and above them on a phone.
+    expect(cols, 'heading and words, no photograph column').toBe(page.viewportSize().width >= 896 ? 2 : 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 

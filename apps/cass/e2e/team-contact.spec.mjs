@@ -80,7 +80,10 @@ for (const v of VERSIONS) {
     test('the home sections are in Lesley\'s order, the menu uses her headings, and What we do has three short pieces with nothing to open', async ({ page }) => {
       await page.goto(at(v));
       const order = await page.locator('main > section[id], main > nav.jump').evaluateAll((els) => els.map((e) => e.id || 'menu'));
-      expect(order).toEqual(['about', 'menu', 'what-we-do', 'team', 'services', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
+      // DESIGN EXPERIMENT REV 1 (designed only): the way in ("find", the ten schools as links) follows the hero, and "how-to-start" (three written steps) follows the services. Lesley's order is otherwise unchanged.
+      expect(order).toEqual(v === 'designed'
+        ? ['about', 'menu', 'find', 'what-we-do', 'team', 'services', 'how-to-start', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']
+        : ['about', 'menu', 'what-we-do', 'team', 'services', 'parents-say', 'life-at-cass', 'faq', 'grow-family', 'enquire']);
       await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What our parents have to say about us', 'Life at CASS', 'FAQs', 'Contact us']);
       await expect(page.locator('#what-we-do .do')).toHaveCount(3);
       await expect(page.locator('#what-we-do details')).toHaveCount(0);
@@ -134,7 +137,8 @@ for (const v of VERSIONS) {
 
     test('a link to a service opens it: the Go to your service row and a #address, and it scrolls into view', async ({ page }) => {
       await page.goto(at(v));
-      await page.locator('.service-links a', { hasText: 'Giffnock' }).click();
+      if (v === 'designed') await page.locator('#find a[data-school-link="giffnock"]', { hasText: 'Giffnock Primary School' }).click(); // DESIGN EXPERIMENT REV 1: the school list is the way in
+      else await page.locator('.service-links a', { hasText: 'Giffnock' }).click();
       await expect(page.locator('#services details.svc[data-service="giffnock"]')).toHaveJSProperty('open', true);
       await expect(page.locator('#giffnock')).toBeInViewport();
       await page.goto(at(v, '/our-services#carlibar'));

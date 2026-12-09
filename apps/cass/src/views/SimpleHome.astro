@@ -10,7 +10,7 @@ import MeetTeam from '../components/MeetTeam.astro';
 import Testimonials from '../components/Testimonials.astro';
 import LifeAtCass from '../components/LifeAtCass.astro';
 import Faq from '../components/Faq.astro';
-import HomeIntro from '../components/HomeIntro.astro';
+import HomeIntro from "../components/HomeIntroSimple.astro";
 import ScenicBand from '../components/ScenicBand.astro';
 import WhatWeDo from '../components/WhatWeDo.astro';
 import GrowFamily from '../components/GrowFamily.astro';
@@ -30,7 +30,7 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
 
   <ScenicBand />
 
-  <WhatWeDo />
+  <WhatWeDo photos={false} />
 
   <MeetTeam />
 
@@ -47,7 +47,7 @@ const org = jsonld.organization({ siteKey: SITE_KEY, name: String(fact('cass.nam
 
   <Testimonials />
 
-  <LifeAtCass />
+  <LifeAtCass all />
 
   <Faq />
 

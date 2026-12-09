@@ -11,14 +11,16 @@ import EmailLink from './EmailLink.astro';
 import { telHref, fact } from '../lib/cass';
 import { serviceRows } from '../lib/services';
 import { vlink } from '../lib/versions';
+interface Props { jump?: boolean }
+const { jump = true } = Astro.props;
 const L = (p: string) => vlink(Astro.locals.version, p);
 const rows = serviceRows();
 import { SHOW_MARKERS, hasValue } from '../lib/markers';
 ---
-<nav class="service-links" aria-label="Go to your service">
+{jump && <nav class="service-links" aria-label="Go to your service">
   <p class="jump-label">Go to your service:</p>
   <ul>{rows.map((r) => <li><a href={`#${r.id}`}>{r.name}</a></li>)}<li><a href="#holiday-club">Holiday club</a></li></ul>
-</nav>
+</nav>}
 <div class="svc-list" data-directory>
   {rows.map((r) => (
     <details class="svc" data-service={r.id}>

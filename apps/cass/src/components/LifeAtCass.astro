@@ -1,16 +1,19 @@
 ---
-// Life at CASS: the gallery. A permanent section of general experiences (not a weekly programme). No children appear in any photograph:
-// rooms, equipment, finished work and food only. Slots are in src/data/photos.json. The nine photographs come from the current CASS website and are used as they are.
-// The older photo ideas stay in photos.json for later.
+// DESIGN EXPERIMENT REV 1. Life at CASS: the gallery, as one even row of photographs. The three photographs already used in "What we do" are not repeated here, so no photograph
+// appears twice on the home page. Real photographs from the current CASS website, each approved (src/data/photos.json). The older photo ideas stay in photos.json for later.
 import Photo from './Photo.astro';
 import photos from '../data/photos.json';
 import { photoShown } from '../lib/photos';
-const ids = ['life-halloween', 'life-messy-play', 'life-cave', 'life-painting', 'life-firepit', 'life-rucksack', 'life-loom', 'life-river'];
+const ids = ['life-halloween', 'life-messy-play', 'life-cave', 'life-firepit', 'life-loom', 'life-painting', 'life-rucksack', 'life-river'];
+const USED_ABOVE = new Set(['life-rucksack', 'life-painting', 'life-river']); // shown beside "What we do" on the home page
+interface Props { all?: boolean }
+const { all = false } = Astro.props;
 const has = (id: string) => Boolean((photos as { slots: { id: string; src: string | null }[] }).slots.find((s) => s.id === id)?.src);
 // Real photographs first, then the photo ideas that are still waiting for one.
-const slots = [...ids.filter(has), ...ids.filter((id) => !has(id))].filter((id) => photoShown(id, Astro.locals.version));
+const wanted = all ? ids : ids.filter((id) => !USED_ABOVE.has(id));
+const slots = [...wanted.filter(has), ...wanted.filter((id) => !has(id))].filter((id) => photoShown(id, Astro.locals.version));
 ---
-{slots.length > 0 && <section class="band band--paper life" id="life-at-cass" aria-labelledby="life-h">
+{slots.length > 0 && <section class="band band--paper life xp-life" id="life-at-cass" aria-labelledby="life-h">
   <div class="wrap">
     <h2 id="life-h">Life at CASS</h2>
     <ul class="life-grid" role="list">

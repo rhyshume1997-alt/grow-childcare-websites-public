@@ -1,0 +1,237 @@
+/* DESIGN EXPERIMENT REV 1 (branch cass/experiment-rev1). One stylesheet, loaded last (after site.css and system.css), that turns the current design into the redesign.
+   Delete the <link> in src/layouts/Base.astro and this file goes away. Same palette as the current design (linen, paper, fern, olive, terracotta, forest, ink) and the same
+   two fonts (Fraunces headings, Source Serif 4 body). Nothing new is loaded.
+
+   What changes, in one line each:
+   - Type and space: a much bigger headline, bigger section headings, 80px between sections on a wide screen and 48px on a phone, left aligned, thin rules instead of boxes.
+   - Hero: headline and a real approved photograph side by side, in a soft paper mat. No gradient, no coloured block behind the words.
+   - The way in: a forest-green band right under the hero that lists the ten schools, each one a link to its service. Then three written steps, then the enquiry band.
+   - Services: numbered rows with thin rules (not boxed cards). What we do: three editorial rows with a photograph each.
+   - Words from parents: big quotations with a thin rule on top (not boxes). Photographs: even rows, a thin line and a paper mat, no tilt, no shadow.
+
+   Craft rules kept: press feedback is the shared rule in system.css (scale 0.97, 160ms, ease-out); every new transition names its properties (never "all"); hover styles only on
+   hover-capable pointers; reduced motion removes all movement; equal heights in a row (grid stretch); text sizes use rem so 200% text still works.
+   Text colours: olive and terracotta fills are never used for small text (see DESIGN-NOTES.md); small text uses --olive-text and --terra-text. */
+
+:root {
+  --xp-rule: #6c805b;          /* the olive rule */
+  --xp-rule-soft: #cfccb5;     /* the quiet rule */
+  --xp-gutter: clamp(1rem, 4vw, 1.75rem); /* the side space of every .wrap, also the bleed of the phone form panel */
+  --xp-space: 3rem;            /* section space on a phone: 48px */
+}
+@media (min-width: 48rem) { :root { --xp-space: 5rem; } } /* 80px */
+
+html { scroll-padding-top: 1rem; }
+@media (min-width: 48rem) { html { scroll-padding-top: 5.5rem; } }
+
+body.s-designed .wrap { max-width: 76rem; padding-inline: var(--xp-gutter); }
+
+/* ---- The experiment label: a slim strip at the very top of every page ---- */
+.xp-label { margin: 0; background: var(--terra-text); color: var(--paper); font: 600 0.8125rem/1.3 var(--body); letter-spacing: 0.02em; padding: 0.4rem 0; }
+.xp-label .wrap { display: block; }
+.xp-label strong { font-weight: 700; }
+.xp-label .xp-note { font-weight: 400; }
+
+/* ---- Header: name, the pages, one Enquire button. Sticks to the top on a wide screen. ---- */
+body.s-designed header.site { background: var(--linen); border-bottom: 1px solid var(--xp-rule-soft); }
+@media (min-width: 48rem) { body.s-designed header.site { position: sticky; top: 0; z-index: 10; } }
+body.s-designed header.site .wrap { min-height: 4.5rem; flex-wrap: wrap; gap: 0 1.25rem; justify-content: flex-start; }
+body.s-designed .brand { font: 500 1.5rem/1.15 var(--display); margin-right: auto; }
+body.s-designed header.site nav a { font-weight: 500; }
+body.s-designed .hd-cta { min-height: 3rem; }
+@media (max-width: 47.99rem) {
+  body.s-designed .brand { font-size: 1.25rem; flex: 1 1 8rem; margin-right: 0; min-width: 0; }
+  body.s-designed header.site .wrap { padding-block: 0.5rem; }
+  body.s-designed header.site nav { order: 3; flex: 1 0 100%; }
+}
+
+/* ---- Headings ---- */
+body.s-designed h1 { font-weight: 450; letter-spacing: -0.02em; line-height: 1.02; }
+body.s-designed h2 { font-weight: 450; letter-spacing: -0.015em; font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.06; margin: 0 0 1.25rem; }
+body.s-designed h3 { font-weight: 500; }
+
+/* ---- Hero ---- */
+body.s-designed .home-intro.xp-hero { background: var(--linen); color: var(--ink); border: 0; padding-block: clamp(2rem, 5vw, 5rem) var(--xp-space); }
+.xp-hero-grid { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); align-items: end; }
+@media (min-width: 64rem) { .xp-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 4rem; row-gap: 3.5rem; } }
+body.s-designed .xp-hero .page-title { color: var(--forest); font-size: clamp(2.6rem, 1.1rem + 5.4vw, 5rem); line-height: 1; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+body.s-designed .xp-hero .hero-line { color: var(--terra-text); font: 450 clamp(1.4rem, 1.1rem + 1vw, 1.875rem)/1.25 var(--display); max-width: 34rem; margin: 0 0 1rem; }
+body.s-designed .xp-hero .lede { color: var(--ink); max-width: 34rem; font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.375rem); margin-bottom: 0; }
+body.s-designed .xp-hero .hero-actions { margin-top: 2rem; gap: 0.75rem 1rem; }
+body.s-designed .xp-hero a[class~="btn--primary"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); --bg-hover: var(--accent-hover); --bg-press: var(--accent-press); --sh: var(--accent-press); }
+body.s-designed .xp-hero a[class~="btn--secondary"] { color: var(--accent); border-color: var(--accent); --bg-hover: color-mix(in srgb, var(--accent) 9%, transparent); --bg-press: color-mix(in srgb, var(--accent) 18%, transparent); --sh: color-mix(in srgb, var(--accent) 22%, transparent); }
+body.s-designed .xp-hero :focus-visible { outline-color: var(--forest); }
+.xp-hero-photo { margin: 0; min-width: 0; }
+@media (min-width: 64rem) { .xp-hero-photo { grid-column: 1 / -1; } }
+.xp-mat { background: var(--paper); border: 1px solid var(--xp-rule-soft); border-radius: 3px; padding: clamp(0.5rem, 1.2vw, 0.85rem); }
+.xp-mat img { display: block; width: 100%; height: auto; border-radius: 1px; }
+.xp-hero-photo figcaption { margin: 0.6rem 0 0; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+
+/* ---- On this page: plain links on a thin rule, no pills ---- */
+body.s-designed .band-jump.xp-jump { background: var(--linen); border-block: 1px solid var(--xp-rule-soft); padding-block: 0; }
+body.s-designed .band-jump.xp-jump .wrap { gap: 0 1rem; }
+body.s-designed .band-jump.xp-jump .jump-label { color: var(--muted); font-weight: 400; font-size: 1rem; }
+body.s-designed .band-jump.xp-jump ul { gap: 0 1.25rem; }
+body.s-designed .band-jump.xp-jump a { border: 0; border-radius: 0; background: none; padding: 0; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color var(--press-ms) var(--press-ease); }
+body.s-designed .band-jump.xp-jump a:active { transform: none; }
+@media (hover: hover) and (pointer: fine) { body.s-designed .band-jump.xp-jump a:hover { background: none; border-bottom-color: var(--terracotta); } }
+@media (max-width: 47.99rem) { body.s-designed .band-jump.xp-jump .jump-label { display: none; } body.s-designed .band-jump.xp-jump ul { gap: 0 1rem; } }
+
+/* ---- The way in: find your school ---- */
+.xp-find { background: var(--forest); color: var(--linen); padding-block: var(--xp-space); }
+.xp-find h2 { color: var(--paper); margin: 0 0 1.25rem; }
+.xp-find-grid { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 64rem) { .xp-find-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 5rem; } }
+.xp-find-lead { margin: 0; font: 450 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)/1.4 var(--display); color: var(--fern); max-width: 26rem; }
+.school-list--linked { list-style: none; margin: 0; padding: 0; columns: 1; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgb(251 249 244 / 0.3); }
+@media (min-width: 40rem) { .school-list--linked { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; } }
+.school-list--linked li { padding: 0; border-bottom: 1px solid rgb(251 249 244 / 0.3); min-width: 0; display: flex; }
+.school-list--linked a, .school-list--linked li > .sch-name { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; align-content: center; row-gap: 0; padding: 0.85rem 0; min-height: 3.75rem; color: var(--paper); text-decoration: none; }
+.school-list--linked a { transition: transform var(--press-ms) var(--press-ease), background-color var(--press-ms) var(--press-ease); }
+.school-list--linked a::after { content: "\2192" / ""; grid-column: 2; grid-row: 1 / span 2; font-weight: 700; color: var(--fern); }
+.sch-name { grid-column: 1; font: 500 1.3125rem/1.2 var(--display); overflow-wrap: anywhere; }
+.sch-svc { grid-column: 1; font-size: 1rem; line-height: 1.35; color: var(--fern); }
+.school-list--linked a:active { transform: scale(0.97); background: var(--forest-2); }
+@media (hover: hover) and (pointer: fine) { .school-list--linked a:hover { background: var(--forest-2); } }
+.xp-find :focus-visible { outline-color: var(--linen); }
+@media (prefers-reduced-motion: reduce) { .school-list--linked a { transition: none; } .school-list--linked a:active { transform: none; } }
+
+/* ---- About: the rest of the opening words, set large in two columns ---- */
+.xp-about { background: var(--linen); padding-block: var(--xp-space); }
+.xp-about-grid { display: grid; gap: 1.5rem 4rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) { .xp-about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.xp-about .lede { max-width: 34rem; margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.5; }
+
+/* ---- Bands ---- */
+body.s-designed .band { padding-block: var(--xp-space); }
+body.s-designed .band--paper { background: var(--paper); border-block: 0; }
+body.s-designed .section-intro { color: var(--ink); font-size: 1.1875rem; }
+
+/* ---- What we do: three editorial rows ---- */
+.xp-what .do-grid, body.s-designed .xp-what .do-grid { margin-top: 2.5rem; gap: 0; grid-template-columns: minmax(0, 1fr); }
+.xp-what .do { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 3rem; padding: 3rem 0; border-top: 1px solid var(--xp-rule); position: relative; }
+.xp-what .do::before { display: none; }
+.xp-what .do:first-child { padding-top: 3rem; }
+.xp-what .do:last-child { padding-bottom: 0; }
+.xp-what .do-num { font: 450 clamp(2.5rem, 1.5rem + 3vw, 4rem)/1 var(--display); color: var(--terra-text); letter-spacing: -0.02em; }
+body.s-designed .xp-what .do h3 { margin: 0 0 1rem; font-weight: 450; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.012em; }
+.xp-what .do-text { min-width: 0; max-width: 40rem; }
+.xp-what .do-text p { font-size: 1.1875rem; }
+.xp-what .do-text p:last-child { margin-bottom: 0; }
+.xp-what .do-photo { min-width: 0; align-self: start; }
+@media (min-width: 56rem) {
+  .xp-what .do { grid-template-columns: 5rem minmax(0, 7fr); }
+  .xp-what .do--photo { grid-template-columns: 5rem minmax(0, 7fr) minmax(0, 4fr); }
+  .xp-what .do--photo:nth-child(even) { grid-template-columns: 5rem minmax(0, 4fr) minmax(0, 7fr); }
+  .xp-what .do--photo:nth-child(even) .do-text { grid-column: 3; grid-row: 1; }
+  .xp-what .do--photo:nth-child(even) .do-photo { grid-column: 2; grid-row: 1; }
+}
+
+/* ---- Photographs: one treatment everywhere. A thin line and a paper mat. Whole picture, no tilt, no shadow. ---- */
+body.s-designed .photo[data-approved="true"] { background: var(--paper); border: 1px solid var(--xp-rule-soft); border-radius: 3px; box-shadow: none; padding: 0.6rem 0.6rem 0; transform: none; }
+body.s-designed .photo[data-approved="true"] .photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 4; object-fit: contain; } /* shown whole, as it was taken; 3:4 is held before it loads so the page does not jump */
+body.s-designed .xp-hero-photo .photo-frame img, body.s-designed .xp-hero-photo img { aspect-ratio: auto 1600 / 684; }
+@media (max-width: 55.99rem) { .xp-what .do-photo { max-width: 18rem; } }
+body.s-designed .photo[data-approved="true"] figcaption { text-align: left; padding: 0.65rem 0.1rem 0.85rem; font-size: 0.9375rem; color: var(--muted); }
+body.s-designed .band--paper .photo[data-approved="true"] { background: var(--linen); }
+
+/* ---- Meet the people: written like a letter ---- */
+body.s-designed .xp-team { background: var(--fern); }
+.xp-team .team-grid { display: grid; gap: 1.5rem 4rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 56rem) { .xp-team .team-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .xp-team .team-grid--solo { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .xp-team .team-photo { grid-column: 2; } }
+.xp-team h2 { margin: 0; }
+.xp-team .team-text { min-width: 0; max-width: 40rem; }
+.xp-team .team-lead { font: 450 clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem)/1.3 var(--display); color: var(--forest); max-width: none; margin: 0 0 1.5rem; text-wrap: pretty; }
+.xp-team .team-more { font-size: 1.1875rem; max-width: 36rem; margin: 0; }
+
+/* ---- Services: numbered rows on thin rules ---- */
+.svc-list { gap: 0; counter-reset: svc; border-top: 1px solid var(--xp-rule); }
+body.s-designed details.svc { border: 0; border-bottom: 1px solid var(--xp-rule); border-radius: 0; background: none; counter-increment: svc; scroll-margin-top: 5.5rem; }
+body.s-designed details.svc > summary { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: 1rem; row-gap: 0.15rem; align-items: center; min-height: 4.5rem; padding: 1.5rem 0; }
+body.s-designed details.svc > summary::before { content: counter(svc, decimal-leading-zero) / ""; grid-column: 1; grid-row: 1 / span 2; align-self: start; padding-top: 0.45rem; font: 500 1.125rem/1 var(--display); color: var(--terra-text); }
+body.s-designed details.svc .s-name { grid-column: 2; grid-row: 1; font: 450 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.15 var(--display); color: var(--forest); letter-spacing: -0.01em; }
+body.s-designed details.svc .s-schools { grid-column: 2; grid-row: 2; font-size: 1.0625rem; color: var(--muted); }
+body.s-designed details.svc .s-toggle { grid-column: 3; grid-row: 1 / span 2; }
+body.s-designed details.svc[open] > summary { border-bottom: 0; }
+body.s-designed .svc-panel { padding: 0 0 2.5rem 4rem; max-width: 52rem; }
+body.s-designed details.svc { --focus: #263f35; }
+@media (max-width: 47.99rem) {
+  body.s-designed details.svc > summary { grid-template-columns: 2.25rem minmax(0, 1fr); padding-block: 1.25rem; }
+  body.s-designed details.svc .s-toggle { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 0.75rem; }
+  body.s-designed .svc-panel { padding: 0 0 2rem 0; }
+}
+
+/* ---- Three steps: a written journey ---- */
+.xp-step-list { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2.5rem 3rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) { .xp-step-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.xp-step { border-top: 1px solid var(--xp-rule); padding-top: 1.25rem; min-width: 0; display: flex; flex-direction: column; }
+.xp-step-n { font: 450 clamp(3rem, 2rem + 3vw, 4.5rem)/1 var(--display); color: var(--terra-text); letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+.xp-step h3 { margin: 0 0 0.5rem; font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem); }
+.xp-step p { margin: 0 0 1rem; max-width: 24rem; }
+.xp-step a.in-text { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+/* ---- Words from parents: large quotations on a thin rule ---- */
+body.s-designed .testimonials { background: var(--paper); }
+body.s-designed .quote-list { gap: 3rem 4rem; margin-top: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) { body.s-designed .quote-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body.s-designed .quote { padding: 1.5rem 0 0; border: 0; border-top: 1px solid var(--xp-rule); border-radius: 0; background: none; }
+body.s-designed .quote blockquote p { font: 400 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)/1.45 var(--display); color: var(--forest); margin: 0; }
+body.s-designed .quote figcaption { padding-top: 1.25rem; font: 600 1rem/1.4 var(--body); color: var(--olive-text); }
+
+/* ---- Life at CASS: even rows of photographs ---- */
+body.s-designed .xp-life .life-grid > li .photo[data-approved="true"] { transform: none; min-width: 0; }
+body.s-designed .xp-life .life-grid { margin-top: 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+@media (min-width: 40rem) { body.s-designed .xp-life .life-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+@media (min-width: 64rem) { body.s-designed .xp-life .life-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* The ten schools in the services section stay a plain list (Rhys's wording ends "...primary schools:" and the list follows): two columns, no bullets. */
+body.s-designed .band .school-list:not(.school-list--linked) { list-style: none; padding: 0; margin: 0 0 2rem; columns: 1; border-top: 1px solid var(--xp-rule-soft); }
+@media (min-width: 40rem) { body.s-designed .band .school-list:not(.school-list--linked) { columns: 2; column-gap: 3rem; } }
+body.s-designed .band .school-list:not(.school-list--linked) li { padding: 0.55rem 0; border-bottom: 1px solid var(--xp-rule-soft); break-inside: avoid; font: 450 1.1875rem/1.3 var(--display); color: var(--forest); }
+
+/* ---- Questions: each one on a thin rule ---- */
+.faq-band { background: var(--linen); }
+body.s-designed .qa h3 { margin: 2rem 0 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--xp-rule-soft); font-weight: 500; font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem); }
+body.s-designed .qa h3:first-of-type { margin-top: 1.5rem; }
+body.s-designed .info-aside { align-self: start; }
+body.s-designed .qa > p { max-width: 38rem; }
+
+/* ---- Part of the Grow family ---- */
+body.s-designed .family { background: var(--fern); }
+body.s-designed .family-list { margin-top: 2rem; padding-top: 0; gap: 2rem 4rem; }
+body.s-designed .family-list li { border-top: 1px solid var(--xp-rule); padding-top: 1.25rem; }
+
+/* ---- Enquiry: a forest band, the form on a paper panel ---- */
+body.s-designed #enquire { background: var(--forest); color: var(--linen); border: 0; }
+body.s-designed #enquire h2 { color: var(--paper); }
+body.s-designed #enquire .enquire-intro p, body.s-designed #enquire .routes li { color: var(--linen); }
+body.s-designed #enquire .route-label, body.s-designed #enquire .hint { color: var(--fern); }
+body.s-designed #enquire .enquire-intro a { color: var(--paper); }
+body.s-designed #enquire :focus-visible { outline-color: var(--linen); }
+body.s-designed #enquire .enquire-form { background: var(--paper); color: var(--ink); border-radius: 3px; padding: clamp(1.25rem, 3vw, 2.5rem); }
+body.s-designed #enquire .enquire-form :focus-visible { outline-color: var(--forest); }
+/* On a phone the panel runs to the edges of the band so the select can show its longest choice whole. */
+@media (max-width: 39.99rem) { body.s-designed #enquire .enquire-form { margin-inline: calc(-1 * var(--xp-gutter)); border-radius: 0; padding-inline: 0.75rem; } }
+body.s-designed #enquire .enquire-form a { color: var(--forest); }
+body.s-designed #enquire .enquire-form .hint { color: var(--muted); }
+/* One panel, no box inside the box: the note and the sent message are plain text on a thin rule. */
+body.s-designed #enquire .enquire-form :is(.sim-note, .enquiry-result:not(:empty)) { border: 0; border-top: 1px solid var(--xp-rule-soft); border-radius: 0; background: none; padding: 0.75rem 0 0; }
+
+/* ---- Inner pages: a big plain heading on linen, a thin rule under it ---- */
+body.s-designed .page-head { background: var(--linen); border: 0; padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem); }
+body.s-designed .page-head .wrap { border-bottom: 1px solid var(--xp-rule); padding-bottom: clamp(2rem, 4vw, 3rem); }
+body.s-designed .page-head .page-title { font-size: clamp(2.6rem, 1.1rem + 5vw, 4.5rem); line-height: 1; margin-bottom: 1.25rem; }
+body.s-designed .page-head .lede { max-width: 40rem; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
+body.s-designed .page-head .hero-actions { margin-top: 1.75rem; }
+body.s-designed .kv > div { border-top-color: var(--xp-rule-soft); }
+body.s-designed .band--fern .kv > div, body.s-designed .service-contacts, body.s-designed .service-contacts li { border-color: var(--fern-deep); }
+body.s-designed .service-links { margin-top: 0; gap: 0 1rem; }
+body.s-designed .service-links .jump-label { font-weight: 400; color: var(--muted); }
+body.s-designed .service-links ul { gap: 0 1.25rem; }
+body.s-designed .service-links a { border: 0; border-radius: 0; background: none; padding: 0; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color var(--press-ms) var(--press-ease); }
+body.s-designed .service-links a:active { transform: none; }
+@media (hover: hover) and (pointer: fine) { body.s-designed .service-links a:hover { background: none; border-bottom-color: var(--terracotta); } }
+@media (prefers-reduced-motion: reduce) { body.s-designed .service-links a, body.s-designed .band-jump.xp-jump a { transition: none; } }
+
+/* ---- Footer ---- */
+body.s-designed footer.site { padding-block: var(--xp-space) 2.5rem; }

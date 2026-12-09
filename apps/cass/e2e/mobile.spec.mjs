@@ -53,7 +53,8 @@ test.describe('the home page and the service sections on phones', () => {
       await page.goto('/');
       for (const sel of ['#what-we-do .do', '#parents-say figure.quote', '#life-at-cass figure.photo', '#team .team-text, #team .team-photo']) {
         const xs = await page.locator(sel).evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().x)))]);
-        expect(xs.length, `${sel} start at one left edge`).toBe(1);
+        // DESIGN EXPERIMENT REV 1: the Life at CASS photographs sit two across on a phone (five tall pictures in one column would run for screens); everything else stays one column.
+        expect(xs.length, `${sel} start at one left edge`).toBeLessThanOrEqual(sel.includes('life-at-cass') ? 2 : 1);
       }
       await noOverflow(page, `home at ${w}px`);
       await expect(page.locator('nav.jump a')).toHaveText(['Home', 'What we do', 'Our services', 'What our parents have to say about us', 'Life at CASS', 'FAQs', 'Contact us']);

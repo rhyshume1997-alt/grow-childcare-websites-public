@@ -5,10 +5,11 @@ import CassFact from './CassFact.astro';
 import { routingForClient, ROUTE_OPTIONS } from '../lib/cass';
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
-// A private build setting. Without it, the form stays a simulation and nothing is posted anywhere.
-const live = process.env.CASS_ENQUIRY_LIVE === '1';
-const ack = live && process.env.CASS_ENQUIRY_ACK === '1';
-const turnstileSiteKey = live ? (process.env.CASS_TURNSTILE_SITE_KEY || null) : null; // public key, read at build
+// DESIGN EXPERIMENT REV 1: the form is hard-wired to the simulation. No build setting (CASS_ENQUIRY_LIVE, CASS_ENQUIRY_ACK, CASS_TURNSTILE_SITE_KEY) is read here,
+// because this branch can be deployed to an environment that holds real staff mailboxes. Nothing is posted anywhere, and api/enquiry.mjs is hard-wired off too.
+const live = false;
+const ack = false;
+const turnstileSiteKey = null;
 ---
 <section class="band band--paper" id="enquire" aria-labelledby="enquire-h">
   <div class="wrap enquire-grid">

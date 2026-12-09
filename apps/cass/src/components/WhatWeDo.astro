@@ -1,23 +1,36 @@
 ---
-// What we do: Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "what"), under his three subheadings.
-// Everything is on the page: nothing opens or closes.
+// DESIGN EXPERIMENT REV 1. What we do as three editorial rows: a number, the heading and the words on one side, a real approved photograph on the other, a thin rule between.
+// The words are Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "what"), under his three subheadings.
+// Everything is on the page: nothing opens or closes. A row with no approved photograph simply has no photograph (the text takes the width).
 import CassFact from './CassFact.astro';
-const blocks: [string, string, string[], string][] = [
-  ['breakfast-club', 'From the first school bell to the last', ['bell_1', 'bell_2', 'bell_3', 'bell_4', 'bell_5'], 'do-b'],
-  ['after-school-care', 'So, what do we get up to at CASS?', ['do_1', 'do_2', 'do_3', 'do_4'], 'do-a'],
-  ['place-for-everyone', "There's a place for everyone at CASS", ['place_1', 'place_2'], 'do-p'],
+import Photo from './Photo.astro';
+import { photoShown } from '../lib/photos';
+const blocks: [string, string, string[], string, string][] = [
+  ['breakfast-club', 'From the first school bell to the last', ['bell_1', 'bell_2', 'bell_3', 'bell_4', 'bell_5'], 'do-b', 'life-rucksack'],
+  ['after-school-care', 'So, what do we get up to at CASS?', ['do_1', 'do_2', 'do_3', 'do_4'], 'do-a', 'life-painting'],
+  ['place-for-everyone', "There's a place for everyone at CASS", ['place_1', 'place_2'], 'do-p', 'life-river'],
 ];
+interface Props { photos?: boolean }
+const { photos: usePhotos = true } = Astro.props;
+const v = Astro.locals.version;
 ---
-<section class="band band--paper what" id="what-we-do" aria-labelledby="what-h">
+<section class="band band--paper what xp-what" id="what-we-do" aria-labelledby="what-h">
   <div class="wrap">
     <h2 id="what-h">What we do</h2>
     <div class="do-grid">
-      {blocks.map(([id, title, paras, hid]) => (
-        <article class="do" id={id} aria-labelledby={hid}>
-          <h3 id={hid}>{title}</h3>
-          {paras.map((k) => <p><CassFact path={`local.what.${k}`} variant="inline" quiet /></p>)}
-        </article>
-      ))}
+      {blocks.map(([id, title, paras, hid, photo], i) => {
+        const withPhoto = usePhotos && photoShown(photo, v);
+        return (
+          <article class={withPhoto ? 'do do--photo' : 'do'} id={id} aria-labelledby={hid}>
+            <span class="do-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="do-text">
+              <h3 id={hid}>{title}</h3>
+              {paras.map((k) => <p><CassFact path={`local.what.${k}`} variant="inline" quiet /></p>)}
+            </div>
+            {withPhoto && <div class="do-photo"><Photo slot={photo} /></div>}
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>

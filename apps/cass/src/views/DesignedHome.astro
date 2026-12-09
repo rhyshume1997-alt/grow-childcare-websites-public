@@ -14,6 +14,7 @@ import ScenicBand from '../components/ScenicBand.astro';
 import WhatWeDo from '../components/WhatWeDo.astro';
 import GrowFamily from '../components/GrowFamily.astro';
 import ContactSection from '../components/ContactSection.astro';
+import GetInTouchSteps from '../components/GetInTouchSteps.astro';
 import { jsonld } from '@grow/seo';
 import { SITE_KEY } from '../site.mjs';
 import { fact } from '../lib/cass';
@@ -32,8 +33,6 @@ const atRoot = /^\/(index\.html)?$/.test(Astro.url.pathname);
 >
   <HomeIntro />
 
-  <ScenicBand />
-
   <WhatWeDo />
 
   <MeetTeam />
@@ -45,9 +44,11 @@ const atRoot = /^\/(index\.html)?$/.test(Astro.url.pathname);
       <SchoolList />
       <p class="section-intro"><CassFact path="local.services.p2" variant="inline" quiet /></p>
       <p class="section-intro"><CassFact path="local.services.p3" variant="inline" quiet /></p>
-      <ServiceSections />
+      <ServiceSections jump={false} />
     </div>
   </section>
+
+  <GetInTouchSteps />
 
   <Testimonials />
 

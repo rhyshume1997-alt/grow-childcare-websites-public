@@ -9,7 +9,9 @@ for (const v of VERSIONS.filter((x) => x !== 'plain')) {
     test('Life at CASS shows the eight photographs whole, each with alt text, a caption in the frame, and lazy loading', async ({ page }) => {
       await page.goto(at(v));
       const figs = page.locator('#life-at-cass figure.photo[data-approved="true"]');
-      await expect(figs).toHaveCount(8);
+      // DESIGN EXPERIMENT REV 1 (designed): three of the eight sit beside "What we do", so Life at CASS shows the other five and no photograph appears twice on the page.
+      await expect(figs).toHaveCount(v === 'designed' ? 5 : 8);
+      if (v === 'designed') await expect(page.locator('#what-we-do figure.photo[data-approved="true"]')).toHaveCount(3);
       await page.locator('#life-at-cass').scrollIntoViewIfNeeded();
       for (const fig of await figs.all()) {
         const img = fig.locator('img');
@@ -29,6 +31,18 @@ for (const v of VERSIONS.filter((x) => x !== 'plain')) {
 
     test('the frame is white (the version\'s card colour) with a soft shadow, and tilts only on desktop', async ({ page }, info) => {
       await page.goto(at(v));
+      if (v === 'designed') {
+        // DESIGN EXPERIMENT REV 1: a paper mat and one thin line; no shadow, no tilt, at any width.
+        const first = page.locator('#life-at-cass figure.photo').first();
+        await first.scrollIntoViewIfNeeded();
+        const st = await first.evaluate((e) => { const c = getComputedStyle(e); return { shadow: c.boxShadow, transform: c.transform, bg: c.backgroundColor, bw: c.borderTopWidth }; });
+        expect(st.shadow).toBe('none');
+        expect(st.transform).toBe('none');
+        expect(st.bw).toBe('1px');
+        expect(st.bg).not.toBe('rgba(0, 0, 0, 0)');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+        return;
+      }
       const first = page.locator('#life-at-cass figure.photo').first();
       await first.scrollIntoViewIfNeeded();
       const st = await first.evaluate((e) => { const c = getComputedStyle(e); return { shadow: c.boxShadow, transform: c.transform, bg: c.backgroundColor, bottom: parseFloat(c.paddingBottom), top: parseFloat(c.paddingTop) }; });
@@ -51,6 +65,17 @@ for (const v of VERSIONS.filter((x) => x !== 'plain')) {
 
     test('under the opening words there is a scenic photograph of the children at the fountain, in a soft frame across the page whose edges fade into it, lazy-loaded, with its alt text', async ({ page }) => {
       await page.goto(at(v));
+      if (v === 'designed') {
+        // DESIGN EXPERIMENT REV 1: the fountain photo is in the hero, in a soft paper mat, with its alt text. It is the first big picture on the page, so it loads at once (not lazy).
+        const img = page.locator('[data-scenic] img');
+        await expect(img).toHaveCount(1);
+        await expect(img).toHaveAttribute('alt', /Children .* fountain/);
+        await expect(img).not.toHaveAttribute('loading', 'lazy');
+        await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+        expect(await img.evaluate((i) => i.closest('.xp-mat') !== null)).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+        return;
+      }
       const img = page.locator('[data-scenic] img');
       await expect(img).toHaveCount(1);
       await expect(img).toHaveAttribute('alt', /Children .* fountain/);

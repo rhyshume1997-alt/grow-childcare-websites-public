@@ -71,12 +71,12 @@ test('the demonstration staff from the supplied lanyard prompt appear nowhere in
 
 const VERSIONS = ['plain', 'designed', 'mix'];
 const PAGE_PATHS = ['', '/our-services', '/holiday-club', '/prices', '/contact-us'];
-test('built pages: the five existing pages exist once per version (/plain, /designed, /mix), the site address is the designed home, only the designed pages are listed', { skip: !fs.existsSync(dist) }, () => {
+test('built pages: the five existing pages exist once per version (/plain, /designed, /mix), the site address is the designed home, the sitemap lists nothing (every page is noindex)', { skip: !fs.existsSync(dist) }, () => {
   for (const f of ['index.html', '404.html', 'enquiry-simulated.html']) assert.ok(fs.existsSync(path.join(dist, f)), f);
   for (const v of VERSIONS) for (const p of PAGE_PATHS) assert.ok(fs.existsSync(path.join(dist, p ? `${v}${p}.html` : `${v}.html`)), `${v}${p}`);
   const sitemap = read(path.join(dist, 'sitemap.xml'));
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-  assert.deepEqual(locs, PAGE_PATHS.map((p) => `/designed${p}`).sort());
+  assert.deepEqual(locs, [], 'DESIGN EXPERIMENT REV 1: every page is noindex, so the sitemap lists no page');
   const root = read(path.join(dist, 'index.html'));
   assert.match(root, /Out of school care for families across East Renfrewshire/, 'the site address is the designed home page');
   assert.doesNotMatch(root, /Choose a version of the site/);
@@ -455,31 +455,6 @@ test('policies: the policies section is gone from every version, and so are the 
   }
 });
 
-// The build switch (kept in this file so it never builds at the same time as the production guard test, which also writes a temporary build). The default build (tested elsewhere) stays a simulation; CASS_ENQUIRY_LIVE=1 gives the live form on every version.
-
-test('build switch: CASS_ENQUIRY_LIVE=1 gives the live form on all three versions, with no mailbox, key or setting name in any built file', () => {
-  const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-live-'));
-  try {
-    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, CASS_ENQUIRY_LIVE: '1' }, encoding: 'utf8' });
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-    assert.match(read(path.join(outDir, 'index.html')), /data-live-enquiry/, 'the site address (the designed home) form is live too');
-    assert.doesNotMatch(read(path.join(outDir, 'index.html')), /simulated for now|data-simulated-enquiry/, 'and carries no simulation hint');
-    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'plain.html', 'mix.html', 'designed.html']) {
-      const html = read(path.join(outDir, f));
-      assert.match(html, /data-live-enquiry/, `${f}: live form`);
-      assert.doesNotMatch(html, /data-simulated-enquiry/, `${f}: not the simulation`);
-      assert.doesNotMatch(html, /This form is a simulation/, `${f}: no simulation note`);
-      assert.doesNotMatch(html, /simulated for now|Nothing is sent until/, `${f}: no stale "simulated for now" hint`);
-    }
-    const js = fs.readdirSync(path.join(outDir, '_astro')).filter((x) => x.endsWith('.js')).map((x) => read(path.join(outDir, '_astro', x))).join('\n');
-    assert.match(js, /\/api\/enquiry/, 'the form posts to the handler');
-    for (const f of fs.readdirSync(outDir, { recursive: true }).filter((x) => /\.(html|js|css)$/.test(String(x)))) {
-      const t = read(path.join(outDir, String(f)));
-      assert.doesNotMatch(t, /RESEND|CASS_ENQUIRY|re_[A-Za-z0-9]{10,}|hello@/, `${f}: no key, setting name or general mailbox`);
-    }
-  } finally { fs.rmSync(outDir, { recursive: true, force: true }); }
-});
-
 test('parent comments: the four comments are in word for word, shown with placeholder initials and a confirm note until real initials arrive, no names, no star ratings', () => {
   const t = JSON.parse(read(path.join(app, 'src/data/testimonials.json')));
   assert.equal(t.quotes.length, 4);
@@ -510,27 +485,6 @@ test('the default build is still a simulation: the form and the "simulated for n
     assert.match(html, /data-simulated-enquiry/, `${f}: simulated form`);
     assert.match(html, /Enquiries are simulated for now/, `${f}: the hint stays while it is a simulation`);
   }
-});
-
-test('turnstile build switch: the check appears only in a live build that has the public site key, and no setting name reaches a built file', () => {
-  const KEY = '1x00000000000000000000AA'; // Cloudflare's published test site key
-  const build = (env) => {
-    const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? '/tmp', 'cass-ts-'));
-    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', outDir], { cwd: app, env: { ...process.env, ...env }, encoding: 'utf8' });
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-    return outDir;
-  };
-  const all = (dir) => fs.readdirSync(dir, { recursive: true }).map(String).filter((x) => /\.(html|js|css)$/.test(x)).map((x) => [x, read(path.join(dir, x))]);
-  const dirs = [];
-  try {
-    const withKey = build({ CASS_ENQUIRY_LIVE: '1', CASS_TURNSTILE_SITE_KEY: KEY }); dirs.push(withKey);
-    for (const f of ['plain/contact-us.html', 'designed/contact-us.html', 'mix/contact-us.html', 'index.html']) assert.ok(read(path.join(withKey, f)).includes(KEY), `${f}: the site key is passed to the form`);
-    for (const [f, t] of all(withKey)) assert.doesNotMatch(t, /CASS_TURNSTILE|SECRET_KEY|RESEND/, `${f}: no setting name`);
-    assert.ok(all(withKey).some(([, t]) => t.includes('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit')), 'only Cloudflare\'s own script is loaded, with explicit render');
-    const liveNoKey = build({ CASS_ENQUIRY_LIVE: '1' }); dirs.push(liveNoKey);
-    const simWithKey = build({ CASS_TURNSTILE_SITE_KEY: KEY }); dirs.push(simWithKey);
-    for (const dir of [liveNoKey, simWithKey]) for (const [f, t] of all(dir).filter(([x]) => x.endsWith('.html'))) assert.ok(!t.includes(KEY), `${f}: no check without a live build and a key`);
-  } finally { for (const d of dirs) fs.rmSync(d, { recursive: true, force: true }); }
 });
 
 test('holiday club: closed on public holidays and for two weeks over Christmas and New Year, on the home page, the holiday club page and the service sections of every version', { skip: !fs.existsSync(dist) }, () => {
@@ -721,7 +675,8 @@ test('Rhys 8 Dec: heading, curly quotes, What we do columns, holiday photo strip
     assert.match(home, /<h2 id="say-h">What our parents have to say about us<\/h2>/, `${v}: new parents heading`);
     assert.ok(!home.includes('>What parents say<'), `${v}: the old heading is gone, nav included`);
     assert.equal((home.match(/<blockquote><p>\u201c[^<]+\u201d<\/p><\/blockquote>/g) || []).length, 4, `${v}: every comment is in curly quotes`);
-    assert.ok(home.includes('class="scenic-frame"'), `${v}: the fountain photo has its frame`);
+    if (v === 'designed') assert.ok(home.includes('data-scenic') && home.includes('class="xp-mat"'), `${v}: the fountain photo has its soft mat (experiment)`);
+    else assert.ok(home.includes('class="scenic-frame"'), `${v}: the fountain photo has its frame`);
     const holiday = read(path.join(dist, v, 'holiday-club.html'));
     assert.match(holiday, /<ul class="photo-row" role="list">/, `${v}: holiday photos in one row`);
   }

@@ -1,6 +1,15 @@
 ---
 // The ten schools, one per line, in the order and wording Rhys gave. They are written out here exactly; a test checks each one against the register
 // (the schools each service covers), so a school that is not in the register stops the build checks.
+// With `linked`, each school links to the service that covers it. The service is found in the register (serviceRows), never typed here, so it cannot drift.
+import { serviceRows } from '../lib/services';
+interface Props { linked?: boolean }
+const { linked = false } = Astro.props;
 const schools = ['Braidbar Primary School', 'Carlibar Primary School', 'Carolside Primary School', 'Busby Primary School', 'Eaglesham Primary School', 'Giffnock Primary School', 'Netherlee Primary School', "St Clare's Primary School", "St John's Primary School", 'Calderwood Lodge Primary School'];
+const rows = serviceRows();
+const norm = (s: string) => s.replace(/[’‘]/g, "'");
+const serviceOf = (school: string) => rows.find((r) => r.schools.some((n) => norm(n) === norm(school)));
 ---
-<ul class="school-list" role="list" data-school-list>{schools.map((s) => <li>{s}</li>)}</ul>
+{linked
+  ? <ul class="school-list school-list--linked" role="list" data-school-list>{schools.map((s) => { const svc = serviceOf(s); return <li>{svc ? <a href={`#${svc.id}`} data-school-link={svc.id}><span class="sch-name">{s}</span><span class="sch-svc">{svc.name} service</span></a> : <span class="sch-name">{s}</span>}</li>; })}</ul>
+  : <ul class="school-list" role="list" data-school-list>{schools.map((s) => <li>{s}</li>)}</ul>}

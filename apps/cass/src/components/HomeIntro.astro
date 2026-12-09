@@ -1,18 +1,46 @@
 ---
-// The top of the home page. The wording is Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "home").
+// DESIGN EXPERIMENT REV 1. The top of the home page, rebuilt: a big headline on the left, the approved day-out photograph on the right in a soft mat, then the way in
+// (find your school, then enquire), then the rest of the opening words. The wording is Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "home").
+// Nothing is added: the headline, the hello line, p1, p2 and p3 are the same strings as before, only laid out differently.
 import CassFact from './CassFact.astro';
+import SchoolList from './SchoolList.astro';
+import photos from '../data/photos.json';
 import { photoShown } from '../lib/photos';
+type Slot = { id: string; src: string | null; alt: string | null; caption: string | null; approvedBy: string | null; width?: number; height?: number };
+const hero = (photos as { slots: Slot[] }).slots.find((s) => s.id === 'hero');
+const showHero = Boolean(hero && hero.src && hero.alt && hero.approvedBy) && Astro.locals.version !== 'plain';
 // The menu uses Lesley's headings, in her order.
 const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What our parents have to say about us'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']].filter(([h]) => h !== '#life-at-cass' || photoShown('life-halloween', Astro.locals.version) || photoShown('life-river', Astro.locals.version));
 ---
-<section class="home-intro" id="about" aria-labelledby="hero-h">
-  <div class="wrap hero-text">
+<section class="home-intro xp-hero" id="about" aria-labelledby="hero-h">
+  <div class="wrap xp-hero-grid">
     <h1 id="hero-h" class="page-title">Out of school care for families across East Renfrewshire</h1>
-    <p class="hero-line"><CassFact path="local.home.hello" variant="inline" quiet /></p>
-    <p class="lede"><CassFact path="local.home.p1" variant="inline" quiet /></p>
-    <p class="lede"><CassFact path="local.home.p2" variant="inline" quiet /></p>
-    <p class="lede"><CassFact path="local.home.p3" variant="inline" quiet /></p>
-    <p class="hero-actions"><a class="btn btn--primary" href="#services">Find your service</a><a class="btn btn--secondary" href="#enquire">Get in touch</a></p>
+    <div class="hero-text xp-hero-intro">
+      <p class="hero-line"><CassFact path="local.home.hello" variant="inline" quiet /></p>
+      <p class="lede"><CassFact path="local.home.p1" variant="inline" quiet /></p>
+      <p class="hero-actions"><a class="btn btn--primary" href="#find">Find your service</a><a class="btn btn--secondary" href="#enquire">Get in touch</a></p>
+    </div>
+    {showHero && hero && (
+      <figure class="xp-hero-photo" data-scenic>
+        <div class="xp-mat"><img src={hero.src!} alt={hero.alt!} width={hero.width ?? 1600} height={hero.height ?? 684} fetchpriority="high" /></div>
+        <figcaption>{hero.caption}</figcaption>
+      </figure>
+    )}
   </div>
 </section>
-<nav class="jump band-jump" aria-label="On this page"><div class="wrap"><p class="jump-label">On this page:</p><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></div></nav>
+<nav class="jump band-jump xp-jump" aria-label="On this page"><div class="wrap"><p class="jump-label">On this page:</p><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></div></nav>
+<section class="xp-find" id="find" aria-labelledby="find-h">
+  <div class="wrap xp-find-grid">
+    <div class="xp-find-head">
+      <h2 id="find-h">Find your school</h2>
+      <p class="xp-find-lead">Choose your school to go straight to the service that covers it.</p>
+    </div>
+    <SchoolList linked />
+  </div>
+</section>
+<section class="xp-about" aria-label="More about CASS">
+  <div class="wrap xp-about-grid">
+    <p class="lede"><CassFact path="local.home.p2" variant="inline" quiet /></p>
+    <p class="lede"><CassFact path="local.home.p3" variant="inline" quiet /></p>
+  </div>
+</section>

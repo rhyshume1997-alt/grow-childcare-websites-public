@@ -1,18 +1,18 @@
 ---
-// Meet the people behind CASS: ONE section on the home page of all three versions. Rhys's two paragraphs, exactly as he wrote them, and a single group photograph. It
-// deliberately has no names, roles, bios, social details or per-person cards: the photograph is of the staff who have agreed to be in it, no children,
-// and until it is approved the shared photograph placeholder shows. The slot is "team-photo" in src/data/photos.json.
+// DESIGN EXPERIMENT REV 1. Meet the people behind CASS, written like a letter: the first paragraph large, the second beside it. Rhys's two paragraphs, exactly as he wrote them.
+// It deliberately has no names, roles, bios, social details or per-person cards: the only picture is a group photograph of the staff who have agreed to be in it (slot "team-photo"
+// in src/data/photos.json). Until that is approved it is not shown, and the section is just the words. No names or portraits are invented.
 import CassFact from './CassFact.astro';
 import Photo from './Photo.astro';
 import { photoShown } from '../lib/photos';
-const withPhoto = photoShown('team-photo', Astro.locals.version); // no approved group photograph yet: the section is just the two paragraphs
+const withPhoto = photoShown('team-photo', Astro.locals.version);
 ---
-<section class="band band--fern team" id="team" aria-labelledby="team-h">
+<section class="band band--fern team xp-team" id="team" aria-labelledby="team-h">
   <div class={withPhoto ? 'wrap team-grid' : 'wrap team-grid team-grid--solo'}>
+    <h2 id="team-h">Meet the people behind CASS</h2>
     <div class="team-text">
-      <h2 id="team-h">Meet the people behind CASS</h2>
-      <p><CassFact path="local.team.p1" variant="inline" quiet /></p>
-      <p><CassFact path="local.team.p2" variant="inline" quiet /></p>
+      <p class="team-lead"><CassFact path="local.team.p1" variant="inline" quiet /></p>
+      <p class="team-more"><CassFact path="local.team.p2" variant="inline" quiet /></p>
     </div>
     {withPhoto && <div class="team-photo"><Photo slot="team-photo" /></div>}
   </div>

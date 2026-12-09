@@ -1,0 +1,27 @@
+---
+// DESIGN EXPERIMENT REV 1. A short written journey for a parent: three steps, in plain words. They only describe what this website lets you do (find your school, open its service,
+// call or send an enquiry). They say nothing about how booking works, what it costs or what happens after: those words belong to CASS and are not in today's copy.
+// The last step reuses the site's own sentence "we will be in touch" (src/components/ContactSection.astro).
+import { vlink } from '../lib/versions';
+const L = (p: string) => vlink(Astro.locals.version, p);
+const steps: [string, string, string][] = [
+  ['Find your service', 'Choose your child\'s school from the list near the top of the page. It takes you to the service that covers it.', '#find'],
+  ['Look at your service', 'Open it to see where we are, what we run there, and its phone number and email.', '#services'],
+  ['Call us, or send an enquiry', 'Pick up the phone, or choose your service in the enquiry form and we will be in touch.', '#enquire'],
+];
+---
+<section class="band xp-steps" id="how-to-start" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h">Three steps to get in touch</h2>
+    <ol class="xp-step-list" role="list">
+      {steps.map(([title, text, href], i) => (
+        <li class="xp-step">
+          <span class="xp-step-n" aria-hidden="true">{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <a class="in-text" href={href}>Go there<span class="visually-hidden"> ({title})</span></a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

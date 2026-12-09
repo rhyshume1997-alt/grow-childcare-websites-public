@@ -53,7 +53,7 @@ test('every built Plain and Mix page is covered by a redirect, and every Designe
   }
 });
 
-// Search engines are kept out of the two preview hosts only. The real domain must stay indexable at launch, so no rule may send X-Robots-Tag for every host.
+// DESIGN EXPERIMENT REV 1: this branch is internal only, so search engines are kept out on EVERY host (the main line limits this to the two preview hosts).
 const PREVIEW_HOSTS = ['gcw-cass-options.vercel.app', 'gcw-cass-preview.vercel.app'];
 const headersFor = (host, url = '/designed') => {
   const out = {};
@@ -67,17 +67,11 @@ const headersFor = (host, url = '/designed') => {
   return out;
 };
 
-test('X-Robots-Tag: noindex is sent on every path of the two preview hosts, and on no other host', () => {
-  for (const host of PREVIEW_HOSTS) for (const url of ['/', '/designed', '/designed/prices', '/plain/our-services', '/robots.txt', '/sitemap.xml']) {
-    assert.match(headersFor(host, url)['X-Robots-Tag'] ?? '', /\bnoindex\b/, `${host}${url}`);
-  }
-  for (const host of ['clarkstonafterschool.com', 'www.clarkstonafterschool.com', 'gcw-grow-options.vercel.app', 'example.test']) {
-    assert.equal(headersFor(host)['X-Robots-Tag'], undefined, `${host} stays indexable`);
-  }
-  // Every rule that carries it is limited to a preview host, with a host condition and nothing else loose.
-  for (const rule of config.headers) if (rule.headers.some((h) => h.key === 'X-Robots-Tag')) {
-    assert.equal(rule.source, '/(.*)', 'every path');
-    assert.equal(rule.has?.length, 1); assert.equal(rule.has[0].type, 'host'); assert.ok(PREVIEW_HOSTS.includes(rule.has[0].value));
+test('experiment: X-Robots-Tag noindex, nofollow is sent on every path of every host', () => {
+  for (const host of [...PREVIEW_HOSTS, 'clarkstonafterschool.com', 'www.clarkstonafterschool.com', 'example.test']) for (const url of ['/', '/designed', '/designed/prices', '/robots.txt', '/sitemap.xml']) {
+    const tag = headersFor(host, url)['X-Robots-Tag'] ?? '';
+    assert.match(tag, /\bnoindex\b/, `${host}${url}`);
+    assert.match(tag, /\bnofollow\b/, `${host}${url}`);
   }
 });
 

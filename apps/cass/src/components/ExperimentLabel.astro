@@ -1,0 +1,5 @@
+---
+// A slim strip at the very top of every page: this is an internal design experiment, not the live site. Always shown, in every build.
+import { EXPERIMENT_LABEL } from '../lib/experiment';
+---
+<p class="xp-label" data-experiment-label><span class="wrap"><strong>{EXPERIMENT_LABEL}</strong><span class="xp-note"> · internal only, not for the public</span></span></p>

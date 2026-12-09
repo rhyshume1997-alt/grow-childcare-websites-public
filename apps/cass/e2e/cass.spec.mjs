@@ -22,7 +22,8 @@ test.describe('life at CASS and the Grow family', () => {
   test('Life at CASS shows at least six approved real photographs, each with alt text and a caption, and no unmarked placeholder', async ({ page }) => {
     await page.goto('/');
     const frames = page.locator('#life-at-cass figure.photo');
-    expect(await frames.count()).toBeGreaterThanOrEqual(6);
+    expect(await frames.count(), 'DESIGN EXPERIMENT REV 1: five here, three beside What we do, none repeated').toBeGreaterThanOrEqual(5);
+    expect(await page.locator('#what-we-do figure.photo[data-approved="true"]').count() + await frames.count()).toBeGreaterThanOrEqual(8);
     await expect(page.locator('#life-at-cass figure.photo[data-approved="true"]')).toHaveCount(await frames.count());
     const imgs = page.locator('#life-at-cass figure.photo img');
     expect(await imgs.count()).toBe(await frames.count());

@@ -6,15 +6,20 @@ import family from '../data/family.json';
 const growHref = family.sites.find((l) => l.key === 'grow')?.href ?? null; // the recruitment pointer is a link to Grow Childcare, nothing more
 import { SITE_KEY } from '../site.mjs';
 import VersionBar from '../components/VersionBar.astro';
+import ExperimentLabel from '../components/ExperimentLabel.astro';
 import { vlink, VERSION_LABELS } from '../lib/versions';
 import CassFact from '../components/CassFact.astro';
 // The stylesheet is linked, not imported, so the designed styles load only on the designed pages and never leak into plain or mix.
 import siteCss from '../styles/site.css?url';
 import systemCss from '../styles/system.css?url';
+// DESIGN EXPERIMENT REV 1: the redesign is one extra stylesheet, loaded last. Removing this line (and the markup changes) gives back the current design.
+import experimentCss from '../styles/experiment.css?url';
 interface Props { path: string; title: string; description: string; noindex?: boolean; jsonLd?: object[] }
 const { path, title, description, noindex: noindexProp = false, jsonLd = [] } = Astro.props;
 // The site address shows the same home page as /designed, so only /designed is indexable (one copy, one canonical).
-const noindex = noindexProp || /^\/(index\.html)?$/.test(Astro.url.pathname);
+// DESIGN EXPERIMENT REV 1: every page of this branch is noindex, nofollow on every host, in every build. noindexProp is kept so callers do not change.
+void noindexProp;
+const noindex = true;
 const site = getSite(SITE_KEY);
 const v = Astro.locals.version;
 const L = (p: string) => vlink(v, p);
@@ -37,15 +42,18 @@ import { PRICES_READY } from '../lib/prices';
     <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={siteCss} />
     <link rel="stylesheet" href={systemCss} />
+    <link rel="stylesheet" href={experimentCss} />
     <SeoHead siteKey={SITE_KEY} path={L(path)} title={vtitle} description={vdesc} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body class="s-designed">
     <a class="skip" href="#main">Skip to content</a>
+    <ExperimentLabel />
     <VersionBar path={path} />
     {SHOW_MARKERS && <p class="review-strip"><span class="wrap">Private prototype. Details with a small label are unconfirmed or missing.</span></p>}
     <header class="site"><div class="wrap">
       <a class="brand" href={L('/')} aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
       <nav aria-label="Main"><ul>{nav.map(([href, label]) => <li><a href={L(href) + (href === '/our-services' ? '#services' : '')} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
+      <a class="btn btn--primary hd-cta" href={path === '/' ? '#enquire' : `${L('/contact-us')}#enquire`} data-header-enquire>Enquire</a>
     </div></header>
     <main id="main" tabindex="-1" data-page-indexable={noindex ? 'false' : 'true'}><slot /></main>
     <footer class="site"><div class="wrap">

@@ -1,0 +1,18 @@
+---
+// The top of the home page. The wording is Rhys's latest home page copy, used exactly as he wrote it (src/data/local-facts.json, "home").
+import CassFact from './CassFact.astro';
+import { photoShown } from '../lib/photos';
+// The menu uses Lesley's headings, in her order.
+const links: [string, string][] = [['#about', 'Home'], ['#what-we-do', 'What we do'], ['#services', 'Our services'], ['#parents-say', 'What our parents have to say about us'], ['#life-at-cass', 'Life at CASS'], ['#faq', 'FAQs'], ['#enquire', 'Contact us']].filter(([h]) => h !== '#life-at-cass' || photoShown('life-halloween', Astro.locals.version) || photoShown('life-river', Astro.locals.version));
+---
+<section class="home-intro" id="about" aria-labelledby="hero-h">
+  <div class="wrap hero-text">
+    <h1 id="hero-h" class="page-title">Out of school care for families across East Renfrewshire</h1>
+    <p class="hero-line"><CassFact path="local.home.hello" variant="inline" quiet /></p>
+    <p class="lede"><CassFact path="local.home.p1" variant="inline" quiet /></p>
+    <p class="lede"><CassFact path="local.home.p2" variant="inline" quiet /></p>
+    <p class="lede"><CassFact path="local.home.p3" variant="inline" quiet /></p>
+    <p class="hero-actions"><a class="btn btn--primary" href="#services">Find your service</a><a class="btn btn--secondary" href="#enquire">Get in touch</a></p>
+  </div>
+</section>
+<nav class="jump band-jump" aria-label="On this page"><div class="wrap"><p class="jump-label">On this page:</p><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></div></nav>
