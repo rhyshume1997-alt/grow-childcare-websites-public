@@ -1,5 +1,5 @@
 /* DESIGN EXPERIMENT REV 1 (branch cass/experiment-rev1). One stylesheet, loaded last (after site.css and system.css), that turns the current design into the redesign.
-   Delete the <link> in src/layouts/Base.astro and this file goes away. Same palette as the current design (linen, paper, fern, olive, terracotta, forest, ink) and the same
+   Delete the <link> in src/layouts/Base.astro and this file goes away. Same palette as the current design (linen, paper, fern, olive, forest, ink; no orange) and the same
    two fonts (Fraunces headings, Source Serif 4 body). Nothing new is loaded.
 
    What changes, in one line each:
@@ -11,7 +11,7 @@
 
    Craft rules kept: press feedback is the shared rule in system.css (scale 0.97, 160ms, ease-out); every new transition names its properties (never "all"); hover styles only on
    hover-capable pointers; reduced motion removes all movement; equal heights in a row (grid stretch); text sizes use rem so 200% text still works.
-   Text colours: olive and terracotta fills are never used for small text (see DESIGN-NOTES.md); small text uses --olive-text and --terra-text. */
+   Text colours: olive and terracotta fills are never used for small text (see DESIGN-NOTES.md); small text uses --olive-text (the old --terra-text token now holds the same green). */
 
 :root {
   --xp-rule: #6c805b;          /* the olive rule */
@@ -27,7 +27,7 @@ html { scroll-padding-top: 1rem; }
 body.s-designed .wrap { max-width: 76rem; padding-inline: var(--xp-gutter); }
 
 /* ---- The experiment label: a slim strip at the very top of every page ---- */
-.xp-label { margin: 0; background: var(--terra-text); color: var(--paper); font: 600 0.8125rem/1.3 var(--body); letter-spacing: 0.02em; padding: 0.4rem 0; }
+.xp-label { margin: 0; background: var(--forest); color: var(--paper); font: 600 0.8125rem/1.3 var(--body); letter-spacing: 0.02em; padding: 0.4rem 0; }
 .xp-label .wrap { display: block; }
 .xp-label strong { font-weight: 700; }
 .xp-label .xp-note { font-weight: 400; }

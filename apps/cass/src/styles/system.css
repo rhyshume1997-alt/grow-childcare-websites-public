@@ -17,9 +17,9 @@
   --press-ms: 160ms;
   --press-ease: cubic-bezier(0.23, 1, 0.32, 1);
   /* markers: the same three status colours on every site */
-  --mk-unverified-bg: #fff3d6; --mk-unverified-ink: #6a4300; --mk-unverified-line: #d9b45a;
+  --mk-unverified-bg: #e9eddc; --mk-unverified-ink: #263f35; --mk-unverified-line: #6c805b;
   --mk-missing-bg: #e8eef6;    --mk-missing-ink: #26466b;    --mk-missing-line: #9db3cf;
-  --mk-conflict-bg: #fbe3df;   --mk-conflict-ink: #8a2217;   --mk-conflict-line: #d99a92;
+  --mk-conflict-bg: #fbf9f4;   --mk-conflict-ink: #1f2d27;   --mk-conflict-line: #1f2d27;
 }
 body.s-designed, body.s-mix {
   --accent: #263f35; --accent-hover: #1b2d25; --accent-press: #121f19; --accent-ink: #fbf9f4;

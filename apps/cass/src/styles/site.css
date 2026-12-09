@@ -5,11 +5,11 @@
    weight 450 to 500, not bold. Source Serif 4 is the weight-only build. The comparison is in evidence/font-comparison/.
 
    Palette (the owner's five colours) and the contrast of each as text, computed with the WCAG formula:
-     linen #f5f1e7, light fern #dde3cb, muted olive #6c805b, soft terracotta #B87560, deep forest #263f35.
+     linen #f5f1e7, light fern #dde3cb, muted olive #6c805b, deep forest #263f35 (the old soft terracotta is gone: no orange on the experiment).
      forest on linen 10.1, forest on fern 8.6, ink on linen 12.7.
-     Olive on linen is 3.8 and terracotta on linen is 3.2, so neither is used for small text. They are used for fills, rules,
-     the lanyard straps and large type. Small text uses two darker shades of the same hues:
-     olive text #4c5f3c (6.2 on linen, 5.3 on fern) and terracotta text #8A4A37 (6.0 on linen, 5.1 on fern, 5.2 on its tint). */
+     Olive on linen is 3.8, so it is not used for small text. They are used for fills, rules,
+     the lanyard straps and large type. Small text uses a darker shade of the same hue:
+     olive text #4c5f3c (6.2 on linen, 5.3 on fern). */
 
 @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Source Serif 4"; src: url("/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
@@ -22,9 +22,10 @@
   --fern-deep: #c6cfac;
   --olive: #6c805b;
   --olive-text: #4c5f3c;
-  --terracotta: #b87560;
-  --terra-text: #8a4a37;
-  --terra-tint: #f2ddd3;
+  /* NO ORANGE (Rhys, Design Experiment Rev 1): the old terracotta tokens now hold the site's greens. The names stay so the diff stays small. */
+  --terracotta: #6c805b;
+  --terra-text: #4c5f3c;
+  --terra-tint: #e9eddc;
   --forest: #263f35;
   --forest-2: #345246;
   --forest-deep: #1b2d25;
@@ -67,7 +68,7 @@ header.site nav ul { display: flex; flex-wrap: wrap; gap: 0 0.25rem; list-style:
 header.site nav a { display: inline-block; padding: 0.7rem 0.6rem; font: 600 1rem/1.2 var(--body); color: var(--forest); text-decoration: none; border-bottom: 3px solid transparent; }
 header.site nav a:hover { border-bottom-color: var(--fern-deep); }
 header.site nav a[aria-current="page"], .brand[aria-current="page"] { text-decoration: none; }
-header.site nav a[aria-current="page"] { border-bottom-color: var(--terracotta); }
+header.site nav a[aria-current="page"] { border-bottom-color: var(--forest); }
 
 @media (max-width: 40rem) {
   header.site nav { width: 100%; }
@@ -255,8 +256,8 @@ form.enquiry select { text-overflow: ellipsis; }
 }
 form.enquiry button { justify-self: start; }
 .hint { color: var(--muted); margin: 0.3rem 0 0; font-size: 1rem; }
-.field-error { color: var(--terra-text); font-weight: 600; margin: 0.3rem 0 0; }
-form.enquiry [aria-invalid="true"] { border-color: var(--terra-text); border-width: 2px; }
+.field-error { color: var(--forest); font-weight: 700; margin: 0.3rem 0 0; }
+form.enquiry [aria-invalid="true"] { border-color: var(--forest); border-width: 2px; }
 
 /* Content pages */
 .page-head { padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem); }

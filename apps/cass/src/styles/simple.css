@@ -1,8 +1,8 @@
 /* CASS styles for the plain and mix versions (and the choose-a-version page). Owned by the CASS builder.
    One structure, two looks, switched by the class on <body>: s-plain (black on white, Georgia) and s-mix (the designed palette and type).
    Nothing here moves: no transitions, no animation, no smooth scrolling.
-   Plain contrast: ink #111 on white 18.9, link #0a3a8c on white 10.1, mark text #7a2e00 on #fff1e6 8.2, muted #444 on white 9.7.
-   Mix contrast: the same as the designed version (see site.css): forest on linen 10.1, ink on linen 12.7, olive text 6.2, terracotta text 6.0. */
+   Plain contrast: ink #111 on white 18.9, link #0a3a8c on white 10.1, mark text #072a66 on #e8eef6 10.5, muted #444 on white 9.7.
+   Mix contrast: the same as the designed version (see site.css): forest on linen 10.1, ink on linen 12.7, olive text 6.2. */
 
 @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Source Serif 4"; src: url("/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
@@ -10,7 +10,7 @@
 body.s-plain {
   --bg: #ffffff; --ink: #111111; --muted: #444444; --link: #0a3a8c; --rule: #111111; --rule-soft: #b9b9b9;
   --soft: #f2f2f2; --paper: #ffffff; --accent: #0a3a8c; --accent-ink: #ffffff; --accent-2: #072a66;
-  --mark-ink: #7a2e00; --mark-bg: #fff1e6; --mark-line: #c98a5e; --dot: #b3541e;
+  --mark-ink: #072a66; --mark-bg: #e8eef6; --mark-line: #9db3cf; --dot: #0a3a8c;
   --head: Georgia, "Times New Roman", Times, serif; --text: Georgia, "Times New Roman", Times, serif;
   --radius: 0; --wrap: 56rem;
   --header-bg: #ffffff; --header-ink: #111111; --footer-bg: #f2f2f2; --footer-ink: #111111;
@@ -18,7 +18,7 @@ body.s-plain {
 body.s-mix {
   --bg: #f5f1e7; --ink: #1f2d27; --muted: #46564b; --link: #263f35; --rule: #6c805b; --rule-soft: #cfccb5;
   --soft: #dde3cb; --paper: #fbf9f4; --accent: #263f35; --accent-ink: #fbf9f4; --accent-2: #345246;
-  --mark-ink: #8a4a37; --mark-bg: #f2ddd3; --mark-line: #c9a090; --dot: #b87560;
+  --mark-ink: #263f35; --mark-bg: #e9eddc; --mark-line: #6c805b; --dot: #6c805b;
   --head: "Fraunces", Georgia, "Times New Roman", serif; --text: "Source Serif 4", Georgia, "Times New Roman", serif;
   --radius: 0.25rem; --wrap: 60rem;
   --header-bg: #263f35; --header-ink: #f5f1e7; --footer-bg: #1b2d25; --footer-ink: #f5f1e7;

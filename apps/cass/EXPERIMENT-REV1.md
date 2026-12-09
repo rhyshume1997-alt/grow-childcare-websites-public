@@ -2,7 +2,7 @@
 
 Internal only. Branch `cass/experiment-rev1`, based on `cass/options` at 16d9605. Not for the public, not for Lesley's review link. `cass/options` is untouched.
 
-Direction: "A familiar place for your child to grow". Quiet, editorial, readable. Palette kept (linen, fern, olive, terracotta, forest). No new fonts, no new packages, no new images.
+Direction: "A familiar place for your child to grow". Quiet, editorial, readable. Palette kept but with no orange (linen, paper, fern, olive, forest, ink). No new fonts, no new packages, no new images.
 
 ## Safety (hard rules, all tested)
 
