@@ -12,5 +12,6 @@ const labels: Record<string, string> = {
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
 };
 const display = displayValue(f, index, placeholder ?? 'To be supplied');
+const missing = display === (placeholder ?? 'To be supplied'); // no real value: the placeholder is a team note, not page content
 ---
-<Tag class="fact" data-fact={index === undefined ? f.path : `${f.path}[${index}]`} data-fact-status={f.status}>{display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}>{labels[f.status]}</span>}</Tag>
+<Tag class="fact" data-fact={index === undefined ? f.path : `${f.path}[${index}]`} data-fact-status={f.status}>{missing ? <span data-note-only>{display}</span> : display}{f.flagged && <span class="fact-flag" title={clientSourceLabel(f)}>{labels[f.status]}</span>}</Tag>

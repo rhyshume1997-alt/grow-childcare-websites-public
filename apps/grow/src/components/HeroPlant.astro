@@ -3,6 +3,7 @@
 // plus real links and a plain-text description. See lib/hero-plant.mjs. Values are PROPOSED wording and are flagged on the page.
 import { heroPlant, heroSvg } from '../../lib/hero-plant.mjs';
 import CrossLink from './CrossLink.astro';
+import { MARKERS_ON } from '../../lib/versions.mjs';
 interface Props { services: any[]; shared: string[] }
 const { services, shared } = Astro.props;
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
@@ -25,6 +26,6 @@ const list = (a: string[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' and '
       })}
     </div>
   ))}
-  <figcaption class="sr-only">A line drawing of one plant. Its roots and shared stem carry the words {list(shared)}. {services.map((s) => `The branch to ${s.name} carries ${list(s.values ?? [])}.`).join(' ')} These words are proposed wording.</figcaption>
-  <p class="hero-note"><span class="draft">Proposed wording</span> The values on the plant are a proposal. Registration, qualifications, insurance and professional claims need checking before anything is published.</p>
+  <figcaption class="sr-only">A line drawing of one plant. Its roots and shared stem carry the words {list(shared)}. {services.map((s) => `The branch to ${s.name} carries ${list(s.values ?? [])}.`).join(' ')}{MARKERS_ON && ' These words are proposed wording.'}</figcaption>
+  <p class="hero-note" data-note-only><span class="draft">Proposed wording</span> The values on the plant are a proposal. Registration, qualifications, insurance and professional claims need checking before anything is published.</p>
 </figure>

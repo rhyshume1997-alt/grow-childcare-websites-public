@@ -5,7 +5,7 @@
 // genuine link to its website (or, until a business has an address, to the enquiry form). The visible button below remains.
 import { SERVICES } from '../data/services.mjs';
 import CrossLink from './CrossLink.astro';
-import { linker } from '../../lib/versions.mjs';
+import { linker, MARKERS_ON } from '../../lib/versions.mjs';
 interface Props { level?: 'h2' | 'h3'; copy?: Record<string, { h3: string; ps: any[]; button: string }> }
 const L = linker(Astro);
 const { level: Heading = 'h3', copy } = Astro.props; // `copy`: the home page words (Rhys's) for each business, used instead of the summary and the button label
@@ -20,8 +20,9 @@ const vars = (p: Record<string, string>) => Object.entries(p).map(([k, v]) => `-
         <div class="svc-window">
           <CrossLink s={s} class="branch-link" data-svc={s.key}><span>{s.branchLink.text}</span>{s.branchLink.unconfirmed && <span class="draft">Address unconfirmed</span>}
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink>
-          <figure class="frame">
-            <figcaption>Approved photograph to come</figcaption>
+          {/* The window stays (the page-length plant is laid out around it); its "photograph to come" caption is a team note. */}
+          <figure class="frame" aria-hidden={MARKERS_ON ? undefined : 'true'}>
+            {MARKERS_ON && <figcaption>Approved photograph to come</figcaption>}
           </figure>
         </div>
         <div class="svc-body">

@@ -8,7 +8,7 @@ import { track } from '@grow/analytics';
 
 type Table = { mode: string; site: string; default: string; routes: Record<string, { label: string; status: string }> };
 type Nudge = { text: string; href: string | null; linkLabel: string };
-type Props = { table: Table; routeOptions: [string, string][] | null; nudges?: Record<string, Nudge>; action?: string; variant?: 'general' | 'interest'; fixedRoute?: string; live?: boolean; ack?: boolean; liveRoutes?: string[]; linkOutRoutes?: string[]; turnstileKey?: string | null };
+type Props = { table: Table; routeOptions: [string, string][] | null; nudges?: Record<string, Nudge>; action?: string; variant?: 'general' | 'interest'; fixedRoute?: string; live?: boolean; ack?: boolean; liveRoutes?: string[]; linkOutRoutes?: string[]; turnstileKey?: string | null; showNotes?: boolean; showNotes?: boolean };
 const LIVE_FAILED = 'Something went wrong, and your message was not sent. Please try again in a few minutes.';
 const CHECK_NOT_SET = 'This form is not ready to take messages yet, and nothing was sent. Please try again later.';
 const NOT_READY = 'That kind of message is not ready to take enquiries yet, and nothing was sent. Please choose another topic, or try again later.';
@@ -18,7 +18,7 @@ const CHECK_FAILED = 'The security check did not pass, and your message was not 
 type TS = { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void };
 const LIVE_THANKS = (label: string, acknowledged: boolean) => `Thank you. We have passed your message to ${label}.${acknowledged ? ' We have also sent you an email to say we have it.' : ''} Someone will be in touch.`;
 
-export default function EnquiryForm({ table, routeOptions, nudges = {}, action = '/enquiry-simulated', variant = 'general', fixedRoute, live = false, ack = false, liveRoutes = [], linkOutRoutes = [], turnstileKey = null }: Props) {
+export default function EnquiryForm({ table, routeOptions, nudges = {}, action = '/enquiry-simulated', variant = 'general', fixedRoute, live = false, ack = false, liveRoutes = [], linkOutRoutes = [], turnstileKey = null, showNotes = false }: Props) {
   const interest = variant === 'interest'; // the job or interest registration form: same checks, fixed to the recruitment route
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -126,8 +126,8 @@ export default function EnquiryForm({ table, routeOptions, nudges = {}, action =
   return (
     <form ref={formRef} className="enquiry" method="post" action={action} noValidate onSubmit={onSubmit} onInput={onFirstInput} data-simulated-enquiry={live ? undefined : ''} data-live-enquiry={live ? '' : undefined}>
       {live
-        ? <p className="hint" id={`${id}-sim`}>Draft wording for approval. We email your message to the right team{ack ? ' and send you one email to say we have it' : ''}. We do not store it on this website.</p>
-        : <p className="hint" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p>}
+        ? <p className="hint" id={`${id}-sim`}>We email your message to the right team{ack ? ' and send you one email to say we have it' : ''}. We do not store it on this website.</p>
+        : showNotes ? <p className="hint" id={`${id}-sim`}>This form is a simulation. Nothing you type is sent or saved.</p> : null}
       {fixedRoute && <input type="hidden" name="route" value={fixedRoute} />}
       <div>
         <label htmlFor={`${id}-name`}>Your name</label>
@@ -164,7 +164,7 @@ export default function EnquiryForm({ table, routeOptions, nudges = {}, action =
         <input id={`${id}-hp`} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
       </div>
       {live && turnstileKey && <div ref={tsBox} className="turnstile" role="group" aria-label="Security check" data-turnstile="" />}
-      <button type="submit" disabled={sending}>{live ? (sending ? 'Sending…' : (interest ? 'Register my interest' : 'Send enquiry')) : (interest ? 'Register my interest (simulation)' : 'Send enquiry (simulation)')}</button>
+      <button type="submit" disabled={sending}>{live ? (sending ? 'Sending…' : (interest ? 'Register my interest' : 'Send enquiry')) : (interest ? 'Register my interest' : 'Send enquiry') + (showNotes ? ' (simulation)' : '')}</button>
       <div role="status" aria-live="polite" data-enquiry-result="">{result}</div>
       {failure && <div role="alert" className="field-error" data-enquiry-error="">{failure}</div>}
     </form>

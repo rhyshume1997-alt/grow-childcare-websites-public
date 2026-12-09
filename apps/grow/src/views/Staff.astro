@@ -16,11 +16,11 @@ const E = (k: string) => L(enquiryHref(k));
   </div></section>
   <section class="tone-eucalyptus" aria-labelledby="res-h"><div class="wrap split">
     <div class="prose">
-      <h2 id="res-h">Staff resources</h2>
+      <h2 id="res-h" data-note-only={resources.length === 0 ? "" : undefined}>Staff resources</h2>
       {resources.length > 0 ? (
         <ul class="resource-list">{resources.map((r) => <li><a href={r.href}>{r.label}</a>{r.note && <span class="small"> {r.note}</span>}</li>)}</ul>
       ) : (
-        <p data-no-resources>Links to approved staff resources will be listed here. None have been supplied yet. <span class="draft">To be supplied</span></p>
+        <p data-no-resources data-note-only>Links to approved staff resources will be listed here. None have been supplied yet. <span class="draft">To be supplied</span></p>
       )}
       <p>For anything else, ask office administration or HR.</p>
       <p class="links-row"><a href={E('general')}>Ask office administration</a> <a href={E('recruitment')}>Ask HR</a></p>

@@ -13,6 +13,18 @@ const STRIP = [
   /\s?<span class="(?:draft|fact-flag)"[^>]*>[^<]*<\/span>/g,
   /<p class="(?:pending|to-confirm)"[^>]*>(?:(?!<\/p>)[\s\S])*<\/p>/g,
 ];
+// Anything marked data-note-only (draft notes, placeholder photo slots, "to be supplied" lines) goes too. Removal is balanced on the element's own tag.
+function dropNoteOnly(html) {
+  const open = /<([a-z][a-z0-9]*)\b[^>]*\bdata-note-only\b[^>]*>/i;
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    const tag = m[1].toLowerCase(), start = m.index; let depth = 1, i = start + m[0].length;
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi'); re.lastIndex = i;
+    for (let t = re.exec(html); t; t = re.exec(html)) { depth += t[1] ? -1 : 1; if (depth === 0) { i = t.index + t[0].length; break; } }
+    if (depth !== 0) throw new Error(`unbalanced <${tag}> in a data-note-only element`);
+    html = html.slice(0, start) + html.slice(i);
+  }
+  return html;
+}
 const withoutMarkers = () => ({
   name: 'grow-without-markers',
   hooks: {
@@ -24,6 +36,7 @@ const withoutMarkers = () => ({
         if (!f.endsWith('.html')) return;
         let h = fs.readFileSync(f, 'utf8'); const before = h;
         for (const re of STRIP) h = h.replace(re, '');
+        h = dropNoteOnly(h);
         if (h !== before) fs.writeFileSync(f, h);
       });
       walk(fileURLToPath(dir));

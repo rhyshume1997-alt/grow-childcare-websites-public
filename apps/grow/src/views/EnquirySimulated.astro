@@ -4,10 +4,10 @@ import { linker } from '../../lib/versions.mjs';
 const { Layout } = Astro.props;
 const L = linker(Astro);
 ---
-<Layout path={L('/enquiry-simulated')} title="Grow | Simulated enquiry" description="The enquiry form is a simulation at prototype stage. Nothing was sent." noindex>
+<Layout path={L('/enquiry-simulated')} title="Grow | Enquiry" description="Nothing was sent. The enquiry form is not taking messages yet." noindex>
   <section class="page-head tone-dark"><div class="wrap">
   <h1>Nothing has been sent</h1>
-  <p class="lede">This prototype only simulates enquiries. Your details weren't received, stored or passed on.</p>
-  <p data-contact-fallback>To test the routing, turn JavaScript on and try again. <a href={L('/')}>Back to the home page</a></p>
+  <p class="lede">This form isn't taking enquiries yet. Your details weren't received, stored or passed on.</p>
+  <p data-contact-fallback>Please turn JavaScript on and try again. <a href={L('/')}>Back to the home page</a></p>
   </div></section>
 </Layout>

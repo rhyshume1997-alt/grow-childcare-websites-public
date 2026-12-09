@@ -524,7 +524,7 @@ test.describe('facts and honesty', () => {
     await page.goto('/about');
     const body = (await page.locator('body').innerText()).toLowerCase();
     for (const claim of ['fully insured', 'sssc', 'scottish social services', 'enhanced disclosure']) expect(body).not.toContain(claim);
-    await expect(page.locator('[data-fact="grow.credential_claims"]')).toHaveAttribute('data-fact-status', 'held_back');
+    if (MARKERS) await expect(page.locator('[data-fact="grow.credential_claims"]')).toHaveAttribute('data-fact-status', 'held_back'); else await expect(page.locator('[data-fact="grow.credential_claims"]'), 'the held-back row is not shown at all').toHaveCount(0);
   });
 
   test('every unverified or proposed fact on the home page carries a visible flag', async ({ page }) => {
@@ -594,7 +594,7 @@ test.describe('connected businesses: one destination per business, everywhere', 
     await page.goto('/');
     const footer = await page.locator('footer.site a[data-cross-site]').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]));
     expect(footer).toEqual(SERVICES.map((s) => [s.name, s.href]));
-    await expect(page.locator('footer.site .foot-note')).toContainText('private preview');
+    if (MARKERS) await expect(page.locator('footer.site .foot-note')).toContainText('private preview'); else await expect(page.locator('footer.site .foot-note')).not.toContainText(/preview|development|sign-in/);
   });
   test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page, v }) => {
     test.skip(!MARKERS, SKIP_MSG);
@@ -654,7 +654,7 @@ test.describe('design check fixes (measured)', () => {
     else { expect(await lh('.business-name')).toBeGreaterThanOrEqual(1.29); expect(await lh('.button')).toBeGreaterThanOrEqual(1.29); expect(await lh('.business-summary')).toBeGreaterThanOrEqual(1.5); }
   });
   test('line length stays under about 66 characters (wording note, privacy copy)', async ({ page, v }) => {
-    if (v === 'designed') { await page.goto('/'); expect(await page.locator('.hero-note').evaluate((e) => parseFloat(getComputedStyle(e).maxWidth) / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66); }
+    if (v === 'designed' && MARKERS) { await page.goto('/'); expect(await page.locator('.hero-note').evaluate((e) => parseFloat(getComputedStyle(e).maxWidth) / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66); }
     await page.goto('/privacy'); expect(await page.locator('.prose p').first().evaluate((e) => e.getBoundingClientRect().width / (parseFloat(getComputedStyle(e).fontSize) * 0.5))).toBeLessThanOrEqual(66);
   });
   test('boxes are not cramped: flags and chips have at least 0.3em of padding above and below', async ({ page }) => {
@@ -728,9 +728,9 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     await expect(page.locator('[data-fact="grow.established"]').first()).toContainText('2014');
     const text = (await page.locator('main').innerText());
     expect(text).toMatch(/Clarkston After School Service/); expect(text).toMatch(/Wedding Crèche Scotland/);
-    expect(text).toMatch(/still to be confirmed/i);
+    if (MARKERS) expect(text).toMatch(/still to be confirmed/i); else expect(text).not.toMatch(/to be confirmed/i);
     expect(text).not.toMatch(/subsidiary|parent company|sister company|group of companies|trading as/i); // the Companies House snippet in the glance is a flagged, unverified fact, so "Limited" may appear there
-    await expect(page.locator('[data-fact="client.legal_entity"]')).toHaveAttribute('data-fact-status', 'missing');
+    if (MARKERS) await expect(page.locator('[data-fact="client.legal_entity"]')).toHaveAttribute('data-fact-status', 'missing');
   });
   test('Careers: with no approved vacancy it offers an expression of interest, shows no vacancy, and invents no pay, benefit or qualification', async ({ page , v}) => {
     expect(approvedVacancies(VACANCIES)).toHaveLength(0);
@@ -738,7 +738,7 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     await expect(page.locator('[data-no-vacancies]')).toBeVisible();
     await expect(page.locator('li.vacancy')).toHaveCount(0);
     await expect(page.locator(`a[href="${vp(v, '/contact?topic=recruitment#enquire')}"]`).first()).toBeVisible();
-    for (const t of ['Working within childcare', 'Career development', 'The working environment', 'Staff training', 'Available roles', 'Recruitment enquiries']) await expect(page.locator('main h2, main h3').filter({ hasText: t }).first()).toBeVisible();
+    for (const t of ['Working within childcare', ...(MARKERS ? ['Career development'] : []), 'The working environment', 'Staff training', 'Available roles', 'Recruitment enquiries']) await expect(page.locator('main h2, main h3').filter({ hasText: t }).first()).toBeVisible();
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/£|\bsalary\b|per hour|pension|\bbonus\b|holiday pay|sick pay|\bbenefits?\b|\bSVQ\b|\bNVQ\b|degree|full[- ]time|part[- ]time/i);
   });
@@ -756,15 +756,15 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
     await expect(page.locator(`a[href="${vp(v, '/contact?topic=training#enquire')}"]`).first()).toBeVisible();
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/accredited|certificate|diploma|\bSVQ\b|\bNVQ\b|book a course|enrol/i);
-    expect(text).toMatch(/not find course lists/i);
+    if (MARKERS) expect(text).toMatch(/not find course lists/i); else expect(text, 'no draft or holding text on the shown page').not.toMatch(/will describe|once the team|to be supplied|until they have been confirmed/i);
   });
   test('Meet your team: one photograph placeholder and one warm line, no names, roles, bios, social details or per-person cards', async ({ page }) => {
     expect(TEAM_PHOTO.src).toBeNull(); expect(TEAM_PHOTO.showsChildren).toBe(false);
     await page.goto('/team');
     await expect(page.locator('h1')).toHaveText('Meet your team');
     await expect(page.locator('main')).toContainText(TEAM_LINE);
-    await expect(page.locator('figure.team-photo')).toHaveCount(1); await expect(page.locator('figure.team-photo')).toHaveAttribute('data-approved', 'false');
-    await expect(page.locator('.team-photo figcaption')).toHaveText('Approved photograph to come');
+    if (MARKERS) { await expect(page.locator('figure.team-photo')).toHaveCount(1); await expect(page.locator('figure.team-photo')).toHaveAttribute('data-approved', 'false'); await expect(page.locator('.team-photo figcaption')).toHaveText('Approved photograph to come'); }
+    else await expect(page.locator('figure.team-photo, .team-photo-ph'), 'no placeholder slot in the shown site').toHaveCount(0);
     for (const sel of ['li.profile', '.profile-name', '.portrait', 'main img', 'main h3']) await expect(page.locator(sel), sel).toHaveCount(0);
   });
   test('Partnerships: the four audiences, factual wording, no partners named', async ({ page , v}) => {
@@ -775,7 +775,7 @@ test.describe('Grow as the organisation: recruitment and professional site', () 
   });
   test('Existing staff: signposting only, no portal, sign-in, upload or document system', async ({ page }) => {
     await page.goto('/staff');
-    await expect(page.locator('[data-no-resources]')).toBeVisible();
+    if (MARKERS) await expect(page.locator('[data-no-resources]')).toBeVisible(); else await expect(page.locator('[data-no-resources]')).toHaveCount(0);
     await expect(page.locator('input, form, [type=password], [type=file]')).toHaveCount(0);
     await expect(page.locator('main')).toContainText('not a staff portal');
   });
@@ -913,7 +913,7 @@ test.describe('three versions, one link', () => {
   test('the facts and words are the same in all three versions: the shared pages carry identical text', async ({ request }) => {
     for (const slug of ['/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/privacy']) {
       const texts = await Promise.all(['plain', 'designed', 'mix'].map(async (k) => mainText(await (await request.get(`/${k}${slug}`)).text())));
-      expect(texts[0].length, slug).toBeGreaterThan(200); expect(texts[1], `designed = plain on ${slug}`).toBe(texts[0]); expect(texts[2], `mix = plain on ${slug}`).toBe(texts[0]);
+      expect(texts[0].length, slug).toBeGreaterThan(MARKERS ? 200 : 100); expect(texts[1], `designed = plain on ${slug}`).toBe(texts[0]); expect(texts[2], `mix = plain on ${slug}`).toBe(texts[0]);
     }
   });
   test('the three versions use the same data: the businesses, links, values and routes come from one place', async ({ request }) => {
@@ -1221,7 +1221,7 @@ test.describe('audit follow-up: chooser action sizing and editorial consistency'
     test.skip(v !== 'plain', 'the chooser is not part of a version; checked once');
     for (const w of [360, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 900 }); await page.gotoRaw('/');
-      const btn = page.locator('form.enquiry button'); await expect(btn).toContainText('Send enquiry (simulation)');
+      const btn = page.locator('form.enquiry button'); await expect(btn).toContainText(MARKERS ? 'Send enquiry (simulation)' : 'Send enquiry');
       const m = await btn.evaluate((e) => ({ h: e.getBoundingClientRect().height, r: getComputedStyle(e).borderRadius, over: document.documentElement.scrollWidth > innerWidth }));
       expect(m.h, `button height at ${w}`).toBeGreaterThanOrEqual(47.5); expect(m.r).toBe('4px'); expect(m.over, `sideways scroll at ${w}`).toBe(false);
       await expect(page.locator('form[data-simulated-enquiry]')).toBeVisible();
@@ -1288,8 +1288,8 @@ test.describe('no photographs: the build ships placeholders only (real photograp
   test('the team page shows one labelled photograph placeholder and no image', async ({ page }) => {
     await page.goto('/team');
     expect(await page.locator('main img').count()).toBe(0);
-    await expect(page.locator('.team-photo figcaption')).toHaveCount(1);
-    await expect(page.locator('.team-photo figcaption').first()).toHaveText('Approved photograph to come');
+    await expect(page.locator('.team-photo figcaption')).toHaveCount(MARKERS ? 1 : 0);
+    if (MARKERS) await expect(page.locator('.team-photo figcaption').first()).toHaveText('Approved photograph to come');
     await page.goto('/our-services'); expect(await page.locator('main img').count()).toBe(0);
     await page.goto('/'); expect(await page.locator('main img').count()).toBe(0);
   });

@@ -1,5 +1,5 @@
 ---
-import { linker } from '../../lib/versions.mjs';
+import { linker, MARKERS_ON } from '../../lib/versions.mjs';
 import { jsonld } from '@grow/seo';
 import { SITE_KEY } from '../site.mjs';
 import { SERVICES } from '../data/services.mjs';
@@ -26,7 +26,7 @@ const E = (k: string) => L(enquiryHref(k));
     <div class="wrap">
       <h2 id="areas-h" class="sr-only">About working here</h2>
       <ol class="plates plates--two">
-        {CAREER_AREAS.map((a, i) => (
+        {CAREER_AREAS.filter((a) => MARKERS_ON || !(a as { holding?: boolean }).holding).map((a, i) => (
           <li class="plate" id={a.key}>
             <span class="plate-no" aria-hidden="true">{roman[i]}.</span>
             <h3>{a.title}</h3>
@@ -58,9 +58,9 @@ const E = (k: string) => L(enquiryHref(k));
       <div class="section-head">
         <h2 id="register-h">Register your interest</h2>
         <p>If you would like us to keep you in mind, tell us who you are and what you are interested in. Your message goes to HR. <span class="draft">Draft</span></p>
-        <p class="small">This is a simulation for now: nothing is sent or saved.</p>
+        <p class="small" data-note-only>This is a simulation for now: nothing is sent or saved.</p>
       </div>
-      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} turnstileKey={enquiry.siteKey} />
+      <EnquiryForm client:visible table={ROUTING_TABLE} routeOptions={null} nudges={{}} action={L('/enquiry-simulated')} variant="interest" fixedRoute="recruitment" live={enquiry.live} ack={enquiry.ack} liveRoutes={enquiry.routes} showNotes={MARKERS_ON} turnstileKey={enquiry.siteKey} />
     </div>
   </section>
 

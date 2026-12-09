@@ -9,7 +9,7 @@ const Sub = level === 'h2' ? 'h3' : 'h4';
 ---
 <div class={`values${leaves ? ' values--leaves' : ''}`} data-values>
   <Heading>What we care about</Heading>
-  <p><span class="draft">Proposed wording</span> These words are a proposal. Registration, qualifications, insurance and professional claims need checking before anything is published.</p>
+  <p data-note-only><span class="draft">Proposed wording</span> These words are a proposal. Registration, qualifications, insurance and professional claims need checking before anything is published.</p>
   <dl class="value-list">
     <div><dt>Across Grow Childcare</dt><dd>{leaves ? <ul class="leaf-words">{SHARED_VALUES.map((w) => <li>{w}</li>)}</ul> : SHARED_VALUES.join(', ')}</dd></div>
     {SERVICES.map((s) => <div><dt>{s.name}</dt><dd>{leaves ? <ul class="leaf-words">{(s.values ?? []).map((w) => <li>{w}</li>)}</ul> : (s.values ?? []).join(', ')}</dd></div>)}
