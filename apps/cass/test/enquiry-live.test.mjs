@@ -5,12 +5,17 @@ import assert from 'node:assert/strict';
 import { handle, readSettings, buildEmails } from '../api/enquiry.mjs';
 
 const ROUTES = { 'cass-general': 'general@example.test', riverside: 'riverside@example.test', giffnock: 'giffnock@example.test' };
-const ENV = { CASS_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', CASS_ENQUIRY_FROM: 'CASS <enquiries@example.test>', CASS_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES) };
-const goodBody = { name: 'Test Parent', email: 'parent@example.test', route: 'riverside', message: 'Do you have space in January?' };
+// A live setup always has both Turnstile settings (dummy values: Cloudflare's published always-pass test secret and an invented site key). The default fake passes the check.
+const ENV = { CASS_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', CASS_ENQUIRY_FROM: 'CASS <enquiries@example.test>', CASS_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), CASS_TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA', CASS_TURNSTILE_SITE_KEY: '1x00000000000000000000AA' };
+const bareBody = { name: 'Test Parent', email: 'parent@example.test', route: 'riverside', message: 'Do you have space in January?' };
+const goodBody = { ...bareBody, 'cf-turnstile-response': 'XXXX.DUMMY.TOKEN.XXXX' };
+
+// Wraps a fake Resend so the Turnstile check passes first (the answer a real Cloudflare gives for a good token).
+const passCheck = (inner) => async (url, init) => (String(url).includes('siteverify') ? { ok: true, status: 200, json: async () => ({ success: true }) } : inner(url, init));
 
 function call(body, { env = ENV, method = 'POST', headers = {}, fetchImpl, now = 1_000_000, ip = '1.1.1.1' } = {}) {
   const sent = [];
-  const fakeFetch = fetchImpl ?? (async (url, init) => { sent.push({ url, init, body: JSON.parse(init.body) }); return { ok: true, status: 200 }; });
+  const fakeFetch = fetchImpl ?? (async (url, init) => { if (String(url).includes('siteverify')) return { ok: true, status: 200, json: async () => ({ success: true }) }; sent.push({ url, init, body: JSON.parse(init.body) }); return { ok: true, status: 200 }; });
   const req = { method, headers: { origin: 'https://site.example.test', host: 'site.example.test', 'content-type': 'application/json', 'x-forwarded-for': ip, ...headers }, body };
   const out = { status: 0, headers: {}, json: null };
   const res = { setHeader: (k, v) => { out.headers[k] = v; }, set statusCode(v) { out.status = v; }, end: (t) => { out.json = JSON.parse(t); } };
@@ -87,12 +92,12 @@ test('more than five enquiries from one address in ten minutes are slowed down; 
 });
 
 test('if Resend refuses the team email, the parent is told it was not sent; if only the "we have it" email fails, the enquiry still counts', async () => {
-  const refuse = await call(goodBody, { ip: '3.3.3.3', fetchImpl: async () => ({ ok: false, status: 422 }) });
+  const refuse = await call(goodBody, { ip: '3.3.3.3', fetchImpl: passCheck(async () => ({ ok: false, status: 422 })) });
   assert.equal(refuse.status, 502); assert.equal(refuse.json.reason, 'send_failed');
-  const timeout = await call(goodBody, { ip: '3.3.3.4', fetchImpl: async () => { throw new Error('network'); } });
+  const timeout = await call(goodBody, { ip: '3.3.3.4', fetchImpl: passCheck(async () => { throw new Error('network'); }) });
   assert.equal(timeout.status, 502);
   let n = 0;
-  const second = await call(goodBody, { ip: '3.3.3.5', env: { ...ENV, CASS_ENQUIRY_ACK: '1' }, fetchImpl: async () => { n++; return n === 1 ? { ok: true, status: 200 } : { ok: false, status: 500 }; } });
+  const second = await call(goodBody, { ip: '3.3.3.5', env: { ...ENV, CASS_ENQUIRY_ACK: '1' }, fetchImpl: passCheck(async () => { n++; return n === 1 ? { ok: true, status: 200 } : { ok: false, status: 500 }; }) });
   assert.equal(second.status, 200); assert.equal(second.json.ok, true);
 });
 
@@ -144,7 +149,7 @@ test('turnstile pass: the token is checked with Cloudflare (secret and response 
 test('turnstile fail, missing token, and a Cloudflare that is down or unreadable: 403 "verify", and no email is sent (fails closed)', async () => {
   const cases = [
     ['wrong secret/answer: Cloudflare says no', withToken(), ENV_T(FAIL_SECRET), fakeCloudflare()],
-    ['no token', goodBody, ENV_T(PASS_SECRET), fakeCloudflare()],
+    ['no token', bareBody, ENV_T(PASS_SECRET), fakeCloudflare()],
     ['empty token', withToken(''), ENV_T(PASS_SECRET), fakeCloudflare()],
     ['token that is not a string', { ...goodBody, 'cf-turnstile-response': { a: 1 } }, ENV_T(PASS_SECRET), fakeCloudflare()],
     ['an enormous token', withToken('x'.repeat(3000)), ENV_T(PASS_SECRET), fakeCloudflare()],
@@ -159,15 +164,23 @@ test('turnstile fail, missing token, and a Cloudflare that is down or unreadable
   }
 });
 
-test('no secret set: no Cloudflare call is made and the handler behaves exactly as before, token or no token', async () => {
+test('fail closed: with the live switch on, a missing Turnstile secret or site key means nothing is sent and the answer says why', async () => {
   const cf = fakeCloudflare();
-  for (const [body, ip] of [[goodBody, '7.7.9.1'], [withToken(), '7.7.9.2']]) {
-    const r = await call(body, { env: ENV, fetchImpl: cf.fetchImpl, ip });
-    assert.equal(r.status, 200);
+  let i = 0;
+  for (const drop of [['CASS_TURNSTILE_SECRET_KEY'], ['CASS_TURNSTILE_SITE_KEY'], ['CASS_TURNSTILE_SECRET_KEY', 'CASS_TURNSTILE_SITE_KEY']]) {
+    const env = { ...ENV }; for (const k of drop) delete env[k];
+    for (const body of [goodBody, bareBody]) {
+      const r = await call(body, { env, fetchImpl: cf.fetchImpl, ip: `7.7.9.${++i}` });
+      assert.equal(r.status, 503, drop.join('+')); assert.deepEqual(r.json, { ok: false, reason: 'turnstile_not_configured' }, drop.join('+'));
+    }
+    assert.equal(readSettings(env).live, false); assert.equal(readSettings(env).why, 'no_turnstile');
+    const empty = { ...env, CASS_TURNSTILE_SECRET_KEY: env.CASS_TURNSTILE_SECRET_KEY ?? '', CASS_TURNSTILE_SITE_KEY: env.CASS_TURNSTILE_SITE_KEY ?? '' };
+    assert.equal(readSettings(empty).live, false, 'an empty value counts as missing');
   }
-  assert.equal(cf.calls.length, 0, 'siteverify is never called without the secret');
-  assert.equal(cf.mails.length, 2);
-  assert.equal(readSettings(ENV).turnstile, null);
+  assert.equal(cf.calls.length, 0, 'Cloudflare is not asked'); assert.equal(cf.mails.length, 0, 'no email is sent');
+  assert.equal(readSettings(ENV).live, true, 'with both set it is live');
+  const off = { ...ENV, CASS_ENQUIRY_LIVE: '0' }; delete off.CASS_TURNSTILE_SECRET_KEY;
+  assert.equal((await call(goodBody, { env: off, ip: '7.7.9.99' })).json.reason, 'not_live', 'switched off stays "not live"');
 });
 
 test('the honeypot, the origin check, validation and the rate limit still come first and cost no Cloudflare call', async () => {

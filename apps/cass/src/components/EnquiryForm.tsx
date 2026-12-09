@@ -13,6 +13,7 @@ const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?ren
 const CHECK_MISSING = 'Please complete the security check before you send your enquiry.';
 const CHECK_BLOCKED = 'The security check could not load, so your enquiry cannot be sent from this page. Please try again, or call your service directly.';
 type Turnstile = { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void };
+const NOT_CONFIGURED = 'This form is switched on but its security check is not set up yet, so your enquiry was not sent. Please call your service directly.';
 const LIVE_FAILED = 'Something went wrong, and your enquiry was not sent. Please try again, or call your service directly.';
 const LIVE_THANKS = (label: string, acknowledged: boolean) => `Thank you. We have passed your enquiry to ${label}.${acknowledged ? ' We have also sent you an email to say we have it. That email is not a booking confirmation.' : ''} A member of the team will be in touch.`;
 
@@ -115,7 +116,7 @@ export default function EnquiryForm({ table, routeOptions, live = false, ack = f
         }
         if (reply?.reason === 'invalid' && reply.errors) { setErrors(reply.errors); setResult(null); track('enquiry_failed', { site: table.site }); return; }
         setResult(null);
-        setFailure(reply?.reason === 'verify' ? 'The security check did not pass. Please try again, or call your service directly.' : reply?.reason === 'slow_down' ? 'You have sent a few enquiries in a short time. Please wait a few minutes, or call your service directly.' : LIVE_FAILED);
+        setFailure(reply?.reason === 'turnstile_not_configured' ? NOT_CONFIGURED : reply?.reason === 'verify' ? 'The security check did not pass. Please try again, or call your service directly.' : reply?.reason === 'slow_down' ? 'You have sent a few enquiries in a short time. Please wait a few minutes, or call your service directly.' : LIVE_FAILED);
         track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
         return;
       }

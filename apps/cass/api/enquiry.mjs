@@ -5,9 +5,10 @@
 //   RESEND_API_KEY            the Resend API key (a secret).
 //   CASS_ENQUIRY_FROM         the sender, on a domain verified in Resend, for example: Clarkston After School <enquiries@your-verified-domain>
 //   CASS_ENQUIRY_ROUTES_JSON  where each route goes, one line of JSON: {"cass-general":"...","riverside":"...", ...} (see CONTENT-GUIDE.md)
-//   CASS_TURNSTILE_SECRET_KEY optional secret. When set, every post must carry a valid Cloudflare Turnstile token (field "cf-turnstile-response"), checked with
-//                             Cloudflare before anything is sent. If Cloudflare cannot be reached the post is refused (fails closed). The matching public
-//                             CASS_TURNSTILE_SITE_KEY is read when the site is built, and makes the form show the check.
+//   CASS_TURNSTILE_SECRET_KEY required when live (a secret). Every post must carry a valid Cloudflare Turnstile token (field "cf-turnstile-response"), checked with
+//                             Cloudflare before anything is sent. If Cloudflare cannot be reached the post is refused (fails closed).
+//   CASS_TURNSTILE_SITE_KEY   required when live. The matching public key, read when the site is built (it makes the form show the check) and here.
+//                             If either Turnstile setting is missing while the switch is on, nothing is sent: the function answers 503 "turnstile_not_configured".
 //   CASS_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
 //   CASS_ENQUIRY_ACK          optional, "1" to also send the parent a short "we have it" email. OFF by default: anyone can post any email address to this
 //                             function, so an automatic email to that address could be misused to send text to strangers from the sending domain.
@@ -49,8 +50,10 @@ export function readSettings(env = process.env) {
   for (const [k, v] of Object.entries(routes)) {
     if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
+  // Fail closed: a live form must have BOTH Turnstile settings. A missing secret or site key means nothing is sent, instead of quietly skipping the check.
+  if (!env.CASS_TURNSTILE_SECRET_KEY || !env.CASS_TURNSTILE_SITE_KEY) return { live: false, why: 'no_turnstile' };
   const origins = String(env.CASS_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.CASS_ENQUIRY_FROM, routes, origins, ack: env.CASS_ENQUIRY_ACK === '1', turnstile: env.CASS_TURNSTILE_SECRET_KEY || null };
+  return { live: true, key: env.RESEND_API_KEY, from: env.CASS_ENQUIRY_FROM, routes, origins, ack: env.CASS_ENQUIRY_ACK === '1', turnstile: env.CASS_TURNSTILE_SECRET_KEY };
 }
 
 export function validate(input) {
@@ -144,7 +147,7 @@ const reply = (res, status, body) => { res.statusCode = status; res.setHeader('C
 export async function handle(req, res, { env = process.env, fetchImpl = fetch, now = Date.now() } = {}) {
   if (req.method !== 'POST') { res.setHeader?.('Allow', 'POST'); return reply(res, 405, { ok: false, reason: 'method' }); }
   const settings = readSettings(env);
-  if (!settings.live) return reply(res, 503, { ok: false, reason: 'not_live' });
+  if (!settings.live) return reply(res, 503, { ok: false, reason: settings.why === 'no_turnstile' ? 'turnstile_not_configured' : 'not_live' });
   if (!sameSite(req, settings)) return reply(res, 403, { ok: false, reason: 'origin' });
   if (!/^application\/json\b/i.test(String(req.headers?.['content-type'] ?? ''))) return reply(res, 415, { ok: false, reason: 'type' });
 
