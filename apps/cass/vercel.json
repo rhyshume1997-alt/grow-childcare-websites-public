@@ -6,6 +6,38 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/plain",
+      "destination": "/designed",
+      "permanent": true
+    },
+    {
+      "source": "/plain.html",
+      "destination": "/designed",
+      "permanent": true
+    },
+    {
+      "source": "/plain/:path*",
+      "destination": "/designed/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/mix",
+      "destination": "/designed",
+      "permanent": true
+    },
+    {
+      "source": "/mix.html",
+      "destination": "/designed",
+      "permanent": true
+    },
+    {
+      "source": "/mix/:path*",
+      "destination": "/designed/:path*",
+      "permanent": true
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": false

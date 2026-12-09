@@ -1,0 +1,54 @@
+// The preview is one design (Designed). The old Plain and Mix versions are still built, but on Vercel every one of their URLs is a permanent redirect to the Designed equivalent.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const config = JSON.parse(fs.readFileSync(path.join(app, 'vercel.json'), 'utf8'));
+const dist = path.join(app, 'dist');
+
+// A tiny matcher for the two shapes used: an exact path, and "/x/:path*".
+function redirectFor(url) {
+  for (const r of config.redirects ?? []) {
+    if (r.source.endsWith('/:path*')) {
+      const base = r.source.slice(0, -'/:path*'.length);
+      if (url.startsWith(`${base}/`)) return { ...r, to: r.destination.replace(':path*', url.slice(base.length + 1)) };
+    } else if (url === r.source) return { ...r, to: r.destination };
+  }
+  return null;
+}
+
+test('every Plain and Mix URL is a permanent redirect to its Designed equivalent', () => {
+  for (const v of ['plain', 'mix']) {
+    assert.deepEqual(redirectFor(`/${v}`) && redirectFor(`/${v}`).to, '/designed', `${v} home`);
+    for (const page of ['our-services', 'holiday-club', 'prices', 'contact-us']) {
+      const r = redirectFor(`/${v}/${page}`);
+      assert.ok(r, `${v}/${page} has a redirect`);
+      assert.equal(r.to, `/designed/${page}`, `${v}/${page} goes to the Designed page`);
+      assert.equal(r.permanent, true, `${v}/${page} is permanent`);
+    }
+    assert.equal(redirectFor(`/${v}/our-services.html`).to, '/designed/our-services.html', 'an .html address is covered too');
+    assert.equal(redirectFor(`/${v}.html`).to, '/designed');
+    assert.equal(redirectFor(`/${v}`).permanent, true);
+  }
+});
+
+test('the one design is never redirected, and no redirect loops', () => {
+  for (const url of ['/', '/designed', '/designed/our-services', '/designed/prices', '/designed/holiday-club', '/designed/contact-us', '/enquiry-simulated', '/robots.txt', '/sitemap.xml']) assert.equal(redirectFor(url), null, url);
+  for (const r of config.redirects) assert.equal(redirectFor(r.destination.replace(':path*', 'x')), null, `${r.source}: the destination is not itself redirected`);
+});
+
+test('every built Plain and Mix page is covered by a redirect, and every Designed page it points to exists', { skip: !fs.existsSync(dist) }, () => {
+  for (const v of ['plain', 'mix']) {
+    const pages = [`${v}.html`, ...fs.readdirSync(path.join(dist, v)).filter((f) => f.endsWith('.html')).map((f) => `${v}/${f}`)];
+    assert.ok(pages.length >= 5, `${v}: pages found`);
+    for (const f of pages) {
+      const url = '/' + f.replace(/\.html$/, '');
+      const r = redirectFor(url);
+      assert.ok(r, `${url} is redirected`);
+      assert.ok(fs.existsSync(path.join(dist, r.to.slice(1) + '.html')), `${url} -> ${r.to} exists in the build`);
+    }
+  }
+});

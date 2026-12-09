@@ -23,7 +23,7 @@ A middleware (`src/middleware.ts`) works out the version from the page address, 
 
 ## One design in the preview (8 Dec 2026)
 
-Rhys chose the designed version to send Lesley. The site address opens straight onto it, and the bar has no Plain, Designed or Mix links and no "About these versions" link (`SHOW_VERSION_LINKS = false` in `src/lib/versions.ts`; set it to `true` to bring them back). The Markers switch stays. `/plain` and `/mix` are still built, unlisted and unlinked, and their code is untouched. The sitemap lists the designed pages only.
+Rhys chose the designed version to send Lesley. The site address opens straight onto it, and the bar has no Plain, Designed or Mix links and no "About these versions" link (`SHOW_VERSION_LINKS = false` in `src/lib/versions.ts`; set it to `true` to bring them back). The Markers switch stays. `/plain` and `/mix` are still built, unlisted and unlinked, and their code is untouched. The sitemap lists the designed pages only. On Vercel every `/plain` and `/mix` URL (including `.html` addresses) is a permanent redirect (308) to its `/designed` equivalent, set in `vercel.json` and checked by `test/redirects.test.mjs`. The pages are still built so the code and tests stay intact; to remove the redirects, delete the `redirects` block.
 
 ## The switcher is preview only and easy to remove
 
