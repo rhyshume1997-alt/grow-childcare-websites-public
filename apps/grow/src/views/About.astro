@@ -15,7 +15,7 @@ const { Layout } = Astro.props;
 const L = linker(Astro);
 ---
 <Layout path={L('/about')} title="About Grow Childcare | Our organisation" description="Who Grow Childcare is, when we began providing childcare, and how we relate to Clarkston After School Service and Wedding Crèche Scotland." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name })]}>
-  <section class="page-head tone-dark"><div class="wrap">
+  <section class="page-head"><div class="wrap">
     <h1>About Grow Childcare</h1>
     <p class="lede">Our company, its history and its name, and who this website is for. <span class="draft">Draft</span></p>
   </div></section>

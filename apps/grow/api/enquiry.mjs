@@ -41,7 +41,10 @@ const own = (obj, key) => Object.hasOwn(obj, key);
 const clean = (v, max) => String(v ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, ' ').trim().slice(0, max);
 const oneLine = (v, max) => clean(v, max).replace(/\s+/g, ' ');
 
+// DESIGN EXPERIMENT REV 1: enquiries are hard-wired simulated. No environment setting can switch live sending on, so nothing is ever emailed from this build.
+export const EXPERIMENT_SIMULATED = true;
 export function readSettings(env = process.env) {
+  if (EXPERIMENT_SIMULATED) return { live: false, why: 'experiment_simulated' };
   if (env.GROW_ENQUIRY_LIVE !== '1') return { live: false, why: 'switch_off' };
   if (!env.RESEND_API_KEY) return { live: false, why: 'no_key' };
   if (!env.GROW_ENQUIRY_FROM) return { live: false, why: 'no_sender' };

@@ -25,61 +25,66 @@ const work = [
 const roman = ['i', 'ii', 'iii'];
 const { Layout } = Astro.props;
 const L = linker(Astro);
+// The opening: "Welcome to Grow Childcare!" is the one h1 (words unchanged). The name is set as the biggest thing on the page.
+const m = /^(Welcome to )(Grow) (Childcare)(!?)$/.exec(HOME.h1);
 const E = (k: string) => L(enquiryHref(k));
 ---
-<Layout spine path={L('/')} title="Grow Childcare | Growing with families" description="Grow Childcare is for staff, people who would like to work with us, and childcare professionals: careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
-  <section class="hero tone-dark" aria-labelledby="hero-h" data-spine-start>
-    <div class="wrap hero-stack">
-      <div class="hero-copy">
-        <h1 id="hero-h">{HOME.h1}</h1>
-      </div>
-      <div class="hero-work">
-        <ul class="work-routes" aria-label="Working with Grow Childcare">
-          <li><a class="btn" href={L('/careers')}><span>Careers at Grow</span>
-            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
-          <li><a class="btn btn--ghost" href={E('professional')}><span>Professional enquiries</span>
-            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
-        </ul>
-      </div>
-      <div class="hero-intro">{HOME.intro.map((b) => <HomeP b={b} />)}</div>
-      <HeroPlant services={SERVICES} shared={SHARED_VALUES} />
-      <div class="hero-family">
-        <div class="family-routes">
-          <p id="family-routes-h">Looking for childcare for your family?</p>
-          <ul class="routes family-links family-links--centred" aria-labelledby="family-routes-h">
-            {SERVICES.map((s) => (
-              <li><CrossLink s={s} class="route-link" data-svc={s.key}><span>{s.label}</span></CrossLink></li>
-            ))}
+<Layout path={L('/')} title="Grow Childcare | Growing with families" description="Grow Childcare is for staff, people who would like to work with us, and childcare professionals: careers, training and professional enquiries." jsonLd={[jsonld.organization({ siteKey: SITE_KEY, name: site.name }), jsonld.webSite(SITE_KEY)]}>
+  <section class="xo hero" aria-labelledby="hero-h">
+    <div class="xo-wrap">
+      <h1 id="hero-h" class="xo-name">
+        {m ? (<><span class="xo-welcome">{m[1].trim()}</span>{" "}<span class="xo-big"><span class="xo-g">{m[2]}</span> <span class="xo-c">{m[3]}</span><span class="xo-bang">{m[4]}</span></span></>) : HOME.h1}
+      </h1>
+      <div class="xo-grid">
+        <div class="xo-intro">
+          <ul class="work-routes xo-work" aria-label="Working with Grow Childcare">
+            <li><a class="btn" href={L('/careers')}><span>Careers at Grow</span>
+              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
+            <li><a class="btn btn--ghost" href={E('professional')}><span>Professional enquiries</span>
+              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></a></li>
           </ul>
+          <div class="xo-copy hero-intro">{HOME.intro.map((b) => <HomeP b={b} />)}</div>
         </div>
+        <div class="xo-art"><HeroPlant services={SERVICES} shared={SHARED_VALUES} modes={['narrow']} /></div>
+      </div>
+    </div>
+    <div class="xo-family tone-eucalyptus">
+      <div class="xo-wrap xo-family-grid">
+        <p id="family-routes-h" class="xo-kicker">Looking for childcare for your family?</p>
+        <ul class="routes xo-routes" aria-labelledby="family-routes-h">
+          {SERVICES.map((s) => (
+            <li data-palette={s.look.palette}><CrossLink s={s} class="route-link" data-svc={s.key}><span class="xo-route-name">{s.name}</span><span class="xo-route-line">{s.label}</span></CrossLink></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="services-head" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h">{HOME.about.h2}</h2>
-        <p>Clarkston After School Service and Wedding Crèche Scotland are exclusively for customers, and each has its own website. This site only points you to them.</p>
-      </div>
+  <section class="xs xs--lead" aria-labelledby="services-h">
+    <div class="xo-wrap xs-grid">
+      <h2 id="services-h" class="xs-title">{HOME.about.h2}</h2>
+      <p class="xs-lede">Clarkston After School Service and Wedding Crèche Scotland are exclusively for customers, and each has its own website. This site only points you to them.</p>
     </div>
   </section>
   <ServiceList copy={businessCopy()} />
 
-  <section aria-labelledby="org-h">
-    <div class="wrap">
+  <section class="xs" aria-labelledby="org-h">
+    <div class="xo-wrap xs-grid">
+      <h2 id="org-h" class="xs-title">About Grow Childcare</h2>
       <div class="prose">
-        <h2 id="org-h">About Grow Childcare</h2>
         {HISTORY.slice(0, 2).map((h) => <Claim text={h.text} />)}
         <p><a href={L('/about')}>Our history, our name and who this website is for</a></p>
       </div>
     </div>
   </section>
 
-  <section class="tone-eucalyptus" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="work-h">{HOME.work.h2}</h2>{HOME.work.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}</div>
-      <ol class="plates plates--three">
+  <section class="xs tone-eucalyptus" aria-labelledby="work-h">
+    <div class="xo-wrap">
+      <div class="xs-grid">
+        <h2 id="work-h" class="xs-title">{HOME.work.h2}</h2>
+        <div class="prose">{HOME.work.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}</div>
+      </div>
+      <ol class="plates plates--three plates--ledger">
         {work.map(([t, x, href], i) => (
           <li class="plate"><span class="plate-no" aria-hidden="true">{roman[i]}.</span><h3><a href={L(href)}>{t}</a></h3><p>{x}</p></li>
         ))}
@@ -88,8 +93,9 @@ const E = (k: string) => L(enquiryHref(k));
   </section>
 
   {[HOME.growing, HOME.meet].map((sec, i) => (
-    <section class={i === 1 ? 'tone-eucalyptus' : ''} aria-labelledby={`home-copy-h-${i}`}>
-      <div class="wrap">
+    <section class={`xs xs--window ${i === 1 ? 'xs--flip' : ''}`} aria-labelledby={`home-copy-h-${i}`}>
+      <div class="xo-wrap xs-grid">
+        <figure class={`xw ${i === 1 ? 'xw--round' : 'xw--arch'}`} aria-hidden="true"><svg class="sprig" viewBox="0 0 360 480" aria-hidden="true" focusable="false"><use href={`#spr-${i === 1 ? 'blossom' : 'leaf'}`} /></svg></figure>
         <div class="prose">
           <h2 id={`home-copy-h-${i}`}>{sec.h2}</h2>
           {sec.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
@@ -98,8 +104,8 @@ const E = (k: string) => L(enquiryHref(k));
     </section>
   ))}
 
-  <section aria-labelledby="pro-h">
-    <div class="wrap two-up">
+  <section class="xs xs--pair" aria-labelledby="pro-h">
+    <div class="xo-wrap two-up">
       <div class="prose">
         <h2 id="pro-h">Professional partnerships</h2>
         <p>For schools, childcare professionals, potential partners and organisations who would like to contact us. <span class="draft">Draft</span></p>
@@ -117,12 +123,10 @@ const E = (k: string) => L(enquiryHref(k));
     <div class="wrap"><ContactSection copy={HOME.contact} /></div>
   </section>
 
-  <section aria-labelledby="registration-h">
-    <div class="wrap">
-      <div class="prose">
-        <h2 id="registration-h">{HOME.registration.h2}</h2>
-        {HOME.registration.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}
-      </div>
+  <section class="xs xs--reg" aria-labelledby="registration-h">
+    <div class="xo-wrap xs-grid">
+      <h2 id="registration-h" class="xs-title">{HOME.registration.h2}</h2>
+      <div class="prose">{HOME.registration.blocks.map((b) => (b.t === 'note' ? <ToConfirm text={b.text} /> : <HomeP b={b} />))}</div>
     </div>
   </section>
 </Layout>

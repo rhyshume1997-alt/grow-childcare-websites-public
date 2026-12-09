@@ -1,3 +1,2 @@
-import { robotsTxt } from '@grow/seo';
-import { SITE_KEY } from '../site.mjs';
-export function GET() { return new Response(robotsTxt(SITE_KEY), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
+// DESIGN EXPERIMENT REV 1: nothing is for search engines, on any host.
+export function GET() { return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }

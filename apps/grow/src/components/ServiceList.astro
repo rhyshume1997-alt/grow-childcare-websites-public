@@ -5,14 +5,19 @@
 // genuine link to its website (or, until a business has an address, to the enquiry form). The visible button below remains.
 import { SERVICES } from '../data/services.mjs';
 import CrossLink from './CrossLink.astro';
+import { plantHtml } from '../../lib/plant-svg.mjs';
+import { sprig } from '../../lib/botanical.mjs';
 import { linker, MARKERS_ON } from '../../lib/versions.mjs';
 interface Props { level?: 'h2' | 'h3'; copy?: Record<string, { h3: string; ps: any[]; button: string }> }
 const L = linker(Astro);
 const { level: Heading = 'h3', copy } = Astro.props; // `copy`: the home page words (Rhys's) for each business, used instead of the summary and the button label
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
+// One drawing per motif, defined once on the page and reused (the home page windows use the same ones), so the page stays light.
+const inner = (m: string) => plantHtml(sprig(m, { width: 360, height: 480 }), { labels: false }).replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>[\s\S]*$/, '').replace(/ style="--dl:[^"]*"/g, '').replace(/ pathLength="1"/g, '').replace(/<path class="(?:lh|hatch)[^>]*\/>/g, '').replace(/ d="([^"]*)"/g, (m0, d) => ` d="${d.replace(/(\d+)\.(\d)\d*/g, (n, i, f) => (Number(f) >= 5 ? String(Number(i) + 1) : i))}"`).replace(/ class="(stem|stem twig|hatch|lo|lv|lh)(?: (?:draw|grow-in))?"/g, (m0, c) => ` class="${c}"`);
 const numerals = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.'];
 const vars = (p: Record<string, string>) => Object.entries(p).map(([k, v]) => `--pal-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}:${v}`).join(';');
 ---
+<svg class="sprig-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>{[...new Set(SERVICES.map((x) => x.motif).concat(['leaf', 'blossom']))].map((m) => <symbol id={`spr-${m}`} viewBox="0 0 360 480"><g class="plant" set:html={inner(m)} /></symbol>)}</defs></svg>
 <ul class="service-list">
   {SERVICES.map((s) => (
     <li class={`service ${s.look.band === 'dark' ? 'tone-dark' : ''}`} id={s.key} data-service={s.key} data-palette={s.look.palette} data-band={s.look.band} data-frame={s.look.frame} data-side={s.look.side} data-heading={s.look.heading} style={vars(s.palette)}>
@@ -22,6 +27,7 @@ const vars = (p: Record<string, string>) => Object.entries(p).map(([k, v]) => `-
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg></CrossLink>
           {/* The window stays (the page-length plant is laid out around it); its "photograph to come" caption is a team note. */}
           <figure class="frame" aria-hidden={MARKERS_ON ? undefined : 'true'}>
+            <svg class="sprig" viewBox="0 0 360 480" aria-hidden="true" focusable="false"><use href={`#spr-${s.motif}`} /></svg>
             {MARKERS_ON && <figcaption>Approved photograph to come</figcaption>}
           </figure>
         </div>
@@ -29,7 +35,7 @@ const vars = (p: Record<string, string>) => Object.entries(p).map(([k, v]) => `-
           <Heading data-plate={numerals[s.index] ?? ''}>{copy?.[s.name]?.h3 ?? s.name}</Heading>
           <p class="svc-line">{s.label}</p>
           {copy?.[s.name] ? copy[s.name].ps.map((p) => <p>{p.text}</p>) : <p>{s.summary} <span class="draft">Draft</span></p>}
-          <CrossLink s={s} class="btn btn--ghost"><span>{copy?.[s.name]?.button ?? s.linkLabel}</span>
+          <CrossLink s={s} class="btn"><span>{copy?.[s.name]?.button ?? s.linkLabel}</span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow}/></svg>
           </CrossLink>
           {s.dest.unconfirmed && <p class="pending">Their production website address is still to be confirmed{s.dest.kind === 'preview' ? ', so this goes to the private preview website' : ''}. <a href={L(`/contact?topic=${s.routeKey}#enquire`)}>Ask us about {s.label.toLowerCase()}</a> in the meantime.</p>}

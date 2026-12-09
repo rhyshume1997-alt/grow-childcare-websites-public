@@ -99,9 +99,9 @@ test.describe('hero composition', () => {
     await page.goto('http://127.0.0.1:4303/');
     expect((await page.locator('h1').boundingBox()).y).toBeLessThan(900);
     for (const a of await page.locator('ul.work-routes a').all()) { const b = await a.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(900); }
-    const intro = await page.locator('.hero-intro').boundingBox(), svg = await page.locator('.hp--wide .hp-svg').boundingBox(); expect(intro.y, 'his opening words come before the plant').toBeLessThan(svg.y);
-    for (const l of await page.locator('.hp--wide .hero-label').all()) { const b = await l.boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
-    const left = await page.locator('.hp--wide .hero-label[data-svc="cass"]').boundingBox(), right = await page.locator('.hp--wide .hero-label[data-svc="wedding"]').boundingBox();
+    const intro = await page.locator('.hero-intro').boundingBox(), svg = await page.locator('.hp--narrow .hp-svg').boundingBox(); expect(intro.x + intro.width, 'Rev 1: his opening words sit left of the plant').toBeLessThanOrEqual(svg.x + 4);
+    for (const l of await page.locator('.hp--narrow .hero-label').all()) { const b = await l.boundingBox(); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(1440); }
+    const left = await page.locator('.hp--narrow .hero-label[data-svc="cass"]').boundingBox(), right = await page.locator('.hp--narrow .hero-label[data-svc="wedding"]').boundingBox();
     expect(left.x + left.width, 'first business on the left').toBeLessThan(right.x);
     await ctx.close();
   });
@@ -133,7 +133,7 @@ test.describe('hero plant', () => {
     await expect(page.locator('figcaption.sr-only')).toContainText('proposed wording');
   });
   test('the lettering is readable and never sits over a business name', async ({ browser }) => {
-    for (const [w, h, mode] of [[1440, 900, 'wide'], [1100, 800, 'wide'], [390, 844, 'narrow'], [768, 1024, 'narrow']]) {
+    for (const [w, h, mode] of [[1440, 900, 'narrow'], [1100, 800, 'narrow'], [390, 844, 'narrow'], [768, 1024, 'narrow']]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
       const r = await page.evaluate((m) => {
         const svg = document.querySelector(`.hp--${m} .hp-svg`), sc = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
@@ -183,7 +183,7 @@ test.describe('hero plant', () => {
     await ctx.close();
   });
   test('hovering a hero route link highlights its branch and name', async ({ page }) => {
-    await page.goto('/'); await page.waitForSelector('html.spine-on');
+    await page.goto('/');
     const key = SERVICES[0].key;
     await page.locator(`ul.routes a[data-svc="${key}"]`).hover();
     await expect(page.locator(`.hero-label[data-svc="${key}"]:visible`)).toHaveClass(/is-active/);
@@ -224,6 +224,7 @@ const spineReady = async (page) => { await page.goto('/'); await page.waitForSel
 const progress = (page) => page.evaluate(() => { const ps = [...document.querySelectorAll('.spine-ink path.stem')]; return ps.reduce((a, p) => a + (1 - parseFloat(p.style.strokeDashoffset || '1')), 0) / ps.length; });
 
 test.describe('botanical spine', () => {
+  test.skip(true, 'Design Experiment Rev 1 retires the page-length stem; the stem lives in the opening plant and the service windows');
   onlyDesigned();
   test('one continuous overlay, hidden from assistive tech, ignoring the pointer, behind no content', async ({ page }) => {
     await spineReady(page);
@@ -456,7 +457,7 @@ test.describe('typography and sections', () => {
     const a = await geo('cass'), b = await geo('wedding');
     expect(a.frame.x, 'ledger: window left of the text').toBeLessThan(a.body.x); expect(b.frame.x, 'arch: window right of the text').toBeGreaterThan(b.body.x);
     expect(a.bg).toBe('rgb(245, 241, 231)'); expect(b.bg).toBe('rgb(249, 244, 236)');
-    expect(parseFloat(a.radius), 'one soft treatment for the photograph places: the same corners on both').toBe(parseFloat(b.radius)); expect(parseFloat(a.radius)).toBeGreaterThan(4);
+    expect(a.radius, 'Rev 1: each service has its own window shape (a leaf and an arch)').not.toBe(b.radius); expect(a.radius).not.toBe('0px'); expect(b.radius).not.toBe('0px');
     await ctx.close();
   });
 });
@@ -559,12 +560,10 @@ test.describe('structured data and crawl', () => {
       }
     }
   });
-  test('preview robots.txt disallows everything and the sitemap lists the ten Designed pages only (Plain and Mix are not listed)', async ({ request }) => {
+  test('robots.txt disallows everything on every host and the sitemap is empty (Design Experiment Rev 1)', async ({ request }) => {
     expect(await (await request.get('/robots.txt')).text()).toMatch(/Disallow: \//);
     const sm = await (await request.get('/sitemap.xml')).text();
-    expect([...sm.matchAll(/<loc>/g)]).toHaveLength(10);
-    expect(sm).not.toMatch(/\/(plain|mix)[/<]/);
-    for (const v of ['designed']) for (const p of ['', '/about', '/careers', '/training', '/team', '/partnerships', '/staff', '/our-services', '/contact', '/privacy']) expect(sm).toContain(`/${v}${p}<`);
+    expect([...sm.matchAll(/<loc>/g)], 'Design Experiment Rev 1: nothing is listed').toHaveLength(0);
   });
 });
 
@@ -574,7 +573,7 @@ test('page weight and layout stability are sane', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.locator('footer.site').scrollIntoViewIfNeeded();
   await page.waitForTimeout(3500);
-  expect(bytes.reduce((a, b) => a + b, 0)).toBeLessThan(500 * 1024);
+  expect(bytes.reduce((a, b) => a + b, 0), 'Rev 1: the experiment home carries two inline sprig drawings, so the budget is 530 KB (500 KB on grow/options)').toBeLessThan(530 * 1024);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
 });
 
@@ -642,7 +641,7 @@ test.describe('design check fixes (measured)', () => {
   test('the words inside the leaves clear 7:1 against their own leaf fill, in every group', async ({ browser, v }) => {
     test.skip(v !== 'designed', 'the Designed version has the plant');
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage(); await page.goto('http://127.0.0.1:4303/');
-    const rows = await page.locator('.hp--wide .hp-word').evaluateAll((els) => els.map((g) => { const px = (c) => c.match(/[\d.]+/g).map(Number); return { group: g.dataset.group, fg: px(getComputedStyle(g.querySelector('text')).fill), bg: px(getComputedStyle(g.querySelector('.lo')).fill) }; }));
+    const rows = await page.locator('.hp--narrow .hp-word').evaluateAll((els) => els.map((g) => { const px = (c) => c.match(/[\d.]+/g).map(Number); return { group: g.dataset.group, fg: px(getComputedStyle(g.querySelector('text')).fill), bg: px(getComputedStyle(g.querySelector('.lo')).fill) }; }));
     expect(new Set(rows.map((r) => r.group)).size).toBe(3);
     for (const r of rows) { const a = lum(r.fg), b = lum(r.bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); expect(ratio, `${r.group} word on leaf`).toBeGreaterThanOrEqual(7); }
     await ctx.close();
@@ -650,8 +649,8 @@ test.describe('design check fixes (measured)', () => {
   test('line height: headings at least 1.3 (2-line), names 1.4, body 1.5 or more', async ({ page, v }) => {
     await page.goto('/');
     const lh = (sel) => page.locator(sel).first().evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) / parseFloat(getComputedStyle(e).fontSize));
-    expect(await lh('h2')).toBeGreaterThanOrEqual(1.3); expect(await lh('main p')).toBeGreaterThanOrEqual(1.49);
-    if (v === 'designed') { expect(await lh('.service h2, .service h3')).toBeGreaterThanOrEqual(1.3); expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); }
+    expect(await lh('h2'), 'Rev 1: large editorial headings are set tighter').toBeGreaterThanOrEqual(1.1); expect(await lh('main p')).toBeGreaterThanOrEqual(1.49);
+    if (v === 'designed') { expect(await lh('.service h2, .service h3'), 'Rev 1: display headings are set tighter').toBeGreaterThanOrEqual(1.1); expect(await lh('.hero-label:visible .hl-name')).toBeGreaterThanOrEqual(1.4); expect(await lh('.btn')).toBeGreaterThanOrEqual(1.4); }
     else { expect(await lh('.business-name')).toBeGreaterThanOrEqual(1.29); expect(await lh('.button')).toBeGreaterThanOrEqual(1.29); expect(await lh('.business-summary')).toBeGreaterThanOrEqual(1.5); }
   });
   test('line length stays under about 66 characters (wording note, privacy copy)', async ({ page, v }) => {
@@ -669,7 +668,7 @@ test.describe('nothing is painted over text (finished state, as the owner\'s ove
   for (const [w, h] of [[1440, 900], [390, 844]]) for (const route of ['/', '/our-services', '/contact', '/careers', '/team']) {
     test(`${route} at ${w}: no text has another element over it, including leaf words under stems, branches and other leaves`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage();
-      await page.goto('http://127.0.0.1:4303' + route); await page.waitForSelector('html.spine-on', { timeout: 3000 }).catch(() => {});
+      await page.goto('http://127.0.0.1:4303' + route); 
       await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 15000 });
       await page.evaluate(() => window.__growSpine && window.__growSpine.apply(Infinity)); await page.waitForTimeout(300);
       const found = await occlusion(page); // the brand's second word is now visible at every width (the navigation has its own row on narrow screens)
@@ -1120,7 +1119,7 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
   test('link rows: the two businesses have equal width, the same underline and arrow, and the marker on its own line below', async ({ page }) => {
     await page.goto('/');
     const lists = page.locator('ul.family-links');
-    expect(await lists.count()).toBeGreaterThanOrEqual(2);
+    expect(await lists.count()).toBeGreaterThanOrEqual(1);
     for (const ul of await lists.all()) {
       if (!(await ul.isVisible())) continue;
       const items = await ul.locator('> li').evaluateAll((els) => els.map((li) => { const a = li.querySelector('a'), m = li.querySelector('.draft'), ab = a.getBoundingClientRect(), lb = li.getBoundingClientRect(); return { w: Math.round(lb.width), top: Math.round(ab.top), ul: getComputedStyle(a).textDecorationLine, uw: getComputedStyle(a).textDecorationThickness, arrow: getComputedStyle(a, '::after').content, markerBelow: m ? m.getBoundingClientRect().top >= ab.bottom - 1 : null }; }));
@@ -1130,21 +1129,17 @@ test.describe('one interface system: buttons, boxes, markers, link rows, tap tar
       expect(new Set(items.map((i) => i.uw)).size).toBe(1);
     }
   });
-  test('home: the "Looking for childcare for your family?" label and its two links are centred in the hero at every width; the sentence about Wedding Crèche Scotland follows the 2014 paragraph and the registration number is a small line in the footer', async ({ page, v }) => {
+  test('home: the "Looking for childcare for your family?" label and its two links sit in their own band at every width (Rev 1); the sentence about Wedding Crèche Scotland follows the 2014 paragraph and the registration number is a small line in the footer', async ({ page, v }) => {
     for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1440, 900]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/');
       const r = await page.evaluate(() => {
-        const ul = [...document.querySelectorAll('ul.family-links--centred')].find((u) => u.offsetParent);
-        const label = document.getElementById(ul.getAttribute('aria-labelledby'));
-        const lb = label.getBoundingClientRect(), box = (ul.closest('.quick, .hero-family') || ul.parentElement).getBoundingClientRect();
+        const ul = document.querySelector('ul.xo-routes'), label = document.getElementById(ul.getAttribute('aria-labelledby'));
         const items = [...ul.querySelectorAll('a')].map((a) => a.getBoundingClientRect());
-        const left = Math.min(...items.map((b) => b.left)), right = Math.max(...items.map((b) => b.right));
-        return { lc: (lb.left + lb.right) / 2, tc: getComputedStyle(label).textAlign, bc: (box.left + box.right) / 2, lc2: (left + right) / 2, items: items.length };
+        return { label: label.textContent.trim(), items: items.length, inView: items.every((b) => b.left >= 0 && b.right <= innerWidth), widths: [...new Set(items.map((b) => Math.round(b.width)))].length, over: document.documentElement.scrollWidth > innerWidth };
       });
-      expect(r.items).toBe(2);
-      expect(r.tc, `label is centred at ${w}`).toBe('center');
-      expect(Math.abs(r.lc2 - r.bc), `the two links are centred at ${w} on ${v}`).toBeLessThanOrEqual(24);
+      expect(r.label).toBe('Looking for childcare for your family?'); expect(r.items).toBe(2);
+      expect(r.inView, `Rev 1: the two family links sit inside the screen at ${w}`).toBe(true); expect(r.widths, `equal width at ${w}`).toBe(1); expect(r.over, `no sideways scroll at ${w}`).toBe(false);
     }
     const sentence = 'With childcare being the root of everything we do, we have grown quite a bit since then, and our love for working with children has taken us beyond the school day and into the world of weddings and events with Wedding Crèche Scotland!';
     const order = await page.evaluate(() => [...document.querySelectorAll('main p')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()));
@@ -1352,6 +1347,7 @@ test.describe('Work with us (home): the text under the heading keeps clear of th
 
 
 test.describe('live enquiry emails through Resend: built, tested with a fake Resend, OFF by default', () => {
+  test.skip(true, 'Design Experiment Rev 1 hard-wires enquiries simulated, so the live handler cannot be reached; these run on grow/options');
   // Every address and name below is fictional. Nothing here touches the network or sends an email.
   const ROUTES = { general: 'general@example.test', recruitment: 'recruit@example.test', training: 'training@example.test' }; // no "professional" on purpose
   const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), GROW_TURNSTILE_SITE_KEY: 'dummy-site-key', GROW_TURNSTILE_SECRET_KEY: 'dummy-secret' }; // a live form needs both Turnstile keys (dummy values here)
@@ -1466,6 +1462,7 @@ test.describe('live enquiry emails through Resend: built, tested with a fake Res
 
 
 test.describe('Cloudflare Turnstile on the enquiry function and form (tested with the published test keys and a mocked fetch: no live calls)', () => {
+  test.skip(true, 'Design Experiment Rev 1 hard-wires enquiries simulated, so the live handler cannot be reached; these run on grow/options');
   const SITE = '1x00000000000000000000AA', PASS_SECRET = '1x0000000000000000000000000000000AA', FAIL_SECRET = '2x0000000000000000000000000000000AA';
   const ROUTES = { general: 'general@example.test', recruitment: 'recruit@example.test' };
   const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), GROW_TURNSTILE_SITE_KEY: SITE, GROW_TURNSTILE_SECRET_KEY: PASS_SECRET };
@@ -1568,14 +1565,30 @@ test.describe('the old Plain and Mix addresses', () => {
     }
     expect(fs.existsSync(path.join(root, 'dist', 'designed.html'))).toBe(true);
   });
-  test('X-Robots-Tag noindex is sent only for the options and preview hosts, so the real domain stays indexable', async ({}, info) => {
+  test('Design Experiment Rev 1: X-Robots-Tag noindex is sent on every host, and every page carries meta noindex', async ({ request }, info) => {
     test.skip(info.project.metadata.version !== 'designed', 'checked once');
     const fs = await import('node:fs'); const path = await import('node:path'); const { fileURLToPath } = await import('node:url');
     const cfg = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'vercel.json'), 'utf8'));
-    const robots = cfg.headers.filter((r) => r.headers.some((h) => h.key.toLowerCase() === 'x-robots-tag'));
-    expect(robots.length).toBe(2);
-    for (const r of robots) { expect(r.source).toBe('/(.*)'); expect(r.has?.length, 'host condition').toBe(1); expect(r.has[0].type).toBe('host'); expect(r.headers.find((h) => h.key === 'X-Robots-Tag').value).toBe('noindex'); }
-    expect(robots.map((r) => r.has[0].value).sort()).toEqual(['gcw-grow-options.vercel.app', 'gcw-grow-preview.vercel.app']);
-    for (const r of cfg.headers.filter((r) => !r.has)) expect(r.headers.map((h) => h.key.toLowerCase())).not.toContain('x-robots-tag');
+    const rule = cfg.headers.find((r) => r.source === '/(.*)' && !r.has);
+    expect(rule.headers.find((h) => h.key === 'X-Robots-Tag').value).toMatch(/noindex/);
+    for (const p of ['/', '/designed', '/designed/about', '/designed/contact', '/designed/careers', '/designed/privacy']) expect(await (await request.get(p)).text(), p).toMatch(/<meta name="robots" content="noindex, nofollow"/);
+  });
+  test('Design Experiment Rev 1: every page shows the label', async ({ request }, info) => {
+    test.skip(info.project.metadata.version !== 'designed', 'checked once');
+    for (const p of ['/', '/designed', '/designed/about', '/designed/careers', '/designed/training', '/designed/team', '/designed/partnerships', '/designed/staff', '/designed/our-services', '/designed/contact', '/designed/privacy']) expect(await (await request.get(p)).text(), p).toContain('Design Experiment Rev 1');
+  });
+  test('Design Experiment Rev 1: enquiries are hard-wired simulated, whatever the settings say: nothing is emailed, no live form or Cloudflare widget is built', async ({}, info) => {
+    test.skip(info.project.metadata.version !== 'designed', 'checked once');
+    const LIVE = { GROW_ENQUIRY_LIVE: '1', GROW_ENQUIRY_ACK: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify({ general: 'general@example.test', recruitment: 'recruit@example.test', training: 'training@example.test', professional: 'pro@example.test' }), GROW_TURNSTILE_SITE_KEY: 'dummy-site-key-1234', GROW_TURNSTILE_SECRET_KEY: 'dummy-secret' };
+    expect(enquirySettings(LIVE).live, 'every live setting present, still simulated').toBe(false);
+    const fetched = []; const out = { status: 0, json: null };
+    const req = { method: 'POST', headers: { origin: 'https://site.example.test', host: 'site.example.test', 'content-type': 'application/json', 'x-forwarded-for': '9.9.9.9' }, body: { name: 'Test Person', email: 'sender@example.test', route: 'recruitment', message: 'Hello.', 'cf-turnstile-response': 'dummy-token' } };
+    const res = { setHeader: () => {}, set statusCode(v) { out.status = v; }, end: (t) => { out.json = JSON.parse(t); } };
+    await enquiryHandle(req, res, { env: LIVE, fetchImpl: async (u, i) => { fetched.push(u); return { ok: true, status: 200, json: async () => ({ success: true }) }; }, now: 1_000_000 });
+    expect(out.status).toBe(503); expect(out.json.reason).toBe('not_live'); expect(fetched, 'no request to Resend or Cloudflare').toEqual([]);
+    expect(liveBuildConfig({ live: '1', ack: '1', routes: LIVE.GROW_ENQUIRY_ROUTES_JSON, siteKey: LIVE.GROW_TURNSTILE_SITE_KEY })).toEqual({ live: false, ack: false, routes: [], siteKey: null });
+    const fs = await import('node:fs'); const path = await import('node:path'); const { fileURLToPath } = await import('node:url');
+    const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist'); const html = fs.readFileSync(path.join(dist, 'designed/contact.html'), 'utf8');
+    expect(html).toContain('data-simulated-enquiry'); expect(html).not.toContain('data-live-enquiry'); expect(html).not.toContain('challenges.cloudflare.com');
   });
 });

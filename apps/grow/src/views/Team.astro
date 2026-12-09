@@ -11,7 +11,7 @@ if (P.src && P.showsChildren !== false) throw new Error('The team photograph mus
 const approved = Boolean(P.src && P.alt && P.caption && P.approvedBy && P.showsChildren === false);
 ---
 <Layout path={L('/team')} title="Meet your team | Grow Childcare" description="The team behind Grow Childcare." jsonLd={[jsonld.webSite(SITE_KEY)]}>
-  <section class="page-head tone-dark"><div class="wrap">
+  <section class="page-head"><div class="wrap">
     <h1>Meet your team</h1>
     <p class="lede">{TEAM_LINE} <span class="draft">Draft</span></p>
   </div></section>

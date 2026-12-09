@@ -4,10 +4,10 @@
 import { heroPlant, heroSvg } from '../../lib/hero-plant.mjs';
 import CrossLink from './CrossLink.astro';
 import { MARKERS_ON } from '../../lib/versions.mjs';
-interface Props { services: any[]; shared: string[] }
-const { services, shared } = Astro.props;
+interface Props { services: any[]; shared: string[]; modes?: ('wide' | 'narrow')[] }
+const { services, shared, modes = ['wide', 'narrow'] } = Astro.props;
 const arrow = 'M3 10h13M12 5.5l4.5 4.5-4.5 4.5';
-const plates = (['wide', 'narrow'] as const).map((mode) => { const data = heroPlant(services, shared, { mode }); return { mode, data, svg: heroSvg(data) }; });
+const plates = modes.map((mode) => { const data = heroPlant(services, shared, { mode }); return { mode, data, svg: heroSvg(data) }; });
 const list = (a: string[]) => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
 ---
 <figure class="hero-art" data-hero-art>

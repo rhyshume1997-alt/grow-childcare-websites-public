@@ -1,3 +1,2 @@
-import { sitemapXml } from '@grow/seo';
-import { SITE_KEY, INDEXABLE_PAGES } from '../site.mjs';
-export function GET() { return new Response(sitemapXml(SITE_KEY, INDEXABLE_PAGES), { headers: { 'Content-Type': 'application/xml' } }); }
+// DESIGN EXPERIMENT REV 1: an empty sitemap. Every page is noindex.
+export function GET() { return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n', { headers: { 'Content-Type': 'application/xml' } }); }
