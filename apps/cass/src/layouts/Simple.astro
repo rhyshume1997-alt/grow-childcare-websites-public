@@ -27,8 +27,9 @@ const look = v === 'mix' ? 'mix' : 'plain'; // the choose-a-version page looks p
 const tag = v === 'plain' || v === 'mix' ? VERSION_LABELS[v] : ''; // the designed version keeps the titles it had
 const vtitle = tag ? `${title} [${tag}]` : title;
 const vdesc = tag ? `${description} [${tag}]` : description;
-const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
+const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']].filter(([h]) => PRICES_READY || h !== '/prices') as [string, string][];
 import { SHOW_MARKERS } from '../lib/markers';
+import { PRICES_READY } from '../lib/prices';
 ---
 <!doctype html>
 <html lang="en-GB" data-markers={SHOW_MARKERS ? undefined : 'clean'}>
@@ -58,7 +59,7 @@ import { SHOW_MARKERS } from '../lib/markers';
         <ul>
           <li><a href={N('/our-services')}>Our services</a></li>
           <li><a href={N('/holiday-club')}>Holiday club</a></li>
-          <li><a href={N('/prices')}>Prices</a></li>
+          {PRICES_READY && <li><a href={N('/prices')}>Prices</a></li>}
           <li><a href={N('/contact-us')}>Contact us</a></li>
         </ul>
       </nav>

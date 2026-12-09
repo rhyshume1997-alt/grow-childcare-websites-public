@@ -59,3 +59,29 @@ test('clean build: no draft, prototype or preview wording and no empty photo slo
   assert.match(home, /team-grid team-grid--solo/, 'and reads as one column of text');
   assert.match(home, /id="life-at-cass"/, 'Life at CASS keeps its approved photographs');
 });
+
+test('clean build: prices stay out until an amount is supplied (no table, no links, no sitemap entry, page noindex)', { skip }, () => {
+  const sitemap = read('sitemap.xml');
+  assert.doesNotMatch(sitemap, /prices/, 'not in the sitemap');
+  for (const v of ['plain', 'designed', 'mix']) {
+    const page = read(`${v}/prices.html`);
+    assert.match(page, /<meta name="robots" content="noindex, nofollow">/, `${v}: the prices page is noindex`);
+    assert.doesNotMatch(page, /What we charge|price-table|January increase|class="th-sub"/, `${v}: no table, no January note, no What we charge`);
+  }
+  for (const f of [...PAGES, ...PLAIN_AND_MIX].filter((x) => !/prices\.html$/.test(x))) {
+    const html = read(f);
+    assert.doesNotMatch(html, /href="[^"]*\/prices[#"?]/, `${f}: nothing links to the prices page`);
+    assert.doesNotMatch(html, />Prices</, `${f}: no Prices in the menu or footer`);
+  }
+  assert.doesNotMatch(read('designed/holiday-club.html'), /id="price-h"|See the prices page/, 'holiday club: no Prices section or link');
+  assert.doesNotMatch(read('designed.html'), /prices page|Prices and payment/, 'home FAQ: no prices wording or link');
+});
+
+test('clean build: the Grow family links open the options previews', { skip }, () => {
+  for (const f of ['designed.html', 'designed/contact-us.html', 'mix.html']) {
+    const html = read(f);
+    assert.ok(html.includes('href="https://gcw-grow-options.vercel.app/"'), `${f}: Grow Childcare link`);
+    assert.ok(html.includes('href="https://gcw-wedding-options.vercel.app/"'), `${f}: Wedding Crèche Scotland link`);
+    assert.doesNotMatch(html, /gcw-(grow|wedding)-preview/, `${f}: no old preview address`);
+  }
+});

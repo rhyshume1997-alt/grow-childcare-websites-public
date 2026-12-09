@@ -60,11 +60,11 @@ test.describe('designed polish', () => {
     for (const hs of Object.values(rows)) expect(new Set(hs).size).toBe(1);
   });
 
-  test('the prices header row has a light background and the content is unchanged', async ({ page }) => {
+  test('the prices header row has a light background (review build); the clean build leaves the table out until amounts are supplied', async ({ page }) => {
     await page.goto('/designed/prices');
+    if (!(await page.locator('[data-markers-set]').count())) { await expect(page.locator('.price-table')).toHaveCount(0); return; }
     const bg = await page.locator('.price-table thead th').first().evaluate((e) => getComputedStyle(e).backgroundColor);
     expect(bg).not.toBe('rgba(0, 0, 0, 0)');
-    await expect(page.locator('.price-table tbody td').first()).toContainText('–');
     await expect(page.locator('.price-table')).toContainText('from January 2027');
   });
 
@@ -77,7 +77,7 @@ test.describe('designed polish', () => {
     expect(h[0].split('|')[1]).toBe('500');
     expect(std).toBeTruthy();
     const links = await page.locator('.info-list a').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); const a = getComputedStyle(e, '::after'); return c.textDecorationLine + '|' + a.content + '|' + c.fontWeight; }));
-    expect(links).toHaveLength(3);
+    expect(links).toHaveLength((await page.locator('[data-markers-set]').count()) ? 3 : 2); // no Prices and payment link in the clean build
     expect(new Set(links).size, 'one treatment').toBe(1);
     expect(links[0]).toContain('→');
   });

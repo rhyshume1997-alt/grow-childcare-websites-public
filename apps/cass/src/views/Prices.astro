@@ -11,9 +11,11 @@ import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
 import { hasValue } from '../lib/markers';
+import { PRICES_READY } from '../lib/prices';
 ---
 <Layout
   path="/prices"
+  noindex={!PRICES_READY}
   title="After School Service Pricing | Clarkston After School"
   description="Fees for breakfast club, after school care and holiday club, with how to pay and which childcare vouchers we accept."
 >
@@ -24,7 +26,7 @@ import { hasValue } from '../lib/markers';
     </div>
   </section>
 
-  <section class="band band--paper" aria-labelledby="fees-h">
+  {PRICES_READY && (  <section class="band band--paper" aria-labelledby="fees-h">
     <div class="wrap">
       <h2 id="fees-h">What we charge</h2>
       <p class="section-intro">The charges increase from <CassFact path="pricing.periods.revised.effective" variant="inline" />. The January increase is shown in its own column, so you can see the charges now and the charges from January side by side.</p>
@@ -43,6 +45,7 @@ import { hasValue } from '../lib/markers';
       {hasValue('cass.directory.svc.term_time_definition') && <p class="hint spaced">What “term time” and “non term time” families mean: <CassFact path="cass.directory.svc.term_time_definition" /></p>}
     </div>
   </section>
+  )}
 
   <section class="band" aria-labelledby="faq-h">
     <div class="wrap prose">

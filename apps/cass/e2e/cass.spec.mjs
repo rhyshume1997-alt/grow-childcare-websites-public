@@ -35,8 +35,8 @@ test.describe('life at CASS and the Grow family', () => {
     await page.goto('/');
     await expect(page.locator('#grow-family h2')).toHaveText(/Part of the Grow Childcare family/);
     await expect(page.locator('#grow-family')).toContainText('Wedding Crèche Scotland');
-    await expect(page.locator('#grow-family a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-preview.vercel.app');
-    await expect(page.locator('#grow-family a[data-cross-site="wedding-creche"]')).toHaveAttribute('href', 'https://gcw-wedding-preview.vercel.app');
+    await expect(page.locator('#grow-family a[data-cross-site="grow"]')).toHaveAttribute('href', 'https://gcw-grow-options.vercel.app/');
+    await expect(page.locator('#grow-family a[data-cross-site="wedding-creche"]')).toHaveAttribute('href', 'https://gcw-wedding-options.vercel.app/');
     for (const p of PAGES) {
       await page.goto(p);
       await expect(page.locator('footer.site')).toContainText(/Part of the Grow Childcare family/);

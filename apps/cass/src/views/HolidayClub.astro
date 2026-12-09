@@ -6,6 +6,7 @@ import Simple from '../layouts/Simple.astro';
 import CassFact from '../components/CassFact.astro';
 import Photo from '../components/Photo.astro';
 import { photoShown } from '../lib/photos';
+import { PRICES_READY } from '../lib/prices';
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 const Layout = Astro.locals.version === 'designed' ? Base : Simple;
@@ -47,13 +48,14 @@ import { hasValue } from '../lib/markers';
     </div>
   </section>
 
-  <section class="band band--paper" aria-labelledby="price-h">
+  {PRICES_READY && (  <section class="band band--paper" aria-labelledby="price-h">
     <div class="wrap prose">
       <h2 id="price-h">Prices</h2>
       <p>Holiday club prices are per session and per child. <CassFact path="cass.prices" /></p>
       <p><a href={L("/prices")}>See the prices page</a></p>
     </div>
   </section>
+  )}
 
   <section class="band band--fern" aria-labelledby="book-h">
     <div class="wrap prose">

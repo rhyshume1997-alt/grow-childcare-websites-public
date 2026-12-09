@@ -133,7 +133,7 @@ body:is(.s-designed, .s-mix) .page-head { padding-block: clamp(2.5rem, 5vw, 3.75
 .service-links li { min-width: 0; max-width: 100%; }
 .service-links a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; padding: 0.2rem 0.9rem; overflow-wrap: anywhere; border: var(--bw) solid var(--card-line); border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--card-bg); }
 .service-links a:hover { background: var(--card-tint); }
-.svc-list { display: grid; gap: var(--sp-2, 1rem); }
+.svc-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2, 1rem); } /* one column that can shrink: at 200% text the widest service name must not widen every row past the screen */
 details.svc { margin: 0; border: var(--bw) solid var(--card-line); border-radius: var(--r); background: var(--card-bg); scroll-margin-top: 1rem; }
 details.svc > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; min-height: 3.5rem; padding: 0.75rem var(--pad); list-style: none; cursor: pointer; }
 details.svc > summary::-webkit-details-marker { display: none; }
@@ -249,6 +249,7 @@ body.s-designed .quote-list { align-items: stretch; }
 body.s-designed .quote-list > li { display: flex; min-width: 0; }
 body.s-designed .quote { display: flex; flex: 1 1 auto; flex-direction: column; padding: 1.5rem 1.75rem; }
 body.s-designed .quote figcaption { margin-top: auto; padding-top: 0.9rem; }
+body.s-designed .quote { min-width: 0; overflow-wrap: anywhere; } /* at 200% text a long word must wrap inside the card, never push it past the screen */
 
 /* Life at CASS: an even grid, the same gap both ways, four across on a wide screen so the eight pictures make two full rows. */
 body.s-designed .life-grid { gap: var(--sp-3, 1.5rem); align-items: stretch; }

@@ -175,7 +175,7 @@ test('photographs: the repository contains no image files in the app source or b
 
 test('Grow family: both sites are listed, no address is invented, and each address that is set resolves to the protected preview or an https origin', () => {
   assert.deepEqual(family.sites.map((s) => s.key), ['grow', 'wedding-creche']);
-  assert.deepEqual(family.sites.map((s) => s.href), ['https://gcw-grow-preview.vercel.app', 'https://gcw-wedding-preview.vercel.app'], 'the protected preview addresses given by the lead, not the unverified config origins');
+  assert.deepEqual(family.sites.map((s) => s.href), ['https://gcw-grow-options.vercel.app/', 'https://gcw-wedding-options.vercel.app/'], 'the options preview addresses given by the lead, not the unverified config origins');
   for (const s of family.sites) {
     assert.ok(s.name);
     if (s.href) assert.equal(s.preview, true, `${s.key}: a preview address must be marked so it is replaced before launch`);

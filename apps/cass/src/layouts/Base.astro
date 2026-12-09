@@ -23,8 +23,9 @@ const tag = v === 'plain' || v === 'mix' ? VERSION_LABELS[v] : ''; // the design
 const vtitle = tag ? `${title} [${tag}]` : title;
 const vdesc = tag ? `${description} [${tag}]` : description;
 // The five existing URLs, kept exactly. The brand links home.
-const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']];
+const nav: [string, string][] = [['/our-services', 'Our services'], ['/holiday-club', 'Holiday club'], ['/prices', 'Prices'], ['/contact-us', 'Contact us']].filter(([h]) => PRICES_READY || h !== '/prices') as [string, string][];
 import { SHOW_MARKERS } from '../lib/markers';
+import { PRICES_READY } from '../lib/prices';
 ---
 <!doctype html>
 <html lang="en-GB" data-markers={SHOW_MARKERS ? undefined : 'clean'}>
@@ -57,7 +58,7 @@ import { SHOW_MARKERS } from '../lib/markers';
           <ul>
             <li><a href={L('/our-services')}>Our services</a></li>
             <li><a href={L('/holiday-club')}>Holiday club</a></li>
-            <li><a href={L('/prices')}>Prices</a></li>
+            {PRICES_READY && <li><a href={L('/prices')}>Prices</a></li>}
             <li><a href={L('/contact-us')}>Contact us</a></li>
           </ul>
         </nav>

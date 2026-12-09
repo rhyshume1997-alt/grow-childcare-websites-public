@@ -6,6 +6,7 @@ import CassFact from './CassFact.astro';
 import { vlink } from '../lib/versions';
 const L = (p: string) => vlink(Astro.locals.version, p);
 import { hasValue } from '../lib/markers';
+import { PRICES_READY } from '../lib/prices';
 ---
 <section class="band faq-band" id="faq" aria-labelledby="faq-h">
   <div class="wrap info-grid">
@@ -52,12 +53,12 @@ import { hasValue } from '../lib/markers';
         <li><CassFact path="cass.directory.svc.payment_terms" variant="inline" /></li>
         <li><CassFact path="cass.directory.svc.vouchers" variant="inline" /></li>
       </ul>
-      <p>You'll find the fees themselves on the <a class="in-text" href={L('/prices')}>prices page</a>.</p>
+      {PRICES_READY && <p>You'll find the fees themselves on the <a class="in-text" href={L('/prices')}>prices page</a>.</p>}
     </div>
     <aside class="info-aside" aria-labelledby="more-h">
       <h2 id="more-h" class="aside-h">More information</h2>
       <ul class="info-list">
-        <li><a href={L('/prices')}>Prices and payment<small>Fees, how to pay and childcare vouchers.</small></a></li>
+        {PRICES_READY && <li><a href={L('/prices')}>Prices and payment<small>Fees, how to pay and childcare vouchers.</small></a></li>}
         <li><a href={L('/holiday-club')}>Holiday club<small>Hours, closures and how to book.</small></a></li>
         <li><a href={L('/our-services')}>Our services<small>Every service on its own page.</small></a></li>
       </ul>
