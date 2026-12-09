@@ -125,7 +125,7 @@ export async function drawDateCard(t: DateCardText): Promise<HTMLCanvasElement> 
   // prototype only: the picture can travel without the page, so it says so itself
   ctx.fillStyle = SOFT;
   ctx.font = '26px "EB Garamond", Georgia, serif';
-  centred(ctx, 'Prototype preview. This enquiry was simulated and nothing was sent.', H - 112);
+  centred(ctx, 'This enquiry was simulated and nothing was sent.', H - 112);
   return c;
 }
 

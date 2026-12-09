@@ -68,8 +68,8 @@ await check('booklet and menu render with their content', async () => {
   ok((await p.locator('.menu-options li').count()) === 6, 'menu options');
 });
 await check('Grow family links go to the preview addresses', async () => {
-  ok((await p.locator('.footer-family a[data-cross-site="grow"]').getAttribute('href')) === 'https://gcw-grow-preview.vercel.app/', 'grow');
-  ok((await p.locator('.footer-family a[data-cross-site="cass"]').getAttribute('href')) === 'https://gcw-cass-preview.vercel.app/', 'cass');
+  ok((await p.locator('.footer-family a[data-cross-site="grow"]').getAttribute('href')) === 'https://gcw-grow-options.vercel.app/', 'grow');
+  ok((await p.locator('.footer-family a[data-cross-site="cass"]').getAttribute('href')) === 'https://gcw-cass-options.vercel.app/', 'cass');
 });
 await p.goto(BASE + '/enquire', { waitUntil: 'networkidle' }); await p.locator('form[data-hydrated="true"]').waitFor();
 await check('calendar: demonstration data labelled, choosing a date fills the form', async () => {

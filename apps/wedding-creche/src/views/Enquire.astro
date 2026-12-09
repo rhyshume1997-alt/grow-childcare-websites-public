@@ -5,6 +5,7 @@ import EnquiryForm from '../components/EnquiryForm.tsx';
 import Rich from '../components/Rich.astro';
 import { at, ONE_DESIGN, type Version } from '../lib/versions';
 import { enquiryProps } from '../lib/enquiry';
+import { MARKERS } from '../lib/markers';
 import { NEXT_STEPS } from '../content/site';
 interface Props { version: Extract<Version, 'plain' | 'mix'> }
 const { version } = Astro.props;
@@ -20,7 +21,7 @@ const form = enquiryProps();
 <div class="s-wrap"><div class="s-enquire one-enquire">
   <div class="s-form">
     <EnquiryForm client:idle variant="full" {...form} base={at(version, '/')} availability={version !== ONE_DESIGN} />
-    <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
+    {MARKERS && <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>}
   </div>
   <aside class="s-aside one-next" aria-labelledby="next-title" data-hide-on-sent>
     <h2 class="s-h3" id="next-title">What happens next</h2>

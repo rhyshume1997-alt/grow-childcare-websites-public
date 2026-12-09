@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import EnquiryForm from '../../components/EnquiryForm.tsx';
 import { enquiryProps } from '../../lib/enquiry';
+import { MARKERS } from '../../lib/markers';
 // Routing (with the director's route), booking terms (the production guard still applies), menu services and the live switch.
 const form = enquiryProps();
 ---
@@ -19,7 +20,7 @@ const form = enquiryProps();
           </div>
           <EnquiryForm client:idle variant="full" {...form} />
         </div>
-        <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>
+        {MARKERS && <label class="proto-control"><input type="checkbox" data-simulate-failure /> Prototype only: make the next send fail</label>}
       </div>
       <aside class="rsvp-aside" aria-labelledby="aside-title" data-hide-on-sent>
         <div class="aside-card">
