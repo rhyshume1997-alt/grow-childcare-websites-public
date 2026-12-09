@@ -68,7 +68,8 @@ header.site nav ul { display: flex; flex-wrap: wrap; gap: 0 0.25rem; list-style:
 header.site nav a { display: inline-block; padding: 0.7rem 0.6rem; font: 600 1rem/1.2 var(--body); color: var(--forest); text-decoration: none; border-bottom: 3px solid transparent; }
 header.site nav a:hover { border-bottom-color: var(--fern-deep); }
 header.site nav a[aria-current="page"], .brand[aria-current="page"] { text-decoration: none; }
-header.site nav a[aria-current="page"] { border-bottom-color: var(--forest); }
+/* The ONE orange left, by Rhys's decision: the underline under the current menu item. Nothing else on the site is orange (test/no-orange.test.mjs, e2e/no-orange.spec.mjs). */
+header.site nav a[aria-current="page"] { border-bottom-color: #b87560; }
 
 @media (max-width: 40rem) {
   header.site nav { width: 100%; }

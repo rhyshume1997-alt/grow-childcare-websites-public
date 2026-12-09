@@ -1,7 +1,8 @@
 // DESIGN EXPERIMENT REV 1: no orange, rust, terracotta, peach or salmon anywhere (Rhys). Every element on every Designed page, at 390 and 1440, is read from its COMPUTED
 // style: text colour, background (and gradients), the four borders, outline, text decoration, text and box shadows, SVG fill and stroke, caret and accent colour, and the
 // ::before, ::after, ::marker and ::placeholder parts. Then every different link, button and summary is hovered, focused with the keyboard and pressed, and the empty
-// enquiry form is sent to show its error state. Orange = hue 0 to 45 (or 345 up) with HSL saturation over 25% and HSV saturation over 10% (the pale creams are at 6% or less).
+// enquiry form is sent to show its error state. ONE exception, by Rhys: the border-bottom colour of the current menu item's link (header.site nav a[aria-current="page"],
+// #b87560). Its text, background, outline and every other part and state must still pass. Orange = hue 0 to 45 (or 345 up) with HSL saturation over 25% and HSV saturation over 10% (the pale creams are at 6% or less).
 import { test, expect } from './fixtures.mjs';
 
 const PAGES = ['', '/our-services', '/holiday-club', '/prices', '/contact-us', '/enquiry-simulated'];
@@ -23,6 +24,7 @@ const INSTALL = () => {
     for (const p of PROPS) {
       const g = gate[p]; if (g) { if (p === 'textDecorationColor') { if (cs.textDecorationLine === 'none') continue; } else if (parseFloat(cs[g[0]]) === 0 || cs[g[1]] === 'none') continue; }
       if (p === 'fill' || p === 'stroke') { if (!(e instanceof SVGElement)) continue; if (cs[p] === 'none') continue; }
+      if (p === 'borderBottomColor' && !pseudo && e.matches('header.site nav a[aria-current="page"]') && cs[p] === 'rgb(184, 117, 96)') continue; // the one allowed orange
       for (const c of find(cs[p])) { const v = rgba(c); if (v && orange(v)) out.push(`${label}${pseudo || ''} ${p}: ${c}`); }
     }
   };

@@ -1,6 +1,8 @@
 // DESIGN EXPERIMENT REV 1: Rhys wants no orange anywhere. This scans every colour written in the source styles, the built CSS and the built HTML (inline styles,
 // SVG) for orange, rust, terracotta, peach or salmon: hue 0 to 45 degrees (or 345 and up, the reds) with saturation over 25%. A pale cream (linen, paper) has the
 // same hue but is nearly grey, so it is told apart by its HSV saturation: orange is above 10%, the creams are at 6% or less.
+// ONE exception, by Rhys: the underline under the current menu item (the border-bottom-color of header.site nav a[aria-current="page"], #b87560). That single rule is
+// removed before scanning; any other orange, and above all any orange text, still fails.
 // The computed-style version (every element, hover, focus, active, errors) is e2e/no-orange.spec.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,7 +36,9 @@ function colours(text) {
   for (const m of text.matchAll(/rgba?\(\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)/g)) out.push([m[0], +m[1], +m[2], +m[3]]);
   return out;
 }
+const ALLOWED_NAV_UNDERLINE = /header\.site nav a\[aria-current=("?)page\1\]\s*\{\s*border-bottom-color:\s*#b87560\s*;?\s*\}/g;
 function orangeIn(text) {
+  text = text.replace(ALLOWED_NAV_UNDERLINE, '');
   const hits = colours(text).filter(([, r, g, b]) => isOrange(r, g, b)).map(([s]) => s);
   for (const n of NAMED) if (new RegExp(`(?:^|[^-\\w#.])${n}(?![-\\w])`, 'i').test(text.replace(/\/\*[\s\S]*?\*\//g, ''))) hits.push(n);
   if (/\b(?:hsl|hsla|hwb|lch|oklch|oklab|lab)\(/i.test(text.replace(/\/\*[\s\S]*?\*\//g, ''))) hits.push('a colour function this scan cannot read (use hex or rgb)');
@@ -43,6 +47,14 @@ function orangeIn(text) {
 function walk(dir, exts) { return fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name), exts) : exts.some((x) => e.name.endsWith(x)) ? [path.join(dir, e.name)] : []) : []; }
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 
+test('the one allowed orange is exactly the current-menu-item underline and nothing else', () => {
+  const css = fs.readFileSync(path.join(app, 'src/styles/site.css'), 'utf8');
+  assert.equal([...stripComments(css).matchAll(ALLOWED_NAV_UNDERLINE)].length, 1, 'the underline rule is there, as it was');
+  assert.deepEqual(orangeIn('header.site nav a[aria-current="page"] { border-bottom-color: #b87560; }'), [], 'allowed');
+  assert.deepEqual(orangeIn('header.site nav a[aria-current="page"] { color: #b87560; }'), ['#b87560'], 'orange text on that link is not allowed');
+  assert.deepEqual(orangeIn('header.site nav a { border-bottom-color: #b87560; }'), ['#b87560'], 'the underline of any other link is not allowed');
+  assert.deepEqual(orangeIn('header.site nav a[aria-current="page"] { border-bottom-color: #b87560; background: #8a4a37; }'), ['#b87560', '#8a4a37'], 'a bigger rule that adds anything else is not the exception');
+});
 test('no orange in the source styles, components, layouts or public SVG (comments excluded)', () => {
   const files = [...walk(path.join(app, 'src'), ['.css', '.astro', '.ts', '.tsx', '.mjs']), ...walk(path.join(app, 'public'), ['.svg', '.css', '.webmanifest'])];
   assert.ok(files.length > 20);
