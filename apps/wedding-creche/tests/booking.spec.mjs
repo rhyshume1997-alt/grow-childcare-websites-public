@@ -70,8 +70,12 @@ test.describe('Book your date (the one design)', () => {
       await expect(page.locator('#enquire input[name="date"]')).toHaveValue('');
       await expect(section.locator('[data-book-date-chosen]')).toBeEmpty();
     }
-    // today and later are open
-    await expect(section.locator(`[data-day="${iso(today())}"]`)).not.toHaveAttribute('aria-disabled', 'true');
+    // the booking look (the Lead, 9 Dec): today is greyed and can't be chosen either; tomorrow is open unless it's booked
+    const t = today();
+    await expect(section.locator(`[data-day="${iso(t)}"]`)).toHaveAttribute('aria-disabled', 'true');
+    await expect(section.locator(`[data-day="${iso(t)}"]`)).toHaveAttribute('aria-label', /today, can’t be chosen/);
+    const tomorrow = section.locator(`[data-day="${iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1))}"]:not(.is-unavailable)`);
+    if (await tomorrow.count()) await expect(tomorrow).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   test('it works with the keyboard: arrows move, Enter chooses, and it never moves into the past', async ({ page }, info) => {
@@ -92,17 +96,58 @@ test.describe('Book your date (the one design)', () => {
     await expect(page.locator('#enquire input[name="venue"]')).toBeFocused();
   });
 
-  test('it shows no availability: no states, no key, and no availability calendar in the form', async ({ page }) => {
+  test('it reads like a booking app: booked days greyed and struck through, unconfirmed days dotted but open, the chosen day filled, and a key', async ({ page }) => {
     const section = await openBooking(page);
-    await expect(section.locator('.cal-key')).toHaveCount(0);
-    await expect(section.locator('.cal-day.is-unavailable, .cal-day.is-unconfirmed')).toHaveCount(0);
-    const labels = await section.locator('.cal-day').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-    for (const l of labels) expect(l).not.toMatch(/availab/i);
-    await expect(section).not.toContainText(/availab|booked/i);
+    // a month in the (unchanged) sample data with a booked and an unconfirmed day
+    for (let i = 0; i < 30 && !(await section.locator('[data-day="2027-06-05"]').count()); i++) await section.getByRole('button', { name: 'Next month' }).click();
+    const booked = section.locator('[data-day="2027-06-05"]');
+    await expect(booked).toHaveClass(/is-unavailable/);
+    await expect(booked).toHaveAttribute('aria-disabled', 'true');
+    await expect(booked).toHaveAttribute('aria-label', /, Booked$/);
+    expect(await booked.evaluate((e) => getComputedStyle(e).textDecorationLine)).toContain('line-through'); // not colour alone
+    await booked.click({ force: true });
+    await expect(page.locator('#enquire input[name="date"]')).toHaveValue('');
+    const maybe = section.locator('[data-day="2027-06-26"]');
+    await expect(maybe).toHaveClass(/is-unconfirmed/);
+    await expect(maybe).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(maybe).toHaveAttribute('aria-label', /, Unconfirmed$/);
+    expect(await maybe.evaluate((e) => getComputedStyle(e, '::after').content)).not.toBe('none'); // the dot
+    const open = section.locator('[data-day="2027-06-08"]');
+    await expect(open).toHaveAttribute('aria-label', /, Available$/);
+    expect(await open.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe('solid');
+    await open.click();
+    await expect(open).toHaveClass(/is-chosen/);
+    expect(await open.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(73, 59, 53)');
+    await expect(section.locator('.cal-key li')).toHaveText(['14Available', '14Unconfirmed', '14Booked']);
+    await expect(section.locator('.cal-note')).toHaveText('Demonstration dates only: not real availability or bookings.');
+    // the form's own date field still has no availability calendar on the one design
     const form = page.locator('#enquire form');
     await expect(form.getByRole('button', { name: /availability/i })).toHaveCount(0);
     await expect(form.locator('.cal')).toHaveCount(0);
   });
+
+  for (const width of [320, 360, 375, 390, 430]) {
+    test(`at ${width}px nothing spills sideways, with the calendar open and a date chosen, and each day is as big a tap target as fits`, async ({ browser }, info) => {
+      test.skip(info.project.name !== 'phone', 'checked on phones');
+      const ctx = await browser.newContext({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true, baseURL: info.project.use.baseURL });
+      const page = await ctx.newPage();
+      const section = await openBooking(page);
+      await section.getByRole('button', { name: 'Next month' }).tap();
+      const day = section.locator('.cal-day:not([aria-disabled])').nth(3);
+      await day.tap();
+      await expect(page.locator('#enquire input[name="date"]')).not.toHaveValue('');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(width);
+      for (const sel of ['#book-your-date .cal', '#enquire input[name="date"]', '#enquire form']) {
+        const r = await page.locator(sel).first().boundingBox();
+        expect(r.x, sel).toBeGreaterThanOrEqual(0);
+        expect(r.x + r.width, sel).toBeLessThanOrEqual(width);
+      }
+      for (const [w, h] of await section.locator('.cal-day').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.width, r.height]; }))) {
+        expect(w).toBeGreaterThanOrEqual(39.5); expect(h).toBeGreaterThanOrEqual(40);
+      }
+      await ctx.close();
+    });
+  }
 
   test('a calendar you can use on a phone: every day is a decent tap target and nothing spills sideways', async ({ page }, info) => {
     test.skip(info.project.name !== 'phone', 'checked on the phone');

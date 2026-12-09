@@ -2,13 +2,19 @@
 // Visitors browse months and pick a preferred date, which fills the form's date field. Each day shows one of
 // three public states: available for enquiry, unavailable, or availability unconfirmed. Choosing a date never
 // reserves it. The prototype uses fictional sample data (src/data/availability.json).
+// booking: the booking-app look for "Book your date" (the Lead, 9 Dec): available days are clearly tappable, booked days are
+// greyed and struck through, unconfirmed days carry a small dot and can still be chosen, past days and today are greyed, and
+// the chosen day is filled. A small key sits under the calendar. Meaning never rests on colour alone. The data is unchanged.
 // Keyboard: arrows move by day and week, Page Up and Page Down by month, Home and End to the start and end of the
 // week; Enter or Space chooses. Unavailable and past days stay focusable (so they're announced) but can't be chosen.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { stateFor, iso, STATE_LABELS, AVAILABILITY_IS_SAMPLE, type DayState } from '../lib/availability';
 
 // states: false is the plain date picker for “Book your date” (8 Dec): no availability shown, only past days blocked.
-type Props = { value: string; onSelect: (day: string) => void; idPrefix: string; states?: boolean; label?: string };
+type Props = { value: string; onSelect: (day: string) => void; idPrefix: string; states?: boolean; label?: string; booking?: boolean };
+
+// The booking look's words: the key and what a screen reader hears for each day (the site's own words where it has them)
+const BOOKING_LABELS: Record<DayState, string> = { available: 'Available', unconfirmed: 'Unconfirmed', unavailable: 'Booked' };
 
 const WEEKDAYS: [string, string][] = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
 const longDate = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
@@ -16,8 +22,10 @@ const monthTitle = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', y
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const parse = (s: string) => new Date(`${s}T00:00:00`);
 
-export default function AvailabilityCalendar({ value, onSelect, idPrefix, states = true, label }: Props) {
+export default function AvailabilityCalendar({ value, onSelect, idPrefix, states = true, label, booking = false }: Props) {
   const today = useMemo(() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }, []);
+  // In the booking look today can't be chosen either, so the first choosable day is tomorrow
+  const firstDay = useMemo(() => (booking ? addDays(today, 1) : today), [booking, today]);
   const start = value && !Number.isNaN(parse(value).getTime()) && parse(value) >= today ? parse(value) : today;
   const [focus, setFocus] = useState<Date>(start);
   const [month, setMonth] = useState<Date>(new Date(start.getFullYear(), start.getMonth(), 1));
@@ -66,7 +74,7 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix, states
   if (week.length) weeks.push([...week, ...Array(7 - week.length).fill(null)]);
 
   const choose = (d: Date, state: DayState) => {
-    if (d < today || state === 'unavailable') return;
+    if (d < firstDay || state === 'unavailable') return;
     onSelect(iso(d));
   };
 
@@ -82,7 +90,7 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix, states
 
   const titleId = `${idPrefix}-cal-title`;
   return (
-    <div className={`cal${states ? '' : ' cal-plain'}`} role="group" aria-label={label} aria-labelledby={label ? undefined : titleId}>
+    <div className={`cal${booking ? ' cal-booking' : states ? '' : ' cal-plain'}`} role="group" aria-label={label} aria-labelledby={label ? undefined : titleId}>
       <div className="cal-head">
         <button type="button" className="cal-nav" onClick={() => shiftMonth(-1)} disabled={month <= firstMonth} aria-label="Previous month">‹</button>
         <p className="cal-title" id={titleId} aria-live="polite">{monthTitle(month)}</p>
@@ -99,14 +107,18 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix, states
                 if (!d) return <td key={j} />;
                 const day = iso(d);
                 const past = d < today;
-                const state: DayState = states ? stateFor(day) : 'available';
+                const isToday = booking && day === iso(today);
+                const state: DayState = states || booking ? stateFor(day) : 'available';
                 const chosen = value === day;
-                const blocked = past || state === 'unavailable';
+                const blocked = past || isToday || state === 'unavailable';
+                const said = booking
+                  ? (past ? ', in the past' : isToday ? ', today, can’t be chosen' : `, ${BOOKING_LABELS[state]}`)
+                  : (past ? ', in the past' : states ? `, ${STATE_LABELS[state]}` : '');
                 return (
                   <td key={j} role="gridcell" aria-selected={chosen ? 'true' : undefined}>
-                    <button type="button" data-day={day} className={`cal-day is-${past ? 'past' : state}${chosen ? ' is-chosen' : ''}`}
+                    <button type="button" data-day={day} className={`cal-day is-${past ? 'past' : state}${isToday ? ' is-today' : ''}${chosen ? ' is-chosen' : ''}`}
                       tabIndex={iso(focus) === day ? 0 : -1} aria-disabled={blocked ? 'true' : undefined}
-                      aria-label={`${longDate(d)}${past ? ', in the past' : states ? `, ${STATE_LABELS[state]}` : ''}${chosen ? ', your chosen date' : ''}`}
+                      aria-label={`${longDate(d)}${said}${chosen ? ', your chosen date' : ''}`}
                       onClick={() => { setFocus(d); choose(d, state); }} onKeyDown={(e) => onKey(e, d, state)}>
                       {d.getDate()}
                     </button>
@@ -117,7 +129,13 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix, states
           ))}
         </tbody>
       </table>
-      {states && <>
+      {booking && <>
+      <ul className="cal-key cal-key-booking" aria-label="Key">
+        {(['available', 'unconfirmed', 'unavailable'] as DayState[]).map((k) => <li key={k}><span className={`cal-key-day is-${k}`} aria-hidden="true">14</span>{BOOKING_LABELS[k]}</li>)}
+      </ul>
+      {AVAILABILITY_IS_SAMPLE && <p className="cal-note"><strong>Demonstration dates only: not real availability or bookings.</strong></p>}
+      </>}
+      {states && !booking && <>
       <ul className="cal-key" aria-label="Key">
         <li><span className="cal-swatch is-available" aria-hidden="true"></span>{STATE_LABELS.available}</li>
         <li><span className="cal-swatch is-unconfirmed" aria-hidden="true"></span>{STATE_LABELS.unconfirmed}</li>

@@ -1,5 +1,6 @@
 // "Book your date below and we will be in touch" (8 Dec). A month calendar for choosing the wedding date. It's a date request only:
-// it shows no availability, and choosing a date never reserves it. Past days can't be chosen.
+// choosing a date never reserves it. Since 9 Dec (the Lead) it reads like a booking app: available, unconfirmed and booked days from
+// the existing availability data (src/data/availability.json, unchanged), with a small key. Past days, today and booked days can't be chosen.
 // Choosing a date fills the enquiry form's date field (the wcs:date event, and session storage in case the form hasn't loaded yet),
 // then takes the visitor on to the rest of the form. The form sends it through the existing enquiry handler, unchanged.
 import { useState } from 'react';
@@ -11,7 +12,7 @@ export default function BookYourDate() {
   const [date, setDate] = useState('');
   return (
     <div className="book-date" data-book-date="">
-      <AvailabilityCalendar value={date} idPrefix="book" states={false} label="Choose your wedding date" onSelect={(d) => {
+      <AvailabilityCalendar value={date} idPrefix="book" booking label="Choose your wedding date" onSelect={(d) => {
         setDate(d);
         try { sessionStorage.setItem('wcs-date', d); } catch { /* private browsing: the event still carries it */ }
         window.dispatchEvent(new CustomEvent('wcs:date', { detail: d }));

@@ -267,6 +267,9 @@ const ICONS: Record<string, string> = {
   .book :global(.cal) { max-width: none; padding: clamp(1rem, 0.6rem + 1.6vw, 1.75rem); }
   .book :global(.cal-day) { font-size: 1.2rem; min-height: 3.1rem; }
   .book :global(.cal-grid th) { font-size: 1.05rem; padding-bottom: 0.4rem; }
+  /* Phones (the Lead, 9 Dec): the calendar keeps inside the screen at 320px, and each day keeps the biggest tap target that fits */
+  @media (max-width: 30rem) { .book :global(.cal-day) { font-size: 1.1rem; min-height: 2.75rem; } }
+  @media (max-width: 24rem) { .book :global(.cal) { padding: 0.5rem 0.25rem; } }
   .book :global(.book-date-chosen) { min-height: 1.5em; margin: 0.9rem 0 0; font-weight: 700; text-align: center; }
 
   /* B. The invitation card: cream, a fine double border, centred like printed stationery */
