@@ -42,14 +42,14 @@ export const SHARED_VALUES = ['care', 'trust', 'safety', 'professionalism', 'exp
 
 // Where a business's links go. ONE rule, used by every cross-site link on Grow (hero names, branch labels, buttons, the
 // footer and the About page), so they always agree.
-//   preview (default, while the site is in development): the protected preview websites the owner approved. They are behind
-//     Vercel Authentication, so only people who are signed in can open them.
+//   preview (default, while the site is in development): the options alias websites the owner approved, which open without a sign-in. (The *-preview project domains are behind
+//     Vercel Authentication and must not be linked.)
 //   production (set GROW_LINKS=production for launch): the business's own domain from @grow/config, and only once that
 //     domain is VERIFIED. The build stops if it is not. A business with no confirmed domain falls back to the enquiry.
 // A business whose production domain is not confirmed (Wedding Crèche Scotland) keeps `unconfirmed: true`, which shows an
 // "Address unconfirmed" flag next to its link until it is.
 export const LINKS_MODE = globalThis.process?.env?.GROW_LINKS === 'production' ? 'production' : 'preview';
-export const PREVIEW_ADDRESSES = { cass: 'https://gcw-cass-preview.vercel.app', 'wedding-creche': 'https://gcw-wedding-preview.vercel.app' };
+export const PREVIEW_ADDRESSES = { cass: 'https://gcw-cass-options.vercel.app', 'wedding-creche': 'https://gcw-wedding-options.vercel.app' };
 export function destinationFor(siteKey, routeKey, mode = LINKS_MODE) {
   const site = getSite(siteKey), unconfirmed = site.originStatus === 'missing';
   if (mode === 'production') {

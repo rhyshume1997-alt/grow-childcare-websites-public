@@ -588,13 +588,13 @@ test.describe('connected businesses: one destination per business, everywhere', 
       }
     }
   });
-  test('while in development the links go to the approved protected preview websites', async ({ page }) => {
+  test('while in development the links go to the approved options preview websites', async ({ page }) => {
     expect(LINKS_MODE).toBe('preview');
     expect(SERVICES.map((s) => s.href)).toEqual([PREVIEW_ADDRESSES.cass + '/', PREVIEW_ADDRESSES['wedding-creche'] + '/']);
     await page.goto('/');
     const footer = await page.locator('footer.site a[data-cross-site]').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]));
     expect(footer).toEqual(SERVICES.map((s) => [s.name, s.href]));
-    if (MARKERS) await expect(page.locator('footer.site .foot-note')).toContainText('private preview'); else await expect(page.locator('footer.site .foot-note')).not.toContainText(/preview|development|sign-in/);
+    if (MARKERS) await expect(page.locator('footer.site .foot-note')).toContainText('options preview'); else await expect(page.locator('footer.site .foot-note')).not.toContainText(/preview|development|sign-in/);
   });
   test('Wedding Crèche Scotland stays marked unconfirmed in the hero, the branch label, the section, the footer and About; CASS is not marked', async ({ page, v }) => {
     test.skip(!MARKERS, SKIP_MSG);

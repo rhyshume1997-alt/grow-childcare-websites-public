@@ -89,7 +89,7 @@ const hereRel = here.replace(/^\/(plain|designed|mix)/, '') || '/';
         <section aria-labelledby="foot-services">
           <h2 id="foot-services" class="foot-h">For families</h2>
           <ul class="foot-biz family-links">{SERVICES.map((s) => <li><CrossLink s={s}>{s.name}</CrossLink> <span class="small foot-biz-line">{s.label}</span>{s.dest.unconfirmed && <> <span class="draft">Address unconfirmed</span></>}</li>)}</ul>
-          <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && MARKERS_ON && ' While this site is in development these links go to private preview websites, which need a sign-in.'}</p>
+          <p class="small foot-note">Each business has its own website.{LINKS_MODE === 'preview' && MARKERS_ON && ' While this site is in development these links go to the options preview websites.'}</p>
         </section>
       </div>
       <p class="small legal" data-note-only>Private prototype. Not for publication. Company details, registrations and policies are still to be confirmed.</p>
