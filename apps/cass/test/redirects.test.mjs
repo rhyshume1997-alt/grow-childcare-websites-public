@@ -52,3 +52,40 @@ test('every built Plain and Mix page is covered by a redirect, and every Designe
     }
   }
 });
+
+// Search engines are kept out of the two preview hosts only. The real domain must stay indexable at launch, so no rule may send X-Robots-Tag for every host.
+const PREVIEW_HOSTS = ['gcw-cass-options.vercel.app', 'gcw-cass-preview.vercel.app'];
+const headersFor = (host, url = '/designed') => {
+  const out = {};
+  for (const rule of config.headers ?? []) {
+    if (!/^\/\(\.\*\)$/.test(rule.source) && rule.source !== url) continue;
+    const hostRule = (rule.has ?? []).filter((h) => h.type === 'host');
+    if (hostRule.length && !hostRule.every((h) => h.value === host)) continue;
+    if ((rule.has ?? []).some((h) => h.type !== 'host')) continue;
+    for (const h of rule.headers) out[h.key] = h.value;
+  }
+  return out;
+};
+
+test('X-Robots-Tag: noindex is sent on every path of the two preview hosts, and on no other host', () => {
+  for (const host of PREVIEW_HOSTS) for (const url of ['/', '/designed', '/designed/prices', '/plain/our-services', '/robots.txt', '/sitemap.xml']) {
+    assert.match(headersFor(host, url)['X-Robots-Tag'] ?? '', /\bnoindex\b/, `${host}${url}`);
+  }
+  for (const host of ['clarkstonafterschool.com', 'www.clarkstonafterschool.com', 'gcw-grow-options.vercel.app', 'example.test']) {
+    assert.equal(headersFor(host)['X-Robots-Tag'], undefined, `${host} stays indexable`);
+  }
+  // Every rule that carries it is limited to a preview host, with a host condition and nothing else loose.
+  for (const rule of config.headers) if (rule.headers.some((h) => h.key === 'X-Robots-Tag')) {
+    assert.equal(rule.source, '/(.*)', 'every path');
+    assert.equal(rule.has?.length, 1); assert.equal(rule.has[0].type, 'host'); assert.ok(PREVIEW_HOSTS.includes(rule.has[0].value));
+  }
+});
+
+test('the other security headers still apply to every host', () => {
+  for (const host of ['clarkstonafterschool.com', ...PREVIEW_HOSTS]) {
+    const h = headersFor(host);
+    assert.equal(h['Referrer-Policy'], 'strict-origin-when-cross-origin', host);
+    assert.equal(h['X-Content-Type-Options'], 'nosniff', host);
+    assert.match(h['Permissions-Policy'], /camera=\(\)/, host);
+  }
+});
