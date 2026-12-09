@@ -233,12 +233,12 @@ const ICONS: Record<string, string> = {
 </section>
 )}
 
-{/* The booking calendar (8 Dec): a date request only, with no availability shown. Choosing a date fills the form below. */}
+{/* The booking calendar: choosing a date fills the form below. Since 9 Dec it reads like a booking app, with live availability when the booking system is on. */}
 <section class="s-section s-band book" id="book-your-date" aria-labelledby="book-title" data-booking-section>
   <div class="s-wrap">
     <h2 class="s-h2" id="book-title">Book your date below and we will be in touch</h2>
     <p class="book-lede" data-book-note>Your date isn’t reserved until we’ve confirmed it with you.</p>
-    <BookYourDate client:only="react">
+    <BookYourDate client:only="react" live={form.bookings}>
       <p slot="fallback" class="book-lede">The calendar needs JavaScript. You can type your date into the form below instead.</p>
     </BookYourDate>
   </div>

@@ -36,6 +36,8 @@ Every enquiry form on all three versions is **simulated** unless the site is bui
   - **Cloudflare Turnstile**, once its two keys are set (below).
 
 ## Cloudflare Turnstile (spam check)
+- **With the booking system** (docs/BOOKINGS.md, `WCS_BOOKINGS_LIVE=1`) the keys may be named `WCS_TURNSTILE_SITE_KEY` and
+  `WCS_TURNSTILE_SECRET_KEY` (they win over the names below), and the check is required: without both keys every enquiry is refused.
 - **On the form:** Cloudflare's Managed widget appears just above the send button, only in a live build made with `WEDDING_TURNSTILE_SITE_KEY`.
   - It loads only Cloudflare's own script, `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit`. There's no package.
   - A simulated build loads nothing from Cloudflare.

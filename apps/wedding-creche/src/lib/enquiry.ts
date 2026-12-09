@@ -16,9 +16,13 @@ export function enquiryProps() {
   const booking = resolveForRender('wedding_creche.booking_terms');
   const bookingTerms = { text: typographic(displayValue(booking, undefined, 'Booking terms to be confirmed')), status: booking.status, flagged: MARKERS && booking.flagged, note: clientSourceLabel(booking) };
   const services: [string, string][] = [STARTER, ...OPTIONS].map((i) => [i.id, i.name]);
-  const live = process.env.WEDDING_ENQUIRY_LIVE === '1';
-  const ack = live && process.env.WEDDING_ENQUIRY_ACK === '1';
+  // The booking system (docs/BOOKINGS.md): WCS_BOOKINGS_LIVE=1 (or PUBLIC_WCS_BOOKINGS_LIVE=1) at build. The form then posts to the live
+  // handler, which keeps the enquiry for Lesley and holds the date, and the calendar shows live availability.
+  const bookings = process.env.WCS_BOOKINGS_LIVE === '1' || process.env.PUBLIC_WCS_BOOKINGS_LIVE === '1';
+  const email = process.env.WEDDING_ENQUIRY_LIVE === '1';
+  const live = email || bookings;
+  const ack = email && process.env.WEDDING_ENQUIRY_ACK === '1';
   // Public by design (it is in the page). Only a live form uses it: a simulation never posts, so it loads nothing from Cloudflare.
-  const turnstileSiteKey = live ? (process.env.WEDDING_TURNSTILE_SITE_KEY ?? '').trim() : '';
-  return { table, bookingTerms, services, live, ack, turnstileSiteKey };
+  const turnstileSiteKey = live ? (process.env.WCS_TURNSTILE_SITE_KEY || process.env.WEDDING_TURNSTILE_SITE_KEY || '').trim() : '';
+  return { table, bookingTerms, services, live, ack, turnstileSiteKey, bookings, email };
 }

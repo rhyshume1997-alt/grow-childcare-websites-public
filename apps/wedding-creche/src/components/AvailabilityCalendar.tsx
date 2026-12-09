@@ -11,10 +11,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { stateFor, iso, STATE_LABELS, AVAILABILITY_IS_SAMPLE, type DayState } from '../lib/availability';
 
 // states: false is the plain date picker for “Book your date” (8 Dec): no availability shown, only past days blocked.
-type Props = { value: string; onSelect: (day: string) => void; idPrefix: string; states?: boolean; label?: string; booking?: boolean };
+// liveStates: the booking system's public states (api/availability.mjs), date -> booked | limited. Without them the sample data is used.
+export type LiveStates = Record<string, 'booked' | 'limited'>;
+type Props = { value: string; onSelect: (day: string) => void; idPrefix: string; states?: boolean; label?: string; booking?: boolean; liveStates?: LiveStates | null };
 
-// The booking look's words: the key and what a screen reader hears for each day (the site's own words where it has them)
+// The booking look's words: the key and what a screen reader hears for each day (the site's own words where it has them).
+// Live holds are "Limited" (Rhys, 9 Dec); the sample data's "unconfirmed" stays "Unconfirmed", since it means not known yet.
 const BOOKING_LABELS: Record<DayState, string> = { available: 'Available', unconfirmed: 'Unconfirmed', unavailable: 'Booked' };
+const LIVE_LABELS: Record<DayState, string> = { available: 'Available', unconfirmed: 'Limited', unavailable: 'Booked' };
+const fromLive = (live: LiveStates, day: string): DayState => (live[day] === 'booked' ? 'unavailable' : live[day] === 'limited' ? 'unconfirmed' : 'available');
 
 const WEEKDAYS: [string, string][] = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
 const longDate = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
@@ -22,7 +27,8 @@ const monthTitle = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', y
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const parse = (s: string) => new Date(`${s}T00:00:00`);
 
-export default function AvailabilityCalendar({ value, onSelect, idPrefix, states = true, label, booking = false }: Props) {
+export default function AvailabilityCalendar({ value, onSelect, idPrefix, states = true, label, booking = false, liveStates = null }: Props) {
+  const words = liveStates ? LIVE_LABELS : BOOKING_LABELS;
   const today = useMemo(() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }, []);
   // In the booking look today can't be chosen either, so the first choosable day is tomorrow
   const firstDay = useMemo(() => (booking ? addDays(today, 1) : today), [booking, today]);
@@ -108,11 +114,11 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix, states
                 const day = iso(d);
                 const past = d < today;
                 const isToday = booking && day === iso(today);
-                const state: DayState = states || booking ? stateFor(day) : 'available';
+                const state: DayState = booking && liveStates ? fromLive(liveStates, day) : states || booking ? stateFor(day) : 'available';
                 const chosen = value === day;
                 const blocked = past || isToday || state === 'unavailable';
                 const said = booking
-                  ? (past ? ', in the past' : isToday ? ', today, can’t be chosen' : `, ${BOOKING_LABELS[state]}`)
+                  ? (past ? ', in the past' : isToday ? ', today, can’t be chosen' : `, ${words[state]}`)
                   : (past ? ', in the past' : states ? `, ${STATE_LABELS[state]}` : '');
                 return (
                   <td key={j} role="gridcell" aria-selected={chosen ? 'true' : undefined}>
@@ -131,9 +137,9 @@ export default function AvailabilityCalendar({ value, onSelect, idPrefix, states
       </table>
       {booking && <>
       <ul className="cal-key cal-key-booking" aria-label="Key">
-        {(['available', 'unconfirmed', 'unavailable'] as DayState[]).map((k) => <li key={k}><span className={`cal-key-day is-${k}`} aria-hidden="true">14</span>{BOOKING_LABELS[k]}</li>)}
+        {(['available', 'unconfirmed', 'unavailable'] as DayState[]).map((k) => <li key={k}><span className={`cal-key-day is-${k}`} aria-hidden="true">14</span>{words[k]}</li>)}
       </ul>
-      {AVAILABILITY_IS_SAMPLE && <p className="cal-note"><strong>Demonstration dates only: not real availability or bookings.</strong></p>}
+      {AVAILABILITY_IS_SAMPLE && !liveStates && <p className="cal-note"><strong>Demonstration dates only: not real availability or bookings.</strong></p>}
       </>}
       {states && !booking && <>
       <ul className="cal-key" aria-label="Key">

@@ -192,7 +192,8 @@ test.describe('No payment wording (the Lead, 8 Dec)', () => {
 
 test.describe('The registration number in the footer (the Lead, 8 Dec)', () => {
   test('every page’s footer says it once, as plain text with no link', () => {
-    for (const [file, html] of builtHtml()) {
+    // admin.html is Lesley’s private bookings page (docs/BOOKINGS.md): not public, noindex, no site footer.
+    for (const [file, html] of builtHtml().filter(([f]) => f !== 'admin.html')) {
       const footer = html.match(/<footer class="(?:s-footer|site-footer)"[\s\S]*?<\/footer>/)?.[0] ?? '';
       expect(footer, `${file} has a footer`).not.toBe('');
       expect(footer.match(/Registration number CS2026000473/g)?.length ?? 0, file).toBe(1);

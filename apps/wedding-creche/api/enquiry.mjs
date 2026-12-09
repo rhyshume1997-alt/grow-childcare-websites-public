@@ -11,17 +11,27 @@
 //   WEDDING_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
 //   WEDDING_ENQUIRY_ACK          optional, "1" to also send the enquirer a short "we have it" email. OFF by default: anyone can post any email
 //                                address to this function, so an automatic email to that address could be misused to send text to strangers.
-//   WEDDING_TURNSTILE_SECRET_KEY optional, the Cloudflare Turnstile secret (a secret). When it is set, every enquiry must carry a Turnstile token
-//                                (cf-turnstile-response) that Cloudflare confirms, checked before any email is sent. Missing, invalid, or
-//                                Cloudflare unreachable: refused (fail closed). Its partner WEDDING_TURNSTILE_SITE_KEY is read at build by the form.
+//   WCS_TURNSTILE_SECRET_KEY     the Cloudflare Turnstile secret (a secret; WEDDING_TURNSTILE_SECRET_KEY, the older name, also works). When it is
+//                                set, every enquiry must carry a Turnstile token (cf-turnstile-response) that Cloudflare confirms, checked before
+//                                any email is sent or any date is held. Missing, invalid, or Cloudflare unreachable: refused (fail closed). Its
+//                                partner WCS_TURNSTILE_SITE_KEY (or WEDDING_TURNSTILE_SITE_KEY) is read at build by the form.
+//
+// The booking system (Rhys, 9 Dec; docs/BOOKINGS.md). Separate from email, and also OFF unless switched on:
+//   WCS_BOOKINGS_LIVE            "1" to switch it on. Then the Turnstile check is REQUIRED: without both Turnstile keys every enquiry is refused
+//                                (no_check). An enquiry with a date puts a provisional hold on it in the private store (api/_lib), only after the
+//                                check passes. A date Lesley has marked booked is refused (date_booked), whatever the page offered. If the store
+//                                can't be reached, the enquiry is still emailed when email is on; with email off it is refused so nothing is lost.
 //
 // What it does: checks the enquiry, works out the route itself (the same rule as routeFor() in src/data/recipients.ts: anything about a
 // particular wedding or event goes to Lesley, general questions to the office), then sends one plain text email through Resend to that
 // route's mailbox (Reply-To is the enquirer). It carries the date and the services chosen on the form, and says it is an enquiry, not a
 // booking, and that nothing has been paid. Only if WEDDING_ENQUIRY_ACK=1 does the enquirer get a short "we have it" email, which never
-// contains the name or the message they typed. It stores nothing and logs nothing about the enquirer.
-// It is self-contained on purpose (no workspace or app imports) so Vercel can bundle it on its own. The option lists below must match the
+// contains the name or the message they typed. Without the booking system it stores nothing; it never logs anything about the enquirer.
+// It imports no workspace or app code (only its own api/_lib files) so Vercel can bundle it on its own. The option lists below must match the
 // form's (src/lib/enquiryOptions.ts) and the menu's (src/data/menu.ts): a test checks they do.
+
+import { storeFrom } from './_lib/store.mjs';
+import { recordEnquiry } from './_lib/bookings.mjs';
 
 const MAX_BODY = 12 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -80,7 +90,17 @@ export function readSettings(env = process.env) {
     if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
   const origins = String(env.WEDDING_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.WEDDING_ENQUIRY_FROM, routes, origins, ack: env.WEDDING_ENQUIRY_ACK === '1', turnstileSecret: env.WEDDING_TURNSTILE_SECRET_KEY || '' };
+  return { live: true, key: env.RESEND_API_KEY, from: env.WEDDING_ENQUIRY_FROM, routes, origins, ack: env.WEDDING_ENQUIRY_ACK === '1', turnstileSecret: turnstileSecretOf(env) };
+}
+
+const turnstileSecretOf = (env) => (env.WCS_TURNSTILE_SECRET_KEY || env.WEDDING_TURNSTILE_SECRET_KEY || '').trim();
+const turnstileSiteKeyOf = (env) => (env.WCS_TURNSTILE_SITE_KEY || env.WEDDING_TURNSTILE_SITE_KEY || '').trim();
+
+/** The booking system's settings. `checkReady` is false when either Turnstile key is missing: then nothing is accepted. */
+export function readBookings(env = process.env, fetchImpl = fetch) {
+  if (env.WCS_BOOKINGS_LIVE !== '1') return { on: false };
+  const turnstileSecret = turnstileSecretOf(env);
+  return { on: true, checkReady: Boolean(turnstileSecret && turnstileSiteKeyOf(env)), turnstileSecret, store: storeFrom(env, fetchImpl) };
 }
 
 export function validate(input) {
@@ -148,6 +168,27 @@ export function routeOf(settings, input) {
   return own(settings.routes, route) ? route : DIRECTOR_ROUTE;
 }
 
+/** What Lesley sees about an enquiry in /admin (kept privately in the store). The same cleaned answers as the email. */
+export function detailsOf(input) {
+  const who = oneLine(input.enquirer, 20);
+  const count = oneLine(input.guest_count, 10);
+  return {
+    name: oneLine(input.name, 200),
+    email: oneLine(input.email, 254),
+    phone: oneLine(input.phone, 40),
+    organisation: oneLine(input.organisation, 120),
+    enquirer: own(ENQUIRERS, who) ? ENQUIRERS[who] : '',
+    date: ticked(input.date_unknown) ? '' : dateInWords(input.date),
+    roughDate: oneLine(input.date_rough, 60),
+    venue: ticked(input.venue_unknown) ? 'Not chosen yet' : oneLine(input.venue, 120),
+    children: own(COUNTS, count) ? COUNTS[count] : '',
+    ages: picked(input.bands, AGE_BANDS).join(', '),
+    moments: picked(input.moments, MOMENTS).join(', '),
+    services: picked(input.services, SERVICES).join(', '),
+    message: clean(input.message, 2000),
+  };
+}
+
 export function buildEmails(settings, route, input) {
   const label = ROUTE_LABELS[route];
   const name = oneLine(input.name, 200);
@@ -204,26 +245,49 @@ export function buildEmails(settings, route, input) {
 
 const reply = (res, status, body) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body)); };
 
-export async function handle(req, res, { env = process.env, fetchImpl = fetch, now = Date.now() } = {}) {
+export async function handle(req, res, { env = process.env, fetchImpl = fetch, now = Date.now(), bookings: givenBookings } = {}) {
   if (req.method !== 'POST') { res.setHeader?.('Allow', 'POST'); return reply(res, 405, { ok: false, reason: 'method' }); }
   const settings = readSettings(env);
-  if (!settings.live) return reply(res, 503, { ok: false, reason: 'not_live' });
-  if (!sameSite(req, settings)) return reply(res, 403, { ok: false, reason: 'origin' });
+  const bookings = givenBookings ?? readBookings(env, fetchImpl);
+  if (!settings.live && !bookings.on) return reply(res, 503, { ok: false, reason: 'not_live' });
+  // The booking system never takes an enquiry without the spam check
+  if (bookings.on && !bookings.checkReady) return reply(res, 503, { ok: false, reason: 'no_check', message: 'Enquiries can’t be sent from the website until the spam check is set up.' });
+  const origins = settings.live ? settings : { origins: String(env.WEDDING_ENQUIRY_ORIGINS ?? '').split(',').map((x) => x.trim()).filter(Boolean) };
+  if (!sameSite(req, origins)) return reply(res, 403, { ok: false, reason: 'origin' });
   if (!/^application\/json\b/i.test(String(req.headers?.['content-type'] ?? ''))) return reply(res, 415, { ok: false, reason: 'type' });
 
   let input = req.body;
   if (typeof input === 'string') { if (input.length > MAX_BODY) return reply(res, 413, { ok: false, reason: 'size' }); try { input = JSON.parse(input); } catch { input = null; } }
   if (!input || typeof input !== 'object' || Array.isArray(input) || JSON.stringify(input).length > MAX_BODY) return reply(res, 400, { ok: false, reason: 'body' });
 
-  if (clean(input[HONEYPOT], 200) !== '') return reply(res, 200, { ok: true }); // a bot sees the same answer and nothing is sent
+  if (clean(input[HONEYPOT], 200) !== '') return reply(res, 200, { ok: true }); // a bot sees the same answer and nothing is sent or held
   const errors = validate(input);
   if (Object.keys(errors).length) return reply(res, 422, { ok: false, reason: 'invalid', errors });
 
   const ip = String(req.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown';
   if (limited(ip, now)) return reply(res, 429, { ok: false, reason: 'slow_down' });
 
-  // The spam check comes before any email. Without the secret (simulation, local builds) it is skipped.
-  if (settings.turnstileSecret && !(await turnstileOk(settings.turnstileSecret, input[TURNSTILE_FIELD], fetchImpl))) return reply(res, 403, { ok: false, reason: 'challenge' });
+  // The spam check comes before any email and before any date is held. With the booking system on it is required (checked above);
+  // otherwise, without the secret (simulation, local builds), it is skipped.
+  const secret = bookings.on ? bookings.turnstileSecret : settings.turnstileSecret;
+  if (secret && !(await turnstileOk(secret, input[TURNSTILE_FIELD], fetchImpl))) return reply(res, 403, { ok: false, reason: 'challenge' });
+
+  // The booking system: keep the enquiry privately for Lesley, and hold its date (provisional) unless the date is booked
+  let saved = false;
+  let held = false;
+  if (bookings.on) {
+    try {
+      if (!bookings.store) throw new Error('no_store');
+      const out = await recordEnquiry(bookings.store, detailsOf(input), { date: ticked(input.date_unknown) ? '' : oneLine(input.date, 40), now });
+      if (!out.ok) return reply(res, 409, { ok: false, reason: 'date_booked', errors: { date: 'Sorry, that date is already booked. Please choose another date.' } });
+      saved = true;
+      held = out.held;
+    } catch {
+      // The store can't be reached. With email on, the enquiry still goes by email; with email off it would be lost, so it is refused.
+      if (!settings.live) return reply(res, 503, { ok: false, reason: 'store_down' });
+    }
+  }
+  if (!settings.live) return reply(res, 200, { ok: true, label: 'Lesley', acknowledged: false, held });
 
   const route = routeOf(settings, input);
   const mail = buildEmails(settings, route, input);
@@ -231,13 +295,14 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   try {
     await resendSend(settings, mail.notify, `${idem}-n`, fetchImpl);
   } catch {
+    if (saved) return reply(res, 200, { ok: true, label: 'Lesley', acknowledged: false, held }); // Lesley has it in /admin
     return reply(res, 502, { ok: false, reason: 'send_failed' }); // nothing reached Lesley or the office, so the form says so
   }
   let acknowledged = false;
   if (settings.ack) {
     try { await resendSend(settings, mail.acknowledge, `${idem}-a`, fetchImpl); acknowledged = true; } catch { /* the enquiry arrived: a missed "we have it" email is not a failed enquiry */ }
   }
-  return reply(res, 200, { ok: true, label: mail.label, acknowledged });
+  return reply(res, 200, { ok: true, label: mail.label, acknowledged, held });
 }
 
 export default function handler(req, res) { return handle(req, res); }

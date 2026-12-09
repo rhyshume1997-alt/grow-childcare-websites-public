@@ -22,7 +22,7 @@ type BookingTerms = { text: string; status: string; flagged: boolean; note: stri
 // base: the address of the review version (/plain, /designed or /mix), so the privacy, childcare and home links stay in it.
 // services: the items on the service menu (id, name), never prices. live / ack: the private build settings (see the header note).
 // turnstileSiteKey: the public Cloudflare Turnstile site key (WEDDING_TURNSTILE_SITE_KEY at build). Only a live form shows the check.
-type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean; turnstileSiteKey?: string; availability?: boolean };
+type Props = { table: Table; variant?: 'compact' | 'invitation' | 'full'; bookingTerms: BookingTerms; base?: string; services?: [string, string][]; live?: boolean; ack?: boolean; turnstileSiteKey?: string; availability?: boolean; bookings?: boolean; email?: boolean };
 const FLAG_LABELS: Record<string, string> = {
   unverified: 'Unverified', proposed: 'Proposed, awaiting approval', conflict: 'Conflicting sources, needs a decision',
   held_back: 'Held back until confirmed', missing: 'Missing, to be supplied',
@@ -64,6 +64,9 @@ function loadTurnstile(): Promise<Turnstile> {
 const CHECK_BLOCKED = 'The spam check couldn’t load, so this form can’t send right now. Please try again later, or use the contact details at the bottom of the page.';
 const CHECK_FAILED = 'The spam check didn’t work. Please try it again, or use the contact details at the bottom of the page.';
 const CHECK_FIRST = 'Please finish the spam check just above the button, then send again.';
+// The booking system (docs/BOOKINGS.md): when the website can't take an enquiry, enquiries are still very welcome by other routes
+const NO_CHECK = 'Enquiries can’t be sent from the website just yet. They’re very welcome by email or phone: the details are at the bottom of the page.';
+const STORE_DOWN = 'We couldn’t send that just now. Enquiries are very welcome: please try again in a few minutes, or use the contact details at the bottom of the page.';
 
 // Everything the form holds, with the tick-more-than-once answers kept as lists, so none is lost on the way to the handler.
 function payloadOf(form: HTMLFormElement): Record<string, string | string[]> {
@@ -126,7 +129,7 @@ function shouldFail() {
 }
 
 // availability: false on the one design (8 Dec): the date is a request only, so no availability states or calendar key are shown.
-export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false, turnstileSiteKey = '', availability = true }: Props) {
+export default function EnquiryForm({ table, variant = 'full', bookingTerms, base = '/designed', services = [], live = false, ack = false, turnstileSiteKey = '', availability = true, bookings = false, email = live && !bookings }: Props) {
   const id = useId();
   const full = variant === 'full';
   // The invitation card asks for the essentials: the day, rough numbers and ages, and how to reply.
@@ -258,13 +261,13 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
       return;
     }
     resetCheck(); // any failed send uses up the token
-    if (reply?.reason === 'invalid' && reply.errors) {
+    if ((reply?.reason === 'invalid' || reply?.reason === 'date_booked') && reply.errors) { // date_booked: Lesley has just booked that date
       setErrors(reply.errors);
       requestAnimationFrame(() => setSummary(true));
       track('enquiry_failed', { site: table.site, reason: 'validation' });
       return;
     }
-    setFailText(reply?.reason === 'slow_down' ? SLOW_DOWN : reply?.reason === 'challenge' ? CHECK_FAILED : '');
+    setFailText(reply?.reason === 'slow_down' ? SLOW_DOWN : reply?.reason === 'challenge' ? CHECK_FAILED : reply?.reason === 'no_check' ? NO_CHECK : reply?.reason === 'store_down' ? STORE_DOWN : '');
     setSendFailed(true);
     track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
   }
@@ -334,7 +337,9 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           </ul>
         </div>
 
-        {live
+        {live && bookings
+          ? <p className="hint form-sim-note" id={fid('sim')} data-verify="Draft wording for your approval.">We keep your enquiry privately for Lesley{email ? ' and email it to her' : ''}. If you’ve chosen a date, we hold it for you while she looks at it. Nothing is booked until she confirms it.</p>
+          : live
           ? <p className="hint form-sim-note" id={fid('sim')} data-verify="Draft wording for your approval.">We email your enquiry to Lesley, or to the Grow Childcare office for general questions{ack ? ', and send you one email to say we have it' : ''}. We don’t store it on this website.</p>
           : <p className="hint form-sim-note" id={fid('sim')}>This form is a simulation. Nothing you type is sent or saved.</p>}
         <p className="form-required-note">Only your name and email are needed. Everything else is optional, so answer what you can.</p>
