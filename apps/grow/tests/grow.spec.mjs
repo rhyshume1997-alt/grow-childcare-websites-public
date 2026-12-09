@@ -1568,4 +1568,14 @@ test.describe('the old Plain and Mix addresses', () => {
     }
     expect(fs.existsSync(path.join(root, 'dist', 'designed.html'))).toBe(true);
   });
+  test('X-Robots-Tag noindex is sent only for the options and preview hosts, so the real domain stays indexable', async ({}, info) => {
+    test.skip(info.project.metadata.version !== 'designed', 'checked once');
+    const fs = await import('node:fs'); const path = await import('node:path'); const { fileURLToPath } = await import('node:url');
+    const cfg = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'vercel.json'), 'utf8'));
+    const robots = cfg.headers.filter((r) => r.headers.some((h) => h.key.toLowerCase() === 'x-robots-tag'));
+    expect(robots.length).toBe(2);
+    for (const r of robots) { expect(r.source).toBe('/(.*)'); expect(r.has?.length, 'host condition').toBe(1); expect(r.has[0].type).toBe('host'); expect(r.headers.find((h) => h.key === 'X-Robots-Tag').value).toBe('noindex'); }
+    expect(robots.map((r) => r.has[0].value).sort()).toEqual(['gcw-grow-options.vercel.app', 'gcw-grow-preview.vercel.app']);
+    for (const r of cfg.headers.filter((r) => !r.has)) expect(r.headers.map((h) => h.key.toLowerCase())).not.toContain('x-robots-tag');
+  });
 });

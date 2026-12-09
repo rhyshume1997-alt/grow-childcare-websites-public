@@ -30,3 +30,5 @@ No prices, no photographs of children or identifiable people (photograph slots a
 ## Plain and Mix are retired from the live build
 
 The default build contains only Designed (`/` and `/designed/*`). `vercel.json` sends every old `/plain` and `/mix` address (including sub-pages) to its `/designed` equivalent with a permanent redirect. The Plain and Mix source stays in the repo: build with `GROW_ALT_VERSIONS=on` (and run the tests with the same flag) to bring those pages back for the team.
+
+`vercel.json` sends `X-Robots-Tag: noindex` only when the host is `gcw-grow-options.vercel.app` or `gcw-grow-preview.vercel.app`. Any other host (the real domain at launch) gets no such header from `vercel.json`. The root page's own `<meta noindex>` copy is separate (see above).
