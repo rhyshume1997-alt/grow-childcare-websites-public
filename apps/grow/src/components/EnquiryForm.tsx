@@ -10,6 +10,7 @@ type Table = { mode: string; site: string; default: string; routes: Record<strin
 type Nudge = { text: string; href: string | null; linkLabel: string };
 type Props = { table: Table; routeOptions: [string, string][] | null; nudges?: Record<string, Nudge>; action?: string; variant?: 'general' | 'interest'; fixedRoute?: string; live?: boolean; ack?: boolean; liveRoutes?: string[]; linkOutRoutes?: string[]; turnstileKey?: string | null };
 const LIVE_FAILED = 'Something went wrong, and your message was not sent. Please try again in a few minutes.';
+const CHECK_NOT_SET = 'This form is not ready to take messages yet, and nothing was sent. Please try again later.';
 const NOT_READY = 'That kind of message is not ready to take enquiries yet, and nothing was sent. Please choose another topic, or try again later.';
 const CHECK_WAIT = 'Please complete the security check above, then send your message again. Nothing was sent.';
 const CHECK_BLOCKED = 'The security check could not load, so nothing was sent. Please refresh the page and try again, or switch off anything that blocks it.';
@@ -103,7 +104,7 @@ export default function EnquiryForm({ table, routeOptions, nudges = {}, action =
         }
         if (reply?.reason === 'invalid' && reply.errors) { setErrors(reply.errors); setResult(null); track('enquiry_failed', { site: table.site }); return; }
         setResult(null);
-        setFailure(reply?.reason === 'captcha' ? CHECK_FAILED : reply?.reason === 'route_not_set' ? NOT_READY : reply?.reason === 'slow_down' ? 'You have sent a few messages in a short time. Please wait a few minutes and try again.' : LIVE_FAILED);
+        setFailure(reply?.reason === 'captcha' ? CHECK_FAILED : reply?.reason === 'captcha_not_set' ? CHECK_NOT_SET : reply?.reason === 'route_not_set' ? NOT_READY : reply?.reason === 'slow_down' ? 'You have sent a few messages in a short time. Please wait a few minutes and try again.' : LIVE_FAILED);
         track('enquiry_failed', { site: table.site, reason: reply?.reason ? String(reply.reason).slice(0, 40) : 'error' });
         return;
       }

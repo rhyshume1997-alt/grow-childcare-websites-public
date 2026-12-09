@@ -7,7 +7,8 @@
 //   GROW_ENQUIRY_ROUTES_JSON  where each route goes, one line of JSON, every route optional: {"general":"...","recruitment":"...","training":"...","professional":"..."}
 //                             A route with no mailbox set takes no messages (the form says so): nothing is ever sent to a different route by guesswork.
 //   GROW_ENQUIRY_ORIGINS      optional, comma separated extra allowed site addresses (the site's own address is always allowed)
-//   GROW_TURNSTILE_SECRET_KEY optional (a secret). When set, every post must carry a valid Cloudflare Turnstile token (field "cf-turnstile-response"), checked with
+//   GROW_TURNSTILE_SITE_KEY   required once live (the public key; the widget is built with it). If it or the secret is missing the function refuses to send.
+//   GROW_TURNSTILE_SECRET_KEY required once live (a secret). Every post must carry a valid Cloudflare Turnstile token (field "cf-turnstile-response"), checked with
 //                             Cloudflare BEFORE any email is sent. Fails closed: a missing or invalid token, or Cloudflare not answering, is a 403 and nothing is sent.
 //                             When it is not set there is no check, so dev builds and the simulation work with no keys. (The matching public site key,
 //                             GROW_TURNSTILE_SITE_KEY, is read at BUILD by the page, never by this function.) No token, IP address or Cloudflare answer is stored or logged.
@@ -51,7 +52,7 @@ export function readSettings(env = process.env) {
     if (!own(ROUTE_LABELS, k) || !EMAIL.test(String(v))) return { live: false, why: 'bad_routes' };
   }
   const origins = String(env.GROW_ENQUIRY_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return { live: true, key: env.RESEND_API_KEY, from: env.GROW_ENQUIRY_FROM, routes, origins, ack: env.GROW_ENQUIRY_ACK === '1', turnstileSecret: env.GROW_TURNSTILE_SECRET_KEY || null };
+  return { live: true, key: env.RESEND_API_KEY, from: env.GROW_ENQUIRY_FROM, routes, origins, ack: env.GROW_ENQUIRY_ACK === '1', turnstileSecret: env.GROW_TURNSTILE_SECRET_KEY || null, turnstileSite: Boolean(env.GROW_TURNSTILE_SITE_KEY) };
 }
 
 export function validate(input) {
@@ -151,6 +152,8 @@ export async function handle(req, res, { env = process.env, fetchImpl = fetch, n
   if (req.method !== 'POST') { res.setHeader?.('Allow', 'POST'); return reply(res, 405, { ok: false, reason: 'method' }); }
   const settings = readSettings(env);
   if (!settings.live) return reply(res, 503, { ok: false, reason: 'not_live' });
+  // A live form needs BOTH Turnstile keys. If either is missing it refuses to send anything (fails closed) rather than take unchecked messages.
+  if (!settings.turnstileSecret || !settings.turnstileSite) return reply(res, 503, { ok: false, reason: 'captcha_not_set' });
   if (!sameSite(req, settings)) return reply(res, 403, { ok: false, reason: 'origin' });
   if (!/^application\/json\b/i.test(String(req.headers?.['content-type'] ?? ''))) return reply(res, 415, { ok: false, reason: 'type' });
 

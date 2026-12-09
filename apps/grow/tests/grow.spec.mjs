@@ -1352,11 +1352,12 @@ test.describe('Work with us (home): the text under the heading keeps clear of th
 test.describe('live enquiry emails through Resend: built, tested with a fake Resend, OFF by default', () => {
   // Every address and name below is fictional. Nothing here touches the network or sends an email.
   const ROUTES = { general: 'general@example.test', recruitment: 'recruit@example.test', training: 'training@example.test' }; // no "professional" on purpose
-  const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES) };
-  const good = { name: 'Test Person', email: 'sender@example.test', route: 'recruitment', message: 'I would like to hear about roles.' };
+  const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), GROW_TURNSTILE_SITE_KEY: 'dummy-site-key', GROW_TURNSTILE_SECRET_KEY: 'dummy-secret' }; // a live form needs both Turnstile keys (dummy values here)
+  const good = { name: 'Test Person', email: 'sender@example.test', route: 'recruitment', message: 'I would like to hear about roles.', 'cf-turnstile-response': 'dummy-token' };
   function call(body, { env = ENV, method = 'POST', headers = {}, fetchImpl, now = 1_000_000, ip = '1.1.1.1' } = {}) {
     const sent = [];
-    const fake = fetchImpl ?? (async (url, init) => { sent.push({ url, init, body: JSON.parse(init.body) }); return { ok: true, status: 200 }; });
+    const base = fetchImpl ?? (async (url, init) => { sent.push({ url, init, body: JSON.parse(init.body) }); return { ok: true, status: 200 }; });
+    const fake = (url, init) => (String(url).includes('challenges.cloudflare.com') ? Promise.resolve({ ok: true, status: 200, json: async () => ({ success: true }) }) : base(url, init)); // a fake Cloudflare that says yes; this suite is about the email
     const req = { method, headers: { origin: 'https://site.example.test', host: 'site.example.test', 'content-type': 'application/json', 'x-forwarded-for': ip, ...headers }, body };
     const out = { status: 0, json: null };
     const res = { setHeader: () => {}, set statusCode(v) { out.status = v; }, end: (t) => { out.json = JSON.parse(t); } };
@@ -1440,7 +1441,7 @@ test.describe('live enquiry emails through Resend: built, tested with a fake Res
     test.skip(info.project.name !== 'plain-desktop', 'one build is enough');
     const appDir = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..'); const repo = nodePath.resolve(appDir, '../..');
     const out = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'grow-live-'));
-    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...ENV }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0);
+    const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...ENV, GROW_TURNSTILE_SITE_KEY: '' }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0); // this one is about the live form without the widget
     const srv = spawn('node', ['packages/testing/scripts/static-server.mjs', out, '4361'], { cwd: repo, stdio: 'ignore' }); await new Promise((res) => setTimeout(res, 900));
     try {
       const ctx = await browser.newContext({ baseURL: 'http://127.0.0.1:4361' }); const page = await ctx.newPage(); const posts = []; let reply = { status: 200, body: { ok: true, label: 'Recruitment', acknowledged: false } };
@@ -1465,7 +1466,7 @@ test.describe('live enquiry emails through Resend: built, tested with a fake Res
 test.describe('Cloudflare Turnstile on the enquiry function and form (tested with the published test keys and a mocked fetch: no live calls)', () => {
   const SITE = '1x00000000000000000000AA', PASS_SECRET = '1x0000000000000000000000000000000AA', FAIL_SECRET = '2x0000000000000000000000000000000AA';
   const ROUTES = { general: 'general@example.test', recruitment: 'recruit@example.test' };
-  const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), GROW_TURNSTILE_SECRET_KEY: PASS_SECRET };
+  const ENV = { GROW_ENQUIRY_LIVE: '1', RESEND_API_KEY: 'test-key', GROW_ENQUIRY_FROM: 'Grow <enquiries@example.test>', GROW_ENQUIRY_ROUTES_JSON: JSON.stringify(ROUTES), GROW_TURNSTILE_SITE_KEY: SITE, GROW_TURNSTILE_SECRET_KEY: PASS_SECRET };
   const body = { name: 'Test Person', email: 'sender@example.test', route: 'recruitment', message: 'Hello', 'cf-turnstile-response': 'tok-123' };
   function call(input, { env = ENV, siteverify, ip = '1.2.3.4' } = {}) {
     const calls = [];
@@ -1496,9 +1497,9 @@ test.describe('Cloudflare Turnstile on the enquiry function and form (tested wit
       const r = await call(body, { siteverify, ip: `3.0.0.${name.length}` }); expect(r.status, name).toBe(403); expect(r.json.reason).toBe('captcha'); expect(r.mail.length, name).toBe(0);
     }
   });
-  test('with no secret there is no check (dev builds and previews without keys still work); the honeypot, validation and link-outs come before the check and never call Cloudflare', async () => {
-    const env = { ...ENV }; delete env.GROW_TURNSTILE_SECRET_KEY;
-    const none = await call({ ...body, 'cf-turnstile-response': undefined }, { env, ip: '4.0.0.1' }); expect(none.status).toBe(200); expect(none.verify.length).toBe(0); expect(none.mail.length).toBe(1);
+  test('a live form with either Turnstile key missing refuses to send (fails closed, 503 captcha_not_set); the honeypot, validation and link-outs come before the check and never call Cloudflare', async () => {
+    for (const drop of ['GROW_TURNSTILE_SECRET_KEY', 'GROW_TURNSTILE_SITE_KEY']) { const env = { ...ENV }; delete env[drop]; const none = await call(body, { env, ip: '4.0.0.1' }); expect(none.status, drop).toBe(503); expect(none.json).toEqual({ ok: false, reason: 'captcha_not_set' }); expect(none.verify.length).toBe(0); expect(none.mail.length, 'nothing is sent').toBe(0); }
+    const off = { ...ENV, GROW_ENQUIRY_LIVE: '0' }; delete off.GROW_TURNSTILE_SECRET_KEY; expect((await call(body, { env: off, ip: '4.0.0.5' })).json.reason, 'a form that is not live stays simulated and says so').toBe('not_live');
     const bot = await call({ ...body, company_website: 'spam' }, { ip: '4.0.0.2' }); expect(bot.status).toBe(200); expect(bot.verify.length).toBe(0); expect(bot.mail.length).toBe(0);
     const invalid = await call({ ...body, email: 'nope' }, { ip: '4.0.0.3' }); expect(invalid.status).toBe(422); expect(invalid.verify.length, 'a form mistake does not use up the single-use token').toBe(0);
     const link = await call({ ...body, route: 'cass' }, { ip: '4.0.0.4' }); expect(link.json.reason).toBe('link_out'); expect(link.verify.length).toBe(0);
@@ -1515,7 +1516,7 @@ test.describe('Cloudflare Turnstile on the enquiry function and form (tested wit
     expect(fs.readFileSync(nodePath.join(dist, 'plain/contact.html'), 'utf8')).not.toMatch(/data-turnstile|challenges\.cloudflare\.com/);
     const build = (env) => { const out = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'grow-ts-')); const r = spawnSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], { cwd: appDir, env: { ...process.env, ...env }, encoding: 'utf8' }); expect(r.status, r.stderr).toBe(0); return out; };
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(nodePath.join(d, e.name)) : [nodePath.join(d, e.name)]);
-    const noKey = build(ENV); delete process.env.X; expect(fs.readFileSync(nodePath.join(noKey, 'plain/contact.html'), 'utf8'), 'live build without a site key: no widget').not.toContain('data-turnstile');
+    const noKey = build({ ...ENV, GROW_TURNSTILE_SITE_KEY: '' }); delete process.env.X; expect(fs.readFileSync(nodePath.join(noKey, 'plain/contact.html'), 'utf8'), 'live build without a site key: no widget').not.toContain('data-turnstile');
     const simulated = build({ GROW_TURNSTILE_SITE_KEY: SITE, GROW_TURNSTILE_SECRET_KEY: PASS_SECRET }); expect(fs.readFileSync(nodePath.join(simulated, 'plain/contact.html'), 'utf8'), 'a simulation never loads a third party script').not.toContain('data-turnstile');
     const live = build({ ...ENV, GROW_TURNSTILE_SITE_KEY: SITE }); const html = fs.readFileSync(nodePath.join(live, 'plain/contact.html'), 'utf8'); expect(html).toContain('data-turnstile');
     for (const dir of [noKey, simulated, live]) { for (const f of walk(dir).filter((x) => /\.(html|js|css|json|xml|txt)$/.test(x))) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/1x0000000000000000000000000000000AA|2x0000000000000000000000000000000AA|test-key/); fs.rmSync(dir, { recursive: true, force: true }); }
