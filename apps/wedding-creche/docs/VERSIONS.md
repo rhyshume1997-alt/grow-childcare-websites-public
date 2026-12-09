@@ -1,7 +1,7 @@
 # One design (8 December 2026)
 Rhys chose one design to send Lesley: Mix's layout, with Designed's seating board and moment cards (see docs/HOME-COPY.md).
 - The site address opens its home page, and its other pages are under `/mix`. The version switcher's links, the choose-a-version page and the version labels in page titles are gone.
-- Plain and Designed are still built under `/plain` and `/designed`, unlinked, noindex, and out of the sitemap.
+- Plain and Designed are no longer served (the Lead, 9 Dec). `vercel.json` redirects every `/plain` and `/designed` URL permanently to the same page on the one design (`/plain` → `/`, `/designed/enquire` → `/mix/enquire`, anything else → `/`); `test/redirects.test.mjs` checks it. The pages are still built, unlinked, noindex and out of the sitemap, so the browser suites can keep using them locally.
 - `ONE_DESIGN` and `SHOW_VERSION_LINKS` in `src/lib/versions.ts` control this.
 - At launch, move the `/mix` pages to the root and delete the other two.
 

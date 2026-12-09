@@ -6,6 +6,23 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:version(plain|designed)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:version(plain|designed)/:page(enquire|our-childcare|privacy)",
+      "destination": "/mix/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:version(plain|designed)/:rest*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": false
