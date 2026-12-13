@@ -81,7 +81,7 @@ test.describe('Global (items 1 to 5)', () => {
   test('4. the footer: the darker tone, a bigger logo, and the contact details as links', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('.s-footer');
-    expect(await footer.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(73, 59, 53)');
+    expect(await footer.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(62, 49, 43)'); // 60/30/10: the ink board
     expect(await footer.locator('.s-footer-brand .s-brand-script').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThan(30);
     await expect(footer.locator('[data-contact-fallback] a[href^="mailto:"]')).toHaveCount(1);
     await expect(footer.locator('[data-contact-fallback] a[href^="tel:"]')).toHaveCount(1);
@@ -177,7 +177,7 @@ test.describe('Home (items 6 to 16)', () => {
     await expect(sec.getByRole('link')).toHaveCount(1);
     await expect(sec).toContainText("Either way, we'd absolutely love to hear about what you've got planned!"); // Rhys's words, as he typed them
     for (const cut of ['You might already have most', 'find out whether we', 'We look forward to hearing']) await expect(sec).not.toContainText(cut);
-    expect(await sec.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(73, 59, 53)');
+    expect(await sec.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(53, 75, 67)'); // 60/30/10: the deep sage banner
   });
 
   test('16. Book your date: Rhys’s words, a bigger calendar and one line saying a date isn’t reserved until we confirm', async ({ page }, info) => {
@@ -250,7 +250,7 @@ test.describe('Make an enquiry (items 23 and 24)', () => {
     expect(await option.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe('solid');
     expect((await option.boundingBox()).height).toBeGreaterThanOrEqual(48);
     await option.click();
-    expect(await option.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(243, 235, 224)');
+    expect(await option.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(233, 238, 232)'); // 60/30/10: a chosen card takes the pale sage band
     await expect(form.locator('#' + (await form.locator('input[name="date"]').getAttribute('aria-describedby')).split(' ')[0])).toHaveText(/Day, month and year, for example 12\/06\/2027/);
     expect((await form.getByRole('button', { name: /send your enquiry/i }).boundingBox()).height).toBeGreaterThanOrEqual(56);
   });

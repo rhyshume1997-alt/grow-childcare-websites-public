@@ -11,13 +11,14 @@ export type DateCardText = {
 
 const W = 1200;
 const H = 1600;
-const INK = '#493b35';
-const SOFT = '#6e5d55';
-const ROSE = '#c99f8a';
-const ROSE_INK = '#8a5745';
-const SAGE = '#929984';
+// The 60/30/10 palette (Neon, 13 Dec): ink, terracotta for the readable accent, gold and sage for decoration only.
+const INK = '#3e312b';
+const SOFT = '#63534b';
+const ROSE = '#ecd2c4';
+const ROSE_INK = '#8f513d';
+const SAGE = '#7e9285';
 const PAPER = '#fffcf8';
-const CHAMPAGNE = '#d8c4a5';
+const CHAMPAGNE = '#c8a96e';
 
 // The botanical sprig used on the table plan, as a path (viewBox 0 0 120 60).
 function sprig(ctx: CanvasRenderingContext2D, x: number, y: number, scale: number, colour: string, flip = false) {
@@ -119,7 +120,7 @@ export async function drawDateCard(t: DateCardText): Promise<HTMLCanvasElement> 
     for (const line of wrap(ctx, para, 860)) { centred(ctx, line, y); y += 46; }
   }
 
-  ctx.fillStyle = ROSE_INK; // the readable rose (6:1 on the paper), not the decorative one
+  ctx.fillStyle = ROSE_INK; // the readable terracotta (6:1 on the paper), not the decorative one
   ctx.font = '64px "Petit Formal Script", serif';
   centred(ctx, 'Wedding Crèche Scotland', H - 170);
   // prototype only: the picture can travel without the page, so it says so itself

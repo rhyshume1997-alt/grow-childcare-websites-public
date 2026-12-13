@@ -117,7 +117,7 @@ test.describe('Book your date (the one design)', () => {
     expect(await open.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe('solid');
     await open.click();
     await expect(open).toHaveClass(/is-chosen/);
-    expect(await open.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(73, 59, 53)');
+    expect(await open.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(53, 75, 67)'); // 60/30/10: the chosen day is deep sage
     await expect(section.locator('.cal-key li')).toHaveText(['14Available', '14Unconfirmed', '14Booked']);
     await expect(section.locator('.cal-note')).toHaveText('Demonstration dates only: not real availability or bookings.');
     // the form's own date field still has no availability calendar on the one design

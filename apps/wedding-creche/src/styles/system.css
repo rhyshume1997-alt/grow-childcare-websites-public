@@ -23,13 +23,15 @@
   --ui-flag-ink: #4a3500;
   --ui-ui-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
+/* The 60/30/10 palette (Neon, approved by Rhys 13 Dec): deep sage for actions, terracotta for links, ink for text.
+   Plain keeps its own navy. Contrast for every pair is in tests/palette.spec.mjs. */
 html[data-theme="designed"] {
-  --ui-accent: #493b35; --ui-accent-ink: #f9f4ec; --ui-accent-hover: #382d28; --ui-tint: #f3ebe0;
-  --ui-line: #cdb5a6; --ui-surface: #fffcf8; --ui-text: #493b35; --ui-link: #493b35; --ui-link-line: #c99f8a; --ui-font: "EB Garamond", Garamond, Georgia, serif;
+  --ui-accent: #354b43; --ui-accent-ink: #faf5ed; --ui-accent-hover: #293b34; --ui-tint: #e9eee8;
+  --ui-line: #cbb6a2; --ui-surface: #fffcf8; --ui-text: #3e312b; --ui-link: #8f513d; --ui-link-line: #c8a96e; --ui-font: "EB Garamond", Garamond, Georgia, serif;
 }
 html[data-theme="mix"] {
-  --ui-accent: #493b35; --ui-accent-ink: #f9f4ec; --ui-accent-hover: #382d28; --ui-tint: #f3ebe0;
-  --ui-line: #d9c6b8; --ui-surface: #fffcf8; --ui-text: #493b35; --ui-link: #8a5745; --ui-link-line: currentColor; --ui-font: "EB Garamond", Garamond, Georgia, serif;
+  --ui-accent: #354b43; --ui-accent-ink: #faf5ed; --ui-accent-hover: #293b34; --ui-tint: #e9eee8;
+  --ui-line: #d6c3b3; --ui-surface: #fffcf8; --ui-text: #3e312b; --ui-link: #8f513d; --ui-link-line: currentColor; --ui-font: "EB Garamond", Garamond, Georgia, serif;
 }
 html[data-theme="plain"] {
   --ui-accent: #12355b; --ui-accent-ink: #fff; --ui-accent-hover: #0c2640; --ui-tint: #eef2f6;
@@ -128,7 +130,7 @@ a.text-link::after { content: "→" / ""; font-weight: 400; text-decoration: non
    users. The resting shadow is a 2px ledge, not decoration, so Plain gets the same feel with nothing added.
    Haptics (a 10ms vibration where the browser supports it) come from src/components/PressFeedback.astro. */
 :root { --ui-press-ms: 100ms; --ui-ledge: rgb(0 0 0 / 0.22); --ui-focus-ring: #1a73c7; }
-html[data-theme="designed"], html[data-theme="mix"] { --ui-accent-press: #2b221e; --ui-quiet-press: #eadfd3; }
+html[data-theme="designed"], html[data-theme="mix"] { --ui-accent-press: #293b34; --ui-quiet-press: #e9eee8; --ui-focus-ring: #354b43; }
 html[data-theme="plain"] { --ui-accent-press: #081b2e; --ui-quiet-press: #dfe6ee; }
 :is(.btn, .s-btn, .cal-nav) {
   box-shadow: 0 2px 0 var(--ui-ledge);

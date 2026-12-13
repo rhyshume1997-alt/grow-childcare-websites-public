@@ -88,7 +88,7 @@ html[data-theme="mix"] .s-footer {
   background: var(--s-accent); color: var(--s-accent-ink); font-size: 1.15rem;
   --ui-focus-ring: var(--s-accent-ink);
 }
-html[data-theme="mix"] .s-footer :is(a, a:visited) { color: var(--s-accent-ink); text-decoration-color: rgb(249 244 236 / 0.55); }
+html[data-theme="mix"] .s-footer :is(a, a:visited) { color: var(--s-accent-ink); text-decoration-color: rgb(250 245 237 / 0.55); }
 @media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .s-footer a:hover { text-decoration-color: currentColor; } }
 html[data-theme="mix"] .s-footer :focus-visible { outline-color: var(--s-accent-ink); }
 html[data-theme="mix"] .s-footer-grid { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
@@ -103,13 +103,13 @@ html[data-theme="mix"] .s-footer-contact li { margin: 0 0 0.25rem; }
 html[data-theme="mix"] .s-footer-contact .fact { overflow-wrap: anywhere; }
 html[data-theme="mix"] .s-footer p { max-width: 36rem; }
 html[data-theme="mix"] .s-footer-small:not(:has(span)) { display: none; }
-html[data-theme="mix"] .s-footer-small { border-top-color: rgb(249 244 236 / 0.3); color: var(--s-accent-ink); }
+html[data-theme="mix"] .s-footer-small { border-top-color: rgb(250 245 237 / 0.3); color: var(--s-accent-ink); }
 html[data-theme="mix"] .s-footer .contact-fallback { font-size: 1.05rem; opacity: 0.92; }
 
 /* ---------- 6. Forms ---------- */
 html[data-theme="mix"] .rsvp-form .input {
-  min-height: 3rem; padding: 0.6rem 0.85rem; border: 1px solid var(--s-rule-strong); border-radius: var(--ui-radius);
-  background: #fffdfa; color: var(--s-ink); font: 400 1.2rem/1.4 var(--s-body);
+  min-height: 3rem; padding: 0.6rem 0.85rem; border: 1px solid var(--s-field); border-radius: var(--ui-radius); /* 3:1 or more, so the field edge reads */
+  background: var(--s-panel); color: var(--s-ink); font: 400 1.2rem/1.4 var(--s-body);
 }
 html[data-theme="mix"] .rsvp-form textarea.input { min-height: 8rem; }
 @media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .rsvp-form .input:hover:not(:disabled) { border-color: var(--s-ink); } }

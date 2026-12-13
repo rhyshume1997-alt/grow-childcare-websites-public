@@ -1,23 +1,30 @@
 /* Design Experiment Rev 1: "Little guests, big memories" (docs/EXPERIMENT-REV1.md).
    The one design recomposed as a wedding stationery suite on a table: the invitation, the enclosure card and the envelope at the top,
    a letter, a ruled register, an order of service booklet, a breakfast menu, a price list, a place card, and the reply card at the end.
-   Palette: the site's ivory, champagne and cocoa, with the blush the date card already uses. One readable serif (EB Garamond);
+   Palette (13 Dec): Neon's 60/30/10. 60% ivory paper and ink; 30% quiet, warm and sage trust bands; 10% deep sage actions,
+   terracotta links and numerals, and gold for hairlines and the seal (never text). One readable serif (EB Garamond);
    the script only in the brand lockups. Textures are fine paper grain and a linen weave, drawn as SVG (no images, no gradients).
    Craft (the Lead's notes): press = scale(0.97) at 160ms; hover only for fine pointers; nothing else moves; 80px section rhythm on
    desktop and 48px on phones; equal heights in a row. Loaded last, after one.css, and scoped to the one design. */
 
 html[data-theme="mix"] {
-  --xp-ivory: #f9f4ec;
-  --xp-paper: #fffcf7;
-  --xp-champagne: #efe4d3;
-  --xp-champagne-deep: #d8c4a5;
-  --xp-blush: #f1e1d8;
-  --xp-blush-deep: #c99f8a;
-  --xp-cocoa: #493b35;
-  --xp-cocoa-soft: #6e5d55;
+  --xp-ivory: #faf5ed;        /* 60: the page */
+  --xp-paper: #fffcf8;        /* 60: cards and forms */
+  --xp-champagne: #f2e8dc;    /* 30: quiet bands */
+  --xp-ledge: #efe3d5;        /* 30: the hero ledge */
+  --xp-blush: #f5e6dc;        /* 30: warm bands (envelope, promises, what happens next) */
+  --xp-blush-deco: #ecd2c4;   /* warm decoration: the envelope flap */
+  --xp-trust: #e9eee8;        /* 30: trust bands (the people, credentials) */
+  --xp-trust-deco: #7e9285;   /* trust decoration: rules only */
+  --xp-gold: #c8a96e;         /* 10: hairlines, stationery borders, the seal; never text */
+  --xp-sage: #354b43;         /* 10: actions and the dark banner */
+  --xp-sage-hover: #293b34;
+  --xp-terracotta: #8f513d;   /* 10: links, numerals and eyebrows */
+  --xp-cocoa: #3e312b;        /* ink (the name stays so the rules below read as before) */
+  --xp-cocoa-soft: #63534b;   /* soft ink */
   --xp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .23 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --xp-linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h6M0 3h6' stroke='%23493b35' stroke-opacity='.035' stroke-width='1'/%3E%3Cpath d='M0 0v6M3 0v6' stroke='%23493b35' stroke-opacity='.025' stroke-width='1'/%3E%3C/svg%3E");
-  --xp-lift: 0 1px 2px rgb(73 59 53 / 0.12), 0 18px 30px -22px rgb(73 59 53 / 0.45);
+  --xp-linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h6M0 3h6' stroke='%233e312b' stroke-opacity='.035' stroke-width='1'/%3E%3Cpath d='M0 0v6M3 0v6' stroke='%233e312b' stroke-opacity='.025' stroke-width='1'/%3E%3C/svg%3E");
+  --xp-lift: 0 1px 2px rgb(62 49 43 / 0.12), 0 18px 30px -22px rgb(62 49 43 / 0.45);
   --xp-section: 5rem;
   --s-bg: var(--xp-ivory);
 }
@@ -26,6 +33,7 @@ html[data-theme="mix"] {
 /* Paper and linen surfaces */
 html[data-theme="mix"] body { background: var(--xp-ivory) var(--xp-grain); }
 html[data-theme="mix"] :is(.xp-linen, .xp-suite, .xp-reply) { background: var(--xp-champagne) var(--xp-linen); }
+html[data-theme="mix"] .xp-suite { background-color: var(--xp-ledge); }
 
 /* Section rhythm */
 html[data-theme="mix"] main > .s-section { padding-block: var(--xp-section); }
@@ -39,7 +47,7 @@ html[data-theme="mix"] .s-nav a:not(.s-btn) { text-decoration-thickness: 1px; te
 html[data-theme="mix"] .s-h2 { font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem); line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; }
 html[data-theme="mix"] .one-head { margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
 
-/* Buttons: cocoa, square-shouldered like a printed label, pressed like paper */
+/* Buttons: deep sage, square-shouldered like a printed label, pressed like paper */
 html[data-theme="mix"] .s-btn { border-radius: 2px; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
 @media (prefers-reduced-motion: reduce) { html[data-theme="mix"] .s-btn { transition: none; } }
 
@@ -60,19 +68,19 @@ html[data-theme="mix"] .s-btn { border-radius: 2px; transition: transform 160ms 
   }
   .xp-envelope-flap {
     position: absolute; inset: 0 0 auto; height: 52%;
-    background: #ead3c7; clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: var(--xp-blush-deco); clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 }
 /* The invitation: cream card, one fine champagne rule, everything centred (no frame inside a frame) */
 .xp-invitation {
   position: relative; z-index: 1; display: grid; justify-items: center; text-align: center;
   padding: clamp(1.75rem, 1rem + 1.5vw, 2.75rem) clamp(1.25rem, 0.6rem + 3vw, 4rem);
-  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift);
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); box-shadow: var(--xp-lift);
 }
 @media (min-width: 64rem) { .xp-invitation { margin: 0.75rem 0 0 8%; } }
-html[data-theme="mix"] .xp-invitation-thistle { width: 2.75rem; height: auto; margin: 0 0 0.6rem; color: var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-invitation-thistle { width: 2.75rem; height: auto; margin: 0 0 0.6rem; color: var(--xp-gold); }
 html[data-theme="mix"] .xp-invitation h1 { margin: 0; max-width: 15ch; font: 600 clamp(2.6rem, 1.6rem + 3vw, 4.4rem)/1.02 var(--s-head); letter-spacing: -0.015em; color: var(--xp-cocoa); text-wrap: balance; }
-.xp-rule { display: block; width: 5rem; height: 1px; margin: clamp(0.9rem, 0.7rem + 0.6vw, 1.25rem) auto; background: var(--xp-blush-deep); }
+.xp-rule { display: block; width: 5rem; height: 1px; margin: clamp(0.9rem, 0.7rem + 0.6vw, 1.25rem) auto; background: var(--xp-gold); }
 html[data-theme="mix"] .xp-invitation .s-lede { margin: 0 auto; max-width: 40ch; font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem); font-weight: 600; color: var(--xp-cocoa-soft); }
 html[data-theme="mix"] .xp-invitation .s-actions { justify-content: center; margin: clamp(1.25rem, 1rem + 0.8vw, 1.75rem) 0 0; }
 /* The enclosure card: smaller, tucked against the invitation's edge on wide screens */
@@ -83,7 +91,7 @@ html[data-theme="mix"] .xp-enclosure {
 }
 @media (min-width: 64rem) { html[data-theme="mix"] .xp-enclosure { margin: 9rem 0 0 -2.5rem; transform: rotate(1.5deg); } }
 .xp-enclosure .invite-title { margin: 0 auto; max-width: 20rem; font: var(--s-card-title); color: var(--xp-cocoa); text-wrap: balance; }
-.xp-enclosure .invite-rule { display: block; width: 3rem; height: 1px; margin: 0.9rem auto; background: var(--xp-blush-deep); }
+.xp-enclosure .invite-rule { display: block; width: 3rem; height: 1px; margin: 0.9rem auto; background: var(--xp-gold); }
 .xp-enclosure .invite-top { margin: 0 auto 1.1rem; color: var(--s-muted); }
 .xp-enclosure .invite-item { padding-top: 0.9rem; border-top: 1px solid var(--s-rule); }
 .xp-enclosure .invite-item + .invite-item { margin-top: 0.9rem; }
@@ -93,7 +101,7 @@ html[data-theme="mix"] .xp-enclosure {
 /* ---------- 2. The welcome letter ---------- */
 .xp-letter {
   max-width: 62rem; margin: 0 auto; padding: clamp(1.75rem, 1rem + 3vw, 3.5rem) clamp(1.25rem, 0.6rem + 3vw, 4rem);
-  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); border-top: 3px solid var(--xp-blush-deep); box-shadow: var(--xp-lift);
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); border-top: 3px solid var(--xp-gold); box-shadow: var(--xp-lift);
 }
 .xp-letter .one-welcome-text { font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem); line-height: 1.65; }
 .xp-letter .one-welcome-text p { max-width: none; break-inside: avoid; }
@@ -112,7 +120,7 @@ html[data-theme="mix"] .xp-register > p {
 }
 html[data-theme="mix"] .xp-register > p::before {
   content: counter(reg, lower-roman) "." / ""; position: static; inset: auto; width: auto; height: auto; transform: none; background: none; border: 0;
-  font: 600 1.1rem/1 var(--s-head); color: var(--xp-blush-deep); letter-spacing: 0.04em; mask: none; -webkit-mask: none;
+  font: 600 1.1rem/1 var(--s-head); color: var(--xp-terracotta); letter-spacing: 0.04em; mask: none; -webkit-mask: none;
 }
 
 /* ---------- 4. The statement ---------- */
@@ -129,7 +137,7 @@ html[data-theme="mix"] .xp-timeline { counter-reset: step; list-style: none; dis
 html[data-theme="mix"] .xp-timeline > li { counter-increment: step; position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1.25rem; align-content: start; margin: 0; padding: 0 0 1.75rem; max-width: none; background: none; border: 0; box-shadow: none; }
 html[data-theme="mix"] .xp-timeline > li::before {
   content: counter(step); position: static; grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; width: 3rem; height: 3rem;
-  border-radius: 50%; background: var(--xp-paper); border: 1px solid var(--xp-blush-deep); font: 600 1.4rem/1 var(--s-head); color: var(--xp-cocoa);
+  border-radius: 50%; background: var(--xp-paper); border: 1px solid var(--xp-gold); font: 600 1.4rem/1 var(--s-head); color: var(--xp-cocoa);
 }
 html[data-theme="mix"] .xp-timeline > li > * { grid-column: 2; }
 html[data-theme="mix"] .xp-timeline > li::after { content: ""; position: absolute; left: 1.5rem; top: 3.2rem; bottom: 0.2rem; width: 1px; background: var(--s-rule-strong); }
@@ -151,19 +159,19 @@ html[data-theme="mix"] .xp-booklet {
 }
 @media (min-width: 52rem) {
   html[data-theme="mix"] .xp-booklet { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .xp-booklet-cover { border-right: 1px solid var(--s-rule); box-shadow: inset -14px 0 18px -16px rgb(73 59 53 / 0.35); }
+  .xp-booklet-cover { border-right: 1px solid var(--s-rule); box-shadow: inset -14px 0 18px -16px rgb(62 49 43 / 0.35); }
 }
 .xp-booklet-cover { display: grid; align-content: center; justify-items: center; gap: 0.5rem; padding: clamp(2rem, 1.2rem + 3vw, 4rem) 1.5rem; text-align: center; background: var(--xp-blush) var(--xp-grain); }
 .xp-booklet-brand { margin: 0; color: var(--xp-cocoa-soft); }
 .xp-booklet-brand .s-brand-script { font-size: 1.45rem; }
 html[data-theme="mix"] .xp-booklet .oos-title { margin: 0; font: 600 clamp(2rem, 1.6rem + 1.6vw, 2.9rem)/1.1 var(--s-head); color: var(--xp-cocoa); text-wrap: balance; }
-.xp-booklet .oos-rule { display: block; width: 4rem; height: 1px; margin: 0.4rem auto; background: var(--xp-blush-deep); }
-.xp-booklet-thistle { width: 3rem; height: auto; color: var(--xp-blush-deep); }
+.xp-booklet .oos-rule { display: block; width: 4rem; height: 1px; margin: 0.4rem auto; background: var(--xp-gold); }
+.xp-booklet-thistle { width: 3rem; height: auto; color: var(--xp-gold); }
 html[data-theme="mix"] .xp-booklet .oos-list { list-style: none; margin: 0; padding: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1.25rem, 0.8rem + 2vw, 3rem); }
 html[data-theme="mix"] .xp-booklet .oos-list::before { display: none; }
 html[data-theme="mix"] .xp-booklet .oos-item { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; align-items: start; padding: 1.1rem 0; border-bottom: 1px solid var(--s-rule); }
 html[data-theme="mix"] .xp-booklet .oos-item:last-child { border-bottom: 0; }
-html[data-theme="mix"] .xp-booklet .oos-icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0; background: none; border: 1px solid var(--xp-champagne-deep); border-radius: 50%; color: var(--s-link); }
+html[data-theme="mix"] .xp-booklet .oos-icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0; background: none; border: 1px solid var(--xp-gold); border-radius: 50%; color: var(--s-link); }
 .xp-booklet .oos-icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .xp-booklet .oos-icon svg path { vector-effect: non-scaling-stroke; }
 html[data-theme="mix"] .xp-booklet .oos-item-title { grid-column: 2; margin: 0.15rem 0 0.25rem; padding: 0; width: auto; max-width: none; background: none; text-align: left; font: 600 var(--s-h3)/1.3 var(--s-head); color: var(--xp-cocoa); }
@@ -181,16 +189,16 @@ html[data-theme="mix"] .xp-booklet .oos-item p { grid-column: 2; margin: 0; padd
 }
 .xp-menu {
   display: grid; justify-items: center; padding: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
-  text-align: center; background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift);
+  text-align: center; background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); box-shadow: var(--xp-lift);
 }
-.xp-menu-thistle { display: block; width: 2.75rem; margin-bottom: 0.5rem; color: var(--xp-blush-deep); }
+.xp-menu-thistle { display: block; width: 2.75rem; margin-bottom: 0.5rem; color: var(--xp-gold); }
 .xp-menu-thistle svg { width: 100%; height: auto; }
 html[data-theme="mix"] .xp-menu .one-activities { display: block; list-style: none; margin: 0; padding: 0; }
 html[data-theme="mix"] .xp-menu .one-activities > li {
   display: block; min-height: 0; margin: 0; padding: 0.85rem 0; background: none; border: 0; box-shadow: none; text-align: center;
   font: 600 clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem)/1.35 var(--s-head); color: var(--xp-cocoa);
 }
-html[data-theme="mix"] .xp-menu .one-activities > li + li::before { content: ""; display: block; width: 0.35rem; height: 0.35rem; margin: 0 auto 0.85rem; background: var(--xp-blush-deep); transform: rotate(45deg); }
+html[data-theme="mix"] .xp-menu .one-activities > li + li::before { content: ""; display: block; width: 0.35rem; height: 0.35rem; margin: 0 auto 0.85rem; background: var(--xp-gold); transform: rotate(45deg); }
 .one-after p:last-child { margin-bottom: 0; }
 
 /* ---------- 9. The packages: a price list (without prices) ---------- */
@@ -233,26 +241,27 @@ html[data-theme="mix"] .xp-faqs .s-faq { border-top: 1px solid var(--s-rule-stro
 html[data-theme="mix"] .xp-faqs .s-faq h3 { font: 600 clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem)/1.3 var(--s-head); color: var(--xp-cocoa); }
 
 /* ---------- 13. The back of the envelope, sealed ---------- */
-html[data-theme="mix"] .xp-envelope-back { position: relative; background: var(--xp-cocoa); color: var(--xp-ivory); overflow: hidden; }
+html[data-theme="mix"] .xp-envelope-back { position: relative; background: var(--xp-sage); color: var(--xp-ivory); overflow: hidden; --ui-focus-ring: var(--xp-ivory); }
 html[data-theme="mix"] .xp-envelope-back::before {
   content: ""; position: absolute; inset: 0 0 auto; height: clamp(2.5rem, 1rem + 4vw, 4.5rem);
-  background: #3e322d; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--xp-sage-hover); clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 html[data-theme="mix"] .xp-envelope-back .s-wrap { position: relative; }
 .xp-seal {
   display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.5rem; border-radius: 50%;
-  background: var(--xp-blush-deep); color: var(--xp-cocoa); font: 600 2.2rem/1 var(--s-head);
+  background: var(--xp-gold); color: var(--xp-cocoa); font: 600 2.2rem/1 var(--s-head); /* ink on gold 5.57:1 */
 }
 html[data-theme="mix"] .xp-envelope-back h2 { color: var(--xp-ivory); font-size: clamp(2.2rem, 1.7rem + 2vw, 3.4rem); }
 html[data-theme="mix"] .xp-envelope-back p { font-size: 1.35rem; color: var(--xp-ivory); }
-html[data-theme="mix"] .xp-envelope-back .s-btn { background: var(--xp-ivory); color: var(--xp-cocoa); border-color: var(--xp-ivory); }
-@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .xp-envelope-back .s-btn:hover { background: var(--xp-blush); border-color: var(--xp-blush); color: var(--xp-cocoa); } }
+html[data-theme="mix"] .xp-envelope-back .s-btn { background: var(--xp-ivory); color: var(--xp-sage); border-color: var(--xp-ivory); }
+html[data-theme="mix"] .xp-envelope-back .s-btn:not(:disabled):active { background: var(--xp-trust); border-color: var(--xp-trust); color: var(--xp-sage); }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .xp-envelope-back .s-btn:hover { background: var(--xp-trust); border-color: var(--xp-trust); color: var(--xp-sage); } }
 
 /* ---------- 14. The reply: calendar card and form card ---------- */
 .book .s-wrap { text-align: center; }
 .book-lede { max-width: 38rem; margin: 0 auto; font-weight: 600; }
 .book .book-date { max-width: 38rem; margin: 1.75rem auto 0; text-align: left; }
-.book .cal { max-width: none; padding: clamp(1rem, 0.6rem + 1.6vw, 1.75rem); background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift); }
+.book .cal { max-width: none; padding: clamp(1rem, 0.6rem + 1.6vw, 1.75rem); background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); box-shadow: var(--xp-lift); }
 .book .cal-day { font-size: 1.2rem; min-height: 3.1rem; }
 .book .cal-grid th { font-size: 1.05rem; padding-bottom: 0.4rem; }
 /* Phones (the Lead, 9 Dec): the calendar keeps inside the screen at 320px, and each day keeps the biggest tap target that fits */
@@ -262,11 +271,11 @@ html[data-theme="mix"] .xp-envelope-back .s-btn { background: var(--xp-ivory); c
 html[data-theme="mix"] main > .xp-reply-form { background: var(--xp-champagne) var(--xp-linen); }
 html[data-theme="mix"] .xp-reply-card {
   max-width: 60rem; margin: 0 auto; padding: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
-  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift);
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); box-shadow: var(--xp-lift);
 }
 
-/* ---------- Footer: the back cover, cocoa board (its text is ivory, so it stays dark) ---------- */
-html[data-theme="mix"] .s-footer { background: var(--xp-cocoa) var(--xp-grain); box-shadow: inset 0 4px 0 -1px var(--xp-cocoa), inset 0 5px 0 -1px rgb(201 159 138 / 0.6); }
+/* ---------- Footer: the back cover, an ink board (its text is ivory, so it stays dark) ---------- */
+html[data-theme="mix"] .s-footer { background: var(--xp-cocoa) var(--xp-grain); box-shadow: inset 0 4px 0 -1px var(--xp-cocoa), inset 0 5px 0 -1px rgb(200 169 110 / 0.7); }
 
 /* ---------- Inner pages: a printed title page ---------- */
 html[data-theme="mix"] .s-page-head { border-bottom: 1px solid var(--s-rule-strong); box-shadow: 0 3px 0 -2px var(--xp-ivory), 0 4px 0 -2px var(--s-rule); }
@@ -276,12 +285,12 @@ html[data-theme="mix"] .s-page-head .s-lede { font-size: clamp(1.3rem, 1.2rem + 
 html[data-theme="mix"] .one-jump ul { gap: 0.35rem 0; }
 html[data-theme="mix"] .one-jump li a { padding: 0.55rem 0; min-height: 2.75rem; display: inline-flex; align-items: center; border: 0; border-radius: 0; background: none; text-decoration: underline; text-decoration-color: var(--s-rule-strong); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 html[data-theme="mix"] .one-jump ul { column-gap: 1.25rem; }
-@media (min-width: 48rem) { html[data-theme="mix"] .one-jump ul { column-gap: 0; } html[data-theme="mix"] .one-jump li + li::before { content: "·" / ""; padding: 0 0.85rem; color: var(--xp-blush-deep); } }
+@media (min-width: 48rem) { html[data-theme="mix"] .one-jump ul { column-gap: 0; } html[data-theme="mix"] .one-jump li + li::before { content: "·" / ""; padding: 0 0.85rem; color: var(--xp-gold); } }
 @media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .one-jump li a:hover { background: none; text-decoration-color: currentColor; } }
 
 /* Our childcare: the service menu as a printed card on linen */
 html[data-theme="mix"] #little-guest-experience { background: var(--xp-champagne) var(--xp-linen); }
-html[data-theme="mix"] .one-menu.s-menu-card { border: 0; background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift); }
+html[data-theme="mix"] .one-menu.s-menu-card { border: 0; background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); box-shadow: var(--xp-lift); }
 html[data-theme="mix"] .one-menu-start { background: var(--xp-blush) var(--xp-grain); border: 0; }
 /* The two services side by side, as a pair of printed cards with equal heights */
 html[data-theme="mix"] .one-compare-col { border: 0; background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--s-rule-strong); box-shadow: var(--xp-lift); }
@@ -293,7 +302,7 @@ html[data-theme="mix"] .one-costs dt { margin: 0; font: 600 clamp(1.45rem, 1.3re
 html[data-theme="mix"] .one-costs dd { max-width: 52ch; }
 
 /* Make an enquiry: the reply card, with the next steps on a blush slip beside it */
-html[data-theme="mix"] .one-enquire > .s-form { padding: clamp(1.25rem, 0.6rem + 3vw, 3rem); background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift); }
+html[data-theme="mix"] .one-enquire > .s-form { padding: clamp(1.25rem, 0.6rem + 3vw, 3rem); background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); box-shadow: var(--xp-lift); }
 html[data-theme="mix"] .one-next { background: var(--xp-blush) var(--xp-grain); border: 0; box-shadow: var(--xp-lift); }
 
 /* ======================================================================================================================
@@ -303,8 +312,8 @@ html[data-theme="mix"] .one-next { background: var(--xp-blush) var(--xp-grain); 
 
 /* The Proposed badge: one quiet blush tag, never a flag colour, so it marks without shouting */
 html[data-theme="mix"] .xp-proposed {
-  display: inline-block; vertical-align: 0.1em; margin-left: 0.25rem; padding: 0.1rem 0.6rem; border: 1px solid var(--xp-blush-deep); border-radius: 999px;
-  background: var(--xp-blush); color: #7a4c3c; font: 600 0.9rem/1.4 var(--s-body); white-space: nowrap;
+  display: inline-block; vertical-align: 0.1em; margin-left: 0.25rem; padding: 0.1rem 0.6rem; border: 1px solid var(--xp-gold); border-radius: 999px;
+  background: var(--xp-blush); color: var(--xp-terracotta); font: 600 0.9rem/1.4 var(--s-body); white-space: nowrap;
 }
 html[data-theme="mix"] .xp-proposed-note { display: inline-block; margin-left: 0.5rem; color: var(--s-muted); font-size: 1.05rem; }
 
@@ -335,11 +344,11 @@ html[data-theme="mix"] .xp-path-evening { margin: 1.75rem 0 0; text-align: cente
 /* The five promises: one printed card, numbered, in a row on wide screens and one under another below that */
 html[data-theme="mix"] .xp-promise-card {
   counter-reset: promise; display: grid; margin: 0; padding: 0 clamp(1.25rem, 0.8rem + 2vw, 2.5rem); list-style: none;
-  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-gold); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
 }
 html[data-theme="mix"] .xp-promise { counter-increment: promise; margin: 0; max-width: none; padding: 1.4rem 0; border-top: 1px solid var(--s-rule); }
 html[data-theme="mix"] .xp-promise:first-child { border-top: 0; }
-html[data-theme="mix"] .xp-promise::before { content: counter(promise); display: block; margin-bottom: 0.35rem; font: 600 1.6rem/1 var(--s-head); color: var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-promise::before { content: counter(promise); display: block; margin-bottom: 0.35rem; font: 600 1.6rem/1 var(--s-head); color: var(--xp-terracotta); }
 html[data-theme="mix"] .xp-promise-name { margin: 0 0 0.35rem; font: 600 clamp(1.35rem, 1.25rem + 0.4vw, 1.55rem)/1.25 var(--s-head); color: var(--xp-cocoa); }
 html[data-theme="mix"] .xp-promise p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
 html[data-theme="mix"] .xp-promise-lead .xp-promise-name { color: var(--s-link); }
@@ -357,7 +366,7 @@ html[data-theme="mix"] .xp-tier {
   display: flex; flex-direction: column; margin: 0; max-width: none; padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
   background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--s-rule-strong); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
 }
-html[data-theme="mix"] .xp-tier-feature { border-top: 4px solid var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-tier-feature { border-top: 4px solid var(--xp-gold); }
 html[data-theme="mix"] .xp-tier > * { margin: 0; }
 html[data-theme="mix"] .xp-tier-tag { font: 600 1.05rem/1.3 var(--s-head); color: var(--s-link); margin-bottom: 0.35rem; }
 html[data-theme="mix"] .xp-tier-name { font: 600 clamp(1.6rem, 1.4rem + 0.8vw, 2rem)/1.2 var(--s-head); color: var(--xp-cocoa); }
@@ -368,7 +377,7 @@ html[data-theme="mix"] .xp-tier-price { margin-top: 0.9rem; font: 600 1.15rem/1.
 html[data-theme="mix"] .xp-tier-includes-title { margin-top: 1.1rem; font-weight: 600; }
 html[data-theme="mix"] .xp-tier-includes { margin-top: 0.4rem; padding-left: 1.2rem; }
 html[data-theme="mix"] .xp-tier-includes li { margin: 0.25rem 0; max-width: none; }
-html[data-theme="mix"] .xp-tier-includes li::marker { color: var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-tier-includes li::marker { color: var(--xp-terracotta); }
 html[data-theme="mix"] .xp-tier-cta { margin-top: auto; padding-top: 1.5rem; }
 
 /* Service pages: the proposed note under the lede, and the share-with-guests slip */
@@ -380,3 +389,14 @@ html[data-theme="mix"] .xp-share {
 }
 html[data-theme="mix"] .xp-share p { margin-inline: auto; max-width: 36rem; font-size: 1.2rem; }
 html[data-theme="mix"] .xp-share p:last-child { margin-bottom: 0; }
+
+/* ======================================================================================================================
+   The 60/30/10 bands (Neon, 13 Dec): colours only.
+   ====================================================================================================================== */
+/* Trust: the people and their credentials on pale sage, the register ruled in the sage decoration */
+html[data-theme="mix"] .xp-people { background: var(--xp-trust); }
+html[data-theme="mix"] .xp-people .xp-register { border-top-color: var(--xp-trust-deco); }
+html[data-theme="mix"] .xp-people .xp-register > p { border-bottom-color: var(--xp-trust-deco); }
+/* Warm: the five promises on blush paper, paper cards, terracotta numerals and gold hairlines */
+html[data-theme="mix"] .xp-promises { background: var(--xp-blush) var(--xp-grain); }
+html[data-theme="mix"] .xp-promise { border-color: var(--xp-gold); }
