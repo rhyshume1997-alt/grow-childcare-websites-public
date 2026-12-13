@@ -1,0 +1,17 @@
+---
+// A dual-offer service page (13 Dec): src/views/ServicePage.astro. Proposed, for Lesley to approve.
+import Simple from '../../layouts/Simple.astro';
+import ServicePage from '../../views/ServicePage.astro';
+import { servicePage } from '../../content/offer';
+import { jsonld } from '@grow/seo';
+import { getSite } from '@grow/config';
+import { SITE_KEY } from '../../site.mjs';
+const p = servicePage('evening-babysitting');
+const provider = { '@type': 'Organization', name: getSite(SITE_KEY).name };
+---
+<Simple version="mix" path={`/mix${p.path}`} title={p.title} description={p.description} jsonLd={[
+  jsonld.service({ siteKey: SITE_KEY, name: p.h1, description: p.description, provider }),
+  jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/mix' }, { name: 'Our childcare', path: '/mix/our-childcare' }, { name: p.h1, path: `/mix${p.path}` }]),
+]}>
+  <ServicePage care="evening-babysitting" />
+</Simple>

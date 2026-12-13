@@ -8,6 +8,9 @@
 import Fact from '../components/Fact.astro';
 import Rich from '../components/Rich.astro';
 import Thistle from '../components/Thistle.astro';
+import Tiers from '../components/Tiers.astro';
+import Proposed from '../components/Proposed.astro';
+import { CHOOSING_FAQ } from '../content/offer';
 import { at, type Version } from '../lib/versions';
 import { STARTER, OPTIONS, priceLabel, PRICE_PLACEHOLDER } from '../data/menu';
 import { MARKERS } from '../lib/markers';
@@ -20,10 +23,12 @@ interface Props { version: Extract<Version, 'plain' | 'mix'>; lede: string }
 const { version, lede } = Astro.props;
 const mix = version === 'mix';
 const link = (p: string) => at(version, p);
+// Dual offer (13 Dec): the one design leads with the three proposed tiers and adds "Choosing the right care" before the questions.
 const contents = [
+  ...(mix ? [['tiers', 'Three ways we can help']] : []),
   ['little-guest-experience', 'The menu: services and options'], ['provide', 'What we bring'],
   ['how-it-works', 'How it works'], ['nanny-or-creche', 'A crèche or a babysitter'], ['where-we-cover', 'Where we work'],
-  ['costs', 'What it costs'], ['questions', 'Questions'],
+  ['costs', 'What it costs'], ...(mix ? [['choosing', 'Choosing the right care']] : []), ['questions', 'Questions'],
 ];
 ---
 <section class="s-page-head" aria-labelledby="page-title">
@@ -41,6 +46,8 @@ const contents = [
     </nav>
   </div>
 </section>
+
+{mix && <Tiers />}
 
 <section class="s-section s-band" id="little-guest-experience" aria-labelledby="menu-title">
   <div class="s-wrap">
@@ -140,6 +147,20 @@ const contents = [
     </dl>
   </div>
 </section>
+
+{mix && (
+  <section class="s-section" id="choosing" aria-labelledby="choosing-title" data-choosing-faq>
+    <div class="s-wrap">
+      <div class="one-head xp-head-row">
+        <h2 class="s-h2" id="choosing-title">Choosing the right care</h2>
+        <p class="s-intro">The questions couples ask first. <Proposed /></p>
+      </div>
+      <div class="s-faqs xp-faqs">
+        {CHOOSING_FAQ.map((f) => <div class="s-faq"><h3>{f.q}</h3><p>{f.a}{f.link && <> <a href={link(f.link.href)}>{f.link.text}</a>.</>}</p></div>)}
+      </div>
+    </div>
+  </section>
+)}
 
 <section class="s-section s-band" id="questions" aria-labelledby="faq-title">
   <div class="s-wrap">

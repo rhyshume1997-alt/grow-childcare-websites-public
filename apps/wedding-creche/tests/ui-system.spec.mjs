@@ -222,7 +222,7 @@ test.describe('W-05 (approved 1 Dec): standalone links and the "On this page" ro
       }
       await page.goto(`/${v}/our-childcare`);
       const rows = await page.locator('.s-contents li a').evaluateAll((as) => as.map((a) => ({ h: a.getBoundingClientRect().height, x: a.getBoundingClientRect().left })));
-      expect(rows).toHaveLength(7);
+      expect(rows).toHaveLength(v === 'mix' ? 9 : 7); // dual offer (13 Dec): the one design adds two rows
       for (const r of rows) expect(r.h).toBeGreaterThanOrEqual(43.5);
       // Plain: the text still starts at the same edge in each column. Mix (design review, 8 Dec): wrapping links, so no column check.
       if (v === 'plain') expect(new Set(rows.map((r) => Math.round(r.x))).size).toBeLessThanOrEqual(2);

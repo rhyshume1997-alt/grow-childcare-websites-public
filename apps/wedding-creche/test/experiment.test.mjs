@@ -63,7 +63,7 @@ test('a build with every switch on is still the simulation, labelled, noindex an
     assert.ok(pages.length >= 15);
     for (const f of pages) {
       const html = fs.readFileSync(path.join(outDir, f), 'utf8');
-      assert.match(html, /data-experiment-label[^>]*>[\s\S]*?Design Experiment Rev 1/, `${f}: label`);
+      assert.match(html, /data-experiment-label[^>]*>[\s\S]*?Design Experiment Rev 2/, `${f}: label`);
       assert.match(html, /<meta name="robots" content="noindex/, `${f}: noindex`);
       assert.doesNotMatch(html, /data-live-enquiry/, `${f}: no live form`);
       assert.doesNotMatch(html, /challenges\.cloudflare\.com/, `${f}: no Turnstile`);

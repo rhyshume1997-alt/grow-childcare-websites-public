@@ -5,6 +5,7 @@ import { versionMeta } from '../../lib/versions';
 import { jsonld } from '@grow/seo';
 import { getSite } from '@grow/config';
 import { SITE_KEY } from '../../site.mjs';
+import { CHOOSING_FAQ } from '../../content/offer';
 const lede = 'A crèche at the venue, so the children can be part of the wedding and the grown-ups can enjoy it too.';
 const meta = versionMeta('mix', 'Wedding Crèche, Babysitting and Costs | Wedding Crèche Scotland', 'A wedding crèche or a babysitter, tailored to each celebration: how each works, the options you can add, and what changes the price.');
 const provider = { '@type': 'Organization', name: getSite(SITE_KEY).name };
@@ -12,6 +13,7 @@ const provider = { '@type': 'Organization', name: getSite(SITE_KEY).name };
 <Simple version="mix" path="/mix/our-childcare" {...meta} jsonLd={[
   jsonld.service({ siteKey: SITE_KEY, name: 'Wedding and event childcare', description: lede, provider }), // matches the visible lede
   jsonld.breadcrumbs(SITE_KEY, [{ name: 'Home', path: '/mix' }, { name: 'Our childcare', path: '/mix/our-childcare' }]),
+  jsonld.faqPage(CHOOSING_FAQ.map((f) => ({ question: f.q, answer: f.a }))), // the “Choosing the right care” questions, as shown
 ]}>
   <Childcare version="mix" lede={lede} />
 </Simple>

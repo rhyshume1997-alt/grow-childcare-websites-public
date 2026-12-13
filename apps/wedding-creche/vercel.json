@@ -18,6 +18,11 @@
       "permanent": true
     },
     {
+      "source": "/:page(wedding-nannies|wedding-creche|evening-babysitting)",
+      "destination": "/mix/:page",
+      "permanent": false
+    },
+    {
       "source": "/:version(plain|designed)/:rest*",
       "destination": "/",
       "permanent": true

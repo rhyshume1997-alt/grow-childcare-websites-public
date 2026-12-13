@@ -107,6 +107,7 @@ const phone = resolveForRender('grow.phone');
             <ul>
               <li><a href={home}>Home</a></li>
               <li><a href={childcare!}>Our childcare</a></li>
+              {version === 'mix' && <><li><a href={at('mix', '/wedding-nannies')}>Wedding nannies</a></li><li><a href={at('mix', '/wedding-creche')}>The wedding crèche</a></li><li><a href={at('mix', '/evening-babysitting')}>Evening babysitting</a></li></>}
               <li><a href={enquire!}>Make an enquiry</a></li>
               <li><a href={at(version, '/privacy')}>Privacy notice</a></li>
             </ul>

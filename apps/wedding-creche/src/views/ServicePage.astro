@@ -1,0 +1,75 @@
+---
+// A service page (dual offer, 13 Dec): /mix/wedding-nannies, /mix/wedding-creche and /mix/evening-babysitting. Each lands a
+// visitor on the service they searched for: its own heading and words, the one tier that fits, the promises it leads with, the
+// facts already in Lesley's copy, and an enquiry button that pre-selects the service (?service=). Everything new is marked Proposed.
+import Thistle from '../components/Thistle.astro';
+import Proposed from '../components/Proposed.astro';
+import Tiers from '../components/Tiers.astro';
+import Guarantees from '../components/Guarantees.astro';
+import { servicePage, type CareKey } from '../content/offer';
+import { at } from '../lib/versions';
+interface Props { care: CareKey }
+const p = servicePage(Astro.props.care);
+const link = (x: string) => at('mix', x);
+const enquire = link(`/enquire?service=${p.key}`);
+---
+<section class="s-page-head" aria-labelledby="page-title">
+  <div class="s-wrap">
+    <nav class="s-breadcrumb" aria-label="Breadcrumb"><ol><li><a href={link('/')}>Home</a></li><li><a href={link('/our-childcare')}>Our childcare</a></li><li aria-current="page">{p.h1}</li></ol></nav>
+    <div class="one-page-intro">
+      <Thistle class="s-thistle" />
+      <h1 id="page-title">{p.h1}</h1>
+      <p class="s-lede">{p.lede}</p>
+      <p class="xp-page-proposed"><Proposed note /></p>
+      <p class="s-actions">
+        <a class="s-btn s-btn-big" href={enquire} data-service-cta={p.key}>Enquire about this</a>
+        <a class="s-btn s-btn-quiet" href={link('/our-childcare#tiers')}>Compare the options</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="s-section xp-who" aria-labelledby="scenarios-title">
+  <div class="s-wrap">
+    <div class="one-head"><h2 class="s-h2" id="scenarios-title">{p.scenariosTitle}</h2></div>
+    <ul class="one-audiences xp-rows" data-scenarios>
+      {p.scenarios.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<Tiers only={p.tier} id="package" heading="The package" />
+
+<Guarantees emphasis={p.promises} />
+
+{p.facts && (
+  <section class="s-section" aria-labelledby="facts-title">
+    <div class="s-wrap">
+      <div class="one-head"><h2 class="s-h2" id="facts-title">{p.facts.title}</h2></div>
+      <dl class="one-costs xp-facts">
+        {p.facts.items.map((f) => <div><dt>{f.term}</dt><dd>{f.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+)}
+
+{p.note && (
+  <section class="s-section xp-placecard-band" aria-labelledby="note-title" data-share-with-guests>
+    <div class="s-wrap">
+      <div class="xp-share">
+        <h2 class="s-h2" id="note-title">{p.note.title}</h2>
+        {p.note.text.map((t) => <p>{t}</p>)}
+        <p><Proposed /></p>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="s-section s-cta one-closing xp-envelope-back" aria-labelledby="cta-title">
+  <div class="s-wrap">
+    <span class="xp-seal" aria-hidden="true">W</span>
+    <h2 class="s-h2" id="cta-title">Tell us about your day</h2>
+    <p>An enquiry is free and doesn’t book anything. Rough details are fine.</p>
+    <p><a class="s-btn s-btn-big" href={enquire}>Enquire about this</a></p>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+// The one "Proposed" badge (dual offer, 13 Dec): marks every offer, tier, promise and page Lesley hasn't signed off yet.
+// Always visible in this prototype, so nothing reads as confirmed. Remove a badge only when its fact is confirmed (FACTS-NEEDED.md).
+import { PROPOSED_LABEL, PROPOSED_NOTE } from '../content/offer';
+interface Props { note?: boolean }
+const { note = false } = Astro.props;
+---
+<span class="xp-proposed" data-proposed title={PROPOSED_NOTE}>{PROPOSED_LABEL}<span class="visually-hidden">: {PROPOSED_NOTE}</span></span>
+{note && <span class="xp-proposed-note">{PROPOSED_NOTE}</span>}

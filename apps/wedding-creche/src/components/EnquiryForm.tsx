@@ -11,6 +11,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { simulateEnquiry, HONEYPOT_FIELD } from '@grow/enquiry';
 import { track } from '@grow/analytics';
+import { CARE_OPTIONS, isCareKey, type CareKey } from '../content/offer';
 import { downloadDateCard, type DateCardText } from '../lib/dateCard';
 import AvailabilityCalendar from './AvailabilityCalendar';
 import { stateFor, STATE_LABELS } from '../lib/availability';
@@ -181,6 +182,14 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
   };
   const [thanks, setThanks] = useState<{ first: string; ack: string; who: Who; date: string } | null>(null);
   const [saved, setSaved] = useState<'' | 'saving' | 'saved' | 'failed'>('');
+  // Which kind of care (dual offer, 13 Dec): a service page's button opens this form with ?service=, so the choice is made for them.
+  // Read after hydration; without JavaScript the radios simply start unticked and the form still sends.
+  const [care, setCare] = useState<CareKey | ''>('');
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('service');
+    if (isCareKey(fromUrl)) { setCare(fromUrl); track('service_selected', { site: table.site, service: fromUrl, from: 'link' }); }
+  }, []);
+  const chooseCare = (v: CareKey) => { setCare(v); track('service_selected', { site: table.site, service: v, from: 'form' }); };
   // Parts of the day: controlled, so the Order of the Day section (or ?moments= on the enquiry page) can pre-tick them.
   const [moments, setMoments] = useState<string[]>([]);
   useEffect(() => {
@@ -257,7 +266,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
     setBusy(false);
     if (reply?.ok) {
       setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: LIVE_THANKS(String(reply.label ?? 'the team'), Boolean(reply.acknowledged)), who, date: dateLabel(data) });
-      track('enquiry_submitted', { site: table.site, route: routeKey, simulated: 'false', enquirer: who || 'unanswered' });
+      track('enquiry_submitted', { site: table.site, route: routeKey, simulated: 'false', enquirer: who || 'unanswered', service: care || 'unanswered' });
       return;
     }
     resetCheck(); // any failed send uses up the token
@@ -303,7 +312,7 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
         return;
       }
       setThanks({ first: String(data.name ?? '').trim().split(/\s+/)[0] ?? '', ack: res.acknowledgement ?? '', who, date: dateLabel(data) });
-      track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true', enquirer: who || 'unanswered' }); // only after (simulated) success; a category, never what was typed
+      track('enquiry_submitted', { site: table.site, route: res.routeKey ?? 'none', simulated: 'true', enquirer: who || 'unanswered', service: care || 'unanswered' }); // only after (simulated) success; a category, never what was typed
     }, 700);
   }
 
@@ -356,6 +365,20 @@ export default function EnquiryForm({ table, variant = 'full', bookingTerms, bas
           </div>
           <p className="who-note" aria-live="polite" data-verify={copy.note ? 'Please confirm how enquiries from guests, family, planners and venues are handled, and whose agreement you need.' : undefined}>{copy.note ?? ''}</p>
         </fieldset>
+
+        {full && (
+          <fieldset className="who" data-care-choice>
+            <legend>Which kind of care?</legend>
+            <span className="hint">Proposed: three ways we can help. Not sure? Choose the last one.</span>
+            <div className="who-options">
+              {CARE_OPTIONS.map(([v, l]) => (
+                <label className="check who-option" key={v}>
+                  <input type="radio" name="care" value={v} checked={care === v} onChange={() => chooseCare(v)} /> {l}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         <fieldset>
           <legend>The day</legend>

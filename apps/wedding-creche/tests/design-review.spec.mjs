@@ -92,12 +92,13 @@ test.describe('Home (items 6 to 16)', () => {
   test('6 and 7. a much bigger headline with one line and the buttons, then the sections in the new order', async ({ page }, info) => {
     await page.goto('/');
     const hero = page.locator('.s-hero');
-    await expect(hero.locator('.s-hero-text p[data-copy]')).toHaveCount(1);
-    await expect(hero.locator('.s-hero-text p[data-copy]')).toHaveText('Hello and welcome to Wedding Crèche Scotland!');
+    // Dual offer (13 Dec): Rhys's heading line now sits above the proposed headline, then his first line
+    await expect(hero.locator('.s-hero-text p[data-copy]')).toHaveText(['Childcare for your little guests on your big day', 'Hello and welcome to Wedding Crèche Scotland!']);
     await expect(hero.locator('.s-contact-line')).toHaveCount(0); // the footer carries it
     if (info.project.name === 'desktop') expect(await page.locator('h1').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(64);
     const order = await page.locator('main > section').evaluateAll((els) => els.map((e) => e.querySelector('h1[id], h2[id]')?.id || e.getAttribute('aria-label') || e.id));
-    const want = ['home-title', 'Welcome', 'team-title', 'what-title', 'how-title', 'oos-title', 'seating-title', 'up-to-title', 'prices-title', 'The Little Guest Experience', 'who-title', 'faq-title', 'cta-title', 'book-title', 'Enquiry form'];
+    const want = ['home-title', 'choose-title', 'promises-title', 'Welcome', // dual offer (13 Dec): choose your care and the five promises follow the opening
+      'team-title', 'what-title', 'how-title', 'oos-title', 'seating-title', 'up-to-title', 'prices-title', 'The Little Guest Experience', 'who-title', 'faq-title', 'cta-title', 'book-title', 'Enquiry form'];
     expect(order.filter((o) => o !== 'booking-title')).toEqual(want);
   });
 
@@ -194,7 +195,7 @@ test.describe('Our childcare (items 17 to 22)', () => {
     await expect(page.locator('.s-page-head [data-photo-placeholder], .s-page-head .s-photo')).toHaveCount(0); // polish round: the blank box is gone
     await expect(page.locator('.one-page-intro h1')).toHaveCount(1);
     await expect(page.locator('.one-jump ol')).toHaveCount(0);
-    await expect(page.locator('.one-jump li a')).toHaveCount(7);
+    await expect(page.locator('.one-jump li a')).toHaveCount(9); // dual offer (13 Dec): plus the tiers and “Choosing the right care”
     expect(await page.locator('.one-jump ul').evaluate((e) => getComputedStyle(e).flexWrap)).toBe('wrap');
   });
 

@@ -45,7 +45,9 @@ for (const v of ['plain', 'designed', 'mix']) {
         .map((p) => (p.raw.startsWith('• ') ? { ...p, v: p.v.replace(/^•\s*/, '') } : p));
     }
     expect(blocks).toEqual(items.map((p) => p.v));
-    await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
+    // Dual offer (Rhys, 13 Dec): the one design's headline is the proposed core message; Rhys's line stays, word for word, just above it.
+    await expect(page.locator('h1')).toHaveText(v === 'mix' ? 'Every little guest deserves a place.' : 'Childcare for your little guests on your big day');
+    if (v === 'mix') await expect(page.locator('.xp-eyebrow')).toHaveText('Childcare for your little guests on your big day');
     await expect(page.locator('h1')).toHaveCount(1);
   });
 

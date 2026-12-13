@@ -1,0 +1,29 @@
+---
+// Choose your care (dual offer, 13 Dec): two place cards, one for a wedding nanny and one for the crèche, and a quiet link to
+// evening babysitting. Each card is one link, with its call to action underlined before any hover.
+import Proposed from './Proposed.astro';
+import { CHOOSE } from '../content/offer';
+import { at } from '../lib/versions';
+const link = (p: string) => at('mix', p);
+---
+<section class="s-section xp-choose" id="choose-your-care" aria-labelledby="choose-title" data-care-paths>
+  <div class="s-wrap">
+    <div class="one-head xp-head-row">
+      <h2 class="s-h2" id="choose-title">{CHOOSE.title}</h2>
+      <p class="s-intro">{CHOOSE.intro} <Proposed /></p>
+    </div>
+    <ul class="xp-paths">
+      {CHOOSE.paths.map((p) => (
+        <li>
+          <a class="xp-path" href={link(p.href)} data-care-path={p.key}>
+            <span class="xp-path-for">{p.for}</span>
+            <span class="xp-path-name">{p.name}</span>
+            <span class="xp-path-text">{p.text}</span>
+            <span class="xp-path-cta">{p.cta}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="xp-path-evening">{CHOOSE.evening.text} <a href={link(CHOOSE.evening.href)}>{CHOOSE.evening.cta}</a></p>
+  </div>
+</section>

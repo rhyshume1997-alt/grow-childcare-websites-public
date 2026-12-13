@@ -125,7 +125,8 @@ test.describe('5. The biggest message: tailored to each wedding or event', () =>
       await page.goto(at(v, '/'));
       const h1 = page.locator('h1');
       // 2 Dec: Rhys's own heading and words replace the earlier proposed ones.
-      await expect(h1).toHaveText('Childcare for your little guests on your big day');
+      await expect(h1).toHaveText(v === 'mix' ? 'Every little guest deserves a place.' : 'Childcare for your little guests on your big day'); // dual offer (13 Dec): the one design leads with the proposed core message, Rhys's line just above it
+      if (v === 'mix') await expect(page.locator('.xp-eyebrow')).toHaveText('Childcare for your little guests on your big day');
       await expect(page.locator('body')).toContainText('No two weddings are quite the same');
       const box = await h1.boundingBox();
       expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize().height);

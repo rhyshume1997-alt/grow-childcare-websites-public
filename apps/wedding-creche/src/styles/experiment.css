@@ -66,14 +66,14 @@ html[data-theme="mix"] .s-btn { border-radius: 2px; transition: transform 160ms 
 /* The invitation: cream card, one fine champagne rule, everything centred (no frame inside a frame) */
 .xp-invitation {
   position: relative; z-index: 1; display: grid; justify-items: center; text-align: center;
-  padding: clamp(1.75rem, 1rem + 2vw, 3rem) clamp(1.25rem, 0.6rem + 3vw, 4rem);
+  padding: clamp(1.75rem, 1rem + 1.5vw, 2.75rem) clamp(1.25rem, 0.6rem + 3vw, 4rem);
   background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift);
 }
-@media (min-width: 64rem) { .xp-invitation { margin: 2rem 0 0 8%; } }
+@media (min-width: 64rem) { .xp-invitation { margin: 0.75rem 0 0 8%; } }
 html[data-theme="mix"] .xp-invitation-thistle { width: 2.75rem; height: auto; margin: 0 0 0.6rem; color: var(--xp-blush-deep); }
 html[data-theme="mix"] .xp-invitation h1 { margin: 0; max-width: 15ch; font: 600 clamp(2.6rem, 1.6rem + 3vw, 4.4rem)/1.02 var(--s-head); letter-spacing: -0.015em; color: var(--xp-cocoa); text-wrap: balance; }
 .xp-rule { display: block; width: 5rem; height: 1px; margin: clamp(0.9rem, 0.7rem + 0.6vw, 1.25rem) auto; background: var(--xp-blush-deep); }
-html[data-theme="mix"] .xp-invitation .s-lede { margin: 0 auto; max-width: 30ch; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); color: var(--xp-cocoa-soft); }
+html[data-theme="mix"] .xp-invitation .s-lede { margin: 0 auto; max-width: 40ch; font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem); font-weight: 600; color: var(--xp-cocoa-soft); }
 html[data-theme="mix"] .xp-invitation .s-actions { justify-content: center; margin: clamp(1.25rem, 1rem + 0.8vw, 1.75rem) 0 0; }
 /* The enclosure card: smaller, tucked against the invitation's edge on wide screens */
 html[data-theme="mix"] .xp-enclosure {
@@ -295,3 +295,88 @@ html[data-theme="mix"] .one-costs dd { max-width: 52ch; }
 /* Make an enquiry: the reply card, with the next steps on a blush slip beside it */
 html[data-theme="mix"] .one-enquire > .s-form { padding: clamp(1.25rem, 0.6rem + 3vw, 3rem); background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); box-shadow: var(--xp-lift); }
 html[data-theme="mix"] .one-next { background: var(--xp-blush) var(--xp-grain); border: 0; box-shadow: var(--xp-lift); }
+
+/* ======================================================================================================================
+   Dual offer (13 Dec, docs/DUAL-OFFER.md): the hero's new lines, choose your care, the five promises, the tiers, the
+   service pages and the Proposed badge. Same paper, same rules, same rhythm as the suite above.
+   ====================================================================================================================== */
+
+/* The Proposed badge: one quiet blush tag, never a flag colour, so it marks without shouting */
+html[data-theme="mix"] .xp-proposed {
+  display: inline-block; vertical-align: 0.1em; margin-left: 0.25rem; padding: 0.1rem 0.6rem; border: 1px solid var(--xp-blush-deep); border-radius: 999px;
+  background: var(--xp-blush); color: #7a4c3c; font: 600 0.9rem/1.4 var(--s-body); white-space: nowrap;
+}
+html[data-theme="mix"] .xp-proposed-note { display: inline-block; margin-left: 0.5rem; color: var(--s-muted); font-size: 1.05rem; }
+
+/* The opening's new lines: Rhys's line above the headline, the proposed lead under it */
+html[data-theme="mix"] .xp-eyebrow { margin: 0 0 0.5rem; max-width: 40ch; font: 600 clamp(1.1rem, 1rem + 0.4vw, 1.3rem)/1.35 var(--s-head); color: var(--s-link); text-wrap: balance; }
+html[data-theme="mix"] .xp-hero-lead { margin: 1rem auto 0.5rem; max-width: 40ch; font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem); line-height: 1.5; color: var(--xp-cocoa); }
+html[data-theme="mix"] .xp-hero-proposed { position: absolute; top: 0.9rem; right: 0.9rem; margin: 0; }
+/* The thistle only where there is room: wide and tall enough that the buttons still sit on the first screen */
+@media (max-width: 63.99rem), (max-height: 47.5rem) { html[data-theme="mix"] .xp-invitation-thistle { display: none; } }
+html[data-theme="mix"] .xp-hero-proposed .xp-proposed { margin-left: 0; }
+
+/* Choose your care: two folded place cards, the same height, each one link */
+html[data-theme="mix"] .xp-paths { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 52rem) { html[data-theme="mix"] .xp-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html[data-theme="mix"] .xp-paths > li { display: grid; margin: 0; max-width: none; }
+html[data-theme="mix"] .xp-path {
+  display: grid; align-content: start; justify-items: center; gap: 0.6rem; height: 100%; padding: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  text-align: center; text-decoration: none; color: var(--xp-cocoa); background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--s-rule-strong); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
+}
+html[data-theme="mix"] .xp-path-for { font: 600 1.1rem/1.3 var(--s-head); color: var(--s-link); }
+html[data-theme="mix"] .xp-path-name { margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--s-rule); font: 600 clamp(1.8rem, 1.5rem + 1.2vw, 2.4rem)/1.15 var(--s-head); text-wrap: balance; }
+html[data-theme="mix"] .xp-path-text { max-width: 30ch; font-size: 1.25rem; line-height: 1.5; }
+html[data-theme="mix"] .xp-path-cta { margin-top: 0.5rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+html[data-theme="mix"] .xp-path-cta::after { content: "→" / ""; display: inline-block; margin-left: 0.35rem; font-weight: 400; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { html[data-theme="mix"] .xp-path:hover .xp-path-cta { text-decoration-thickness: 2px; } }
+html[data-theme="mix"] .xp-path-evening { margin: 1.75rem 0 0; text-align: center; font-size: 1.2rem; }
+
+/* The five promises: one printed card, numbered, in a row on wide screens and one under another below that */
+html[data-theme="mix"] .xp-promise-card {
+  counter-reset: promise; display: grid; margin: 0; padding: 0 clamp(1.25rem, 0.8rem + 2vw, 2.5rem); list-style: none;
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--xp-champagne-deep); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
+}
+html[data-theme="mix"] .xp-promise { counter-increment: promise; margin: 0; max-width: none; padding: 1.4rem 0; border-top: 1px solid var(--s-rule); }
+html[data-theme="mix"] .xp-promise:first-child { border-top: 0; }
+html[data-theme="mix"] .xp-promise::before { content: counter(promise); display: block; margin-bottom: 0.35rem; font: 600 1.6rem/1 var(--s-head); color: var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-promise-name { margin: 0 0 0.35rem; font: 600 clamp(1.35rem, 1.25rem + 0.4vw, 1.55rem)/1.25 var(--s-head); color: var(--xp-cocoa); }
+html[data-theme="mix"] .xp-promise p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+html[data-theme="mix"] .xp-promise-lead .xp-promise-name { color: var(--s-link); }
+@media (min-width: 72rem) {
+  html[data-theme="mix"] .xp-promise-card { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; }
+  html[data-theme="mix"] .xp-promise { padding: 1.75rem 1.5rem; border-top: 0; border-left: 1px solid var(--s-rule); }
+  html[data-theme="mix"] .xp-promise:first-child { border-left: 0; }
+}
+
+/* The tiers: three printed cards side by side, the same height; the crèche tier carries the blush top rule */
+html[data-theme="mix"] .xp-tiers { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 60rem) { html[data-theme="mix"] .xp-tiers:not(.xp-tiers-one) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html[data-theme="mix"] .xp-tiers-one { max-width: 42rem; margin-inline: auto; }
+html[data-theme="mix"] .xp-tier {
+  display: flex; flex-direction: column; margin: 0; max-width: none; padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--s-rule-strong); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
+}
+html[data-theme="mix"] .xp-tier-feature { border-top: 4px solid var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-tier > * { margin: 0; }
+html[data-theme="mix"] .xp-tier-tag { font: 600 1.05rem/1.3 var(--s-head); color: var(--s-link); margin-bottom: 0.35rem; }
+html[data-theme="mix"] .xp-tier-name { font: 600 clamp(1.6rem, 1.4rem + 0.8vw, 2rem)/1.2 var(--s-head); color: var(--xp-cocoa); }
+html[data-theme="mix"] .xp-tier-for { margin-top: 0.6rem; font-size: 1.15rem; line-height: 1.5; color: var(--s-muted); }
+html[data-theme="mix"] .xp-tier-options { margin-top: 1.1rem; padding: 0; list-style: none; border-top: 1px solid var(--s-rule-strong); }
+html[data-theme="mix"] .xp-tier-options li { margin: 0; max-width: none; padding: 0.6rem 0; border-bottom: 1px solid var(--s-rule); font-weight: 600; }
+html[data-theme="mix"] .xp-tier-price { margin-top: 0.9rem; font: 600 1.15rem/1.3 var(--s-head); color: var(--s-link); }
+html[data-theme="mix"] .xp-tier-includes-title { margin-top: 1.1rem; font-weight: 600; }
+html[data-theme="mix"] .xp-tier-includes { margin-top: 0.4rem; padding-left: 1.2rem; }
+html[data-theme="mix"] .xp-tier-includes li { margin: 0.25rem 0; max-width: none; }
+html[data-theme="mix"] .xp-tier-includes li::marker { color: var(--xp-blush-deep); }
+html[data-theme="mix"] .xp-tier-cta { margin-top: auto; padding-top: 1.5rem; }
+
+/* Service pages: the proposed note under the lede, and the share-with-guests slip */
+html[data-theme="mix"] .xp-page-proposed { margin: 0.75rem 0 0; }
+html[data-theme="mix"] .xp-page-proposed .xp-proposed { margin-left: 0; }
+html[data-theme="mix"] .xp-share {
+  max-width: 44rem; margin: 0 auto; padding: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(1.25rem, 0.8rem + 3vw, 3rem); text-align: center;
+  background: var(--xp-paper) var(--xp-grain); border: 1px solid var(--s-rule-strong); border-radius: var(--ui-radius); box-shadow: var(--xp-lift);
+}
+html[data-theme="mix"] .xp-share p { margin-inline: auto; max-width: 36rem; font-size: 1.2rem; }
+html[data-theme="mix"] .xp-share p:last-child { margin-bottom: 0; }

@@ -1,0 +1,25 @@
+---
+// The five promises (dual offer, 13 Dec), printed on one card: numbered, side by side on wide screens, one under another on phones.
+// emphasis: the promises a page leads with; they come first and are marked. Proposed until Lesley signs them off.
+import Proposed from './Proposed.astro';
+import { GUARANTEES, GUARANTEES_TITLE, GUARANTEES_INTRO, type GuaranteeId } from '../content/offer';
+interface Props { emphasis?: GuaranteeId[]; band?: boolean }
+const { emphasis = [], band = true } = Astro.props;
+const list = [...GUARANTEES].sort((a, b) => Number(emphasis.includes(b.id)) - Number(emphasis.includes(a.id)));
+---
+<section class:list={['s-section xp-promises', { 'xp-linen': band }]} aria-labelledby="promises-title" data-guarantees>
+  <div class="s-wrap">
+    <div class="one-head xp-head-row">
+      <h2 class="s-h2" id="promises-title">{GUARANTEES_TITLE}</h2>
+      <p class="s-intro">{GUARANTEES_INTRO} <Proposed /></p>
+    </div>
+    <ol class="xp-promise-card">
+      {list.map((g) => (
+        <li class:list={['xp-promise', { 'xp-promise-lead': emphasis.includes(g.id) }]} data-guarantee={g.id}>
+          <h3 class="xp-promise-name">{g.name}</h3>
+          <p>{g.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -11,7 +11,8 @@ test.describe('one design (Rhys, 8 Dec)', () => {
   test('the site address opens the one design’s home page, with no chooser and no switcher', async ({ page }) => {
     expect(ONE_DESIGN).toBe('mix'); expect(SHOW_VERSION_LINKS).toBe(false);
     await page.goto('/');
-    await expect(page.locator('h1')).toHaveText('Childcare for your little guests on your big day');
+    await expect(page.locator('h1')).toHaveText('Every little guest deserves a place.'); // dual offer (13 Dec)
+    await expect(page.locator('.xp-eyebrow')).toHaveText('Childcare for your little guests on your big day');
     await expect(page.locator('[data-seating-board]')).toBeAttached();
     await expect(page.locator('[data-version-switcher]')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText(/choose a version|Plain version|Designed version|Mix version|About the three versions/i);
@@ -108,7 +109,7 @@ for (const v of SIMPLE) {
     test('our childcare: the jump links all lead somewhere, and the menu lists the options', async ({ page }) => {
       await page.goto(at(v, '/our-childcare'));
       const targets = await page.locator('.s-contents a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-      expect(targets.length).toBe(7);
+      expect(targets.length).toBe(v === 'mix' ? 9 : 7); // dual offer (13 Dec): the one design adds the tiers and “Choosing the right care”
       for (const t of targets) expect(await page.locator(t).count(), t).toBe(1);
       for (const o of ['Additional childcare practitioners', 'Teepee hire', 'Party bags', 'Additional toys, games and equipment']) await expect(page.locator('#little-guest-experience')).toContainText(o);
     });

@@ -1,4 +1,6 @@
 ---
+// Dual offer (13 Dec, docs/DUAL-OFFER.md): a proposed headline (the facts register's core message) with Rhys's line kept above it,
+// then "Choose your care" (a wedding nanny or the crèche) and the five promises straight after the opening. All marked Proposed.
 // Design Experiment Rev 1 (docs/EXPERIMENT-REV1.md): the same words and order as the one design, recomposed as a wedding stationery
 // suite: "Little guests, big memories". Before that, the one design's notes:
 // Home for the one design (Rhys, 8 Dec 2026): Mix's layout, with Designed's interactive seating board and moment cards. The site
@@ -16,6 +18,10 @@
 import Fact from '../components/Fact.astro';
 import Rich from '../components/Rich.astro';
 import Thistle from '../components/Thistle.astro';
+import Proposed from '../components/Proposed.astro';
+import CarePaths from '../components/CarePaths.astro';
+import Guarantees from '../components/Guarantees.astro';
+import { HERO } from '../content/offer';
 import SeatingBoard from '../components/SeatingBoard.astro';
 import CopyText from '../components/CopyText.astro';
 import CopyBlocks from '../components/CopyBlocks.astro';
@@ -66,13 +72,15 @@ const ICONS: Record<string, string> = {
     <span class="xp-envelope" aria-hidden="true"><span class="xp-envelope-flap"></span></span>
     <div class="s-hero-text xp-invitation">
       <Thistle class="s-thistle xp-invitation-thistle" />
-      <h1 id="home-title" data-copy><CopyText parts={hero.heading} /></h1>
-      <span class="xp-rule" aria-hidden="true"></span>
+      <p class="xp-eyebrow" data-copy><CopyText parts={hero.heading} /></p>
+      <h1 id="home-title">{HERO.h1}</h1>
+      <p class="xp-hero-lead">{HERO.lead}</p>
       <CopyBlocks blocks={heroLead} lede="s-lede" />
       <p class="s-actions">
         <a class="s-btn s-btn-big" href="#book-your-date" data-book-cta>Book your date</a>
-        <a class="s-btn s-btn-quiet" href={link('/our-childcare')}>Our childcare and costs</a>
+        <a class="s-btn s-btn-quiet" href="#choose-your-care">Choose your care</a>
       </p>
+      <p class="xp-hero-proposed"><Proposed /><span class="visually-hidden"> The headline and the service choices</span></p>
     </div>
     <aside class="invite xp-enclosure" aria-labelledby="invite-title" data-invite-card>
       <p class="invite-title" id="invite-title">{GLANCE_INVITE.title}</p>
@@ -87,6 +95,10 @@ const ICONS: Record<string, string> = {
     </aside>
   </div>
 </section>
+
+{/* Dual offer: choose your care, then the five promises (both Proposed) */}
+<CarePaths />
+<Guarantees />
 
 {/* 2. The rest of the welcome, as a letter on writing paper */}
 <section class="s-section one-welcome xp-letter-band" aria-label="Welcome">

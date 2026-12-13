@@ -34,3 +34,15 @@ Builder adds a row for every fact the design needs that isn't in `facts/business
 | `wedding_creche.babysitting_team` | Lesley (30 Nov): babysitting is staffed by the same team as the crèche. Shown unverified | all versions: /our-childcare | 2026-11-30 |
 | `wedding_creche.staffing_standards` | Lesley (30 Nov): staffing follows the National Health and Social Care Standards. No ratio detail is shown. Unverified | all versions: /our-childcare | 2026-11-30 |
 | `wedding_creche.invoicing_system` | Lesley (30 Nov): invoices are sent through Xero. There's no integration and no online payment | all versions: home, /our-childcare | 2026-11-30 |
+| `wedding_creche.nanny_offer_confirmed` | Dual offer: confirm one-to-one and small-group wedding nanny bookings (1 to 3 children) alongside the on-site crèche. Shown as Proposed | /, /wedding-nannies | 2026-12-13 |
+| `wedding_creche.proposed_tier_prices` | Approve the three all-inclusive tiers and their guide prices, and whether to publish them. No figures are committed (public repo): each tier shows "Price to follow" until approved figures come in privately (`WCS_PRICES_PUBLISHED`, `WCS_PRICE_LIST`) | /our-childcare, /wedding-nannies, /wedding-creche, /evening-babysitting | 2026-12-13 |
+| `wedding_creche.pre_wedding_intro` | Confirm the "Familiar face" promise: a short video call or hello video from the nanny before the day | /, service pages | 2026-12-13 |
+| `wedding_creche.rsvp_flex_policy` | Confirm "RSVP flex": book small, scale up with no rebooking fee (and any cut-off date) | /, service pages, /our-childcare FAQ | 2026-12-13 |
+| `wedding_creche.dress_code` | Confirm smart neutral clothes and the photo-safe wooden and linen setup | /, /wedding-creche | 2026-12-13 |
+| `wedding_creche.venue_liaison` | Confirm "Venue sorted": direct contact with the venue coordinator ahead of the day (and how far ahead) | /, /wedding-creche | 2026-12-13 |
+| `wedding_creche.evening_updates` | Confirm optional text updates during the meal and the evening | /, /evening-babysitting | 2026-12-13 |
+| `wedding_creche.keepsake_bags_included` | Confirm whether keepsake activity bags are included in the crèche package (today they're a priced extra, "Party bags") | /wedding-creche, /our-childcare | 2026-12-13 |
+| `wedding_creche.guest_direct_booking` | Confirm whether couples can share /evening-babysitting with guests, and how a guest's enquiry is agreed with the couple | /evening-babysitting | 2026-12-13 |
+| `wedding_creche.venue_space_needs` | The minimum room, tables and access the crèche needs at a venue | /wedding-creche | 2026-12-13 |
+| `wedding_creche.overnight_available` | Whether overnight or 24-hour nanny care is offered | /wedding-nannies, /evening-babysitting | 2026-12-13 |
+| `wedding_creche.logo_direction` | Pick a logo direction (rings and heart, or thistle seal). The concept images weren't in the repo, so nothing is built yet | header, favicon | 2026-12-13 |

@@ -201,7 +201,7 @@ test('full RSVP: not-decided boxes, past date, success with focus and title, no 
   await form.getByLabel("The venue isn’t chosen yet").check();
   await form.getByLabel(/roughly how many/i).selectOption('6-10');
   await form.getByLabel('3 to 5').check();
-  await form.getByLabel('Evening').check();
+  await form.getByLabel('Evening', { exact: true }).check();
   await form.getByLabel('Your name').fill('Alex Privatename');
   await form.getByLabel('Email address').fill('alex.private@example.com');
   await form.getByLabel(/phone/i).fill('07700 900123');
@@ -518,7 +518,7 @@ test('enquiry form: says it confirms nothing, and asks nothing that identifies a
     await expect(form).toHaveAttribute('data-hydrated', 'true');
     await expect(form.locator('.form-foot')).toContainText("doesn’t confirm that childcare is available or reserve a date");
     const names = await form.locator('input, select, textarea').evaluateAll((els) => [...new Set(els.map((e) => e.name))]);
-    const allowed = ['route', 'enquirer', 'date', 'date_unknown', 'date_rough', 'venue', 'venue_unknown', 'moments', 'guest_count', 'bands', 'name', 'email', 'phone', 'organisation', 'message', 'company_website', 'services']; // services: menu item names only (2 Dec)
+    const allowed = ['route', 'enquirer', 'care', 'date', 'date_unknown', 'date_rough', 'venue', 'venue_unknown', 'moments', 'guest_count', 'bands', 'name', 'email', 'phone', 'organisation', 'message', 'company_website', 'services']; // services: menu item names only (2 Dec)
     for (const n of names) expect(allowed, `${path} field ${n}`).toContain(n);
     await expect(form).toContainText("We don’t need names or any other details about the children");
   }
